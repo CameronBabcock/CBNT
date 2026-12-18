@@ -4,7 +4,7 @@
 /// @file DnsApiExports.h
 /// @brief Complete Build 10.0.26340.10032 C++23 export catalog & oracle-verified dynamic resolvers for dnsapi.dll.
 /// @note DNS client resolver & packet API.
-///       Total exports: 353 | Typed wrappers: 352/352 (100.0%: 352 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 352 | Data: 1 | Untyped: 0 | Forwarded: 0 | Undocumented: 349 | Added in 26340: 3.
+///       Total exports: 353 | Typed wrappers: 352/352 (100.0%: 352 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 352 | Data: 1 | Untyped: 0 | Forwarded: 0 | Undocumented: 307 | Added in 26340: 3.
 
 #include "LayerCommon.h"
 
@@ -27,7 +27,7 @@ inline constexpr std::size_t kDataExportCount = 1U;
 inline constexpr std::size_t kRetiredForwarderCount = 0U;
 inline constexpr std::size_t kUntypedExportCount = 0U;
 inline constexpr std::size_t kForwardedCount = 0U;
-inline constexpr std::size_t kUndocumentedCount = 349U;
+inline constexpr std::size_t kUndocumentedCount = 307U;
 inline constexpr std::size_t kAddedIn26340Count = 3U;
 
 inline constexpr std::array<ExportDescriptor, 353U> kExports{{
@@ -58,8 +58,8 @@ inline constexpr std::array<ExportDescriptor, 353U> kExports{{
     ExportDescriptor{ "DnsAsyncRegisterInit", 35U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 4, false },
     ExportDescriptor{ "DnsAsyncRegisterTerm", 36U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::DecompOracleVerified, 0, false },
     ExportDescriptor{ "DnsBuildDotHost", 37U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::RetiredStubOracleVerified, 12, false },
-    ExportDescriptor{ "DnsCancelQuery", 38U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "DnsCancelQueryRaw", 39U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "DnsCancelQuery", 38U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "DnsCancelQueryRaw", 39U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "DnsCheckNrptRuleIntegrity", 40U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 4, false },
     ExportDescriptor{ "DnsCheckNrptRules", 41U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::RetiredStubOracleVerified, 12, false },
     ExportDescriptor{ "DnsCleanupTcpConnections", 42U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 4, false },
@@ -103,14 +103,14 @@ inline constexpr std::array<ExportDescriptor, 353U> kExports{{
     ExportDescriptor{ "DnsDhcpSrvRegisterTerm", 80U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::DecompOracleVerified, 0, false },
     ExportDescriptor{ "DnsDisableIdnEncoding", 81U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::DecompOracleVerified, 8, false },
     ExportDescriptor{ "DnsDowncaseDnsNameLabel", 82U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::RetiredStubOracleVerified, 16, false },
-    ExportDescriptor{ "DnsExtractRecordsFromMessage_UTF8", 83U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "DnsExtractRecordsFromMessage_W", 84U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "DnsExtractRecordsFromMessage_UTF8", 83U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "DnsExtractRecordsFromMessage_W", 84U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "DnsFindAuthoritativeZone", 85U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::RetiredStubOracleVerified, 16, false },
     ExportDescriptor{ "DnsFlushResolverCache", 86U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::DecompOracleVerified, 0, false },
     ExportDescriptor{ "DnsFlushResolverCacheEntry_A", 87U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "DnsFlushResolverCacheEntry_UTF8", 88U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "DnsFlushResolverCacheEntry_W", 89U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "DnsFree", 90U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "DnsFree", 90U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "DnsFreeAdaptersInfo", 91U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "DnsFreeConfigStructure", 92U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::RetiredStubOracleVerified, 8, false },
     ExportDescriptor{ "DnsFreeCustomServers", 93U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
@@ -150,7 +150,7 @@ inline constexpr std::array<ExportDescriptor, 353U> kExports{{
     ExportDescriptor{ "DnsGetPolicyTableInfoPrivate", 127U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "DnsGetPrimaryDomainName_A", 128U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::DecompOracleVerified, 0, false },
     ExportDescriptor{ "DnsGetProxyInfoPrivate", 129U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "DnsGetProxyInformation", 130U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "DnsGetProxyInformation", 130U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "DnsGetProxyInformationEx", 131U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::ManualOracleVerified, 28, false },
     ExportDescriptor{ "DnsGetQueryRetryTimeouts", 132U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::RetiredStubOracleVerified, 24, false },
     ExportDescriptor{ "DnsGetSettings", 133U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
@@ -169,22 +169,22 @@ inline constexpr std::array<ExportDescriptor, 353U> kExports{{
     ExportDescriptor{ "DnsIpv6AddressToString", 146U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::RetiredStubOracleVerified, 8, false },
     ExportDescriptor{ "DnsIpv6StringToAddress", 147U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::RetiredStubOracleVerified, 12, false },
     ExportDescriptor{ "DnsIsAMailboxType", 148U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 0, false },
-    ExportDescriptor{ "DnsIsFlatRecord", 149U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "DnsIsFlatRecord", 149U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "DnsIsNSECType", 150U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 0, false },
     ExportDescriptor{ "DnsIsStatusRcode", 151U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 0, false },
     ExportDescriptor{ "DnsIsStringCountValidForTextType", 152U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::RetiredStubOracleVerified, 8, false },
-    ExportDescriptor{ "DnsIsZtEnabled", 10U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "DnsIsZtEnabled", 10U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
     ExportDescriptor{ "DnsLogEvent", 153U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "DnsMapRcodeToStatus", 154U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 0, false },
-    ExportDescriptor{ "DnsModifyRecordsInSet_A", 155U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "DnsModifyRecordsInSet_UTF8", 156U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "DnsModifyRecordsInSet_W", 157U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "DnsModifyRecordsInSet_A", 155U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "DnsModifyRecordsInSet_UTF8", 156U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "DnsModifyRecordsInSet_W", 157U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "DnsNameCompareEx_A", 158U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::ManualOracleVerified, 12, false },
     ExportDescriptor{ "DnsNameCompareEx_UTF8", 159U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::ManualOracleVerified, 12, false },
     ExportDescriptor{ "DnsNameCompareEx_W", 160U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "DnsNameCompare_A", 161U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "DnsNameCompare_A", 161U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "DnsNameCompare_UTF8", 162U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "DnsNameCompare_W", 163U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "DnsNameCompare_W", 163U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "DnsNameCopy", 164U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::RetiredStubOracleVerified, 24, false },
     ExportDescriptor{ "DnsNameCopyAllocate", 165U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::RetiredStubOracleVerified, 16, false },
     ExportDescriptor{ "DnsNetworkInfo_CreateFromFAZ", 166U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::RetiredStubOracleVerified, 20, false },
@@ -193,26 +193,26 @@ inline constexpr std::array<ExportDescriptor, 353U> kExports{{
     ExportDescriptor{ "DnsNotifyResolver", 169U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "DnsNotifyResolverClusterIp", 170U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::RetiredStubOracleVerified, 8, false },
     ExportDescriptor{ "DnsNotifyResolverEx", 171U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "DnsQueryConfig", 172U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "DnsQueryConfig", 172U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "DnsQueryConfigAllocEx", 173U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "DnsQueryConfigDword", 174U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::DecompOracleVerified, 8, false },
-    ExportDescriptor{ "DnsQueryEx", 175U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "DnsQueryEx", 175U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "DnsQueryExA", 176U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 4, false },
     ExportDescriptor{ "DnsQueryExUTF8", 177U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 4, false },
     ExportDescriptor{ "DnsQueryExW", 178U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 4, false },
-    ExportDescriptor{ "DnsQueryRaw", 179U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "DnsQueryRawResultFree", 180U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "DnsQuery_A", 181U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "DnsQuery_UTF8", 182U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "DnsQuery_W", 183U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "DnsQueryRaw", 179U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "DnsQueryRawResultFree", 180U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "DnsQuery_A", 181U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "DnsQuery_UTF8", 182U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "DnsQuery_W", 183U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "DnsRecordBuild_UTF8", 184U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::RetiredStubOracleVerified, 28, false },
     ExportDescriptor{ "DnsRecordBuild_W", 185U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "DnsRecordCompare", 186U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "DnsRecordCopyEx", 187U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "DnsRecordListFree", 188U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "DnsRecordCompare", 186U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "DnsRecordCopyEx", 187U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "DnsRecordListFree", 188U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "DnsRecordListUnmapV4MappedAAAAInPlace", 189U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::DecompOracleVerified, 4, false },
-    ExportDescriptor{ "DnsRecordSetCompare", 190U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "DnsRecordSetCopyEx", 191U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "DnsRecordSetCompare", 190U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "DnsRecordSetCopyEx", 191U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "DnsRecordSetDetach", 192U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "DnsRecordStringForType", 193U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "DnsRecordStringForWritableType", 194U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 4, false },
@@ -221,23 +221,23 @@ inline constexpr std::array<ExportDescriptor, 353U> kExports{{
     ExportDescriptor{ "DnsReleaseContextHandle", 197U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "DnsRemoveNrptRule", 198U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "DnsRemoveRegistrations", 199U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::DecompOracleVerified, 0, false },
-    ExportDescriptor{ "DnsReplaceRecordSetA", 200U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "DnsReplaceRecordSetUTF8", 201U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "DnsReplaceRecordSetW", 202U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "DnsReplaceRecordSetA", 200U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "DnsReplaceRecordSetUTF8", 201U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "DnsReplaceRecordSetW", 202U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "DnsResetQueryRetryTimeouts", 203U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::RetiredStubOracleVerified, 16, false },
     ExportDescriptor{ "DnsResolverOp", 204U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "DnsResolverQueryHvsi", 205U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::CrossDllOracleVerified, 32, false },
     ExportDescriptor{ "DnsScreenLocalAddrsForRegistration", 206U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::RetiredStubOracleVerified, 12, false },
-    ExportDescriptor{ "DnsServiceBrowse", 207U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "DnsServiceBrowseCancel", 208U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "DnsServiceConstructInstance", 209U, ExportKind::Function, DocStatus::Undocumented, 26100U, 10, true, "", "General", AbiSource::SdkOracleVerified, 40, false },
-    ExportDescriptor{ "DnsServiceCopyInstance", 210U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "DnsServiceDeRegister", 211U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "DnsServiceFreeInstance", 212U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "DnsServiceRegister", 213U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "DnsServiceRegisterCancel", 214U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "DnsServiceResolve", 215U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "DnsServiceResolveCancel", 216U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "DnsServiceBrowse", 207U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "DnsServiceBrowseCancel", 208U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "DnsServiceConstructInstance", 209U, ExportKind::Function, DocStatus::Documented, 26100U, 10, true, "", "General", AbiSource::SdkOracleVerified, 40, false },
+    ExportDescriptor{ "DnsServiceCopyInstance", 210U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "DnsServiceDeRegister", 211U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "DnsServiceFreeInstance", 212U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "DnsServiceRegister", 213U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "DnsServiceRegisterCancel", 214U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "DnsServiceResolve", 215U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "DnsServiceResolveCancel", 216U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "DnsSetApplicationSettings", 217U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "DnsSetConfigDword", 218U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "DnsSetConfigValue", 219U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
@@ -249,9 +249,9 @@ inline constexpr std::array<ExportDescriptor, 353U> kExports{{
     ExportDescriptor{ "DnsSetWellKnownServerProperty", 225U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "DnsSetZtSettings", 226U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::ManualOracleVerified, 12, false },
     ExportDescriptor{ "DnsSplitDotHost", 227U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::RetiredStubOracleVerified, 12, false },
-    ExportDescriptor{ "DnsStartMulticastQuery", 228U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "DnsStatusString", 229U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::DecompOracleVerified, 4, false },
-    ExportDescriptor{ "DnsStopMulticastQuery", 230U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "DnsStartMulticastQuery", 228U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "DnsStatusString", 229U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::DecompOracleVerified, 0, false },
+    ExportDescriptor{ "DnsStopMulticastQuery", 230U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "DnsStringCopyAllocateEx", 231U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::RetiredStubOracleVerified, 16, false },
     ExportDescriptor{ "DnsStringToAddress", 232U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
     ExportDescriptor{ "DnsTraceServerConfig", 233U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
@@ -273,8 +273,8 @@ inline constexpr std::array<ExportDescriptor, 353U> kExports{{
     ExportDescriptor{ "DnsValidateServer_A", 249U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "DnsValidateServer_W", 250U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "DnsValidateUtf8Byte", 251U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::RetiredStubOracleVerified, 8, false },
-    ExportDescriptor{ "DnsWriteQuestionToBuffer_UTF8", 252U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "DnsWriteQuestionToBuffer_W", 253U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "DnsWriteQuestionToBuffer_UTF8", 252U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "DnsWriteQuestionToBuffer_W", 253U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "DnsWriteReverseNameStringForIpAddress", 254U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::RetiredStubOracleVerified, 8, false },
     ExportDescriptor{ "DnsWriteReverseNameStringForIpAddressW", 255U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "DnsZtHelperGetSettings", 256U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::ManualOracleVerified, 24, false },
@@ -1554,13 +1554,13 @@ using TFnDnsDowncaseDnsNameLabel = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unu
     return (*fn)(unused1, unused2, unused3, unused4);
 }
 /// @brief Dynamic wrapper for `DnsExtractRecordsFromMessage_UTF8` (ord=83 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnDnsExtractRecordsFromMessage_UTF8 = std::int32_t(CBNT_WINAPI*)(void* pDnsBuffer, std::uint16_t wMessageLength, void* ppRecord);
+using TFnDnsExtractRecordsFromMessage_UTF8 = std::int32_t(CBNT_WINAPI*)(void* pDnsBuffer, std::uint16_t wMessageLength, void** ppRecord);
 [[nodiscard]] inline std::expected<TFnDnsExtractRecordsFromMessage_UTF8, LoadError> ResolveDnsExtractRecordsFromMessage_UTF8() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsExtractRecordsFromMessage_UTF8>(s_cache, ModuleName, "DnsExtractRecordsFromMessage_UTF8");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsExtractRecordsFromMessage_UTF8(void* pDnsBuffer, std::uint16_t wMessageLength, void* ppRecord) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsExtractRecordsFromMessage_UTF8(void* pDnsBuffer, std::uint16_t wMessageLength, void** ppRecord) noexcept
 {
     const auto fn = ResolveDnsExtractRecordsFromMessage_UTF8();
     if (!fn)
@@ -1570,13 +1570,13 @@ using TFnDnsExtractRecordsFromMessage_UTF8 = std::int32_t(CBNT_WINAPI*)(void* pD
     return (*fn)(pDnsBuffer, wMessageLength, ppRecord);
 }
 /// @brief Dynamic wrapper for `DnsExtractRecordsFromMessage_W` (ord=84 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnDnsExtractRecordsFromMessage_W = std::int32_t(CBNT_WINAPI*)(void* pDnsBuffer, std::uint16_t wMessageLength, void* ppRecord);
+using TFnDnsExtractRecordsFromMessage_W = std::int32_t(CBNT_WINAPI*)(void* pDnsBuffer, std::uint16_t wMessageLength, void** ppRecord);
 [[nodiscard]] inline std::expected<TFnDnsExtractRecordsFromMessage_W, LoadError> ResolveDnsExtractRecordsFromMessage_W() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsExtractRecordsFromMessage_W>(s_cache, ModuleName, "DnsExtractRecordsFromMessage_W");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsExtractRecordsFromMessage_W(void* pDnsBuffer, std::uint16_t wMessageLength, void* ppRecord) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsExtractRecordsFromMessage_W(void* pDnsBuffer, std::uint16_t wMessageLength, void** ppRecord) noexcept
 {
     const auto fn = ResolveDnsExtractRecordsFromMessage_W();
     if (!fn)
@@ -2147,20 +2147,20 @@ using TFnDnsGetDnsServerList = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1
     return (*fn)(unused1);
 }
 /// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=119 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=0B)
-using TFnDnsGetDomainName = std::int32_t(__fastcall*)(std::uintptr_t unused1);
+using TFnDnsGetDomainName = char*(__fastcall*)(const char* domainName);
 [[nodiscard]] inline std::expected<TFnDnsGetDomainName, LoadError> ResolveDnsGetDomainName() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsGetDomainName>(s_cache, ModuleName, "DnsGetDomainName");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsGetDomainName(std::uintptr_t unused1) noexcept
+[[nodiscard]] inline std::expected<char*, LoadError> InvokeDnsGetDomainName(const char* domainName) noexcept
 {
     const auto fn = ResolveDnsGetDomainName();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1);
+    return (*fn)(domainName);
 }
 /// @brief SysWOW64 [ebp+8..+17h] by-value GUID + [ebp+18h] settings (20B stdcall). (ord=120 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=20B)
 using TFnDnsGetInterfaceSettings = std::uint32_t(CBNT_WINAPI*)(GUID interfaceGuid, void* settings);
@@ -3155,13 +3155,13 @@ using TFnDnsQueryRawResultFree = void(CBNT_WINAPI*)(void* queryResults);
     return {};
 }
 /// @brief Dynamic wrapper for `DnsQuery_A` (ord=181 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnDnsQuery_A = std::int32_t(CBNT_WINAPI*)(const char* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void* ppQueryResults, void** pReserved);
+using TFnDnsQuery_A = std::int32_t(CBNT_WINAPI*)(const char* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void** ppQueryResults, void** pReserved);
 [[nodiscard]] inline std::expected<TFnDnsQuery_A, LoadError> ResolveDnsQuery_A() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsQuery_A>(s_cache, ModuleName, "DnsQuery_A");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsQuery_A(const char* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void* ppQueryResults, void** pReserved) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsQuery_A(const char* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void** ppQueryResults, void** pReserved) noexcept
 {
     const auto fn = ResolveDnsQuery_A();
     if (!fn)
@@ -3171,13 +3171,13 @@ using TFnDnsQuery_A = std::int32_t(CBNT_WINAPI*)(const char* pszName, std::uint1
     return (*fn)(pszName, wType, options, pExtra, ppQueryResults, pReserved);
 }
 /// @brief Dynamic wrapper for `DnsQuery_UTF8` (ord=182 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnDnsQuery_UTF8 = std::int32_t(CBNT_WINAPI*)(const char* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void* ppQueryResults, void** pReserved);
+using TFnDnsQuery_UTF8 = std::int32_t(CBNT_WINAPI*)(const char* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void** ppQueryResults, void** pReserved);
 [[nodiscard]] inline std::expected<TFnDnsQuery_UTF8, LoadError> ResolveDnsQuery_UTF8() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsQuery_UTF8>(s_cache, ModuleName, "DnsQuery_UTF8");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsQuery_UTF8(const char* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void* ppQueryResults, void** pReserved) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsQuery_UTF8(const char* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void** ppQueryResults, void** pReserved) noexcept
 {
     const auto fn = ResolveDnsQuery_UTF8();
     if (!fn)
@@ -3187,13 +3187,13 @@ using TFnDnsQuery_UTF8 = std::int32_t(CBNT_WINAPI*)(const char* pszName, std::ui
     return (*fn)(pszName, wType, options, pExtra, ppQueryResults, pReserved);
 }
 /// @brief Dynamic wrapper for `DnsQuery_W` (ord=183 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnDnsQuery_W = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void* ppQueryResults, void** pReserved);
+using TFnDnsQuery_W = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void** ppQueryResults, void** pReserved);
 [[nodiscard]] inline std::expected<TFnDnsQuery_W, LoadError> ResolveDnsQuery_W() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsQuery_W>(s_cache, ModuleName, "DnsQuery_W");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsQuery_W(const wchar_t* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void* ppQueryResults, void** pReserved) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsQuery_W(const wchar_t* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void** ppQueryResults, void** pReserved) noexcept
 {
     const auto fn = ResolveDnsQuery_W();
     if (!fn)
@@ -3300,13 +3300,13 @@ using TFnDnsRecordListUnmapV4MappedAAAAInPlace = std::uintptr_t(CBNT_WINAPI*)(st
     return (*fn)(contextValue);
 }
 /// @brief Dynamic wrapper for `DnsRecordSetCompare` (ord=190 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnDnsRecordSetCompare = std::int32_t(CBNT_WINAPI*)(void* pRR1, void* pRR2, void* ppDiff1, void* ppDiff2);
+using TFnDnsRecordSetCompare = std::int32_t(CBNT_WINAPI*)(void* pRR1, void* pRR2, void** ppDiff1, void** ppDiff2);
 [[nodiscard]] inline std::expected<TFnDnsRecordSetCompare, LoadError> ResolveDnsRecordSetCompare() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsRecordSetCompare>(s_cache, ModuleName, "DnsRecordSetCompare");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsRecordSetCompare(void* pRR1, void* pRR2, void* ppDiff1, void* ppDiff2) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsRecordSetCompare(void* pRR1, void* pRR2, void** ppDiff1, void** ppDiff2) noexcept
 {
     const auto fn = ResolveDnsRecordSetCompare();
     if (!fn)
@@ -3925,7 +3925,7 @@ using TFnDnsStartMulticastQuery = std::int32_t(CBNT_WINAPI*)(void* pQueryRequest
     }
     return (*fn)(pQueryRequest, pHandle);
 }
-/// @brief Dynamic wrapper for `DnsStatusString` (ord=229 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B).
+/// @brief Dynamic wrapper for `DnsStatusString` (ord=229 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=0B).
 using TFnDnsStatusString = std::uintptr_t(__fastcall*)(std::int32_t value);
 [[nodiscard]] inline std::expected<TFnDnsStatusString, LoadError> ResolveDnsStatusString() noexcept
 {
@@ -4814,36 +4814,36 @@ using TFnDns_PingAdapterServers = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unus
     return (*fn)(unused1);
 }
 /// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=284 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=20B)
-using TFnDns_ReadPacketName = std::int32_t(__fastcall*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7);
+using TFnDns_ReadPacketName = std::uint8_t*(__fastcall*)(char* nameBuffer, std::uint16_t* nameLength, std::uint16_t* countName, std::uint16_t* countOffset, const std::uint8_t* packetName, const std::uint8_t* messageHead, const std::uint8_t* messageEnd);
 [[nodiscard]] inline std::expected<TFnDns_ReadPacketName, LoadError> ResolveDns_ReadPacketName() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDns_ReadPacketName>(s_cache, ModuleName, "Dns_ReadPacketName");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDns_ReadPacketName(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7) noexcept
+[[nodiscard]] inline std::expected<std::uint8_t*, LoadError> InvokeDns_ReadPacketName(char* nameBuffer, std::uint16_t* nameLength, std::uint16_t* countName, std::uint16_t* countOffset, const std::uint8_t* packetName, const std::uint8_t* messageHead, const std::uint8_t* messageEnd) noexcept
 {
     const auto fn = ResolveDns_ReadPacketName();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1, unused2, unused3, unused4, unused5, unused6, unused7);
+    return (*fn)(nameBuffer, nameLength, countName, countOffset, packetName, messageHead, messageEnd);
 }
 /// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=285 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=20B)
-using TFnDns_ReadPacketNameAllocate = std::int32_t(__fastcall*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7);
+using TFnDns_ReadPacketNameAllocate = std::uint8_t*(__fastcall*)(char** outName, std::uint16_t* nameLength, std::uint16_t* countName, std::uint16_t* countOffset, const std::uint8_t* packetName, const std::uint8_t* messageHead, const std::uint8_t* messageEnd);
 [[nodiscard]] inline std::expected<TFnDns_ReadPacketNameAllocate, LoadError> ResolveDns_ReadPacketNameAllocate() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDns_ReadPacketNameAllocate>(s_cache, ModuleName, "Dns_ReadPacketNameAllocate");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDns_ReadPacketNameAllocate(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7) noexcept
+[[nodiscard]] inline std::expected<std::uint8_t*, LoadError> InvokeDns_ReadPacketNameAllocate(char** outName, std::uint16_t* nameLength, std::uint16_t* countName, std::uint16_t* countOffset, const std::uint8_t* packetName, const std::uint8_t* messageHead, const std::uint8_t* messageEnd) noexcept
 {
     const auto fn = ResolveDns_ReadPacketNameAllocate();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1, unused2, unused3, unused4, unused5, unused6, unused7);
+    return (*fn)(outName, nameLength, countName, countOffset, packetName, messageHead, messageEnd);
 }
 /// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=286 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
 using TFnDns_ReadRecordStructureFromPacket = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
@@ -5302,7 +5302,7 @@ using TFnNetInfo_BuildEx = std::int32_t(CBNT_WINAPI*)(std::uint32_t flags, std::
     return (*fn)(flags, outValue, context);
 }
 /// @brief Dynamic wrapper for `NetInfo_Clean` (ord=314 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B).
-using TFnNetInfo_Clean =void(CBNT_WINAPI*)(void** outPointer, std::int32_t value);
+using TFnNetInfo_Clean = void(CBNT_WINAPI*)(void** outPointer, std::int32_t value);
 [[nodiscard]] inline std::expected<TFnNetInfo_Clean, LoadError> ResolveNetInfo_Clean() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
@@ -5480,7 +5480,7 @@ using TFnNetInfo_IsTcpipConfigChange = std::uintptr_t(CBNT_WINAPI*)(std::uintptr
     return (*fn)(contextValue);
 }
 /// @brief Dynamic wrapper for `NetInfo_ResetServerPriorities` (ord=325 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B).
-using TFnNetInfo_ResetServerPriorities =void(CBNT_WINAPI*)(void** outPointer, std::int32_t value);
+using TFnNetInfo_ResetServerPriorities = void(CBNT_WINAPI*)(void** outPointer, std::int32_t value);
 [[nodiscard]] inline std::expected<TFnNetInfo_ResetServerPriorities, LoadError> ResolveNetInfo_ResetServerPriorities() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };

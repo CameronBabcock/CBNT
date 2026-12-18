@@ -4,7 +4,7 @@
 /// @file WinHttpExports.h
 /// @brief Complete Build 10.0.26340.10032 C++23 export catalog & oracle-verified dynamic resolvers for winhttp.dll.
 /// @note Windows HTTP Services (WinHTTP) client API.
-///       Total exports: 92 | Typed wrappers: 92/92 (100.0%: 92 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 91 | Data: 0 | Untyped: 0 | Forwarded: 0 | Undocumented: 92 | Added in 26340: 1.
+///       Total exports: 92 | Typed wrappers: 92/92 (100.0%: 92 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 91 | Data: 0 | Untyped: 0 | Forwarded: 0 | Undocumented: 31 | Added in 26340: 1.
 
 #include "LayerCommon.h"
 
@@ -29,23 +29,23 @@ inline constexpr std::size_t kDataExportCount = 0U;
 inline constexpr std::size_t kRetiredForwarderCount = 0U;
 inline constexpr std::size_t kUntypedExportCount = 0U;
 inline constexpr std::size_t kForwardedCount = 0U;
-inline constexpr std::size_t kUndocumentedCount = 92U;
+inline constexpr std::size_t kUndocumentedCount = 31U;
 inline constexpr std::size_t kAddedIn26340Count = 1U;
 
 inline constexpr std::array<ExportDescriptor, 92U> kExports{{
     ExportDescriptor{ "DllCanUnloadNow", 1U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::CrossDllOracleVerified, 0, false },
-    ExportDescriptor{ "DllGetClassObject", 2U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "DllGetClassObject", 2U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "Private1", 3U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::ManualOracleVerified, 20, false },
     ExportDescriptor{ "SvchostPushServiceGlobals", 4U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "WinHttpAddRequestHeaders", 5U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "WinHttpAddRequestHeadersEx", 6U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "WinHttpAddRequestHeaders", 5U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "WinHttpAddRequestHeadersEx", 6U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
     ExportDescriptor{ "WinHttpAutoProxySvcMain", 7U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::ManualOracleVerified, 8, false },
-    ExportDescriptor{ "WinHttpCheckPlatform", 8U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "WinHttpCloseHandle", 9U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "WinHttpConnect", 10U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "WinHttpConnectionDeletePolicyEntries", 11U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "WinHttpConnectionDeletePolicyEntriesByAppSid", 12U, ExportKind::Function, DocStatus::Undocumented, 26340U, 3, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
-    ExportDescriptor{ "WinHttpConnectionDeleteProxyInfo", 13U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "WinHttpCheckPlatform", 8U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "WinHttpCloseHandle", 9U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "WinHttpConnect", 10U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "WinHttpConnectionDeletePolicyEntries", 11U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "WinHttpConnectionDeletePolicyEntriesByAppSid", 12U, ExportKind::Function, DocStatus::Documented, 26340U, 3, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
+    ExportDescriptor{ "WinHttpConnectionDeleteProxyInfo", 13U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "WinHttpConnectionFreeNameList", 14U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "WinHttpConnectionFreeProxyInfo", 15U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "WinHttpConnectionFreeProxyList", 16U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
@@ -55,76 +55,76 @@ inline constexpr std::array<ExportDescriptor, 92U> kExports{{
     ExportDescriptor{ "WinHttpConnectionOnlyConvert", 20U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "WinHttpConnectionOnlyReceive", 21U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::ManualOracleVerified, 24, false },
     ExportDescriptor{ "WinHttpConnectionOnlySend", 22U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::ManualOracleVerified, 20, false },
-    ExportDescriptor{ "WinHttpConnectionSetPolicyEntries", 23U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "WinHttpConnectionSetProxyInfo", 24U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "WinHttpConnectionUpdateIfIndexTable", 25U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "WinHttpCrackUrl", 26U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "WinHttpConnectionSetPolicyEntries", 23U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "WinHttpConnectionSetProxyInfo", 24U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "WinHttpConnectionUpdateIfIndexTable", 25U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "WinHttpCrackUrl", 26U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "WinHttpCreateProxyList", 27U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::ManualOracleVerified, 20, false },
     ExportDescriptor{ "WinHttpCreateProxyManager", 28U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "WinHttpCreateProxyResolver", 29U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "WinHttpCreateProxyResolver", 29U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "WinHttpCreateProxyResult", 30U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::ManualOracleVerified, 24, false },
     ExportDescriptor{ "WinHttpCreateUiCompatibleProxyString", 31U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "WinHttpCreateUrl", 32U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "WinHttpDetectAutoProxyConfigUrl", 33U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "WinHttpFreeProxyResult", 34U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "WinHttpFreeProxyResultEx", 35U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "WinHttpFreeProxySettings", 36U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "WinHttpFreeProxySettingsEx", 37U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "WinHttpFreeQueryConnectionGroupResult", 38U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "WinHttpGetDefaultProxyConfiguration", 39U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "WinHttpGetIEProxyConfigForCurrentUser", 40U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "WinHttpGetProxyForUrl", 41U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "WinHttpGetProxyForUrlEx", 42U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "WinHttpGetProxyForUrlEx2", 43U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "WinHttpCreateUrl", 32U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "WinHttpDetectAutoProxyConfigUrl", 33U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "WinHttpFreeProxyResult", 34U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "WinHttpFreeProxyResultEx", 35U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "WinHttpFreeProxySettings", 36U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "WinHttpFreeProxySettingsEx", 37U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "WinHttpFreeQueryConnectionGroupResult", 38U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "WinHttpGetDefaultProxyConfiguration", 39U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "WinHttpGetIEProxyConfigForCurrentUser", 40U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "WinHttpGetProxyForUrl", 41U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "WinHttpGetProxyForUrlEx", 42U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "WinHttpGetProxyForUrlEx2", 43U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "WinHttpGetProxyForUrlHvsi", 44U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "General", AbiSource::CrossDllOracleVerified, 36, false },
-    ExportDescriptor{ "WinHttpGetProxyResult", 45U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "WinHttpGetProxyResultEx", 46U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "WinHttpGetProxySettingsEx", 47U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "WinHttpGetProxySettingsResultEx", 48U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "WinHttpGetProxySettingsVersion", 49U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "WinHttpGetProxyResult", 45U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "WinHttpGetProxyResultEx", 46U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "WinHttpGetProxySettingsEx", 47U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "WinHttpGetProxySettingsResultEx", 48U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "WinHttpGetProxySettingsVersion", 49U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "WinHttpGetTunnelSocket", 50U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "WinHttpOpen", 51U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "WinHttpOpenRequest", 52U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "WinHttpOpen", 51U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "WinHttpOpenRequest", 52U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
     ExportDescriptor{ "WinHttpPacJsWorkerMain", 53U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "WinHttpProbeConnectivity", 54U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "WinHttpProtocolCompleteUpgrade", 55U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "WinHttpProtocolReceive", 56U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "WinHttpProtocolSend", 57U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "WinHttpQueryAuthSchemes", 58U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "WinHttpQueryConnectionGroup", 59U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "WinHttpProtocolCompleteUpgrade", 55U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "WinHttpProtocolReceive", 56U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "WinHttpProtocolSend", 57U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "WinHttpQueryAuthSchemes", 58U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "WinHttpQueryConnectionGroup", 59U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "WinHttpQueryDataAvailable", 60U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "WinHttpQueryHeaders", 61U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "WinHttpQueryHeadersEx", 62U, ExportKind::Function, DocStatus::Undocumented, 26100U, 10, true, "", "General", AbiSource::ManualOracleVerified, 44, false },
+    ExportDescriptor{ "WinHttpQueryHeadersEx", 62U, ExportKind::Function, DocStatus::Documented, 26100U, 10, true, "", "General", AbiSource::ManualOracleVerified, 44, false },
     ExportDescriptor{ "WinHttpQueryOption", 63U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "WinHttpReadData", 64U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "WinHttpReadDataEx", 65U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
-    ExportDescriptor{ "WinHttpReadProxySettings", 66U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "WinHttpReadProxySettings", 66U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
     ExportDescriptor{ "WinHttpReadProxySettingsHvsi", 67U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::CrossDllOracleVerified, 32, false },
-    ExportDescriptor{ "WinHttpReceiveResponse", 68U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "WinHttpReceiveResponse", 68U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "WinHttpRefreshProxySettings", 69U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "WinHttpRegisterProxyChangeNotification", 70U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "WinHttpResetAutoProxy", 71U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "WinHttpRegisterProxyChangeNotification", 70U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "WinHttpResetAutoProxy", 71U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "WinHttpResolverGetProxyForUrl", 72U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
     ExportDescriptor{ "WinHttpSaveProxyCredentials", 73U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "WinHttpSendRequest", 74U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "WinHttpSetCredentials", 75U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "WinHttpSetDefaultProxyConfiguration", 76U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "WinHttpSetOption", 77U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "WinHttpSetProxySettingsPerUser", 78U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "WinHttpSendRequest", 74U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "WinHttpSetCredentials", 75U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "WinHttpSetDefaultProxyConfiguration", 76U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "WinHttpSetOption", 77U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "WinHttpSetProxySettingsPerUser", 78U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "WinHttpSetSecureLegacyServersAppCompat", 79U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::CrossDllOracleVerified, 0, false },
-    ExportDescriptor{ "WinHttpSetStatusCallback", 80U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "WinHttpSetTimeouts", 81U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "WinHttpTimeFromSystemTime", 82U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "WinHttpTimeToSystemTime", 83U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "WinHttpUnregisterProxyChangeNotification", 84U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "WinHttpWebSocketClose", 85U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "WinHttpWebSocketCompleteUpgrade", 86U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "WinHttpWebSocketQueryCloseStatus", 87U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "WinHttpWebSocketReceive", 88U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "WinHttpWebSocketSend", 89U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "WinHttpWebSocketShutdown", 90U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "WinHttpWriteData", 91U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "WinHttpWriteProxySettings", 92U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "WinHttpSetStatusCallback", 80U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "WinHttpSetTimeouts", 81U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "WinHttpTimeFromSystemTime", 82U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "WinHttpTimeToSystemTime", 83U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "WinHttpUnregisterProxyChangeNotification", 84U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
+    ExportDescriptor{ "WinHttpWebSocketClose", 85U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "WinHttpWebSocketCompleteUpgrade", 86U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "WinHttpWebSocketQueryCloseStatus", 87U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "WinHttpWebSocketReceive", 88U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "WinHttpWebSocketSend", 89U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "WinHttpWebSocketShutdown", 90U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "WinHttpWriteData", 91U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "WinHttpWriteProxySettings", 92U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
 }};
 
 /// @brief Dynamic wrapper for `DllCanUnloadNow` (ord=1 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=0B).
@@ -581,13 +581,13 @@ using TFnWinHttpCreateProxyManager = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t 
     return (*fn)(contextValue, contextValue2, context, outPointer);
 }
 /// @brief Dynamic wrapper for `WinHttpCreateProxyResolver` (ord=29 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnWinHttpCreateProxyResolver = std::uint32_t(CBNT_WINAPI*)(void* hSession, void* phResolver);
+using TFnWinHttpCreateProxyResolver = std::uint32_t(CBNT_WINAPI*)(void* hSession, void** phResolver);
 [[nodiscard]] inline std::expected<TFnWinHttpCreateProxyResolver, LoadError> ResolveWinHttpCreateProxyResolver() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWinHttpCreateProxyResolver>(s_cache, ModuleName, "WinHttpCreateProxyResolver");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeWinHttpCreateProxyResolver(void* hSession, void* phResolver) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeWinHttpCreateProxyResolver(void* hSession, void** phResolver) noexcept
 {
     const auto fn = ResolveWinHttpCreateProxyResolver();
     if (!fn)
@@ -645,13 +645,13 @@ using TFnWinHttpCreateUrl = std::int32_t(CBNT_WINAPI*)(void* urlComponents, std:
     return (*fn)(urlComponents, dwFlags, pwszUrl, pdwUrlLength);
 }
 /// @brief Dynamic wrapper for `WinHttpDetectAutoProxyConfigUrl` (ord=33 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnWinHttpDetectAutoProxyConfigUrl = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwAutoDetectFlags, void* ppwstrAutoConfigUrl);
+using TFnWinHttpDetectAutoProxyConfigUrl = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwAutoDetectFlags, wchar_t** ppwstrAutoConfigUrl);
 [[nodiscard]] inline std::expected<TFnWinHttpDetectAutoProxyConfigUrl, LoadError> ResolveWinHttpDetectAutoProxyConfigUrl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWinHttpDetectAutoProxyConfigUrl>(s_cache, ModuleName, "WinHttpDetectAutoProxyConfigUrl");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWinHttpDetectAutoProxyConfigUrl(std::uint32_t dwAutoDetectFlags, void* ppwstrAutoConfigUrl) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWinHttpDetectAutoProxyConfigUrl(std::uint32_t dwAutoDetectFlags, wchar_t** ppwstrAutoConfigUrl) noexcept
 {
     const auto fn = ResolveWinHttpDetectAutoProxyConfigUrl();
     if (!fn)
@@ -953,13 +953,13 @@ using TFnWinHttpOpen = void*(CBNT_WINAPI*)(const wchar_t* pszAgentW, std::uint32
     return (*fn)(pszAgentW, dwAccessType, pszProxyW, pszProxyBypassW, dwFlags);
 }
 /// @brief Dynamic wrapper for `WinHttpOpenRequest` (ord=52 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnWinHttpOpenRequest = void*(CBNT_WINAPI*)(void* hConnect, const wchar_t* pwszVerb, const wchar_t* pwszObjectName, const wchar_t* pwszVersion, const wchar_t* pwszReferrer, void* ppwszAcceptTypes, std::uint32_t dwFlags);
+using TFnWinHttpOpenRequest = void*(CBNT_WINAPI*)(void* hConnect, const wchar_t* pwszVerb, const wchar_t* pwszObjectName, const wchar_t* pwszVersion, const wchar_t* pwszReferrer, const wchar_t** ppwszAcceptTypes, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnWinHttpOpenRequest, LoadError> ResolveWinHttpOpenRequest() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWinHttpOpenRequest>(s_cache, ModuleName, "WinHttpOpenRequest");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> InvokeWinHttpOpenRequest(void* hConnect, const wchar_t* pwszVerb, const wchar_t* pwszObjectName, const wchar_t* pwszVersion, const wchar_t* pwszReferrer, void* ppwszAcceptTypes, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> InvokeWinHttpOpenRequest(void* hConnect, const wchar_t* pwszVerb, const wchar_t* pwszObjectName, const wchar_t* pwszVersion, const wchar_t* pwszReferrer, const wchar_t** ppwszAcceptTypes, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveWinHttpOpenRequest();
     if (!fn)
@@ -1065,13 +1065,13 @@ using TFnWinHttpQueryAuthSchemes = std::int32_t(CBNT_WINAPI*)(void* hRequest, st
     return (*fn)(hRequest, supportedSchemes, firstScheme, pdwAuthTarget);
 }
 /// @brief Dynamic wrapper for `WinHttpQueryConnectionGroup` (ord=59 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnWinHttpQueryConnectionGroup = std::uint32_t(CBNT_WINAPI*)(void* hInternet, const GUID* pGuidConnection, std::uint64_t ullFlags, void* ppResult);
+using TFnWinHttpQueryConnectionGroup = std::uint32_t(CBNT_WINAPI*)(void* hInternet, const GUID* pGuidConnection, std::uint64_t ullFlags, void** ppResult);
 [[nodiscard]] inline std::expected<TFnWinHttpQueryConnectionGroup, LoadError> ResolveWinHttpQueryConnectionGroup() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWinHttpQueryConnectionGroup>(s_cache, ModuleName, "WinHttpQueryConnectionGroup");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeWinHttpQueryConnectionGroup(void* hInternet, const GUID* pGuidConnection, std::uint64_t ullFlags, void* ppResult) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeWinHttpQueryConnectionGroup(void* hInternet, const GUID* pGuidConnection, std::uint64_t ullFlags, void** ppResult) noexcept
 {
     const auto fn = ResolveWinHttpQueryConnectionGroup();
     if (!fn)
@@ -1241,13 +1241,13 @@ using TFnWinHttpRefreshProxySettings = std::uint32_t(CBNT_WINAPI*)(void* objectC
     return (*fn)(objectContext, flags, context, context2);
 }
 /// @brief Dynamic wrapper for `WinHttpRegisterProxyChangeNotification` (ord=70 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnWinHttpRegisterProxyChangeNotification = std::uint32_t(CBNT_WINAPI*)(std::uint64_t ullFlags, void* pfnCallback, void* pvContext, void* hRegistration);
+using TFnWinHttpRegisterProxyChangeNotification = std::uint32_t(CBNT_WINAPI*)(std::uint64_t ullFlags, void* pfnCallback, void* pvContext, void** hRegistration);
 [[nodiscard]] inline std::expected<TFnWinHttpRegisterProxyChangeNotification, LoadError> ResolveWinHttpRegisterProxyChangeNotification() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWinHttpRegisterProxyChangeNotification>(s_cache, ModuleName, "WinHttpRegisterProxyChangeNotification");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeWinHttpRegisterProxyChangeNotification(std::uint64_t ullFlags, void* pfnCallback, void* pvContext, void* hRegistration) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeWinHttpRegisterProxyChangeNotification(std::uint64_t ullFlags, void* pfnCallback, void* pvContext, void** hRegistration) noexcept
 {
     const auto fn = ResolveWinHttpRegisterProxyChangeNotification();
     if (!fn)

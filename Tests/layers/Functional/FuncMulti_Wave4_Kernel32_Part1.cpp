@@ -328,7 +328,8 @@ public:
     {
         if (Valid())
         {
-            static_cast<void>(K32::InvokeReleaseActCtx(m_h));
+            CbNt::Testing::ChildOutcomeTracker acV;
+            acV.VerifyVoid(K32::InvokeReleaseActCtx(m_h), "ReleaseActCtx[raii]");
         }
     }
 
@@ -967,8 +968,10 @@ DWORD WINAPI W4SimpleThreadProc(LPVOID param) noexcept
 DWORD WINAPI W4ExitThreadWorkerProc(LPVOID param) noexcept
 {
     const std::uint32_t code = static_cast<std::uint32_t>(PtrBits(param));
+    CbNt::Testing::ChildOutcomeTracker exV;
     const auto r = K32::InvokeExitThread(code);
-    return r.has_value() ? static_cast<DWORD>(*r) : 0xDEADU;
+    exV.VerifyVoid(r, "ExitThread");
+    return r.has_value() ? 0xBAD0U : 0xDEADU;
 }
 
 struct FreeLibExitCtx
@@ -986,7 +989,8 @@ DWORD WINAPI W4FreeLibExitThreadProc(LPVOID param) noexcept
     }
     const HMODULE m = c->mod;
     const std::uint32_t code = c->exitCode;
-    static_cast<void>(K32::InvokeFreeLibraryAndExitThread(m, code));
+    CbNt::Testing::ChildOutcomeTracker flV;
+    flV.VerifyVoid(K32::InvokeFreeLibraryAndExitThread(m, code), "FreeLibraryAndExitThread");
     return 0xBAD2U;
 }
 
@@ -1217,7 +1221,7 @@ __declspec(noinline) std::expected<std::int32_t, LoadError> CallConstructSxsViaK
     void* slot19,
     void* slot20) noexcept
 {
-    return K32::InvokeBasepConstructSxsCreateProcessMessage(
+    const auto rSxs = K32::InvokeBasepConstructSxsCreateProcessMessage(
         ntPath,
         win32Path,
         nullptr,
@@ -1238,6 +1242,9 @@ __declspec(noinline) std::expected<std::int32_t, LoadError> CallConstructSxsViaK
         slot18,
         slot19,
         slot20);
+    CbNt::Testing::ChildOutcomeTracker sxsV;
+    sxsV.VerifyNtErr(rSxs, "BasepConstructSxsCreateProcessMessage[invalid_dir]");
+    return rSxs;
 }
 
 __declspec(noinline) std::expected<std::int32_t, LoadError> InvokeBasepConstructSxsPortable(
@@ -1665,16 +1672,25 @@ int ChildProcGlobalApis()
     {
         g_w4VehHits.store(0U, std::memory_order_relaxed);
         g_w4VchHits.store(0U, std::memory_order_relaxed);
-        v.VerifyVoid(K32::InvokeAddVectoredExceptionHandler(1U, std::bit_cast<void*>(&W4SafeVehHandler)),
-            "AddVectoredExceptionHandler[install]");
-        v.VerifyVoid(K32::InvokeAddVectoredContinueHandler(1U, std::bit_cast<void*>(&W4SafeVchHandler)),
-            "AddVectoredContinueHandler[install]");
+        const auto rVeh = K32::InvokeAddVectoredExceptionHandler(1U, std::bit_cast<void*>(&W4SafeVehHandler));
+        v.VerifyNonNull(rVeh, "AddVectoredExceptionHandler[install]");
+        const auto rVch = K32::InvokeAddVectoredContinueHandler(1U, std::bit_cast<void*>(&W4SafeVchHandler));
+        v.VerifyNonNull(rVch, "AddVectoredContinueHandler[install]");
 
         bool excResolved = false;
         std::uint32_t caughtCode = 0U;
         g_w4VehArmed.store(true, std::memory_order_release);
         const bool caught = TryRaiseCustomExceptionSeh(kW4CustomExcCode, 0xCAFEU, &excResolved, &caughtCode);
         g_w4VehArmed.store(false, std::memory_order_release);
+
+        if (rVch.has_value() && *rVch != nullptr)
+        {
+            v.VerifyCond(::RemoveVectoredContinueHandler(*rVch) != 0U, "RemoveVectoredContinueHandler[cleanup]");
+        }
+        if (rVeh.has_value() && *rVeh != nullptr)
+        {
+            v.VerifyCond(::RemoveVectoredExceptionHandler(*rVeh) != 0U, "RemoveVectoredExceptionHandler[cleanup]");
+        }
 
         v.VerifyCond(caught && excResolved && caughtCode == kW4CustomExcCode, "RaiseException[caught_custom]");
         v.VerifyCond(g_w4VehHits.load(std::memory_order_acquire) == 1U, "RaiseException[veh_observed_once]");
@@ -1753,13 +1769,12 @@ int ChildProcGlobalApis()
     {
         struct ScopedPkgVirtCtx final
         {
-            std::uintptr_t handle = 0U;
+            HANDLE handle = nullptr;
             ~ScopedPkgVirtCtx() noexcept
             {
-                if (handle != 0U)
+                if (handle != nullptr)
                 {
-                    static_cast<void>(K32::InvokeReleasePackageVirtualizationContext(
-                        static_cast<std::uint32_t>(handle)));
+                    static_cast<void>(K32::InvokeReleasePackageVirtualizationContext(handle));
                 }
             }
         };
@@ -1767,31 +1782,31 @@ int ChildProcGlobalApis()
         const auto rCurBefore = K32::InvokeGetCurrentPackageVirtualizationContext();
         if (rCurBefore.has_value())
         {
-            v.VerifyCond(*rCurBefore == 0U, "GetCurrentPackageVirtualizationContext[unpackaged_zero]");
-            if (*rCurBefore != 0U)
+            v.VerifyCond(*rCurBefore == nullptr, "GetCurrentPackageVirtualizationContext[unpackaged_zero]");
+            if (*rCurBefore != nullptr)
             {
                 static_cast<void>(K32::InvokeReleasePackageVirtualizationContext(*rCurBefore));
             }
 
             ScopedPkgVirtCtx ctxGuard{};
             const auto rCreate = K32::InvokeCreatePackageVirtualizationContext(nullptr, &ctxGuard.handle);
-            v.VerifyCond(rCreate.has_value() && *rCreate == 0 && ctxGuard.handle != 0U,
+            v.VerifyCond(rCreate.has_value() && *rCreate == 0 && ctxGuard.handle != nullptr,
                 "CreatePackageVirtualizationContext[unvirtualized_ok]");
 
-            if (rCreate.has_value() && *rCreate == 0 && ctxGuard.handle != 0U)
+            if (rCreate.has_value() && *rCreate == 0 && ctxGuard.handle != nullptr)
             {
                 std::uintptr_t pkgCookie = 0U;
                 const auto rAct = K32::InvokeActivatePackageVirtualizationContext(
-                    static_cast<std::uint32_t>(ctxGuard.handle), &pkgCookie);
+                    ctxGuard.handle, &pkgCookie);
                 v.VerifyCond(rAct.has_value() && *rAct == 0 && pkgCookie != 0U,
                     "ActivatePackageVirtualizationContext[valid_ctx_ok]");
 
                 if (rAct.has_value() && *rAct == 0 && pkgCookie != 0U)
                 {
                     const auto rCurActive = K32::InvokeGetCurrentPackageVirtualizationContext();
-                    v.VerifyCond(rCurActive.has_value() && *rCurActive != 0U,
+                    v.VerifyCond(rCurActive.has_value() && *rCurActive != nullptr,
                         "GetCurrentPackageVirtualizationContext[active_nonzero]");
-                    if (rCurActive.has_value() && *rCurActive != 0U)
+                    if (rCurActive.has_value() && *rCurActive != nullptr)
                     {
                         static_cast<void>(K32::InvokeReleasePackageVirtualizationContext(*rCurActive));
                     }
@@ -1800,9 +1815,9 @@ int ChildProcGlobalApis()
                     v.VerifyVoid(rDeact, "DeactivatePackageVirtualizationContext[valid_cookie_ok]");
 
                     const auto rCurAfter = K32::InvokeGetCurrentPackageVirtualizationContext();
-                    v.VerifyCond(rCurAfter.has_value() && *rCurAfter == 0U,
+                    v.VerifyCond(rCurAfter.has_value() && *rCurAfter == nullptr,
                         "GetCurrentPackageVirtualizationContext[restored_zero]");
-                    if (rCurAfter.has_value() && *rCurAfter != 0U)
+                    if (rCurAfter.has_value() && *rCurAfter != nullptr)
                     {
                         static_cast<void>(K32::InvokeReleasePackageVirtualizationContext(*rCurAfter));
                     }
@@ -2078,7 +2093,7 @@ int ChildBasepInternals()
         HANDLE hSxsEv = ::CreateEventW(nullptr, TRUE, FALSE, nullptr);
         if (hSxsEv != nullptr) { zeroUtil[10] = static_cast<std::uint64_t>(std::bit_cast<std::uintptr_t>(hSxsEv)); }
 #endif
-        v.VerifyStatusZeroOrNeg(K32::InvokeBasepReleaseSxsCreateProcessUtilityStruct(zeroUtil.data()),
+        v.VerifyNtOk(K32::InvokeBasepReleaseSxsCreateProcessUtilityStruct(zeroUtil.data()),
             "BasepReleaseSxsCreateProcessUtilityStruct[live_handle_close]");
 #if defined(_M_X64)
         if (hSxsEv != nullptr)
@@ -2124,7 +2139,7 @@ int ChildBasepInternals()
             if (rSxs.has_value() && *rSxs >= 0)
             {
                 void* const utilPtr = (sizeof(void*) == 8U) ? lowUtilPage.Get() : static_cast<void*>(outUtil.data());
-                v.VerifyStatusZeroOrNeg(K32::InvokeBasepReleaseSxsCreateProcessUtilityStruct(
+                v.VerifyNtOk(K32::InvokeBasepReleaseSxsCreateProcessUtilityStruct(
                     static_cast<std::uint64_t*>(utilPtr)), "BasepReleaseSxsCreateProcessUtilityStruct[cleanup]");
             }
         }
@@ -3832,7 +3847,7 @@ TEST(Func_Wave4_Kernel32_Part1, ThreadpoolTimerQueueApcAndWorkItemLifecycle)
         EXPECT_EQ(g_w4TpDisassocOk.load(std::memory_order_acquire), 1U);
         g_w4TpDisassocEvent.store(nullptr, std::memory_order_release);
 
-        ExpectVoidOk(K32::InvokeCloseThreadpoolCleanupGroupMembers(*rCg, 0U, 0U), "CloseThreadpoolCleanupGroupMembers");
+        ExpectVoidOk(K32::InvokeCloseThreadpoolCleanupGroupMembers(*rCg, FALSE, nullptr), "CloseThreadpoolCleanupGroupMembers");
         ExpectVoidOk(K32::InvokeCloseThreadpoolCleanupGroup(*rCg), "CloseThreadpoolCleanupGroup");
         ::DestroyThreadpoolEnvironment(&env);
         ExpectVoidOk(K32::InvokeCloseThreadpool(*rPool), "CloseThreadpool");
@@ -3881,7 +3896,7 @@ TEST(Func_Wave4_Kernel32_Part1, ThreadpoolTimerQueueApcAndWorkItemLifecycle)
 
         EXPECT_EQ(::WaitForSingleObject(timerEv.Get(), 5000U), WAIT_OBJECT_0);
         ExpectVoidOk(K32::InvokeSetThreadpoolTimer(*rTm, nullptr, 0U, 0U), "SetThreadpoolTimer[disarm]");
-        ExpectVoidOk(K32::InvokeWaitForThreadpoolTimerCallbacks(*rTm, 1U), "WaitForThreadpoolTimerCallbacks");
+        ExpectVoidOk(K32::InvokeWaitForThreadpoolTimerCallbacks(*rTm, TRUE), "WaitForThreadpoolTimerCallbacks");
         const auto rSetAfter = K32::InvokeIsThreadpoolTimerSet(*rTm);
         ASSERT_TRUE(rSetAfter.has_value());
         EXPECT_EQ(*rSetAfter & 0xFFU, 0U);
@@ -3902,7 +3917,7 @@ TEST(Func_Wave4_Kernel32_Part1, ThreadpoolTimerQueueApcAndWorkItemLifecycle)
         EXPECT_NE(::SetEvent(trigEv.Get()), 0);
         EXPECT_EQ(::WaitForSingleObject(doneEv.Get(), 5000U), WAIT_OBJECT_0);
         ExpectVoidOk(K32::InvokeSetThreadpoolWait(*rWait, nullptr, nullptr), "SetThreadpoolWait[disarm]");
-        ExpectVoidOk(K32::InvokeWaitForThreadpoolWaitCallbacks(*rWait, 1U), "WaitForThreadpoolWaitCallbacks");
+        ExpectVoidOk(K32::InvokeWaitForThreadpoolWaitCallbacks(*rWait, TRUE), "WaitForThreadpoolWaitCallbacks");
         ExpectVoidOk(K32::InvokeCloseThreadpoolWait(*rWait), "CloseThreadpoolWait");
     }
 
@@ -3920,7 +3935,7 @@ TEST(Func_Wave4_Kernel32_Part1, ThreadpoolTimerQueueApcAndWorkItemLifecycle)
         ASSERT_NE(*rTpIo, nullptr);
         ExpectVoidOk(K32::InvokeStartThreadpoolIo(*rTpIo), "StartThreadpoolIo");
         ExpectVoidOk(K32::InvokeCancelThreadpoolIo(*rTpIo), "CancelThreadpoolIo");
-        ExpectVoidOk(K32::InvokeWaitForThreadpoolIoCallbacks(*rTpIo, 1U), "WaitForThreadpoolIoCallbacks");
+        ExpectVoidOk(K32::InvokeWaitForThreadpoolIoCallbacks(*rTpIo, TRUE), "WaitForThreadpoolIoCallbacks");
         ExpectVoidOk(K32::InvokeCloseThreadpoolIo(*rTpIo), "CloseThreadpoolIo");
     }
 
@@ -4068,8 +4083,10 @@ TEST(Func_Wave4_Kernel32_Part1, ThreadsFibersFlsProfilingLibrariesAndResources)
             auto workerFn = useSecondSite
                 ? static_cast<DWORD(WINAPI*)(LPVOID)>([](LPVOID p) noexcept -> DWORD {
                     const std::uint32_t c = static_cast<std::uint32_t>(PtrBits(p));
+                    CbNt::Testing::ChildOutcomeTracker exV;
                     const auto r = K32::InvokeExitThread(c);
-                    return r.has_value() ? static_cast<DWORD>(*r) : 0xDEADU;
+                    exV.VerifyVoid(r, "ExitThread[lambda]");
+                    return r.has_value() ? 0xBAD0U : 0xDEADU;
                 })
                 : &W4ExitThreadWorkerProc;
             std::uint32_t tid = 0U;
@@ -4140,11 +4157,11 @@ TEST(Func_Wave4_Kernel32_Part1, ThreadsFibersFlsProfilingLibrariesAndResources)
         const auto rVal0 = K32::InvokeFlsGetValue2(fls.Get());
         if (rVal0.has_value())
         {
-            EXPECT_EQ(*rVal0, 0);
+            EXPECT_EQ(*rVal0, nullptr);
             ExpectBoolTrue(
                 K32::InvokeFlsSetValue(fls.Get(), std::bit_cast<void*>(std::uintptr_t{ 0x002468ACU })),
                 "FlsSetValue[sentinel]");
-            ExpectValEq(K32::InvokeFlsGetValue2(fls.Get()), 0x002468AC, "FlsGetValue2[sentinel]");
+            ExpectValEq(K32::InvokeFlsGetValue2(fls.Get()), std::bit_cast<void*>(std::uintptr_t{ 0x002468ACU }), "FlsGetValue2[sentinel]");
             ExpectBoolTrue(K32::InvokeFlsSetValue(fls.Get(), nullptr), "FlsSetValue[clear]");
         }
         else
@@ -4443,8 +4460,8 @@ TEST(Func_Wave4_Kernel32_Part1, SystemInfoLocaleTimeZoneNlsPssElevationAndQuerie
             EXPECT_EQ(rXst.error().code, LoadErrorCode::ExportNotFound);
         }
 
-        ExpectBoolFlag(K32::InvokeIsDebuggerPresent(), "IsDebuggerPresent");
-        ExpectBoolFlag(K32::InvokeIsSystemResumeAutomatic(), "IsSystemResumeAutomatic");
+        ExpectValEq(K32::InvokeIsDebuggerPresent(), ::IsDebuggerPresent(), "IsDebuggerPresent[matches_win32]");
+        ExpectValEq(K32::InvokeIsSystemResumeAutomatic(), ::IsSystemResumeAutomatic(), "IsSystemResumeAutomatic[matches_win32]");
 
         // B. GetThreadSelectorEntry (x2: x64 native rejects with ERROR_NOT_SUPPORTED; Win32 WoW64 emulates flat GDT)
         {

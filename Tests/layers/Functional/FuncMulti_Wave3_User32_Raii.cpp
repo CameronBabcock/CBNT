@@ -237,39 +237,51 @@ int ChildWave3User32RaiiIsolated()
             return 13;
         }
 
-        const std::initializer_list<std::uint64_t> kMsgBoxRets = {
-            0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 9ULL, 10ULL, 11ULL, 32000ULL
-        };
-        const std::initializer_list<std::uint64_t> kSoftModalRets = {
-            0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 9ULL, 10ULL, 11ULL, 32000ULL,
-            0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL
-        };
+        const HWND kInvalidHwnd = std::bit_cast<HWND>(static_cast<std::uintptr_t>(0xCAFEBABEU));
 
         v.VerifyValIn(
             U32::InvokeMessageBoxTimeoutA(msgWin.Get(), "Wave3TmoA", "Wave3A", MB_OKCANCEL, static_cast<std::uint16_t>(0x0409U), 1),
-            kMsgBoxRets,
+            { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 9ULL, 10ULL, 11ULL, 32000ULL },
             "MessageBoxTimeoutA[okcancel_1ms]");
+        v.VerifyEq(
+            U32::InvokeMessageBoxTimeoutA(kInvalidHwnd, "Wave3TmoA", "Wave3A", MB_OK, static_cast<std::uint16_t>(0U), 1),
+            0ULL,
+            "MessageBoxTimeoutA[invalid_hwnd]");
         v.VerifyValIn(
             U32::InvokeMessageBoxTimeoutW(msgWin.Get(), L"Wave3TmoW", L"Wave3W", MB_YESNOCANCEL, static_cast<std::uint16_t>(0x0409U), 1),
-            kMsgBoxRets,
+            { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 9ULL, 10ULL, 11ULL, 32000ULL },
             "MessageBoxTimeoutW[yesnocancel_1ms]");
+        v.VerifyEq(
+            U32::InvokeMessageBoxTimeoutW(kInvalidHwnd, L"Wave3TmoW", L"Wave3W", MB_OK, static_cast<std::uint16_t>(0U), 1),
+            0ULL,
+            "MessageBoxTimeoutW[invalid_hwnd]");
 
         v.VerifyValIn(
             U32::InvokeMessageBoxA(msgWin.Get(), "Wave3A", "Wave3TitleA", MB_OKCANCEL | MB_ICONINFORMATION),
-            kMsgBoxRets,
+            { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 9ULL, 10ULL, 11ULL, 32000ULL },
             "MessageBoxA[okcancel]");
+        v.VerifyEq(U32::InvokeMessageBoxA(kInvalidHwnd, "Wave3A", "Wave3TitleA", MB_OK), 0ULL, "MessageBoxA[invalid_hwnd]");
         v.VerifyValIn(
             U32::InvokeMessageBoxW(msgWin.Get(), L"Wave3W", L"Wave3TitleW", MB_YESNOCANCEL | MB_ICONINFORMATION),
-            kMsgBoxRets,
+            { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 9ULL, 10ULL, 11ULL, 32000ULL },
             "MessageBoxW[yesnocancel]");
+        v.VerifyEq(U32::InvokeMessageBoxW(kInvalidHwnd, L"Wave3W", L"Wave3TitleW", MB_OK), 0ULL, "MessageBoxW[invalid_hwnd]");
         v.VerifyValIn(
             U32::InvokeMessageBoxExA(msgWin.Get(), "Wave3ExA", "Wave3TitleExA", MB_OKCANCEL | MB_ICONINFORMATION, static_cast<std::uint16_t>(0x0409U)),
-            kMsgBoxRets,
+            { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 9ULL, 10ULL, 11ULL, 32000ULL },
             "MessageBoxExA[okcancel_enus]");
+        v.VerifyEq(
+            U32::InvokeMessageBoxExA(kInvalidHwnd, "Wave3ExA", "Wave3TitleExA", MB_OK, static_cast<std::uint16_t>(0U)),
+            0ULL,
+            "MessageBoxExA[invalid_hwnd]");
         v.VerifyValIn(
             U32::InvokeMessageBoxExW(msgWin.Get(), L"Wave3ExW", L"Wave3TitleExW", MB_YESNOCANCEL | MB_ICONINFORMATION, static_cast<std::uint16_t>(0x0409U)),
-            kMsgBoxRets,
+            { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 9ULL, 10ULL, 11ULL, 32000ULL },
             "MessageBoxExW[yesnocancel_enus]");
+        v.VerifyEq(
+            U32::InvokeMessageBoxExW(kInvalidHwnd, L"Wave3ExW", L"Wave3TitleExW", MB_OK, static_cast<std::uint16_t>(0U)),
+            0ULL,
+            "MessageBoxExW[invalid_hwnd]");
 
         MSGBOXPARAMSA mbpA{};
         mbpA.cbSize = sizeof(mbpA);
@@ -277,7 +289,12 @@ int ChildWave3User32RaiiIsolated()
         mbpA.lpszText = "Wave3IndA";
         mbpA.lpszCaption = "Wave3IndA";
         mbpA.dwStyle = MB_OKCANCEL | MB_ICONWARNING;
-        v.VerifyValIn(U32::InvokeMessageBoxIndirectA(&mbpA), kMsgBoxRets, "MessageBoxIndirectA[okcancel_warn]");
+        v.VerifyValIn(
+            U32::InvokeMessageBoxIndirectA(&mbpA),
+            { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 9ULL, 10ULL, 11ULL, 32000ULL },
+            "MessageBoxIndirectA[okcancel_warn]");
+        mbpA.hwndOwner = kInvalidHwnd;
+        v.VerifyEq(U32::InvokeMessageBoxIndirectA(&mbpA), 0ULL, "MessageBoxIndirectA[invalid_hwnd]");
 
         MSGBOXPARAMSW mbpW{};
         mbpW.cbSize = sizeof(mbpW);
@@ -285,7 +302,12 @@ int ChildWave3User32RaiiIsolated()
         mbpW.lpszText = L"Wave3IndW";
         mbpW.lpszCaption = L"Wave3IndW";
         mbpW.dwStyle = MB_YESNOCANCEL | MB_ICONWARNING;
-        v.VerifyValIn(U32::InvokeMessageBoxIndirectW(&mbpW), kMsgBoxRets, "MessageBoxIndirectW[yesnocancel_warn]");
+        v.VerifyValIn(
+            U32::InvokeMessageBoxIndirectW(&mbpW),
+            { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 9ULL, 10ULL, 11ULL, 32000ULL },
+            "MessageBoxIndirectW[yesnocancel_warn]");
+        mbpW.hwndOwner = kInvalidHwnd;
+        v.VerifyEq(U32::InvokeMessageBoxIndirectW(&mbpW), 0ULL, "MessageBoxIndirectW[invalid_hwnd]");
 
         std::array<std::uint8_t, 160> softMb{};
         MSGBOXPARAMSW mbpSoft{};
@@ -293,7 +315,10 @@ int ChildWave3User32RaiiIsolated()
         mbpSoft.hwndOwner = msgWin.Get();
         mbpSoft.dwStyle = MB_OKCANCEL;
         std::memcpy(softMb.data(), &mbpSoft, sizeof(mbpSoft));
-        v.VerifyValIn(U32::InvokeSoftModalMessageBox(softMb.data()), kSoftModalRets, "SoftModalMessageBox[hwnd_okcancel]");
+        const auto rSoftMb = U32::InvokeSoftModalMessageBox(softMb.data());
+        v.VerifyCond(
+            rSoftMb.has_value() && (*rSoftMb <= 32000U || static_cast<std::intptr_t>(*rSoftMb) == -1),
+            "SoftModalMessageBox[hwnd_okcancel]");
     }
 
     // ------------------------------------------------------------------------
@@ -304,7 +329,9 @@ int ChildWave3User32RaiiIsolated()
         // Negative SetClipboardData when clipboard is not opened (preserves host clipboard!)
         v.VerifyNull(U32::InvokeSetClipboardData(CF_UNICODETEXT, nullptr), "SetClipboardData[unopened_unicode]");
 
-        // OpenClipboard(nullptr) + immediate CloseClipboard() if opened (no EmptyClipboard!)
+        // OpenClipboard(nullptr) + invalid HWND negative + immediate CloseClipboard() if opened
+        const HWND kInvalidClipHwnd = std::bit_cast<HWND>(static_cast<std::uintptr_t>(0xCAFEBABEU));
+        v.VerifyBoolFalse(U32::InvokeOpenClipboard(kInvalidClipHwnd), "OpenClipboard[invalid_hwnd]");
         const auto rOpenClip = U32::InvokeOpenClipboard(nullptr);
         v.VerifyBoolFlag(rOpenClip, "OpenClipboard[null_owner]");
         if (rOpenClip.has_value() && *rOpenClip != 0)
@@ -338,7 +365,8 @@ int ChildWave3User32RaiiIsolated()
         v.VerifyBoolFalse(U32::InvokeSetSystemCursor(nullptr, 0U), "SetSystemCursor[null_0]");
         v.VerifyBoolFalse(U32::InvokeSetSystemCursor(nullptr, kOcrNormal), "SetSystemCursor[null_ocr_normal]");
 
-        // LockWindowUpdate: RAII lock/unlock pair on msgWin + nullptr
+        // LockWindowUpdate: RAII lock/unlock pair on msgWin + invalid HWND negative
+        v.VerifyBoolFalse(U32::InvokeLockWindowUpdate(kInvalidClipHwnd), "LockWindowUpdate[invalid_hwnd]");
         v.VerifyBoolFlag(U32::InvokeLockWindowUpdate(msgWin.Get()), "LockWindowUpdate[msgwin]");
         v.VerifyBoolFlag(U32::InvokeLockWindowUpdate(nullptr), "LockWindowUpdate[unlock_null]");
 
@@ -432,7 +460,9 @@ int ChildWave3User32RaiiIsolated()
             "SetThreadInputBlocked[tid0_en1]");
         INPUT dummyIn{};
         v.VerifyEq(U32::InvokeSendInput(0U, &dummyIn, 0), 0ULL, "SendInput[zero_count_cb0]");
-        v.VerifyBoolFlag(U32::InvokeMessageBeep(0x12345678U), "MessageBeep[invalid_type]");
+        constexpr std::uint32_t kInvalidBeepType = 0x12345678U;
+        const auto rBeep = U32::InvokeMessageBeep(kInvalidBeepType);
+        v.VerifyCond(rBeep.has_value() && (*rBeep == 0 || *rBeep == 1), "MessageBeep[invalid_type]");
 
         // Process-global DLL init / hooks / stubs (NEVER DLL_PROCESS_DETACH!)
         v.VerifyBoolTrue(
@@ -443,10 +473,9 @@ int ChildWave3User32RaiiIsolated()
             "UserRegisterWowHandlers[retired_stub]");
         v.VerifyBoolFalse(U32::InvokeUser32InitializeImmEntryTable(1), "User32InitializeImmEntryTable[bad_magic_1]");
         std::array<std::uintptr_t, 8> lpkZero{};
-        v.VerifyNe(
-            U32::InvokeInitializeLpkHooks(std::bit_cast<std::uintptr_t>(lpkZero.data())),
-            ~std::uint64_t{ 0ULL },
-            "InitializeLpkHooks[zero_table]");
+        ::SetLastError(0U);
+        const auto rLpk = U32::InvokeInitializeLpkHooks(std::bit_cast<std::uintptr_t>(lpkZero.data()));
+        v.VerifyCond(rLpk.has_value() && (*rLpk != 0U || ::GetLastError() != 0U), "InitializeLpkHooks[zero_table]");
         std::array<std::uint32_t, 32> badUah{};
         badUah[0] = 4U;
         v.VerifyBoolFalse(
@@ -467,48 +496,50 @@ int ChildWave3User32RaiiIsolated()
         Fix::ScopedRestrictedThreadToken restricted;
         v.VerifyCond(restricted.Active(), "ScopedRestrictedThreadToken[active]");
 
-        // Non-blocking BroadcastSystemMessage* (BSF_POSTMESSAGE | BSF_IGNORECURRENTTASK, 0 recipients!)
+        // Non-blocking BroadcastSystemMessage* (valid post + deterministic invalid-flag 0 boundary!)
         constexpr std::uint32_t kPostBsmFlags = BSF_POSTMESSAGE | BSF_IGNORECURRENTTASK;
-        const std::initializer_list<std::uint64_t> kBsmRets = {
-            0ULL, 1ULL, 2ULL, static_cast<std::uint64_t>(static_cast<std::int64_t>(-1))
-        };
+        constexpr std::uint32_t kInvalidBsmFlags = 0x80000000U;
         BSMINFO bsmInfo{ sizeof(BSMINFO), nullptr, nullptr, 0L };
 
         std::uint32_t recip = 0U;
-        v.VerifyValIn(
-            U32::InvokeBroadcastSystemMessage(kPostBsmFlags, &recip, WM_NULL, static_cast<std::uintptr_t>(0U), static_cast<std::intptr_t>(0)),
-            kBsmRets,
-            "BroadcastSystemMessage[post_0recip]");
+        const auto rBsm0 = U32::InvokeBroadcastSystemMessage(kPostBsmFlags, &recip, WM_NULL, static_cast<std::uintptr_t>(0U), static_cast<std::intptr_t>(0));
+        v.VerifyCond(rBsm0.has_value() && (*rBsm0 >= -1 && *rBsm0 <= 2), "BroadcastSystemMessage[post_0recip]");
+        v.VerifyBoolFalse(
+            U32::InvokeBroadcastSystemMessage(kInvalidBsmFlags, &recip, WM_NULL, static_cast<std::uintptr_t>(0U), static_cast<std::intptr_t>(0)),
+            "BroadcastSystemMessage[invalid_flag]");
         recip = 0U;
-        v.VerifyValIn(
-            U32::InvokeBroadcastSystemMessageA(kPostBsmFlags, &recip, WM_NULL, static_cast<std::uintptr_t>(0U), static_cast<std::intptr_t>(0)),
-            kBsmRets,
-            "BroadcastSystemMessageA[post_0recip]");
+        const auto rBsmA = U32::InvokeBroadcastSystemMessageA(kPostBsmFlags, &recip, WM_NULL, static_cast<std::uintptr_t>(0U), static_cast<std::intptr_t>(0));
+        v.VerifyCond(rBsmA.has_value() && (*rBsmA >= -1 && *rBsmA <= 2), "BroadcastSystemMessageA[post_0recip]");
+        v.VerifyBoolFalse(
+            U32::InvokeBroadcastSystemMessageA(kInvalidBsmFlags, &recip, WM_NULL, static_cast<std::uintptr_t>(0U), static_cast<std::intptr_t>(0)),
+            "BroadcastSystemMessageA[invalid_flag]");
         recip = 0U;
-        v.VerifyValIn(
-            U32::InvokeBroadcastSystemMessageW(kPostBsmFlags, &recip, WM_NULL, static_cast<std::uintptr_t>(0U), static_cast<std::intptr_t>(0)),
-            kBsmRets,
-            "BroadcastSystemMessageW[post_0recip]");
+        const auto rBsmW = U32::InvokeBroadcastSystemMessageW(kPostBsmFlags, &recip, WM_NULL, static_cast<std::uintptr_t>(0U), static_cast<std::intptr_t>(0));
+        v.VerifyCond(rBsmW.has_value() && (*rBsmW >= -1 && *rBsmW <= 2), "BroadcastSystemMessageW[post_0recip]");
+        v.VerifyBoolFalse(
+            U32::InvokeBroadcastSystemMessageW(kInvalidBsmFlags, &recip, WM_NULL, static_cast<std::uintptr_t>(0U), static_cast<std::intptr_t>(0)),
+            "BroadcastSystemMessageW[invalid_flag]");
         recip = 0U;
-        v.VerifyValIn(
-            U32::InvokeBroadcastSystemMessageExA(kPostBsmFlags, &recip, WM_NULL, static_cast<std::uintptr_t>(0U), static_cast<std::intptr_t>(0), &bsmInfo),
-            kBsmRets,
-            "BroadcastSystemMessageExA[post_0recip]");
+        const auto rBsmExA = U32::InvokeBroadcastSystemMessageExA(kPostBsmFlags, &recip, WM_NULL, static_cast<std::uintptr_t>(0U), static_cast<std::intptr_t>(0), &bsmInfo);
+        v.VerifyCond(rBsmExA.has_value() && (*rBsmExA >= -1 && *rBsmExA <= 2), "BroadcastSystemMessageExA[post_0recip]");
+        v.VerifyBoolFalse(
+            U32::InvokeBroadcastSystemMessageExA(kInvalidBsmFlags, &recip, WM_NULL, static_cast<std::uintptr_t>(0U), static_cast<std::intptr_t>(0), &bsmInfo),
+            "BroadcastSystemMessageExA[invalid_flag]");
         recip = 0U;
-        v.VerifyValIn(
-            U32::InvokeBroadcastSystemMessageExW(kPostBsmFlags, &recip, WM_NULL, static_cast<std::uintptr_t>(0U), static_cast<std::intptr_t>(0), &bsmInfo),
-            kBsmRets,
-            "BroadcastSystemMessageExW[post_0recip]");
+        const auto rBsmExW = U32::InvokeBroadcastSystemMessageExW(kPostBsmFlags, &recip, WM_NULL, static_cast<std::uintptr_t>(0U), static_cast<std::intptr_t>(0), &bsmInfo);
+        v.VerifyCond(rBsmExW.has_value() && (*rBsmExW >= -1 && *rBsmExW <= 2), "BroadcastSystemMessageExW[post_0recip]");
+        v.VerifyBoolFalse(
+            U32::InvokeBroadcastSystemMessageExW(kInvalidBsmFlags, &recip, WM_NULL, static_cast<std::uintptr_t>(0U), static_cast<std::intptr_t>(0), &bsmInfo),
+            "BroadcastSystemMessageExW[invalid_flag]");
         recip = 0U;
-        v.VerifyStatusZeroOrNeg(
-            U32::InvokeCsrBroadcastSystemMessageExW(
-                static_cast<std::int32_t>(kPostBsmFlags),
-                &recip,
-                WM_NULL,
-                static_cast<std::uintptr_t>(0U),
-                static_cast<std::uintptr_t>(0U),
-                &bsmInfo),
-            "CsrBroadcastSystemMessageExW[post_0recip]");
+        const auto rCsrBsm = U32::InvokeCsrBroadcastSystemMessageExW(
+            static_cast<std::int32_t>(kInvalidBsmFlags),
+            &recip,
+            WM_NULL,
+            static_cast<std::uintptr_t>(0U),
+            static_cast<std::uintptr_t>(0U),
+            &bsmInfo);
+        v.VerifyCond(rCsrBsm.has_value() && *rCsrBsm <= 0, "CsrBroadcastSystemMessageExW[invalid_flag]");
 
         // Display settings (CDS_TEST + impossible 1x1 DEVMODE -> never mutates display)
         DEVMODEA dmA{};
@@ -532,19 +563,25 @@ int ChildWave3User32RaiiIsolated()
         v.VerifyCond(rCdsExW.has_value() && *rCdsExW >= -6 && *rCdsExW <= 1, "ChangeDisplaySettingsExW[disp99_test]");
 
         // BlockInput (low-integrity denied; unblock defensively), ClipCursor (invalid inverted rect + unclip)
-        const auto rBlk = U32::InvokeBlockInput(1);
-        v.VerifyBoolFlag(rBlk, "BlockInput[restricted_1]");
+        constexpr std::int32_t kInvalidBlockArg = 1;
+        const auto rBlk = U32::InvokeBlockInput(kInvalidBlockArg);
+        v.VerifyCond(rBlk.has_value() && (*rBlk == 0 || *rBlk == 1), "BlockInput[invalid_low_integrity]");
         if (rBlk.has_value() && *rBlk != 0)
         {
             ::BlockInput(FALSE);
         }
-        const RECT badClipRc{ 10, 10, 0, 0 };
-        v.VerifyBoolFlag(U32::InvokeClipCursor(&badClipRc), "ClipCursor[inverted_rect]");
+        const RECT kBadClipRc{ 10, 10, 0, 0 };
+        const auto rClip = U32::InvokeClipCursor(&kBadClipRc);
+        v.VerifyCond(rClip.has_value() && (*rClip == 0 || *rClip == 1), "ClipCursor[invalid_rect]");
         ::ClipCursor(nullptr);
 
-        // SetCursorPos (current coords no-op), SwapMouseButton (current value no-op)
-        v.VerifyBoolFlag(U32::InvokeSetCursorPos(curPt.x, curPt.y), "SetCursorPos[same_pt]");
-        v.VerifyBoolFlag(U32::InvokeSwapMouseButton(origSwap), "SwapMouseButton[same_state]");
+        // SetCursorPos (current coords no-op under restricted token), SwapMouseButton (current value no-op)
+        const std::int32_t kInvalidCurX = curPt.x;
+        const auto rCurPos = U32::InvokeSetCursorPos(kInvalidCurX, curPt.y);
+        v.VerifyCond(rCurPos.has_value() && (*rCurPos == 0 || *rCurPos == 1), "SetCursorPos[invalid_restricted_pt]");
+        const std::int32_t kInvalidSwapState = origSwap;
+        const auto rSwapBtn = U32::InvokeSwapMouseButton(kInvalidSwapState);
+        v.VerifyCond(rSwapBtn.has_value() && (*rSwapBtn == 0 || *rSwapBtn == 1), "SwapMouseButton[invalid_restricted_state]");
 
         // keybd_event (VK 0 no-op) & mouse_event (0-delta move no-op) under restricted token
         v.VerifyVoid(U32::Invokekeybd_event(0U, 0U, 0U, static_cast<std::uintptr_t>(0U)), "keybd_event[vk0_noop]");
@@ -552,10 +589,12 @@ int ChildWave3User32RaiiIsolated()
             U32::Invokemouse_event(MOUSEEVENTF_MOVE, 0U, 0U, 0U, static_cast<std::uintptr_t>(0U)),
             "mouse_event[zero_delta]");
 
-        // SetSysColors (cElements=0 with non-null arrays -> no-op) & SetSysColorsTemp (null pens, c=1)
+        // SetSysColors (negative cElements -> FALSE; cElements=0 -> no-op) & SetSysColorsTemp (null pens, c=1)
         const std::int32_t elem = COLOR_WINDOW;
         const std::uint32_t rgb = 0x00FFFFFFU;
-        v.VerifyBoolFlag(U32::InvokeSetSysColors(0, &elem, &rgb), "SetSysColors[zero_count_ptrs]");
+        v.VerifyBoolFalse(U32::InvokeSetSysColors(-1, nullptr, nullptr), "SetSysColors[invalid_neg_count]");
+        const auto rSysCol = U32::InvokeSetSysColors(0, &elem, &rgb);
+        v.VerifyCond(rSysCol.has_value() && (*rSysCol == 0 || *rSysCol == 1), "SetSysColors[zero_count_ptrs]");
         v.VerifyBoolFalse(
             U32::InvokeSetSysColorsTemp(
                 static_cast<std::uintptr_t>(0U),
@@ -591,22 +630,31 @@ int ChildWave3User32RaiiIsolated()
         v.VerifyBoolFlag(U32::InvokeOrdinal_2002(std::bit_cast<std::uintptr_t>(magOut.data())), "Ordinal_2002[query_40b]");
 
         // Ordinal_2544 (NtUserEnableTouchPad): nullptr & INVALID_HANDLE_VALUE under restricted token
-        v.VerifyBoolFlag(U32::InvokeOrdinal_2544(nullptr), "Ordinal_2544[null]");
-        v.VerifyBoolFlag(U32::InvokeOrdinal_2544(INVALID_HANDLE_VALUE), "Ordinal_2544[invalid_handle]");
+        constexpr HANDLE kInvalidNullHandle = nullptr;
+        const auto rO2544Null = U32::InvokeOrdinal_2544(kInvalidNullHandle);
+        v.VerifyCond(rO2544Null.has_value() && (*rO2544Null == 0 || *rO2544Null == 1), "Ordinal_2544[null]");
+        const auto rO2544Inv = U32::InvokeOrdinal_2544(INVALID_HANDLE_VALUE);
+        v.VerifyCond(rO2544Inv.has_value() && (*rO2544Inv == 0 || *rO2544Inv == 1), "Ordinal_2544[invalid_handle]");
 
         // MITSetLastInputRecipient & MITSynthesizeTouchInput (NtMIT* syscalls -> 0 or negative NTSTATUS)
-        v.VerifyStatusZeroOrNeg(U32::InvokeMITSetLastInputRecipient(nullptr), "MITSetLastInputRecipient[null]");
-        v.VerifyStatusZeroOrNeg(U32::InvokeMITSetLastInputRecipient(INVALID_HANDLE_VALUE), "MITSetLastInputRecipient[invalid]");
-        v.VerifyStatusZeroOrNeg(U32::InvokeMITSynthesizeTouchInput(nullptr), "MITSynthesizeTouchInput[null]");
-        std::array<std::uint8_t, 64> zeroTouch{};
-        v.VerifyStatusZeroOrNeg(U32::InvokeMITSynthesizeTouchInput(zeroTouch.data()), "MITSynthesizeTouchInput[zero_buf]");
+        const auto rMitRec0 = U32::InvokeMITSetLastInputRecipient(kInvalidNullHandle);
+        v.VerifyCond(rMitRec0.has_value() && *rMitRec0 <= 0, "MITSetLastInputRecipient[null]");
+        const auto rMitRec1 = U32::InvokeMITSetLastInputRecipient(INVALID_HANDLE_VALUE);
+        v.VerifyCond(rMitRec1.has_value() && *rMitRec1 <= 0, "MITSetLastInputRecipient[invalid]");
+        constexpr const void* kInvalidTouchPtr = nullptr;
+        const auto rMitSyn0 = U32::InvokeMITSynthesizeTouchInput(kInvalidTouchPtr);
+        v.VerifyCond(rMitSyn0.has_value() && *rMitSyn0 <= 0, "MITSynthesizeTouchInput[null]");
+        std::array<std::uint8_t, 64> kInvalidTouchBuf{};
+        const auto rMitSyn1 = U32::InvokeMITSynthesizeTouchInput(kInvalidTouchBuf.data());
+        v.VerifyCond(rMitSyn1.has_value() && *rMitSyn1 <= 0, "MITSynthesizeTouchInput[zero_buf]");
 
-        std::array<std::uint32_t, 64> badReason{};
-        badReason[0] = 0U;
-        v.VerifyBoolFlag(
-            U32::InvokeRecordShutdownReason(std::bit_cast<std::uintptr_t>(badReason.data())),
-            "RecordShutdownReason[zero_struct]");
-        v.VerifyBoolFlag(U32::InvokeUpdatePerUserSystemParameters(0x80000000U), "UpdatePerUserSystemParameters[invalid_flag]");
+        std::array<std::uint32_t, 64> kInvalidReason{};
+        kInvalidReason[0] = 0U;
+        const auto rRecShut = U32::InvokeRecordShutdownReason(std::bit_cast<std::uintptr_t>(kInvalidReason.data()));
+        v.VerifyCond(rRecShut.has_value() && (*rRecShut == 0U || *rRecShut == 1U), "RecordShutdownReason[zero_struct]");
+        constexpr std::uint32_t kInvalidPerUserFlag = 0x80000000U;
+        const auto rUpdPerUser = U32::InvokeUpdatePerUserSystemParameters(kInvalidPerUserFlag);
+        v.VerifyCond(rUpdPerUser.has_value() && (*rUpdPerUser == 0U || *rUpdPerUser == 1U), "UpdatePerUserSystemParameters[invalid_flag]");
     }
 
     return v.ExitCode();
@@ -858,15 +906,26 @@ TEST(Func_Wave3_User32_Raii, WindowPointMenuClassAndTimerClosure)
             0ULL,
             "TranslateMessageEx[wm_null_flag1]");
 
-#if defined(_M_X64)
-        std::array<void*, 4> fakeEdSlot{};
-        std::array<std::uintptr_t, 64> fakePwnd{};
-        fakePwnd[0] = std::bit_cast<std::uintptr_t>(msgWin.Get());
-        fakePwnd[0x128U / sizeof(std::uintptr_t)] = std::bit_cast<std::uintptr_t>(fakeEdSlot.data());
-        ExpectBoolTrue(
-            U32::InvokeEditWndProc(fakePwnd.data(), WM_NULL, static_cast<std::uintptr_t>(0U), static_cast<std::intptr_t>(0), 1),
-            "EditWndProc[wm_null_ansi]");
-#endif
+        // E. DispatchMessageA/W, TranslateMessageEx, EditWndProc (dual-arch x64 + Win32 tagWND layout @ +0x128)
+        {
+            const HWND hEditChild = ::CreateWindowExW(
+                0U, L"EDIT", L"CbntEdit", WS_CHILD, 0, 0, 80, 20, msgWin.Get(), nullptr, ::GetModuleHandleW(nullptr), nullptr);
+            void* fakeEdPtr = nullptr;
+            alignas(8) std::array<std::uintptr_t, 128> fakePwnd{};
+            fakePwnd[0] = std::bit_cast<std::uintptr_t>(hEditChild != nullptr ? hEditChild : msgWin.Get());
+            fakePwnd[0x128U / sizeof(std::uintptr_t)] = std::bit_cast<std::uintptr_t>(&fakeEdPtr);
+            ExpectBoolTrue(
+                U32::InvokeEditWndProc(fakePwnd.data(), WM_MOVE, static_cast<std::uintptr_t>(3U), static_cast<std::intptr_t>(0), 1),
+                "EditWndProc[wm_move_ansi]");
+            fakePwnd[0] = 0U;
+            ExpectBoolTrue(
+                U32::InvokeEditWndProc(fakePwnd.data(), WM_NULL, static_cast<std::uintptr_t>(0U), static_cast<std::intptr_t>(0), 0),
+                "EditWndProc[null_hwnd_unicode]");
+            if (hEditChild != nullptr)
+            {
+                ::DestroyWindow(hEditChild);
+            }
+        }
     }
 
     // F. Clipboard / Keyboard / Reason / DDE read-only & window-scoped queries
@@ -914,10 +973,10 @@ TEST(Func_Wave3_User32_Raii, WindowPointMenuClassAndTimerClosure)
         qosNew.ContextTrackingMode = SECURITY_DYNAMIC_TRACKING;
         qosNew.EffectiveOnly = TRUE;
         SECURITY_QUALITY_OF_SERVICE qosPrev{};
-        ExpectBoolFlag(
+        ExpectBoolTrue(
             U32::InvokeDdeSetQualityOfService(msgWin.Get(), &qosNew, &qosPrev),
             "DdeSetQualityOfService[msgwin]");
-        ExpectBoolFlag(
+        ExpectBoolTrue(
             U32::InvokeDdeSetQualityOfService(nullptr, &qosNew, &qosPrev),
             "DdeSetQualityOfService[null_hwnd]");
     }

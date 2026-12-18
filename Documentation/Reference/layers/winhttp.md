@@ -16,7 +16,7 @@ Determines whether the DLL that implements this function is in use. If not, the 
 - **Signature:** `std::int32_t CBNT_WINAPI DllCanUnloadNow()`
 
 - **Returns:** If the function succeeds, the return value is S_OK. Otherwise, it is S_FALSE.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeDllCanUnloadNow();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -37,8 +37,8 @@ Retrieves the class object from a DLL object handler or object application. OLE 
 | 1 | `riid` | `const GUID*` | `in` | `8/4B` | A reference to the identifier of the interface that the caller is to use to communicate with the class object. Usually, this is IID_IClassFactory (defined in the OLE headers as the interface identifier for IClassFactory ). |
 | 2 | `ppv` | `void**` | `out` | `8/4B` | The address of a pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppv contains the requested interface pointer. If an error occurs, the interface pointer is NULL . |
 
-- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CLASS_E_CLASSNOTAVAILABLE`
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CLASS_E_CLASSNOTAVAILABLE`
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::WinHttp::InvokeDllGetClassObject(nullptr, nullptr, &ppvOut);
@@ -64,7 +64,7 @@ Evaluates a host, URL scheme and port against a WinHTTP proxy configuration. A s
 | 4 | `inBypassList` | `BOOL*` | `out` | `8/4B` | Receives TRUE for a bypass rule match or FALSE for an unmatched host. Inspect it only after ERROR_SUCCESS. |
 
 - **Returns:** ERROR_SUCCESS means the decision was written. The return code is independent of the Boolean decision. A missing configuration, host or result pointer returns ERROR_INVALID_PARAMETER.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
 ```cpp
 wchar_t proxy[] = L"proxy.example.invalid:8080";
 wchar_t host[] = L"direct.example.invalid";
@@ -112,7 +112,7 @@ The WinHttpAddRequestHeaders function adds one or more HTTP request headers to t
 | 3 | `dwModifiers` | `std::uint32_t` | `in` | `4/4B` | An unsigned long integer value that contains the flags used to modify the semantics of this function. Can be one or more of the following flags. |
 
 - **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . Among the error codes returned are the following.
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `S_OK`, `ERROR_ARITHMETIC_OVERFLOW`, `EINVAL`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ARITHMETIC_OVERFLOW`, `EINVAL`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpAddRequestHeaders(nullptr, L"", 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -139,7 +139,7 @@ Routine `WinHttpAddRequestHeadersEx` in the WinHTTP client networking library (`
 | 5 | `pHeaders` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing headers storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `E_UNEXPECTED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_UNEXPECTED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpAddRequestHeadersEx(nullptr, 0U, 0ULL, 0ULL, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -163,7 +163,7 @@ Routine `WinHttpAutoProxySvcMain` in the WinHTTP client networking library (`win
 | 1 | `argValues` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned arg values. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `S_OK`, `E_FAIL`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_SERVICE_NOT_IN_EXE`, `ERROR_ALREADY_EXISTS`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_SUCCESS`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     wchar_t* argValuesOut = nullptr;
 if (auto res = CbNt::Layers::WinHttp::InvokeWinHttpAutoProxySvcMain(0U, &argValuesOut); !res.has_value()) { /* handle load error */ }
@@ -203,7 +203,7 @@ The WinHttpCloseHandle function closes a single HINTERNET handle (see HINTERNET 
 | 0 | `hInternet` | `void*` | `in` | `8/4B` | A valid HINTERNET handle (see HINTERNET Handles in WinHTTP) to be closed. |
 
 - **Returns:** TRUE if the handle is successfully closed, otherwise FALSE. To get extended error information, call GetLastError . Among the error codes returned are the following.
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_SHUTDOWN`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `S_OK`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_SHUTDOWN`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpCloseHandle(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -229,7 +229,7 @@ The WinHttpConnect function specifies the initial target server of an HTTP reque
 | 3 | `dwReserved` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved and must be 0. |
 
 - **Returns:** Returns a valid connection handle to the HTTP session if the connection is successful, or NULL otherwise. To retrieve extended error information, call GetLastError . Among the error codes returned are the following.
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_INVALID_URL`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_UNRECOGNIZED_SCHEME`, `ERROR_WINHTTP_SHUTDOWN`, `ERROR_NOT_ENOUGH_MEMORY`, `E_INVALIDARG`, `S_OK`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_NAME`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_IDN_NORMALIZATION`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_UNICODE_TRANSLATION`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_INVALID_URL`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_UNRECOGNIZED_SCHEME`, `ERROR_WINHTTP_SHUTDOWN`, `ERROR_NOT_ENOUGH_MEMORY`, `E_INVALIDARG`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_NAME`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_IDN_NORMALIZATION`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_UNICODE_TRANSLATION`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnect(nullptr, L"", 0U, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -334,7 +334,7 @@ Routine `WinHttpConnectionFreeProxyInfo` in the WinHTTP client networking librar
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `dnsapi!DnsConnectionFreeProxyInfo`, `winhttp!WxReportSwallowedFatalException`
-- **Callers (12 across corpus):** `mbaeapi!CWwanTranslator::GetProxy`, `mbaeapi!wil::details::ScopeExitFn<`CWwanTranslator::GetProxy`, `ncsi!NCSI_INTERFACE_ATTRIBUTES::DetectConnectionProxy`, `networkmobilesettings!SystemSettings::DataModel::CEthernetProxyConfig::_Lo`, `networkmobilesettings!SystemSettings::DataModel::CWiFiProfileProxyConfig::`
+- **Callers (12 across corpus):** `mbaeapi!CWwanTranslator::GetProxy`, `` mbaeapi!wil::details::ScopeExitFn<`CWwanTranslator::GetProxy ``, `ncsi!NCSI_INTERFACE_ATTRIBUTES::DetectConnectionProxy`, `networkmobilesettings!SystemSettings::DataModel::CEthernetProxyConfig::_Lo`, `networkmobilesettings!SystemSettings::DataModel::CWiFiProfileProxyConfig::`
 - **Signature:** `void CBNT_WINAPI WinHttpConnectionFreeProxyInfo(void* pProxyInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -385,7 +385,7 @@ Routine `WinHttpConnectionGetNameList` in the WinHTTP client networking library 
 | 0 | `pNameList` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing name list storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionGetNameList(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -410,7 +410,7 @@ Routine `WinHttpConnectionGetProxyInfo` in the WinHTTP client networking library
 | 2 | `pProxyInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing proxy info storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionGetProxyInfo(L"", 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -434,7 +434,7 @@ Routine `WinHttpConnectionGetProxyList` in the WinHTTP client networking library
 | 1 | `pProxyList` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing proxy list storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionGetProxyList(L"", nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -449,12 +449,12 @@ Routine `WinHttpConnectionOnlyConvert` in the WinHTTP client networking library 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `winhttp!WinHttpConnectionOnlyConvertInternal`, `winhttp!WxReportSwallowedFatalException`
 - **Callers (1 across corpus):** `dnsapi!DotHandleCompleteUpgradeCallback`
-- **Signature:** `void* CBNT_WINAPI WinHttpConnectionOnlyConvert(void* objectContext, std::uintptr_t contextValue)`
+- **Signature:** `void* CBNT_WINAPI WinHttpConnectionOnlyConvert(void* objectContext, std::uintptr_t httpAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `WinHttpConnectionOnlyConvert` directly into `WinHttpConnectionOnlyConvertInternal` (slot 1) during WinHTTP session or request processing. |
+| 1 | `httpAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `WinHttpConnectionOnlyConvert` directly into `WinHttpConnectionOnlyConvertInternal` (slot 1) during WinHTTP session or request processing. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -533,7 +533,7 @@ Routine `WinHttpConnectionSetPolicyEntries` in the WinHTTP client networking lib
 | 2 | `pPolicyEntryList` | `void*` | `inout, opt` | `8/4B` | Pointer (`void*`) referencing policy entry list storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionSetPolicyEntries(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -580,7 +580,7 @@ Routine `WinHttpConnectionUpdateIfIndexTable` in the WinHTTP client networking l
 | 1 | `pConnectionIfIndexEntries` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing connection if index entries storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `HRESULT_FROM_WIN32(ERROR_SUCCESS)`, `S_OK`
+- **Possible Error / Status Codes:** `HRESULT_FROM_WIN32(ERROR_SUCCESS)`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionUpdateIfIndexTable(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -607,7 +607,7 @@ The WinHttpCrackUrl function separates a URL into its component parts such as ho
 | 3 | `urlComponents` | `void*` | `inout` | `8/4B` | Pointer to a URL_COMPONENTS structure that receives the URL components. |
 
 - **Returns:** Returns TRUE if the function succeeds, or FALSE otherwise. To get extended error information, call GetLastError . Among the error codes returned are the following.
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_INVALID_URL`, `ERROR_WINHTTP_UNRECOGNIZED_SCHEME`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `E_INVALIDARG`, `S_OK`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_INVALID_URL`, `ERROR_WINHTTP_UNRECOGNIZED_SCHEME`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpCrackUrl(L"", 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -647,7 +647,7 @@ Routine `WinHttpCreateProxyManager` in the WinHTTP client networking library (`w
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `winhttp!CreateProxyManagerResolverInstance`, `winhttp!WPP_SF_d`, `winhttp!WPP_SF_DqD`, `winhttp!WX_WIN32_FROM_HR`, `winhttp!WxReportSwallowedFatalException`
 - **Callers (2 across corpus):** `wininet!INTERNET_HANDLE_OBJECT::SetProxyInfo`, `wininet!GlobalDataInitialize`
-- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpCreateProxyManager(std::uintptr_t contextValue, std::uintptr_t contextValue2, void* context, void** outPointer)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpCreateProxyManager(std::uintptr_t httpSubject, std::uintptr_t httpAttribute, void* context, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -682,7 +682,7 @@ The WinHttpCreateProxyResolver function creates a handle for use by WinHttpGetPr
 | 1 | `phResolver` | `void*` | `out` | `8/4B` | A pointer to a new handle for use by WinHttpGetProxyForUrlEx . When finished or cancelling an outstanding operation, close this handle with WinHttpCloseHandle . |
 
 - **Returns:** A status code indicating the result of the operation.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `E_HANDLE`, `E_INVALIDARG`, `ERROR_MR_MID_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_USER_BUFFER`, `ERROR_INVALID_FUNCTION`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `E_HANDLE`, `E_INVALIDARG`, `ERROR_MR_MID_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_USER_BUFFER`, `ERROR_INVALID_FUNCTION`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpCreateProxyResolver(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -709,7 +709,7 @@ Routine `WinHttpCreateProxyResult` in the WinHTTP client networking library (`wi
 | 5 | `outProxyResult` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out proxy result. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 void* outProxyResultOut = nullptr;
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpCreateProxyResult(0U, 0U, 0U, L"", 0, &outProxyResultOut);
@@ -761,7 +761,7 @@ The WinHttpCreateUrl function creates a URL from component parts such as the hos
 | 3 | `pdwUrlLength` | `std::uint32_t*` | `inout` | `8/4B` | Pointer to a variable of type unsigned long integer that receives the length of the pwszUrl buffer in wide (Unicode) characters. |
 
 - **Returns:** Returns TRUE if the function succeeds, or FALSE otherwise. To get extended error data, call GetLastError . Among the error codes returned are the following.
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `E_INVALIDARG`, `S_OK`, `EINVAL`, `ERANGE`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `E_INVALIDARG`, `EINVAL`, `ERANGE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
 ```cpp
 wchar_t pwszUrlBuf[64]{};
 std::uint32_t pdwUrlLengthVal{};
@@ -787,7 +787,7 @@ The WinHttpDetectAutoProxyConfigUrl function finds the URL for the Proxy Auto-Co
 | 1 | `ppwstrAutoConfigUrl` | `void*` | `out` | `8/4B` | A data type that returns a pointer to a null-terminated Unicode string that contains the configuration URL that receives the proxy data. You must free the string pointed to by ppwszAutoConfigUrl using the GlobalFree function. |
 
 - **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . Among the error codes returned are the following.
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_AUTODETECTION_FAILED`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_AUTODETECTION_FAILED`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpDetectAutoProxyConfigUrl(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -801,7 +801,7 @@ Frees the data retrieved from a previous call to WinHttpGetProxyResult .
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `winhttp!FreeProxyResult<WxCoTaskAllocator>`, `winhttp!WPP_SF_q`, `winhttp!WPP_SF_`
-- **Callers (15 across corpus):** `aadauthhelper!WinHttpRequest::~WinHttpRequest`, `aadauthhelper!WinHttpRequest::BeginAutoProxySendRequest`, `aadcloudap!WinHttpRequest::~WinHttpRequest`, `aadcloudap!WinHttpRequest::BeginAutoProxySendRequest`, `doclient!IsProxyConfiguredForAutoOrStaticSettings`, `doclient!wil::details::lambda_call<`IsProxyConfiguredForAutoO`
+- **Callers (15 across corpus):** `aadauthhelper!WinHttpRequest::~WinHttpRequest`, `aadauthhelper!WinHttpRequest::BeginAutoProxySendRequest`, `aadcloudap!WinHttpRequest::~WinHttpRequest`, `aadcloudap!WinHttpRequest::BeginAutoProxySendRequest`, `doclient!IsProxyConfiguredForAutoOrStaticSettings`, `` doclient!wil::details::lambda_call<`IsProxyConfiguredForAutoO ``
 - **Signature:** `void CBNT_WINAPI WinHttpFreeProxyResult(void* pProxyResult)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -844,7 +844,7 @@ Routine `WinHttpFreeProxySettings` in the WinHTTP client networking library (`wi
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `winhttp!WPP_SF_q`, `winhttp!WPP_SF_`, `combase!CoTaskMemFree`, `winhttp!WxReportSwallowedFatalException`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Callers (12 across corpus):** `networkmobilesettings!wil::unique_struct<...>::~unique_struct<...>`, `networkmobilesettings!SystemSettings::DataModel::GetGlobalProxyData`, `networkmobilesettings!`SystemSettings::DataModel::GetGlobalProxyData'::`1'`, `networkproxycsp!sub_1800033D0`, `rasapi32!RasRestoreDefaultLegacyProxySettings`, `whhelper!SetAdvProxySettings`
+- **Callers (12 across corpus):** `networkmobilesettings!wil::unique_struct<...>::~unique_struct<...>`, `networkmobilesettings!SystemSettings::DataModel::GetGlobalProxyData`, `` networkmobilesettings!`SystemSettings::DataModel::GetGlobalProxyData'::`1' ``, `networkproxycsp!sub_1800033D0`, `rasapi32!RasRestoreDefaultLegacyProxySettings`, `whhelper!SetAdvProxySettings`
 - **Signature:** `void CBNT_WINAPI WinHttpFreeProxySettings(void* pWinHttpProxySettings)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -852,7 +852,7 @@ Routine `WinHttpFreeProxySettings` in the WinHTTP client networking library (`wi
 | 0 | `pWinHttpProxySettings` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing win http proxy settings storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::WinHttp::InvokeWinHttpFreeProxySettings(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -873,7 +873,7 @@ Routine `WinHttpFreeProxySettingsEx` in the WinHTTP client networking library (`
 | 1 | `pProxySettingsEx` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing proxy settings ex storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpFreeProxySettingsEx(0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -896,7 +896,7 @@ Routine `WinHttpFreeQueryConnectionGroupResult` in the WinHTTP client networking
 | 0 | `pResult` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving result on output. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::WinHttp::InvokeWinHttpFreeQueryConnectionGroupResult(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -918,7 +918,7 @@ The WinHttpGetDefaultProxyConfiguration function retrieves the default WinHTTP p
 | 0 | `pProxyInfo` | `void*` | `inout` | `8/4B` | A pointer to a variable of type WINHTTP_PROXY_INFO that receives the default proxy configuration. |
 
 - **Returns:** Returns TRUE if successful or FALSE otherwise. To retrieve a specific error message, call GetLastError . Error codes returned include the following.
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `S_OK`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpGetDefaultProxyConfiguration(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -941,7 +941,7 @@ The WinHttpGetIEProxyConfigForCurrentUser function retrieves the Internet Explor
 | 0 | `pProxyConfig` | `void*` | `inout` | `8/4B` | A pointer, on input, to a WINHTTP_CURRENT_USER_IE_PROXY_CONFIG structure. On output, the structure contains the Internet Explorer proxy settings for the current active network connection (for example, LAN, dial-up, or VPN connection). |
 
 - **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . Among the error codes returned are the following.
-- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpGetIEProxyConfigForCurrentUser(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -967,7 +967,7 @@ The WinHttpGetProxyForUrl function retrieves the proxy data for the specified UR
 | 3 | `pProxyInfo` | `void*` | `out` | `8/4B` | A pointer to a WINHTTP_PROXY_INFO structure that receives the proxy setting. This structure is then applied to the request handle using the WINHTTP_OPTION_PROXY option. |
 
 - **Returns:** If the function succeeds, the function returns TRUE . If the function fails, it returns FALSE . For extended error data, call GetLastError . Possible error codes include the folllowing.
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_AUTO_PROXY_SERVICE_ERROR`, `ERROR_WINHTTP_BAD_AUTO_PROXY_SCRIPT`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_INVALID_URL`, `ERROR_WINHTTP_LOGIN_FAILURE`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_UNABLE_TO_DOWNLOAD_SCRIPT`, `ERROR_WINHTTP_UNRECOGNIZED_SCHEME`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_AUTO_PROXY_SERVICE_ERROR`, `ERROR_WINHTTP_BAD_AUTO_PROXY_SCRIPT`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_INVALID_URL`, `ERROR_WINHTTP_LOGIN_FAILURE`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_UNABLE_TO_DOWNLOAD_SCRIPT`, `ERROR_WINHTTP_UNRECOGNIZED_SCHEME`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpGetProxyForUrl(nullptr, L"", nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -992,7 +992,7 @@ The WinHttpGetProxyForUrlEx function retrieves the proxy data for the specified 
 | 3 | `pContext` | `std::uintptr_t` | `in` | `8/4B` | Context data that will be passed to the completion callback function. |
 
 - **Returns:** A status code indicating the result of the operation.
-- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_WINHTTP_AUTO_PROXY_SERVICE_ERROR`, `ERROR_WINHTTP_BAD_AUTO_PROXY_SCRIPT`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INVALID_URL`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_UNABLE_TO_DOWNLOAD_SCRIPT`, `ERROR_WINHTTP_UNRECOGNIZED_SCHEME`, `ERROR_NOT_ENOUGH_MEMORY`, `S_OK`, `E_UNEXPECTED`
+- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_WINHTTP_AUTO_PROXY_SERVICE_ERROR`, `ERROR_WINHTTP_BAD_AUTO_PROXY_SCRIPT`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INVALID_URL`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_UNABLE_TO_DOWNLOAD_SCRIPT`, `ERROR_WINHTTP_UNRECOGNIZED_SCHEME`, `ERROR_NOT_ENOUGH_MEMORY`, `E_UNEXPECTED`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpGetProxyForUrlEx(nullptr, L"", nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1019,7 +1019,7 @@ Routine `WinHttpGetProxyForUrlEx2` in the WinHTTP client networking library (`wi
 | 5 | `pContext` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `S_OK`, `E_UNEXPECTED`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `E_UNEXPECTED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpGetProxyForUrlEx2(nullptr, L"", nullptr, 0U, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1064,7 +1064,7 @@ The WinHttpGetProxyResult function retrieves the results of a call to WinHttpGet
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `winhttp!InternalWinHttpGetProxyResult`
-- **Callers (7 across corpus):** `aadauthhelper!WinHttpRequest::CompleteAutoProxySendRequest`, `aadcloudap!WinHttpRequest::CompleteAutoProxySendRequest`, `doclient!`GetProxiesForUrl'::`2'::<lambda_1>::<lambda_invoker`, `domiprov!`GetProxiesForUrl'::`2'::<lambda_1>::<lambda_invoker`, `dsreg!WinHttpRequest::CompleteAutoProxySendRequest`, `mpssvc!GetProxyForUrlCallback`
+- **Callers (7 across corpus):** `aadauthhelper!WinHttpRequest::CompleteAutoProxySendRequest`, `aadcloudap!WinHttpRequest::CompleteAutoProxySendRequest`, `` doclient!`GetProxiesForUrl'::`2'::<lambda_1>::<lambda_invoker ``, `` domiprov!`GetProxiesForUrl'::`2'::<lambda_1>::<lambda_invoker ``, `dsreg!WinHttpRequest::CompleteAutoProxySendRequest`, `mpssvc!GetProxyForUrlCallback`
 - **Signature:** `std::uint32_t CBNT_WINAPI WinHttpGetProxyResult(void* hResolver, void* pProxyResult)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -1119,7 +1119,7 @@ Routine `WinHttpGetProxySettingsEx` in the WinHTTP client networking library (`w
 | 3 | `pContext` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `E_UNEXPECTED`, `E_HANDLE`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_UNEXPECTED`, `E_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpGetProxySettingsEx(nullptr, 0U, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1165,7 +1165,7 @@ Routine `WinHttpGetProxySettingsVersion` in the WinHTTP client networking librar
 | 1 | `pdwProxySettingsVersion` | `std::uint32_t*` | `out, opt` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving proxy settings version on output. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
 ```cpp
 std::uint32_t pdwProxySettingsVersionVal{};
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpGetProxySettingsVersion(nullptr, &pdwProxySettingsVersionVal);
@@ -1181,7 +1181,7 @@ Routine `WinHttpGetTunnelSocket` in the WinHTTP client networking library (`winh
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WPP_SF_q`, `winhttp!WinHttpGetTunnelSocketInternal`, `winhttp!WPP_SF_d`, `winhttp!WxEtwEndActivity`
 - **Callers (1 across corpus):** `wpnprv!sub_18006A654`
-- **Signature:** `std::uintptr_t CBNT_WINAPI WinHttpGetTunnelSocket(void* objectContext, std::uint64_t* outQword, void** outPointer, std::uint32_t* outValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI WinHttpGetTunnelSocket(void* objectContext, std::uint64_t* outQword, void** outPointer, std::uint32_t* httpValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1221,7 +1221,7 @@ The WinHttpOpen function initializes, for an application, the use of WinHTTP fun
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Unsigned long integer value that contains the flags that indicate various options affecting the behavior of this function. This parameter can have the following value. |
 
 - **Returns:** Returns a valid session handle if successful, or NULL otherwise. To retrieve extended error information, call GetLastError . Among the error codes returned are the following.
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `E_INVALIDARG`, `S_OK`, `ERROR_WINHTTP_SHUTDOWN`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `E_INVALIDARG`, `ERROR_WINHTTP_SHUTDOWN`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpOpen(L"", 0U, L"", L"", 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1250,7 +1250,7 @@ The WinHttpOpenRequest function creates an HTTP request handle. In `winhttp.dll`
 | 6 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Unsigned long integer value that contains the Internet flag values. This can be one or more of the following values: |
 
 - **Returns:** Returns a valid HTTP request handle if successful, or NULL if not. For extended error information, call GetLastError . Among the error codes returned are the following.
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_INVALID_URL`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_UNRECOGNIZED_SCHEME`, `ERROR_NOT_ENOUGH_MEMORY`, `S_OK`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_INVALID_URL`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_UNRECOGNIZED_SCHEME`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpOpenRequest(nullptr, L"", L"", L"", L"", nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1272,7 +1272,7 @@ Routine `WinHttpPacJsWorkerMain` in the WinHTTP client networking library (`winh
 | 1 | `destination` | `std::uint16_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for destination. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpPacJsWorkerMain(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1287,7 +1287,7 @@ Routine `WinHttpProbeConnectivity` in the WinHTTP client networking library (`wi
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `winhttp!WinHttpProbeConnectivityInternal`, `winhttp!WxReportSwallowedFatalException`
 - **Callers (4 across corpus):** `ethernetmediamanager!sub_18003344C`, `networkmobilesettings!SystemSettings::DataModel::CProxyProbe::_ProbeConnec`, `winhttp!ConnectionSetProxyCredentials`, `wlanmediamanager!sub_18007DCC8`
-- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpProbeConnectivity(void* hSession, wchar_t* pwszUserName, wchar_t* pwszPassword, wchar_t* pszDest, std::uint32_t* outValue, std::int32_t* outInt)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpProbeConnectivity(void* hSession, wchar_t* pwszUserName, wchar_t* pwszPassword, wchar_t* pszDest, std::uint32_t* httpValueOut, std::int32_t* outInt)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1403,7 +1403,7 @@ The WinHttpQueryAuthSchemes function returns the authorization schemes that are 
 | 3 | `pdwAuthTarget` | `std::uint32_t*` | `out` | `8/4B` | An unsigned integer that specifies a flag that contains the authentication target. This parameter can return one or more flags that are identified in the following table. |
 
 - **Returns:** Returns TRUE if successful, or FALSE if unsuccessful. To get extended error information, call GetLastError . The following table identifies the error codes that are returned.
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `S_OK`, `S_FALSE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t supportedSchemesVal{};
 std::uint32_t firstSchemeVal{};
@@ -1430,7 +1430,7 @@ Routine `WinHttpQueryConnectionGroup` in the WinHTTP client networking library (
 | 3 | `ppResult` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving result on output. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpQueryConnectionGroup(nullptr, nullptr, 0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1455,7 +1455,7 @@ The WinHttpQueryDataAvailable function returns the amount of data, in bytes, ava
 | 1 | `numberOfBytesAvailable` | `std::uint32_t*` | `out` | `8/4B` | A pointer to an unsigned long integer variable that receives the number of available bytes. When WinHTTP is used in asynchronous mode, always set this parameter to NULL and retrieve data in the callback function; not doing so can cause a memory fault. |
 
 - **Returns:** Returns TRUE if the function succeeds, or FALSE otherwise. To get extended error data, call GetLastError . Among the error codes returned are the following.
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_CONNECTION_ERROR`, `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_TIMEOUT`, `ERROR_NOT_ENOUGH_MEMORY`, `S_OK`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_CONNECTION_ERROR`, `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_TIMEOUT`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
 ```cpp
 std::uint32_t numberOfBytesAvailableVal{};
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpQueryDataAvailable(nullptr, &numberOfBytesAvailableVal);
@@ -1484,7 +1484,7 @@ The WinHttpQueryHeaders function retrieves header information associated with an
 | 5 | `index` | `std::uint32_t*` | `inout` | `8/4B` | Pointer to a zero-based header index used to enumerate multiple headers with the same name. |
 
 - **Returns:** Returns TRUE if successful, or FALSE otherwise. To get extended error information, call GetLastError . Among the error codes returned are the following.
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_HEADER_NOT_FOUND`, `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `S_OK`, `ERROR_ARITHMETIC_OVERFLOW`, `EINVAL`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_HEADER_NOT_FOUND`, `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_ARITHMETIC_OVERFLOW`, `EINVAL`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t bufferLengthVal{};
 std::uint32_t indexVal{};
@@ -1546,7 +1546,7 @@ The WinHttpQueryOption function queries an Internet option on the specified hand
 | 3 | `bufferLength` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to an unsigned long integer variable that contains the length of lpBuffer , in bytes. |
 
 - **Returns:** Returns TRUE if successful, or FALSE otherwise. To get a specific error message, call GetLastError . Among the error codes returned are the following:
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_INVALID_OPTION`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_INVALID_OPTION`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t bufferLengthVal{};
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpQueryOption(nullptr, 0U, nullptr, &bufferLengthVal);
@@ -1573,7 +1573,7 @@ The WinHttpReadData function reads data from a handle opened by the WinHttpOpenR
 | 3 | `numberOfBytesRead` | `std::uint32_t*` | `out` | `8/4B` | Pointer to an unsigned long integer variable that receives the number of bytes read. |
 
 - **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . The following table identifies the error codes that are returned.
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_CONNECTION_ERROR`, `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_RESPONSE_DRAIN_OVERFLOW`, `ERROR_WINHTTP_TIMEOUT`, `ERROR_NOT_ENOUGH_MEMORY`, `S_OK`, `S_FALSE`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_CONNECTION_ERROR`, `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_RESPONSE_DRAIN_OVERFLOW`, `ERROR_WINHTTP_TIMEOUT`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
 ```cpp
 std::uint32_t numberOfBytesReadVal{};
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpReadData(nullptr, nullptr, 0U, &numberOfBytesReadVal);
@@ -1604,7 +1604,7 @@ Routine `WinHttpReadDataEx` in the WinHTTP client networking library (`winhttp.d
 | 6 | `pvProperty` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pv property storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
 ```cpp
 std::uint32_t numberOfBytesReadVal{};
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpReadDataEx(nullptr, nullptr, 0U, &numberOfBytesReadVal, 0ULL, 0U, nullptr);
@@ -1650,7 +1650,7 @@ Routine `WinHttpReadProxySettingsHvsi` in the WinHTTP client networking library 
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!ReadProxySettingsHvsiInternal`, `winhttp!WxEtwEndActivity`, `winhttp!WxReportSwallowedFatalException`
-- **Signature:** `std::uintptr_t CBNT_WINAPI WinHttpReadProxySettingsHvsi(void* objectContext, const std::uint16_t* inputWords, std::int32_t value, std::int32_t value2, std::int32_t value3, std::uint32_t* outValue, std::int32_t* outInt, void* context)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI WinHttpReadProxySettingsHvsi(void* objectContext, const std::uint16_t* inputWords, std::int32_t value, std::int32_t value2, std::int32_t value3, std::uint32_t* httpValueOut, std::int32_t* outInt, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1763,7 +1763,7 @@ The WinHttpResetAutoProxy function resets the auto-proxy. In `winhttp.dll`, it a
 | 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that affects the reset operation. The following flags are supported as defined in the Winhttp.h header file. |
 
 - **Returns:** A code indicating the success or failure of the operation.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_WINHTTP_INCORRECT_HANDLE`, `HRESULT_FROM_WIN32(ERROR_SUCCESS)`, `S_OK`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_WINHTTP_INCORRECT_HANDLE`, `HRESULT_FROM_WIN32(ERROR_SUCCESS)`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpResetAutoProxy(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -1779,7 +1779,7 @@ Routine `WinHttpResolverGetProxyForUrl` in the WinHTTP client networking library
 - **Direct Callees:** `winhttp!WxGetProxyForUrl`, `winhttp!WPP_SF_d`, `winhttp!WPP_SF_dq`, `winhttp!WPP_SF_Dqqqqq`, `winhttp!WxReportSwallowedFatalException`, `ntdll!RtlNtStatusToDosError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (5 across corpus):** `wininet!HTTP_REQUEST_HANDLE_OBJECT::HttpSendRequest_WindowsG`, `wininet!InternalInternetSyncGetProxyForUrlW`, `wininet!InternetGetProxyForUrlInternal`, `wininet!CPreConnectData::ProcessNext`, `wininet!INTERNET_HANDLE_OBJECT::SessionGetProxyForUrl`
-- **Signature:** `std::int32_t CBNT_WINAPI WinHttpResolverGetProxyForUrl(std::uintptr_t contextValue, void* context, void* context2, void* context3, void* context4, void* context5, void** outPointer)`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpResolverGetProxyForUrl(std::uintptr_t httpTarget, void* context, void* context2, void* context3, void* context4, void* context5, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1792,7 +1792,7 @@ Routine `WinHttpResolverGetProxyForUrl` in the WinHTTP client networking library
 | 6 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `E_UNEXPECTED`, `E_INVALIDARG`, `S_OK`, `ERROR_MORE_DATA`
+- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `E_UNEXPECTED`, `E_INVALIDARG`, `ERROR_MORE_DATA`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpResolverGetProxyForUrl(0ULL, nullptr, nullptr, nullptr, nullptr, nullptr, &outPointerOut);
@@ -1849,8 +1849,8 @@ The WinHttpSendRequest function sends the specified request to the HTTP server.
 | 5 | `dwTotalLength` | `std::uint32_t` | `in` | `4/4B` | An unsigned long integer value that contains the length, in bytes, of the total data sent. |
 | 6 | `dwContext` | `std::uintptr_t` | `in` | `8/4B` | A pointer to a pointer-sized variable that contains an application-defined value that is passed, with the request handle, to any callback functions. |
 
-- **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . Error codes are listed in the following table.
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_CANNOT_CONNECT`, `ERROR_WINHTTP_CLIENT_AUTH_CERT_NEEDED`, `ERROR_WINHTTP_CONNECTION_ERROR`, `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_INVALID_URL`, `ERROR_WINHTTP_LOGIN_FAILURE`, `ERROR_WINHTTP_NAME_NOT_RESOLVED`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_RESPONSE_DRAIN_OVERFLOW`, `ERROR_WINHTTP_SECURE_FAILURE`, `ERROR_WINHTTP_SHUTDOWN`, `ERROR_WINHTTP_TIMEOUT`, `ERROR_WINHTTP_UNRECOGNIZED_SCHEME`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_WINHTTP_RESEND_REQUEST`, `E_INVALIDARG`, `S_OK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . Error codes are listed in the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_CANNOT_CONNECT`, `ERROR_WINHTTP_CLIENT_AUTH_CERT_NEEDED`, `ERROR_WINHTTP_CONNECTION_ERROR`, `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_INVALID_URL`, `ERROR_WINHTTP_LOGIN_FAILURE`, `ERROR_WINHTTP_NAME_NOT_RESOLVED`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_RESPONSE_DRAIN_OVERFLOW`, `ERROR_WINHTTP_SECURE_FAILURE`, `ERROR_WINHTTP_SHUTDOWN`, `ERROR_WINHTTP_TIMEOUT`, `ERROR_WINHTTP_UNRECOGNIZED_SCHEME`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_WINHTTP_RESEND_REQUEST`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpSendRequest(nullptr, L"", 0U, nullptr, 0U, 0U, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1878,7 +1878,7 @@ The WinHttpSetCredentials function passes the required authorization credentials
 | 5 | `pAuthParams` | `void*` | `in` | `8/4B` | This parameter is reserved and must be NULL . |
 
 - **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . The following table identifies the error codes returned.
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `S_OK`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpSetCredentials(nullptr, 0U, 0U, L"", L"", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1901,7 +1901,7 @@ Use of WinHttpSetDefaultProxyConfiguration is deprecated on Windows 8.1 and newe
 | 0 | `pProxyInfo` | `void*` | `in` | `8/4B` | A pointer to a variable of type WINHTTP_PROXY_INFO that specifies the default proxy configuration. |
 
 - **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . Among the error codes returned are the following.
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpSetDefaultProxyConfiguration(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1927,7 +1927,7 @@ The WinHttpSetOption function sets an Internet option. In `winhttp.dll`, it acce
 | 3 | `dwBufferLength` | `std::uint32_t` | `in` | `4/4B` | Unsigned long integer value that contains the length of the lpBuffer buffer. The length of the buffer is specified in characters for the following options; for all other options, the length is specified in bytes. |
 
 - **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . Among the error codes returned are the following:
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_INVALID_OPTION`, `ERROR_INVALID_PARAMETER`, `ERROR_WINHTTP_OPTION_NOT_SETTABLE`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_INVALID_OPTION`, `ERROR_INVALID_PARAMETER`, `ERROR_WINHTTP_OPTION_NOT_SETTABLE`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpSetOption(nullptr, 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1950,7 +1950,7 @@ Routine `WinHttpSetProxySettingsPerUser` in the WinHTTP client networking librar
 | 0 | `fProxySettingsPerUser` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying proxy settings per user. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `HRESULT_FROM_WIN32(ERROR_SUCCESS)`, `E_UNEXPECTED`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `E_INVALIDARG`, `S_OK`, `ERROR_WINHTTP_SHUTDOWN`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `HRESULT_FROM_WIN32(ERROR_SUCCESS)`, `E_UNEXPECTED`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `E_INVALIDARG`, `ERROR_WINHTTP_SHUTDOWN`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpSetProxySettingsPerUser(0);
 if (res.has_value()) { /* consume *res */ }
@@ -1992,7 +1992,7 @@ The WinHttpSetStatusCallback function sets up a callback function that WinHTTP c
 | 3 | `dwReserved` | `std::uintptr_t` | `in` | `8/4B` | This parameter is reserved and must be NULL . |
 
 - **Returns:** If successful, returns a pointer to the previously defined status callback function or NULL if there was no previously defined status callback function.
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `S_OK`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpSetStatusCallback(nullptr, nullptr, 0U, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -2019,7 +2019,7 @@ The WinHttpSetTimeouts function sets time-outs involved with HTTP transactions.
 | 4 | `nReceiveTimeout` | `std::int32_t` | `in` | `4/4B` | A value of type integer that specifies the time-out value, in milliseconds, to receive a response to a request. If a response takes longer than this time-out value, the request is canceled. The initial value is 30,000 (30 seconds). |
 
 - **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . Among the error codes returned are the following.
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `S_OK`, `S_FALSE`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpSetTimeouts(nullptr, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2043,7 +2043,7 @@ The WinHttpTimeFromSystemTime function formats a date and time according to the 
 | 1 | `pwszTime` | `wchar_t*` | `out` | `8/4B` | A pointer to a string buffer that receives the formatted date and time. The buffer should equal to the size, in bytes, of WINHTTP_TIME_FORMAT_BUFSIZE. |
 
 - **Returns:** Returns TRUE if successful, or FALSE otherwise. To get extended error information, call GetLastError . Error codes include the following.
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_INTERNAL_ERROR`, `S_OK`, `EINVAL`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INTERNAL_ERROR`, `EINVAL`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 wchar_t pwszTimeBuf[64]{};
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpTimeFromSystemTime(nullptr, pwszTimeBuf);
@@ -2059,7 +2059,7 @@ The WinHttpTimeToSystemTime function takes an HTTP time/date string and converts
 - **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WPP_SF_Sq`, `winhttp!WxStringCchLengthDWordW`, `ucrtbase!_o__resetstkoflw`, `ntdll!RtlAllocateHeap`, `kernelbase!WideCharToMultiByte`, `winhttp!InternetTimeToSystemTimeA`, `kernelbase!GetLastError`, `winhttp!WPP_SF_d`, `winhttp!WxEtwEndActivity`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Callers (14 across corpus):** `doclient!`CHttpAgent::QueryRetryAfter'::`1'::catch$3`, `domiprov!`CHttpAgent::QueryRetryAfter'::`1'::catch$3`, `mcrecvsrc!sub_1800CF734`, `mcrecvsrc!sub_1800CFAE8`, `mfnetsrc!sub_180127AEC`, `mfnetsrc!sub_180127EA0`
+- **Callers (14 across corpus):** `` doclient!`CHttpAgent::QueryRetryAfter'::`1'::catch$3 ``, `` domiprov!`CHttpAgent::QueryRetryAfter'::`1'::catch$3 ``, `mcrecvsrc!sub_1800CF734`, `mcrecvsrc!sub_1800CFAE8`, `mfnetsrc!sub_180127AEC`, `mfnetsrc!sub_180127EA0`
 - **Signature:** `std::int32_t CBNT_WINAPI WinHttpTimeToSystemTime(const wchar_t* pwszTime, SYSTEMTIME* pst)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -2068,7 +2068,7 @@ The WinHttpTimeToSystemTime function takes an HTTP time/date string and converts
 | 1 | `pst` | `SYSTEMTIME*` | `out` | `8/4B` | Pointer to the SYSTEMTIME structure that receives the converted time. |
 
 - **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . Among the error codes returned is:
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_INTERNAL_ERROR`, `S_OK`, `ERROR_ARITHMETIC_OVERFLOW`, `EINVAL`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_ARITHMETIC_OVERFLOW`, `EINVAL`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpTimeToSystemTime(L"", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2108,12 +2108,12 @@ The WinHttpWebSocketClose function closes a WebSocket connection. In `winhttp.dl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWebSocket` | `void*` | `in` | `8/4B` | Type: HINTERNET Handle to a WebSocket. Note WinHttpWebSocketClose does not close this handle. To close the handle, call WinHttpCloseHandle on hWebSocket once it is no longer needed. |
-| 1 | `usStatus` | `std::uint16_t` | `in` | `2/2B` | Type: USHORT A close status code. See WINHTTP_WEB_SOCKET_CLOSE_STATUS for possible values. |
-| 2 | `pvReason` | `void*` | `in, opt` | `8/4B` | Type: PVOID A detailed reason for the close. |
-| 3 | `dwReasonLength` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The length of pvReason , in bytes. If pvReason is NULL, this must be 0. This value must be within the range of 0 to 123. |
+| 0 | `hWebSocket` | `void*` | `in` | `8/4B` | Handle to a WebSocket. Note WinHttpWebSocketClose does not close this handle. To close the handle, call WinHttpCloseHandle on hWebSocket once it is no longer needed. |
+| 1 | `usStatus` | `std::uint16_t` | `in` | `2/2B` | A close status code. See WINHTTP_WEB_SOCKET_CLOSE_STATUS for possible values. |
+| 2 | `pvReason` | `void*` | `in, opt` | `8/4B` | A detailed reason for the close. |
+| 3 | `dwReasonLength` | `std::uint32_t` | `in` | `4/4B` | The length of pvReason , in bytes. If pvReason is NULL, this must be 0. This value must be within the range of 0 to 123. |
 
-- **Returns:** Type: DWORD With the following exception, all error codes indicate that the underlying TCP connection has been aborted.
+- **Returns:** With the following exception, all error codes indicate that the underlying TCP connection has been aborted.
 - **Possible Error / Status Codes:** `ERROR_INVALID_OPERATION`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SERVER_RESPONSE`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpWebSocketClose(nullptr, 0U, nullptr, 0U);
@@ -2133,10 +2133,10 @@ The WinHttpWebSocketCompleteUpgrade function completes a WebSocket handshake sta
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hRequest` | `void*` | `in` | `8/4B` | Type: HINTERNET HTTP request handle used to send a WebSocket handshake. |
-| 1 | `pContext` | `std::uintptr_t` | `in, opt` | `8/4B` | Type: DWORD_PTR Context to be associated with the new handle. |
+| 0 | `hRequest` | `void*` | `in` | `8/4B` | HTTP request handle used to send a WebSocket handshake. |
+| 1 | `pContext` | `std::uintptr_t` | `in, opt` | `8/4B` | Context to be associated with the new handle. |
 
-- **Returns:** Type: HINTERNET A new WebSocket handle. If NULL, call GetLastError to determine the cause of failure.
+- **Returns:** A new WebSocket handle. If NULL, call GetLastError to determine the cause of failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpWebSocketCompleteUpgrade(nullptr, 0ULL);
@@ -2156,14 +2156,14 @@ The WinHttpWebSocketQueryCloseStatus function retrieves the close status sent by
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWebSocket` | `void*` | `in` | `8/4B` | Type: HINTERNET Handle to a WebSocket |
-| 1 | `pusStatus` | `std::uint16_t*` | `out` | `8/4B` | Type: USHORT* A pointer to a close status code that will be filled upon return. See WINHTTP_WEB_SOCKET_CLOSE_STATUS for possible values. |
-| 2 | `pvReason` | `void*` | `out` | `8/4B` | Type: PVOID A pointer to a buffer that will receive a close reason on return. |
-| 3 | `dwReasonLength` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The length of the pvReason buffer, in bytes. |
-| 4 | `pdwReasonLengthConsumed` | `std::uint32_t*` | `out` | `8/4B` | Type: DWORD* The number of bytes consumed. If pvReason is NULL and dwReasonLength is 0, pdwReasonLengthConsumed will contain the size of the buffer that needs to be allocated by the calling application. |
+| 0 | `hWebSocket` | `void*` | `in` | `8/4B` | Handle to a WebSocket |
+| 1 | `pusStatus` | `std::uint16_t*` | `out` | `8/4B` | A pointer to a close status code that will be filled upon return. See WINHTTP_WEB_SOCKET_CLOSE_STATUS for possible values. |
+| 2 | `pvReason` | `void*` | `out` | `8/4B` | A pointer to a buffer that will receive a close reason on return. |
+| 3 | `dwReasonLength` | `std::uint32_t` | `in` | `4/4B` | The length of the pvReason buffer, in bytes. |
+| 4 | `pdwReasonLengthConsumed` | `std::uint32_t*` | `out` | `8/4B` | The number of bytes consumed. If pvReason is NULL and dwReasonLength is 0, pdwReasonLengthConsumed will contain the size of the buffer that needs to be allocated by the calling application. |
 
-- **Returns:** Type: DWORD NO_ERROR on success. Otherwise an error code.
-- **Possible Error / Status Codes:** `NO_ERROR`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_OPERATION`, `ERROR_INVALID_PARAMETER`
+- **Returns:** NO_ERROR on success. Otherwise an error code.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_OPERATION`, `ERROR_INVALID_PARAMETER`
 ```cpp
 std::uint32_t pdwReasonLengthConsumedVal{};
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpWebSocketQueryCloseStatus(nullptr, nullptr, nullptr, 0U, &pdwReasonLengthConsumedVal);
@@ -2185,14 +2185,14 @@ The WinHttpWebSocketReceive function receives data from a WebSocket connection.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWebSocket` | `void*` | `in` | `8/4B` | Type: HINTERNET Handle to a WebSocket. |
-| 1 | `pvBuffer` | `void*` | `out` | `8/4B` | Type: PVOID Pointer to a buffer to receive the data. |
-| 2 | `dwBufferLength` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Length of pvBuffer , in bytes. |
-| 3 | `pdwBytesRead` | `std::uint32_t*` | `out` | `8/4B` | Type: DWORD* Pointer to a DWORD that receives the number of bytes read from the connection at the end of the operation. This is set only if WinHttpWebSocketReceive returns NO_ERROR and the handle was opened in synchronous mode. |
-| 4 | `peBufferType` | `void*` | `out` | `8/4B` | Type: WINHTTP_WEB_SOCKET_BUFFER_TYPE * The type of a returned buffer. This is only set if WinHttpWebSocketReceive returns NO_ERROR and the handle was opened in synchronous mode. |
+| 0 | `hWebSocket` | `void*` | `in` | `8/4B` | Handle to a WebSocket. |
+| 1 | `pvBuffer` | `void*` | `out` | `8/4B` | Pointer to a buffer to receive the data. |
+| 2 | `dwBufferLength` | `std::uint32_t` | `in` | `4/4B` | Length of pvBuffer , in bytes. |
+| 3 | `pdwBytesRead` | `std::uint32_t*` | `out` | `8/4B` | Pointer to a DWORD that receives the number of bytes read from the connection at the end of the operation. This is set only if WinHttpWebSocketReceive returns NO_ERROR and the handle was opened in synchronous mode. |
+| 4 | `peBufferType` | `void*` | `out` | `8/4B` | The type of a returned buffer. This is only set if WinHttpWebSocketReceive returns NO_ERROR and the handle was opened in synchronous mode. |
 
-- **Returns:** Type: DWORD NO_ERROR on success. Otherwise an error code.
-- **Possible Error / Status Codes:** `NO_ERROR`, `ERROR_INVALID_OPERATION`, `ERROR_INVALID_PARAMETER`, `ERROR_WINHTTP_INVALID_SERVER_RESPONSE`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** NO_ERROR on success. Otherwise an error code.
+- **Possible Error / Status Codes:** `ERROR_INVALID_OPERATION`, `ERROR_INVALID_PARAMETER`, `ERROR_WINHTTP_INVALID_SERVER_RESPONSE`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t pdwBytesReadVal{};
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpWebSocketReceive(nullptr, nullptr, 0U, &pdwBytesReadVal, nullptr);
@@ -2212,13 +2212,13 @@ The WinHttpWebSocketSend function sends data over a WebSocket connection.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWebSocket` | `void*` | `in` | `8/4B` | Type: HINTERNET Handle to a websocket. |
-| 1 | `eBufferType` | `std::uint32_t` | `in` | `4/4B` | Type: WINHTTP_WEB_SOCKET_BUFFER_TYPE Type of buffer. Note Do not specify WINHTTP_WEB_SOCKET_CLOSE_BUFFER_TYPE . Use WinHttpWebSocketClose or WinHttpWebSocketShutdown to close the connection. |
-| 2 | `pvBuffer` | `void*` | `in` | `8/4B` | Type: PVOID Pointer to a buffer containing the data to send. Can be NULL only if dwBufferLength is 0. |
-| 3 | `dwBufferLength` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Length of pvBuffer . |
+| 0 | `hWebSocket` | `void*` | `in` | `8/4B` | Handle to a websocket. |
+| 1 | `eBufferType` | `std::uint32_t` | `in` | `4/4B` | Type of buffer. Note Do not specify WINHTTP_WEB_SOCKET_CLOSE_BUFFER_TYPE . Use WinHttpWebSocketClose or WinHttpWebSocketShutdown to close the connection. |
+| 2 | `pvBuffer` | `void*` | `in` | `8/4B` | Pointer to a buffer containing the data to send. Can be NULL only if dwBufferLength is 0. |
+| 3 | `dwBufferLength` | `std::uint32_t` | `in` | `4/4B` | Length of pvBuffer . |
 
-- **Returns:** Type: DWORD NO_ERROR on success. Otherwise an error code.
-- **Possible Error / Status Codes:** `NO_ERROR`, `ERROR_INVALID_OPERATION`, `ERROR_INVALID_PARAMETER`
+- **Returns:** NO_ERROR on success. Otherwise an error code.
+- **Possible Error / Status Codes:** `ERROR_INVALID_OPERATION`, `ERROR_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpWebSocketSend(nullptr, 0U, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -2236,12 +2236,12 @@ The WinHttpWebSocketShutdown function sends a close frame to a WebSocket server 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWebSocket` | `void*` | `in` | `8/4B` | Type: HINTERNET Handle to a WebSocket. Note WinHttpWebSocketShutdown does not close this handle. To close the handle, call WinHttpCloseHandle on hWebSocket once it is no longer needed. |
-| 1 | `usStatus` | `std::uint16_t` | `in` | `2/2B` | Type: USHORT A close status code. See WINHTTP_WEB_SOCKET_CLOSE_STATUS for possible values. |
-| 2 | `pvReason` | `void*` | `in, opt` | `8/4B` | Type: PVOID A detailed reason for the close. |
-| 3 | `dwReasonLength` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The length of pvReason , in bytes. If pvReason is NULL, this must be 0. This value must be within the range of 0 to 123. |
+| 0 | `hWebSocket` | `void*` | `in` | `8/4B` | Handle to a WebSocket. Note WinHttpWebSocketShutdown does not close this handle. To close the handle, call WinHttpCloseHandle on hWebSocket once it is no longer needed. |
+| 1 | `usStatus` | `std::uint16_t` | `in` | `2/2B` | A close status code. See WINHTTP_WEB_SOCKET_CLOSE_STATUS for possible values. |
+| 2 | `pvReason` | `void*` | `in, opt` | `8/4B` | A detailed reason for the close. |
+| 3 | `dwReasonLength` | `std::uint32_t` | `in` | `4/4B` | The length of pvReason , in bytes. If pvReason is NULL, this must be 0. This value must be within the range of 0 to 123. |
 
-- **Returns:** Type: DWORD With the following exception, all error codes indicate that the underlying TCP connection has been aborted.
+- **Returns:** With the following exception, all error codes indicate that the underlying TCP connection has been aborted.
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpWebSocketShutdown(nullptr, 0U, nullptr, 0U);
@@ -2269,7 +2269,7 @@ The WinHttpWriteData function writes request data to an HTTP server.
 | 3 | `numberOfBytesWritten` | `std::uint32_t*` | `out` | `8/4B` | Pointer to an unsigned long integer variable that receives the number of bytes written to the buffer. |
 
 - **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . Among the error codes returned are:
-- **Possible Error / Status Codes:** `ERROR_WINHTTP_CONNECTION_ERROR`, `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_TIMEOUT`, `ERROR_NOT_ENOUGH_MEMORY`, `S_OK`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_CONNECTION_ERROR`, `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_TIMEOUT`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
 ```cpp
 std::uint32_t numberOfBytesWrittenVal{};
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpWriteData(nullptr, nullptr, 0U, &numberOfBytesWrittenVal);

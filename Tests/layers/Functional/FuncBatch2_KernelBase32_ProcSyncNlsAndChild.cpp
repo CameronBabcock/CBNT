@@ -121,8 +121,8 @@ int ChildK32GlobalState()
 
     // Error mode, thread error mode, DLL directory, File APIs ANSI/OEM, LastError (KB + K32)
     const std::uint32_t prevEm = KB::InvokeSetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX).value();
-    childVerify.VerifyNe(K32::InvokeGetErrorMode(), 0xFFFFFFFFFFFFFFFFULL, "InvokeGetErrorMode");
-    childVerify.VerifyNe(KB::InvokeGetErrorMode(), 0xFFFFFFFFFFFFFFFFULL, "InvokeGetErrorMode");
+    { const auto em = K32::InvokeGetErrorMode(); childVerify.VerifyCond(em.has_value() && (*em & ~0x8007U) == 0U, "K32::InvokeGetErrorMode"); }
+    { const auto em = KB::InvokeGetErrorMode(); childVerify.VerifyCond(em.has_value() && (*em & ~0x8007U) == 0U, "KB::InvokeGetErrorMode"); }
     std::uint32_t oldTem = 0U;
     if (KB::InvokeSetThreadErrorMode(SEM_FAILCRITICALERRORS, &oldTem).value() == 0) return 25;
     if (K32::InvokeSetThreadErrorMode(oldTem, &oldTem).value() == 0) return 26;
@@ -136,15 +136,21 @@ int ChildK32GlobalState()
     if (cookie == nullptr) return 30;
     if (KB::InvokeRemoveDllDirectory(cookie).value() == 0) return 31;
 
-    static_cast<void>(KB::InvokeSetFileApisToOEM());
-    if (K32::InvokeAreFileApisANSI().value() != 0) return 32;
-    static_cast<void>(K32::InvokeSetFileApisToANSI());
-    if (KB::InvokeAreFileApisANSI().value() == 0) return 33;
+    childVerify.VerifyVoid(KB::InvokeSetFileApisToOEM(), "SetFileApisToOEM");
+    childVerify.VerifyBoolFalse(K32::InvokeAreFileApisANSI(), "AreFileApisANSI[k32_oem]");
+    childVerify.VerifyBoolFalse(KB::InvokeAreFileApisANSI(), "AreFileApisANSI[kb_oem]");
+    childVerify.VerifyVoid(K32::InvokeSetFileApisToANSI(), "SetFileApisToANSI");
+    childVerify.VerifyBoolTrue(K32::InvokeAreFileApisANSI(), "AreFileApisANSI[k32_ansi]");
+    childVerify.VerifyBoolTrue(KB::InvokeAreFileApisANSI(), "AreFileApisANSI[kb_ansi]");
 
-    static_cast<void>(KB::InvokeSetLastError(ERROR_INVALID_DATA));
-    if (K32::InvokeGetLastError().value() != static_cast<std::uint32_t>(ERROR_INVALID_DATA)) return 34;
-    static_cast<void>(K32::InvokeSetLastError(0U));
-    if (KB::InvokeGetLastError().value() != 0U) return 35;
+    childVerify.VerifyVoid(KB::InvokeSetLastError(ERROR_INVALID_DATA), "SetLastError[custom_code]");
+    childVerify.VerifyEq(K32::InvokeGetLastError(), static_cast<std::uint64_t>(ERROR_INVALID_DATA), "GetLastError[k32_custom_code]");
+    ::SetLastError(ERROR_INVALID_DATA);
+    childVerify.VerifyEq(KB::InvokeGetLastError(), static_cast<std::uint64_t>(ERROR_INVALID_DATA), "GetLastError[kb_custom_code]");
+    childVerify.VerifyVoid(K32::InvokeSetLastError(0U), "SetLastError[cleared]");
+    childVerify.VerifyEq(KB::InvokeGetLastError(), 0ULL, "GetLastError[kb_cleared]");
+    ::SetLastError(0U);
+    childVerify.VerifyEq(K32::InvokeGetLastError(), 0ULL, "GetLastError[k32_cleared]");
 
     return childVerify.ExitCode();
 }
@@ -152,7 +158,7 @@ int ChildK32GlobalState()
 int ChildK32Exit51()
 {
     const auto rExit = KB::InvokeExitProcess(51U);
-    return (rExit.has_value() && *rExit == 0) ? 99 : 1;
+    return rExit.has_value() ? 99 : 1;
 }
 
 int ChildK32Exit52()
@@ -251,11 +257,11 @@ TEST(Func_KernelBase32_ProcSyncNlsAndChild, SyncPrimitivesThreadsJobsIocpAndThre
     {
         SRWLOCK srw{};
         static_cast<void>(KB::InvokeInitializeSRWLock(&srw));
-        static_cast<void>(KB::InvokeAcquireSRWLockExclusive(&srw));
+        CbNt::Testing::ExpectVoidOk(KB::InvokeAcquireSRWLockExclusive(&srw), "AcquireSRWLockExclusive[1]");
         EXPECT_EQ(K32::InvokeTryAcquireSRWLockShared(&srw).value(), 0);
-        static_cast<void>(K32::InvokeReleaseSRWLockExclusive(&srw));
+        CbNt::Testing::ExpectVoidOk(K32::InvokeReleaseSRWLockExclusive(&srw), "ReleaseSRWLockExclusive[k32]");
         EXPECT_NE(KB::InvokeTryAcquireSRWLockExclusive(&srw).value(), 0);
-        static_cast<void>(KB::InvokeReleaseSRWLockExclusive(&srw));
+        CbNt::Testing::ExpectVoidOk(KB::InvokeReleaseSRWLockExclusive(&srw), "ReleaseSRWLockExclusive[1]");
         static_cast<void>(K32::InvokeAcquireSRWLockShared(&srw));
         static_cast<void>(KB::InvokeReleaseSRWLockShared(&srw));
 
@@ -268,7 +274,7 @@ TEST(Func_KernelBase32_ProcSyncNlsAndChild, SyncPrimitivesThreadsJobsIocpAndThre
         CONDITION_VARIABLE cv{};
         static_cast<void>(KB::InvokeInitializeConditionVariable(&cv));
         static_cast<void>(KB::InvokeWakeConditionVariable(&cv));
-        static_cast<void>(K32::InvokeWakeAllConditionVariable(&cv));
+        CbNt::Testing::ExpectVoidOk(K32::InvokeWakeAllConditionVariable(&cv), "WakeAllConditionVariable");
         EXPECT_EQ(KB::InvokeSleepConditionVariableCS(&cv, &cs, 0U).value(), 0);
         CbNt::Testing::ExpectVoidOk(KB::InvokeLeaveCriticalSection(&cs), "InvokeLeaveCriticalSection");
         CbNt::Testing::ExpectVoidOk(KB::InvokeDeleteCriticalSection(&cs), "InvokeDeleteCriticalSection");
@@ -280,9 +286,9 @@ TEST(Func_KernelBase32_ProcSyncNlsAndChild, SyncPrimitivesThreadsJobsIocpAndThre
         EXPECT_NE(KB::InvokeInitializeCriticalSectionEx(&cs3, 100U, 0U).value(), 0);
         CbNt::Testing::ExpectVoidOk(KB::InvokeDeleteCriticalSection(&cs3), "InvokeDeleteCriticalSection");
 
-        static_cast<void>(KB::InvokeAcquireSRWLockExclusive(&srw));
+        CbNt::Testing::ExpectVoidOk(KB::InvokeAcquireSRWLockExclusive(&srw), "AcquireSRWLockExclusive[2]");
         EXPECT_EQ(K32::InvokeSleepConditionVariableSRW(&cv, &srw, 0U, 0U).value(), 0);
-        static_cast<void>(KB::InvokeReleaseSRWLockExclusive(&srw));
+        CbNt::Testing::ExpectVoidOk(KB::InvokeReleaseSRWLockExclusive(&srw), "ReleaseSRWLockExclusive[2]");
 
         INIT_ONCE io{};
         static_cast<void>(KB::InvokeInitOnceInitialize(&io));
@@ -408,7 +414,7 @@ TEST(Func_KernelBase32_ProcSyncNlsAndChild, SyncPrimitivesThreadsJobsIocpAndThre
         // Threadpool full round-trip (Work, Timer, Wait, Simple, CleanupGroup, Pool)
         PTP_POOL pool = KB::InvokeCreateThreadpool(nullptr).value();
         ASSERT_NE(pool, nullptr);
-        static_cast<void>(KB::InvokeSetThreadpoolThreadMaximum(pool, std::bit_cast<void*>(static_cast<std::uintptr_t>(2U))));
+        static_cast<void>(KB::InvokeSetThreadpoolThreadMaximum(pool, 2U));
         EXPECT_NE(K32::InvokeSetThreadpoolThreadMinimum(pool, 1U).value(), 0);
         PTP_CLEANUP_GROUP cg = KB::InvokeCreateThreadpoolCleanupGroup().value();
         ASSERT_NE(cg, nullptr);
@@ -427,7 +433,7 @@ TEST(Func_KernelBase32_ProcSyncNlsAndChild, SyncPrimitivesThreadsJobsIocpAndThre
         std::memcpy(&ftDue, &rel, sizeof(ftDue));
         static_cast<void>(KB::InvokeSetThreadpoolTimer(tpTm, &ftDue, 0U, 0U));
         ::Sleep(30U);
-        static_cast<void>(K32::InvokeWaitForThreadpoolTimerCallbacks(tpTm, 0U));
+        static_cast<void>(K32::InvokeWaitForThreadpoolTimerCallbacks(tpTm, FALSE));
         static_cast<void>(KB::InvokeCloseThreadpoolTimer(tpTm));
 
         ScopedSyncEvent waitEv(true, true);
@@ -435,7 +441,7 @@ TEST(Func_KernelBase32_ProcSyncNlsAndChild, SyncPrimitivesThreadsJobsIocpAndThre
         ASSERT_NE(tpWt, nullptr);
         static_cast<void>(KB::InvokeSetThreadpoolWait(tpWt, waitEv.Get(), nullptr));
         ::Sleep(30U);
-        static_cast<void>(K32::InvokeWaitForThreadpoolWaitCallbacks(tpWt, 0U));
+        static_cast<void>(K32::InvokeWaitForThreadpoolWaitCallbacks(tpWt, FALSE));
         static_cast<void>(KB::InvokeCloseThreadpoolWait(tpWt));
 
         EXPECT_NE(KB::InvokeTrySubmitThreadpoolCallback(std::bit_cast<void*>(&KbTpSimpleCb), &g_tpWorkRan, nullptr).value(), 0);
@@ -445,7 +451,7 @@ TEST(Func_KernelBase32_ProcSyncNlsAndChild, SyncPrimitivesThreadsJobsIocpAndThre
         }
         EXPECT_EQ(g_tpWorkRan.load(), 1111);
 
-        static_cast<void>(KB::InvokeCloseThreadpoolCleanupGroupMembers(cg, 0U, 0U));
+        static_cast<void>(KB::InvokeCloseThreadpoolCleanupGroupMembers(cg, FALSE, nullptr));
         static_cast<void>(K32::InvokeCloseThreadpoolCleanupGroup(cg));
         static_cast<void>(KB::InvokeCloseThreadpool(pool));
     }

@@ -131,13 +131,13 @@ struct ScopedComMta
     bool ok{ false };
     ScopedComMta() noexcept
     {
-        const auto hr = OLE::InvokeCoInitializeEx(nullptr, COINIT_MULTITHREADED).value_or(-1);
-        if (hr == S_OK || hr == S_FALSE)
+        const auto rCoInit = OLE::InvokeCoInitializeEx(nullptr, COINIT_MULTITHREADED);
+        if (rCoInit.has_value() && (*rCoInit == S_OK || *rCoInit == S_FALSE))
         {
             needUninit = true;
             ok = true;
         }
-        else if (hr == static_cast<std::int32_t>(RPC_E_CHANGED_MODE))
+        else if (rCoInit.has_value() && *rCoInit == static_cast<std::int32_t>(RPC_E_CHANGED_MODE))
         {
             ok = true;
         }
@@ -146,7 +146,7 @@ struct ScopedComMta
     {
         if (needUninit)
         {
-            static_cast<void>(OLE::InvokeCoUninitialize());
+            CbNt::Testing::ExpectVoidOk(OLE::InvokeCoUninitialize(), "Ole32::CoUninitialize");
         }
     }
 };
@@ -422,7 +422,8 @@ TEST(Func_CapShlwApi, PathStringUrlFormattingAndCoreUtilities)
     std::uint32_t pfLen = 256U;
     EXPECT_EQ(SHL::InvokePathCreateFromUrlA(uOutA.data(), pFromU.data(), &pfLen, 0U).value_or(-1), 0);
     wchar_t* pFromUAlloc = nullptr;
-    if (SHL::InvokePathCreateFromUrlAlloc(L"file:///C:/Windows/win.ini", &pFromUAlloc, 0U).value_or(-1) == 0 && pFromUAlloc != nullptr)
+    const auto rFromUAlloc = SHL::InvokePathCreateFromUrlAlloc(L"file:///C:/Windows/win.ini", &pFromUAlloc, 0U);
+    if (rFromUAlloc.has_value() && *rFromUAlloc == 0 && pFromUAlloc != nullptr)
     {
         ::LocalFree(pFromUAlloc);
     }
@@ -509,14 +510,23 @@ TEST(Func_CapShlwApi, RegistryStreamsSharedMemAssocComAndPaletteHelpers)
     CbNt::Testing::ExpectValNe(SHL::InvokeSHRegGetIntW(hRoot, L"missing", 77), 0ULL, "InvokeSHRegGetIntW");
 
     // SHOpenRegStreamA/W + SHOpenRegStream2A/W
-    if (void* rs1 = SHL::InvokeSHOpenRegStream2A(hRoot, "Sub1", "s1", STGM_READWRITE).value_or(nullptr); rs1 != nullptr) ReleaseCom(rs1);
-    if (void* rs2 = SHL::InvokeSHOpenRegStream2W(hRoot, L"Sub1", L"s2", STGM_READWRITE).value_or(nullptr); rs2 != nullptr) ReleaseCom(rs2);
-    if (void* rs3 = SHL::InvokeSHOpenRegStreamA(hRoot, "Sub1", "s3", STGM_READWRITE).value_or(nullptr); rs3 != nullptr) ReleaseCom(rs3);
-    if (void* rs4 = SHL::InvokeSHOpenRegStreamW(hRoot, L"Sub1", L"s4", STGM_READWRITE).value_or(nullptr); rs4 != nullptr) ReleaseCom(rs4);
+    const auto rRs1 = SHL::InvokeSHOpenRegStream2A(hRoot, "Sub1", "s1", STGM_READWRITE);
+    CbNt::Testing::ExpectPtrNonNull(rRs1, "SHOpenRegStream2A");
+    if (rRs1.has_value() && *rRs1 != nullptr) ReleaseCom(*rRs1);
+    const auto rRs2 = SHL::InvokeSHOpenRegStream2W(hRoot, L"Sub1", L"s2", STGM_READWRITE);
+    CbNt::Testing::ExpectPtrNonNull(rRs2, "SHOpenRegStream2W");
+    if (rRs2.has_value() && *rRs2 != nullptr) ReleaseCom(*rRs2);
+    const auto rRs3 = SHL::InvokeSHOpenRegStreamA(hRoot, "Sub1", "s3", STGM_READWRITE);
+    CbNt::Testing::ExpectPtrNonNull(rRs3, "SHOpenRegStreamA");
+    if (rRs3.has_value() && *rRs3 != nullptr) ReleaseCom(*rRs3);
+    const auto rRs4 = SHL::InvokeSHOpenRegStreamW(hRoot, L"Sub1", L"s4", STGM_READWRITE);
+    CbNt::Testing::ExpectPtrNonNull(rRs4, "SHOpenRegStreamW");
+    if (rRs4.has_value() && *rRs4 != nullptr) ReleaseCom(*rRs4);
 
     // SHReg USKey CRUD (A/W)
     void* hUs = nullptr;
-    if (SHL::InvokeSHRegCreateUSKeyA(regSubA.c_str(), KEY_ALL_ACCESS, nullptr, &hUs, 0x00000002U /*SHREGSET_FORCE_HKCU*/).value_or(1) == 0 && hUs != nullptr)
+    const auto rUsCreate = SHL::InvokeSHRegCreateUSKeyA(regSubA.c_str(), KEY_ALL_ACCESS, nullptr, &hUs, 0x00000002U /*SHREGSET_FORCE_HKCU*/);
+    if (rUsCreate.has_value() && *rUsCreate == 0 && hUs != nullptr)
     {
         EXPECT_EQ(SHL::InvokeSHRegWriteUSValueA(hUs, "usv", REG_SZ, valA, static_cast<std::uint32_t>(sizeof(valA)), 0x00000002U).value_or(1), 0);
         gotSz = 64U;
@@ -607,7 +617,8 @@ TEST(Func_CapShlwApi, RegistryStreamsSharedMemAssocComAndPaletteHelpers)
 
     std::uint32_t pType = 0U, pFlag = 0U;
     wchar_t* pTypeStr = nullptr;
-    if (SHL::InvokeAssocGetPerceivedType(L".txt", &pType, &pFlag, &pTypeStr).value_or(-1) == 0 && pTypeStr != nullptr)
+    const auto rPerc = SHL::InvokeAssocGetPerceivedType(L".txt", &pType, &pFlag, &pTypeStr);
+    if (rPerc.has_value() && *rPerc == 0 && pTypeStr != nullptr)
     {
         ::CoTaskMemFree(pTypeStr);
     }
@@ -615,7 +626,8 @@ TEST(Func_CapShlwApi, RegistryStreamsSharedMemAssocComAndPaletteHelpers)
     std::uint32_t assocLen = 260U;
     CbNt::Testing::ExpectValEq(SHL::InvokeAssocQueryStringA(0U, 2U /*ASSOCSTR_EXECUTABLE*/, ".txt", nullptr, assocA.data(), &assocLen), 0ULL, "InvokeAssocQueryStringA");
     HKEY hkAssoc = nullptr;
-    if (SHL::InvokeAssocQueryKeyW(0U, 1U /*ASSOCKEY_SHELLEXECCLASS*/, L".txt", nullptr, &hkAssoc).value_or(-1) == 0 && hkAssoc != nullptr)
+    const auto rAssocKey = SHL::InvokeAssocQueryKeyW(0U, 1U /*ASSOCKEY_SHELLEXECCLASS*/, L".txt", nullptr, &hkAssoc);
+    if (rAssocKey.has_value() && *rAssocKey == 0 && hkAssoc != nullptr)
     {
         std::array<wchar_t, 260> assocByKeyW{};
         std::uint32_t abkLen = 260U;
@@ -684,13 +696,20 @@ TEST(Func_CapShell32, PidlsShellItemsIconsPathsEnvSubstMenusAndStrParity)
     ::CoTaskMemFree(pShMem);
 
     wchar_t* appUserModelId = nullptr;
-    if (SH32::InvokeGetCurrentProcessExplicitAppUserModelID(&appUserModelId).value_or(-1) == 0 && appUserModelId != nullptr)
+    const auto rAumid = SH32::InvokeGetCurrentProcessExplicitAppUserModelID(&appUserModelId);
+    if (rAumid.has_value() && *rAumid == 0 && appUserModelId != nullptr)
     {
         ::CoTaskMemFree(appUserModelId);
     }
 
+    // ReadCabinetState returns FALSE when HKCU\...\Explorer\CabinetState\Settings does not exist yet on a clean VM,
+    // while still populating defaults (cLength == 12, nVersion == 2).
     std::array<std::uint8_t, 64> cabState{};
-    CbNt::Testing::ExpectBoolFlag(SH32::InvokeReadCabinetState(cabState.data(), 64), "InvokeReadCabinetState");
+    const auto rCab = SH32::InvokeReadCabinetState(cabState.data(), 64);
+    ASSERT_TRUE(rCab.has_value());
+    EXPECT_TRUE(*rCab == 0 || *rCab == 1);
+    EXPECT_EQ(cabState[0], 12U);
+    EXPECT_EQ(cabState[2], 2U);
 
     // B. Temp Directory + SHCreateDirectory* + Win32DeleteFile + PIDL + ShellItem + Stream
     Fix::ScopedTempDir td(L"cbnt_sh32");
@@ -731,16 +750,19 @@ TEST(Func_CapShell32, PidlsShellItemsIconsPathsEnvSubstMenusAndStrParity)
     ReleaseCom(pStm);
 
     void* pParentFolder = nullptr;
-    const void* pidlChild = nullptr;
-    if (SH32::InvokeSHBindToParent(pidl, &IID_IUnknown, &pParentFolder, &pidlChild).value_or(-1) == 0 && pParentFolder != nullptr)
+    void* pidlChild = nullptr;
+    const auto rBindPar = SH32::InvokeSHBindToParent(pidl, &IID_IUnknown, &pParentFolder, &pidlChild);
+    if (rBindPar.has_value() && *rBindPar == 0 && pParentFolder != nullptr)
     {
         ReleaseCom(pParentFolder);
     }
     void* pShellItem = nullptr;
-    if (SH32::InvokeSHCreateShellItem(nullptr, nullptr, pidl, &pShellItem).value_or(-1) == 0 && pShellItem != nullptr)
+    const auto rShItem = SH32::InvokeSHCreateShellItem(nullptr, nullptr, pidl, &pShellItem);
+    if (rShItem.has_value() && *rShItem == 0 && pShellItem != nullptr)
     {
         void* pArr = nullptr;
-        if (SH32::InvokeSHCreateShellItemArrayFromShellItem(pShellItem, &IID_IUnknown, &pArr).value_or(-1) == 0 && pArr != nullptr)
+        const auto rArrItem = SH32::InvokeSHCreateShellItemArrayFromShellItem(pShellItem, &IID_IUnknown, &pArr);
+        if (rArrItem.has_value() && *rArrItem == 0 && pArr != nullptr)
         {
             ReleaseCom(pArr);
         }
@@ -748,18 +770,20 @@ TEST(Func_CapShell32, PidlsShellItemsIconsPathsEnvSubstMenusAndStrParity)
     }
     const void* pidlList[1] = { pidl };
     void* pArrId = nullptr;
-    if (SH32::InvokeSHCreateShellItemArrayFromIDLists(1U, pidlList, &pArrId).value_or(-1) == 0 && pArrId != nullptr)
+    const auto rArrIds = SH32::InvokeSHCreateShellItemArrayFromIDLists(1U, pidlList, &pArrId);
+    if (rArrIds.has_value() && *rArrIds == 0 && pArrId != nullptr)
     {
         ReleaseCom(pArrId);
     }
-    void* pSpecPidl = SH32::InvokeSHCloneSpecialIDList(nullptr, 0x0024 /*CSIDL_WINDOWS*/, 0).value_or(nullptr);
-    if (pSpecPidl != nullptr) ::CoTaskMemFree(pSpecPidl);
+    const auto rSpecPidl = SH32::InvokeSHCloneSpecialIDList(nullptr, 0x0024 /*CSIDL_WINDOWS*/, 0);
+    if (rSpecPidl.has_value() && *rSpecPidl != nullptr) ::CoTaskMemFree(*rSpecPidl);
     ::CoTaskMemFree(pidl);
 
     // KnownFolder item (FOLDERID_Windows = {F38BF404-1D43-42F2-9305-67DE0B28FC23})
     GUID kfidWin = { 0xF38BF404U, 0x1D43U, 0x42F2U, { 0x93U, 0x05U, 0x67U, 0xDEU, 0x0BU, 0x28U, 0xFCU, 0x23U } };
     void* pWinItem = nullptr;
-    if (SH32::InvokeSHCreateItemInKnownFolder(&kfidWin, 0U, nullptr, &IID_IUnknown, &pWinItem).value_or(-1) == 0 && pWinItem != nullptr)
+    const auto rWinItem = SH32::InvokeSHCreateItemInKnownFolder(&kfidWin, 0U, nullptr, &IID_IUnknown, &pWinItem);
+    if (rWinItem.has_value() && *rWinItem == 0 && pWinItem != nullptr)
     {
         ReleaseCom(pWinItem);
     }
@@ -771,32 +795,38 @@ TEST(Func_CapShell32, PidlsShellItemsIconsPathsEnvSubstMenusAndStrParity)
     fe.dwAspect = DVASPECT_CONTENT;
     fe.lindex = -1;
     fe.tymed = TYMED_HGLOBAL;
-    if (SH32::InvokeSHCreateStdEnumFmtEtc(1U, &fe, &pEnumFmt).value_or(-1) == 0 && pEnumFmt != nullptr)
+    const auto rEnumFmt = SH32::InvokeSHCreateStdEnumFmtEtc(1U, &fe, &pEnumFmt);
+    if (rEnumFmt.has_value() && *rEnumFmt == 0 && pEnumFmt != nullptr)
     {
         ReleaseCom(pEnumFmt);
     }
     void* pDefIco = nullptr;
-    if (SH32::InvokeSHCreateDefaultExtractIcon(&IID_IUnknown, &pDefIco).value_or(-1) == 0 && pDefIco != nullptr)
+    const auto rDefIco = SH32::InvokeSHCreateDefaultExtractIcon(&IID_IUnknown, &pDefIco);
+    if (rDefIco.has_value() && *rDefIco == 0 && pDefIco != nullptr)
     {
         ReleaseCom(pDefIco);
     }
     void* pFileIco = nullptr;
-    if (SH32::InvokeSHCreateFileExtractIconW(L"test.txt", FILE_ATTRIBUTE_NORMAL, &IID_IUnknown, &pFileIco).value_or(-1) == 0 && pFileIco != nullptr)
+    const auto rFileIco = SH32::InvokeSHCreateFileExtractIconW(L"test.txt", FILE_ATTRIBUTE_NORMAL, &IID_IUnknown, &pFileIco);
+    if (rFileIco.has_value() && *rFileIco == 0 && pFileIco != nullptr)
     {
         ReleaseCom(pFileIco);
     }
     void* pAutoPlayMk = nullptr;
-    if (SH32::InvokeSHCreateQueryCancelAutoPlayMoniker(&pAutoPlayMk).value_or(-1) == 0 && pAutoPlayMk != nullptr)
+    const auto rAutoPlayMk = SH32::InvokeSHCreateQueryCancelAutoPlayMoniker(&pAutoPlayMk);
+    if (rAutoPlayMk.has_value() && *rAutoPlayMk == 0 && pAutoPlayMk != nullptr)
     {
         ReleaseCom(pAutoPlayMk);
     }
     void* pAssocReg = nullptr;
-    if (SH32::InvokeSHCreateAssociationRegistration(&IID_IUnknown, &pAssocReg).value_or(-1) == 0 && pAssocReg != nullptr)
+    const auto rAssocReg = SH32::InvokeSHCreateAssociationRegistration(&IID_IUnknown, &pAssocReg);
+    if (rAssocReg.has_value() && *rAssocReg == 0 && pAssocReg != nullptr)
     {
         ReleaseCom(pAssocReg);
     }
     void* pAssocEnum = nullptr;
-    if (SH32::InvokeSHAssocEnumHandlers(L".txt", 0U, &pAssocEnum).value_or(-1) == 0 && pAssocEnum != nullptr)
+    const auto rAssocEnum = SH32::InvokeSHAssocEnumHandlers(L".txt", 0U, &pAssocEnum);
+    if (rAssocEnum.has_value() && *rAssocEnum == 0 && pAssocEnum != nullptr)
     {
         ReleaseCom(pAssocEnum);
     }
@@ -820,7 +850,8 @@ TEST(Func_CapShell32, PidlsShellItemsIconsPathsEnvSubstMenusAndStrParity)
     }
     HICON hLg = nullptr;
     HICON hSm = nullptr;
-    if (SH32::InvokeSHDefExtractIconW(sh32W.c_str(), 0, 0U, &hLg, &hSm, 0x00100020U).value_or(-1) == 0)
+    const auto rDefExtIco = SH32::InvokeSHDefExtractIconW(sh32W.c_str(), 0, 0U, &hLg, &hSm, 0x00100020U);
+    if (rDefExtIco.has_value() && *rDefExtIco == 0)
     {
         if (hLg != nullptr) ::DestroyIcon(hLg);
         if (hSm != nullptr) ::DestroyIcon(hSm);

@@ -4,7 +4,7 @@
 /// @file UcrtBaseExports.h
 /// @brief Complete Build 10.0.26340.10032 C++23 export catalog & oracle-verified dynamic resolvers for ucrtbase.dll.
 /// @note Universal C Runtime (above kernelbase.dll + ntdll.dll).
-///       Total exports: 2484 | Typed wrappers: 2481/2481 (100.0%: 2481 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 258 | Data: 3 | Untyped: 0 | Forwarded: 0 | Undocumented: 1973 | Added in 26340: 0.
+///       Total exports: 2484 | Typed wrappers: 2481/2481 (100.0%: 2481 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 258 | Data: 3 | Untyped: 0 | Forwarded: 0 | Undocumented: 1966 | Added in 26340: 0.
 
 #include "LayerCommon.h"
 
@@ -32,7 +32,7 @@ inline constexpr std::size_t kDataExportCount = 3U;
 inline constexpr std::size_t kRetiredForwarderCount = 0U;
 inline constexpr std::size_t kUntypedExportCount = 0U;
 inline constexpr std::size_t kForwardedCount = 0U;
-inline constexpr std::size_t kUndocumentedCount = 1973U;
+inline constexpr std::size_t kUndocumentedCount = 1966U;
 inline constexpr std::size_t kAddedIn26340Count = 0U;
 
 inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
@@ -203,9 +203,9 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_beep", 165U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_beginthread", 166U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_beginthreadex", 167U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
-    ExportDescriptor{ "_byteswap_uint64", 168U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_byteswap_ulong", 169U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_byteswap_ushort", 170U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_byteswap_uint64", 168U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_byteswap_ulong", 169U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_byteswap_ushort", 170U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_c_exit", 171U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_cabs", 172U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_callnewh", 173U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -545,8 +545,8 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_locking", 507U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_logb", 508U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_logbf", 509U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
-    ExportDescriptor{ "_lrotl", 510U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_lrotr", 511U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_lrotl", 510U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_lrotr", 511U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_lsearch", 512U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_lsearch_s", 513U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_lseek", 514U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -1785,7 +1785,7 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_putwch_nolock", 1747U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_putws", 1748U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_query_app_type", 1749U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_query_new_handler", 1750U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
+    ExportDescriptor{ "_query_new_handler", 1750U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_query_new_mode", 1751U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_read", 1752U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_realloc_base", 1753U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "HeapAndAlloc", AbiSource::UcrtSdkHeader, 0, false },
@@ -1814,7 +1814,7 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_set_error_mode", 1776U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_set_fmode", 1777U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_set_invalid_parameter_handler", 1778U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_set_new_handler", 1779U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
+    ExportDescriptor{ "_set_new_handler", 1779U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_set_new_mode", 1780U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_set_printf_count_output", 1781U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_set_purecall_handler", 1782U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -7816,13 +7816,13 @@ using TFn_get_purecall_handler = void*(__cdecl*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `_get_stream_buffer_pointers` (ord=330 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_get_stream_buffer_pointers = std::int32_t(__cdecl*)(FILE* stream, void* base, void* pointer, void** count);
+using TFn_get_stream_buffer_pointers = std::int32_t(__cdecl*)(FILE* stream, char*** base, char*** pointer, std::int32_t** count);
 [[nodiscard]] inline std::expected<TFn_get_stream_buffer_pointers, LoadError> Resolve_get_stream_buffer_pointers() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_get_stream_buffer_pointers>(s_cache, ModuleName, "_get_stream_buffer_pointers");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_get_stream_buffer_pointers(FILE* stream, void* base, void* pointer, void** count) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_get_stream_buffer_pointers(FILE* stream, char*** base, char*** pointer, std::int32_t** count) noexcept
 {
     const auto fn = Resolve_get_stream_buffer_pointers();
     if (!fn)
@@ -10492,36 +10492,36 @@ using TFn_ldunscale = std::int16_t(__cdecl*)(std::int16_t* pex, double* px);
     return (*fn)(pex, px);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=497 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
-using TFn_lfind = void*(__cdecl*)(const void* key, const void* numOfElements, std::uint32_t* numOfElements2, std::uint32_t sizeOfElements, void* compareFunction);
+using TFn_lfind = void*(__cdecl*)(const void* key, const void* numOfElements, std::uint32_t* numOfElementsSize, std::uint32_t sizeOfElements, void* compareFunction);
 [[nodiscard]] inline std::expected<TFn_lfind, LoadError> Resolve_lfind() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_lfind>(s_cache, ModuleName, "_lfind");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_lfind(const void* key, const void* numOfElements, std::uint32_t* numOfElements2, std::uint32_t sizeOfElements, void* compareFunction) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> Invoke_lfind(const void* key, const void* numOfElements, std::uint32_t* numOfElementsSize, std::uint32_t sizeOfElements, void* compareFunction) noexcept
 {
     const auto fn = Resolve_lfind();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(key, numOfElements, numOfElements2, sizeOfElements, compareFunction);
+    return (*fn)(key, numOfElements, numOfElementsSize, sizeOfElements, compareFunction);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=498 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
-using TFn_lfind_s = void*(__cdecl*)(const void* key, const void* numOfElements, std::uint32_t* numOfElements2, std::size_t sizeOfElements, void* compareFunction, void* context);
+using TFn_lfind_s = void*(__cdecl*)(const void* key, const void* numOfElements, std::uint32_t* numOfElementsSize, std::size_t sizeOfElements, void* compareFunction, void* context);
 [[nodiscard]] inline std::expected<TFn_lfind_s, LoadError> Resolve_lfind_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_lfind_s>(s_cache, ModuleName, "_lfind_s");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_lfind_s(const void* key, const void* numOfElements, std::uint32_t* numOfElements2, std::size_t sizeOfElements, void* compareFunction, void* context) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> Invoke_lfind_s(const void* key, const void* numOfElements, std::uint32_t* numOfElementsSize, std::size_t sizeOfElements, void* compareFunction, void* context) noexcept
 {
     const auto fn = Resolve_lfind_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(key, numOfElements, numOfElements2, sizeOfElements, compareFunction, context);
+    return (*fn)(key, numOfElements, numOfElementsSize, sizeOfElements, compareFunction, context);
 }
 /// @brief Dynamic wrapper for `_loaddll` (ord=499 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_loaddll = std::intptr_t(__cdecl*)(char* fileName);
@@ -12508,7 +12508,7 @@ using TFn_mbsnlen = std::size_t(__cdecl*)(const std::uint8_t* string, std::size_
     }
     return (*fn)(string, maxCount);
 }
-/// @brief Counts multibyte characters within a byte limit. A null locale uses the current CRT setting. (ord=623 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+/// @brief Counts multibyte characters up to a byte limit. A null locale uses the current CRT setting. (ord=623 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
 using TFn_mbsnlen_l = std::size_t(__cdecl*)(const unsigned char* text, std::size_t byteLimit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsnlen_l, LoadError> Resolve_mbsnlen_l() noexcept
 {
@@ -12988,7 +12988,7 @@ using TFn_mbstrnlen = std::size_t(__cdecl*)(const char* string, std::size_t maxC
     }
     return (*fn)(string, maxCount);
 }
-/// @brief Validates and counts multibyte characters within a byte limit. A null locale uses the current CRT setting. (ord=653 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+/// @brief Validates and counts multibyte characters up to a byte limit. A null locale uses the current CRT setting. (ord=653 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
 using TFn_mbstrnlen_l = std::size_t(__cdecl*)(const char* text, std::size_t byteLimit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbstrnlen_l, LoadError> Resolve_mbstrnlen_l() noexcept
 {
@@ -16842,13 +16842,13 @@ using TFn_o_get_pgmptr = std::int32_t(__cdecl*)(char** value);
     return (*fn)(value);
 }
 /// @brief Dynamic wrapper for `_o__get_stream_buffer_pointers` (ord=893 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_get_stream_buffer_pointers = std::int32_t(__cdecl*)(FILE* stream, void* base, void* pointer, void** count);
+using TFn_o_get_stream_buffer_pointers = std::int32_t(__cdecl*)(FILE* stream, char*** base, char*** pointer, std::int32_t** count);
 [[nodiscard]] inline std::expected<TFn_o_get_stream_buffer_pointers, LoadError> Resolve_o_get_stream_buffer_pointers() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_get_stream_buffer_pointers>(s_cache, ModuleName, "_o__get_stream_buffer_pointers");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_get_stream_buffer_pointers(FILE* stream, void* base, void* pointer, void** count) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_get_stream_buffer_pointers(FILE* stream, char*** base, char*** pointer, std::int32_t** count) noexcept
 {
     const auto fn = Resolve_o_get_stream_buffer_pointers();
     if (!fn)
@@ -18940,36 +18940,36 @@ using TFn_o_ldunscale = std::int16_t(__cdecl*)(std::int16_t* pex, double* px);
     return (*fn)(pex, px);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1024 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
-using TFn_o_lfind = void*(__cdecl*)(const void* key, const void* numOfElements, std::uint32_t* numOfElements2, std::uint32_t sizeOfElements, void* compareFunction);
+using TFn_o_lfind = void*(__cdecl*)(const void* key, const void* numOfElements, std::uint32_t* numOfElementsSize, std::uint32_t sizeOfElements, void* compareFunction);
 [[nodiscard]] inline std::expected<TFn_o_lfind, LoadError> Resolve_o_lfind() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_lfind>(s_cache, ModuleName, "_o__lfind");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_o_lfind(const void* key, const void* numOfElements, std::uint32_t* numOfElements2, std::uint32_t sizeOfElements, void* compareFunction) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> Invoke_o_lfind(const void* key, const void* numOfElements, std::uint32_t* numOfElementsSize, std::uint32_t sizeOfElements, void* compareFunction) noexcept
 {
     const auto fn = Resolve_o_lfind();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(key, numOfElements, numOfElements2, sizeOfElements, compareFunction);
+    return (*fn)(key, numOfElements, numOfElementsSize, sizeOfElements, compareFunction);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1025 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
-using TFn_o_lfind_s = void*(__cdecl*)(const void* key, const void* numOfElements, std::uint32_t* numOfElements2, std::size_t sizeOfElements, void* compareFunction, void* context);
+using TFn_o_lfind_s = void*(__cdecl*)(const void* key, const void* numOfElements, std::uint32_t* numOfElementsSize, std::size_t sizeOfElements, void* compareFunction, void* context);
 [[nodiscard]] inline std::expected<TFn_o_lfind_s, LoadError> Resolve_o_lfind_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_lfind_s>(s_cache, ModuleName, "_o__lfind_s");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_o_lfind_s(const void* key, const void* numOfElements, std::uint32_t* numOfElements2, std::size_t sizeOfElements, void* compareFunction, void* context) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> Invoke_o_lfind_s(const void* key, const void* numOfElements, std::uint32_t* numOfElementsSize, std::size_t sizeOfElements, void* compareFunction, void* context) noexcept
 {
     const auto fn = Resolve_o_lfind_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(key, numOfElements, numOfElements2, sizeOfElements, compareFunction, context);
+    return (*fn)(key, numOfElements, numOfElementsSize, sizeOfElements, compareFunction, context);
 }
 /// @brief Dynamic wrapper for `_o__loaddll` (ord=1026 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_loaddll = std::intptr_t(__cdecl*)(char* fileName);
@@ -20863,7 +20863,7 @@ using TFn_o_mbsnlen = std::size_t(__cdecl*)(const std::uint8_t* string, std::siz
     }
     return (*fn)(string, maxCount);
 }
-/// @brief Counts multibyte characters within a byte limit. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsnlen_l on build 26340. (ord=1144 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+/// @brief Counts multibyte characters up to a byte limit. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsnlen_l on build 26340. (ord=1144 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
 using TFn_o_mbsnlen_l = std::size_t(__cdecl*)(const unsigned char* text, std::size_t byteLimit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsnlen_l, LoadError> Resolve_o_mbsnlen_l() noexcept
 {
@@ -21343,7 +21343,7 @@ using TFn_o_mbstrnlen = std::size_t(__cdecl*)(const char* string, std::size_t ma
     }
     return (*fn)(string, maxCount);
 }
-/// @brief Validates and counts multibyte characters within a byte limit. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbstrnlen_l on build 26340. (ord=1174 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+/// @brief Validates and counts multibyte characters up to a byte limit. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbstrnlen_l on build 26340. (ord=1174 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
 using TFn_o_mbstrnlen_l = std::size_t(__cdecl*)(const char* text, std::size_t byteLimit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbstrnlen_l, LoadError> Resolve_o_mbstrnlen_l() noexcept
 {

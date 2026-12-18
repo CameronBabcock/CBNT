@@ -4,7 +4,7 @@
 /// @file NCryptExports.h
 /// @brief Complete Build 10.0.26340.10032 C++23 export catalog & oracle-verified dynamic resolvers for ncrypt.dll.
 /// @note CNG key storage & cryptographic provider router.
-///       Total exports: 162 | Typed wrappers: 162/162 (100.0%: 162 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 158 | Data: 0 | Untyped: 0 | Forwarded: 60 | Undocumented: 121 | Added in 26340: 6.
+///       Total exports: 162 | Typed wrappers: 162/162 (100.0%: 162 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 158 | Data: 0 | Untyped: 0 | Forwarded: 60 | Undocumented: 37 | Added in 26340: 6.
 
 #include "LayerCommon.h"
 
@@ -41,120 +41,120 @@ inline constexpr std::size_t kDataExportCount = 0U;
 inline constexpr std::size_t kRetiredForwarderCount = 0U;
 inline constexpr std::size_t kUntypedExportCount = 0U;
 inline constexpr std::size_t kForwardedCount = 60U;
-inline constexpr std::size_t kUndocumentedCount = 121U;
+inline constexpr std::size_t kUndocumentedCount = 37U;
 inline constexpr std::size_t kAddedIn26340Count = 6U;
 
 inline constexpr std::array<ExportDescriptor, 162U> kExports{{
-    ExportDescriptor{ "BCryptAddContextFunction", 1U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 5, true, "BCRYPT.BCryptAddContextFunction", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "BCryptAddContextFunction", 1U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 5, true, "BCRYPT.BCryptAddContextFunction", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "BCryptAddContextFunctionProvider", 2U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 6, true, "BCRYPT.BCryptAddContextFunctionProvider", "General", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "BCryptCloseAlgorithmProvider", 3U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 2, true, "BCRYPT.BCryptCloseAlgorithmProvider", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "BCryptConfigureContext", 4U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 3, true, "BCRYPT.BCryptConfigureContext", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "BCryptConfigureContextFunction", 5U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 5, true, "BCRYPT.BCryptConfigureContextFunction", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "BCryptCreateContext", 6U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 3, true, "BCRYPT.BCryptCreateContext", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "BCryptCreateHash", 7U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 7, true, "BCRYPT.BCryptCreateHash", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "BCryptCreateMultiHash", 8U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 8, true, "BCRYPT.BCryptCreateMultiHash", "General", AbiSource::SdkOracleVerified, 32, false },
-    ExportDescriptor{ "BCryptDecapsulate", 9U, ExportKind::Forwarded, DocStatus::Undocumented, 26340U, 7, true, "BCRYPT.BCryptDecapsulate", "General", AbiSource::SdkHeaderNoWow, -1, false },
-    ExportDescriptor{ "BCryptDecrypt", 10U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 10, true, "BCRYPT.BCryptDecrypt", "General", AbiSource::SdkOracleVerified, 40, false },
-    ExportDescriptor{ "BCryptDeleteContext", 11U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 2, true, "BCRYPT.BCryptDeleteContext", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "BCryptDeriveKey", 12U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 7, true, "BCRYPT.BCryptDeriveKey", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "BCryptDeriveKeyCapi", 13U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 5, true, "BCRYPT.BCryptDeriveKeyCapi", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "BCryptDeriveKeyPBKDF2", 14U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 9, true, "BCRYPT.BCryptDeriveKeyPBKDF2", "General", AbiSource::SdkOracleVerified, 40, false },
-    ExportDescriptor{ "BCryptDestroyHash", 15U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 1, true, "BCRYPT.BCryptDestroyHash", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "BCryptDestroyKey", 16U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 1, true, "BCRYPT.BCryptDestroyKey", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "BCryptDestroySecret", 17U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 1, true, "BCRYPT.BCryptDestroySecret", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "BCryptDuplicateHash", 18U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 5, true, "BCRYPT.BCryptDuplicateHash", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "BCryptDuplicateKey", 19U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 5, true, "BCRYPT.BCryptDuplicateKey", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "BCryptEncapsulate", 20U, ExportKind::Forwarded, DocStatus::Undocumented, 26340U, 8, true, "BCRYPT.BCryptEncapsulate", "General", AbiSource::SdkHeaderNoWow, -1, false },
-    ExportDescriptor{ "BCryptEncrypt", 21U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 10, true, "BCRYPT.BCryptEncrypt", "General", AbiSource::SdkOracleVerified, 40, false },
-    ExportDescriptor{ "BCryptEnumAlgorithms", 22U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 4, true, "BCRYPT.BCryptEnumAlgorithms", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "BCryptEnumContextFunctionProviders", 23U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 6, true, "BCRYPT.BCryptEnumContextFunctionProviders", "General", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "BCryptEnumContextFunctions", 24U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 5, true, "BCRYPT.BCryptEnumContextFunctions", "General", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "BCryptEnumContexts", 25U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 3, true, "BCRYPT.BCryptEnumContexts", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "BCryptEnumProviders", 26U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 4, true, "BCRYPT.BCryptEnumProviders", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "BCryptEnumRegisteredProviders", 27U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 2, true, "BCRYPT.BCryptEnumRegisteredProviders", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "BCryptExportKey", 28U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 7, true, "BCRYPT.BCryptExportKey", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "BCryptFinalizeKeyPair", 29U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 2, true, "BCRYPT.BCryptFinalizeKeyPair", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "BCryptFinishHash", 30U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 4, true, "BCRYPT.BCryptFinishHash", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "BCryptFreeBuffer", 31U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 1, true, "BCRYPT.BCryptFreeBuffer", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "BCryptGenRandom", 32U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 4, true, "BCRYPT.BCryptGenRandom", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "BCryptGenerateKeyPair", 33U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 4, true, "BCRYPT.BCryptGenerateKeyPair", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "BCryptGenerateSymmetricKey", 34U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 7, true, "BCRYPT.BCryptGenerateSymmetricKey", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "BCryptGetFipsAlgorithmMode", 35U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 1, true, "BCRYPT.BCryptGetFipsAlgorithmMode", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "BCryptGetProperty", 36U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 6, true, "BCRYPT.BCryptGetProperty", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "BCryptHash", 37U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 7, true, "BCRYPT.BCryptHash", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "BCryptHashData", 38U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 4, true, "BCRYPT.BCryptHashData", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "BCryptImportKey", 39U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 9, true, "BCRYPT.BCryptImportKey", "General", AbiSource::SdkOracleVerified, 36, false },
-    ExportDescriptor{ "BCryptImportKeyPair", 40U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 7, true, "BCRYPT.BCryptImportKeyPair", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "BCryptKeyDerivation", 41U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 6, true, "BCRYPT.BCryptKeyDerivation", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "BCryptOpenAlgorithmProvider", 42U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 4, true, "BCRYPT.BCryptOpenAlgorithmProvider", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "BCryptProcessMultiOperations", 43U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 5, true, "BCRYPT.BCryptProcessMultiOperations", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "BCryptQueryContextConfiguration", 44U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 4, true, "BCRYPT.BCryptQueryContextConfiguration", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "BCryptQueryContextFunctionConfiguration", 45U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 6, true, "BCRYPT.BCryptQueryContextFunctionConfiguration", "General", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "BCryptQueryContextFunctionProperty", 46U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 7, true, "BCRYPT.BCryptQueryContextFunctionProperty", "General", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "BCryptQueryProviderRegistration", 47U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 5, true, "BCRYPT.BCryptQueryProviderRegistration", "General", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "BCryptCloseAlgorithmProvider", 3U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 2, true, "BCRYPT.BCryptCloseAlgorithmProvider", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "BCryptConfigureContext", 4U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 3, true, "BCRYPT.BCryptConfigureContext", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "BCryptConfigureContextFunction", 5U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 5, true, "BCRYPT.BCryptConfigureContextFunction", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "BCryptCreateContext", 6U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 3, true, "BCRYPT.BCryptCreateContext", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "BCryptCreateHash", 7U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 7, true, "BCRYPT.BCryptCreateHash", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "BCryptCreateMultiHash", 8U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 8, true, "BCRYPT.BCryptCreateMultiHash", "General", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "BCryptDecapsulate", 9U, ExportKind::Forwarded, DocStatus::Documented, 26340U, 7, true, "BCRYPT.BCryptDecapsulate", "General", AbiSource::SdkHeaderNoWow, -1, false },
+    ExportDescriptor{ "BCryptDecrypt", 10U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 10, true, "BCRYPT.BCryptDecrypt", "General", AbiSource::SdkOracleVerified, 40, false },
+    ExportDescriptor{ "BCryptDeleteContext", 11U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 2, true, "BCRYPT.BCryptDeleteContext", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "BCryptDeriveKey", 12U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 7, true, "BCRYPT.BCryptDeriveKey", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "BCryptDeriveKeyCapi", 13U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 5, true, "BCRYPT.BCryptDeriveKeyCapi", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "BCryptDeriveKeyPBKDF2", 14U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 9, true, "BCRYPT.BCryptDeriveKeyPBKDF2", "General", AbiSource::SdkOracleVerified, 40, false },
+    ExportDescriptor{ "BCryptDestroyHash", 15U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 1, true, "BCRYPT.BCryptDestroyHash", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "BCryptDestroyKey", 16U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 1, true, "BCRYPT.BCryptDestroyKey", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "BCryptDestroySecret", 17U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 1, true, "BCRYPT.BCryptDestroySecret", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "BCryptDuplicateHash", 18U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 5, true, "BCRYPT.BCryptDuplicateHash", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "BCryptDuplicateKey", 19U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 5, true, "BCRYPT.BCryptDuplicateKey", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "BCryptEncapsulate", 20U, ExportKind::Forwarded, DocStatus::Documented, 26340U, 8, true, "BCRYPT.BCryptEncapsulate", "General", AbiSource::SdkHeaderNoWow, -1, false },
+    ExportDescriptor{ "BCryptEncrypt", 21U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 10, true, "BCRYPT.BCryptEncrypt", "General", AbiSource::SdkOracleVerified, 40, false },
+    ExportDescriptor{ "BCryptEnumAlgorithms", 22U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 4, true, "BCRYPT.BCryptEnumAlgorithms", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "BCryptEnumContextFunctionProviders", 23U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 6, true, "BCRYPT.BCryptEnumContextFunctionProviders", "General", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "BCryptEnumContextFunctions", 24U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 5, true, "BCRYPT.BCryptEnumContextFunctions", "General", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "BCryptEnumContexts", 25U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 3, true, "BCRYPT.BCryptEnumContexts", "General", AbiSource::CrossDllOracleVerified, 12, false },
+    ExportDescriptor{ "BCryptEnumProviders", 26U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 4, true, "BCRYPT.BCryptEnumProviders", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "BCryptEnumRegisteredProviders", 27U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 2, true, "BCRYPT.BCryptEnumRegisteredProviders", "General", AbiSource::CrossDllOracleVerified, 8, false },
+    ExportDescriptor{ "BCryptExportKey", 28U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 7, true, "BCRYPT.BCryptExportKey", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "BCryptFinalizeKeyPair", 29U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 2, true, "BCRYPT.BCryptFinalizeKeyPair", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "BCryptFinishHash", 30U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 4, true, "BCRYPT.BCryptFinishHash", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "BCryptFreeBuffer", 31U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 1, true, "BCRYPT.BCryptFreeBuffer", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "BCryptGenRandom", 32U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 4, true, "BCRYPT.BCryptGenRandom", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "BCryptGenerateKeyPair", 33U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 4, true, "BCRYPT.BCryptGenerateKeyPair", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "BCryptGenerateSymmetricKey", 34U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 7, true, "BCRYPT.BCryptGenerateSymmetricKey", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "BCryptGetFipsAlgorithmMode", 35U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 1, true, "BCRYPT.BCryptGetFipsAlgorithmMode", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "BCryptGetProperty", 36U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 6, true, "BCRYPT.BCryptGetProperty", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "BCryptHash", 37U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 7, true, "BCRYPT.BCryptHash", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "BCryptHashData", 38U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 4, true, "BCRYPT.BCryptHashData", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "BCryptImportKey", 39U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 9, true, "BCRYPT.BCryptImportKey", "General", AbiSource::SdkOracleVerified, 36, false },
+    ExportDescriptor{ "BCryptImportKeyPair", 40U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 7, true, "BCRYPT.BCryptImportKeyPair", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "BCryptKeyDerivation", 41U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 6, true, "BCRYPT.BCryptKeyDerivation", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "BCryptOpenAlgorithmProvider", 42U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 4, true, "BCRYPT.BCryptOpenAlgorithmProvider", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "BCryptProcessMultiOperations", 43U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 5, true, "BCRYPT.BCryptProcessMultiOperations", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "BCryptQueryContextConfiguration", 44U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 4, true, "BCRYPT.BCryptQueryContextConfiguration", "General", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "BCryptQueryContextFunctionConfiguration", 45U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 6, true, "BCRYPT.BCryptQueryContextFunctionConfiguration", "General", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "BCryptQueryContextFunctionProperty", 46U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 7, true, "BCRYPT.BCryptQueryContextFunctionProperty", "General", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "BCryptQueryProviderRegistration", 47U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 5, true, "BCRYPT.BCryptQueryProviderRegistration", "General", AbiSource::CrossDllOracleVerified, 20, false },
     ExportDescriptor{ "BCryptRegisterConfigChangeNotify", 48U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 1, true, "BCRYPT.BCryptRegisterConfigChangeNotify", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "BCryptRegisterProvider", 49U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 3, true, "BCRYPT.BCryptRegisterProvider", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "BCryptRemoveContextFunction", 50U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 4, true, "BCRYPT.BCryptRemoveContextFunction", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "BCryptRemoveContextFunction", 50U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 4, true, "BCRYPT.BCryptRemoveContextFunction", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "BCryptRemoveContextFunctionProvider", 51U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 5, true, "BCRYPT.BCryptRemoveContextFunctionProvider", "General", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "BCryptResolveProviders", 52U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 8, true, "BCRYPT.BCryptResolveProviders", "General", AbiSource::CrossDllOracleVerified, 32, false },
-    ExportDescriptor{ "BCryptSecretAgreement", 53U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 4, true, "BCRYPT.BCryptSecretAgreement", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "BCryptResolveProviders", 52U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 8, true, "BCRYPT.BCryptResolveProviders", "General", AbiSource::CrossDllOracleVerified, 32, false },
+    ExportDescriptor{ "BCryptSecretAgreement", 53U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 4, true, "BCRYPT.BCryptSecretAgreement", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "BCryptSetAuditingInterface", 54U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 1, true, "BCRYPT.BCryptSetAuditingInterface", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "BCryptSetContextFunctionProperty", 55U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 7, true, "BCRYPT.BCryptSetContextFunctionProperty", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "BCryptSetProperty", 56U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 5, true, "BCRYPT.BCryptSetProperty", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "BCryptSignHash", 57U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 8, true, "BCRYPT.BCryptSignHash", "General", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "BCryptSetContextFunctionProperty", 55U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 7, true, "BCRYPT.BCryptSetContextFunctionProperty", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "BCryptSetProperty", 56U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 5, true, "BCRYPT.BCryptSetProperty", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "BCryptSignHash", 57U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 8, true, "BCRYPT.BCryptSignHash", "General", AbiSource::SdkOracleVerified, 32, false },
     ExportDescriptor{ "BCryptUnregisterConfigChangeNotify", 58U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 1, true, "BCRYPT.BCryptUnregisterConfigChangeNotify", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "BCryptUnregisterProvider", 59U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 1, true, "BCRYPT.BCryptUnregisterProvider", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "BCryptVerifySignature", 60U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 7, true, "BCRYPT.BCryptVerifySignature", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "BCryptVerifySignature", 60U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 7, true, "BCRYPT.BCryptVerifySignature", "General", AbiSource::SdkOracleVerified, 28, false },
     ExportDescriptor{ "GetIsolationServerInterface", 61U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::DecompOracleVerified, 12, false },
     ExportDescriptor{ "GetKeyStorageInterface", 62U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::DecompOracleVerified, 12, false },
     ExportDescriptor{ "GetSChannelInterface", 63U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::DecompOracleVerified, 12, false },
     ExportDescriptor{ "NCryptCloseKeyProtector", 64U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::ManualOracleVerified, 4, false },
     ExportDescriptor{ "NCryptCloseProtectionDescriptor", 65U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "NCryptCreateClaim", 66U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
-    ExportDescriptor{ "NCryptCreatePersistedKey", 67U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "NCryptCreateClaim", 66U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "NCryptCreatePersistedKey", 67U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "NCryptCreateProtectionDescriptor", 68U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NCryptDecapsulate", 69U, ExportKind::Function, DocStatus::Undocumented, 26340U, 7, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
-    ExportDescriptor{ "NCryptDecrypt", 70U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
-    ExportDescriptor{ "NCryptDeleteKey", 71U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NCryptDeriveKey", 72U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "NCryptDecapsulate", 69U, ExportKind::Function, DocStatus::Documented, 26340U, 7, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
+    ExportDescriptor{ "NCryptDecrypt", 70U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "NCryptDeleteKey", 71U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NCryptDeriveKey", 72U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
     ExportDescriptor{ "NCryptDuplicateKeyProtectorHandle", 73U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "NCryptEncapsulate", 74U, ExportKind::Function, DocStatus::Undocumented, 26340U, 8, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
-    ExportDescriptor{ "NCryptEncrypt", 75U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
-    ExportDescriptor{ "NCryptEnumAlgorithms", 76U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "NCryptEnumKeys", 77U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "NCryptEnumStorageProviders", 78U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "NCryptExportKey", 79U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
-    ExportDescriptor{ "NCryptFinalizeKey", 80U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NCryptFreeBuffer", 81U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "NCryptFreeObject", 82U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "NCryptGetProperty", 83U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "NCryptEncapsulate", 74U, ExportKind::Function, DocStatus::Documented, 26340U, 8, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
+    ExportDescriptor{ "NCryptEncrypt", 75U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "NCryptEnumAlgorithms", 76U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "NCryptEnumKeys", 77U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "NCryptEnumStorageProviders", 78U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
+    ExportDescriptor{ "NCryptExportKey", 79U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "NCryptFinalizeKey", 80U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NCryptFreeBuffer", 81U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NCryptFreeObject", 82U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NCryptGetProperty", 83U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "NCryptGetProtectionDescriptorInfo", 84U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "NCryptImportKey", 85U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
-    ExportDescriptor{ "NCryptIsAlgSupported", 86U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NCryptIsKeyHandle", 87U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "NCryptKeyDerivation", 88U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "NCryptNotifyChangeKey", 89U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NCryptOpenKey", 90U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "NCryptImportKey", 85U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "NCryptIsAlgSupported", 86U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NCryptIsKeyHandle", 87U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NCryptKeyDerivation", 88U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "NCryptNotifyChangeKey", 89U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NCryptOpenKey", 90U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "NCryptOpenKeyProtector", 91U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "NCryptOpenStorageProvider", 92U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NCryptOpenStorageProvider", 92U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "NCryptProtectKey", 93U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::CrossDllOracleVerified, 32, false },
     ExportDescriptor{ "NCryptProtectSecret", 94U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
-    ExportDescriptor{ "NCryptQueryProtectionDescriptorName", 95U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "NCryptRegisterProtectionDescriptorName", 96U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NCryptSecretAgreement", 97U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NCryptQueryProtectionDescriptorName", 95U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "NCryptRegisterProtectionDescriptorName", 96U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NCryptSecretAgreement", 97U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "NCryptSetAuditingInterface", 98U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::ManualOracleVerified, 4, false },
-    ExportDescriptor{ "NCryptSetProperty", 99U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "NCryptSignHash", 100U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "NCryptSetProperty", 99U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "NCryptSignHash", 100U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
     ExportDescriptor{ "NCryptStreamClose", 101U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "NCryptStreamOpenToProtect", 102U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "NCryptStreamOpenToUnprotect", 103U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "NCryptStreamOpenToUnprotectEx", 104U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "NCryptStreamUpdate", 105U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NCryptTranslateHandle", 106U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "NCryptTranslateHandle", 106U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "NCryptUnprotectKey", 107U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
     ExportDescriptor{ "NCryptUnprotectSecret", 108U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::CrossDllOracleVerified, 32, false },
-    ExportDescriptor{ "NCryptVerifyClaim", 109U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
-    ExportDescriptor{ "NCryptVerifySignature", 110U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "NCryptVerifyClaim", 109U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "NCryptVerifySignature", 110U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
     ExportDescriptor{ "SslChangeNotify", 111U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::DecompOracleVerified, 8, false },
     ExportDescriptor{ "SslCombineKeys", 112U, ExportKind::Function, DocStatus::Undocumented, 26340U, 6, true, "", "General", AbiSource::DecompOracleVerified, -1, false },
     ExportDescriptor{ "SslComputeClientAuthHash", 113U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::ManualOracleVerified, 32, false },
@@ -306,13 +306,13 @@ using TFnBCryptCreateContext = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable,
     return (*fn)(dwTable, pszContext, pConfig);
 }
 /// @brief Dynamic wrapper for `BCryptCreateHash` (ord=7 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B | fwd=BCRYPT.BCryptCreateHash).
-using TFnBCryptCreateHash = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void* phHash, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags);
+using TFnBCryptCreateHash = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void** phHash, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnBCryptCreateHash, LoadError> ResolveBCryptCreateHash() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptCreateHash>(s_cache, ModuleName, "BCryptCreateHash");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptCreateHash(void* hAlgorithm, void* phHash, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptCreateHash(void* hAlgorithm, void** phHash, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveBCryptCreateHash();
     if (!fn)
@@ -322,13 +322,13 @@ using TFnBCryptCreateHash = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void* p
     return (*fn)(hAlgorithm, phHash, pbHashObject, cbHashObject, pbSecret, cbSecret, dwFlags);
 }
 /// @brief Dynamic wrapper for `BCryptCreateMultiHash` (ord=8 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B | fwd=BCRYPT.BCryptCreateMultiHash).
-using TFnBCryptCreateMultiHash = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void* phHash, std::uint32_t nHashes, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags);
+using TFnBCryptCreateMultiHash = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void** phHash, std::uint32_t nHashes, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnBCryptCreateMultiHash, LoadError> ResolveBCryptCreateMultiHash() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptCreateMultiHash>(s_cache, ModuleName, "BCryptCreateMultiHash");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptCreateMultiHash(void* hAlgorithm, void* phHash, std::uint32_t nHashes, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptCreateMultiHash(void* hAlgorithm, void** phHash, std::uint32_t nHashes, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveBCryptCreateMultiHash();
     if (!fn)
@@ -482,13 +482,13 @@ using TFnBCryptDestroySecret = std::int32_t(CBNT_WINAPI*)(void* hSecret);
     return (*fn)(hSecret);
 }
 /// @brief Dynamic wrapper for `BCryptDuplicateHash` (ord=18 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B | fwd=BCRYPT.BCryptDuplicateHash).
-using TFnBCryptDuplicateHash = std::int32_t(CBNT_WINAPI*)(void* hHash, void* phNewHash, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint32_t dwFlags);
+using TFnBCryptDuplicateHash = std::int32_t(CBNT_WINAPI*)(void* hHash, void** phNewHash, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnBCryptDuplicateHash, LoadError> ResolveBCryptDuplicateHash() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptDuplicateHash>(s_cache, ModuleName, "BCryptDuplicateHash");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptDuplicateHash(void* hHash, void* phNewHash, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptDuplicateHash(void* hHash, void** phNewHash, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveBCryptDuplicateHash();
     if (!fn)
@@ -498,13 +498,13 @@ using TFnBCryptDuplicateHash = std::int32_t(CBNT_WINAPI*)(void* hHash, void* phN
     return (*fn)(hHash, phNewHash, pbHashObject, cbHashObject, dwFlags);
 }
 /// @brief Dynamic wrapper for `BCryptDuplicateKey` (ord=19 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B | fwd=BCRYPT.BCryptDuplicateKey).
-using TFnBCryptDuplicateKey = std::int32_t(CBNT_WINAPI*)(void* hKey, void* phNewKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint32_t dwFlags);
+using TFnBCryptDuplicateKey = std::int32_t(CBNT_WINAPI*)(void* hKey, void** phNewKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnBCryptDuplicateKey, LoadError> ResolveBCryptDuplicateKey() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptDuplicateKey>(s_cache, ModuleName, "BCryptDuplicateKey");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptDuplicateKey(void* hKey, void* phNewKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptDuplicateKey(void* hKey, void** phNewKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveBCryptDuplicateKey();
     if (!fn)
@@ -562,13 +562,13 @@ using TFnBCryptEnumAlgorithms = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwAlgOp
     return (*fn)(dwAlgOperations, pAlgCount, ppAlgList, dwFlags);
 }
 /// @brief Dynamic wrapper for `BCryptEnumContextFunctionProviders` (ord=23 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=24B | fwd=BCRYPT.BCryptEnumContextFunctionProviders).
-using TFnBCryptEnumContextFunctionProviders = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, std::uint32_t* pcbBuffer, void* ppBuffer);
+using TFnBCryptEnumContextFunctionProviders = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, std::uint32_t* pcbBuffer, void** ppBuffer);
 [[nodiscard]] inline std::expected<TFnBCryptEnumContextFunctionProviders, LoadError> ResolveBCryptEnumContextFunctionProviders() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptEnumContextFunctionProviders>(s_cache, ModuleName, "BCryptEnumContextFunctionProviders");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptEnumContextFunctionProviders(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, std::uint32_t* pcbBuffer, void* ppBuffer) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptEnumContextFunctionProviders(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, std::uint32_t* pcbBuffer, void** ppBuffer) noexcept
 {
     const auto fn = ResolveBCryptEnumContextFunctionProviders();
     if (!fn)
@@ -578,13 +578,13 @@ using TFnBCryptEnumContextFunctionProviders = std::int32_t(CBNT_WINAPI*)(std::ui
     return (*fn)(dwTable, pszContext, dwInterface, pszFunction, pcbBuffer, ppBuffer);
 }
 /// @brief Dynamic wrapper for `BCryptEnumContextFunctions` (ord=24 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=20B | fwd=BCRYPT.BCryptEnumContextFunctions).
-using TFnBCryptEnumContextFunctions = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, std::uint32_t* pcbBuffer, void* ppBuffer);
+using TFnBCryptEnumContextFunctions = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, std::uint32_t* pcbBuffer, void** ppBuffer);
 [[nodiscard]] inline std::expected<TFnBCryptEnumContextFunctions, LoadError> ResolveBCryptEnumContextFunctions() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptEnumContextFunctions>(s_cache, ModuleName, "BCryptEnumContextFunctions");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptEnumContextFunctions(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, std::uint32_t* pcbBuffer, void* ppBuffer) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptEnumContextFunctions(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, std::uint32_t* pcbBuffer, void** ppBuffer) noexcept
 {
     const auto fn = ResolveBCryptEnumContextFunctions();
     if (!fn)
@@ -594,13 +594,13 @@ using TFnBCryptEnumContextFunctions = std::int32_t(CBNT_WINAPI*)(std::uint32_t d
     return (*fn)(dwTable, pszContext, dwInterface, pcbBuffer, ppBuffer);
 }
 /// @brief Dynamic wrapper for `BCryptEnumContexts` (ord=25 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B | fwd=BCRYPT.BCryptEnumContexts).
-using TFnBCryptEnumContexts = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, std::uint32_t* pcbBuffer, void* ppBuffer);
+using TFnBCryptEnumContexts = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, std::uint32_t* pcbBuffer, void** ppBuffer);
 [[nodiscard]] inline std::expected<TFnBCryptEnumContexts, LoadError> ResolveBCryptEnumContexts() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptEnumContexts>(s_cache, ModuleName, "BCryptEnumContexts");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptEnumContexts(std::uint32_t dwTable, std::uint32_t* pcbBuffer, void* ppBuffer) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptEnumContexts(std::uint32_t dwTable, std::uint32_t* pcbBuffer, void** ppBuffer) noexcept
 {
     const auto fn = ResolveBCryptEnumContexts();
     if (!fn)
@@ -626,13 +626,13 @@ using TFnBCryptEnumProviders = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszAlgI
     return (*fn)(pszAlgId, pImplCount, ppImplList, dwFlags);
 }
 /// @brief Dynamic wrapper for `BCryptEnumRegisteredProviders` (ord=27 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B | fwd=BCRYPT.BCryptEnumRegisteredProviders).
-using TFnBCryptEnumRegisteredProviders = std::int32_t(CBNT_WINAPI*)(std::uint32_t* pcbBuffer, void* ppBuffer);
+using TFnBCryptEnumRegisteredProviders = std::int32_t(CBNT_WINAPI*)(std::uint32_t* pcbBuffer, void** ppBuffer);
 [[nodiscard]] inline std::expected<TFnBCryptEnumRegisteredProviders, LoadError> ResolveBCryptEnumRegisteredProviders() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptEnumRegisteredProviders>(s_cache, ModuleName, "BCryptEnumRegisteredProviders");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptEnumRegisteredProviders(std::uint32_t* pcbBuffer, void* ppBuffer) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptEnumRegisteredProviders(std::uint32_t* pcbBuffer, void** ppBuffer) noexcept
 {
     const auto fn = ResolveBCryptEnumRegisteredProviders();
     if (!fn)
@@ -723,13 +723,13 @@ using TFnBCryptGenRandom = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, std::uin
     return (*fn)(hAlgorithm, pbBuffer, cbBuffer, dwFlags);
 }
 /// @brief Dynamic wrapper for `BCryptGenerateKeyPair` (ord=33 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B | fwd=BCRYPT.BCryptGenerateKeyPair).
-using TFnBCryptGenerateKeyPair = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void* phKey, std::uint32_t dwLength, std::uint32_t dwFlags);
+using TFnBCryptGenerateKeyPair = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void** phKey, std::uint32_t dwLength, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnBCryptGenerateKeyPair, LoadError> ResolveBCryptGenerateKeyPair() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptGenerateKeyPair>(s_cache, ModuleName, "BCryptGenerateKeyPair");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptGenerateKeyPair(void* hAlgorithm, void* phKey, std::uint32_t dwLength, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptGenerateKeyPair(void* hAlgorithm, void** phKey, std::uint32_t dwLength, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveBCryptGenerateKeyPair();
     if (!fn)
@@ -739,13 +739,13 @@ using TFnBCryptGenerateKeyPair = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, vo
     return (*fn)(hAlgorithm, phKey, dwLength, dwFlags);
 }
 /// @brief Dynamic wrapper for `BCryptGenerateSymmetricKey` (ord=34 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B | fwd=BCRYPT.BCryptGenerateSymmetricKey).
-using TFnBCryptGenerateSymmetricKey = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void* phKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags);
+using TFnBCryptGenerateSymmetricKey = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void** phKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnBCryptGenerateSymmetricKey, LoadError> ResolveBCryptGenerateSymmetricKey() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptGenerateSymmetricKey>(s_cache, ModuleName, "BCryptGenerateSymmetricKey");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptGenerateSymmetricKey(void* hAlgorithm, void* phKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptGenerateSymmetricKey(void* hAlgorithm, void** phKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveBCryptGenerateSymmetricKey();
     if (!fn)
@@ -819,13 +819,13 @@ using TFnBCryptHashData = std::int32_t(CBNT_WINAPI*)(void* hHash, std::uint8_t* 
     return (*fn)(hHash, pbInput, cbInput, dwFlags);
 }
 /// @brief Dynamic wrapper for `BCryptImportKey` (ord=39 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=36B | fwd=BCRYPT.BCryptImportKey).
-using TFnBCryptImportKey = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void* hImportKey, const wchar_t* pszBlobType, void* phKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint8_t* pbInput, std::uint32_t cbInput, std::uint32_t dwFlags);
+using TFnBCryptImportKey = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void* hImportKey, const wchar_t* pszBlobType, void** phKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint8_t* pbInput, std::uint32_t cbInput, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnBCryptImportKey, LoadError> ResolveBCryptImportKey() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptImportKey>(s_cache, ModuleName, "BCryptImportKey");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptImportKey(void* hAlgorithm, void* hImportKey, const wchar_t* pszBlobType, void* phKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint8_t* pbInput, std::uint32_t cbInput, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptImportKey(void* hAlgorithm, void* hImportKey, const wchar_t* pszBlobType, void** phKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint8_t* pbInput, std::uint32_t cbInput, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveBCryptImportKey();
     if (!fn)
@@ -835,13 +835,13 @@ using TFnBCryptImportKey = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void* hI
     return (*fn)(hAlgorithm, hImportKey, pszBlobType, phKey, pbKeyObject, cbKeyObject, pbInput, cbInput, dwFlags);
 }
 /// @brief Dynamic wrapper for `BCryptImportKeyPair` (ord=40 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B | fwd=BCRYPT.BCryptImportKeyPair).
-using TFnBCryptImportKeyPair = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void* hImportKey, const wchar_t* pszBlobType, void* phKey, std::uint8_t* pbInput, std::uint32_t cbInput, std::uint32_t dwFlags);
+using TFnBCryptImportKeyPair = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void* hImportKey, const wchar_t* pszBlobType, void** phKey, std::uint8_t* pbInput, std::uint32_t cbInput, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnBCryptImportKeyPair, LoadError> ResolveBCryptImportKeyPair() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptImportKeyPair>(s_cache, ModuleName, "BCryptImportKeyPair");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptImportKeyPair(void* hAlgorithm, void* hImportKey, const wchar_t* pszBlobType, void* phKey, std::uint8_t* pbInput, std::uint32_t cbInput, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptImportKeyPair(void* hAlgorithm, void* hImportKey, const wchar_t* pszBlobType, void** phKey, std::uint8_t* pbInput, std::uint32_t cbInput, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveBCryptImportKeyPair();
     if (!fn)
@@ -867,13 +867,13 @@ using TFnBCryptKeyDerivation = std::int32_t(CBNT_WINAPI*)(void* hKey, void* pPar
     return (*fn)(hKey, pParameterList, pbDerivedKey, cbDerivedKey, pcbResult, dwFlags);
 }
 /// @brief Dynamic wrapper for `BCryptOpenAlgorithmProvider` (ord=42 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B | fwd=BCRYPT.BCryptOpenAlgorithmProvider).
-using TFnBCryptOpenAlgorithmProvider = std::int32_t(CBNT_WINAPI*)(void* phAlgorithm, const wchar_t* pszAlgId, const wchar_t* pszImplementation, std::uint32_t dwFlags);
+using TFnBCryptOpenAlgorithmProvider = std::int32_t(CBNT_WINAPI*)(void** phAlgorithm, const wchar_t* pszAlgId, const wchar_t* pszImplementation, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnBCryptOpenAlgorithmProvider, LoadError> ResolveBCryptOpenAlgorithmProvider() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptOpenAlgorithmProvider>(s_cache, ModuleName, "BCryptOpenAlgorithmProvider");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptOpenAlgorithmProvider(void* phAlgorithm, const wchar_t* pszAlgId, const wchar_t* pszImplementation, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptOpenAlgorithmProvider(void** phAlgorithm, const wchar_t* pszAlgId, const wchar_t* pszImplementation, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveBCryptOpenAlgorithmProvider();
     if (!fn)
@@ -899,13 +899,13 @@ using TFnBCryptProcessMultiOperations = std::int32_t(CBNT_WINAPI*)(void* hObject
     return (*fn)(hObject, operationType, pOperations, cbOperations, dwFlags);
 }
 /// @brief Dynamic wrapper for `BCryptQueryContextConfiguration` (ord=44 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B | fwd=BCRYPT.BCryptQueryContextConfiguration).
-using TFnBCryptQueryContextConfiguration = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t* pcbBuffer, void* ppBuffer);
+using TFnBCryptQueryContextConfiguration = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t* pcbBuffer, void** ppBuffer);
 [[nodiscard]] inline std::expected<TFnBCryptQueryContextConfiguration, LoadError> ResolveBCryptQueryContextConfiguration() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptQueryContextConfiguration>(s_cache, ModuleName, "BCryptQueryContextConfiguration");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptQueryContextConfiguration(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t* pcbBuffer, void* ppBuffer) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptQueryContextConfiguration(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t* pcbBuffer, void** ppBuffer) noexcept
 {
     const auto fn = ResolveBCryptQueryContextConfiguration();
     if (!fn)
@@ -915,13 +915,13 @@ using TFnBCryptQueryContextConfiguration = std::int32_t(CBNT_WINAPI*)(std::uint3
     return (*fn)(dwTable, pszContext, pcbBuffer, ppBuffer);
 }
 /// @brief Dynamic wrapper for `BCryptQueryContextFunctionConfiguration` (ord=45 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=24B | fwd=BCRYPT.BCryptQueryContextFunctionConfiguration).
-using TFnBCryptQueryContextFunctionConfiguration = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, std::uint32_t* pcbBuffer, void* ppBuffer);
+using TFnBCryptQueryContextFunctionConfiguration = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, std::uint32_t* pcbBuffer, void** ppBuffer);
 [[nodiscard]] inline std::expected<TFnBCryptQueryContextFunctionConfiguration, LoadError> ResolveBCryptQueryContextFunctionConfiguration() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptQueryContextFunctionConfiguration>(s_cache, ModuleName, "BCryptQueryContextFunctionConfiguration");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptQueryContextFunctionConfiguration(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, std::uint32_t* pcbBuffer, void* ppBuffer) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptQueryContextFunctionConfiguration(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, std::uint32_t* pcbBuffer, void** ppBuffer) noexcept
 {
     const auto fn = ResolveBCryptQueryContextFunctionConfiguration();
     if (!fn)
@@ -931,13 +931,13 @@ using TFnBCryptQueryContextFunctionConfiguration = std::int32_t(CBNT_WINAPI*)(st
     return (*fn)(dwTable, pszContext, dwInterface, pszFunction, pcbBuffer, ppBuffer);
 }
 /// @brief Dynamic wrapper for `BCryptQueryContextFunctionProperty` (ord=46 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=28B | fwd=BCRYPT.BCryptQueryContextFunctionProperty).
-using TFnBCryptQueryContextFunctionProperty = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, const wchar_t* pszProperty, std::uint32_t* pcbValue, void* ppbValue);
+using TFnBCryptQueryContextFunctionProperty = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, const wchar_t* pszProperty, std::uint32_t* pcbValue, std::uint8_t** ppbValue);
 [[nodiscard]] inline std::expected<TFnBCryptQueryContextFunctionProperty, LoadError> ResolveBCryptQueryContextFunctionProperty() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptQueryContextFunctionProperty>(s_cache, ModuleName, "BCryptQueryContextFunctionProperty");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptQueryContextFunctionProperty(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, const wchar_t* pszProperty, std::uint32_t* pcbValue, void* ppbValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptQueryContextFunctionProperty(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, const wchar_t* pszProperty, std::uint32_t* pcbValue, std::uint8_t** ppbValue) noexcept
 {
     const auto fn = ResolveBCryptQueryContextFunctionProperty();
     if (!fn)
@@ -947,13 +947,13 @@ using TFnBCryptQueryContextFunctionProperty = std::int32_t(CBNT_WINAPI*)(std::ui
     return (*fn)(dwTable, pszContext, dwInterface, pszFunction, pszProperty, pcbValue, ppbValue);
 }
 /// @brief Dynamic wrapper for `BCryptQueryProviderRegistration` (ord=47 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=20B | fwd=BCRYPT.BCryptQueryProviderRegistration).
-using TFnBCryptQueryProviderRegistration = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszProvider, std::uint32_t dwMode, std::uint32_t dwInterface, std::uint32_t* pcbBuffer, void* ppBuffer);
+using TFnBCryptQueryProviderRegistration = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszProvider, std::uint32_t dwMode, std::uint32_t dwInterface, std::uint32_t* pcbBuffer, void** ppBuffer);
 [[nodiscard]] inline std::expected<TFnBCryptQueryProviderRegistration, LoadError> ResolveBCryptQueryProviderRegistration() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptQueryProviderRegistration>(s_cache, ModuleName, "BCryptQueryProviderRegistration");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptQueryProviderRegistration(const wchar_t* pszProvider, std::uint32_t dwMode, std::uint32_t dwInterface, std::uint32_t* pcbBuffer, void* ppBuffer) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptQueryProviderRegistration(const wchar_t* pszProvider, std::uint32_t dwMode, std::uint32_t dwInterface, std::uint32_t* pcbBuffer, void** ppBuffer) noexcept
 {
     const auto fn = ResolveBCryptQueryProviderRegistration();
     if (!fn)
@@ -963,13 +963,13 @@ using TFnBCryptQueryProviderRegistration = std::int32_t(CBNT_WINAPI*)(const wcha
     return (*fn)(pszProvider, dwMode, dwInterface, pcbBuffer, ppBuffer);
 }
 /// @brief Dynamic wrapper for `BCryptRegisterConfigChangeNotify` (ord=48 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B | fwd=BCRYPT.BCryptRegisterConfigChangeNotify).
-using TFnBCryptRegisterConfigChangeNotify = std::int32_t(CBNT_WINAPI*)(void* pEvent);
+using TFnBCryptRegisterConfigChangeNotify = std::int32_t(CBNT_WINAPI*)(HANDLE* pEvent);
 [[nodiscard]] inline std::expected<TFnBCryptRegisterConfigChangeNotify, LoadError> ResolveBCryptRegisterConfigChangeNotify() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptRegisterConfigChangeNotify>(s_cache, ModuleName, "BCryptRegisterConfigChangeNotify");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptRegisterConfigChangeNotify(void* pEvent) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptRegisterConfigChangeNotify(HANDLE* pEvent) noexcept
 {
     const auto fn = ResolveBCryptRegisterConfigChangeNotify();
     if (!fn)
@@ -1027,13 +1027,13 @@ using TFnBCryptRemoveContextFunctionProvider = std::int32_t(CBNT_WINAPI*)(std::i
     return (*fn)(value, inputWords, value2, outputWords, outputWords2);
 }
 /// @brief Dynamic wrapper for `BCryptResolveProviders` (ord=52 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=32B | fwd=BCRYPT.BCryptResolveProviders).
-using TFnBCryptResolveProviders = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, const wchar_t* pszProvider, std::uint32_t dwMode, std::uint32_t dwFlags, std::uint32_t* pcbBuffer, void* ppBuffer);
+using TFnBCryptResolveProviders = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, const wchar_t* pszProvider, std::uint32_t dwMode, std::uint32_t dwFlags, std::uint32_t* pcbBuffer, void** ppBuffer);
 [[nodiscard]] inline std::expected<TFnBCryptResolveProviders, LoadError> ResolveBCryptResolveProviders() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptResolveProviders>(s_cache, ModuleName, "BCryptResolveProviders");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptResolveProviders(const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, const wchar_t* pszProvider, std::uint32_t dwMode, std::uint32_t dwFlags, std::uint32_t* pcbBuffer, void* ppBuffer) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptResolveProviders(const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, const wchar_t* pszProvider, std::uint32_t dwMode, std::uint32_t dwFlags, std::uint32_t* pcbBuffer, void** ppBuffer) noexcept
 {
     const auto fn = ResolveBCryptResolveProviders();
     if (!fn)
@@ -1043,13 +1043,13 @@ using TFnBCryptResolveProviders = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszC
     return (*fn)(pszContext, dwInterface, pszFunction, pszProvider, dwMode, dwFlags, pcbBuffer, ppBuffer);
 }
 /// @brief Dynamic wrapper for `BCryptSecretAgreement` (ord=53 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B | fwd=BCRYPT.BCryptSecretAgreement).
-using TFnBCryptSecretAgreement = std::int32_t(CBNT_WINAPI*)(void* hPrivKey, void* hPubKey, void* phAgreedSecret, std::uint32_t dwFlags);
+using TFnBCryptSecretAgreement = std::int32_t(CBNT_WINAPI*)(void* hPrivKey, void* hPubKey, void** phAgreedSecret, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnBCryptSecretAgreement, LoadError> ResolveBCryptSecretAgreement() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptSecretAgreement>(s_cache, ModuleName, "BCryptSecretAgreement");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptSecretAgreement(void* hPrivKey, void* hPubKey, void* phAgreedSecret, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptSecretAgreement(void* hPrivKey, void* hPubKey, void** phAgreedSecret, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveBCryptSecretAgreement();
     if (!fn)
@@ -2131,13 +2131,13 @@ using TFnSslDecrementProviderReferenceCount = SECURITY_STATUS(CBNT_WINAPI*)(NCRY
     return (*fn)(hSslProvider);
 }
 /// @brief Processes one incoming protocol record with the read key and sequence number. The output count describes the recovered record bytes. Treat the output as invalid on a failing status. (ord=121 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=40B)
-using TFnSslDecryptPacket = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hKey, PBYTE* pbInput, DWORD cbInput, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, ULONGLONG sequenceNumber, DWORD dwFlags);
+using TFnSslDecryptPacket = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hKey, std::uint8_t* pbInput, DWORD cbInput, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, ULONGLONG sequenceNumber, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslDecryptPacket, LoadError> ResolveSslDecryptPacket() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslDecryptPacket>(s_cache, ModuleName, "SslDecryptPacket");
 }
-[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslDecryptPacket(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hKey, PBYTE* pbInput, DWORD cbInput, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, ULONGLONG sequenceNumber, DWORD dwFlags) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslDecryptPacket(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hKey, std::uint8_t* pbInput, DWORD cbInput, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, ULONGLONG sequenceNumber, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslDecryptPacket();
     if (!fn)
@@ -2179,13 +2179,13 @@ using TFnSslDuplicateTranscriptHash = std::int32_t(CBNT_WINAPI*)(std::uintptr_t 
     return (*fn)(sslProvider, sourceHash, outDuplicateHash, flags);
 }
 /// @brief Produces one protocol record for the supplied write key, content type and sequence number. The result count includes the record data written by the provider. (ord=124 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=44B)
-using TFnSslEncryptPacket = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hKey, PBYTE* pbInput, DWORD cbInput, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, ULONGLONG sequenceNumber, DWORD dwContentType, DWORD dwFlags);
+using TFnSslEncryptPacket = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hKey, std::uint8_t* pbInput, DWORD cbInput, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, ULONGLONG sequenceNumber, DWORD dwContentType, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslEncryptPacket, LoadError> ResolveSslEncryptPacket() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslEncryptPacket>(s_cache, ModuleName, "SslEncryptPacket");
 }
-[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslEncryptPacket(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hKey, PBYTE* pbInput, DWORD cbInput, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, ULONGLONG sequenceNumber, DWORD dwContentType, DWORD dwFlags) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslEncryptPacket(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hKey, std::uint8_t* pbInput, DWORD cbInput, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, ULONGLONG sequenceNumber, DWORD dwContentType, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslEncryptPacket();
     if (!fn)
@@ -2275,36 +2275,36 @@ using TFnSslEnumProtocolProviders = SECURITY_STATUS(CBNT_WINAPI*)(DWORD* pdwProv
     return (*fn)(pdwProviderCount, ppProviderList, dwFlags);
 }
 /// @brief Dynamic wrapper for `SslExpandBinderKey` (ord=130 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=20B).
-using TFnSslExpandBinderKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value);
+using TFnSslExpandBinderKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint32_t* outValueSize, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value);
 [[nodiscard]] inline std::expected<TFnSslExpandBinderKey, LoadError> ResolveSslExpandBinderKey() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslExpandBinderKey>(s_cache, ModuleName, "SslExpandBinderKey");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslExpandBinderKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslExpandBinderKey(std::uint32_t* outValue, std::uint32_t* outValueSize, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value) noexcept
 {
     const auto fn = ResolveSslExpandBinderKey();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outValue, outValue2, outQword, contextValue, value);
+    return (*fn)(outValue, outValueSize, outQword, contextValue, value);
 }
 /// @brief Dynamic wrapper for `SslExpandExporterMasterKey` (ord=131 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=24B).
-using TFnSslExpandExporterMasterKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value);
+using TFnSslExpandExporterMasterKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint32_t* outValueSize, std::uint32_t* outValue3, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value);
 [[nodiscard]] inline std::expected<TFnSslExpandExporterMasterKey, LoadError> ResolveSslExpandExporterMasterKey() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslExpandExporterMasterKey>(s_cache, ModuleName, "SslExpandExporterMasterKey");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslExpandExporterMasterKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslExpandExporterMasterKey(std::uint32_t* outValue, std::uint32_t* outValueSize, std::uint32_t* outValue3, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value) noexcept
 {
     const auto fn = ResolveSslExpandExporterMasterKey();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outValue, outValue2, outValue3, outQword, contextValue, value);
+    return (*fn)(outValue, outValueSize, outValue3, outQword, contextValue, value);
 }
 /// @brief Dynamic wrapper for `SslExpandNextGenTrafficKey` (ord=132 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=20B).
 using TFnSslExpandNextGenTrafficKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uintptr_t contextValue, void* context, std::uintptr_t contextValue2, std::int32_t value);
@@ -2323,68 +2323,68 @@ using TFnSslExpandNextGenTrafficKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* 
     return (*fn)(outValue, contextValue, context, contextValue2, value);
 }
 /// @brief Dynamic wrapper for `SslExpandPreSharedKey` (ord=133 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=28B).
-using TFnSslExpandPreSharedKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint32_t* outValue2, std::uintptr_t contextValue, std::uint32_t flags, std::uint64_t* outQword, std::uintptr_t contextValue2, std::int32_t value);
+using TFnSslExpandPreSharedKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint32_t* outValueSize, std::uintptr_t contextValue, std::uint32_t flags, std::uint64_t* outQword, std::uintptr_t contextValue2, std::int32_t value);
 [[nodiscard]] inline std::expected<TFnSslExpandPreSharedKey, LoadError> ResolveSslExpandPreSharedKey() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslExpandPreSharedKey>(s_cache, ModuleName, "SslExpandPreSharedKey");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslExpandPreSharedKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uintptr_t contextValue, std::uint32_t flags, std::uint64_t* outQword, std::uintptr_t contextValue2, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslExpandPreSharedKey(std::uint32_t* outValue, std::uint32_t* outValueSize, std::uintptr_t contextValue, std::uint32_t flags, std::uint64_t* outQword, std::uintptr_t contextValue2, std::int32_t value) noexcept
 {
     const auto fn = ResolveSslExpandPreSharedKey();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outValue, outValue2, contextValue, flags, outQword, contextValue2, value);
+    return (*fn)(outValue, outValueSize, contextValue, flags, outQword, contextValue2, value);
 }
 /// @brief Dynamic wrapper for `SslExpandResumptionMasterKey` (ord=134 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=24B).
-using TFnSslExpandResumptionMasterKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value);
+using TFnSslExpandResumptionMasterKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint32_t* outValueSize, std::uint32_t* outValue3, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value);
 [[nodiscard]] inline std::expected<TFnSslExpandResumptionMasterKey, LoadError> ResolveSslExpandResumptionMasterKey() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslExpandResumptionMasterKey>(s_cache, ModuleName, "SslExpandResumptionMasterKey");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslExpandResumptionMasterKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslExpandResumptionMasterKey(std::uint32_t* outValue, std::uint32_t* outValueSize, std::uint32_t* outValue3, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value) noexcept
 {
     const auto fn = ResolveSslExpandResumptionMasterKey();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outValue, outValue2, outValue3, outQword, contextValue, value);
+    return (*fn)(outValue, outValueSize, outValue3, outQword, contextValue, value);
 }
 /// @brief Dynamic wrapper for `SslExpandTrafficKeys` (ord=135 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=28B).
-using TFnSslExpandTrafficKeys = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3, std::uint64_t* outQword, std::uint64_t* outQword2, std::uintptr_t contextValue, std::int32_t value);
+using TFnSslExpandTrafficKeys = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint32_t* outValueSize, std::uint32_t* outValue3, std::uint64_t* outQword, std::uint64_t* outQword2, std::uintptr_t contextValue, std::int32_t value);
 [[nodiscard]] inline std::expected<TFnSslExpandTrafficKeys, LoadError> ResolveSslExpandTrafficKeys() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslExpandTrafficKeys>(s_cache, ModuleName, "SslExpandTrafficKeys");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslExpandTrafficKeys(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3, std::uint64_t* outQword, std::uint64_t* outQword2, std::uintptr_t contextValue, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslExpandTrafficKeys(std::uint32_t* outValue, std::uint32_t* outValueSize, std::uint32_t* outValue3, std::uint64_t* outQword, std::uint64_t* outQword2, std::uintptr_t contextValue, std::int32_t value) noexcept
 {
     const auto fn = ResolveSslExpandTrafficKeys();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outValue, outValue2, outValue3, outQword, outQword2, contextValue, value);
+    return (*fn)(outValue, outValueSize, outValue3, outQword, outQword2, contextValue, value);
 }
 /// @brief Dynamic wrapper for `SslExpandWriteKey` (ord=136 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=20B).
-using TFnSslExpandWriteKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value);
+using TFnSslExpandWriteKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint32_t* outValueSize, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value);
 [[nodiscard]] inline std::expected<TFnSslExpandWriteKey, LoadError> ResolveSslExpandWriteKey() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslExpandWriteKey>(s_cache, ModuleName, "SslExpandWriteKey");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslExpandWriteKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslExpandWriteKey(std::uint32_t* outValue, std::uint32_t* outValueSize, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value) noexcept
 {
     const auto fn = ResolveSslExpandWriteKey();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outValue, outValue2, outQword, contextValue, value);
+    return (*fn)(outValue, outValueSize, outQword, contextValue, value);
 }
 /// @brief Asks the protocol provider for a key blob in the requested format. The result length supports a capacity query before allocating the destination. (ord=137 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=28B)
 using TFnSslExportKey = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hKey, LPCWSTR pszBlobType, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, DWORD dwFlags);
@@ -2419,52 +2419,52 @@ using TFnSslExportKeyingMaterial = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HAN
     return (*fn)(hSslProvider, hMasterKey, sLabel, pbRandoms, cbRandoms, pbContextValue, cbContextValue, pbOutput, cbOutput, dwFlags);
 }
 /// @brief Dynamic wrapper for `SslExtractEarlyKey` (ord=139 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=28B).
-using TFnSslExtractEarlyKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint64_t* outQword, std::uint32_t flags, std::uint8_t* outputBytes, std::uintptr_t contextValue, std::int32_t value);
+using TFnSslExtractEarlyKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint32_t* outValueSize, std::uint64_t* outQword, std::uint32_t flags, std::uint8_t* outputBytes, std::uintptr_t contextValue, std::int32_t value);
 [[nodiscard]] inline std::expected<TFnSslExtractEarlyKey, LoadError> ResolveSslExtractEarlyKey() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslExtractEarlyKey>(s_cache, ModuleName, "SslExtractEarlyKey");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslExtractEarlyKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint64_t* outQword, std::uint32_t flags, std::uint8_t* outputBytes, std::uintptr_t contextValue, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslExtractEarlyKey(std::uint32_t* outValue, std::uint32_t* outValueSize, std::uint64_t* outQword, std::uint32_t flags, std::uint8_t* outputBytes, std::uintptr_t contextValue, std::int32_t value) noexcept
 {
     const auto fn = ResolveSslExtractEarlyKey();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outValue, outValue2, outQword, flags, outputBytes, contextValue, value);
+    return (*fn)(outValue, outValueSize, outQword, flags, outputBytes, contextValue, value);
 }
 /// @brief Dynamic wrapper for `SslExtractHandshakeKey` (ord=140 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=28B).
-using TFnSslExtractHandshakeKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3, std::uint32_t* outValue4, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value);
+using TFnSslExtractHandshakeKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint32_t* outValueSize, std::uint32_t* outValue3, std::uint32_t* outValue4, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value);
 [[nodiscard]] inline std::expected<TFnSslExtractHandshakeKey, LoadError> ResolveSslExtractHandshakeKey() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslExtractHandshakeKey>(s_cache, ModuleName, "SslExtractHandshakeKey");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslExtractHandshakeKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3, std::uint32_t* outValue4, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslExtractHandshakeKey(std::uint32_t* outValue, std::uint32_t* outValueSize, std::uint32_t* outValue3, std::uint32_t* outValue4, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value) noexcept
 {
     const auto fn = ResolveSslExtractHandshakeKey();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outValue, outValue2, outValue3, outValue4, outQword, contextValue, value);
+    return (*fn)(outValue, outValueSize, outValue3, outValue4, outQword, contextValue, value);
 }
 /// @brief Dynamic wrapper for `SslExtractMasterKey` (ord=141 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=20B).
-using TFnSslExtractMasterKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value);
+using TFnSslExtractMasterKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint32_t* outValueSize, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value);
 [[nodiscard]] inline std::expected<TFnSslExtractMasterKey, LoadError> ResolveSslExtractMasterKey() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslExtractMasterKey>(s_cache, ModuleName, "SslExtractMasterKey");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslExtractMasterKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslExtractMasterKey(std::uint32_t* outValue, std::uint32_t* outValueSize, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value) noexcept
 {
     const auto fn = ResolveSslExtractMasterKey();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outValue, outValue2, outQword, contextValue, value);
+    return (*fn)(outValue, outValueSize, outQword, contextValue, value);
 }
 /// @brief Releases memory that the protocol provider allocated for an enumeration or property query. A pointer must come from the matching provider API. It cannot be reused after a successful release. (ord=142 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B)
 using TFnSslFreeBuffer = SECURITY_STATUS(CBNT_WINAPI*)(PVOID pvInput);

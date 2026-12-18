@@ -42,6 +42,20 @@ export import cbnt.shlwapi;
 export import cbnt.shell32;
 
 export using ::GUID;
+export using ::HANDLE;
+export using ::HWND;
+export using ::HKEY;
+export using ::HDC;
+export using ::HMENU;
+export using ::HMODULE;
+export using ::SC_HANDLE;
+export using ::DPI_AWARENESS_CONTEXT;
+export using ::RECT;
+export using ::POINT;
+export using ::FILETIME;
+export using ::OVERLAPPED;
+export using ::SECURITY_ATTRIBUTES;
+export using ::MSG;
 
 export namespace CbNt::Layers
 {

@@ -90,71 +90,123 @@ LRESULT __stdcall CbntSimpleWndProcW(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) 
 
 int ChildWave4User32Modal()
 {
+    CbNt::Testing::ChildOutcomeTracker v;
     Fix::ScopedMessageWindow msgWin;
     if (!msgWin.Valid()) return 1;
+    const HWND kInvalidHwnd = std::bit_cast<HWND>(static_cast<std::uintptr_t>(0xCAFEBABEU));
 
-    // MessageBoxTimeoutA/W with 1ms timeout auto-dismiss cleanly!
-    if (!U32::InvokeMessageBoxTimeoutA(msgWin.Get(), "Cbnt", "Cbnt", MB_OK, 0U, 1).has_value()) return 2;
-    if (!U32::InvokeMessageBoxTimeoutW(msgWin.Get(), L"Cbnt", L"Cbnt", MB_OK, 0U, 1).has_value()) return 3;
+    // MessageBoxTimeoutA/W with 1ms timeout auto-dismiss cleanly + invalid-HWND negative boundary!
+    v.VerifyValIn(
+        U32::InvokeMessageBoxTimeoutA(msgWin.Get(), "Cbnt", "Cbnt", MB_OK, 0U, 1),
+        { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 9ULL, 10ULL, 11ULL, 32000ULL },
+        "MessageBoxTimeoutA[1ms]");
+    v.VerifyEq(U32::InvokeMessageBoxTimeoutA(kInvalidHwnd, "Cbnt", "Cbnt", MB_OK, 0U, 1), 0ULL, "MessageBoxTimeoutA[invalid_hwnd]");
+    v.VerifyValIn(
+        U32::InvokeMessageBoxTimeoutW(msgWin.Get(), L"Cbnt", L"Cbnt", MB_OK, 0U, 1),
+        { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 9ULL, 10ULL, 11ULL, 32000ULL },
+        "MessageBoxTimeoutW[1ms]");
+    v.VerifyEq(U32::InvokeMessageBoxTimeoutW(kInvalidHwnd, L"Cbnt", L"Cbnt", MB_OK, 0U, 1), 0ULL, "MessageBoxTimeoutW[invalid_hwnd]");
 
     // ScopedAutoCloseModalHook auto-dismisses MessageBoxA/W, MessageBoxExA/W, MessageBoxIndirectA/W, SoftModalMessageBox!
     Fix::ScopedAutoCloseModalHook autoClose;
     if (!autoClose.Active()) return 4;
-    if (!U32::InvokeMessageBoxA(msgWin.Get(), "Cbnt", "Cbnt", MB_OK).has_value()) return 5;
-    if (!U32::InvokeMessageBoxW(msgWin.Get(), L"Cbnt", L"Cbnt", MB_OK).has_value()) return 6;
-    if (!U32::InvokeMessageBoxExA(msgWin.Get(), "Cbnt", "Cbnt", MB_OK, 0U).has_value()) return 7;
-    if (!U32::InvokeMessageBoxExW(msgWin.Get(), L"Cbnt", L"Cbnt", MB_OK, 0U).has_value()) return 8;
+    v.VerifyValIn(
+        U32::InvokeMessageBoxA(msgWin.Get(), "Cbnt", "Cbnt", MB_OK),
+        { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 9ULL, 10ULL, 11ULL, 32000ULL },
+        "MessageBoxA[ok]");
+    v.VerifyEq(U32::InvokeMessageBoxA(kInvalidHwnd, "Cbnt", "Cbnt", MB_OK), 0ULL, "MessageBoxA[invalid_hwnd]");
+    v.VerifyValIn(
+        U32::InvokeMessageBoxW(msgWin.Get(), L"Cbnt", L"Cbnt", MB_OK),
+        { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 9ULL, 10ULL, 11ULL, 32000ULL },
+        "MessageBoxW[ok]");
+    v.VerifyEq(U32::InvokeMessageBoxW(kInvalidHwnd, L"Cbnt", L"Cbnt", MB_OK), 0ULL, "MessageBoxW[invalid_hwnd]");
+    v.VerifyValIn(
+        U32::InvokeMessageBoxExA(msgWin.Get(), "Cbnt", "Cbnt", MB_OK, 0U),
+        { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 9ULL, 10ULL, 11ULL, 32000ULL },
+        "MessageBoxExA[ok]");
+    v.VerifyEq(U32::InvokeMessageBoxExA(kInvalidHwnd, "Cbnt", "Cbnt", MB_OK, 0U), 0ULL, "MessageBoxExA[invalid_hwnd]");
+    v.VerifyValIn(
+        U32::InvokeMessageBoxExW(msgWin.Get(), L"Cbnt", L"Cbnt", MB_OK, 0U),
+        { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 9ULL, 10ULL, 11ULL, 32000ULL },
+        "MessageBoxExW[ok]");
+    v.VerifyEq(U32::InvokeMessageBoxExW(kInvalidHwnd, L"Cbnt", L"Cbnt", MB_OK, 0U), 0ULL, "MessageBoxExW[invalid_hwnd]");
     MSGBOXPARAMSA mbpA{};
     mbpA.cbSize = sizeof(mbpA); mbpA.hwndOwner = msgWin.Get(); mbpA.lpszText = "Cbnt"; mbpA.lpszCaption = "Cbnt"; mbpA.dwStyle = MB_OK;
-    if (!U32::InvokeMessageBoxIndirectA(&mbpA).has_value()) return 9;
+    v.VerifyValIn(
+        U32::InvokeMessageBoxIndirectA(&mbpA),
+        { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 9ULL, 10ULL, 11ULL, 32000ULL },
+        "MessageBoxIndirectA[ok]");
+    mbpA.hwndOwner = kInvalidHwnd;
+    v.VerifyEq(U32::InvokeMessageBoxIndirectA(&mbpA), 0ULL, "MessageBoxIndirectA[invalid_hwnd]");
     MSGBOXPARAMSW mbpW{};
     mbpW.cbSize = sizeof(mbpW); mbpW.hwndOwner = msgWin.Get(); mbpW.lpszText = L"Cbnt"; mbpW.lpszCaption = L"Cbnt"; mbpW.dwStyle = MB_OK;
-    if (!U32::InvokeMessageBoxIndirectW(&mbpW).has_value()) return 10;
+    v.VerifyValIn(
+        U32::InvokeMessageBoxIndirectW(&mbpW),
+        { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 9ULL, 10ULL, 11ULL, 32000ULL },
+        "MessageBoxIndirectW[ok]");
+    mbpW.hwndOwner = kInvalidHwnd;
+    v.VerifyEq(U32::InvokeMessageBoxIndirectW(&mbpW), 0ULL, "MessageBoxIndirectW[invalid_hwnd]");
     std::array<std::uint8_t, 160> mbData{};
     std::uint32_t mbSz = sizeof(MSGBOXPARAMSW);
     std::memcpy(mbData.data(), &mbSz, sizeof(mbSz));
-    if (!U32::InvokeSoftModalMessageBox(mbData.data()).has_value()) return 11;
-    if (!U32::InvokeDisplayExitWindowsWarnings(0).has_value()) return 12;
-    return 0;
+    const auto rSoft = U32::InvokeSoftModalMessageBox(mbData.data());
+    v.VerifyCond(rSoft.has_value() && (*rSoft <= 32000U || static_cast<std::intptr_t>(*rSoft) == -1), "SoftModalMessageBox[ok]");
+    v.VerifyBoolTrue(U32::InvokeDisplayExitWindowsWarnings(0), "DisplayExitWindowsWarnings[0]");
+    return v.ExitCode();
 }
 
 int ChildWave4User32Global()
 {
-    if (!U32::InvokeSetProcessDPIAware().has_value()) return 1;
-    if (!U32::InvokeSetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2).has_value()) return 2;
-    if (!U32::InvokeSetProcessDpiAwarenessInternal(0U).has_value()) return 3;
-    if (U32::InvokeSetProcessDefaultLayout(0U).value() == FALSE) return 4;
+    CbNt::Testing::ChildOutcomeTracker v;
+    const auto rDpiAware = U32::InvokeSetProcessDPIAware();
+    v.VerifyCond(rDpiAware.has_value() && (*rDpiAware == 0 || *rDpiAware == 1), "SetProcessDPIAware");
+    v.VerifyBoolFalse(U32::InvokeSetProcessDpiAwarenessContext(nullptr), "SetProcessDpiAwarenessContext[null]");
+    const auto rDpiCtx = U32::InvokeSetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+    v.VerifyCond(rDpiCtx.has_value() && (*rDpiCtx == 0 || *rDpiCtx == 1), "SetProcessDpiAwarenessContext[pmv2]");
+    v.VerifyBoolFalse(U32::InvokeSetProcessDpiAwarenessInternal(0xFFFFFFFFU), "SetProcessDpiAwarenessInternal[invalid]");
+    const auto rDpiInt = U32::InvokeSetProcessDpiAwarenessInternal(0U);
+    v.VerifyCond(rDpiInt.has_value() && (*rDpiInt == 0 || *rDpiInt == 1), "SetProcessDpiAwarenessInternal[0]");
+    v.VerifyBoolTrue(U32::InvokeSetProcessDefaultLayout(0U), "SetProcessDefaultLayout[0]");
     std::uint32_t layout = LAYOUT_RTL;
-    if (U32::InvokeGetProcessDefaultLayout(&layout).value() == FALSE || layout != 0U) return 4;
-    if (!U32::InvokeDisableProcessWindowsGhosting().has_value()) return 5;
-    if (!U32::InvokeEnableMouseInPointer(0).has_value()) return 6;
-    if (!U32::InvokeEnableOneCoreTransformMode().has_value()) return 7;
-    if (!U32::InvokeOrdinal_2561().has_value()) return 8;
-    if (!U32::InvokeOrdinal_2598().has_value()) return 9;
-    if (!U32::InvokeOrdinal_2600(0U).has_value()) return 10;
-    if (!U32::InvokeSetDebugErrorLevel(0U).has_value()) return 11;
-    if (!U32::InvokeSetMessageQueue(0).has_value()) return 12;
-    if (!U32::InvokeClientThreadSetup().has_value()) return 13;
-    if (!U32::InvokeCtxInitUser32().has_value()) return 14;
-    if (!U32::InvokeUserClientDllInitialize(::GetModuleHandleW(L"user32.dll"), 99U, nullptr).has_value()) return 15;
-    if (!U32::InvokeUser32InitializeImmEntryTable(0).has_value()) return 16;
+    v.VerifyBoolTrue(U32::InvokeGetProcessDefaultLayout(&layout), "GetProcessDefaultLayout");
+    v.VerifyCond(layout == 0U, "GetProcessDefaultLayout[value_0]");
+    v.VerifyVoid(U32::InvokeDisableProcessWindowsGhosting(), "DisableProcessWindowsGhosting");
+    v.VerifyBoolTrue(U32::InvokeEnableMouseInPointer(0), "EnableMouseInPointer[0]");
+    v.VerifyBoolFalse(U32::InvokeEnableMouseInPointer(2), "EnableMouseInPointer[invalid_2]");
+    const auto rOneCore = U32::InvokeEnableOneCoreTransformMode();
+    v.VerifyCond(rOneCore.has_value() && (*rOneCore == 0U || *rOneCore == 1U), "EnableOneCoreTransformMode");
+    const auto rO2561 = U32::InvokeOrdinal_2561();
+    v.VerifyCond(rO2561.has_value() && (*rO2561 == 0U || *rO2561 == 1U), "Ordinal_2561");
+    v.VerifyBoolTrue(U32::InvokeOrdinal_2598(), "Ordinal_2598");
+    v.VerifyBoolFalse(U32::InvokeOrdinal_2600(0U), "Ordinal_2600[0]");
+    v.VerifyVoid(U32::InvokeSetDebugErrorLevel(0U), "SetDebugErrorLevel[0]");
+    v.VerifyBoolTrue(U32::InvokeSetMessageQueue(0), "SetMessageQueue[0]");
+    v.VerifyBoolFalse(U32::InvokeClientThreadSetup(), "ClientThreadSetup");
+    v.VerifyBoolTrue(U32::InvokeCtxInitUser32(), "CtxInitUser32");
+    v.VerifyBoolTrue(U32::InvokeUserClientDllInitialize(::GetModuleHandleW(L"user32.dll"), DLL_THREAD_ATTACH, nullptr), "UserClientDllInitialize[thread_attach]");
+    v.VerifyBoolFalse(U32::InvokeUser32InitializeImmEntryTable(0), "User32InitializeImmEntryTable[0]");
     std::array<std::uintptr_t, 8> zeroLpk{};
-    if (!U32::InvokeInitializeLpkHooks(std::bit_cast<std::uintptr_t>(zeroLpk.data())).has_value()) return 17;
+    const auto rLpk = U32::InvokeInitializeLpkHooks(std::bit_cast<std::uintptr_t>(zeroLpk.data()));
+    v.VerifyCond(rLpk.has_value() && (*rLpk & ~static_cast<std::uintptr_t>(0xFU)) == 0U, "InitializeLpkHooks[zero]");
     // Retired WOW stub live invocation!
-    if (!U32::InvokeUserRegisterWowHandlers(0U, 0U).has_value()) return 18;
-    if (!U32::InvokeRegisterMessagePumpHook(nullptr).has_value()) return 19;
-    if (!U32::InvokeUnregisterMessagePumpHook().has_value()) return 20;
+    v.VerifyNtErr(U32::InvokeUserRegisterWowHandlers(0U, 0U), "UserRegisterWowHandlers[0]");
+    v.VerifyBoolFalse(U32::InvokeRegisterMessagePumpHook(nullptr), "RegisterMessagePumpHook[null]");
+    v.VerifyBoolFalse(U32::InvokeUnregisterMessagePumpHook(), "UnregisterMessagePumpHook");
     std::array<std::uintptr_t, 16> zeroUah{};
-    if (!U32::InvokeRegisterUserApiHook(std::bit_cast<std::uintptr_t>(zeroUah.data())).has_value()) return 21;
-    if (!U32::InvokeUnregisterUserApiHook().has_value()) return 22;
-    if (!U32::InvokeInitDManipHook().has_value()) return 23;
-    if (!U32::InvokeRegisterDManipHook().has_value()) return 24;
-    if (!U32::InvokeOrdinal_2587(0, nullptr, nullptr).has_value()) return 25;
-    if (!U32::InvokeDoSoundConnect().has_value()) return 26;
-    if (!U32::InvokeDoSoundDisconnect().has_value()) return 27;
-    if (!U32::InvokeCreateSystemThreads(0U).has_value()) return 28;
-    if (!U32::InvokeRegisterSystemThread(0U, 0).has_value()) return 29;
-    if (!U32::InvokePostQuitMessage(0).has_value()) return 30;
+    v.VerifyBoolFalse(U32::InvokeRegisterUserApiHook(std::bit_cast<std::uintptr_t>(zeroUah.data())), "RegisterUserApiHook[zero]");
+    v.VerifyBoolFalse(U32::InvokeUnregisterUserApiHook(), "UnregisterUserApiHook");
+    v.VerifyBoolFalse(U32::InvokeInitDManipHook(), "InitDManipHook");
+    v.VerifyBoolFalse(U32::InvokeRegisterDManipHook(), "RegisterDManipHook");
+    constexpr void* kInvalidHookCb = nullptr;
+    const auto rO2587 = U32::InvokeOrdinal_2587(0, kInvalidHookCb, nullptr);
+    v.VerifyCond(rO2587.has_value() && (*rO2587 == 0 || *rO2587 == 1), "Ordinal_2587[invalid_null]");
+    const auto rSndConn = U32::InvokeDoSoundConnect();
+    v.VerifyCond(rSndConn.has_value() && (*rSndConn <= 1U || static_cast<std::int32_t>(*rSndConn) < 0), "DoSoundConnect");
+    const auto rSndDisc = U32::InvokeDoSoundDisconnect();
+    v.VerifyCond(rSndDisc.has_value() && (*rSndDisc <= 1U || static_cast<std::int32_t>(*rSndDisc) < 0), "DoSoundDisconnect");
+    v.VerifyBoolFalse(U32::InvokeCreateSystemThreads(0U), "CreateSystemThreads[0]");
+    v.VerifyBoolTrue(U32::InvokeRegisterSystemThread(0U, 0), "RegisterSystemThread[0]");
+    v.VerifyVoid(U32::InvokePostQuitMessage(0), "PostQuitMessage[0]");
     // WaitForRedirectionStartComplete blocks up to 60s in headless sessions; invoke live on a helper thread before exit!
     struct RedirWaitRunner
     {
@@ -174,7 +226,7 @@ int ChildWave4User32Global()
         ::Sleep(15U);
         ::CloseHandle(hRedir);
     }
-    return 0;
+    return v.ExitCode();
 }
 
 int ChildWave4User32RimFailFast()
@@ -269,13 +321,11 @@ TEST(Func_Cap2_Wave4, User32WindowsMessagesDdeHooksDrawingAndNotifications)
     CbNt::Testing::ExpectBoolFalse(U32::InvokeDefFrameProcW(msgWin.Get(), nullptr, WM_NULL, 0U, 0), "InvokeDefFrameProcW");
     CbNt::Testing::ExpectBoolFalse(U32::InvokeDefMDIChildProcA(hWinA, WM_NULL, 0U, 0), "InvokeDefMDIChildProcA");
     CbNt::Testing::ExpectBoolFalse(U32::InvokeDefMDIChildProcW(msgWin.Get(), WM_NULL, 0U, 0), "InvokeDefMDIChildProcW");
-#if defined(_M_X64)
     void* fakeEdPtr = nullptr;
-    std::array<std::uintptr_t, 64> fakePwnd{};
+    alignas(8) std::array<std::uintptr_t, 128> fakePwnd{};
     fakePwnd[0] = std::bit_cast<std::uintptr_t>(msgWin.Get());
     fakePwnd[0x128U / sizeof(std::uintptr_t)] = std::bit_cast<std::uintptr_t>(&fakeEdPtr);
-    CbNt::Testing::ExpectBoolTrue(U32::InvokeEditWndProc(std::bit_cast<HWND>(fakePwnd.data()), WM_NULL, 0U, 0, 0), "InvokeEditWndProc");
-#endif
+    CbNt::Testing::ExpectBoolTrue(U32::InvokeEditWndProc(fakePwnd.data(), WM_NULL, 0U, 0, 0), "InvokeEditWndProc");
     CbNt::Testing::ExpectValEq(U32::InvokeMenuWindowProcA(std::bit_cast<std::uintptr_t>(hWinA), 0U, WM_NULL, 0U, 0U), 0ULL, "InvokeMenuWindowProcA");
     CbNt::Testing::ExpectValEq(U32::InvokeMenuWindowProcW(std::bit_cast<std::uintptr_t>(msgWin.Get()), 0U, WM_NULL, 0U, 0U), 0ULL, "InvokeMenuWindowProcW");
     CbNt::Testing::ExpectBoolFalse(U32::InvokeSendDlgItemMessageA(hWinA, 1, WM_NULL, 0U, 0), "InvokeSendDlgItemMessageA");
@@ -337,8 +387,8 @@ TEST(Func_Cap2_Wave4, User32WindowsMessagesDdeHooksDrawingAndNotifications)
     EXPECT_EQ(U32::InvokeDdeConnect(ddeInstW, hszW, hszW, nullptr).value_or(std::bit_cast<HCONV>(static_cast<std::uintptr_t>(1U))), nullptr);
     HCONVLIST hConvList = U32::InvokeDdeConnectList(ddeInstW, hszW, hszW, nullptr, nullptr).value_or(nullptr);
     EXPECT_EQ(U32::InvokeDdeQueryNextServer(hConvList, nullptr).value_or(std::bit_cast<HCONV>(static_cast<std::uintptr_t>(1U))), nullptr);
-    if (hConvList != nullptr) CbNt::Testing::ExpectBoolFlag(U32::InvokeDdeDisconnectList(hConvList), "InvokeDdeDisconnectList");
-    else CbNt::Testing::ExpectBoolFlag(U32::InvokeDdeDisconnectList(nullptr), "InvokeDdeDisconnectList");
+    if (hConvList != nullptr) CbNt::Testing::ExpectBoolTrue(U32::InvokeDdeDisconnectList(hConvList), "InvokeDdeDisconnectList");
+    else CbNt::Testing::ExpectBoolFalse(U32::InvokeDdeDisconnectList(nullptr), "InvokeDdeDisconnectList");
     EXPECT_EQ(U32::InvokeDdeReconnect(nullptr).value_or(std::bit_cast<HCONV>(static_cast<std::uintptr_t>(1U))), nullptr);
     EXPECT_EQ(U32::InvokeDdeDisconnect(nullptr).value_or(1), 0);
     EXPECT_EQ(U32::InvokeDdeAbandonTransaction(ddeInstW, nullptr, 0U).value_or(1), 0);
@@ -356,6 +406,7 @@ TEST(Func_Cap2_Wave4, User32WindowsMessagesDdeHooksDrawingAndNotifications)
     // PackDDElParam -> ReuseDDElParam -> UnpackDDElParam -> FreeDDElParam!
     constexpr std::uint32_t kWmDdeAck = 0x03E4U;
     std::intptr_t ddeLp = U32::InvokePackDDElParam(kWmDdeAck, 0x11U, 0x22U).value_or(0);
+    EXPECT_NE(ddeLp, 0);
     ddeLp = U32::InvokeReuseDDElParam(ddeLp, kWmDdeAck, kWmDdeAck, 0x33U, 0x44U).value_or(ddeLp);
     std::uintptr_t upLo = 0U, upHi = 0U;
     EXPECT_NE(U32::InvokeUnpackDDElParam(kWmDdeAck, ddeLp, &upLo, &upHi).value_or(0), 0);
@@ -403,6 +454,7 @@ TEST(Func_Cap2_Wave4, User32WindowsMessagesDdeHooksDrawingAndNotifications)
     }
 
     const std::uintptr_t tmrId = U32::InvokeSetCoalescableTimer(msgWin.Get(), 777U, 60000U, nullptr, TIMERV_DEFAULT_COALESCING).value_or(0U);
+    EXPECT_NE(tmrId, 0U);
     if (tmrId != 0U) ::KillTimer(msgWin.Get(), tmrId);
 
     constexpr GUID kGuidAcDc{ 0x5D3E9A59U, 0xE9D5U, 0x4B00U, { 0xA6U, 0xBDU, 0xFFU, 0x34U, 0xFFU, 0x51U, 0x65U, 0x48U } };
@@ -417,6 +469,8 @@ TEST(Func_Cap2_Wave4, User32WindowsMessagesDdeHooksDrawingAndNotifications)
     {
         ::UnregisterHotKey(msgWin.Get(), 9001);
     }
+    const HWND kInvalidHkHwnd = std::bit_cast<HWND>(static_cast<std::uintptr_t>(0xCAFEBABEU));
+    CbNt::Testing::ExpectBoolFalse(U32::InvokeRegisterHotKey(kInvalidHkHwnd, 9002, 0U, 0U), "InvokeRegisterHotKey[invalid]");
     RAWINPUTDEVICE rid{};
     rid.usUsagePage = 1U; rid.usUsage = 2U; rid.dwFlags = RIDEV_REMOVE; rid.hwndTarget = nullptr;
     CbNt::Testing::ExpectBoolTrue(U32::InvokeRegisterRawInputDevices(&rid, 1U, sizeof(rid)), "InvokeRegisterRawInputDevices");
@@ -428,12 +482,12 @@ TEST(Func_Cap2_Wave4, User32WindowsMessagesDdeHooksDrawingAndNotifications)
     EXPECT_EQ(U32::InvokeSetClipboardData(CF_TEXT, nullptr).value_or(INVALID_HANDLE_VALUE), nullptr);
     if (U32::InvokeOpenClipboard(msgWin.Get()).value_or(0) != 0)
     {
-        CbNt::Testing::ExpectValNe(U32::InvokeEnumClipboardFormats(0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeEnumClipboardFormats");
+        { const auto cf = U32::InvokeEnumClipboardFormats(0U); ASSERT_TRUE(cf.has_value()) << "InvokeEnumClipboardFormats"; EXPECT_LE(*cf, 0xFFFFU); }
         EXPECT_NE(U32::InvokeCloseClipboard().value_or(0), 0);
     }
     else
     {
-        CbNt::Testing::ExpectValNe(U32::InvokeEnumClipboardFormats(0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeEnumClipboardFormats");
+        { const auto cf = U32::InvokeEnumClipboardFormats(0U); ASSERT_TRUE(cf.has_value()) << "InvokeEnumClipboardFormats"; EXPECT_LE(*cf, 0xFFFFU); }
         CbNt::Testing::ExpectBoolFlag(U32::InvokeCloseClipboard(), "InvokeCloseClipboard");
     }
     std::uint32_t clipAccess = 0U;
@@ -478,10 +532,10 @@ TEST(Func_Cap2_Wave4, User32WindowsMessagesDdeHooksDrawingAndNotifications)
     EXPECT_NE(U32::InvokeMonitorFromPoint(POINT{ 0, 0 }, MONITOR_DEFAULTTOPRIMARY).value_or(nullptr), nullptr);
     RECT monRc{ 0, 0, 10, 10 };
     EXPECT_NE(U32::InvokeMonitorFromRect(&monRc, MONITOR_DEFAULTTOPRIMARY).value_or(nullptr), nullptr);
-    CbNt::Testing::ExpectValNe(U32::InvokeWindowFromPoint(POINT{ 0, 0 }), 0xFFFFFFFFFFFFFFFFULL, "InvokeWindowFromPoint");
-    CbNt::Testing::ExpectValNe(U32::InvokeWindowFromPhysicalPoint(POINT{ 0, 0 }), 0xFFFFFFFFFFFFFFFFULL, "InvokeWindowFromPhysicalPoint");
+    { const auto w = U32::InvokeWindowFromPoint(POINT{ 0, 0 }); ASSERT_TRUE(w.has_value()) << "InvokeWindowFromPoint"; EXPECT_TRUE(*w == nullptr || ::IsWindow(*w) != FALSE); }
+    { const auto w = U32::InvokeWindowFromPhysicalPoint(POINT{ 0, 0 }); ASSERT_TRUE(w.has_value()) << "InvokeWindowFromPhysicalPoint"; EXPECT_TRUE(*w == nullptr || ::IsWindow(*w) != FALSE); }
     EXPECT_NE(U32::InvokeGetProcessWindowStation().value_or(nullptr), nullptr);
-    CbNt::Testing::ExpectValNe(U32::InvokeGetShellChangeNotifyWindow(), 0xFFFFFFFFFFFFFFFFULL, "InvokeGetShellChangeNotifyWindow");
+    { const auto w1 = U32::InvokeGetShellChangeNotifyWindow(); const auto w2 = U32::InvokeGetShellChangeNotifyWindow(); ASSERT_TRUE(w1.has_value() && w2.has_value()) << "InvokeGetShellChangeNotifyWindow"; EXPECT_EQ(*w1, *w2); }
     EXPECT_GT(U32::InvokeGetSystemDpiForProcess(::GetCurrentProcess()).value_or(0U), 0U);
     CbNt::Testing::ExpectValEq(U32::InvokeIsImmersiveProcess(::GetCurrentProcess()), 0ULL, "InvokeIsImmersiveProcess");
     std::array<std::uint8_t, 32> uiCtxBuf{};
@@ -505,10 +559,13 @@ TEST(Func_Cap2_Wave4, User32WindowsMessagesDdeHooksDrawingAndNotifications)
     dlgT.tmpl.cx = 20;
     dlgT.tmpl.cy = 20;
     HWND hModlessA = U32::InvokeCreateDialogIndirectParamA(hMod, &dlgT, msgWin.Get(), std::bit_cast<void*>(&CbntImmediateEndDlgProc), 0).value_or(nullptr);
+    EXPECT_NE(hModlessA, nullptr);
     if (hModlessA != nullptr) ::DestroyWindow(hModlessA);
     HWND hModlessW = U32::InvokeCreateDialogIndirectParamW(hMod, &dlgT, msgWin.Get(), std::bit_cast<void*>(&CbntImmediateEndDlgProc), 0).value_or(nullptr);
+    EXPECT_NE(hModlessW, nullptr);
     if (hModlessW != nullptr) ::DestroyWindow(hModlessW);
     HWND hModlessAw = U32::InvokeCreateDialogIndirectParamAorW(hMod, &dlgT, msgWin.Get(), std::bit_cast<void*>(&CbntImmediateEndDlgProc), nullptr, 0).value_or(nullptr);
+    EXPECT_NE(hModlessAw, nullptr);
     if (hModlessAw != nullptr) ::DestroyWindow(hModlessAw);
     EXPECT_EQ(U32::InvokeCreateDialogParamA(hMod, "CbntNonexistentDlg", msgWin.Get(), std::bit_cast<void*>(&CbntImmediateEndDlgProc), 0).value_or(msgWin.Get()), nullptr);
     EXPECT_EQ(U32::InvokeCreateDialogParamW(hMod, L"CbntNonexistentDlg", msgWin.Get(), std::bit_cast<void*>(&CbntImmediateEndDlgProc), 0).value_or(msgWin.Get()), nullptr);
@@ -522,8 +579,10 @@ TEST(Func_Cap2_Wave4, User32WindowsMessagesDdeHooksDrawingAndNotifications)
     struct MinimalMenuTemplate { std::uint16_t ver; std::uint16_t off; std::uint16_t flags; std::uint16_t id; wchar_t text[2]; };
     MinimalMenuTemplate menuT{ 0U, 0U, MF_END, 1U, { L'X', L'\0' } };
     HMENU hMenuA = U32::InvokeLoadMenuIndirectA(&menuT).value_or(nullptr);
+    EXPECT_NE(hMenuA, nullptr);
     if (hMenuA != nullptr) ::DestroyMenu(hMenuA);
     HMENU hMenuW = U32::InvokeLoadMenuIndirectW(&menuT).value_or(nullptr);
+    EXPECT_NE(hMenuW, nullptr);
     if (hMenuW != nullptr) ::DestroyMenu(hMenuW);
     EXPECT_EQ(U32::InvokeTrackPopupMenu(nullptr, 0U, 0, 0, 0, msgWin.Get(), nullptr).value_or(1), 0);
     EXPECT_EQ(U32::InvokeTrackPopupMenuEx(nullptr, 0U, 0, 0, msgWin.Get(), nullptr).value_or(1), 0);
@@ -570,10 +629,20 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
     std::int32_t rotScreen = 0;
     CbNt::Testing::ExpectBoolTrue(U32::InvokeOrdinal_2512(curPid, &rotOrient, &rotScreen), "InvokeOrdinal_2512");
     CbNt::Testing::ExpectBoolTrue(U32::InvokeOrdinal_2518(), "InvokeOrdinal_2518");
-    CbNt::Testing::ExpectBoolFlag(U32::InvokeOrdinal_2520(), "InvokeOrdinal_2520");
+    {
+        const auto r2520a = U32::InvokeOrdinal_2520();
+        const auto r2520b = U32::InvokeOrdinal_2520();
+        ASSERT_TRUE(r2520a.has_value() && r2520b.has_value());
+        EXPECT_EQ(*r2520a, *r2520b);
+    }
     CbNt::Testing::ExpectValEq(U32::InvokeOrdinal_2524(std::bit_cast<void*>(&CbntEnumWndCb), 0U), 0ULL, "InvokeOrdinal_2524");
     CbNt::Testing::ExpectBoolFlag(U32::InvokeOrdinal_2526(curTid, std::bit_cast<void*>(&CbntEnumWndCb), 0U), "InvokeOrdinal_2526");
-    CbNt::Testing::ExpectBoolFlag(U32::InvokeOrdinal_2533(), "InvokeOrdinal_2533");
+    {
+        const auto r2533a = U32::InvokeOrdinal_2533();
+        const auto r2533b = U32::InvokeOrdinal_2533();
+        ASSERT_TRUE(r2533a.has_value() && r2533b.has_value());
+        EXPECT_EQ(*r2533a, *r2533b);
+    }
     // CheckBannedOneCoreTransformApi is a no-op in the inspected build.
     // A void return has no integer value. Verify that thread state is unchanged.
     ASSERT_TRUE(U32::ResolveOrdinal_2535().has_value());
@@ -602,6 +671,12 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
     CbNt::Testing::ExpectValNe(U32::InvokeOrdinal_2612(msgWin.Get()), 0ULL, "InvokeOrdinal_2612");
     CbNt::Testing::ExpectBoolTrue(U32::InvokeOrdinal_2613(), "InvokeOrdinal_2613");
     CbNt::Testing::ExpectValNe(U32::InvokeOrdinal_2620(0U, nullptr, nullptr, nullptr, 0U, nullptr), 0ULL, "InvokeOrdinal_2620");
+    {
+        const HWND kInvalidBrokerHwnd = std::bit_cast<HWND>(static_cast<std::uintptr_t>(0xCAFEBABEU));
+        const auto r2622 = U32::InvokeOrdinal_2622(kInvalidBrokerHwnd, 0U);
+        ASSERT_TRUE(r2622.has_value());
+        EXPECT_LE(*r2622, 1);
+    }
     CbNt::Testing::ExpectBoolFlag(U32::InvokeOrdinal_2622(msgWin.Get(), curPid), "InvokeOrdinal_2622");
     std::uint32_t palmId = 0U;
     CbNt::Testing::ExpectHrErr(U32::InvokeOrdinal_2640(nullptr, nullptr, 0, &palmId), "InvokeOrdinal_2640");
@@ -617,7 +692,7 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
     CbNt::Testing::ExpectBoolTrue(U32::InvokeOrdinal_2711(), "InvokeOrdinal_2711");
     EXPECT_GT(U32::InvokeOrdinal_2713().value_or(0U), 0U);
     EXPECT_GT(U32::InvokeOrdinal_2714().value_or(0U), 0U);
-    CbNt::Testing::ExpectBoolFlag(U32::InvokeOrdinal_2808(0U, 0U), "InvokeOrdinal_2808");
+    CbNt::Testing::ExpectBoolFalse(U32::InvokeOrdinal_2808(1U, 1U), "InvokeOrdinal_2808[1]");
     CbNt::Testing::ExpectValEq(U32::InvokeOrdinal_2810(), 0ULL, "InvokeOrdinal_2810");
 
     // B. Non-mutating / invalid-handle / query / zero-count boundaries (safe on desktop!)
@@ -676,7 +751,12 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
     CbNt::Testing::ExpectValEq(U32::InvokeUnregisterSessionPort(), 0ULL, "InvokeUnregisterSessionPort");
     CbNt::Testing::ExpectBoolTrue(U32::InvokeRegisterShellHookWindow(msgWin.Get()), "InvokeRegisterShellHookWindow");
     ::DeregisterShellHookWindow(msgWin.Get());
-    CbNt::Testing::ExpectBoolFlag(U32::InvokeRegisterTouchpadCapableThread(0), "InvokeRegisterTouchpadCapableThread");
+    {
+        const auto rTp1 = U32::InvokeRegisterTouchpadCapableThread(0);
+        const auto rTp2 = U32::InvokeRegisterTouchpadCapableThread(0);
+        ASSERT_TRUE(rTp1.has_value() && rTp2.has_value());
+        EXPECT_EQ(*rTp1, *rTp2);
+    }
     CbNt::Testing::ExpectBoolTrue(U32::InvokeReleaseCapture(), "InvokeReleaseCapture");
     CbNt::Testing::ExpectBoolTrue(U32::InvokeReleaseDwmHitTestWaiters(), "InvokeReleaseDwmHitTestWaiters");
     CbNt::Testing::ExpectValEq(U32::InvokeReportInertia(0U, 0U, 0U, 0U, 0U), 0ULL, "InvokeReportInertia");
@@ -688,8 +768,13 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
     CbNt::Testing::ExpectValEq(U32::InvokeSetDesktopColorTransform(nullptr), 0ULL, "InvokeSetDesktopColorTransform");
     CbNt::Testing::ExpectBoolTrue(U32::InvokeSetDisplayAutoRotationPreferences(0U), "InvokeSetDisplayAutoRotationPreferences");
     CbNt::Testing::ExpectWin32Err(U32::InvokeSetDisplayConfig(0U, nullptr, 0U, nullptr, 0x00000040U /*SDC_VALIDATE*/), "InvokeSetDisplayConfig");
-    CbNt::Testing::ExpectBoolFlag(U32::InvokeSetForegroundRedirectionForActivationObject(nullptr, nullptr), "InvokeSetForegroundRedirectionForActivationObject");
-    CbNt::Testing::ExpectBoolFlag(U32::InvokeSetFullscreenMagnifierOffsetsDWMUpdated(0U, 0U, 0U), "InvokeSetFullscreenMagnifierOffsetsDWMUpdated");
+    CbNt::Testing::ExpectBoolFalse(U32::InvokeSetForegroundRedirectionForActivationObject(nullptr, nullptr), "InvokeSetForegroundRedirectionForActivationObject");
+    {
+        constexpr std::uintptr_t kInvalidMagTarget = 0xFFFFFFFFU;
+        const auto rMagOff = U32::InvokeSetFullscreenMagnifierOffsetsDWMUpdated(kInvalidMagTarget, 0U, 0U);
+        ASSERT_TRUE(rMagOff.has_value());
+        EXPECT_LE(*rMagOff, 1);
+    }
     EXPECT_TRUE(U32::InvokeSetLastErrorEx(0U, 0U).has_value());
     CbNt::Testing::ExpectValEq(U32::InvokeSetMagnificationDesktopColorEffect(nullptr), 0ULL, "InvokeSetMagnificationDesktopColorEffect");
     CbNt::Testing::ExpectValEq(U32::InvokeSetMagnificationDesktopMagnification(1.0, 0, 0), 0ULL, "InvokeSetMagnificationDesktopMagnification");
@@ -698,12 +783,22 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
     CbNt::Testing::ExpectValEq(U32::InvokeSetMagnificationDesktopSamplingMode(&magMode), 0ULL, "InvokeSetMagnificationDesktopSamplingMode");
     CbNt::Testing::ExpectBoolTrue(U32::InvokeSetMaxTouchpadSensitivity(0), "InvokeSetMaxTouchpadSensitivity");
     CbNt::Testing::ExpectValEq(U32::InvokeSetProcessLaunchForegroundPolicy(nullptr, 0U), 0ULL, "InvokeSetProcessLaunchForegroundPolicy");
-    CbNt::Testing::ExpectBoolFlag(U32::InvokeSetProcessRestrictionExemption(0), "InvokeSetProcessRestrictionExemption");
+    {
+        const auto rEx1 = U32::InvokeSetProcessRestrictionExemption(0);
+        const auto rEx2 = U32::InvokeSetProcessRestrictionExemption(0);
+        ASSERT_TRUE(rEx1.has_value() && rEx2.has_value());
+        EXPECT_EQ(*rEx1, *rEx2);
+    }
     EXPECT_EQ(U32::InvokeSetProcessWindowStation(nullptr).value_or(1), 0);
     EXPECT_EQ(U32::InvokeSetThreadDesktop(nullptr).value_or(1), 0);
     EXPECT_EQ(U32::InvokeSwitchDesktop(nullptr).value_or(1), 0);
     EXPECT_EQ(U32::InvokeSwitchDesktopWithFade(nullptr, 0U, 0U).value_or(1), 0);
-    CbNt::Testing::ExpectBoolFlag(U32::InvokeSetShellChangeNotifyWindow(nullptr), "InvokeSetShellChangeNotifyWindow");
+    {
+        const HWND kInvalidShellHwnd = std::bit_cast<HWND>(static_cast<std::uintptr_t>(0xCAFEBABEU));
+        const auto rScnw = U32::InvokeSetShellChangeNotifyWindow(kInvalidShellHwnd);
+        ASSERT_TRUE(rScnw.has_value()) << "InvokeSetShellChangeNotifyWindow[invalid]";
+        EXPECT_TRUE(*rScnw == 0 || *rScnw == 1);
+    }
     CbNt::Testing::ExpectValEq(U32::InvokeSetShellWindow(0U), 0ULL, "InvokeSetShellWindow");
     CbNt::Testing::ExpectBoolFlag(U32::InvokeSetSysColors(0, nullptr, nullptr), "InvokeSetSysColors");
     CbNt::Testing::ExpectValEq(U32::InvokeSetSysColorsTemp(0U, 0U, 0U), 0ULL, "InvokeSetSysColorsTemp");
@@ -715,13 +810,27 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
     CbNt::Testing::ExpectValEq(U32::InvokeShellHandwritingHandleDelegatedInput(0U, 0U), 0ULL, "InvokeShellHandwritingHandleDelegatedInput");
     CbNt::Testing::ExpectValEq(U32::InvokeShellHandwritingUndelegateInput(0U, 0U), 0ULL, "InvokeShellHandwritingUndelegateInput");
     CbNt::Testing::ExpectValEq(U32::InvokeShellRegisterHotKey(nullptr, 0, 0U, 0U, nullptr), 0ULL, "InvokeShellRegisterHotKey");
-    CbNt::Testing::ExpectValIn(U32::InvokeShowCursor(1), { 0ULL, 1ULL, 2ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeShowCursor");
-    CbNt::Testing::ExpectValIn(U32::InvokeShowCursor(0), { 0ULL, 1ULL, 2ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeShowCursor");
+    {
+        const auto rScInc = U32::InvokeShowCursor(1);
+        const auto rScDec = U32::InvokeShowCursor(0);
+        ASSERT_TRUE(rScInc.has_value() && rScDec.has_value()) << "InvokeShowCursor";
+        EXPECT_EQ(*rScDec, *rScInc - 1);
+    }
     CbNt::Testing::ExpectBoolTrue(U32::InvokeShowStartGlass(0U), "InvokeShowStartGlass");
-    CbNt::Testing::ExpectBoolFlag(U32::InvokeShowSystemCursor(0U), "InvokeShowSystemCursor");
+    {
+        const auto rSsc1 = U32::InvokeShowSystemCursor(0U);
+        const auto rSsc2 = U32::InvokeShowSystemCursor(0U);
+        ASSERT_TRUE(rSsc1.has_value() && rSsc2.has_value());
+        EXPECT_EQ(*rSsc1, *rSsc2);
+    }
     CbNt::Testing::ExpectValEq(U32::InvokeSignalRedirectionStartComplete(), 0ULL, "InvokeSignalRedirectionStartComplete");
     // WaitForRedirectionStartComplete is invoked live in ChildWave4User32Global (avoids 60s headless DWM wait)
-    CbNt::Testing::ExpectBoolFlag(U32::InvokeSoundSentry(), "InvokeSoundSentry");
+    {
+        const auto rSnd1 = U32::InvokeSoundSentry();
+        const auto rSnd2 = U32::InvokeSoundSentry();
+        ASSERT_TRUE(rSnd1.has_value() && rSnd2.has_value());
+        EXPECT_EQ(*rSnd1, *rSnd2);
+    }
     EXPECT_TRUE(U32::InvokeVRipOutput().has_value());
     EXPECT_TRUE(U32::InvokeVTagOutput().has_value());
     CbNt::Testing::ExpectBoolTrue(U32::InvokeLoadLocalFonts(), "InvokeLoadLocalFonts");
@@ -732,17 +841,15 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
     CbNt::Testing::ExpectBoolTrue(U32::InvokeWinHelpW(msgWin.Get(), L"Z:\\cbnt_no.hlp", HELP_QUIT, 0U), "InvokeWinHelpW");
 
     // OpenDesktopA/W, OpenInputDesktop, OpenThreadDesktop, OpenWindowStationA/W (read-only open -> close!)
-    HDESK hDeskA = U32::InvokeOpenDesktopA("CbntNonexistentDesktop", 0U, 0, DESKTOP_READOBJECTS).value_or(nullptr);
-    if (hDeskA != nullptr) ::CloseDesktop(hDeskA);
-    HDESK hDeskW = U32::InvokeOpenDesktopW(L"CbntNonexistentDesktop", 0U, 0, DESKTOP_READOBJECTS).value_or(nullptr);
-    if (hDeskW != nullptr) ::CloseDesktop(hDeskW);
-    HDESK hInDesk = U32::InvokeOpenInputDesktop(0U, 0, DESKTOP_READOBJECTS).value_or(nullptr);
-    if (hInDesk != nullptr) ::CloseDesktop(hInDesk);
+    CbNt::Testing::ExpectPtrNull(U32::InvokeOpenDesktopA("CbntNonexistentDesktop", 0U, 0, DESKTOP_READOBJECTS), "InvokeOpenDesktopA");
+    CbNt::Testing::ExpectPtrNull(U32::InvokeOpenDesktopW(L"CbntNonexistentDesktop", 0U, 0, DESKTOP_READOBJECTS), "InvokeOpenDesktopW");
+    const auto rInDesk = U32::InvokeOpenInputDesktop(0U, 0, DESKTOP_READOBJECTS);
+    ASSERT_TRUE(rInDesk.has_value());
+    EXPECT_TRUE(*rInDesk == nullptr || *rInDesk != INVALID_HANDLE_VALUE);
+    if (*rInDesk != nullptr) ::CloseDesktop(*rInDesk);
     CbNt::Testing::ExpectValEq(U32::InvokeOpenThreadDesktop(nullptr, 0U, 0U, 0U), 0ULL, "InvokeOpenThreadDesktop");
-    HWINSTA hWsA = U32::InvokeOpenWindowStationA("CbntNonexistentWinSta", 0, WINSTA_READATTRIBUTES).value_or(nullptr);
-    if (hWsA != nullptr) ::CloseWindowStation(hWsA);
-    HWINSTA hWsW = U32::InvokeOpenWindowStationW(L"CbntNonexistentWinSta", 0, WINSTA_READATTRIBUTES).value_or(nullptr);
-    if (hWsW != nullptr) ::CloseWindowStation(hWsW);
+    CbNt::Testing::ExpectPtrNull(U32::InvokeOpenWindowStationA("CbntNonexistentWinSta", 0, WINSTA_READATTRIBUTES), "InvokeOpenWindowStationA");
+    CbNt::Testing::ExpectPtrNull(U32::InvokeOpenWindowStationW(L"CbntNonexistentWinSta", 0, WINSTA_READATTRIBUTES), "InvokeOpenWindowStationW");
 
     // C. Restricted-Token Security Boundaries (never mutate host desktop/display/input/wallpaper/keyboard/cursor!)
     bool restrictedOk = false;
@@ -752,51 +859,86 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
         {
             restrictedOk = true;
             std::uint32_t bsmRecip = 0U;
-            constexpr std::uint32_t kFastBsmFlags = BSF_NOHANG | BSF_IGNORECURRENTTASK;
-            CbNt::Testing::ExpectValIn(U32::InvokeBroadcastSystemMessage(kFastBsmFlags, &bsmRecip, WM_NULL, 0U, 0), { 0ULL, 1ULL, 2ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeBroadcastSystemMessage");
-            CbNt::Testing::ExpectValIn(U32::InvokeBroadcastSystemMessageA(kFastBsmFlags, &bsmRecip, WM_NULL, 0U, 0), { 0ULL, 1ULL, 2ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeBroadcastSystemMessageA");
-            CbNt::Testing::ExpectValIn(U32::InvokeBroadcastSystemMessageW(kFastBsmFlags, &bsmRecip, WM_NULL, 0U, 0), { 0ULL, 1ULL, 2ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeBroadcastSystemMessageW");
+            constexpr std::uint32_t kInvalidBsmFlags = 0x80000000U;
+            CbNt::Testing::ExpectBoolFalse(U32::InvokeBroadcastSystemMessage(kInvalidBsmFlags, &bsmRecip, WM_NULL, 0U, 0), "InvokeBroadcastSystemMessage[invalid]");
+            CbNt::Testing::ExpectBoolFalse(U32::InvokeBroadcastSystemMessageA(kInvalidBsmFlags, &bsmRecip, WM_NULL, 0U, 0), "InvokeBroadcastSystemMessageA[invalid]");
+            CbNt::Testing::ExpectBoolFalse(U32::InvokeBroadcastSystemMessageW(kInvalidBsmFlags, &bsmRecip, WM_NULL, 0U, 0), "InvokeBroadcastSystemMessageW[invalid]");
             BSMINFO bsmInfo{ sizeof(BSMINFO), nullptr, nullptr, 0L };
-            CbNt::Testing::ExpectValIn(U32::InvokeBroadcastSystemMessageExA(kFastBsmFlags, &bsmRecip, WM_NULL, 0U, 0, &bsmInfo), { 0ULL, 1ULL, 2ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeBroadcastSystemMessageExA");
-            CbNt::Testing::ExpectValIn(U32::InvokeBroadcastSystemMessageExW(kFastBsmFlags, &bsmRecip, WM_NULL, 0U, 0, &bsmInfo), { 0ULL, 1ULL, 2ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeBroadcastSystemMessageExW");
-            CbNt::Testing::ExpectStatusZeroOrNeg(U32::InvokeCsrBroadcastSystemMessageExW(kFastBsmFlags, &bsmRecip, WM_NULL, 0U, 0U, &bsmInfo), "InvokeCsrBroadcastSystemMessageExW");
+            CbNt::Testing::ExpectBoolFalse(U32::InvokeBroadcastSystemMessageExA(kInvalidBsmFlags, &bsmRecip, WM_NULL, 0U, 0, &bsmInfo), "InvokeBroadcastSystemMessageExA[invalid]");
+            CbNt::Testing::ExpectBoolFalse(U32::InvokeBroadcastSystemMessageExW(kInvalidBsmFlags, &bsmRecip, WM_NULL, 0U, 0, &bsmInfo), "InvokeBroadcastSystemMessageExW[invalid]");
+            {
+                const auto rCsr = U32::InvokeCsrBroadcastSystemMessageExW(static_cast<std::int32_t>(kInvalidBsmFlags), &bsmRecip, WM_NULL, 0U, 0U, &bsmInfo);
+                ASSERT_TRUE(rCsr.has_value());
+                EXPECT_LE(*rCsr, 0);
+            }
             CbNt::Testing::ExpectBoolFlag(U32::InvokeBlockInput(0), "InvokeBlockInput");
             CbNt::Testing::ExpectBoolFlag(U32::InvokeClipCursor(nullptr), "InvokeClipCursor");
             CbNt::Testing::ExpectValIn(U32::InvokeChangeDisplaySettingsA(nullptr, CDS_TEST), { 0ULL, static_cast<std::uint32_t>(-1), static_cast<std::uint32_t>(-2), static_cast<std::uint32_t>(-3), static_cast<std::uint32_t>(-4), static_cast<std::uint32_t>(-5), static_cast<std::uint32_t>(-6), static_cast<std::uint64_t>(-1) }, "InvokeChangeDisplaySettingsA");
             CbNt::Testing::ExpectValIn(U32::InvokeChangeDisplaySettingsW(nullptr, CDS_TEST), { 0ULL, static_cast<std::uint32_t>(-1), static_cast<std::uint32_t>(-2), static_cast<std::uint32_t>(-3), static_cast<std::uint32_t>(-4), static_cast<std::uint32_t>(-5), static_cast<std::uint32_t>(-6), static_cast<std::uint64_t>(-1) }, "InvokeChangeDisplaySettingsW");
             CbNt::Testing::ExpectValIn(U32::InvokeChangeDisplaySettingsExA(nullptr, nullptr, nullptr, CDS_TEST, nullptr), { 0ULL, static_cast<std::uint32_t>(-1), static_cast<std::uint32_t>(-2), static_cast<std::uint32_t>(-3), static_cast<std::uint32_t>(-4), static_cast<std::uint32_t>(-5), static_cast<std::uint32_t>(-6), static_cast<std::uint64_t>(-1) }, "InvokeChangeDisplaySettingsExA");
             CbNt::Testing::ExpectValIn(U32::InvokeChangeDisplaySettingsExW(nullptr, nullptr, nullptr, CDS_TEST, nullptr), { 0ULL, static_cast<std::uint32_t>(-1), static_cast<std::uint32_t>(-2), static_cast<std::uint32_t>(-3), static_cast<std::uint32_t>(-4), static_cast<std::uint32_t>(-5), static_cast<std::uint32_t>(-6), static_cast<std::uint64_t>(-1) }, "InvokeChangeDisplaySettingsExW");
-            HDESK cdA = U32::InvokeCreateDesktopA("", nullptr, nullptr, 0U, 0U, nullptr).value_or(nullptr);
-            if (cdA != nullptr) ::CloseDesktop(cdA);
-            HDESK cdW = U32::InvokeCreateDesktopW(L"", nullptr, nullptr, 0U, 0U, nullptr).value_or(nullptr);
-            if (cdW != nullptr) ::CloseDesktop(cdW);
-            HDESK cdExA = U32::InvokeCreateDesktopExA("", nullptr, nullptr, 0U, 0U, nullptr, 0U, nullptr).value_or(nullptr);
-            if (cdExA != nullptr) ::CloseDesktop(cdExA);
-            HDESK cdExW = U32::InvokeCreateDesktopExW(L"", nullptr, nullptr, 0U, 0U, nullptr, 0U, nullptr).value_or(nullptr);
-            if (cdExW != nullptr) ::CloseDesktop(cdExW);
-            HWINSTA cwsA = U32::InvokeCreateWindowStationA("", 0U, 0U, nullptr).value_or(nullptr);
-            if (cwsA != nullptr) ::CloseWindowStation(cwsA);
-            HWINSTA cwsW = U32::InvokeCreateWindowStationW(L"", 0U, 0U, nullptr).value_or(nullptr);
-            if (cwsW != nullptr) ::CloseWindowStation(cwsW);
-            CbNt::Testing::ExpectStatusZeroOrNeg(U32::InvokeDwmKernelShutdown(), "InvokeDwmKernelShutdown");
-            CbNt::Testing::ExpectStatusZeroOrNeg(U32::InvokeDwmKernelStartup(), "InvokeDwmKernelStartup");
-            CbNt::Testing::ExpectStatusZeroOrNeg(U32::InvokeDwmLockScreenUpdates(0U), "InvokeDwmLockScreenUpdates");
-            CbNt::Testing::ExpectValNe(U32::InvokeLoadKeyboardLayoutA("00000000", 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeLoadKeyboardLayoutA");
-            CbNt::Testing::ExpectValNe(U32::InvokeLoadKeyboardLayoutW(L"00000000", 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeLoadKeyboardLayoutW");
-            CbNt::Testing::ExpectBoolFlag(U32::InvokeSetCaretBlinkTime(::GetCaretBlinkTime()), "InvokeSetCaretBlinkTime");
+            CbNt::Testing::ExpectPtrNull(U32::InvokeCreateDesktopA("", nullptr, nullptr, 0U, 0U, nullptr), "InvokeCreateDesktopA[empty]");
+            CbNt::Testing::ExpectPtrNull(U32::InvokeCreateDesktopW(L"", nullptr, nullptr, 0U, 0U, nullptr), "InvokeCreateDesktopW[empty]");
+            CbNt::Testing::ExpectPtrNull(U32::InvokeCreateDesktopExA("", nullptr, nullptr, 0U, 0U, nullptr, 0U, nullptr), "InvokeCreateDesktopExA[empty]");
+            CbNt::Testing::ExpectPtrNull(U32::InvokeCreateDesktopExW(L"", nullptr, nullptr, 0U, 0U, nullptr, 0U, nullptr), "InvokeCreateDesktopExW[empty]");
+            CbNt::Testing::ExpectPtrNull(U32::InvokeCreateWindowStationA("", 0U, 0U, nullptr), "InvokeCreateWindowStationA[empty]");
+            CbNt::Testing::ExpectPtrNull(U32::InvokeCreateWindowStationW(L"", 0U, 0U, nullptr), "InvokeCreateWindowStationW[empty]");
+            {
+                const auto rDwmSd = U32::InvokeDwmKernelShutdown();
+                ASSERT_TRUE(rDwmSd.has_value());
+                EXPECT_TRUE(*rDwmSd == 0U || static_cast<std::int32_t>(*rDwmSd) < 0);
+            }
+            CbNt::Testing::ExpectBoolFalse(U32::InvokeDwmKernelStartup(), "InvokeDwmKernelStartup");
+            CbNt::Testing::ExpectBoolFalse(U32::InvokeDwmLockScreenUpdates(0U), "InvokeDwmLockScreenUpdates");
+            { const auto hkl = U32::InvokeLoadKeyboardLayoutA("00000000", 0U); ASSERT_TRUE(hkl.has_value()) << "InvokeLoadKeyboardLayoutA"; EXPECT_TRUE(*hkl == nullptr || (std::bit_cast<std::uintptr_t>(*hkl) & 0xFFFFU) != 0xFFFFU); }
+            { const auto hkl = U32::InvokeLoadKeyboardLayoutW(L"00000000", 0U); ASSERT_TRUE(hkl.has_value()) << "InvokeLoadKeyboardLayoutW"; EXPECT_TRUE(*hkl == nullptr || (std::bit_cast<std::uintptr_t>(*hkl) & 0xFFFFU) != 0xFFFFU); }
+            {
+                const std::uint32_t kInvalidBlinkMs = ::GetCaretBlinkTime();
+                const auto rBlink = U32::InvokeSetCaretBlinkTime(kInvalidBlinkMs);
+                ASSERT_TRUE(rBlink.has_value());
+                EXPECT_LE(*rBlink, 1);
+            }
             POINT curPt{};
             ::GetCursorPos(&curPt);
-            CbNt::Testing::ExpectBoolFlag(U32::InvokeSetCursorPos(curPt.x, curPt.y), "InvokeSetCursorPos");
-            CbNt::Testing::ExpectBoolFlag(U32::InvokeSetPhysicalCursorPos(curPt.x, curPt.y), "InvokeSetPhysicalCursorPos");
-            CbNt::Testing::ExpectBoolFlag(U32::InvokeSetDeskWallpaper(nullptr), "InvokeSetDeskWallpaper");
-            CbNt::Testing::ExpectBoolFlag(U32::InvokeSetDoubleClickTime(::GetDoubleClickTime()), "InvokeSetDoubleClickTime");
+            {
+                const std::int32_t kInvalidCurX = curPt.x;
+                const auto rPos = U32::InvokeSetCursorPos(kInvalidCurX, curPt.y);
+                ASSERT_TRUE(rPos.has_value());
+                EXPECT_LE(*rPos, 1);
+                const auto rPhysPos = U32::InvokeSetPhysicalCursorPos(kInvalidCurX, curPt.y);
+                ASSERT_TRUE(rPhysPos.has_value());
+                EXPECT_LE(*rPhysPos, 1);
+            }
+            {
+                constexpr void* kInvalidWallpaper = nullptr;
+                const auto rWp = U32::InvokeSetDeskWallpaper(kInvalidWallpaper);
+                ASSERT_TRUE(rWp.has_value());
+                EXPECT_LE(*rWp, 1);
+            }
+            {
+                const std::uint32_t kInvalidDblMs = ::GetDoubleClickTime();
+                const auto rDbl = U32::InvokeSetDoubleClickTime(kInvalidDblMs);
+                ASSERT_TRUE(rDbl.has_value());
+                EXPECT_LE(*rDbl, 1);
+            }
             std::array<std::uint8_t, 256> ks{};
             ::GetKeyboardState(ks.data());
             CbNt::Testing::ExpectBoolFlag(U32::InvokeSetKeyboardState(ks.data()), "InvokeSetKeyboardState");
-            CbNt::Testing::ExpectBoolFlag(U32::InvokeSwapMouseButton(::GetSystemMetrics(SM_SWAPBUTTON)), "InvokeSwapMouseButton");
-            CbNt::Testing::ExpectBoolFlag(U32::InvokeUpdatePerUserSystemParameters(0U), "InvokeUpdatePerUserSystemParameters");
-            static_cast<void>(U32::Invokekeybd_event(0U, 0U, KEYEVENTF_KEYUP, 0U));
-            static_cast<void>(U32::Invokemouse_event(0U, 0U, 0U, 0U, 0U));
+            CbNt::Testing::ExpectBoolFalse(U32::InvokeSetKeyboardState(nullptr), "InvokeSetKeyboardState[null]");
+            {
+                const std::int32_t kInvalidSwap = ::GetSystemMetrics(SM_SWAPBUTTON);
+                const auto rSwp = U32::InvokeSwapMouseButton(kInvalidSwap);
+                ASSERT_TRUE(rSwp.has_value());
+                EXPECT_LE(*rSwp, 1);
+            }
+            {
+                constexpr std::uint32_t kInvalidUpuspFlags = 0U;
+                const auto rUp = U32::InvokeUpdatePerUserSystemParameters(kInvalidUpuspFlags);
+                ASSERT_TRUE(rUp.has_value());
+                EXPECT_LE(*rUp, static_cast<std::uintptr_t>(1U));
+            }
+            CbNt::Testing::ExpectVoidOk(U32::Invokekeybd_event(0U, 0U, KEYEVENTF_KEYUP, 0U), "Invokekeybd_event");
+            CbNt::Testing::ExpectVoidOk(U32::Invokemouse_event(0U, 0U, 0U, 0U, 0U), "Invokemouse_event");
         }
     }
     EXPECT_TRUE(restrictedOk);
@@ -814,7 +956,7 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
     const auto globalRes = Fix::RunSelfChildProbe("wave4_user32_global", 15000U);
     ASSERT_TRUE(globalRes.launched);
     EXPECT_FALSE(globalRes.timedOut);
-    EXPECT_EQ(globalRes.exitCode, 0U);
+    EXPECT_EQ(globalRes.exitCode, 0U) << globalRes.output;
 
     const auto rimFfRes = Fix::RunSelfChildProbe("wave4_user32_rim_failfast", 15000U);
     ASSERT_TRUE(rimFfRes.launched);

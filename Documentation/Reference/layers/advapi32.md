@@ -14,7 +14,7 @@ By-ordinal export `SaferiRegisterExtensionDll` (ordinal #1000) in `advapi32.dll`
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `appidapi!DllMain`
-- **Signature:** `std::uint32_t CBNT_WINAPI Ordinal_1000(std::uintptr_t param, std::int32_t value)`
+- **Signature:** `std::uint32_t CBNT_WINAPI Ordinal_1000(std::uintptr_t secSubject, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -176,7 +176,7 @@ The AccessCheck function determines whether a security descriptor grants a speci
 | 7 | `accessStatus` | `std::int32_t*` | `out` | `8/4B` | A pointer to a variable that receives the results of the access check. If the security descriptor allows the requested access rights to the client identified by the access token, AccessStatus is set to TRUE . |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_SECURITY_DESCR`, `ERROR_ACCESS_DENIED`, `ERROR_GENERIC_NOT_MAPPED`, `ERROR_NO_IMPERSONATION_TOKEN`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_KEY_HAS_CHILDREN`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_GENERIC_NOT_MAPPED`, `STATUS_NO_IMPERSONATION_TOKEN`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_KEY_HAS_CHILDREN`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `ERROR_INVALID_SECURITY_DESCR`, `ERROR_ACCESS_DENIED`, `ERROR_GENERIC_NOT_MAPPED`, `ERROR_NO_IMPERSONATION_TOKEN`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_KEY_HAS_CHILDREN`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_ACCESS_DENIED`, `STATUS_GENERIC_NOT_MAPPED`, `STATUS_NO_IMPERSONATION_TOKEN`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_KEY_HAS_CHILDREN`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 std::uint32_t privilegeSetLengthVal{};
 std::uint32_t grantedAccessVal{};
@@ -248,7 +248,7 @@ Routine `AccessCheckAndAuditAlarmW` in the Win32 security, registry, and service
 | 10 | `pfGenerateOnClose` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing pf generate on close storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_GEN_FAILURE`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_IMPERSONATION_TOKEN`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_GENERIC_NOT_MAPPED`, `STATUS_SUCCESS`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_IMPERSONATION_TOKEN`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INVALID_HANDLE`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_GENERIC_NOT_MAPPED`
+- **Possible Error / Status Codes:** `ERROR_GEN_FAILURE`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_IMPERSONATION_TOKEN`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_GENERIC_NOT_MAPPED`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_IMPERSONATION_TOKEN`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INVALID_HANDLE`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_GENERIC_NOT_MAPPED`
 ```cpp
 wchar_t objectTypeNameBuf[64]{};
 wchar_t objectNameBuf[64]{};
@@ -285,7 +285,7 @@ The AccessCheckByType function determines whether a security descriptor grants a
 | 10 | `accessStatus` | `std::int32_t*` | `out` | `8/4B` | A pointer to a variable that receives the results of the access check. If the security descriptor allows the requested access rights to the client identified by the access token, AccessStatus is set to TRUE . |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_SECURITY_DESCR`, `ERROR_ACCESS_DENIED`, `ERROR_GENERIC_NOT_MAPPED`, `ERROR_NO_IMPERSONATION_TOKEN`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_KEY_HAS_CHILDREN`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_GENERIC_NOT_MAPPED`, `STATUS_NO_IMPERSONATION_TOKEN`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_KEY_HAS_CHILDREN`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `ERROR_INVALID_SECURITY_DESCR`, `ERROR_ACCESS_DENIED`, `ERROR_GENERIC_NOT_MAPPED`, `ERROR_NO_IMPERSONATION_TOKEN`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_KEY_HAS_CHILDREN`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_ACCESS_DENIED`, `STATUS_GENERIC_NOT_MAPPED`, `STATUS_NO_IMPERSONATION_TOKEN`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_KEY_HAS_CHILDREN`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 std::uint32_t privilegeSetLengthVal{};
 std::uint32_t grantedAccessVal{};
@@ -365,7 +365,7 @@ Routine `AccessCheckByTypeAndAuditAlarmW` in the Win32 security, registry, and s
 | 15 | `pfGenerateOnClose` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing pf generate on close storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_GEN_FAILURE`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_IMPERSONATION_TOKEN`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_GENERIC_NOT_MAPPED`, `STATUS_SUCCESS`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_IMPERSONATION_TOKEN`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INVALID_HANDLE`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_GENERIC_NOT_MAPPED`
+- **Possible Error / Status Codes:** `ERROR_GEN_FAILURE`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_IMPERSONATION_TOKEN`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_GENERIC_NOT_MAPPED`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_IMPERSONATION_TOKEN`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INVALID_HANDLE`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_GENERIC_NOT_MAPPED`
 ```cpp
 std::uint32_t grantedAccessVal{};
 std::int32_t accessStatusVal{};
@@ -400,7 +400,7 @@ The AccessCheckByTypeResultList function determines whether a security descripto
 | 10 | `accessStatusList` | `std::uint32_t*` | `out` | `8/4B` | A pointer to an array of status codes for the corresponding elements in the object type list. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_SECURITY_DESCR`, `ERROR_ACCESS_DENIED`, `ERROR_GENERIC_NOT_MAPPED`, `ERROR_NO_IMPERSONATION_TOKEN`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_KEY_HAS_CHILDREN`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_IO_PENDING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_GENERIC_NOT_MAPPED`, `STATUS_NO_IMPERSONATION_TOKEN`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_KEY_HAS_CHILDREN`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `ERROR_INVALID_SECURITY_DESCR`, `ERROR_ACCESS_DENIED`, `ERROR_GENERIC_NOT_MAPPED`, `ERROR_NO_IMPERSONATION_TOKEN`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_KEY_HAS_CHILDREN`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_IO_PENDING`, `STATUS_ACCESS_DENIED`, `STATUS_GENERIC_NOT_MAPPED`, `STATUS_NO_IMPERSONATION_TOKEN`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_KEY_HAS_CHILDREN`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 std::uint32_t privilegeSetLengthVal{};
 std::uint32_t grantedAccessListVal{};
@@ -522,7 +522,7 @@ Routine `AccessCheckByTypeResultListAndAuditAlarmByHandleW` in the Win32 securit
 | 16 | `pfGenerateOnClose` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing pf generate on close storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_GEN_FAILURE`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_IMPERSONATION_TOKEN`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_GENERIC_NOT_MAPPED`, `ERROR_IO_PENDING`, `STATUS_SUCCESS`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_IMPERSONATION_TOKEN`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INVALID_HANDLE`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_GENERIC_NOT_MAPPED`
+- **Possible Error / Status Codes:** `ERROR_GEN_FAILURE`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_IMPERSONATION_TOKEN`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_GENERIC_NOT_MAPPED`, `ERROR_IO_PENDING`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_IMPERSONATION_TOKEN`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INVALID_HANDLE`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_GENERIC_NOT_MAPPED`
 ```cpp
 std::uint32_t grantedAccessListVal{};
 std::uint32_t accessStatusListVal{};
@@ -562,7 +562,7 @@ Routine `AccessCheckByTypeResultListAndAuditAlarmW` in the Win32 security, regis
 | 15 | `pfGenerateOnClose` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing pf generate on close storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_GEN_FAILURE`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_IMPERSONATION_TOKEN`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_GENERIC_NOT_MAPPED`, `ERROR_IO_PENDING`, `STATUS_SUCCESS`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_IMPERSONATION_TOKEN`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INVALID_HANDLE`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_GENERIC_NOT_MAPPED`
+- **Possible Error / Status Codes:** `ERROR_GEN_FAILURE`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_IMPERSONATION_TOKEN`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_GENERIC_NOT_MAPPED`, `ERROR_IO_PENDING`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_IMPERSONATION_TOKEN`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INVALID_HANDLE`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_GENERIC_NOT_MAPPED`
 ```cpp
 std::uint32_t grantedAccessListVal{};
 std::uint32_t accessStatusListVal{};
@@ -590,7 +590,7 @@ The AddAccessAllowedAce function adds an access-allowed access control entry (AC
 | 3 | `pSid` | `void*` | `in` | `8/4B` | A pointer to the SID representing a user, group, or logon account being granted access. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The following are possible error values.
-- **Possible Error / Status Codes:** `ERROR_ALLOTTED_SPACE_EXCEEDED`, `ERROR_INVALID_ACL`, `ERROR_INVALID_SID`, `ERROR_REVISION_MISMATCH`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_INVALID_ACL`, `STATUS_ALLOTTED_SPACE_EXCEEDED`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_ALLOTTED_SPACE_EXCEEDED`, `ERROR_INVALID_ACL`, `ERROR_INVALID_SID`, `ERROR_REVISION_MISMATCH`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_INVALID_ACL`, `STATUS_ALLOTTED_SPACE_EXCEEDED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAddAccessAllowedAce(nullptr, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -617,7 +617,7 @@ The AddAccessAllowedAceEx function adds an access-allowed access control entry (
 | 4 | `pSid` | `void*` | `in` | `8/4B` | A pointer to a SID that identifies the user, group, or logon session to which the new ACE allows access. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The following are possible error values.
-- **Possible Error / Status Codes:** `ERROR_ALLOTTED_SPACE_EXCEEDED`, `ERROR_INVALID_ACL`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_SID`, `ERROR_REVISION_MISMATCH`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_INVALID_ACL`, `STATUS_ALLOTTED_SPACE_EXCEEDED`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_ALLOTTED_SPACE_EXCEEDED`, `ERROR_INVALID_ACL`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_SID`, `ERROR_REVISION_MISMATCH`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_INVALID_ACL`, `STATUS_ALLOTTED_SPACE_EXCEEDED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAddAccessAllowedAceEx(nullptr, 0U, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -646,7 +646,7 @@ The AddAccessAllowedObjectAce function adds an access-allowed access control ent
 | 6 | `pSid` | `void*` | `in` | `8/4B` | A pointer to a SID that identifies the user, group, or logon session to which the new ACE allows access. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The following are possible error values.
-- **Possible Error / Status Codes:** `ERROR_ALLOTTED_SPACE_EXCEEDED`, `ERROR_INVALID_ACL`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_SID`, `ERROR_REVISION_MISMATCH`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_INVALID_ACL`, `STATUS_ALLOTTED_SPACE_EXCEEDED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`
+- **Possible Error / Status Codes:** `ERROR_ALLOTTED_SPACE_EXCEEDED`, `ERROR_INVALID_ACL`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_SID`, `ERROR_REVISION_MISMATCH`, `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_INVALID_ACL`, `STATUS_ALLOTTED_SPACE_EXCEEDED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAddAccessAllowedObjectAce(nullptr, 0U, 0U, 0U, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -671,7 +671,7 @@ The AddAccessDeniedAce function adds an access-denied access control entry (ACE)
 | 3 | `pSid` | `void*` | `in` | `8/4B` | A pointer to the SID structure representing the user, group, or logon account being denied access. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The following are possible error values.
-- **Possible Error / Status Codes:** `ERROR_ALLOTTED_SPACE_EXCEEDED`, `ERROR_INVALID_ACL`, `ERROR_INVALID_SID`, `ERROR_REVISION_MISMATCH`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_ACL`, `STATUS_ALLOTTED_SPACE_EXCEEDED`
+- **Possible Error / Status Codes:** `ERROR_ALLOTTED_SPACE_EXCEEDED`, `ERROR_INVALID_ACL`, `ERROR_INVALID_SID`, `ERROR_REVISION_MISMATCH`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_ACL`, `STATUS_ALLOTTED_SPACE_EXCEEDED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAddAccessDeniedAce(nullptr, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -698,7 +698,7 @@ The AddAccessDeniedAceEx function adds an access-denied access control entry (AC
 | 4 | `pSid` | `void*` | `in` | `8/4B` | A pointer to a SID that identifies the user, group, or logon session to which the new ACE denies access. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The following are possible error values.
-- **Possible Error / Status Codes:** `ERROR_ALLOTTED_SPACE_EXCEEDED`, `ERROR_INVALID_ACL`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_SID`, `ERROR_REVISION_MISMATCH`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_INVALID_ACL`, `STATUS_ALLOTTED_SPACE_EXCEEDED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Possible Error / Status Codes:** `ERROR_ALLOTTED_SPACE_EXCEEDED`, `ERROR_INVALID_ACL`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_SID`, `ERROR_REVISION_MISMATCH`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_INVALID_ACL`, `STATUS_ALLOTTED_SPACE_EXCEEDED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAddAccessDeniedAceEx(nullptr, 0U, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -726,7 +726,7 @@ The AddAccessDeniedObjectAce function adds an access-denied access control entry
 | 6 | `pSid` | `void*` | `in` | `8/4B` | A pointer to a SID that identifies the user, group, or logon session to which the new ACE allows access. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The following are possible error values.
-- **Possible Error / Status Codes:** `ERROR_ALLOTTED_SPACE_EXCEEDED`, `ERROR_INVALID_ACL`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_SID`, `ERROR_REVISION_MISMATCH`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_INVALID_ACL`, `STATUS_ALLOTTED_SPACE_EXCEEDED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`
+- **Possible Error / Status Codes:** `ERROR_ALLOTTED_SPACE_EXCEEDED`, `ERROR_INVALID_ACL`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_SID`, `ERROR_REVISION_MISMATCH`, `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_INVALID_ACL`, `STATUS_ALLOTTED_SPACE_EXCEEDED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAddAccessDeniedObjectAce(nullptr, 0U, 0U, 0U, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -752,7 +752,7 @@ The AddAce function adds one or more access control entries (ACEs) to a specifie
 | 4 | `nAceListLength` | `std::uint32_t` | `in` | `4/4B` | Specifies the size, in bytes, of the input buffer pointed to by the pAceList parameter. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The following are possible error values.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAddAce(nullptr, 0U, 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -778,7 +778,7 @@ The AddAuditAccessAce function adds a system-audit access control entry (ACE) to
 | 5 | `bAuditFailure` | `std::int32_t` | `in` | `4/4B` | Specifies whether unsuccessful access attempts are to be audited. Set this flag to TRUE to enable auditing; otherwise, set it to FALSE . |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The following are possible error values.
-- **Possible Error / Status Codes:** `ERROR_ALLOTTED_SPACE_EXCEEDED`, `ERROR_INVALID_ACL`, `ERROR_INVALID_SID`, `ERROR_REVISION_MISMATCH`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_ACL`, `STATUS_ALLOTTED_SPACE_EXCEEDED`
+- **Possible Error / Status Codes:** `ERROR_ALLOTTED_SPACE_EXCEEDED`, `ERROR_INVALID_ACL`, `ERROR_INVALID_SID`, `ERROR_REVISION_MISMATCH`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_ACL`, `STATUS_ALLOTTED_SPACE_EXCEEDED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAddAuditAccessAce(nullptr, 0U, 0U, nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -807,7 +807,7 @@ The AddAuditAccessAceEx function adds a system-audit access control entry (ACE) 
 | 6 | `bAuditFailure` | `std::int32_t` | `in` | `4/4B` | Specifies whether failed attempts to use the specified access rights cause the system to generate an audit record in the security event log. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The following are possible error values.
-- **Possible Error / Status Codes:** `ERROR_ALLOTTED_SPACE_EXCEEDED`, `ERROR_INVALID_ACL`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_SID`, `ERROR_REVISION_MISMATCH`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_INVALID_ACL`, `STATUS_ALLOTTED_SPACE_EXCEEDED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Possible Error / Status Codes:** `ERROR_ALLOTTED_SPACE_EXCEEDED`, `ERROR_INVALID_ACL`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_SID`, `ERROR_REVISION_MISMATCH`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_INVALID_ACL`, `STATUS_ALLOTTED_SPACE_EXCEEDED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAddAuditAccessAceEx(nullptr, 0U, 0U, 0U, nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -837,7 +837,7 @@ The AddAuditAccessObjectAce function adds a system-audit access control entry (A
 | 8 | `bAuditFailure` | `std::int32_t` | `in` | `4/4B` | Specifies whether failed attempts to use the specified access rights cause the system to generate an audit record in the security event log. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The following are possible error values.
-- **Possible Error / Status Codes:** `ERROR_ALLOTTED_SPACE_EXCEEDED`, `ERROR_INVALID_ACL`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_SID`, `ERROR_REVISION_MISMATCH`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_INVALID_ACL`, `STATUS_ALLOTTED_SPACE_EXCEEDED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`
+- **Possible Error / Status Codes:** `ERROR_ALLOTTED_SPACE_EXCEEDED`, `ERROR_INVALID_ACL`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_SID`, `ERROR_REVISION_MISMATCH`, `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_INVALID_ACL`, `STATUS_ALLOTTED_SPACE_EXCEEDED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAddAuditAccessObjectAce(nullptr, 0U, 0U, 0U, nullptr, nullptr, nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -893,7 +893,7 @@ The AddMandatoryAce function adds a SYSTEM_MANDATORY_LABEL_ACE access control en
 | 4 | `pLabelSid` | `void*` | `in` | `8/4B` | A pointer to an SID that specifies the mandatory integrity level of the object associated with the SACL being appended. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . For extended error information, call GetLastError . The following are possible error values.
-- **Possible Error / Status Codes:** `ERROR_ALLOTTED_SPACE_EXCEEDED`, `ERROR_INVALID_ACL`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SID`, `ERROR_REVISION_MISMATCH`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_ACL`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_ALLOTTED_SPACE_EXCEEDED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_ALLOTTED_SPACE_EXCEEDED`, `ERROR_INVALID_ACL`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SID`, `ERROR_REVISION_MISMATCH`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_ACL`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_ALLOTTED_SPACE_EXCEEDED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAddMandatoryAce(nullptr, 0U, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -916,7 +916,7 @@ Adds user keys to the specified encrypted file. In `advapi32.dll`, it accepts 2 
 | 1 | `pEncryptionCertificates` | `void*` | `in` | `8/4B` | A pointer to an ENCRYPTION_CERTIFICATE_LIST structure that contains the list of new user keys to be added to the file. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS . If the function fails, the return value is a system error code. For a complete list of error codes, see System Error Codes or the header file WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAddUsersToEncryptedFile(L"", nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -930,14 +930,14 @@ Routine `AddUsersToEncryptedFileEx` in the Win32 security, registry, and service
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LoadAndInitFeClient`, `kernel32!GetLastError`
-- **Signature:** `std::uint32_t CBNT_WINAPI AddUsersToEncryptedFileEx(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint32_t flags, std::uintptr_t contextValue3)`
+- **Signature:** `std::uint32_t CBNT_WINAPI AddUsersToEncryptedFileEx(std::uintptr_t secSubject, std::uintptr_t secAttribute, std::uint32_t flags, std::uintptr_t secExtent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security and registry routine `AddUsersToEncryptedFileEx`. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for security and registry routine `AddUsersToEncryptedFileEx`. |
+| 0 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `AddUsersToEncryptedFileEx` when dispatching through `LoadAndInitFeClient`. |
+| 1 | `secAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `AddUsersToEncryptedFileEx` when dispatching through `LoadAndInitFeClient`. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for security and registry routine `AddUsersToEncryptedFileEx`. |
+| 3 | `secExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `AddUsersToEncryptedFileEx` when dispatching through `LoadAndInitFeClient`. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
@@ -967,7 +967,7 @@ The AdjustTokenGroups function enables or disables groups already present in the
 | 5 | `returnLength` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the actual number of bytes needed for the buffer pointed to by the PreviousState parameter. This parameter can be NULL and is ignored if PreviousState is NULL . |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOACCESS`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SID`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SID`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOACCESS`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SID`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SID`
 ```cpp
 std::uint32_t returnLengthVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeAdjustTokenGroups(nullptr, 0, nullptr, 0U, nullptr, &returnLengthVal);
@@ -996,7 +996,7 @@ The AdjustTokenPrivileges function enables or disables privileges in the specifi
 | 5 | `returnLength` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the required size, in bytes, of the buffer pointed to by the PreviousState parameter. This parameter can be NULL if PreviousState is NULL . |
 
 - **Returns:** If the function succeeds, the return value is nonzero. To determine whether the function adjusted all of the specified privileges, call GetLastError , which returns one of the following values when the function succeeds: If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NOT_ALL_ASSIGNED`, `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOACCESS`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `ERROR_NOT_ALL_ASSIGNED`, `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOACCESS`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 std::uint32_t returnLengthVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeAdjustTokenPrivileges(nullptr, 0, nullptr, 0U, nullptr, &returnLengthVal);
@@ -1053,7 +1053,7 @@ The AllocateLocallyUniqueId function allocates a locally unique identifier ( LUI
 | 0 | `luid` | `LUID*` | `out` | `8/4B` | A pointer to a LUID structure that receives the allocated LUID. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_NOACCESS`, `STATUS_SUCCESS`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_ACCESS_VIOLATION`
+- **Possible Error / Status Codes:** `ERROR_NOACCESS`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_ACCESS_VIOLATION`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAllocateLocallyUniqueId(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1122,7 +1122,7 @@ The AuditComputeEffectivePolicyBySid function computes the effective audit polic
 | 3 | `ppAuditPolicy` | `void*` | `out` | `8/4B` | A pointer to a single buffer that contains both an array of pointers to AUDIT_POLICY_INFORMATION structures and the structures themselves. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError . GetLastError may return one of the following error codes defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAuditComputeEffectivePolicyBySid(nullptr, nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1170,7 +1170,7 @@ The AuditEnumerateCategories function enumerates the available audit-policy cate
 | 1 | `pdwCountReturned` | `std::uint32_t*` | `out` | `8/4B` | A pointer to the number of elements in the ppAuditCategoriesArray array. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
 ```cpp
 void* ppAuditCategoriesArrayOut = nullptr;
 std::uint32_t pdwCountReturnedVal{};
@@ -1194,7 +1194,7 @@ The AuditEnumeratePerUserPolicy function enumerates users for whom per-user audi
 | 0 | `ppAuditSidArray` | `void*` | `out` | `8/4B` | A pointer to a single buffer that contains both an array of pointers to POLICY_AUDIT_SID_ARRAY structures and the structures themselves. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError . GetLastError may return one of the following error codes defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAuditEnumeratePerUserPolicy(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1220,7 +1220,7 @@ The AuditEnumerateSubCategories function enumerates the available audit-policy s
 | 3 | `pdwCountReturned` | `std::uint32_t*` | `out` | `8/4B` | A pointer to the number of audit-policy subcategories returned in the ppAuditSubCategoriesArray array. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
 ```cpp
 void* ppAuditSubCategoriesArrayOut = nullptr;
 std::uint32_t pdwCountReturnedVal{};
@@ -1245,7 +1245,7 @@ The AuditFree function frees the memory allocated by audit functions for the spe
 | 0 | `buffer` | `void*` | `in` | `8/4B` | A pointer to the buffer to free. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::AdvApi32::InvokeAuditFree(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -1311,7 +1311,7 @@ The AuditLookupCategoryName function retrieves the display name of the specified
 | 1 | `ppszCategoryName` | `char**` | `out` | `8/4B` | The address of a pointer to a null-terminated string that contains the display name of the audit-policy category specified by the pAuditCategoryGuid function. When you have finished using this string, free it by calling the AuditFree function. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_OUTOFMEMORY`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_HANDLE`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_OUTOFMEMORY`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_HANDLE`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAuditLookupCategoryNameA(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1334,7 +1334,7 @@ The AuditLookupCategoryName function retrieves the display name of the specified
 | 1 | `ppszCategoryName` | `wchar_t**` | `out` | `8/4B` | The address of a pointer to a null-terminated string that contains the display name of the audit-policy category specified by the pAuditCategoryGuid function. When you have finished using this string, free it by calling the AuditFree function. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAuditLookupCategoryNameW(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1357,7 +1357,7 @@ The AuditLookupSubCategoryName function retrieves the display name of the specif
 | 1 | `ppszSubCategoryName` | `char**` | `out` | `8/4B` | The address of a pointer to a null-terminated string that contains the display name of the audit-policy subcategory specified by the pAuditSubCategoryGuid parameter. When you have finished using this string, free it by calling the AuditFree function. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_OUTOFMEMORY`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_HANDLE`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_OUTOFMEMORY`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_HANDLE`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAuditLookupSubCategoryNameA(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1381,7 +1381,7 @@ The AuditLookupSubCategoryName function retrieves the display name of the specif
 | 1 | `ppszSubCategoryName` | `wchar_t**` | `out` | `8/4B` | The address of a pointer to a null-terminated string that contains the display name of the audit-policy subcategory specified by the pAuditSubCategoryGuid parameter. When you have finished using this string, free it by calling the AuditFree function. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAuditLookupSubCategoryNameW(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1427,7 +1427,7 @@ The AuditQueryGlobalSacl function retrieves a global system access control list 
 | 1 | `acl` | `ACL**` | `out` | `8/4B` | A pointer to an ACL structure that contains the SACL information. This should be freed later by calling the LocalFree function. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError . GetLastError may return one of the following error codes defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAuditQueryGlobalSaclW(L"", nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1452,7 +1452,7 @@ The AuditQueryPerUserPolicy function retrieves per-user audit policy in one or m
 | 3 | `ppAuditPolicy` | `void*` | `out` | `8/4B` | A pointer to a single buffer that contains both an array of pointers to AUDIT_POLICY_INFORMATION structures and the structures themselves. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError . GetLastError may return one of the following error codes defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAuditQueryPerUserPolicy(nullptr, nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1475,7 +1475,7 @@ The AuditQuerySecurity function retrieves security descriptor that delegates acc
 | 1 | `ppSecurityDescriptor` | `void**` | `out` | `8/4B` | The address of a pointer to a well-formed SECURITY_DESCRIPTOR structure that controls access to the Audit security object . |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError . GetLastError may return one of the following error codes defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 void* ppSecurityDescriptorOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeAuditQuerySecurity(0U, &ppSecurityDescriptorOut);
@@ -1500,7 +1500,7 @@ The AuditQuerySystemPolicy function retrieves system audit policy for one or mor
 | 2 | `ppAuditPolicy` | `void*` | `out` | `8/4B` | A pointer to a single buffer that contains both an array of pointers to AUDIT_POLICY_INFORMATION structures and the structures themselves. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError . GetLastError may return one of the following error codes defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `ERROR_IO_PENDING`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `ERROR_IO_PENDING`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAuditQuerySystemPolicy(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1547,7 +1547,7 @@ The AuditSetGlobalSacl function sets a global system access control list (SACL) 
 | 1 | `acl` | `ACL*` | `in, opt` | `8/4B` | A pointer to an ACL structure. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError . GetLastError may return one of the following error codes defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAuditSetGlobalSaclW(L"", nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1572,7 +1572,7 @@ The AuditSetPerUserPolicy function sets per-user audit policy in one or more aud
 | 2 | `dwPolicyCount` | `std::uint32_t` | `in` | `4/4B` | The number of elements in the pAuditPolicy array. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError . GetLastError may return one of the following error codes defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SUCH_USER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `ERROR_IO_PENDING`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SUCH_USER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `ERROR_IO_PENDING`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAuditSetPerUserPolicy(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -1595,7 +1595,7 @@ The AuditSetSecurity function sets a security descriptor that delegates access t
 | 1 | `pSecurityDescriptor` | `void*` | `in` | `8/4B` | A pointer to a well-formed SECURITY_DESCRIPTOR structure that controls access to the Audit security object . If this parameter is NULL , the function fails and returns ERROR_INVALID_PARAMETER . |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError . GetLastError may return one of the following error codes defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAuditSetSecurity(0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1619,7 +1619,7 @@ The AuditSetSystemPolicy function sets system audit policy for one or more audit
 | 1 | `dwPolicyCount` | `std::uint32_t` | `in` | `4/4B` | The number of elements in the pAuditPolicy array. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError . GetLastError may return one of the following error codes defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAuditSetSystemPolicy(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -1702,18 +1702,18 @@ Routine `BaseRegCreateKey` in the Win32 security, registry, and services library
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`).
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
 - **Callers (2 across corpus):** `kernelbase!RegCreateKeyExInternalA`, `kernelbase!RegCreateKeyExInternalW`
-- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegCreateKey(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::int32_t value, std::int32_t value2, std::uintptr_t contextValue4, std::uintptr_t contextValue5, std::uintptr_t contextValue6)`
+- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegCreateKey(std::uintptr_t registrySubject, std::uintptr_t registryAttribute, std::uintptr_t registryControl, std::int32_t value, std::int32_t value2, std::uintptr_t registryAuxData, std::uintptr_t registryTag, std::uintptr_t registryExtra)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegCreateKey` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegCreateKey` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
-| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegCreateKey` directly into `NdrClientCall3` (slot 5) during registry key or value processing. |
+| 0 | `registrySubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegCreateKey` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
+| 1 | `registryAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegCreateKey` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
+| 2 | `registryControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegCreateKey` directly into `NdrClientCall3` (slot 5) during registry key or value processing. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 4 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
-| 5 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegCreateKey` directly into `NdrClientCall3` (slot 8) during registry key or value processing. |
-| 6 | `__int64Quaternary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegCreateKey` directly into `NdrClientCall3` (slot 9) during registry key or value processing. |
-| 7 | `__int64Extra` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegCreateKey` directly into `NdrClientCall3` (slot 10) during registry key or value processing. |
+| 5 | `registryAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegCreateKey` directly into `NdrClientCall3` (slot 8) during registry key or value processing. |
+| 6 | `registryTag` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegCreateKey` directly into `NdrClientCall3` (slot 9) during registry key or value processing. |
+| 7 | `registryExtra` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegCreateKey` directly into `NdrClientCall3` (slot 10) during registry key or value processing. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1731,12 +1731,12 @@ Routine `BaseRegDeleteKeyEx` in the Win32 security, registry, and services libra
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
 - **Callers (1 across corpus):** `kernelbase!RegDeleteKeyExInternalW`
-- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegDeleteKeyEx(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::int32_t value, std::int32_t value2)`
+- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegDeleteKeyEx(std::uintptr_t registryTarget, std::uintptr_t registryAttribute, std::int32_t value, std::int32_t value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegDeleteKeyEx` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegDeleteKeyEx` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
+| 0 | `registryTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegDeleteKeyEx` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
+| 1 | `registryAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegDeleteKeyEx` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 3 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
@@ -1756,12 +1756,12 @@ Routine `BaseRegDeleteValue` in the Win32 security, registry, and services libra
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
 - **Callers (2 across corpus):** `kernelbase!RegDeleteValueA`, `kernelbase!RegDeleteValueW`
-- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegDeleteValue(std::uintptr_t contextValue, std::uintptr_t contextValue2)`
+- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegDeleteValue(std::uintptr_t registryTarget, std::uintptr_t registryAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegDeleteValue` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegDeleteValue` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
+| 0 | `registryTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegDeleteValue` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
+| 1 | `registryAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegDeleteValue` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1779,11 +1779,11 @@ Routine `BaseRegFlushKey` in the Win32 security, registry, and services library 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
 - **Callers (1 across corpus):** `kernelbase!RegFlushKey`
-- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegFlushKey(std::uintptr_t contextValue)`
+- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegFlushKey(std::uintptr_t registryTarget)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegFlushKey` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
+| 0 | `registryTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegFlushKey` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1801,12 +1801,12 @@ Routine `BaseRegGetVersion` in the Win32 security, registry, and services librar
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
 - **Callers (11 across corpus):** `kernelbase!RegCreateKeyExInternalA`, `kernelbase!RegCreateKeyExInternalW`, `kernelbase!RegDeleteKeyExInternalW`, `kernelbase!RegEnumValueA`, `kernelbase!RegEnumValueW`, `kernelbase!RegOpenKeyExInternalA`
-- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegGetVersion(std::uintptr_t contextValue, std::uintptr_t contextValue2)`
+- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegGetVersion(std::uintptr_t registryTarget, std::uintptr_t registryAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegGetVersion` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegGetVersion` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
+| 0 | `registryTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegGetVersion` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
+| 1 | `registryAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegGetVersion` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1824,13 +1824,13 @@ Routine `BaseRegLoadKey` in the Win32 security, registry, and services library (
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
 - **Callers (2 across corpus):** `kernelbase!RegLoadKeyA`, `kernelbase!RegLoadKeyW`
-- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegLoadKey(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3)`
+- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegLoadKey(std::uintptr_t registrySubject, std::uintptr_t registryAttribute, std::uintptr_t registryControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegLoadKey` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegLoadKey` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
-| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegLoadKey` directly into `NdrClientCall3` (slot 5) during registry key or value processing. |
+| 0 | `registrySubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegLoadKey` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
+| 1 | `registryAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegLoadKey` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
+| 2 | `registryControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegLoadKey` directly into `NdrClientCall3` (slot 5) during registry key or value processing. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1848,15 +1848,15 @@ Routine `BaseRegOpenKey` in the Win32 security, registry, and services library (
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
 - **Callers (2 across corpus):** `kernelbase!RegOpenKeyExInternalA`, `kernelbase!RegOpenKeyExInternalW`
-- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegOpenKey(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::int32_t value, std::int32_t value2, std::uintptr_t contextValue3)`
+- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegOpenKey(std::uintptr_t registrySubject, std::uintptr_t registryAttribute, std::int32_t value, std::int32_t value2, std::uintptr_t registryContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegOpenKey` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegOpenKey` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
+| 0 | `registrySubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegOpenKey` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
+| 1 | `registryAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegOpenKey` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 3 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
-| 4 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegOpenKey` directly into `NdrClientCall3` (slot 7) during registry key or value processing. |
+| 4 | `registryContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegOpenKey` directly into `NdrClientCall3` (slot 7) during registry key or value processing. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1874,12 +1874,12 @@ Routine `BaseRegRestoreKey` in the Win32 security, registry, and services librar
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
 - **Callers (2 across corpus):** `kernelbase!RegRestoreKeyA`, `kernelbase!RegRestoreKeyW`
-- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegRestoreKey(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::int32_t value)`
+- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegRestoreKey(std::uintptr_t registrySubject, std::uintptr_t registryAttribute, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegRestoreKey` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegRestoreKey` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
+| 0 | `registrySubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegRestoreKey` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
+| 1 | `registryAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegRestoreKey` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::intptr_t`.
@@ -1898,13 +1898,13 @@ Routine `BaseRegSaveKeyEx` in the Win32 security, registry, and services library
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
 - **Callers (2 across corpus):** `kernelbase!RegSaveKeyExA`, `kernelbase!RegSaveKeyExW`
-- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegSaveKeyEx(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::int32_t value)`
+- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegSaveKeyEx(std::uintptr_t registrySubject, std::uintptr_t registryAttribute, std::uintptr_t registryControl, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSaveKeyEx` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSaveKeyEx` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
-| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSaveKeyEx` directly into `NdrClientCall3` (slot 5) during registry key or value processing. |
+| 0 | `registrySubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSaveKeyEx` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
+| 1 | `registryAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSaveKeyEx` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
+| 2 | `registryControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSaveKeyEx` directly into `NdrClientCall3` (slot 5) during registry key or value processing. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::intptr_t`.
@@ -1923,13 +1923,13 @@ Routine `BaseRegSetKeySecurity` in the Win32 security, registry, and services li
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
 - **Callers (1 across corpus):** `kernelbase!RegSetKeySecurity`
-- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegSetKeySecurity(std::uintptr_t contextValue, std::int32_t value, std::uintptr_t contextValue2)`
+- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegSetKeySecurity(std::uintptr_t registryTarget, std::int32_t value, std::uintptr_t registryControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSetKeySecurity` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
+| 0 | `registryTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSetKeySecurity` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSetKeySecurity` directly into `NdrClientCall3` (slot 5) during registry key or value processing. |
+| 2 | `registryControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSetKeySecurity` directly into `NdrClientCall3` (slot 5) during registry key or value processing. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1947,14 +1947,14 @@ Routine `BaseRegSetValue` in the Win32 security, registry, and services library 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
 - **Callers (2 across corpus):** `kernelbase!RegSetValueExA`, `kernelbase!RegSetValueExW`
-- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegSetValue(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::int32_t value, std::uintptr_t contextValue3, std::int32_t value2)`
+- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegSetValue(std::uintptr_t registryTarget, std::uintptr_t registryAttribute, std::int32_t value, std::uintptr_t registryExtent, std::int32_t value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSetValue` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSetValue` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
+| 0 | `registryTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSetValue` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
+| 1 | `registryAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSetValue` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSetValue` directly into `NdrClientCall3` (slot 6) during registry key or value processing. |
+| 3 | `registryExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSetValue` directly into `NdrClientCall3` (slot 6) during registry key or value processing. |
 | 4 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** Returns `std::intptr_t`.
@@ -1973,12 +1973,12 @@ Routine `BaseRegUnLoadKey` in the Win32 security, registry, and services library
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
 - **Callers (2 across corpus):** `kernelbase!RegUnLoadKeyA`, `kernelbase!RegUnLoadKeyW`
-- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegUnLoadKey(std::uintptr_t contextValue, std::uintptr_t contextValue2)`
+- **Signature:** `std::intptr_t CBNT_WINAPI BaseRegUnLoadKey(std::uintptr_t registrySubject, std::uintptr_t registryAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegUnLoadKey` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegUnLoadKey` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
+| 0 | `registrySubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegUnLoadKey` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
+| 1 | `registryAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegUnLoadKey` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2153,7 +2153,7 @@ The BuildSecurityDescriptor function allocates and initializes a new security de
 | 8 | `pNewSD` | `void*` | `out` | `8/4B` | A pointer to a variable that receives a pointer to the new security descriptor. The function allocates memory for the new security descriptor. You must call the LocalFree function to free the returned buffer. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_UNKNOWN_REVISION`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_DESCRIPTOR_FORMAT`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_UNKNOWN_REVISION`, `STATUS_SUCCESS`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_INVALID_PARAMETER`, `STATUS_BAD_DESCRIPTOR_FORMAT`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `ERROR_INVALID_SECURITY_DESCR`, `ERROR_UNKNOWN_REVISION`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_DESCRIPTOR_FORMAT`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_UNKNOWN_REVISION`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_INVALID_PARAMETER`, `STATUS_BAD_DESCRIPTOR_FORMAT`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`
 ```cpp
 std::uint32_t pSizeNewSDVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeBuildSecurityDescriptorA(nullptr, nullptr, 0U, nullptr, 0U, nullptr, nullptr, &pSizeNewSDVal, nullptr);
@@ -2185,7 +2185,7 @@ The BuildSecurityDescriptor function allocates and initializes a new security de
 | 8 | `pNewSD` | `void*` | `out` | `8/4B` | A pointer to a variable that receives a pointer to the new security descriptor. The function allocates memory for the new security descriptor. You must call the LocalFree function to free the returned buffer. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_UNKNOWN_REVISION`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_DESCRIPTOR_FORMAT`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_UNKNOWN_REVISION`, `STATUS_SUCCESS`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_INVALID_PARAMETER`, `STATUS_BAD_DESCRIPTOR_FORMAT`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `ERROR_INVALID_SECURITY_DESCR`, `ERROR_UNKNOWN_REVISION`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_DESCRIPTOR_FORMAT`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_UNKNOWN_REVISION`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_INVALID_PARAMETER`, `STATUS_BAD_DESCRIPTOR_FORMAT`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`
 ```cpp
 std::uint32_t pSizeNewSDVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeBuildSecurityDescriptorW(nullptr, nullptr, 0U, nullptr, 0U, nullptr, nullptr, &pSizeNewSDVal, nullptr);
@@ -2395,7 +2395,7 @@ Routine `CancelOverlappedAccess` in the Win32 security, registry, and services l
 | 0 | `multiByteString` | `char*` | `in, opt` | `8/4B` | Pointer to a writable narrow character buffer for multi byte string. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
 ```cpp
 char multiByteStringBuf[64]{};
 const auto res = CbNt::Layers::AdvApi32::InvokeCancelOverlappedAccess(multiByteStringBuf);
@@ -2420,7 +2420,7 @@ Changes the optional configuration parameters of a service. In `advapi32.dll`, i
 | 2 | `info` | `void*` | `in, opt` | `8/4B` | A pointer to the new value to be set for the configuration information. The format of this data depends on the value of the dwInfoLevel parameter. If this value is NULL , the information remains unchanged. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeChangeServiceConfig2A(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2445,7 +2445,7 @@ Changes the optional configuration parameters of a service. In `advapi32.dll`, i
 | 2 | `info` | `void*` | `in, opt` | `8/4B` | A pointer to the new value to be set for the configuration information. The format of this data depends on the value of the dwInfoLevel parameter. If this value is NULL , the information remains unchanged. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeChangeServiceConfig2W(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2477,7 +2477,7 @@ Changes the configuration parameters of a service. To change the optional config
 | 10 | `displayName` | `const char*` | `in, opt` | `8/4B` | The display name to be used by applications to identify the service for its users. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_CIRCULAR_DEPENDENCY`, `ERROR_DUPLICATE_SERVICE_NAME`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SERVICE_ACCOUNT`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_CIRCULAR_DEPENDENCY`, `ERROR_DUPLICATE_SERVICE_NAME`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SERVICE_ACCOUNT`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t tagIdVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeChangeServiceConfigA(nullptr, 0U, 0U, 0U, "", "", &tagIdVal, "", "", "", "");
@@ -2511,7 +2511,7 @@ Changes the configuration parameters of a service. To change the optional config
 | 10 | `displayName` | `const wchar_t*` | `in, opt` | `8/4B` | The display name to be used by applications to identify the service for its users. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_CIRCULAR_DEPENDENCY`, `ERROR_DUPLICATE_SERVICE_NAME`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SERVICE_ACCOUNT`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_CIRCULAR_DEPENDENCY`, `ERROR_DUPLICATE_SERVICE_NAME`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SERVICE_ACCOUNT`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t tagIdVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeChangeServiceConfigW(nullptr, 0U, 0U, 0U, L"", L"", &tagIdVal, L"", L"", L"", L"");
@@ -2560,7 +2560,7 @@ The CheckTokenMembership function determines whether a specified security identi
 | 2 | `isMember` | `std::int32_t*` | `out` | `8/4B` | A pointer to a variable that receives the results of the check. If the SID is present and has the SE_GROUP_ENABLED attribute, IsMember returns TRUE ; otherwise, it returns FALSE . |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NO_TOKEN`, `ERROR_ACCESS_DENIED`, `ERROR_GENERIC_NOT_MAPPED`, `ERROR_NO_IMPERSONATION_TOKEN`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_SECURITY_DESCR`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_TOKEN`, `STATUS_ACCESS_DENIED`, `STATUS_SUCCESS`, `STATUS_GENERIC_NOT_MAPPED`, `STATUS_NO_IMPERSONATION_TOKEN`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INVALID_SECURITY_DESCR`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NO_TOKEN`, `ERROR_ACCESS_DENIED`, `ERROR_GENERIC_NOT_MAPPED`, `ERROR_NO_IMPERSONATION_TOKEN`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_SECURITY_DESCR`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_TOKEN`, `STATUS_ACCESS_DENIED`, `STATUS_GENERIC_NOT_MAPPED`, `STATUS_NO_IMPERSONATION_TOKEN`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INVALID_SECURITY_DESCR`
 ```cpp
 std::int32_t isMemberVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeCheckTokenMembership(nullptr, nullptr, &isMemberVal);
@@ -2695,7 +2695,7 @@ Closes a handle to a service control manager or service object. In `advapi32.dll
 | 0 | `hSCObject` | `SC_HANDLE` | `in` | `8/4B` | A handle to the service control manager object or the service object to close. Handles to service control manager objects are returned by the OpenSCManager function, and handles to service objects are returned by either the OpenService or CreateService... |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCloseServiceHandle(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2719,7 +2719,7 @@ Closes the specified WCT session and cancels any outstanding asynchronous operat
 | 0 | `wctHandle` | `void*` | `in` | `8/4B` | A handle to the WCT session created by the OpenThreadWaitChainSession function. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `WAIT_ABANDONED`, `WAIT_OBJECT_0`, `WAIT_TIMEOUT`, `WAIT_FAILED`, `WAIT_IO_COMPLETION`, `ERROR_ALERTED`, `ERROR_SXS_CORRUPT_ACTIVATION_STACK`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_ALERTED`, `STATUS_SXS_CORRUPT_ACTIVATION_STACK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::AdvApi32::InvokeCloseThreadWaitChainSession(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -2740,7 +2740,7 @@ The CloseTrace function closes a trace processing session that was created with 
 | 0 | `traceHandle` | `std::uint64_t` | `in` | `8/8B` | Handle to the trace processing session to close. The OpenTrace function returns this handle. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_BUSY`, `ERROR_CTX_CLOSE_PENDING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_BUSY`, `ERROR_CTX_CLOSE_PENDING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCloseTrace(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -2765,7 +2765,7 @@ Routine `CommandLineFromMsiDescriptor` in the Win32 security, registry, and serv
 | 2 | `commandLineLength` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing command line length storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_OUTOFMEMORY`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_OUTOFMEMORY`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t descriptorBuf[64]{};
 wchar_t commandLineBuf[64]{};
@@ -2822,7 +2822,7 @@ Sends a control code to a service. To specify additional information when stoppi
 | 2 | `serviceStatus` | `SERVICE_STATUS*` | `out` | `8/4B` | A pointer to a SERVICE_STATUS structure that receives the latest service status information. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DEPENDENT_SERVICES_RUNNING`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SERVICE_CONTROL`, `ERROR_SERVICE_CANNOT_ACCEPT_CTRL`, `ERROR_SERVICE_NOT_ACTIVE`, `ERROR_SERVICE_REQUEST_TIMEOUT`, `ERROR_SHUTDOWN_IN_PROGRESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DEPENDENT_SERVICES_RUNNING`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SERVICE_CONTROL`, `ERROR_SERVICE_CANNOT_ACCEPT_CTRL`, `ERROR_SERVICE_NOT_ACTIVE`, `ERROR_SERVICE_REQUEST_TIMEOUT`, `ERROR_SHUTDOWN_IN_PROGRESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeControlService(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2847,7 +2847,7 @@ Sends a control code to a service. In `advapi32.dll`, it accepts 4 parameter(s) 
 | 3 | `pControlParams` | `void*` | `inout` | `8/4B` | A pointer to the service control parameters. If dwInfoLevel is SERVICE_CONTROL_STATUS_REASON_INFO, this member is a pointer to a SERVICE_CONTROL_STATUS_REASON_PARAMS structure. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DEPENDENT_SERVICES_RUNNING`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SERVICE_CONTROL`, `ERROR_SERVICE_CANNOT_ACCEPT_CTRL`, `ERROR_SERVICE_NOT_ACTIVE`, `ERROR_SERVICE_REQUEST_TIMEOUT`, `ERROR_SHUTDOWN_IN_PROGRESS`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DEPENDENT_SERVICES_RUNNING`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SERVICE_CONTROL`, `ERROR_SERVICE_CANNOT_ACCEPT_CTRL`, `ERROR_SERVICE_NOT_ACTIVE`, `ERROR_SERVICE_REQUEST_TIMEOUT`, `ERROR_SHUTDOWN_IN_PROGRESS`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeControlServiceExA(nullptr, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2872,7 +2872,7 @@ Sends a control code to a service. In `advapi32.dll`, it accepts 4 parameter(s) 
 | 3 | `pControlParams` | `void*` | `inout` | `8/4B` | A pointer to the service control parameters. If dwInfoLevel is SERVICE_CONTROL_STATUS_REASON_INFO, this member is a pointer to a SERVICE_CONTROL_STATUS_REASON_PARAMS structure. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DEPENDENT_SERVICES_RUNNING`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SERVICE_CONTROL`, `ERROR_SERVICE_CANNOT_ACCEPT_CTRL`, `ERROR_SERVICE_NOT_ACTIVE`, `ERROR_SERVICE_REQUEST_TIMEOUT`, `ERROR_SHUTDOWN_IN_PROGRESS`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DEPENDENT_SERVICES_RUNNING`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SERVICE_CONTROL`, `ERROR_SERVICE_CANNOT_ACCEPT_CTRL`, `ERROR_SERVICE_NOT_ACTIVE`, `ERROR_SERVICE_REQUEST_TIMEOUT`, `ERROR_SHUTDOWN_IN_PROGRESS`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeControlServiceExW(nullptr, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2898,7 +2898,7 @@ The ControlTrace function flushes, queries, updates, or stops the specified even
 | 3 | `controlCode` | `std::uint32_t` | `in` | `4/4B` | Requested control function. You can specify one of the following values: EVENT_TRACE_CONTROL_FLUSH: Flushes the session's active buffers. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_PATHNAME`, `ERROR_MORE_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `ERROR_ACTIVE_CONNECTIONS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_PATHNAME`, `ERROR_MORE_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `ERROR_ACTIVE_CONNECTIONS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeControlTraceA(0ULL, "", nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -2924,7 +2924,7 @@ The ControlTrace function flushes, queries, updates, or stops the specified even
 | 3 | `controlCode` | `std::uint32_t` | `in` | `4/4B` | Requested control function. You can specify one of the following values: EVENT_TRACE_CONTROL_FLUSH: Flushes the session's active buffers. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_PATHNAME`, `ERROR_MORE_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `ERROR_ACTIVE_CONNECTIONS`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_PATHNAME`, `ERROR_MORE_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `ERROR_ACTIVE_CONNECTIONS`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeControlTraceW(0ULL, L"", nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -2938,7 +2938,7 @@ Routine `ConvertAccessToSecurityDescriptorA` in the Win32 security, registry, an
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!AccProvpInitProviders`, `advapi32!ConvertStringAToStringW`, `advapi32!ConvertAListAToNamedBasedW`, `kernel32!LocalFreeStub`, `advapi32!CSList::~CSList`
-- **Signature:** `std::int32_t CBNT_WINAPI ConvertAccessToSecurityDescriptorA(void* context, void* context2, char* multiByteString, char* buffer, std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI ConvertAccessToSecurityDescriptorA(void* context, void* context2, char* multiByteString, char* buffer, std::uintptr_t consoleContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2946,7 +2946,7 @@ Routine `ConvertAccessToSecurityDescriptorA` in the Win32 security, registry, an
 | 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 | 2 | `multiByteString` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for multi byte string. |
 | 3 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
-| 4 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for COM/WinRT activation or marshaling routine `ConvertAccessToSecurityDescriptorA`. |
+| 4 | `consoleContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` console host buffer argument consumed by `ConvertAccessToSecurityDescriptorA` when dispatching through `AccProvpInitProviders`. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
@@ -2965,15 +2965,15 @@ Routine `ConvertAccessToSecurityDescriptorW` in the Win32 security, registry, an
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!AccProvpInitProviders`
-- **Signature:** `std::int32_t CBNT_WINAPI ConvertAccessToSecurityDescriptorW(char* multiByteString, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4)`
+- **Signature:** `std::int32_t CBNT_WINAPI ConvertAccessToSecurityDescriptorW(char* multiByteString, std::uintptr_t consoleAttribute, std::uintptr_t consoleControl, std::uintptr_t consoleExtent, std::uintptr_t consoleContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `multiByteString` | `char*` | `in, opt` | `8/4B` | Pointer to a writable narrow character buffer for multi byte string. |
-| 1 | `comAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `ConvertAccessToSecurityDescriptorW` when dispatching through `AccProvpInitProviders`. |
-| 2 | `comControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `ConvertAccessToSecurityDescriptorW` when dispatching through `AccProvpInitProviders`. |
-| 3 | `comExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `ConvertAccessToSecurityDescriptorW` when dispatching through `AccProvpInitProviders`. |
-| 4 | `comContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `ConvertAccessToSecurityDescriptorW` when dispatching through `AccProvpInitProviders`. |
+| 1 | `consoleAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` console host buffer argument consumed by `ConvertAccessToSecurityDescriptorW` when dispatching through `AccProvpInitProviders`. |
+| 2 | `consoleControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` console host buffer argument consumed by `ConvertAccessToSecurityDescriptorW` when dispatching through `AccProvpInitProviders`. |
+| 3 | `consoleExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` console host buffer argument consumed by `ConvertAccessToSecurityDescriptorW` when dispatching through `AccProvpInitProviders`. |
+| 4 | `consoleContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` console host buffer argument consumed by `ConvertAccessToSecurityDescriptorW` when dispatching through `AccProvpInitProviders`. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
@@ -3033,7 +3033,7 @@ Routine `ConvertSDToStringSDRootDomainA` in the Win32 security, registry, and se
 | 5 | `outInt` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int on output. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::int32_t outIntVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeConvertSDToStringSDRootDomainA(nullptr, nullptr, 0, 0U, nullptr, &outIntVal);
@@ -3049,13 +3049,13 @@ Routine `ConvertSDToStringSDRootDomainW` in the Win32 security, registry, and se
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LocalConvertSDToStringSD_Rev1`, `kernel32!SetLastErrorStub`
 - **Callers (1 across corpus):** `advapi32!ConvertSDToStringSDRootDomainA`
-- **Signature:** `std::uintptr_t CBNT_WINAPI ConvertSDToStringSDRootDomainW(void* sid, void* securityDescriptor, std::uintptr_t contextValue, std::uint32_t securityInformation, wchar_t** stringSecurityDescriptor, std::uint32_t* stringSecurityDescriptorLen)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI ConvertSDToStringSDRootDomainW(void* sid, void* securityDescriptor, std::uintptr_t consoleControl, std::uint32_t securityInformation, wchar_t** stringSecurityDescriptor, std::uint32_t* stringSecurityDescriptorLen)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `sid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing sid storage. |
 | 1 | `securityDescriptor` | `void*` | `in, opt` | `8/4B` | Pointer to a `SECURITY_DESCRIPTOR` controlling object access permissions. |
-| 2 | `comControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `ConvertSDToStringSDRootDomainW` when dispatching through `LocalConvertSDToStringSD_Rev1`. |
+| 2 | `consoleControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` console host buffer argument consumed by `ConvertSDToStringSDRootDomainW` when dispatching through `LocalConvertSDToStringSD_Rev1`. |
 | 3 | `securityInformation` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying security information. |
 | 4 | `stringSecurityDescriptor` | `wchar_t**` | `out, opt` | `8/4B` | Pointer to a `SECURITY_DESCRIPTOR` controlling object access permissions. |
 | 5 | `stringSecurityDescriptorLen` | `std::uint32_t*` | `in, opt` | `8/4B` | Pointer to a `SECURITY_DESCRIPTOR` controlling object access permissions. |
@@ -3077,11 +3077,11 @@ Routine `ConvertSecurityDescriptorToAccessA` in the Win32 security, registry, an
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `advapi32!ConvertSDToAccessA`
-- **Signature:** `std::int32_t CBNT_WINAPI ConvertSecurityDescriptorToAccessA(std::uintptr_t contextValue, std::uint32_t flags, void* context, void** outPointer, void** outPointer2, char** hMem, char** outBuffer)`
+- **Signature:** `std::int32_t CBNT_WINAPI ConvertSecurityDescriptorToAccessA(std::uintptr_t consoleSubject, std::uint32_t flags, void* context, void** outPointer, void** outPointer2, char** hMem, char** outBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `comSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `ConvertSecurityDescriptorToAccessA` when dispatching through `ConvertSDToAccessA`. |
+| 0 | `consoleSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` console host buffer argument consumed by `ConvertSecurityDescriptorToAccessA` when dispatching through `ConvertSDToAccessA`. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
@@ -3108,7 +3108,7 @@ Routine `ConvertSecurityDescriptorToAccessNamedA` in the Win32 security, registr
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `advapi32!ConvertSDToAccessA`
-- **Signature:** `std::int32_t CBNT_WINAPI ConvertSecurityDescriptorToAccessNamedA(std::uintptr_t contextValue, std::uint32_t flags, void* context, void** outPointer, void** outPointer2, char** hMem, char** outBuffer)`
+- **Signature:** `std::int32_t CBNT_WINAPI ConvertSecurityDescriptorToAccessNamedA(std::uintptr_t reservedAbiField, std::uint32_t flags, void* context, void** outPointer, void** outPointer2, char** hMem, char** outBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3139,11 +3139,11 @@ Routine `ConvertSecurityDescriptorToAccessNamedW` in the Win32 security, registr
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `advapi32!ConvertSDToAccessW`
-- **Signature:** `std::int32_t CBNT_WINAPI ConvertSecurityDescriptorToAccessNamedW(std::uintptr_t contextValue, std::uint32_t flags, void* context, void** outPointer, void** outPointer2, void** outPointer3, void** outPointer4)`
+- **Signature:** `std::int32_t CBNT_WINAPI ConvertSecurityDescriptorToAccessNamedW(std::uintptr_t reservedAbiField, std::uint32_t flags, void* context, void** outPointer, void** outPointer2, void** outPointer3, void** outPointer4)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `ConvertSecurityDescriptorToAccessNamedW` in COM/WinRT activation or marshaling; callers should pass zero for calling-convention compatibility. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `ConvertSecurityDescriptorToAccessNamedW` in console host buffer; callers should pass zero for calling-convention compatibility. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
@@ -3170,11 +3170,11 @@ Routine `ConvertSecurityDescriptorToAccessW` in the Win32 security, registry, an
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `advapi32!ConvertSDToAccessW`
-- **Signature:** `std::int32_t CBNT_WINAPI ConvertSecurityDescriptorToAccessW(std::uintptr_t contextValue, std::uint32_t flags, void* context, void** outPointer, void** outPointer2, void** outPointer3, void** outPointer4)`
+- **Signature:** `std::int32_t CBNT_WINAPI ConvertSecurityDescriptorToAccessW(std::uintptr_t consoleSubject, std::uint32_t flags, void* context, void** outPointer, void** outPointer2, void** outPointer3, void** outPointer4)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for COM/WinRT activation or marshaling routine `ConvertSecurityDescriptorToAccessW`. |
+| 0 | `consoleSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` console host buffer argument consumed by `ConvertSecurityDescriptorToAccessW` when dispatching through `ConvertSDToAccessW`. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
@@ -3213,8 +3213,8 @@ The ConvertSecurityDescriptorToStringSecurityDescriptor function converts a secu
 | 3 | `stringSecurityDescriptor` | `void*` | `out` | `8/4B` | A pointer to a variable that receives a pointer to a null -terminated security descriptor string. For a description of the string format, see Security Descriptor String Format . To free the returned buffer, call the LocalFree function. |
 | 4 | `stringSecurityDescriptorLen` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the size, in TCHAR s, of the security descriptor string returned in the StringSecurityDescriptor buffer. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The GetLastError function may return one of the following error codes.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_UNKNOWN_REVISION`, `ERROR_NONE_MAPPED`, `ERROR_INVALID_ACL`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The GetLastError function may return one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_UNKNOWN_REVISION`, `ERROR_NONE_MAPPED`, `ERROR_INVALID_ACL`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t stringSecurityDescriptorLenVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeConvertSecurityDescriptorToStringSecurityDescriptorA(nullptr, 0U, 0U, nullptr, &stringSecurityDescriptorLenVal);
@@ -3241,8 +3241,8 @@ The ConvertSecurityDescriptorToStringSecurityDescriptor function converts a secu
 | 3 | `stringSecurityDescriptor` | `void*` | `out` | `8/4B` | A pointer to a variable that receives a pointer to a null -terminated security descriptor string. For a description of the string format, see Security Descriptor String Format . To free the returned buffer, call the LocalFree function. |
 | 4 | `stringSecurityDescriptorLen` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the size, in TCHAR s, of the security descriptor string returned in the StringSecurityDescriptor buffer. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The GetLastError function may return one of the following error codes.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_UNKNOWN_REVISION`, `ERROR_NONE_MAPPED`, `ERROR_INVALID_ACL`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The GetLastError function may return one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_UNKNOWN_REVISION`, `ERROR_NONE_MAPPED`, `ERROR_INVALID_ACL`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t stringSecurityDescriptorLenVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeConvertSecurityDescriptorToStringSecurityDescriptorW(nullptr, 0U, 0U, nullptr, &stringSecurityDescriptorLenVal);
@@ -3266,8 +3266,8 @@ The ConvertSidToStringSid function converts a security identifier (SID) to a str
 | 0 | `sid` | `void*` | `in` | `8/4B` | A pointer to the SID structure to be converted. |
 | 1 | `stringSid` | `void*` | `out` | `8/4B` | A pointer to a variable that receives a pointer to a null-terminated SID string. To free the returned buffer, call the LocalFree function. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The GetLastError function may return one of the following error codes.
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_SID`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_IO_PENDING`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The GetLastError function may return one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_SID`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_IO_PENDING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeConvertSidToStringSidA(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3282,7 +3282,7 @@ The ConvertSidToStringSid function converts a security identifier (SID) to a str
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlConvertSidToUnicodeString`, `kernelbase!LocalAlloc`, `ntdll!RtlNtStatusToDosError`, `kernel32!SetLastErrorStub`, `ntdll!RtlFreeAnsiString`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtAllocateVirtualMemory`, `NtContinue`
-- **Callers (107 across corpus):** `accessibilitycpl!`anonymous namespace'::IsWizardUser`, `aclui!<lambda_f830a067f8397bc68dced7031204441f>::operator(`, `aclui!OperandLiteral::OperandLiteral`, `aclui!CSecurityDialogData::GetLabelNameAndSid`, `aclui!CSecurityDialogData::GetSdOwnerNameAndSid`, `aclui!CACEEditorRoot::InitDlg`
+- **Callers (107 across corpus):** `` accessibilitycpl!`anonymous namespace'::IsWizardUser ``, `aclui!<lambda_f830a067f8397bc68dced7031204441f>::operator(`, `aclui!OperandLiteral::OperandLiteral`, `aclui!CSecurityDialogData::GetLabelNameAndSid`, `aclui!CSecurityDialogData::GetSdOwnerNameAndSid`, `aclui!CACEEditorRoot::InitDlg`
 - **Signature:** `std::int32_t CBNT_WINAPI ConvertSidToStringSidW(void* sid, void* stringSid)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -3290,8 +3290,8 @@ The ConvertSidToStringSid function converts a security identifier (SID) to a str
 | 0 | `sid` | `void*` | `in` | `8/4B` | A pointer to the SID structure to be converted. |
 | 1 | `stringSid` | `void*` | `out` | `8/4B` | A pointer to a variable that receives a pointer to a null-terminated SID string. To free the returned buffer, call the LocalFree function. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The GetLastError function may return one of the following error codes.
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_SID`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_IO_PENDING`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The GetLastError function may return one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_SID`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_IO_PENDING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeConvertSidToStringSidW(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3318,7 +3318,7 @@ Routine `ConvertStringSDToSDDomainA` in the Win32 security, registry, and servic
 | 5 | `securityDescriptorSize` | `std::uint32_t*` | `in, opt` | `8/4B` | Pointer to a `SECURITY_DESCRIPTOR` controlling object access permissions. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
+- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
 ```cpp
 std::uint32_t securityDescriptorSizeVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeConvertStringSDToSDDomainA(nullptr, nullptr, "", 0, nullptr, &securityDescriptorSizeVal);
@@ -3374,7 +3374,7 @@ Routine `ConvertStringSDToSDRootDomainA` in the Win32 security, registry, and se
 | 4 | `securityDescriptorSize` | `std::uint32_t*` | `in, opt` | `8/4B` | Pointer to a `SECURITY_DESCRIPTOR` controlling object access permissions. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
+- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
 ```cpp
 std::uint32_t securityDescriptorSizeVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeConvertStringSDToSDRootDomainA(nullptr, "", 0, nullptr, &securityDescriptorSizeVal);
@@ -3418,7 +3418,7 @@ The ConvertStringSecurityDescriptorToSecurityDescriptor function converts a stri
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernel32!SetLastErrorStub`, `ntdll!RtlInitAnsiString`, `advapi32!SddlpAnsiStringToUnicodeString`, `advapi32!ConvertStringSecurityDescriptorToSecurityDescriptorW`, `kernel32!LocalFreeStub`, `ntdll!RtlNtStatusToDosError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Callers (1 across corpus):** `windiag!`anonymous namespace'::wnf_create_name`
+- **Callers (1 across corpus):** `` windiag!`anonymous namespace'::wnf_create_name ``
 - **Signature:** `std::int32_t CBNT_WINAPI ConvertStringSecurityDescriptorToSecurityDescriptorA(const char* stringSecurityDescriptor, std::uint32_t stringSDRevision, void** securityDescriptor, std::uint32_t* securityDescriptorSize)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -3428,8 +3428,8 @@ The ConvertStringSecurityDescriptorToSecurityDescriptor function converts a stri
 | 2 | `securityDescriptor` | `void**` | `out` | `8/4B` | A pointer to a variable that receives a pointer to the converted security descriptor. |
 | 3 | `securityDescriptorSize` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the size, in bytes, of the converted security descriptor. This parameter can be NULL. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . GetLastError may return one of the following error codes.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_UNKNOWN_REVISION`, `ERROR_NONE_MAPPED`, `ERROR_SUCCESS`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . GetLastError may return one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_UNKNOWN_REVISION`, `ERROR_NONE_MAPPED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
 ```cpp
 void* securityDescriptorOut = nullptr;
 std::uint32_t securityDescriptorSizeVal{};
@@ -3455,7 +3455,7 @@ The ConvertStringSecurityDescriptorToSecurityDescriptor function converts a stri
 | 2 | `securityDescriptor` | `void**` | `out` | `8/4B` | A pointer to a variable that receives a pointer to the converted security descriptor. |
 | 3 | `securityDescriptorSize` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the size, in bytes, of the converted security descriptor. This parameter can be NULL. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . GetLastError may return one of the following error codes.
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . GetLastError may return one of the documented status/error codes listed below.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_UNKNOWN_REVISION`, `ERROR_NONE_MAPPED`
 ```cpp
 void* securityDescriptorOut = nullptr;
@@ -3481,8 +3481,8 @@ The ConvertStringSidToSid function converts a string-format security identifier 
 | 0 | `stringSid` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string containing the string-format SID to convert. |
 | 1 | `sid` | `void*` | `out` | `8/4B` | A pointer to a variable that receives a pointer to the converted SID. To free the returned buffer, call the LocalFree function. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The GetLastError function may return one of the following error codes.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SID`, `ERROR_SUCCESS`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The GetLastError function may return one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SID`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeConvertStringSidToSidA("", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3505,8 +3505,8 @@ The ConvertStringSidToSid function converts a string-format security identifier 
 | 0 | `stringSid` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string containing the string-format SID to convert. |
 | 1 | `sid` | `void*` | `out` | `8/4B` | A pointer to a variable that receives a pointer to the converted SID. To free the returned buffer, call the LocalFree function. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The GetLastError function may return one of the following error codes.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SID`, `ERROR_SUCCESS`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INSUFFICIENT_BUFFER`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The GetLastError function may return one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SID`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INSUFFICIENT_BUFFER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeConvertStringSidToSidW(L"", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3558,7 +3558,7 @@ The CopySid function copies a security identifier (SID) to a buffer.
 | 2 | `pSourceSid` | `void*` | `in` | `8/4B` | A pointer to a SID structure that the function copies to the buffer pointed to by the pDestinationSid parameter. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCopySid(0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3643,7 +3643,7 @@ The CreatePrivateObjectSecurityEx function allocates and initializes a self-rela
 | 6 | `token` | `HANDLE` | `in, opt` | `8/4B` | A handle to the access token for the client process on whose behalf the object is being created. |
 | 7 | `genericMapping` | `GENERIC_MAPPING*` | `in` | `8/4B` | A pointer to a GENERIC_MAPPING structure that specifies the mapping from each generic right to specific rights for the object. |
 
-- **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError . Some of the extended error codes and their meanings are listed in the following table.
+- **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError . Some of the extended error codes and their meanings are listed in the documented status/error codes listed below.
 - **Possible Error / Status Codes:** `ERROR_INVALID_OWNER`, `ERROR_INVALID_PRIMARY_GROUP`, `ERROR_NO_TOKEN`, `ERROR_PRIVILEGE_NOT_HELD`
 ```cpp
 void* newDescriptorOut = nullptr;
@@ -3675,7 +3675,7 @@ The CreatePrivateObjectSecurityWithMultipleInheritance function allocates and in
 | 7 | `token` | `HANDLE` | `in, opt` | `8/4B` | A handle to the access token for the client process on whose behalf the object is being created. |
 | 8 | `genericMapping` | `GENERIC_MAPPING*` | `in` | `8/4B` | A pointer to a GENERIC_MAPPING structure that specifies the mapping from each generic right to specific rights for the object. |
 
-- **Returns:** If the function succeeds, the function returns a nonzero value. If the function fails, it returns zero. Call GetLastError for extended error information. Some extended error codes and their meanings are listed in the following table.
+- **Returns:** If the function succeeds, the function returns a nonzero value. If the function fails, it returns zero. Call GetLastError for extended error information. Some extended error codes and their meanings are listed in the documented status/error codes listed below.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PRIMARY_GROUP`, `ERROR_INVALID_OWNER`, `ERROR_NO_TOKEN`, `ERROR_PRIVILEGE_NOT_HELD`
 ```cpp
 void* newDescriptorOut = nullptr;
@@ -3710,7 +3710,7 @@ Creates a new process and its primary thread. The new process runs in the securi
 | 10 | `processInformation` | `PROCESS_INFORMATION*` | `out` | `8/4B` | A pointer to a PROCESS_INFORMATION structure that receives identification information about the new process. Handles in PROCESS_INFORMATION must be closed with CloseHandle when they are no longer needed. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_PARAMETER`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `STATUS_NO_MEMORY`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_PARAMETER`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `STATUS_NO_MEMORY`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CID`
 ```cpp
 char commandLineBuf[64]{};
 const auto res = CbNt::Layers::AdvApi32::InvokeCreateProcessAsUserA(nullptr, "", commandLineBuf, nullptr, nullptr, 0, 0U, nullptr, "", nullptr, nullptr);
@@ -3744,7 +3744,7 @@ Creates a new process and its primary thread. The new process runs in the securi
 | 10 | `processInformation` | `PROCESS_INFORMATION*` | `out` | `8/4B` | A pointer to a PROCESS_INFORMATION structure that receives identification information about the new process. Handles in PROCESS_INFORMATION must be closed with CloseHandle when they are no longer needed. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_PROCESS_NOT_IN_JOB`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_HANDLE_REVOKED`, `ERROR_PROCESS_IN_JOB`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_PROCESS_NOT_IN_JOB`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_HANDLE_REVOKED`, `ERROR_PROCESS_IN_JOB`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t commandLineBuf[64]{};
 const auto res = CbNt::Layers::AdvApi32::InvokeCreateProcessAsUserW(nullptr, L"", commandLineBuf, nullptr, nullptr, 0, 0U, nullptr, L"", nullptr, nullptr);
@@ -3875,7 +3875,7 @@ Creates a service object and adds it to the specified service control manager da
 | 12 | `password` | `const char*` | `in, opt` | `8/4B` | The password to the account name specified by the lpServiceStartName parameter. Specify an empty string if the account has no password or if the service runs in the LocalService, NetworkService, or LocalSystem account. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the service. If the function fails, the return value is NULL.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_CIRCULAR_DEPENDENCY`, `ERROR_DUPLICATE_SERVICE_NAME`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_NAME`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SERVICE_ACCOUNT`, `ERROR_SERVICE_EXISTS`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_CIRCULAR_DEPENDENCY`, `ERROR_DUPLICATE_SERVICE_NAME`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_NAME`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SERVICE_ACCOUNT`, `ERROR_SERVICE_EXISTS`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t tagIdVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeCreateServiceA(nullptr, "", "", 0U, 0U, 0U, 0U, "", "", &tagIdVal, "", "", "");
@@ -3891,7 +3891,7 @@ Routine `CreateServiceEx` in the Win32 security, registry, and services library 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CreateServiceEx`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::int32_t CBNT_WINAPI CreateServiceEx(void* contextHandle, const wchar_t* serviceName, const wchar_t* displayName, std::uint32_t dwDesiredAccess, std::uint32_t dwServiceType, std::uint32_t dwStartType, std::uint32_t dwErrorControl, const wchar_t* binaryPathName, const wchar_t* loadOrderGroup, std::uint32_t* tagId, wchar_t* dependencies, const wchar_t* serviceStartName, const wchar_t* hMem, std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateServiceEx(void* contextHandle, const wchar_t* serviceName, const wchar_t* displayName, std::uint32_t dwDesiredAccess, std::uint32_t dwServiceType, std::uint32_t dwStartType, std::uint32_t dwErrorControl, const wchar_t* binaryPathName, const wchar_t* loadOrderGroup, std::uint32_t* tagId, wchar_t* dependencies, const wchar_t* serviceStartName, const wchar_t* hMem, std::uintptr_t secAuxData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3911,7 +3911,7 @@ Routine `CreateServiceEx` in the Win32 security, registry, and services library 
 | 13 | `secAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `CreateServiceEx` directly into `__imp_CreateServiceEx` (slot 13) during security and registry processing. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t tagIdVal{};
 wchar_t dependenciesBuf[64]{};
@@ -3948,7 +3948,7 @@ Creates a service object and adds it to the specified service control manager da
 | 12 | `password` | `const wchar_t*` | `in, opt` | `8/4B` | The password to the account name specified by the lpServiceStartName parameter. Specify an empty string if the account has no password or if the service runs in the LocalService, NetworkService, or LocalSystem account. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the service. If the function fails, the return value is NULL.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_CIRCULAR_DEPENDENCY`, `ERROR_DUPLICATE_SERVICE_NAME`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_NAME`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SERVICE_ACCOUNT`, `ERROR_SERVICE_EXISTS`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_CIRCULAR_DEPENDENCY`, `ERROR_DUPLICATE_SERVICE_NAME`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_NAME`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SERVICE_ACCOUNT`, `ERROR_SERVICE_EXISTS`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t tagIdVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeCreateServiceW(nullptr, L"", L"", 0U, 0U, 0U, 0U, L"", L"", &tagIdVal, L"", L"", L"");
@@ -3971,7 +3971,7 @@ A RegisterTraceGuids-based ("Classic") event provider may use the CreateTraceIns
 | 1 | `instInfo` | `void*` | `out` | `8/4B` | Pointer to an EVENT_INSTANCE_INFO structure. The InstanceId member of this structure contains the transaction identifier. |
 
 - **Returns:** If the function is successful, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes. The following are some common errors and their causes. ERROR_INVALID_PARAMETER One of the following is true: _RegHandle_ is NULL. _pInstInfo_ is NULL.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCreateTraceInstanceId(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3997,7 +3997,7 @@ The CreateWellKnownSid function creates a SID for predefined aliases.
 | 3 | `cbSid` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that contains the number of bytes available at pSid . The CreateWellKnownSid function stores the number of bytes actually used at this location. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t cbSidVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeCreateWellKnownSid(0U, nullptr, nullptr, &cbSidVal);
@@ -4013,7 +4013,7 @@ Routine `CredBackupCredentials` in the Win32 security, registry, and services li
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CredBackupCredentials`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `std::int32_t CBNT_WINAPI CredBackupCredentials(std::uintptr_t contextValue, const char* sourceString, HLOCAL hMem, std::size_t size, char ch)`
+- **Signature:** `std::int32_t CBNT_WINAPI CredBackupCredentials(std::uintptr_t securitySubject, const char* sourceString, HLOCAL hMem, std::size_t size, char ch)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4024,7 +4024,7 @@ Routine `CredBackupCredentials` in the Win32 security, registry, and services li
 | 4 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredBackupCredentials(0ULL, "", nullptr, 0ULL, char{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4048,7 +4048,7 @@ The CredDelete function deletes a credential from the user's credential set. The
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Reserved and must be zero. |
 
 - **Returns:** The function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code.
-- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredDeleteA("", 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4073,7 +4073,7 @@ The CredDelete function deletes a credential from the user's credential set. The
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Reserved and must be zero. |
 
 - **Returns:** The function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code.
-- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredDeleteW(L"", 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4123,7 +4123,7 @@ The CredEnumerate function enumerates the credentials from the user's credential
 | 3 | `credential` | `void**` | `out` | `8/4B` | Pointer to an array of pointers to credentials. The returned credential is a single allocated block. |
 
 - **Returns:** The function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code. The following status codes can be returned.
-- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t countVal{};
 void* credentialOut = nullptr;
@@ -4151,7 +4151,7 @@ The CredEnumerate function enumerates the credentials from the user's credential
 | 3 | `credential` | `void**` | `out` | `8/4B` | Pointer to an array of pointers to credentials. The returned credential is a single allocated block. |
 
 - **Returns:** The function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code. The following status codes can be returned.
-- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t countVal{};
 void* credentialOut = nullptr;
@@ -4178,7 +4178,7 @@ The CredFindBestCredential function searches the Credentials Management (CredMan
 | 3 | `credential` | `void*` | `out` | `8/4B` | The address of a pointer to a CREDENTIAL structure that specifies the set of credentials this function finds. When you have finished using this structure, free it by calling the CredFree function. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredFindBestCredentialA("", 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4203,7 +4203,7 @@ The CredFindBestCredential function searches the Credentials Management (CredMan
 | 3 | `credential` | `void*` | `out` | `8/4B` | The address of a pointer to a CREDENTIAL structure that specifies the set of credentials this function finds. When you have finished using this structure, free it by calling the CredFree function. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredFindBestCredentialW(L"", 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4226,7 +4226,7 @@ The CredFree function frees a buffer returned by any of the credentials manageme
 | 0 | `buffer` | `void*` | `in` | `8/4B` | Pointer to the buffer to be freed. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::AdvApi32::InvokeCredFree(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -4249,7 +4249,7 @@ The CredGetSessionTypes function returns the maximum persistence supported by th
 | 1 | `maximumPersist` | `std::uint32_t*` | `out` | `8/4B` | Pointer to an array to return the persistence values in. The passed in array should be MaximumPersistCount elements long. |
 
 - **Returns:** This function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code.
-- **Possible Error / Status Codes:** `ERROR_NO_SUCH_LOGON_SESSION`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_NO_SUCH_LOGON_SESSION`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t maximumPersistVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeCredGetSessionTypes(0U, &maximumPersistVal);
@@ -4274,7 +4274,7 @@ The CredGetTargetInfo function retrieves all known target name information for t
 | 2 | `targetInfo` | `void*` | `out` | `8/4B` | Pointer to a single allocated block buffer to contain the target information. At least one of the returned members of TargetInfo will be non-NULL. |
 
 - **Returns:** The function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code. The following status code can be returned: ERROR_NOT_FOUND Target information for the named server is not available.
-- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredGetTargetInfoA("", 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4298,7 +4298,7 @@ The CredGetTargetInfo function retrieves all known target name information for t
 | 2 | `targetInfo` | `void*` | `out` | `8/4B` | Pointer to a single allocated block buffer to contain the target information. At least one of the returned members of TargetInfo will be non-NULL. |
 
 - **Returns:** The function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code. The following status code can be returned: ERROR_NOT_FOUND Target information for the named server is not available.
-- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredGetTargetInfoW(L"", 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4321,7 +4321,7 @@ The CredIsMarshaledCredential function determines whether a specified user name 
 | 0 | `marshaledCredential` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated string that contains the marshaled credential. |
 
 - **Returns:** This function returns TRUE if MarshaledCredential is a marshaled credential and FALSE if it is not.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredIsMarshaledCredentialA("");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4344,7 +4344,7 @@ The CredIsMarshaledCredential function determines whether a specified user name 
 | 0 | `marshaledCredential` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated string that contains the marshaled credential. |
 
 - **Returns:** This function returns TRUE if MarshaledCredential is a marshaled credential and FALSE if it is not.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredIsMarshaledCredentialW(L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4367,7 +4367,7 @@ The CredIsProtected function specifies whether the specified credentials are enc
 | 1 | `pProtectionType` | `void*` | `out` | `8/4B` | A pointer to a value from the CRED_PROTECTION_TYPE enumeration that specifies whether the credentials specified in the pszProtectedCredentials parameter are protected. |
 
 - **Returns:** TRUE if the function succeeds; otherwise, FALSE . For extended error information, call the GetLastError function.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char pszProtectedCredentialsBuf[64]{};
 const auto res = CbNt::Layers::AdvApi32::InvokeCredIsProtectedA(pszProtectedCredentialsBuf, nullptr);
@@ -4392,7 +4392,7 @@ The CredIsProtected function specifies whether the specified credentials are enc
 | 1 | `pProtectionType` | `void*` | `out` | `8/4B` | A pointer to a value from the CRED_PROTECTION_TYPE enumeration that specifies whether the credentials specified in the pszProtectedCredentials parameter are protected. |
 
 - **Returns:** TRUE if the function succeeds; otherwise, FALSE . For extended error information, call the GetLastError function.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 wchar_t pszProtectedCredentialsBuf[64]{};
 const auto res = CbNt::Layers::AdvApi32::InvokeCredIsProtectedW(pszProtectedCredentialsBuf, nullptr);
@@ -4417,7 +4417,7 @@ The CredMarshalCredential function transforms a credential into a text string. H
 | 2 | `marshaledCredential` | `char**` | `out` | `8/4B` | Pointer to a null -terminated string that contains the marshaled credential. The caller should free the returned buffer using CredFree . |
 
 - **Returns:** This function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code. The following status code can be returned: ERROR_INVALID_PARAMETER CredType is not valid.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredMarshalCredentialA(0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4442,7 +4442,7 @@ The CredMarshalCredential function transforms a credential into a text string. H
 | 2 | `marshaledCredential` | `wchar_t**` | `out` | `8/4B` | Pointer to a null -terminated string that contains the marshaled credential. The caller should free the returned buffer using CredFree . |
 
 - **Returns:** This function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code. The following status code can be returned: ERROR_INVALID_PARAMETER CredType is not valid.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredMarshalCredentialW(0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4460,7 +4460,7 @@ Routine `CredProfileLoaded` in the Win32 security, registry, and services librar
 - **Signature:** `std::int32_t CBNT_WINAPI CredProfileLoaded()`
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredProfileLoaded();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4482,7 +4482,7 @@ Routine `CredProfileLoadedEx` in the Win32 security, registry, and services libr
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredProfileLoadedEx(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -4500,7 +4500,7 @@ Routine `CredProfileUnloaded` in the Win32 security, registry, and services libr
 - **Signature:** `std::int32_t CBNT_WINAPI CredProfileUnloaded()`
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredProfileUnloaded();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4527,7 +4527,7 @@ The CredProtect function encrypts the specified credentials so that only the cur
 | 5 | `protectionType` | `void*` | `out` | `8/4B` | A pointer to a CRED_PROTECTION_TYPE enumeration type that, on output, specifies the type of protection provided. |
 
 - **Returns:** TRUE if the function succeeds; otherwise, FALSE . For extended error information, call the GetLastError function.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char pszCredentialsBuf[64]{};
 char pszProtectedCredentialsBuf[64]{};
@@ -4558,7 +4558,7 @@ The CredProtect function encrypts the specified credentials so that only the cur
 | 5 | `protectionType` | `void*` | `out` | `8/4B` | A pointer to a CRED_PROTECTION_TYPE enumeration type that, on output, specifies the type of protection provided. |
 
 - **Returns:** TRUE if the function succeeds; otherwise, FALSE . For extended error information, call the GetLastError function.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_IO_PENDING`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_IO_PENDING`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t pszCredentialsBuf[64]{};
 wchar_t pszProtectedCredentialsBuf[64]{};
@@ -4586,7 +4586,7 @@ The CredRead function reads a credential from the user's credential set. The cre
 | 3 | `credential` | `void*` | `out` | `8/4B` | Pointer to a single allocated block buffer to return the credential. Any pointers contained within the buffer are pointers to locations within this single allocated block. The single returned buffer must be freed by calling CredFree . |
 
 - **Returns:** The function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code.
-- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredReadA("", 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4601,7 +4601,7 @@ Routine `CredReadByTokenHandle` in the Win32 security, registry, and services li
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CredReadByTokenHandle`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `std::int32_t CBNT_WINAPI CredReadByTokenHandle(std::uintptr_t contextValue, const char* sourceString, std::int32_t value, std::int32_t value2, void* credential)`
+- **Signature:** `std::int32_t CBNT_WINAPI CredReadByTokenHandle(std::uintptr_t securitySubject, const char* sourceString, std::int32_t value, std::int32_t value2, void* credential)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4612,7 +4612,7 @@ Routine `CredReadByTokenHandle` in the Win32 security, registry, and services li
 | 4 | `credential` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing credential storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredReadByTokenHandle(0ULL, "", 0, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4637,7 +4637,7 @@ The CredReadDomainCredentials function reads the domain credentials from the use
 | 3 | `credential` | `void**` | `out` | `8/4B` | Pointer to an array of pointers to credentials. The most specific existing credential matching the TargetInfo is returned. |
 
 - **Returns:** The function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_FOUND`, `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_FLAGS`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_FOUND`, `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_FLAGS`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t countVal{};
 void* credentialOut = nullptr;
@@ -4665,7 +4665,7 @@ The CredReadDomainCredentials function reads the domain credentials from the use
 | 3 | `credential` | `void**` | `out` | `8/4B` | Pointer to an array of pointers to credentials. The most specific existing credential matching the TargetInfo is returned. |
 
 - **Returns:** The function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_FOUND`, `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_FLAGS`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_FOUND`, `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_FLAGS`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t countVal{};
 void* credentialOut = nullptr;
@@ -4693,7 +4693,7 @@ The CredRead function reads a credential from the user's credential set. The cre
 | 3 | `credential` | `void*` | `out` | `8/4B` | Pointer to a single allocated block buffer to return the credential. Any pointers contained within the buffer are pointers to locations within this single allocated block. The single returned buffer must be freed by calling CredFree . |
 
 - **Returns:** The function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code.
-- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredReadW(L"", 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4768,7 +4768,7 @@ Routine `CredRestoreCredentials` in the Win32 security, registry, and services l
 | 3 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredRestoreCredentials("", nullptr, 0ULL, char{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4792,7 +4792,7 @@ The CredUnmarshalCredential function transforms a marshaled credential back into
 | 2 | `credential` | `void**` | `out` | `8/4B` | Pointer to the unmarshaled credential. If CredType returns CertCredential , the returned pointer is to a CERT_CREDENTIAL_INFO structure. |
 
 - **Returns:** This function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code. The following status code can be returned: ERROR_INVALID_PARAMETER MarshaledCredential is not valid.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* credentialOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeCredUnmarshalCredentialA("", nullptr, &credentialOut);
@@ -4818,7 +4818,7 @@ The CredUnmarshalCredential function transforms a marshaled credential back into
 | 2 | `credential` | `void**` | `out` | `8/4B` | Pointer to the unmarshaled credential. If CredType returns CertCredential , the returned pointer is to a CERT_CREDENTIAL_INFO structure. |
 
 - **Returns:** This function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code. The following status code can be returned: ERROR_INVALID_PARAMETER MarshaledCredential is not valid.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* credentialOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeCredUnmarshalCredentialW(L"", nullptr, &credentialOut);
@@ -4845,7 +4845,7 @@ The CredUnprotect function decrypts credentials that were previously encrypted b
 | 4 | `pcchMaxChars` | `std::uint32_t*` | `inout` | `8/4B` | The size, in characters of the pszCredentials buffer. On output, if the pszCredentials is not of sufficient size to receive the encrypted credentials, this parameter specifies the required size, in characters, of the pszCredentials buffer. |
 
 - **Returns:** TRUE if the function succeeds; otherwise, FALSE . For extended error information, call the GetLastError function. The following table shows common values for the GetLastError function.
-- **Possible Error / Status Codes:** `ERROR_NOT_CAPABLE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_NOT_CAPABLE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char pszProtectedCredentialsBuf[64]{};
 char pszCredentialsBuf[64]{};
@@ -4875,7 +4875,7 @@ The CredUnprotect function decrypts credentials that were previously encrypted b
 | 4 | `pcchMaxChars` | `std::uint32_t*` | `inout` | `8/4B` | The size, in characters of the pszCredentials buffer. On output, if the pszCredentials is not of sufficient size to receive the encrypted credentials, this parameter specifies the required size, in characters, of the pszCredentials buffer. |
 
 - **Returns:** TRUE if the function succeeds; otherwise, FALSE . For extended error information, call the GetLastError function. The following table shows common values for the GetLastError function.
-- **Possible Error / Status Codes:** `ERROR_NOT_CAPABLE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_NOT_CAPABLE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t pszProtectedCredentialsBuf[64]{};
 wchar_t pszCredentialsBuf[64]{};
@@ -4901,7 +4901,7 @@ The CredWrite function creates a new credential or modifies an existing credenti
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Flags that control the function's operation. The following flag is defined. |
 
 - **Returns:** If the function succeeds, the function returns TRUE . If the function fails, it returns FALSE . Call the GetLastError function to get a more specific status code. The following status codes can be returned. Other smart card errors can be returned when writing a CRED_TYPE_CERTIFICATE credential.
-- **Possible Error / Status Codes:** `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_FLAGS`, `ERROR_BAD_USERNAME`, `ERROR_NOT_FOUND`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_FLAGS`, `ERROR_BAD_USERNAME`, `ERROR_NOT_FOUND`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredWriteA(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4925,7 +4925,7 @@ The CredWriteDomainCredentials function writes domain credentials to the user's 
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Flags to control the operation of the API. The following flag is defined. |
 
 - **Returns:** If the function succeeds, the function returns TRUE . If the function fails, it returns FALSE . Call the GetLastError function to get a more specific status code. The following status codes can be returned. Other smart card errors can be returned when writing a CRED_TYPE_CERTIFICATE credential.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_FLAGS`, `ERROR_BAD_USERNAME`, `ERROR_NOT_FOUND`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_FLAGS`, `ERROR_BAD_USERNAME`, `ERROR_NOT_FOUND`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredWriteDomainCredentialsA(nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4950,7 +4950,7 @@ The CredWriteDomainCredentials function writes domain credentials to the user's 
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Flags to control the operation of the API. The following flag is defined. |
 
 - **Returns:** If the function succeeds, the function returns TRUE . If the function fails, it returns FALSE . Call the GetLastError function to get a more specific status code. The following status codes can be returned. Other smart card errors can be returned when writing a CRED_TYPE_CERTIFICATE credential.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_FLAGS`, `ERROR_BAD_USERNAME`, `ERROR_NOT_FOUND`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_FLAGS`, `ERROR_BAD_USERNAME`, `ERROR_NOT_FOUND`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredWriteDomainCredentialsW(nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4974,7 +4974,7 @@ The CredWrite function creates a new credential or modifies an existing credenti
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Flags that control the function's operation. The following flag is defined. |
 
 - **Returns:** If the function succeeds, the function returns TRUE . If the function fails, it returns FALSE . Call the GetLastError function to get a more specific status code. The following status codes can be returned. Other smart card errors can be returned when writing a CRED_TYPE_CERTIFICATE credential.
-- **Possible Error / Status Codes:** `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_FLAGS`, `ERROR_BAD_USERNAME`, `ERROR_NOT_FOUND`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `ERROR_NO_SUCH_LOGON_SESSION`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_FLAGS`, `ERROR_BAD_USERNAME`, `ERROR_NOT_FOUND`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredWriteW(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4999,7 +4999,7 @@ Routine `CredpConvertCredential` in the Win32 security, registry, and services l
 | 3 | `credential` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing credential storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredpConvertCredential(0, 0, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5021,7 +5021,7 @@ Routine `CredpConvertOneCredentialSize` in the Win32 security, registry, and ser
 | 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** Returns `std::size_t`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_5`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_5`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredpConvertOneCredentialSize(0, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5036,7 +5036,7 @@ Routine `CredpConvertTargetInfo` in the Win32 security, registry, and services l
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CredpConvertTargetInfo`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `std::uint32_t CBNT_WINAPI CredpConvertTargetInfo(std::int32_t value, const void* inputBuffer, void* targetInfo, std::uint32_t* outValue)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CredpConvertTargetInfo(std::int32_t value, const void* inputBuffer, void* targetInfo, std::uint32_t* securityValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5046,7 +5046,7 @@ Routine `CredpConvertTargetInfo` in the Win32 security, registry, and services l
 | 3 | `securityValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `CredpConvertTargetInfo` with security descriptor, token, or audit output data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeCredpConvertTargetInfo(0, nullptr, nullptr, &outValueVal);
@@ -5061,7 +5061,7 @@ Routine `CredpDecodeCredential` in the Win32 security, registry, and services li
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CredpDecodeCredential`
-- **Signature:** `std::int32_t CBNT_WINAPI CredpDecodeCredential(std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI CredpDecodeCredential(std::uintptr_t securitySubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5082,7 +5082,7 @@ Routine `CredpEncodeCredential` in the Win32 security, registry, and services li
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CredpEncodeCredential`
-- **Signature:** `std::uintptr_t CBNT_WINAPI CredpEncodeCredential(std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI CredpEncodeCredential(std::uintptr_t securitySubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5103,7 +5103,7 @@ Routine `CredpEncodeSecret` in the Win32 security, registry, and services librar
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CredpEncodeSecret`
-- **Signature:** `std::int32_t CBNT_WINAPI CredpEncodeSecret(std::int32_t value, void* src, std::size_t size, void* context, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI CredpEncodeSecret(std::int32_t value, void* src, std::size_t size, void* context, std::uint32_t* securityValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5125,7 +5125,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1195` | **RVA:** `0x33F00` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptacquirecontexta)
 
-This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptAcquireContextA` in the Win32 security, registry, and services library (`advapi32.dll`) acquires context (ANSI multi-byte variant); invokes `cryptsp!CryptAcquireContextA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptAcquireContextA`
@@ -5152,7 +5152,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1196` | **RVA:** `0x31E30` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptacquirecontextw)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptAcquireContextW` in the Win32 security, registry, and services library (`advapi32.dll`) acquires context (UTF-16 wide-character variant); invokes `cryptsp!CryptAcquireContextW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptAcquireContextW`
@@ -5179,7 +5179,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1197` | **RVA:** `0x36240` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptcontextaddref)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptContextAddRef` in the Win32 security, registry, and services library (`advapi32.dll`) implements context add ref; invokes `cryptsp!CryptContextAddRef`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptContextAddRef`
@@ -5189,7 +5189,7 @@ Important This API is deprecated. New and existing software should start using C
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hProv` | `std::uintptr_t` | `in` | `8/4B` | HCRYPTPROV handle for which the reference count is being incremented. This handle must have already been created using CryptAcquireContext . |
-| 1 | `pdwReserved` | `std::uint32_t*` | `in` | `8/4B` | Reserved for future use and must be NULL . |
+| 1 | `pdwReserved` | `std::uint32_t*` | `out` | `8/4B` | Reserved for future use and must be NULL . |
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved for future use and must be zero. |
 
 - **Returns:** If the function succeeds, the return value is nonzero (TRUE). If the function fails, the return value is zero (FALSE). For extended error information, call GetLastError . One possible error code is the following.
@@ -5204,7 +5204,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1198` | **RVA:** `0x30920` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptcreatehash)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptCreateHash` in the Win32 security, registry, and services library (`advapi32.dll`) creates hash; invokes `cryptsp!CryptCreateHash`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptCreateHash`
@@ -5231,7 +5231,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1199` | **RVA:** `0x328B0` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptdecrypt)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptDecrypt` in the Win32 security, registry, and services library (`advapi32.dll`) decrypts crypt decrypt; invokes `cryptsp!CryptDecrypt`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptDecrypt`
@@ -5259,7 +5259,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1200` | **RVA:** `0x37FC0` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptderivekey)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptDeriveKey` in the Win32 security, registry, and services library (`advapi32.dll`) implements derive key; invokes `cryptsp!CryptDeriveKey`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptDeriveKey`
@@ -5286,7 +5286,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1201` | **RVA:** `0x30FB0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptdestroyhash)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptDestroyHash` in the Win32 security, registry, and services library (`advapi32.dll`) destroys hash; invokes `cryptsp!CryptDestroyHash`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptDestroyHash`
@@ -5308,7 +5308,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1202` | **RVA:** `0x34100` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptdestroykey)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptDestroyKey` in the Win32 security, registry, and services library (`advapi32.dll`) destroys key; invokes `cryptsp!CryptDestroyKey`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptDestroyKey`
@@ -5319,7 +5319,7 @@ Important This API is deprecated. New and existing software should start using C
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hKey` | `std::uintptr_t` | `in` | `8/4B` | The handle of the key to be destroyed. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. For extended error information, call GetLastError . The error codes prefaced by "NTE" are generated by the particular CSP being used. Some possible error codes are listed in the following table.
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. For extended error information, call GetLastError . The error codes prefaced by "NTE" are generated by the particular CSP being used. Some possible error codes are listed in the documented status/error codes listed below.
 - **Possible Error / Status Codes:** `ERROR_BUSY`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `NTE_BAD_KEY`, `NTE_BAD_UID`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCryptDestroyKey(0ULL);
@@ -5340,7 +5340,7 @@ The CryptDuplicateHash function makes an exact copy of a hash to the point when 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hHash` | `std::uintptr_t` | `in` | `8/4B` | Handle of the hash to be duplicated. |
-| 1 | `pdwReserved` | `std::uint32_t*` | `in` | `8/4B` | Reserved for future use and must be zero. |
+| 1 | `pdwReserved` | `std::uint32_t*` | `out` | `8/4B` | Reserved for future use and must be zero. |
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved for future use and must be zero. |
 | 3 | `phHash` | `std::uintptr_t*` | `out` | `8/4B` | Address of the handle of the duplicated hash. When you have finished using the hash, release the handle by calling the CryptDestroyHash function. |
 
@@ -5357,7 +5357,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1204` | **RVA:** `0x3A5F0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptduplicatekey)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs. Microsoft may remove this API in future releases. The CryptDuplicateKey function makes an exact copy of a key and the state of the key.
+The CryptDuplicateKey function makes an exact copy of a key and the state of the key.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptDuplicateKey`
@@ -5367,7 +5367,7 @@ Important This API is deprecated. New and existing software should start using C
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hKey` | `std::uintptr_t` | `in` | `8/4B` | A handle to the key to be duplicated. |
-| 1 | `pdwReserved` | `std::uint32_t*` | `in` | `8/4B` | Reserved for future use and must be NULL . |
+| 1 | `pdwReserved` | `std::uint32_t*` | `out` | `8/4B` | Reserved for future use and must be NULL . |
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved for future use and must be zero. |
 | 3 | `phKey` | `std::uintptr_t*` | `out` | `8/4B` | Address of the handle to the duplicated key. When you have finished using the key, release the handle by calling the CryptDestroyKey function. |
 
@@ -5384,7 +5384,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1205` | **RVA:** `0x371E0` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptencrypt)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptEncrypt` in the Win32 security, registry, and services library (`advapi32.dll`) encrypts crypt encrypt; invokes `cryptsp!CryptEncrypt`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptEncrypt`
@@ -5413,7 +5413,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1206` | **RVA:** `0x42E90` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptenumprovidertypesa)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptEnumProviderTypesA` in the Win32 security, registry, and services library (`advapi32.dll`) enumerates provider types (ANSI multi-byte variant); invokes `cryptsp!CryptEnumProviderTypesA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptEnumProviderTypesA`
@@ -5422,7 +5422,7 @@ Important This API is deprecated. New and existing software should start using C
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dwIndex` | `std::uint32_t` | `in` | `4/4B` | Index of the next provider type to be enumerated. |
-| 1 | `pdwReserved` | `std::uint32_t*` | `in` | `8/4B` | Reserved for future use and must be NULL . |
+| 1 | `pdwReserved` | `std::uint32_t*` | `out` | `8/4B` | Reserved for future use and must be NULL . |
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved for future use and must be zero. |
 | 3 | `pdwProvType` | `std::uint32_t*` | `out` | `8/4B` | Address of the DWORD value designating the enumerated provider type. |
 | 4 | `szTypeName` | `char*` | `out` | `8/4B` | A pointer to a buffer that receives the data from the enumerated provider type. This is a string including the terminating NULL character. |
@@ -5443,7 +5443,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1207` | **RVA:** `0x42EB0` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptenumprovidertypesw)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptEnumProviderTypesW` in the Win32 security, registry, and services library (`advapi32.dll`) enumerates provider types (UTF-16 wide-character variant); invokes `cryptsp!CryptEnumProviderTypesW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptEnumProviderTypesW`
@@ -5452,7 +5452,7 @@ Important This API is deprecated. New and existing software should start using C
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dwIndex` | `std::uint32_t` | `in` | `4/4B` | Index of the next provider type to be enumerated. |
-| 1 | `pdwReserved` | `std::uint32_t*` | `in` | `8/4B` | Reserved for future use and must be NULL . |
+| 1 | `pdwReserved` | `std::uint32_t*` | `out` | `8/4B` | Reserved for future use and must be NULL . |
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved for future use and must be zero. |
 | 3 | `pdwProvType` | `std::uint32_t*` | `out` | `8/4B` | Address of the DWORD value designating the enumerated provider type. |
 | 4 | `szTypeName` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer that receives the data from the enumerated provider type. This is a string including the terminating NULL character. |
@@ -5473,7 +5473,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1208` | **RVA:** `0x3CCB0` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptenumprovidersa)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptEnumProvidersA` in the Win32 security, registry, and services library (`advapi32.dll`) enumerates providers (ANSI multi-byte variant); invokes `cryptsp!CryptEnumProvidersA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptEnumProvidersA`
@@ -5483,7 +5483,7 @@ Important This API is deprecated. New and existing software should start using C
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dwIndex` | `std::uint32_t` | `in` | `4/4B` | Index of the next provider to be enumerated. |
-| 1 | `pdwReserved` | `std::uint32_t*` | `in` | `8/4B` | Reserved for future use and must be NULL . |
+| 1 | `pdwReserved` | `std::uint32_t*` | `out` | `8/4B` | Reserved for future use and must be NULL . |
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved for future use and must be zero. |
 | 3 | `pdwProvType` | `std::uint32_t*` | `out` | `8/4B` | Address of the DWORD value designating the type of the enumerated provider. |
 | 4 | `szProvName` | `char*` | `out` | `8/4B` | A pointer to a buffer that receives the data from the enumerated provider. This is a string including the terminating null character. |
@@ -5504,7 +5504,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1209` | **RVA:** `0x3F9E0` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptenumprovidersw)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptEnumProvidersW` in the Win32 security, registry, and services library (`advapi32.dll`) enumerates providers (UTF-16 wide-character variant); invokes `cryptsp!CryptEnumProvidersW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptEnumProvidersW`
@@ -5513,7 +5513,7 @@ Important This API is deprecated. New and existing software should start using C
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dwIndex` | `std::uint32_t` | `in` | `4/4B` | Index of the next provider to be enumerated. |
-| 1 | `pdwReserved` | `std::uint32_t*` | `in` | `8/4B` | Reserved for future use and must be NULL . |
+| 1 | `pdwReserved` | `std::uint32_t*` | `out` | `8/4B` | Reserved for future use and must be NULL . |
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved for future use and must be zero. |
 | 3 | `pdwProvType` | `std::uint32_t*` | `out` | `8/4B` | Address of the DWORD value designating the type of the enumerated provider. |
 | 4 | `szProvName` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer that receives the data from the enumerated provider. This is a string including the terminating null character. |
@@ -5534,7 +5534,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1210` | **RVA:** `0x32FF0` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptexportkey)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptExportKey` in the Win32 security, registry, and services library (`advapi32.dll`) exports key; invokes `cryptsp!CryptExportKey`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptExportKey`
@@ -5562,7 +5562,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1211` | **RVA:** `0x39F30` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptgenkey)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptGenKey` in the Win32 security, registry, and services library (`advapi32.dll`) implements gen key; invokes `cryptsp!CryptGenKey`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptGenKey`
@@ -5576,7 +5576,7 @@ Important This API is deprecated. New and existing software should start using C
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Specifies the type of key generated. The sizes of a session key, RSA signature key, and RSA key exchange keys can be set when the key is generated. |
 | 3 | `phKey` | `std::uintptr_t*` | `out` | `8/4B` | Address to which the function copies the handle of the newly generated key. When you have finished using the key, delete the handle to the key by calling the CryptDestroyKey function. |
 
-- **Returns:** Returns nonzero if successful or zero otherwise. For extended error information, call GetLastError . The error codes prefaced by "NTE" are generated by the particular CSP being used. Some possible error codes are listed in the following table.
+- **Returns:** Returns nonzero if successful or zero otherwise. For extended error information, call GetLastError . The error codes prefaced by "NTE" are generated by the particular CSP being used. Some possible error codes are listed in the documented status/error codes listed below.
 - **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `NTE_BAD_ALGID`, `NTE_BAD_FLAGS`, `NTE_BAD_UID`, `NTE_FAIL`, `NTE_SILENT_CONTEXT`
 ```cpp
 std::uintptr_t phKeyVal{};
@@ -5588,7 +5588,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1212` | **RVA:** `0x33C50` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptgenrandom)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs. Microsoft may remove this API in future releases. The CryptGenRandom function fills a buffer with cryptographically random bytes.
+The CryptGenRandom function fills a buffer with cryptographically random bytes.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptGenRandom`
@@ -5612,7 +5612,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1213` | **RVA:** `0x42ED0` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptgetdefaultprovidera)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptGetDefaultProviderA` in the Win32 security, registry, and services library (`advapi32.dll`) retrieves default provider (ANSI multi-byte variant); invokes `cryptsp!CryptGetDefaultProviderA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptGetDefaultProviderA`
@@ -5621,7 +5621,7 @@ Important This API is deprecated. New and existing software should start using C
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dwProvType` | `std::uint32_t` | `in` | `4/4B` | The provider type for which the default CSP name is to be found. Defined provider types are as follows: PROV_RSA_FULL PROV_RSA_SIG PROV_DSS PROV_DSS_DH PROV_DH_SCHANNEL PROV_FORTEZZA PROV_MS_EXCHANGE PROV_RSA_SCHANNEL PROV_SSL |
-| 1 | `pdwReserved` | `std::uint32_t*` | `in` | `8/4B` | This parameter is reserved for future use and must be NULL . |
+| 1 | `pdwReserved` | `std::uint32_t*` | `out` | `8/4B` | This parameter is reserved for future use and must be NULL . |
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | The following flag values are defined. |
 | 3 | `pszProvName` | `char*` | `out` | `8/4B` | A pointer to a null-terminated character string buffer to receive the name of the default CSP. To find the size of the buffer for memory allocation purposes, this parameter can be NULL . For more information, see Retrieving Data of Unknown Length . |
 | 4 | `pcbProvName` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD value that specifies the size, in bytes, of the buffer pointed to by the pszProvName parameter. |
@@ -5640,7 +5640,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1214` | **RVA:** `0x38320` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptgetdefaultproviderw)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptGetDefaultProviderW` in the Win32 security, registry, and services library (`advapi32.dll`) retrieves default provider (UTF-16 wide-character variant); invokes `cryptsp!CryptGetDefaultProviderW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptGetDefaultProviderW`
@@ -5650,7 +5650,7 @@ Important This API is deprecated. New and existing software should start using C
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dwProvType` | `std::uint32_t` | `in` | `4/4B` | The provider type for which the default CSP name is to be found. Defined provider types are as follows: PROV_RSA_FULL PROV_RSA_SIG PROV_DSS PROV_DSS_DH PROV_DH_SCHANNEL PROV_FORTEZZA PROV_MS_EXCHANGE PROV_RSA_SCHANNEL PROV_SSL |
-| 1 | `pdwReserved` | `std::uint32_t*` | `in` | `8/4B` | This parameter is reserved for future use and must be NULL . |
+| 1 | `pdwReserved` | `std::uint32_t*` | `out` | `8/4B` | This parameter is reserved for future use and must be NULL . |
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | The following flag values are defined. |
 | 3 | `pszProvName` | `wchar_t*` | `out` | `8/4B` | A pointer to a null-terminated character string buffer to receive the name of the default CSP. To find the size of the buffer for memory allocation purposes, this parameter can be NULL . For more information, see Retrieving Data of Unknown Length . |
 | 4 | `pcbProvName` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD value that specifies the size, in bytes, of the buffer pointed to by the pszProvName parameter. |
@@ -5669,7 +5669,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1215` | **RVA:** `0x2F360` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptgethashparam)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs. Microsoft may remove this API in future releases. The CryptGetHashParam function retrieves data that governs the operations of a hash object. The actual hash value can be retrieved by using this function.
+The CryptGetHashParam function retrieves data that governs the operations of a hash object. The actual hash value can be retrieved by using this function.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptGetHashParam`
@@ -5696,7 +5696,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1216` | **RVA:** `0x35F00` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptgetkeyparam)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptGetKeyParam` in the Win32 security, registry, and services library (`advapi32.dll`) retrieves key param; invokes `cryptsp!CryptGetKeyParam`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptGetKeyParam`
@@ -5723,7 +5723,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1217` | **RVA:** `0x39C30` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptgetprovparam)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs. Microsoft may remove this API in future releases. The CryptGetProvParam function retrieves parameters that govern the operations of a cryptographic service provider (CSP).
+The CryptGetProvParam function retrieves parameters that govern the operations of a cryptographic service provider (CSP).
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptGetProvParam`
@@ -5750,7 +5750,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1218` | **RVA:** `0x3B1E0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptgetuserkey)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptGetUserKey` in the Win32 security, registry, and services library (`advapi32.dll`) retrieves user key; invokes `cryptsp!CryptGetUserKey`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptGetUserKey`
@@ -5775,7 +5775,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1219` | **RVA:** `0x2E990` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-crypthashdata)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptHashData` in the Win32 security, registry, and services library (`advapi32.dll`) hashes data; invokes `cryptsp!CryptHashData`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptHashData`
@@ -5800,7 +5800,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1220` | **RVA:** `0x42EF0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-crypthashsessionkey)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptHashSessionKey` in the Win32 security, registry, and services library (`advapi32.dll`) hashes session key; invokes `cryptsp!CryptHashSessionKey`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptHashSessionKey`
@@ -5823,7 +5823,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1221` | **RVA:** `0x313E0` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptimportkey)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptImportKey` in the Win32 security, registry, and services library (`advapi32.dll`) imports key; invokes `cryptsp!CryptImportKey`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptImportKey`
@@ -5851,7 +5851,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1222` | **RVA:** `0x33D90` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptreleasecontext)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptReleaseContext` in the Win32 security, registry, and services library (`advapi32.dll`) releases context; invokes `cryptsp!CryptReleaseContext`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptReleaseContext`
@@ -5863,7 +5863,7 @@ Important This API is deprecated. New and existing software should start using C
 | 0 | `hProv` | `std::uintptr_t` | `in` | `8/4B` | Handle of a cryptographic service provider (CSP) created by a call to CryptAcquireContext . |
 | 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved for future use and must be zero. If dwFlags is not set to zero, this function returns FALSE but the CSP is released. |
 
-- **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ). For extended error information, call GetLastError . Some possible error codes are listed in the following table.
+- **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ). For extended error information, call GetLastError . Some possible error codes are listed in the documented status/error codes listed below.
 - **Possible Error / Status Codes:** `ERROR_BUSY`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `NTE_BAD_FLAGS`, `NTE_BAD_UID`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCryptReleaseContext(0ULL, 0U);
@@ -5874,7 +5874,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1223` | **RVA:** `0x33C90` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptsethashparam)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs. Microsoft may remove this API in future releases. The CryptSetHashParam function customizes the operations of a hash object , including setting up initial hash contents and selecting a specific hashing algorithm.
+The CryptSetHashParam function customizes the operations of a hash object , including setting up initial hash contents and selecting a specific hashing algorithm.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptSetHashParam`
@@ -5899,7 +5899,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1224` | **RVA:** `0x37FA0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptsetkeyparam)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptSetKeyParam` in the Win32 security, registry, and services library (`advapi32.dll`) configures key param; invokes `cryptsp!CryptSetKeyParam`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptSetKeyParam`
@@ -5924,7 +5924,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1225` | **RVA:** `0x3D1D0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptsetprovparam)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptSetProvParam` in the Win32 security, registry, and services library (`advapi32.dll`) configures prov param; invokes `cryptsp!CryptSetProvParam`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptSetProvParam`
@@ -5949,7 +5949,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1226` | **RVA:** `0x42F10` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptsetprovidera)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptSetProviderA` in the Win32 security, registry, and services library (`advapi32.dll`) configures provider (ANSI multi-byte variant); invokes `cryptsp!CryptSetProviderA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptSetProviderA`
@@ -5971,7 +5971,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1227` | **RVA:** `0x42F30` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptsetproviderexa)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptSetProviderExA` in the Win32 security, registry, and services library (`advapi32.dll`) configures provider extended (ANSI multi-byte variant); invokes `cryptsp!CryptSetProviderExA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptSetProviderExA`
@@ -5981,10 +5981,10 @@ Important This API is deprecated. New and existing software should start using C
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszProvName` | `const char*` | `in` | `8/4B` | The name of the new default CSP. This must be a CSP installed on the computer. For a list of available cryptographic providers, see Cryptographic Provider Names . |
 | 1 | `dwProvType` | `std::uint32_t` | `in` | `4/4B` | The provider type of the CSP specified by pszProvName . |
-| 2 | `pdwReserved` | `std::uint32_t*` | `in` | `8/4B` | This parameter is reserved for future use and must be NULL . |
+| 2 | `pdwReserved` | `std::uint32_t*` | `out` | `8/4B` | This parameter is reserved for future use and must be NULL . |
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | The following flag values are defined. |
 
-- **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ). For extended error information, call GetLastError . Possible error codes include those shown in the following table.
+- **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ). For extended error information, call GetLastError . Possible error codes include those shown in the documented status/error codes listed below.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`
 ```cpp
 std::uint32_t pdwReservedVal{};
@@ -5996,7 +5996,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1228` | **RVA:** `0x42F50` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptsetproviderexw)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptSetProviderExW` in the Win32 security, registry, and services library (`advapi32.dll`) configures provider extended (UTF-16 wide-character variant); invokes `cryptsp!CryptSetProviderExW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptSetProviderExW`
@@ -6006,10 +6006,10 @@ Important This API is deprecated. New and existing software should start using C
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszProvName` | `const wchar_t*` | `in` | `8/4B` | The name of the new default CSP. This must be a CSP installed on the computer. For a list of available cryptographic providers, see Cryptographic Provider Names . |
 | 1 | `dwProvType` | `std::uint32_t` | `in` | `4/4B` | The provider type of the CSP specified by pszProvName . |
-| 2 | `pdwReserved` | `std::uint32_t*` | `in` | `8/4B` | This parameter is reserved for future use and must be NULL . |
+| 2 | `pdwReserved` | `std::uint32_t*` | `out` | `8/4B` | This parameter is reserved for future use and must be NULL . |
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | The following flag values are defined. |
 
-- **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ). For extended error information, call GetLastError . Possible error codes include those shown in the following table.
+- **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ). For extended error information, call GetLastError . Possible error codes include those shown in the documented status/error codes listed below.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`
 ```cpp
 std::uint32_t pdwReservedVal{};
@@ -6021,7 +6021,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1229` | **RVA:** `0x42F70` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptsetproviderw)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptSetProviderW` in the Win32 security, registry, and services library (`advapi32.dll`) configures provider (UTF-16 wide-character variant); invokes `cryptsp!CryptSetProviderW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptSetProviderW`
@@ -6043,7 +6043,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1230` | **RVA:** `0x42F90` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptsignhasha)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptSignHashA` in the Win32 security, registry, and services library (`advapi32.dll`) signs hash (ANSI multi-byte variant); invokes `cryptsp!CryptSignHashA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptSignHashA`
@@ -6071,7 +6071,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1231` | **RVA:** `0x42FB0` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptsignhashw)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptSignHashW` in the Win32 security, registry, and services library (`advapi32.dll`) signs hash (UTF-16 wide-character variant); invokes `cryptsp!CryptSignHashW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptSignHashW`
@@ -6099,7 +6099,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1232` | **RVA:** `0x3AD20` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptverifysignaturea)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptVerifySignatureA` in the Win32 security, registry, and services library (`advapi32.dll`) verifies signature (ANSI multi-byte variant); invokes `cryptsp!CryptVerifySignatureA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptVerifySignatureA`
@@ -6126,7 +6126,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1233` | **RVA:** `0x39B50` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptverifysignaturew)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptVerifySignatureW` in the Win32 security, registry, and services library (`advapi32.dll`) verifies signature (UTF-16 wide-character variant); invokes `cryptsp!CryptVerifySignatureW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!CryptVerifySignatureW`
@@ -6166,7 +6166,7 @@ A tracing function for publishing events when an attempted security vulnerabilit
 | 1 | `additionalDetails` | `const wchar_t*` | `in, opt` | `8/4B` | A pointer to a string giving additional details that the event producer may want to provide to the consumer of this event. |
 
 - **Returns:** Returns ERROR_SUCCESS if successful or one of the following values on error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_LOG_FILE_FULL`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_WMI_ALREADY_DISABLED`, `STATUS_SHUTDOWN_IN_PROGRESS`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_LOG_FILE_FULL`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_WMI_ALREADY_DISABLED`, `STATUS_SHUTDOWN_IN_PROGRESS`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCveEventWrite(L"", L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6235,7 +6235,7 @@ The DeleteAce function deletes an access control entry (ACE) from an access cont
 | 1 | `dwAceIndex` | `std::uint32_t` | `in` | `4/4B` | The ACE to delete. A value of zero corresponds to the first ACE in the ACL, a value of one to the second ACE, and so on. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeDeleteAce(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6250,7 +6250,7 @@ Marks the specified service for deletion from the service control manager databa
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!DeleteService`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Callers (5 across corpus):** `difxapi!pDeleteService`, `msi!CMsiOpExecute::DeleteService`, `ttdrecord!ProcessLaunchMonitorUserClient::UninstallDriver`, `ttdrecord!TTD::UninstallMonitorService`, `ttdrecord!`TTD::InstallAndStartMonitorService'::`1'::catch$126`
+- **Callers (5 across corpus):** `difxapi!pDeleteService`, `msi!CMsiOpExecute::DeleteService`, `ttdrecord!ProcessLaunchMonitorUserClient::UninstallDriver`, `ttdrecord!TTD::UninstallMonitorService`, `` ttdrecord!`TTD::InstallAndStartMonitorService'::`1'::catch$126 ``
 - **Signature:** `std::int32_t CBNT_WINAPI DeleteService(SC_HANDLE hService)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -6258,7 +6258,7 @@ Marks the specified service for deletion from the service control manager databa
 | 0 | `hService` | `SC_HANDLE` | `in` | `8/4B` | A handle to the service. This handle is returned by the OpenService or CreateService function, and it must have the DELETE access right. For more information, see Service Security and Access Rights . |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeDeleteService(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6329,7 +6329,7 @@ Copies the EFS metadata from one file or directory to another. In `advapi32.dll`
 | 4 | `securityAttributes` | `const SECURITY_ATTRIBUTES*` | `in, opt` | `8/4B` | A pointer to a SECURITY_ATTRIBUTES structure that specifies the security attributes of the destination file or directory, if it does not already exist. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS . If the function fails, the return value is a system error code. For a complete list of error codes, see System Error Codes or the header file WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeDuplicateEncryptionInfoFile(L"", L"", 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6354,7 +6354,7 @@ The DuplicateToken function creates a new access token that duplicates one alrea
 | 2 | `duplicateTokenHandle` | `HANDLE*` | `out` | `8/4B` | A pointer to a variable that receives a handle to the duplicate token. This handle has TOKEN_IMPERSONATE and TOKEN_QUERY access to the new token. When you have finished using the new token, call the CloseHandle function to close the token handle. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOACCESS`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_INFO_CLASS`, `STATUS_ACCESS_VIOLATION`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOACCESS`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_INFO_CLASS`, `STATUS_ACCESS_VIOLATION`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`
 ```cpp
 HANDLE duplicateTokenHandleVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeDuplicateToken(nullptr, 0U, &duplicateTokenHandleVal);
@@ -6383,7 +6383,7 @@ The DuplicateTokenEx function creates a new access token that duplicates an exis
 | 5 | `phNewToken` | `HANDLE*` | `out` | `8/4B` | A pointer to a HANDLE variable that receives the new token. When you have finished using the new token, call the CloseHandle function to close the token handle. |
 
 - **Returns:** If the function succeeds, the function returns a nonzero value. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOACCESS`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_INFO_CLASS`, `STATUS_ACCESS_VIOLATION`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOACCESS`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_INFO_CLASS`, `STATUS_ACCESS_VIOLATION`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`
 ```cpp
 HANDLE phNewTokenVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeDuplicateTokenEx(nullptr, 0U, nullptr, 0U, 0U, &phNewTokenVal);
@@ -6411,7 +6411,7 @@ A trace session controller calls EnableTrace to configure how an ETW event provi
 | 4 | `traceId` | `std::uint64_t` | `in` | `8/8B` | Handle of the event tracing session for which you are configuring the provider. The StartTrace function returns this handle when a new trace is started. |
 
 - **Returns:** If the function is successful, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_FUNCTION`, `ERROR_WMI_GUID_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_ACCESS_DENIED`, `ERROR_TIMEOUT`, `ERROR_BAD_LENGTH`, `ERROR_NOT_SUPPORTED`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_FUNCTION`, `ERROR_WMI_GUID_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_ACCESS_DENIED`, `ERROR_TIMEOUT`, `ERROR_BAD_LENGTH`, `ERROR_NOT_SUPPORTED`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeEnableTrace(0U, 0U, 0U, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -6442,7 +6442,7 @@ A trace session controller calls EnableTraceEx to configure how an ETW event pro
 | 8 | `enableFilterDesc` | `void*` | `in, opt` | `8/4B` | An EVENT_FILTER_DESCRIPTOR structure that points to the filter data. The provider uses this to filter data to prevent events that do not match the filter criteria from being written to the session. |
 
 - **Returns:** If the function is successful, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_FUNCTION`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_ACCESS_DENIED`, `ERROR_TIMEOUT`, `ERROR_BAD_LENGTH`, `ERROR_NOT_SUPPORTED`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_FUNCTION`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_ACCESS_DENIED`, `ERROR_TIMEOUT`, `ERROR_BAD_LENGTH`, `ERROR_NOT_SUPPORTED`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeEnableTraceEx(nullptr, nullptr, 0ULL, 0U, 0U, 0ULL, 0ULL, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6472,7 +6472,7 @@ A trace session controller calls EnableTraceEx2 to configure how an ETW event pr
 | 7 | `enableParameters` | `void*` | `in, opt` | `8/4B` | The trace parameters used to enable the provider. For details, see ENABLE_TRACE_PARAMETERS. |
 
 - **Returns:** If the function is successful, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_TIMEOUT`, `ERROR_INVALID_FUNCTION`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_NOT_SUPPORTED`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_TIMEOUT`, `ERROR_INVALID_FUNCTION`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_NOT_SUPPORTED`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeEnableTraceEx2(0ULL, nullptr, 0U, 0U, 0ULL, 0ULL, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6531,13 +6531,13 @@ Routine `EncryptedFileKeyInfo` in the Win32 security, registry, and services lib
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LoadAndInitFeClient`, `kernel32!GetLastError`
 - **Callers (1 across corpus):** `shell32!SHELL32_EncryptedFileKeyInfo`
-- **Signature:** `std::uint32_t CBNT_WINAPI EncryptedFileKeyInfo(std::uintptr_t contextValue, std::uint32_t flags, std::uintptr_t contextValue2)`
+- **Signature:** `std::uint32_t CBNT_WINAPI EncryptedFileKeyInfo(std::uintptr_t securitySubject, std::uint32_t flags, std::uintptr_t securityControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security descriptor, token, or audit routine `EncryptedFileKeyInfo`. |
+| 0 | `securitySubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security descriptor, token, or audit argument consumed by `EncryptedFileKeyInfo` when dispatching through `LoadAndInitFeClient`. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for security descriptor, token, or audit routine `EncryptedFileKeyInfo`. |
+| 2 | `securityControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security descriptor, token, or audit argument consumed by `EncryptedFileKeyInfo` when dispatching through `LoadAndInitFeClient`. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
@@ -6618,7 +6618,7 @@ Retrieves the name and status of each service that depends on the specified serv
 | 5 | `servicesReturned` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of service entries returned. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
 std::uint32_t servicesReturnedVal{};
@@ -6643,7 +6643,7 @@ Enumerates DYNAMIC_TIME_ZONE_INFORMATION entries stored in the registry. This in
 | 1 | `timeZoneInformation` | `void*` | `out` | `8/4B` | Specifies settings for a time zone and dynamic daylight saving time. |
 
 - **Returns:** This function returns DWORD. Possible return values include: | Value | Description | |-------------------------|---------------------------------------------------| | ERROR_SUCCESS | The operation succeeded.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NO_MORE_ITEMS`, `ERROR_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_NO_MORE_ITEMS`, `ERROR_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeEnumDynamicTimeZoneInformation(0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6772,7 +6772,7 @@ Enumerates services in the specified service control manager database. The name 
 | 9 | `pszGroupName` | `const wchar_t*` | `in, opt` | `8/4B` | The load-order group name. If this parameter is a string, the only services enumerated are those that belong to the group that has the name specified by the string. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The following errors may be returned.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_LEVEL`, `ERROR_SHUTDOWN_IN_PROGRESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_LEVEL`, `ERROR_SHUTDOWN_IN_PROGRESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
 std::uint32_t servicesReturnedVal{};
@@ -6822,7 +6822,7 @@ The EnumerateTraceGuids function retrieves information about event trace provide
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!NtTraceControl`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlFreeHeap`, `ntdll!RtlSetLastWin32Error`, `kernel32!GetLastError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Callers (4 across corpus):** `libsmartscreenn!`anonymous namespace'::isGuidRegistered`, `smartscreen!sub_1800BF53C`, `threatassessment!sub_180101DAC`, `windiag!`anonymous namespace'::etw_query_provider`
+- **Callers (4 across corpus):** `` libsmartscreenn!`anonymous namespace'::isGuidRegistered ``, `smartscreen!sub_1800BF53C`, `threatassessment!sub_180101DAC`, `` windiag!`anonymous namespace'::etw_query_provider ``
 - **Signature:** `std::uint32_t CBNT_WINAPI EnumerateTraceGuids(void* guidPropertiesArray, std::uint32_t propertyArrayCount, std::uint32_t* guidCount)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -6832,7 +6832,7 @@ The EnumerateTraceGuids function retrieves information about event trace provide
 | 2 | `guidCount` | `std::uint32_t*` | `out` | `8/4B` | Receives the actual number of event tracing providers registered on the computer. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_OUTOFMEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INVALID_USER_BUFFER`, `ERROR_INVALID_FUNCTION`, `ERROR_IO_PENDING`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_OUTOFMEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INVALID_USER_BUFFER`, `ERROR_INVALID_FUNCTION`, `ERROR_IO_PENDING`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`
 ```cpp
 std::uint32_t guidCountVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeEnumerateTraceGuids(nullptr, 0U, &guidCountVal);
@@ -6860,7 +6860,7 @@ Retrieves information about event trace providers that are currently running on 
 | 5 | `returnLength` | `std::uint32_t*` | `out` | `8/4B` | Actual size of the data in _OutBuffer_, in bytes. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_USER_BUFFER`, `ERROR_INVALID_FUNCTION`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_USER_BUFFER`, `ERROR_INVALID_FUNCTION`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`
 ```cpp
 std::uint32_t returnLengthVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeEnumerateTraceGuidsEx(0U, nullptr, 0U, nullptr, 0U, &returnLengthVal);
@@ -6886,7 +6886,7 @@ The EqualDomainSid function determines whether two SIDs are from the same domain
 | 2 | `pfEqual` | `std::int32_t*` | `out` | `8/4B` | A pointer to a BOOL that EqualDomainSid sets to TRUE if the domains of the two SIDs are equal or FALSE if they are not equal. This value cannot be NULL . |
 
 - **Returns:** If both SIDs are account domain SIDs and/or BUILTIN SIDs, the return value is nonzero.
-- **Possible Error / Status Codes:** `ERROR_NON_DOMAIN_SID`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_NON_DOMAIN_SID`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::int32_t pfEqualVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeEqualDomainSid(nullptr, nullptr, &pfEqualVal);
@@ -6911,7 +6911,7 @@ The EqualPrefixSid function tests two security-identifier (SID) prefix values fo
 | 1 | `pSid2` | `void*` | `in` | `8/4B` | A pointer to the second SID structure to compare. This structure is assumed to be valid. |
 
 - **Returns:** If the SID prefixes are equal, the return value is nonzero. If the SID prefixes are not equal, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeEqualPrefixSid(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6935,7 +6935,7 @@ The EqualSid function tests two security identifier (SID) values for equality. T
 | 1 | `pSid2` | `void*` | `in` | `8/4B` | A pointer to the second SID structure to compare. This structure is assumed to be valid. |
 
 - **Returns:** If the SID structures are equal, the return value is nonzero. If the SID structures are not equal, the return value is zero. To get extended error information, call GetLastError . If either SID structure is not valid, the return value is undefined.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeEqualSid(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6961,7 +6961,7 @@ Adds or modifies the permissions of the specified provider or session.
 | 4 | `allowOrDeny` | `std::uint8_t` | `in` | `1/1B` | If TRUE , grant the user permissions to the session or provider; otherwise, deny permissions. This value is ignored if the value of Operation is EventSecuritySetSACL or EventSecurityAddSACL. |
 
 - **Returns:** Returns ERROR_SUCCESS if successful.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeEventAccessControl(nullptr, 0U, nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -6985,7 +6985,7 @@ Retrieves the permissions for the specified controller or provider. In `advapi32
 | 2 | `bufferSize` | `std::uint32_t*` | `inout` | `8/4B` | Size of the security descriptor buffer, in bytes. If the function succeeds, this parameter receives the size of the buffer used. |
 
 - **Returns:** Returns ERROR_SUCCESS if successful. The function returns the following return code if an error occurs:
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_ARITHMETIC_OVERFLOW`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_ARITHMETIC_OVERFLOW`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 std::uint32_t bufferSizeVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeEventAccessQuery(nullptr, nullptr, &bufferSizeVal);
@@ -7008,7 +7008,7 @@ Removes the permissions defined in the registry for the specified provider or se
 | 0 | `guid` | `GUID*` | `in` | `8/4B` | GUID that uniquely identifies the provider or session whose permissions you want to remove from the registry. |
 
 - **Returns:** Returns ERROR_SUCCESS if successful.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeEventAccessRemove(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7031,7 +7031,7 @@ Creates, queries, and sets activity identifiers for use in ETW events. (Forwarde
 | 1 | `guid` | `GUID*` | `inout` | `8/4B` | A pointer to a buffer that contains a 128-bit activity ID. This buffer may be read-from and/or written-to, depending on the value of the _ControlCode_ parameter. |
 
 - **Returns:** Returns ERROR_SUCCESS if successful.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeEventActivityIdControl(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7045,11 +7045,11 @@ Determines whether an event provider should generate a particular event based on
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!EtwEventEnabled`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!EtwEventEnabled`
-- **Signature:** `std::uint8_t CBNT_WINAPI EventEnabled(std::uint64_t unsignedlonglong, const void* eventDescriptor)`
+- **Signature:** `std::uint8_t CBNT_WINAPI EventEnabled(std::uint64_t RegHandle, const void* eventDescriptor)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unsignedlonglong` | `std::uint64_t` | `in` | `8/8B` | Registration handle of the provider. The handle comes from EventRegister. If _RegHandle_ is NULL, EventEnabled will return FALSE. |
+| 0 | `RegHandle` | `std::uint64_t` | `in` | `8/8B` | `std::uint64_t` argument (`RegHandle`) recovered from Windows SDK declaration for ETW/event tracing session routine `EventEnabled`. |
 | 1 | `eventDescriptor` | `const void*` | `in` | `8/4B` | EVENT_DESCRIPTOR that provides information that will be used to determine whether the event is enabled. This includes the event's Level (severity) and Keyword (categories). |
 
 - **Returns:** Returns FALSE if the provider should skip generating the event, i.e. returns FALSE if ETW can quickly determine that no event collection session would record an event from the given provider with the specified descriptor.
@@ -7101,7 +7101,7 @@ Registers an ETW event provider, creating a handle that can be used to write ETW
 | 3 | `outputPointer` | `void*` | `out` | `8/4B` | Receives the event provider registration handle. The handle is used in subsequent calls to provider APIs such as EventWrite, EventProviderEnabled, and EventRegister. |
 
 - **Returns:** Returns ERROR_SUCCESS if successful. The error code returned by EventRegister is primarily intended for use in debugging and diagnostic scenarios.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeEventRegister(nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7125,8 +7125,8 @@ Configures an ETW event provider. (Forwarded directly from `advapi32!EventSetInf
 | 2 | `eventInformation` | `void*` | `in` | `8/4B` | Pointer to a buffer that contains data to be used when configuring the event provider. The format of the data in this buffer depends on the value specified in the _InformationClass_ parameter. This value may be NULL if _InformationLength_ is zero. |
 | 3 | `informationLength` | `std::uint32_t` | `in` | `4/4B` | The size (in bytes) of the data in the _EventInformation_ buffer. |
 
-- **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the following error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+- **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeEventSetInformation(0ULL, 0U, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -7148,7 +7148,7 @@ Unregisters an ETW event provider. All event providers registered by a component
 | 0 | `regHandle` | `std::uint64_t` | `in` | `8/8B` | Event provider registration handle returned by EventRegister. |
 
 - **Returns:** Returns ERROR_SUCCESS if successful.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeEventUnregister(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -7173,7 +7173,7 @@ Writes an ETW event that uses the current thread's activity ID. (Forwarded direc
 | 3 | `userData` | `void*` | `in, opt` | `8/4B` | An array of _UserDataCount_ EVENT_DATA_DESCRIPTOR structures that describe the data to be included in the event. |
 
 - **Returns:** Returns ERROR_SUCCESS if successful or an error code. Possible error codes include the following: ERROR_INVALID_PARAMETER: One or more of the parameters is not valid.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_LOG_FILE_FULL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_LOG_FILE_FULL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeEventWrite(0ULL, nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7198,7 +7198,7 @@ Export `EventWriteEndScenario` in `advapi32.dll` implements event write end scen
 | 3 | `userData` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing user data storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeEventWriteEndScenario(0ULL, nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7227,7 +7227,7 @@ Writes an ETW event with an activity ID, an optional related activity ID, sessio
 | 7 | `userData` | `void*` | `in, opt` | `8/4B` | An array of _UserDataCount_ EVENT_DATA_DESCRIPTOR structures that describe the data to be included in the event. |
 
 - **Returns:** Returns ERROR_SUCCESS if successful or an error code. Possible error codes include the following: ERROR_INVALID_PARAMETER: One or more of the parameters is not valid.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_LOG_FILE_FULL`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_LOG_FILE_FULL`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeEventWriteEx(0ULL, nullptr, 0ULL, 0U, nullptr, nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7252,7 +7252,7 @@ Export `EventWriteStartScenario` in `advapi32.dll` implements event write start 
 | 3 | `userData` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing user data storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeEventWriteStartScenario(0ULL, nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7277,7 +7277,7 @@ Writes an ETW event that contains a string as its data. This function should not
 | 3 | `string` | `const wchar_t*` | `in` | `8/4B` | NUL-terminated string to write as the event data. |
 
 - **Returns:** Returns ERROR_SUCCESS if successful or an error code. Possible error codes include the following: ERROR_INVALID_PARAMETER: One or more of the parameters is not valid.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_LOG_FILE_FULL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_LOG_FILE_FULL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeEventWriteString(0ULL, 0U, 0ULL, L"");
 if (res.has_value()) { /* consume *res */ }
@@ -7304,7 +7304,7 @@ Writes an ETW event with an activity ID and an optional related activity ID. (Fo
 | 5 | `userData` | `void*` | `in, opt` | `8/4B` | An array of _UserDataCount_ EVENT_DATA_DESCRIPTOR structures that describe the data to be included in the event. |
 
 - **Returns:** Returns ERROR_SUCCESS if successful or an error code. Possible error codes include the following: ERROR_INVALID_PARAMETER: One or more of the parameters is not valid.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_LOG_FILE_FULL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_LOG_FILE_FULL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeEventWriteTransfer(0ULL, nullptr, nullptr, nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7375,7 +7375,7 @@ The FindFirstFreeAce function retrieves a pointer to the first free byte in an a
 | 1 | `pAce` | `void**` | `out` | `8/4B` | The address of a pointer to the first free position in the ACL created when the function returns. If the ACL is not valid, this parameter is NULL . If the ACL is full, this parameter points to the byte immediately following the ACL. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_ACL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_ACL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 void* pAceOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeFindFirstFreeAce(nullptr, &pAceOut);
@@ -7422,7 +7422,7 @@ The FlushTrace function causes an event tracing session to immediately deliver b
 | 2 | `properties` | `void*` | `inout` | `8/4B` | Pointer to an initialized EVENT_TRACE_PROPERTIES structure. If you are using a newly initialized structure, you only need to set the Wnode.BufferSize, Wnode.Guid, LoggerNameOffset, and LogFileNameOffset members of the structure. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_PATHNAME`, `ERROR_MORE_DATA`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `ERROR_ACTIVE_CONNECTIONS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_PATHNAME`, `ERROR_MORE_DATA`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `ERROR_ACTIVE_CONNECTIONS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeFlushTraceA(0ULL, "", nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7447,7 +7447,7 @@ The FlushTrace function causes an event tracing session to immediately deliver b
 | 2 | `properties` | `void*` | `inout` | `8/4B` | Pointer to an initialized EVENT_TRACE_PROPERTIES structure. If you are using a newly initialized structure, you only need to set the Wnode.BufferSize, Wnode.Guid, LoggerNameOffset, and LogFileNameOffset members of the structure. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_PATHNAME`, `ERROR_MORE_DATA`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `ERROR_ACTIVE_CONNECTIONS`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_PATHNAME`, `ERROR_MORE_DATA`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `ERROR_ACTIVE_CONNECTIONS`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeFlushTraceW(0ULL, L"", nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7461,7 +7461,7 @@ Routine `FreeEncryptedFileKeyInfo` in the Win32 security, registry, and services
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `shell32!SHELL32_FreeEncryptedFileKeyInfo`
-- **Signature:** `void CBNT_WINAPI FreeEncryptedFileKeyInfo(std::uintptr_t contextValue)`
+- **Signature:** `void CBNT_WINAPI FreeEncryptedFileKeyInfo(std::uintptr_t secTarget)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7531,7 +7531,7 @@ The FreeInheritedFromArray function frees memory allocated by the GetInheritance
 | 2 | `pfnArray` | `void*` | `in, opt` | `8/4B` | Unused. Set to NULL . |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeFreeInheritedFromArray(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7569,7 +7569,7 @@ Routine `GetAccessPermissionsForObjectA` in the Win32 security, registry, and se
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `advapi32!ConvertStringAToStringW`, `advapi32!GetAccessPermissionsForObjectW`, `kernelbase!LocalAlloc`, `advapi32!ResizeTempBuffer`, `msvcrt!wcscpy_s`, `ntdll!RtlUnicodeToMultiByteN`, `ntdll!RtlNtStatusToDosErrorNoTeb`, `kernel32!LocalFreeStub`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetAccessPermissionsForObjectA(char* multiByteString, std::uint32_t flags, char* buffer, char* buffer2, std::uint32_t* outValue, std::uint64_t* outQword, std::uintptr_t contextValue, std::uint64_t* outQword2, std::uintptr_t contextValue2)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetAccessPermissionsForObjectA(char* multiByteString, std::uint32_t flags, char* buffer, char* buffer2, std::uint32_t* secValueOut, std::uint64_t* outQword, std::uintptr_t secTag, std::uint64_t* outQword2, std::uintptr_t secSubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7606,7 +7606,7 @@ Routine `GetAccessPermissionsForObjectW` in the Win32 security, registry, and se
 - **Direct Callees:** `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForPath`, `ntdll!RtlNtStatusToDosError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `advapi32!GetAccessPermissionsForObjectA`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetAccessPermissionsForObjectW(char* hMem, std::uint32_t flags, std::uintptr_t contextValue, const wchar_t* str1, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5, std::uintptr_t contextValue6)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetAccessPermissionsForObjectW(char* hMem, std::uint32_t flags, std::uintptr_t secControl, const wchar_t* str1, std::uintptr_t secContext, std::uintptr_t secAuxData, std::uintptr_t secTag, std::uintptr_t secExtra, std::uintptr_t secSubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7621,7 +7621,7 @@ Routine `GetAccessPermissionsForObjectW` in the Win32 security, registry, and se
 | 8 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `GetAccessPermissionsForObjectW` when dispatching through `AccProvpInitProviders`. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 char hMemBuf[64]{};
 const auto res = CbNt::Layers::AdvApi32::InvokeGetAccessPermissionsForObjectW(hMemBuf, 0U, 0ULL, L"", 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
@@ -7646,7 +7646,7 @@ The GetAce function obtains a pointer to an access control entry (ACE) in an acc
 | 2 | `pAce` | `void**` | `out` | `8/4B` | A pointer to a pointer that the function sets to the address of the ACE. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`
 ```cpp
 void* pAceOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeGetAce(nullptr, 0U, &pAceOut);
@@ -7696,7 +7696,7 @@ The GetAuditedPermissionsFromAcl function retrieves the audited access rights fo
 | 3 | `pFailedAuditRights` | `std::uint32_t*` | `out` | `8/4B` | A pointer to an ACCESS_MASK structure that receives the failed audit mask for rights audited for the trustee specified by the pTrustee parameter. The system generates an audit record when the trustee fails in an attempt to use any of these rights. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 std::uint32_t pSuccessfulAuditedRightsVal{};
 std::uint32_t pFailedAuditRightsVal{};
@@ -7723,7 +7723,7 @@ The GetAuditedPermissionsFromAcl function retrieves the audited access rights fo
 | 3 | `pFailedAuditRights` | `std::uint32_t*` | `out` | `8/4B` | A pointer to an ACCESS_MASK structure that receives the failed audit mask for rights audited for the trustee specified by the pTrustee parameter. The system generates an audit record when the trustee fails in an attempt to use any of these rights. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 std::uint32_t pSuccessfulAuditedRightsVal{};
 std::uint32_t pFailedAuditRightsVal{};
@@ -7747,7 +7747,7 @@ Retrieves information about the current hardware profile for the local computer.
 | 0 | `hwProfileInfo` | `void*` | `out` | `8/4B` | A pointer to an HW_PROFILE_INFO structure that receives information about the current hardware profile. |
 
 - **Returns:** If the function succeeds, the return value is a nonzero value. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `S_OK`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetCurrentHwProfileA(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7770,7 +7770,7 @@ Retrieves information about the current hardware profile for the local computer.
 | 0 | `hwProfileInfo` | `void*` | `out` | `8/4B` | A pointer to an HW_PROFILE_INFO structure that receives information about the current hardware profile. |
 
 - **Returns:** If the function succeeds, the return value is a nonzero value. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `S_OK`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetCurrentHwProfileW(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7794,7 +7794,7 @@ Gets a range, expressed in years, for which a DYNAMIC_TIME_ZONE_INFORMATION has 
 | 2 | `lastYear` | `std::uint32_t*` | `out` | `8/4B` | The year that marks the end of the range to pass to GetTimeZoneInformationForYear . |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t firstYearVal{};
 std::uint32_t lastYearVal{};
@@ -7819,7 +7819,7 @@ if (res.has_value()) { /* consume *res */ }
 | 2 | `pAccessRights` | `std::uint32_t*` | `out` | `8/4B` | A pointer to an ACCESS_MASK variable that receives the effective access rights of the trustee. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_ACL`, `S_OK`, `ERROR_NONE_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_ACL`, `ERROR_NONE_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`
 ```cpp
 std::uint32_t pAccessRightsVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeGetEffectiveRightsFromAclA(nullptr, nullptr, &pAccessRightsVal);
@@ -7844,7 +7844,7 @@ if (res.has_value()) { /* consume *res */ }
 | 2 | `pAccessRights` | `std::uint32_t*` | `out` | `8/4B` | A pointer to an ACCESS_MASK variable that receives the effective access rights of the trustee. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_ACL`, `S_OK`, `ERROR_NONE_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_ACL`, `ERROR_NONE_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`
 ```cpp
 std::uint32_t pAccessRightsVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeGetEffectiveRightsFromAclW(nullptr, nullptr, &pAccessRightsVal);
@@ -7918,7 +7918,7 @@ The GetExplicitEntriesFromAcl function retrieves an array of structures that des
 | 2 | `pListOfExplicitEntries` | `void*` | `out` | `8/4B` | A pointer to a variable that receives a pointer to an array of EXPLICIT_ACCESS structures that describe the ACEs in the ACL. If the function succeeds, you must call the LocalFree function to free the returned buffer. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 std::uint32_t pcCountOfExplicitEntriesVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeGetExplicitEntriesFromAclA(nullptr, &pcCountOfExplicitEntriesVal, nullptr);
@@ -7943,7 +7943,7 @@ The GetExplicitEntriesFromAcl function retrieves an array of structures that des
 | 2 | `pListOfExplicitEntries` | `void*` | `out` | `8/4B` | A pointer to a variable that receives a pointer to an array of EXPLICIT_ACCESS structures that describe the ACEs in the ACL. If the function succeeds, you must call the LocalFree function to free the returned buffer. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 std::uint32_t pcCountOfExplicitEntriesVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeGetExplicitEntriesFromAclW(nullptr, &pcCountOfExplicitEntriesVal, nullptr);
@@ -7999,7 +7999,7 @@ Routine `GetFileSecurityW` in the Win32 security, registry, and services library
 | 4 | `lengthNeeded` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing length needed storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_NAME`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_CANT_ACCESS_FILE`, `ERROR_FILE_NOT_FOUND`, `ERROR_CANT_RESOLVE_FILENAME`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_IO_REPARSE_TAG_NOT_HANDLED`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_REPARSE_POINT_NOT_RESOLVED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_NAME`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_CANT_ACCESS_FILE`, `ERROR_FILE_NOT_FOUND`, `ERROR_CANT_RESOLVE_FILENAME`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_IO_REPARSE_TAG_NOT_HANDLED`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_REPARSE_POINT_NOT_RESOLVED`
 ```cpp
 std::uint32_t lengthNeededVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeGetFileSecurityW(L"", 0U, nullptr, 0U, &lengthNeededVal);
@@ -8087,7 +8087,7 @@ This version of this function is not supported. The wide character version of th
 | 9 | `pInheritArray` | `void*` | `out` | `8/4B` | A pointer to an array of INHERITED_FROM structures that the GetInheritanceSource function fills with the inheritance information. The caller must allocate enough memory for an entry for each ACE in the ACL. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 char pObjectNameBuf[64]{};
 void* pObjectClassGuidsOut = nullptr;
@@ -8120,7 +8120,7 @@ The GetInheritanceSource function returns information about the source of inheri
 | 9 | `pInheritArray` | `void*` | `out` | `8/4B` | A pointer to an array of INHERITED_FROM structures that the GetInheritanceSource function fills with the inheritance information. The caller must allocate enough memory for an entry for each ACE in the ACL. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 wchar_t pObjectNameBuf[64]{};
 void* pObjectClassGuidsOut = nullptr;
@@ -8149,7 +8149,7 @@ The GetKernelObjectSecurity function retrieves a copy of the security descriptor
 | 4 | `lengthNeeded` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of bytes required for the buffer pointed to by the pSecurityDescriptor parameter. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_NOACCESS`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_UNKNOWN_REVISION`, `ERROR_NO_SECURITY_ON_OBJECT`, `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_SUCCESS`, `STATUS_ACCESS_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNKNOWN_REVISION`, `STATUS_NO_SECURITY_ON_OBJECT`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `ERROR_NOACCESS`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_UNKNOWN_REVISION`, `ERROR_NO_SECURITY_ON_OBJECT`, `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_ACCESS_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNKNOWN_REVISION`, `STATUS_NO_SECURITY_ON_OBJECT`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 std::uint32_t lengthNeededVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeGetKernelObjectSecurity(nullptr, 0U, nullptr, 0U, &lengthNeededVal);
@@ -8173,7 +8173,7 @@ The GetLengthSid function returns the length, in bytes, of a valid security iden
 | 0 | `pSid` | `void*` | `in` | `8/4B` | A pointer to the SID structure whose length is returned. The structure is assumed to be valid. |
 
 - **Returns:** If the SID structure is valid, the return value is the length, in bytes, of the SID structure. If the SID structure is not valid, the return value is undefined. Before calling GetLengthSid , pass the SID to the IsValidSid function to verify that the SID is valid.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetLengthSid(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8197,7 +8197,7 @@ Routine `GetLocalManagedApplicationData` in the Win32 security, registry, and se
 | 2 | `supportUrl` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving support url on output. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     wchar_t productCodeBuf[64]{};
 if (auto res = CbNt::Layers::AdvApi32::InvokeGetLocalManagedApplicationData(productCodeBuf, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
@@ -8221,7 +8221,7 @@ The GetLocalManagedApplications function can be run on the target computer to ge
 | 2 | `prgLocalApps` | `void*` | `out` | `8/4B` | The address of an array that contains the list of managed applications. You must call LocalFree to free this array when its contents are no longer required. This parameter cannot be null. The list is returned as a LOCALMANAGEDAPPLICATION structure. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS . Otherwise, the function returns one of the system error codes. For a complete list of error codes, see System Error Codes or the header file WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`
 ```cpp
 std::uint32_t pdwAppsVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeGetLocalManagedApplications(0, &pdwAppsVal, nullptr);
@@ -8244,7 +8244,7 @@ The GetManagedApplicationCategories function gets a list of application categori
 | 1 | `pAppCategory` | `void*` | `out` | `8/4B` | A APPCATEGORYINFOLIST structure that contains a list of application categories. This structure must be freed by calling LocalFree when the list is no longer required. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS . Otherwise, the function returns one of the system error codes. For a complete list of error codes, see System Error Codes or the header file WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetManagedApplicationCategories(0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8269,7 +8269,7 @@ The GetManagedApplications function gets a list of applications that are display
 | 4 | `prgManagedApps` | `void*` | `out` | `8/4B` | This parameter is a pointer to an array of MANAGEDAPPLICATION structures. This array contains the list of applications listed in the Add pane of Add/Remove Programs (ARP). You must call LocalFree to free the array when they array is no longer required. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS . Otherwise, the function returns one of the system error codes. For a complete list of error codes, see System Error Codes or the header file WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 std::uint32_t pdwAppsVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeGetManagedApplications(nullptr, 0U, 0U, &pdwAppsVal, nullptr);
@@ -8379,7 +8379,7 @@ The GetNamedSecurityInfo function retrieves a copy of the security descriptor fo
 | 7 | `ppSecurityDescriptor` | `void**` | `out, opt` | `8/4B` | A pointer to a variable that receives a pointer to the security descriptor of the object. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 void* ppSecurityDescriptorOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeGetNamedSecurityInfoA("", 0U, 0U, nullptr, nullptr, nullptr, nullptr, &ppSecurityDescriptorOut);
@@ -8410,7 +8410,7 @@ Routine `GetNamedSecurityInfoExA` in the Win32 security, registry, and services 
 | 8 | `outBuffer2` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned out buffer2. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
 ```cpp
 char multiByteStringBuf[64]{};
 char bufferBuf[64]{};
@@ -8431,7 +8431,7 @@ Routine `GetNamedSecurityInfoExW` in the Win32 security, registry, and services 
 - **Direct Callees:** `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForPath`, `ntdll!RtlNtStatusToDosError`, `kernelbase!LocalAlloc`, `msvcrt!wcsncpy_s`, `kernel32!LocalFreeStub`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `advapi32!GetNamedSecurityInfoExA`
-- **Signature:** `std::int32_t CBNT_WINAPI GetNamedSecurityInfoExW(char* multiByteString, std::uint32_t flags, char ch, const wchar_t* str1, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, wchar_t** outWideBuffer, wchar_t** outWideBuffer2)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetNamedSecurityInfoExW(char* multiByteString, std::uint32_t flags, char ch, const wchar_t* str1, std::uintptr_t secContext, std::uintptr_t secAuxData, std::uintptr_t secTag, wchar_t** outWideBuffer, wchar_t** outWideBuffer2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8446,7 +8446,7 @@ Routine `GetNamedSecurityInfoExW` in the Win32 security, registry, and services 
 | 8 | `outWideBuffer2` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned out wide buffer2. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
 ```cpp
 char multiByteStringBuf[64]{};
 wchar_t* outWideBufferOut = nullptr;
@@ -8478,7 +8478,7 @@ The GetNamedSecurityInfo function retrieves a copy of the security descriptor fo
 | 7 | `ppSecurityDescriptor` | `void**` | `out, opt` | `8/4B` | A pointer to a variable that receives a pointer to the security descriptor of the object. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 void* ppSecurityDescriptorOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeGetNamedSecurityInfoW(L"", 0U, 0U, nullptr, nullptr, nullptr, nullptr, &ppSecurityDescriptorOut);
@@ -8544,7 +8544,7 @@ Routine `GetOverlappedAccessResults` in the Win32 security, registry, and servic
 - **Direct Callees:** `advapi32!AccProvpInitProviders`, `kernel32!WaitForSingleObject`, `kernel32!GetLastError`, `ntdll!RtlNtStatusToDosError`, `kernel32!CloseHandle`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (4 across corpus):** `advapi32!SetNamedSecurityInfoExA`, `advapi32!SetNamedSecurityInfoExW`, `advapi32!SetSecurityInfoExA`, `advapi32!SetSecurityInfoExW`
-- **Signature:** `std::int32_t CBNT_WINAPI GetOverlappedAccessResults(void** multiByteString, std::int32_t value, std::uint32_t* outValue, std::uint32_t* outValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetOverlappedAccessResults(void** multiByteString, std::int32_t value, std::uint32_t* secValueOut, std::uint32_t* secValueOutPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8554,7 +8554,7 @@ Routine `GetOverlappedAccessResults` in the Win32 security, registry, and servic
 | 3 | `secValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetOverlappedAccessResults` with security and registry output data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `WAIT_ABANDONED`, `WAIT_OBJECT_0`, `WAIT_TIMEOUT`, `WAIT_FAILED`, `WAIT_IO_COMPLETION`, `ERROR_ALERTED`, `ERROR_SXS_CORRUPT_ACTIVATION_STACK`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_HANDLE`, `STATUS_ALERTED`, `STATUS_SXS_CORRUPT_ACTIVATION_STACK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `WAIT_ABANDONED`, `WAIT_OBJECT_0`, `WAIT_TIMEOUT`, `WAIT_FAILED`, `WAIT_IO_COMPLETION`, `ERROR_ALERTED`, `ERROR_SXS_CORRUPT_ACTIVATION_STACK`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_HANDLE`, `STATUS_ALERTED`, `STATUS_SXS_CORRUPT_ACTIVATION_STACK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 void* multiByteStringOut = nullptr;
 std::uint32_t outValueVal{};
@@ -8633,7 +8633,7 @@ The GetSecurityDescriptorDacl function retrieves a pointer to the discretionary 
 | 3 | `daclDefaulted` | `std::int32_t*` | `out` | `8/4B` | A pointer to a flag set to the value of the SE_DACL_DEFAULTED flag in the SECURITY_DESCRIPTOR_CONTROL structure if a DACL exists for the security descriptor. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_UNKNOWN_REVISION`, `STATUS_UNKNOWN_REVISION`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_UNKNOWN_REVISION`, `STATUS_UNKNOWN_REVISION`
 ```cpp
 std::int32_t daclPresentVal{};
 std::int32_t daclDefaultedVal{};
@@ -8659,7 +8659,7 @@ The GetSecurityDescriptorGroup function retrieves the primary group information 
 | 2 | `groupDefaulted` | `std::int32_t*` | `out` | `8/4B` | A pointer to a flag that is set to the value of the SE_GROUP_DEFAULTED flag in the SECURITY_DESCRIPTOR_CONTROL structure when the function returns. If the value stored in the variable pointed to by the pGroup parameter is NULL , no value is set. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_UNKNOWN_REVISION`, `STATUS_UNKNOWN_REVISION`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_UNKNOWN_REVISION`, `STATUS_UNKNOWN_REVISION`
 ```cpp
 std::int32_t groupDefaultedVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeGetSecurityDescriptorGroup(nullptr, nullptr, &groupDefaultedVal);
@@ -8706,7 +8706,7 @@ The GetSecurityDescriptorOwner function retrieves the owner information from a s
 | 2 | `ownerDefaulted` | `std::int32_t*` | `out` | `8/4B` | A pointer to a flag that is set to the value of the SE_OWNER_DEFAULTED flag in the SECURITY_DESCRIPTOR_CONTROL structure when the function returns. If the value stored in the variable pointed to by the pOwner parameter is NULL , no value is set. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_UNKNOWN_REVISION`, `STATUS_UNKNOWN_REVISION`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_UNKNOWN_REVISION`, `STATUS_UNKNOWN_REVISION`
 ```cpp
 std::int32_t ownerDefaultedVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeGetSecurityDescriptorOwner(nullptr, nullptr, &ownerDefaultedVal);
@@ -8729,7 +8729,7 @@ The GetSecurityDescriptorRMControl function retrieves the resource manager contr
 | 1 | `RMControl` | `std::uint8_t*` | `out` | `8/4B` | A pointer to a buffer that receives the resource manager control bits. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the following value is returned.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_DATA`
+- **Possible Error / Status Codes:** `ERROR_INVALID_DATA`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetSecurityDescriptorRMControl(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8754,7 +8754,7 @@ The GetSecurityDescriptorSacl function retrieves a pointer to the system access 
 | 3 | `saclDefaulted` | `std::int32_t*` | `out` | `8/4B` | A pointer to a flag that is set to the value of the SE_SACL_DEFAULTED flag in the SECURITY_DESCRIPTOR_CONTROL structure if a SACL exists for the security descriptor. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_UNKNOWN_REVISION`, `STATUS_UNKNOWN_REVISION`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_UNKNOWN_REVISION`, `STATUS_UNKNOWN_REVISION`
 ```cpp
 std::int32_t saclPresentVal{};
 std::int32_t saclDefaultedVal{};
@@ -8785,7 +8785,7 @@ The GetSecurityInfo function retrieves a copy of the security descriptor for an 
 | 7 | `ppSecurityDescriptor` | `void**` | `out, opt` | `8/4B` | A pointer to a variable that receives a pointer to the security descriptor of the object. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 void* ppSecurityDescriptorOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeGetSecurityInfo(nullptr, 0U, 0U, nullptr, nullptr, nullptr, nullptr, &ppSecurityDescriptorOut);
@@ -8816,7 +8816,7 @@ Routine `GetSecurityInfoExA` in the Win32 security, registry, and services libra
 | 8 | `outBuffer2` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned out buffer2. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
 ```cpp
 char bufferBuf[64]{};
 char buffer2Buf[64]{};
@@ -8837,7 +8837,7 @@ Routine `GetSecurityInfoExW` in the Win32 security, registry, and services libra
 - **Direct Callees:** `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForHandle`, `ntdll!RtlNtStatusToDosError`, `kernelbase!LocalAlloc`, `msvcrt!wcsncpy_s`, `kernel32!LocalFreeStub`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `advapi32!GetSecurityInfoExA`
-- **Signature:** `std::int32_t CBNT_WINAPI GetSecurityInfoExW(char* multiByteString, std::uint32_t flags, char ch, const wchar_t* str1, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, wchar_t** outWideBuffer, wchar_t** outWideBuffer2)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetSecurityInfoExW(char* multiByteString, std::uint32_t flags, char ch, const wchar_t* str1, std::uintptr_t secContext, std::uintptr_t secAuxData, std::uintptr_t secTag, wchar_t** outWideBuffer, wchar_t** outWideBuffer2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8852,7 +8852,7 @@ Routine `GetSecurityInfoExW` in the Win32 security, registry, and services libra
 | 8 | `outWideBuffer2` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned out wide buffer2. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
 ```cpp
 char multiByteStringBuf[64]{};
 wchar_t* outWideBufferOut = nullptr;
@@ -8907,7 +8907,7 @@ Retrieves the display name of the specified service. In `advapi32.dll`, it accep
 | 3 | `buffer` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a variable that specifies the size of the buffer pointed to by lpDisplayName , in TCHARs . |
 
 - **Returns:** If the functions succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t displayNameBuf[64]{};
 std::uint32_t bufferVal{};
@@ -8960,7 +8960,7 @@ Retrieves the service name of the specified service. In `advapi32.dll`, it accep
 | 3 | `buffer` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to variable that specifies the size of the buffer pointed to by the lpServiceName parameter, in TCHARs . |
 
 - **Returns:** If the functions succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t serviceNameBuf[64]{};
 std::uint32_t bufferVal{};
@@ -8985,7 +8985,7 @@ The GetSidIdentifierAuthority function returns a pointer to the SID_IDENTIFIER_A
 | 0 | `pSid` | `void*` | `in` | `8/4B` | A pointer to the SID structure for which a pointer to the SID_IDENTIFIER_AUTHORITY structure is returned. |
 
 - **Returns:** If the function succeeds, the return value is a pointer to the SID_IDENTIFIER_AUTHORITY structure for the specified SID structure.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetSidIdentifierAuthority(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -9031,7 +9031,7 @@ The GetSidSubAuthority function returns a pointer to a specified subauthority in
 | 1 | `nSubAuthority` | `std::uint32_t` | `in` | `4/4B` | Specifies an index value identifying the subauthority array element whose address the function will return. |
 
 - **Returns:** If the function succeeds, the return value is a pointer to the specified SID subauthority.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetSidSubAuthority(nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -9054,7 +9054,7 @@ The GetSidSubAuthorityCount function returns a pointer to the member in a securi
 | 0 | `pSid` | `void*` | `in` | `8/4B` | A pointer to the SID structure from which a pointer to the subauthority count is returned. This function does not handle SID structures that are not valid. Call the IsValidSid function to verify that the SID structure is valid before you call this function. |
 
 - **Returns:** If the function succeeds, the return value is a pointer to the subauthority count for the specified SID structure. If the function fails, the return value is undefined. The function fails if the specified SID structure is not valid. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetSidSubAuthorityCount(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -9068,7 +9068,7 @@ Routine `GetStringConditionFromBinary` in the Win32 security, registry, and serv
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LocalpGetStringForCondition`, `kernel32!SetLastErrorStub`
-- **Signature:** `std::int32_t CBNT_WINAPI GetStringConditionFromBinary(std::uint8_t* outputBytes, std::uint32_t flags, std::uintptr_t contextValue, std::uint64_t* outQword)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetStringConditionFromBinary(std::uint8_t* outputBytes, std::uint32_t flags, std::uintptr_t reservedAbiField, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9124,7 +9124,7 @@ The GetTokenInformation function retrieves a specified type of information about
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!GetTokenInformation`
 - **Syscall Reach:** `NtQueryInformationToken`
-- **Callers (190 across corpus):** `accessibilitycpl!`anonymous namespace'::IsWizardUser`, `advpack!GetTokenInformation_HeapFree<_TOKEN_GROUPS>`, `aeinv!wil::get_token_information_nothrow<_TOKEN_USER,0>`, `appvcatalog!sub_18001B01C`, `appventstreamingmanager!sub_18000756C`, `appventsubsystemcontroller!ATL::CAccessToken::GetPrimaryGroup`
+- **Callers (190 across corpus):** `` accessibilitycpl!`anonymous namespace'::IsWizardUser ``, `advpack!GetTokenInformation_HeapFree<_TOKEN_GROUPS>`, `aeinv!wil::get_token_information_nothrow<_TOKEN_USER,0>`, `appvcatalog!sub_18001B01C`, `appventstreamingmanager!sub_18000756C`, `appventsubsystemcontroller!ATL::CAccessToken::GetPrimaryGroup`
 - **Signature:** `std::int32_t CBNT_WINAPI GetTokenInformation(HANDLE tokenHandle, std::uint32_t tokenInformationClass, void* tokenInformation, std::uint32_t tokenInformationLength, std::uint32_t* returnLength)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -9136,7 +9136,7 @@ The GetTokenInformation function retrieves a specified type of information about
 | 4 | `returnLength` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of bytes needed for the buffer pointed to by the TokenInformation parameter. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_TOKEN`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_SUCCESS`, `STATUS_NOT_FOUND`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_NO_TOKEN`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_TOKEN`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_NOT_FOUND`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_NO_TOKEN`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 std::uint32_t returnLengthVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeGetTokenInformation(nullptr, 0U, nullptr, 0U, &returnLengthVal);
@@ -9159,7 +9159,7 @@ A RegisterTraceGuids-based ("Classic") event provider uses the GetTraceEnableFla
 | 0 | `traceHandle` | `std::uint64_t` | `in` | `8/8B` | Handle to an event tracing session, obtained by calling the GetTraceLoggerHandle function. |
 
 - **Returns:** Returns the value the controller specified in the _EnableFlag_ parameter when calling the EnableTrace function.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetTraceEnableFlags(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -9181,7 +9181,7 @@ A RegisterTraceGuids-based ("Classic") event provider uses the GetTraceEnableLev
 | 0 | `traceHandle` | `std::uint64_t` | `in` | `8/8B` | Handle to an event tracing session, obtained by calling the GetTraceLoggerHandle function. |
 
 - **Returns:** Returns the value the controller specified in the _EnableLevel_ parameter when calling the EnableTrace function.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetTraceEnableLevel(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -9203,7 +9203,7 @@ A RegisterTraceGuids-based ("Classic") event provider uses the GetTraceLoggerHan
 | 0 | `buffer` | `void*` | `in` | `8/4B` | Pointer to a WNODE_HEADER structure. ETW passes this structure to the provider's ControlCallback function in the _Buffer_ parameter. The HistoricalContext member of WNODE_HEADER contains the session's handle. |
 
 - **Returns:** If the function succeeds, it returns the event tracing session handle. If the function fails, it returns INVALID_HANDLE_VALUE. To get extended error information, call the GetLastError function.
-- **Possible Error / Status Codes:** `INVALID_HANDLE_VALUE`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `INVALID_HANDLE_VALUE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetTraceLoggerHandle(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -9400,7 +9400,7 @@ The GetWindowsAccountDomainSid function receives a security identifier (SID) and
 | 2 | `cbDomainSid` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that GetWindowsAccountDomainSid fills with the size of the domain SID, in bytes. |
 
 - **Returns:** Returns TRUE if successful. Otherwise, returns FALSE . For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t cbDomainSidVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeGetWindowsAccountDomainSid(nullptr, nullptr, &cbDomainSidVal);
@@ -9415,13 +9415,13 @@ Export `I_QueryTagInformation` in `advapi32.dll` implements query tag informatio
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `sechost!I_QueryTagInformation`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!I_QueryTagInformation`
-- **Signature:** `std::uint32_t CBNT_WINAPI I_QueryTagInformation(std::uintptr_t contextValue, std::uint32_t flags, std::uintptr_t contextValue2)`
+- **Signature:** `std::uint32_t CBNT_WINAPI I_QueryTagInformation(std::uintptr_t secTarget, std::uint32_t flags, std::uintptr_t secControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security and registry routine `I_QueryTagInformation`. |
+| 0 | `secTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `I_QueryTagInformation` when dispatching through `I_QueryTagInformation`. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for security and registry routine `I_QueryTagInformation`. |
+| 2 | `secControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `I_QueryTagInformation` when dispatching through `I_QueryTagInformation`. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -9511,7 +9511,7 @@ Export `I_ScQueryServiceConfig` in `advapi32.dll` implements sc query service co
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeI_ScQueryServiceConfig(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -9526,7 +9526,7 @@ Export `I_ScRegisterPreshutdownRestart` in `advapi32.dll` implements sc register
 - **Internal Behavior / Modes:** PE export forwarder resolving to `sechost!I_ScRegisterPreshutdownRestart`; Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!I_ScRegisterPreshutdownRestart`
 - **Syscall Reach:** `NtOpenEvent`, `NtOpenProcessToken`, `NtClose`, `NtOpenThreadToken`, `NtSetInformationThread`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtTerminateProcess`
-- **Signature:** `std::uint32_t CBNT_WINAPI I_ScRegisterPreshutdownRestart(std::uintptr_t contextValue, std::int32_t value)`
+- **Signature:** `std::uint32_t CBNT_WINAPI I_ScRegisterPreshutdownRestart(std::uintptr_t secSubject, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9534,7 +9534,7 @@ Export `I_ScRegisterPreshutdownRestart` in `advapi32.dll` implements sc register
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeI_ScRegisterPreshutdownRestart(0ULL, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -9556,7 +9556,7 @@ Routine `I_ScReparseServiceDatabase` in the Win32 security, registry, and servic
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeI_ScReparseServiceDatabase(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -9583,7 +9583,7 @@ Export `I_ScSendPnPMessage` in `advapi32.dll` implements sc send pn p message; i
 | 5 | `resultOut` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving result out on output. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
 ```cpp
 std::uint32_t resultOutVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeI_ScSendPnPMessage(0ULL, "", 0U, 0U, nullptr, &resultOutVal);
@@ -9599,17 +9599,17 @@ Export `I_ScSendTSMessage` in `advapi32.dll` implements sc send TS message; it r
 - **Internal Behavior / Modes:** PE export forwarder resolving to `sechost!I_ScSendTSMessage`; Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!I_ScSendTSMessage`
 - **Syscall Reach:** `NtOpenEvent`, `NtOpenProcessToken`, `NtClose`, `NtOpenThreadToken`, `NtSetInformationThread`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtTerminateProcess`
-- **Signature:** `std::uint32_t CBNT_WINAPI I_ScSendTSMessage(std::uint32_t flags, std::int32_t value, std::int32_t value2, std::uintptr_t contextValue)`
+- **Signature:** `std::uint32_t CBNT_WINAPI I_ScSendTSMessage(std::uint32_t flags, std::int32_t value, std::int32_t value2, std::uintptr_t secExtent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 2 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
-| 3 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security and registry routine `I_ScSendTSMessage`. |
+| 3 | `secExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `I_ScSendTSMessage` when dispatching through `I_ScSendTSMessage`. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeI_ScSendTSMessage(0U, 0, 0, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -9635,7 +9635,7 @@ Routine `I_ScSetServiceBitsA` in the Win32 security, registry, and services libr
 | 4 | `reserved` | `char*` | `in, opt` | `8/4B` | Reserved ABI parameter (`char*`); ignored by the retired stub. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char reservedBuf[64]{};
 const auto res = CbNt::Layers::AdvApi32::InvokeI_ScSetServiceBitsA(nullptr, 0U, 0, 0, reservedBuf);
@@ -9663,7 +9663,7 @@ Routine `I_ScSetServiceBitsW` in the Win32 security, registry, and services libr
 | 4 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeI_ScSetServiceBitsW(nullptr, 0U, 0, 0, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -9678,7 +9678,7 @@ Export `I_ScValidatePnPService` in `advapi32.dll` implements sc validate pn p se
 - **Internal Behavior / Modes:** PE export forwarder resolving to `sechost!I_ScValidatePnPService`; Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!I_ScValidatePnPService`
 - **Syscall Reach:** `NtOpenEvent`, `NtOpenProcessToken`, `NtClose`, `NtOpenThreadToken`, `NtSetInformationThread`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtTerminateProcess`
-- **Signature:** `std::uintptr_t CBNT_WINAPI I_ScValidatePnPService(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::int32_t value, std::uint64_t* outQword)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI I_ScValidatePnPService(std::uintptr_t secSubject, std::uintptr_t secAttribute, std::int32_t value, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9688,7 +9688,7 @@ Export `I_ScValidatePnPService` in `advapi32.dll` implements sc validate pn p se
 | 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
 ```cpp
 std::uint64_t outQwordVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeI_ScValidatePnPService(0ULL, 0ULL, 0, &outQwordVal);
@@ -9738,7 +9738,7 @@ The ImpersonateAnonymousToken function enables the specified thread to impersona
 | 0 | `threadHandle` | `HANDLE` | `in` | `8/4B` | A handle to the thread to impersonate the system's anonymous logon token. The thread handle must have the THREAD_IMPERSONATE access right in order for the thread to impersonate the system's anonymous logon token. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_ACCESS_DENIED`, `ERROR_GEN_FAILURE`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_SUCCESS`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_ACCESS_DENIED`, `STATUS_UNSUCCESSFUL`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_ACCESS_DENIED`, `ERROR_GEN_FAILURE`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_ACCESS_DENIED`, `STATUS_UNSUCCESSFUL`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeImpersonateAnonymousToken(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9761,7 +9761,7 @@ The ImpersonateLoggedOnUser function lets the calling thread impersonate the sec
 | 0 | `hToken` | `HANDLE` | `in` | `8/4B` | A handle to a primary or impersonation access token that represents a logged-on user. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError.
-- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_TOKEN`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `STATUS_SUCCESS`, `STATUS_NOT_FOUND`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_NO_TOKEN`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_TOKEN`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `STATUS_NOT_FOUND`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_NO_TOKEN`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeImpersonateLoggedOnUser(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9783,7 +9783,7 @@ The ImpersonateNamedPipeClient function impersonates a named-pipe client applica
 | 0 | `hNamedPipe` | `HANDLE` | `in` | `8/4B` | A handle to a named pipe. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_ACCESS_DENIED`, `STATUS_PENDING`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER_4`
+- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_ACCESS_DENIED`, `STATUS_PENDING`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER_4`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeImpersonateNamedPipeClient(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9830,7 +9830,7 @@ The InitializeAcl function initializes a new ACL structure. In `advapi32.dll`, i
 | 2 | `dwAclRevision` | `std::uint32_t` | `in` | `4/4B` | The revision level of the ACL structure being created. This value can be ACL_REVISION or ACL_REVISION_DS. Use ACL_REVISION_DS if the access control list (ACL) supports object-specific ACEs. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeInitializeAcl(nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9853,7 +9853,7 @@ The InitializeSecurityDescriptor function initializes a new security descriptor 
 | 1 | `dwRevision` | `std::uint32_t` | `in` | `4/4B` | The revision level to assign to the security descriptor. This parameter must be SECURITY_DESCRIPTOR_REVISION. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_UNKNOWN_REVISION`, `STATUS_UNKNOWN_REVISION`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_UNKNOWN_REVISION`, `STATUS_UNKNOWN_REVISION`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeInitializeSecurityDescriptor(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9877,7 +9877,7 @@ The InitializeSid function initializes a security identifier (SID). In `advapi32
 | 2 | `nSubAuthorityCount` | `std::uint8_t` | `in` | `1/1B` | Specifies the number of subauthorities to set in the SID . Values of the subauthority must be set separately, as described in the following Remarks section. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeInitializeSid(nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9902,8 +9902,8 @@ Initiates a shutdown and restart of the specified computer, and restarts any app
 | 3 | `dwShutdownFlags` | `std::uint32_t` | `in` | `4/4B` | One or more bit flags that specify options for the shutdown. The following values are defined. |
 | 4 | `dwReason` | `std::uint32_t` | `in` | `4/4B` | The reason for initiating the shutdown. This parameter must be one of the system shutdown reason codes . |
 
-- **Returns:** If the function succeeds, it returns ERROR_SUCCESS . If the function fails, it returns one of the following error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_NETPATH`, `ERROR_INVALID_COMPUTERNAME`, `ERROR_INVALID_FUNCTION`, `ERROR_INVALID_PARAMETER`, `ERROR_SHUTDOWN_IN_PROGRESS`, `ERROR_SHUTDOWN_IS_SCHEDULED`, `ERROR_SHUTDOWN_USERS_LOGGED_ON`, `ERROR_NOT_READY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_IO_PENDING`
+- **Returns:** If the function succeeds, it returns ERROR_SUCCESS . If the function fails, it returns one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_BAD_NETPATH`, `ERROR_INVALID_COMPUTERNAME`, `ERROR_INVALID_FUNCTION`, `ERROR_INVALID_PARAMETER`, `ERROR_SHUTDOWN_IN_PROGRESS`, `ERROR_SHUTDOWN_IS_SCHEDULED`, `ERROR_SHUTDOWN_USERS_LOGGED_ON`, `ERROR_NOT_READY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_IO_PENDING`
 ```cpp
 char machineNameBuf[64]{};
 char messageBuf[64]{};
@@ -9931,8 +9931,8 @@ Initiates a shutdown and restart of the specified computer, and restarts any app
 | 3 | `dwShutdownFlags` | `std::uint32_t` | `in` | `4/4B` | One or more bit flags that specify options for the shutdown. The following values are defined. |
 | 4 | `dwReason` | `std::uint32_t` | `in` | `4/4B` | The reason for initiating the shutdown. This parameter must be one of the system shutdown reason codes . |
 
-- **Returns:** If the function succeeds, it returns ERROR_SUCCESS . If the function fails, it returns one of the following error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_NETPATH`, `ERROR_INVALID_COMPUTERNAME`, `ERROR_INVALID_FUNCTION`, `ERROR_INVALID_PARAMETER`, `ERROR_SHUTDOWN_IN_PROGRESS`, `ERROR_SHUTDOWN_IS_SCHEDULED`, `ERROR_SHUTDOWN_USERS_LOGGED_ON`, `ERROR_NOT_READY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
+- **Returns:** If the function succeeds, it returns ERROR_SUCCESS . If the function fails, it returns one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_BAD_NETPATH`, `ERROR_INVALID_COMPUTERNAME`, `ERROR_INVALID_FUNCTION`, `ERROR_INVALID_PARAMETER`, `ERROR_SHUTDOWN_IN_PROGRESS`, `ERROR_SHUTDOWN_IS_SCHEDULED`, `ERROR_SHUTDOWN_USERS_LOGGED_ON`, `ERROR_NOT_READY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
 ```cpp
 wchar_t machineNameBuf[64]{};
 wchar_t messageBuf[64]{};
@@ -10071,7 +10071,7 @@ The InstallApplication function can install applications that have been deployed
 | 0 | `pInstallInfo` | `void*` | `in` | `8/4B` | A pointer to a INSTALLDATA structure that specifies the application to install. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS . Otherwise, the function returns one of the system error codes. For a complete list of error codes, see System Error Codes or the header file WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeInstallApplication(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -10119,7 +10119,7 @@ The IsTokenRestricted function indicates whether a token contains a list of rest
 | 0 | `tokenHandle` | `HANDLE` | `in` | `8/4B` | A handle to an access token to test. |
 
 - **Returns:** If the token contains a list of restricting SIDs, the return value is nonzero. If the token does not contain a list of restricting SIDs, the return value is zero. If an error occurs, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_OUTOFMEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_TOKEN`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NOT_FOUND`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_NO_TOKEN`
+- **Possible Error / Status Codes:** `ERROR_OUTOFMEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_TOKEN`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NOT_FOUND`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_NO_TOKEN`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeIsTokenRestricted(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10141,7 +10141,7 @@ Routine `IsTokenUntrusted` in the Win32 security, registry, and services library
 | 0 | `tokenHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target token handle. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_TOKEN`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_UNKNOWN_REVISION`, `ERROR_SUCCESS`, `ERROR_ALLOTTED_SPACE_EXCEEDED`, `STATUS_SUCCESS`, `STATUS_NOT_FOUND`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_NO_TOKEN`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_TOKEN`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_UNKNOWN_REVISION`, `ERROR_ALLOTTED_SPACE_EXCEEDED`, `STATUS_NOT_FOUND`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_NO_TOKEN`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeIsTokenUntrusted(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10164,7 +10164,7 @@ The IsValidAcl function validates an access control list (ACL). In `advapi32.dll
 | 0 | `pAcl` | `ACL*` | `in` | `8/4B` | A pointer to an ACL structure validated by this function. This value must not be NULL . |
 
 - **Returns:** If the ACL is valid, the function returns nonzero. If the ACL is not valid, the function returns zero. There is no extended error information for this function; do not call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_ACL`, `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_ACL`, `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeIsValidAcl(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10232,7 +10232,7 @@ The IsValidSid function validates a security identifier (SID) by verifying that 
 | 0 | `pSid` | `void*` | `in` | `8/4B` | A pointer to the SID structure to validate. This parameter cannot be NULL . |
 
 - **Returns:** If the SID structure is valid, the return value is nonzero. If the SID structure is not valid, the return value is zero. There is no extended error information for this function; do not call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_SID`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_SID`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeIsValidSid(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10256,7 +10256,7 @@ The IsWellKnownSid function compares a SID to a well-known SID and returns TRUE 
 | 1 | `wellKnownSidType` | `std::uint32_t` | `in` | `4/4B` | Member of the WELL_KNOWN_SID_TYPE enumeration to compare with the SID at pSid . |
 
 - **Returns:** Returns TRUE if the SID at pSid matches the well-known SID indicated by WellKnownSidType . Otherwise, returns FALSE .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeIsWellKnownSid(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10544,7 +10544,7 @@ The LookupAccountSid function accepts a security identifier (SID) as input. It r
 - **Internal Behavior / Modes:** Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `advapi32!IsLocalServer`, `sechost!LookupAccountSidLocalA`, `ntdll!RtlInitAnsiString`, `ntdll!RtlAnsiStringToUnicodeString`, `kernel32!BaseSetLastNTError`, `kernel32!LocalFreeStub`, `kernel32!SetLastErrorStub`, `ntdll!RtlFreeAnsiString`, `kernelbase!LocalAlloc`, `advapi32!LookupAccountSidInternal`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Callers (1 across corpus):** `windiag!`anonymous namespace'::sid_account_name`
+- **Callers (1 across corpus):** `` windiag!`anonymous namespace'::sid_account_name ``
 - **Signature:** `std::int32_t CBNT_WINAPI LookupAccountSidA(const char* systemName, void* sid, char* name, std::uint32_t* cchName, char* referencedDomainName, std::uint32_t* cchReferencedDomainName, void* peUse)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -10668,7 +10668,7 @@ The LookupPrivilegeName function retrieves the name that corresponds to the priv
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlInitAnsiString`, `ntdll!RtlAnsiStringToUnicodeString`, `kernel32!BaseSetLastNTError`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFreeAnsiString`, `advapi32!LookupPrivilegeNameW`, `ntdll!RtlFreeHeap`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlUnicodeStringToAnsiString`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Callers (1 across corpus):** `windiag!`anonymous namespace'::security_token_privileges`
+- **Callers (1 across corpus):** `` windiag!`anonymous namespace'::security_token_privileges ``
 - **Signature:** `std::int32_t CBNT_WINAPI LookupPrivilegeNameA(const char* systemName, void* luid, char* name, std::uint32_t* cchName)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -10786,7 +10786,7 @@ The LookupSecurityDescriptorParts function retrieves security information from a
 | 6 | `pSD` | `void*` | `in` | `8/4B` | A pointer to an existing self-relative security descriptor from which the function retrieves security information. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_UNKNOWN_REVISION`, `STATUS_UNKNOWN_REVISION`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_UNKNOWN_REVISION`, `STATUS_UNKNOWN_REVISION`
 ```cpp
 std::uint32_t pcCountOfAccessEntriesVal{};
 std::uint32_t pcCountOfAuditEntriesVal{};
@@ -10815,7 +10815,7 @@ The LookupSecurityDescriptorParts function retrieves security information from a
 | 6 | `pSD` | `void*` | `in` | `8/4B` | A pointer to an existing self-relative security descriptor from which the function retrieves security information. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_UNKNOWN_REVISION`, `STATUS_UNKNOWN_REVISION`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_UNKNOWN_REVISION`, `STATUS_UNKNOWN_REVISION`
 ```cpp
 std::uint32_t pcCountOfAccessEntriesVal{};
 std::uint32_t pcCountOfAuditEntriesVal{};
@@ -10841,7 +10841,7 @@ The LsaAddAccountRights function assigns one or more privileges to an account. I
 | 3 | `countOfRights` | `std::uint32_t` | `in` | `4/4B` | Specifies the number of elements in the UserRights array. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS. If the function fails, the return value is an NTSTATUS code, which can be the following value or one of the LSA Policy Function Return Values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NO_SUCH_PRIVILEGE`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_NO_SUCH_PRIVILEGE`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaAddAccountRights(nullptr, nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10905,7 +10905,7 @@ The LsaClose function closes a handle to a Policy or TrustedDomain object.
 | 0 | `objectHandle` | `void*` | `in` | `8/4B` | A handle to a Policy object returned by the LsaOpenPolicy function or to a TrustedDomain object returned by the LsaOpenTrustedDomainByName function. Following the completion of this call, the handle is no longer valid. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS. If the function fails, the return value is an NTSTATUS code. For more information, see LSA Policy Function Return Values . You can use the LsaNtStatusToWinError function to convert the NTSTATUS code to a Windows error code.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaClose(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11023,7 +11023,7 @@ The LsaCreateTrustedDomainEx function establishes a new trusted domain by creati
 | 4 | `trustedDomainHandle` | `void**` | `out` | `8/4B` | Receives the LSA policy handle of the remote trusted domain. You can pass this handle into LSA function calls to manage the LSA policy of the trusted domain. When your application no longer needs this handle, it should call LsaClose to delete the handle. |
 
 - **Returns:** If the function succeeds, the function returns STATUS_SUCCESS. If the function fails, it returns an NTSTATUS code, which can be one of the following values or one of the LSA Policy Function Return Values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_DIRECTORY_SERVICE_REQUIRED`, `STATUS_INVALID_SID`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_DIRECTORY_SERVICE_REQUIRED`, `STATUS_INVALID_SID`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_HANDLE`
 ```cpp
 void* trustedDomainHandleOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaCreateTrustedDomainEx(nullptr, nullptr, nullptr, 0U, &trustedDomainHandleOut);
@@ -11067,7 +11067,7 @@ The LsaDeleteTrustedDomain function removes a trusted domain from the list of tr
 | 1 | `trustedDomainSid` | `void*` | `in` | `8/4B` | Pointer to the SID of the trusted domain to be removed. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS. If the function fails, the return value is an NTSTATUS code. For more information, see LSA Policy Function Return Values . You can use the LsaNtStatusToWinError function to convert the NTSTATUS code to a Windows error code.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaDeleteTrustedDomain(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11135,7 +11135,7 @@ The LsaEnumerateAccountRights function enumerates the privileges assigned to an 
 | 3 | `countOfRights` | `std::uint32_t*` | `out` | `8/4B` | Pointer to a variable that receives the number of privileges in the UserRights array. |
 
 - **Returns:** If at least one account right is found, the function succeeds and returns STATUS_SUCCESS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
 std::uint32_t countOfRightsVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaEnumerateAccountRights(nullptr, nullptr, nullptr, &countOfRightsVal);
@@ -11187,7 +11187,7 @@ The LsaEnumerateAccountsWithUserRight function returns the accounts in the datab
 | 3 | `countReturned` | `std::uint32_t*` | `out` | `8/4B` | Pointer to a variable that receives the number of entries returned in the EnumerationBuffer parameter. |
 
 - **Returns:** If the function succeeds, the function returns STATUS_SUCCESS. If the function fails, it returns an NTSTATUS code, which can be one of the following values or one of the LSA Policy Function Return Values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NO_SUCH_PRIVILEGE`, `STATUS_NO_MORE_ENTRIES`
+- **Possible Error / Status Codes:** `STATUS_NO_SUCH_PRIVILEGE`, `STATUS_NO_MORE_ENTRIES`
 ```cpp
 void* bufferOut = nullptr;
 std::uint32_t countReturnedVal{};
@@ -11264,7 +11264,7 @@ The LsaEnumerateTrustedDomains function retrieves the names and SIDs of domains 
 | 4 | `countReturned` | `std::uint32_t*` | `out` | `8/4B` | Pointer to a variable that receives the number of elements returned in the Buffer parameter. |
 
 - **Returns:** If the function is successful, the return value is one of the following NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_MORE_ENTRIES`, `STATUS_NO_MORE_ENTRIES`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_MORE_ENTRIES`, `STATUS_NO_MORE_ENTRIES`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`
 ```cpp
 void* bufferOut = nullptr;
 std::uint32_t countReturnedVal{};
@@ -11291,7 +11291,7 @@ The LsaEnumerateTrustedDomainsEx function returns information about the domains 
 | 4 | `countReturned` | `std::uint32_t*` | `out` | `8/4B` | Pointer to a LONG that receives the number of trusted domain objects returned. |
 
 - **Returns:** If the function succeeds, the function returns STATUS_SUCCESS. If the function fails, it returns an NTSTATUS code, which can be one of the following values or one of the LSA Policy Function Return Values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NO_MORE_ENTRIES`, `STATUS_MORE_ENTRIES`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_NO_MORE_ENTRIES`, `STATUS_MORE_ENTRIES`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`
 ```cpp
 void* bufferOut = nullptr;
 std::uint32_t countReturnedVal{};
@@ -11315,7 +11315,7 @@ The LsaFreeMemory function frees memory allocated for an output buffer by an LSA
 | 0 | `buffer` | `void*` | `in` | `8/4B` | Pointer to memory buffer that was allocated by an LSA function call. If LsaFreeMemory is successful, this buffer is freed. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS. If the function fails, the return value is an NTSTATUS code, which can be the following value or one of the LSA Policy Function Return Values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaFreeMemory(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11339,7 +11339,7 @@ The LsaGetAppliedCAPIDs function returns an array of central access policies (CA
 | 2 | `CAPIDCount` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of CAPs that are available on the specified computer. The array returned in the CAPIDs parameter contains the same number of elements as the CAPIDCount parameter. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS. If the function fails, the return value is one of the LSA Policy Function Return Values . You can use the LsaNtStatusToWinError function to convert the NTSTATUS code to a Windows error code.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 void* CAPIDsOut = nullptr;
 std::uint32_t CAPIDCountVal{};
@@ -11469,7 +11469,7 @@ Routine `LsaICLookupNames` in the Win32 security, registry, and services library
 
 - **Internal Behavior / Modes:** Straight-line execution (~17 decompiled lines, zero internal branches).
 - **Direct Callees:** `advapi32!LsaICLookupNames_0`
-- **Signature:** `std::int32_t CBNT_WINAPI LsaICLookupNames(void* policyHandle, std::int32_t flags, std::uint32_t count, void* names, void* referencedDomains, void* sids, std::int32_t value, char ch, std::uintptr_t contextValue, void* destinationSid)`
+- **Signature:** `std::int32_t CBNT_WINAPI LsaICLookupNames(void* policyHandle, std::int32_t flags, std::uint32_t count, void* names, void* referencedDomains, void* sids, std::int32_t value, char ch, std::uintptr_t securitySubject, void* destinationSid)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11499,7 +11499,7 @@ Routine `LsaICLookupNamesWithCreds` in the Win32 security, registry, and service
 
 - **Internal Behavior / Modes:** Straight-line execution (~19 decompiled lines, zero internal branches).
 - **Direct Callees:** `advapi32!LsaICLookupNamesWithCreds`
-- **Signature:** `std::int32_t CBNT_WINAPI LsaICLookupNamesWithCreds(const wchar_t* wideText, std::uint16_t* outputWords, std::uint32_t flags, std::uint32_t flags2, void* context, std::uint32_t authzSvc, std::int32_t value, std::uintptr_t contextValue, std::uint64_t* outQword, std::uint64_t* outQword2, std::int32_t value2, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI LsaICLookupNamesWithCreds(const wchar_t* wideText, std::uint16_t* outputWords, std::uint32_t flags, std::uint32_t flags2, void* context, std::uint32_t authzSvc, std::int32_t value, std::uintptr_t securityExtra, std::uint64_t* outQword, std::uint64_t* outQword2, std::int32_t value2, std::uint32_t* securityValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11535,7 +11535,7 @@ Routine `LsaICLookupSids` in the Win32 security, registry, and services library 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`, `rpcrt4!I_RpcMapWin32Status`, `advapi32!LsarLookupSids`, `kernelbase!LocalAlloc`, `msvcrt!memset`, `msvcrt!memmove`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `std::int32_t CBNT_WINAPI LsaICLookupSids(void* policyHandle, std::uint32_t count, void* sids, void* referencedDomains, void* context, std::int32_t value, std::int32_t lookupOptions, std::uintptr_t contextValue, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI LsaICLookupSids(void* policyHandle, std::uint32_t count, void* sids, void* referencedDomains, void* context, std::int32_t value, std::int32_t lookupOptions, std::uintptr_t securityExtra, std::uint32_t* securityValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11550,7 +11550,7 @@ Routine `LsaICLookupSids` in the Win32 security, registry, and services library 
 | 8 | `securityValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `LsaICLookupSids` with security descriptor, token, or audit output data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_TOO_MANY_SIDS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_NETWORK_RESPONSE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_TOO_MANY_SIDS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_NETWORK_RESPONSE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaICLookupSids(nullptr, 0U, nullptr, nullptr, nullptr, 0, 0, 0ULL, &outValueVal);
@@ -11565,7 +11565,7 @@ Routine `LsaICLookupSidsWithCreds` in the Win32 security, registry, and services
 
 - **Internal Behavior / Modes:** Straight-line execution (~19 decompiled lines, zero internal branches).
 - **Direct Callees:** `advapi32!LsaICLookupSidsWithCreds`
-- **Signature:** `std::int32_t CBNT_WINAPI LsaICLookupSidsWithCreds(const wchar_t* wideText, std::uint16_t* outputWords, std::uint32_t flags, std::uint32_t flags2, void* context, std::uint32_t authzSvc, std::int32_t value, std::uintptr_t contextValue, void* context2, void* context3, std::int32_t value2, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI LsaICLookupSidsWithCreds(const wchar_t* wideText, std::uint16_t* outputWords, std::uint32_t flags, std::uint32_t flags2, void* context, std::uint32_t authzSvc, std::int32_t value, std::uintptr_t securityExtra, void* context2, void* context3, std::int32_t value2, std::uint32_t* securityValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11598,14 +11598,14 @@ Routine `LsaInvokeTrustScanner` in the Win32 security, registry, and services li
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
-- **Signature:** `std::intptr_t CBNT_WINAPI LsaInvokeTrustScanner(std::uintptr_t contextValue, wchar_t* contextValue2, std::int32_t value, wchar_t* contextValue3)`
+- **Signature:** `std::intptr_t CBNT_WINAPI LsaInvokeTrustScanner(std::uintptr_t securityState, wchar_t* securityString, std::int32_t value, wchar_t* securityStringPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `LsaInvokeTrustScanner` to read security descriptor, token, or audit fields. |
-| 1 | `__int64Primary` | `wchar_t*` | `in, opt` | `8/4B` | `wchar_t*` argument forwarded by `LsaInvokeTrustScanner` directly into `NdrClientCall3` (slot 4) during security descriptor, token, or audit processing. |
+| 0 | `securityState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `LsaInvokeTrustScanner` to read security descriptor, token, or audit fields. |
+| 1 | `securityString` | `wchar_t*` | `in, opt` | `8/4B` | `wchar_t*` argument forwarded by `LsaInvokeTrustScanner` directly into `NdrClientCall3` (slot 4) during security descriptor, token, or audit processing. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 3 | `__int64Secondary` | `wchar_t*` | `in, opt` | `8/4B` | `wchar_t*` argument forwarded by `LsaInvokeTrustScanner` directly into `NdrClientCall3` (slot 6) during security descriptor, token, or audit processing. |
+| 3 | `securityStringPrimary` | `wchar_t*` | `in, opt` | `8/4B` | `wchar_t*` argument forwarded by `LsaInvokeTrustScanner` directly into `NdrClientCall3` (slot 6) during security descriptor, token, or audit processing. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11623,7 +11623,7 @@ Routine `LsaIsUserArsoAllowed` in the Win32 security, registry, and services lib
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
 - **Callers (6 across corpus):** `authui!CSlideToShutDownScreen::_ShutdownDevice`, `authui!s_GetShutdownFlags`, `pinenrollmenthelper!IsArsoAllowedByPolicy`, `settingshandlers_user!SystemSettings::DataModel::CAutomaticSignOnLockSetti`, `shutdownux!_GetEnhancedShutdownFlags`
-- **Signature:** `std::intptr_t CBNT_WINAPI LsaIsUserArsoAllowed(std::uint32_t* outValue)`
+- **Signature:** `std::intptr_t CBNT_WINAPI LsaIsUserArsoAllowed(std::uint32_t* isUserArsoAllowed)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11646,11 +11646,11 @@ Routine `LsaIsUserArsoEnabled` in the Win32 security, registry, and services lib
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
 - **Callers (7 across corpus):** `authui!CSlideToShutDownScreen::_ShutdownDevice`, `authui!s_GetShutdownFlags`, `settingshandlers_user!SystemSettings::DataModel::CAutoLoginAfterRestartSet`, `settingshandlers_user!SystemSettings::DataModel::CAutomaticSignOnLockSetti`
-- **Signature:** `std::intptr_t CBNT_WINAPI LsaIsUserArsoEnabled(std::uintptr_t contextValue, std::uint32_t* outValue)`
+- **Signature:** `std::intptr_t CBNT_WINAPI LsaIsUserArsoEnabled(std::uintptr_t reservedAbiField, std::uint32_t* isUserArsoEnabled)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `LsaIsUserArsoEnabled` in security descriptor, token, or audit; callers should pass zero for calling-convention compatibility. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `LsaIsUserArsoEnabled` in security descriptor, token, or audit; callers should pass zero for calling-convention compatibility. |
 | 1 | `isUserArsoEnabled` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `LsaIsUserArsoEnabled` with security descriptor, token, or audit output data. |
 
 - **Returns:** Returns `std::intptr_t`.
@@ -11682,7 +11682,7 @@ The LsaLookupNames function retrieves the security identifiers (SIDs) that corre
 | 4 | `sids` | `void*` | `out` | `8/4B` | Receives a pointer to an array of LSA_TRANSLATED_SID structures. Each entry in the Sids array contains the SID information for the corresponding entry in the Names array. |
 
 - **Returns:** If the function succeeds, the function returns one of the following NTSTATUS values. If the function fails, the return value is the following NTSTATUS value or one of the LSA Policy Function Return Values . Use the LsaNtStatusToWinError function to convert the NTSTATUS code to a Windows error code.
-- **Possible Error / Status Codes:** `STATUS_SOME_NOT_MAPPED`, `STATUS_SUCCESS`, `STATUS_NONE_MAPPED`, `STATUS_TOO_MANY_NAMES`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_SOME_NOT_MAPPED`, `STATUS_NONE_MAPPED`, `STATUS_TOO_MANY_NAMES`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaLookupNames(nullptr, 0U, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11708,7 +11708,7 @@ The LsaLookupNames2 function retrieves the security identifiers (SIDs) for speci
 | 5 | `sids` | `void*` | `out` | `8/4B` | Receives a pointer to an array of LSA_TRANSLATED_SID2 structures. Each entry in the Sids array contains the SID information for the corresponding entry in the Names array. |
 
 - **Returns:** If the function succeeds, the function returns one of the following NTSTATUS values. If the function fails, the return value is the following NTSTATUS value or one of the LSA Policy Function Return Values . Use the LsaNtStatusToWinError function to convert the NTSTATUS code to a Windows error code.
-- **Possible Error / Status Codes:** `STATUS_SOME_NOT_MAPPED`, `STATUS_SUCCESS`, `STATUS_NONE_MAPPED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_SOME_NOT_MAPPED`, `STATUS_NONE_MAPPED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaLookupNames2(nullptr, 0U, 0U, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11782,7 +11782,7 @@ Retrieves the locally unique identifier (LUID) used by the Local Security Author
 | 2 | `value` | `LUID*` | `out` | `8/4B` | A pointer to a variable that receives the LUID by which the privilege is known by the LSA. |
 
 - **Returns:** If the function succeeds, return STATUS_SUCCESS . If the function fails, return an NTSTATUS code that indicates the reason it failed.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaLookupPrivilegeValue(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11808,7 +11808,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 4 | `names` | `void*` | `out` | `8/4B` | Receives a pointer to an array of LSA_TRANSLATED_NAME structures. Each entry in the Names array contains the name information for the corresponding entry in the Sids array. |
 
 - **Returns:** If the function succeeds, the return value is one of the following NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_SOME_NOT_MAPPED`, `STATUS_SUCCESS`, `STATUS_NONE_MAPPED`, `STATUS_TOO_MANY_SIDS`
+- **Possible Error / Status Codes:** `STATUS_SOME_NOT_MAPPED`, `STATUS_NONE_MAPPED`, `STATUS_TOO_MANY_SIDS`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaLookupSids(nullptr, 0U, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11835,7 +11835,7 @@ The LsaLookupSids2 function looks up the names that correspond to an array of se
 | 5 | `names` | `void*` | `out` | `8/4B` | Receives a pointer to an array of LSA_TRANSLATED_NAME structures. Each entry in the Names array contains the name information for the corresponding entry in the Sids array. |
 
 - **Returns:** If the function succeeds, the return value is one of the following NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_SOME_NOT_MAPPED`, `STATUS_SUCCESS`, `STATUS_NONE_MAPPED`, `STATUS_TOO_MANY_SIDS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`, `STATUS_NOT_SUPPORTED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_SOME_NOT_MAPPED`, `STATUS_NONE_MAPPED`, `STATUS_TOO_MANY_SIDS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`, `STATUS_NOT_SUPPORTED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaLookupSids2(nullptr, 0U, 0U, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11851,7 +11851,7 @@ Routine `LsaManageSidNameMapping` in the Win32 security, registry, and services 
 - **Direct Callees:** `kernelbase!LocalAlloc`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `advapi32!LsapValidateOutput_LsarManageSidNameMapping`, `kernel32!LocalFreeStub`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (2 across corpus):** `wsmsvc!AddSidMappingToLsa`, `wsmsvc!RemoveVirtualAccountLSAMapping`
-- **Signature:** `std::int32_t CBNT_WINAPI LsaManageSidNameMapping(std::uint32_t flags, std::uintptr_t contextValue, void* context)`
+- **Signature:** `std::int32_t CBNT_WINAPI LsaManageSidNameMapping(std::uint32_t flags, std::uintptr_t securityAttribute, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11860,7 +11860,7 @@ Routine `LsaManageSidNameMapping` in the Win32 security, registry, and services 
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaManageSidNameMapping(0U, 0ULL, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11933,7 +11933,7 @@ The LsaOpenPolicy function opens a handle to the Policy object on a local or rem
 | 3 | `policyHandle` | `void**` | `inout` | `8/4B` | A pointer to an LSA_HANDLE variable that receives a handle to the Policy object. When you no longer need this handle, pass it to the LsaClose function to close it. |
 
 - **Returns:** If the function succeeds, the function returns STATUS_SUCCESS. If the function fails, it returns an NTSTATUS code. For more information, see LSA Policy Function Return Values . You can use the LsaNtStatusToWinError function to convert the NTSTATUS code to a Windows error code.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 void* policyHandleOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaOpenPolicy(nullptr, nullptr, 0U, &policyHandleOut);
@@ -12033,7 +12033,7 @@ The LsaOpenTrustedDomainByName function opens the LSA policy handle of a remote 
 | 3 | `trustedDomainHandle` | `void**` | `out` | `8/4B` | Pointer that receives the address of the LSA policy handle of the remote trusted domain. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS. If the function fails, the return value is an NTSTATUS code, which can be one of the following values or one of the LSA Policy Function Return Values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_INVALID_HANDLE`
 ```cpp
 void* trustedDomainHandleOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaOpenTrustedDomainByName(nullptr, nullptr, 0U, &trustedDomainHandleOut);
@@ -12097,7 +12097,7 @@ Returns the Central Access Policies (CAPs) for the specified IDs. In `advapi32.d
 | 3 | `CAPCount` | `std::uint32_t*` | `out` | `8/4B` | The number of CENTRAL_ACCESS_POLICY structure pointers returned in the CAPs parameter. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS. If the function fails, the return value is an NTSTATUS code, which can be one of the LSA Policy Function Return Values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 std::uint32_t CAPCountVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaQueryCAPs(nullptr, 0U, nullptr, &CAPCountVal);
@@ -12121,7 +12121,7 @@ The LsaQueryDomainInformationPolicy function retrieves domain information from t
 | 2 | `buffer` | `void**` | `out` | `8/4B` | Pointer to a buffer that receives the requested information. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS. If the function fails, the return value is an NTSTATUS code, which can be the following value or one of the LSA Policy Function Return Values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INTERNAL_DB_CORRUPTION`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INTERNAL_DB_CORRUPTION`, `STATUS_INVALID_HANDLE`
 ```cpp
 void* bufferOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaQueryDomainInformationPolicy(nullptr, 0U, &bufferOut);
@@ -12145,7 +12145,7 @@ The LsaQueryForestTrustInformation function retrieves forest trust information f
 | 2 | `forestTrustInfo` | `void*` | `out` | `8/4B` | Pointer to an LSA_FOREST_TRUST_INFORMATION structure that returns the forest trust information for the TrustedDomain object specified by the TrustedDomainName parameter. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS. If the function fails, the return value is an NTSTATUS code, which can be one of the following values or one of the LSA Policy Function Return Values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_DOMAIN_ROLE`, `STATUS_INVALID_DOMAIN_STATE`, `STATUS_NO_SUCH_DOMAIN`, `STATUS_NOT_FOUND`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_DOMAIN_ROLE`, `STATUS_INVALID_DOMAIN_STATE`, `STATUS_NO_SUCH_DOMAIN`, `STATUS_NOT_FOUND`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaQueryForestTrustInformation(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12216,7 +12216,7 @@ The LsaQueryInformationPolicy function retrieves information about a Policy obje
 | 2 | `buffer` | `void**` | `out` | `8/4B` | Pointer to a variable that receives a pointer to a structure containing the requested information. |
 
 - **Returns:** If the LsaQueryInformationPolicy function succeeds, the return value is STATUS_SUCCESS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`
 ```cpp
 void* bufferOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaQueryInformationPolicy(nullptr, 0U, &bufferOut);
@@ -12258,7 +12258,7 @@ Routine `LsaQueryLocalSystemAccessAll` in the Win32 security, registry, and serv
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ppLocalAccessRightAssignments` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing local access right assignments storage. |
+| 0 | `ppLocalAccessRightAssignments` | `void*` | `out` | `8/4B` | Pointer (`void*`) referencing local access right assignments storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -12335,7 +12335,7 @@ The LsaQueryTrustedDomainInfo function retrieves information about a trusted dom
 | 3 | `buffer` | `void**` | `out` | `8/4B` | A pointer to a buffer that receives a pointer to a structure that contains the requested information. |
 
 - **Returns:** If the function succeeds, the function returns STATUS_SUCCESS. If the function fails, it returns an NTSTATUS value that indicates the error.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`
 ```cpp
 void* bufferOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaQueryTrustedDomainInfo(nullptr, nullptr, 0U, &bufferOut);
@@ -12360,7 +12360,7 @@ The LsaQueryTrustedDomainInfoByName function returns information about a trusted
 | 3 | `buffer` | `void**` | `out` | `8/4B` | Receives a pointer to the returned buffer that contains the requested information. |
 
 - **Returns:** If the function succeeds, the function returns STATUS_SUCCESS. If the function fails, it returns an NTSTATUS value, which can be one of the following values or one of the LSA Policy Function Return Values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_HANDLE`
 ```cpp
 void* bufferOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaQueryTrustedDomainInfoByName(nullptr, nullptr, 0U, &bufferOut);
@@ -12386,7 +12386,7 @@ The LsaRemoveAccountRights function removes one or more privileges from an accou
 | 4 | `countOfRights` | `std::uint32_t` | `in` | `4/4B` | Specifies the number of elements in the UserRights array. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS. If the function fails, the return value is an NTSTATUS code, which can be one of the following values or one of the LSA Policy Function Return Values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NO_SUCH_PRIVILEGE`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_NO_SUCH_PRIVILEGE`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaRemoveAccountRights(nullptr, nullptr, 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12432,7 +12432,7 @@ Do not use the LSA private data functions for generic data encryption and decryp
 | 2 | `privateData` | `void*` | `out` | `8/4B` | Pointer to a variable that receives a pointer to an LSA_UNICODE_STRING structure that contains the private data. When you no longer need the information, pass the returned pointer to LsaFreeMemory . |
 
 - **Returns:** If the function succeeds, the function returns STATUS_SUCCESS. If the function fails, it returns an NTSTATUS value, which can be the following value or one of the LSA Policy Function Return Values . You can use the LsaNtStatusToWinError function to convert the NTSTATUS value to a Windows error code.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_NAME_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaRetrievePrivateData(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12479,7 +12479,7 @@ The LsaSetDomainInformationPolicy function sets domain information to the Policy
 | 2 | `buffer` | `void*` | `in` | `8/4B` | Pointer to a buffer that contains the information to set to the Policy object. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS. If the function fails, the return value is an NTSTATUS code, which can be the following value or one of the LSA Policy Function Return Values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INTERNAL_DB_CORRUPTION`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INTERNAL_DB_CORRUPTION`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaSetDomainInformationPolicy(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12504,7 +12504,7 @@ The LsaSetForestTrustInformation function sets the forest trust information for 
 | 4 | `collisionInfo` | `void*` | `out` | `8/4B` | Pointer to a pointer to an LSA_FOREST_TRUST_COLLISION_INFORMATION structure that returns information about any collisions that occurred. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS. If the function fails, the return value is an NTSTATUS code, which can be one of the following values or one of the LSA Policy Function Return Values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_DOMAIN_STATE`, `STATUS_INVALID_DOMAIN_ROLE`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_DOMAIN_STATE`, `STATUS_INVALID_DOMAIN_ROLE`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaSetForestTrustInformation(nullptr, nullptr, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12553,7 +12553,7 @@ The LsaSetInformationPolicy function modifies information in a Policy object.
 | 2 | `buffer` | `void*` | `in` | `8/4B` | Pointer to a structure containing the information to set. The type of structure depends on the value of the InformationClass parameter. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS. If the function fails, the return value is an NTSTATUS code. For more information, see LSA Policy Function Return Values . You can use the LsaNtStatusToWinError function to convert the NTSTATUS code to a Windows error code.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaSetInformationPolicy(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12667,7 +12667,7 @@ Routine `LsaSetSecurityObject` in the Win32 security, registry, and services lib
 | 2 | `securityDescriptor` | `void*` | `in, opt` | `8/4B` | Pointer to a `SECURITY_DESCRIPTOR` controlling object access permissions. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_HANDLE`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_HANDLE`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaSetSecurityObject(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12714,7 +12714,7 @@ The LsaSetTrustedDomainInfoByName function sets values for a TrustedDomain objec
 | 3 | `buffer` | `void*` | `in` | `8/4B` | Pointer to a structure that contains the information to set. The type of structure depends on the value of the InformationClass parameter. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS. If the function fails, the return value is an NTSTATUS code.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaSetTrustedDomainInfoByName(nullptr, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12738,7 +12738,7 @@ The LsaSetTrustedDomainInformation function modifies a Policy object's informati
 | 3 | `buffer` | `void*` | `in` | `8/4B` | Pointer to a structure containing the information to set. The type of structure depends on the value of the InformationClass parameter. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS. If the function fails, the return value is an NTSTATUS code. For more information, see LSA Policy Function Return Values . You can use the LsaNtStatusToWinError function to convert the NTSTATUS code to a Windows error code.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaSetTrustedDomainInformation(nullptr, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12761,7 +12761,7 @@ Do not use the LSA private data functions or generic data encryption and decrypt
 | 2 | `privateData` | `void*` | `in` | `8/4B` | Pointer to an LSA_UNICODE_STRING structure containing the private data to store. The function encrypts this data before storing it. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS. If the function fails, the return value is an NTSTATUS code. For more information, see LSA Policy Function Return Values . You can use the LsaNtStatusToWinError function to convert the NTSTATUS code to a Windows error code.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaStorePrivateData(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12961,7 +12961,7 @@ Frees the specified local memory object and invalidates its handle. Note The loc
 | 0 | `hMem` | `HLOCAL` | `in` | `8/4B` | A handle to the local memory object. This handle is returned by either the LocalAlloc or LocalReAlloc function. It is not safe to free memory allocated with GlobalAlloc . |
 
 - **Returns:** If the function succeeds, the return value is NULL . If the function fails, the return value is equal to a handle to the local memory object. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeMIDL_user_free_Ext(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -12989,7 +12989,7 @@ The MSChapSrvChangePassword function changes the password of a user account.
 | 6 | `ntNewOwfPassword` | `void*` | `in` | `8/4B` | A pointer to a NT_OWF_PASSWORD structure that contains the OWF of the user's new NT password. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS (0x00000000) . If the function fails, the return value is one of the following error codes from ntstatus.h.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_ILL_FORMED_PASSWORD`, `STATUS_PASSWORD_RESTRICTION`, `STATUS_WRONG_PASSWORD`, `STATUS_INVALID_DOMAIN_STATE`, `STATUS_INVALID_DOMAIN_ROLE`, `STATUS_INVALID_PARAMETER_MIX`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_ILL_FORMED_PASSWORD`, `STATUS_PASSWORD_RESTRICTION`, `STATUS_WRONG_PASSWORD`, `STATUS_INVALID_DOMAIN_STATE`, `STATUS_INVALID_DOMAIN_ROLE`, `STATUS_INVALID_PARAMETER_MIX`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
 ```cpp
 wchar_t serverNameBuf[64]{};
 wchar_t userNameBuf[64]{};
@@ -13019,7 +13019,7 @@ The MSChapSrvChangePassword2 function changes the password of a user account whi
 | 6 | `oldLmOwfPasswordEncryptedWithNewLmOrNt` | `void*` | `in` | `8/4B` | A pointer to a ENCRYPTED_LM_OWF_PASSWORD structure that contains the current LM OWF password hash encrypted using the new LM OWF password hash. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS (0x00000000) . If the function fails, the return value is one of the following error codes from ntstatus.h.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_ILL_FORMED_PASSWORD`, `STATUS_PASSWORD_RESTRICTION`, `STATUS_WRONG_PASSWORD`, `STATUS_INVALID_DOMAIN_STATE`, `STATUS_INVALID_DOMAIN_ROLE`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_ILL_FORMED_PASSWORD`, `STATUS_PASSWORD_RESTRICTION`, `STATUS_WRONG_PASSWORD`, `STATUS_INVALID_DOMAIN_STATE`, `STATUS_INVALID_DOMAIN_ROLE`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
 ```cpp
 wchar_t serverNameBuf[64]{};
 wchar_t userNameBuf[64]{};
@@ -13053,7 +13053,7 @@ The MakeAbsoluteSD function creates a security descriptor in absolute format by 
 | 10 | `primaryGroupSize` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a variable that specifies the size of the buffer pointed to by the pPrimaryGroup parameter. If the buffer is not large enough for the SID, the function fails and sets this variable to the minimum required size. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError . Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_DESCRIPTOR_FORMAT`, `STATUS_INVALID_PARAMETER`, `STATUS_BAD_DESCRIPTOR_FORMAT`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_DESCRIPTOR_FORMAT`, `STATUS_INVALID_PARAMETER`, `STATUS_BAD_DESCRIPTOR_FORMAT`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 std::uint32_t absoluteSecurityDescriptorSizeVal{};
 std::uint32_t daclSizeVal{};
@@ -13105,7 +13105,7 @@ The MakeSelfRelativeSD function creates a security descriptor in self-relative f
 | 2 | `bufferLength` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a variable specifying the size of the buffer pointed to by the pSelfRelativeSD parameter. If the buffer is not large enough for the security descriptor, the function fails and sets this variable to the minimum required size. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_DESCRIPTOR_FORMAT`, `STATUS_INVALID_PARAMETER`, `STATUS_BAD_DESCRIPTOR_FORMAT`, `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_DESCRIPTOR_FORMAT`, `STATUS_INVALID_PARAMETER`, `STATUS_BAD_DESCRIPTOR_FORMAT`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 std::uint32_t bufferLengthVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeMakeSelfRelativeSD(nullptr, nullptr, &bufferLengthVal);
@@ -13129,7 +13129,7 @@ The MapGenericMask function maps the generic access rights in an access mask to 
 | 1 | `genericMapping` | `GENERIC_MAPPING*` | `in` | `8/4B` | A pointer to a GENERIC_MAPPING structure specifying a mapping of generic access types to specific and standard access types. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t accessMaskVal{};
 if (auto res = CbNt::Layers::AdvApi32::InvokeMapGenericMask(&accessMaskVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -13195,7 +13195,7 @@ Enables an application to receive notification when the specified service is cre
 | 2 | `pNotifyBuffer` | `void*` | `in` | `8/4B` | A pointer to a SERVICE_NOTIFY structure that contains notification information, such as a pointer to the callback function. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the service has been marked for deletion, the return value is ERROR_SERVICE_MARKED_FOR_DELETE and the handle to the service must be closed.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `ERROR_SERVICE_NOTIFY_CLIENT_LAGGING`
+- **Possible Error / Status Codes:** `ERROR_SERVICE_MARKED_FOR_DELETE`, `ERROR_SERVICE_NOTIFY_CLIENT_LAGGING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeNotifyServiceStatusChange(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13219,7 +13219,7 @@ Enables an application to receive notification when the specified service is cre
 | 2 | `pNotifyBuffer` | `void*` | `in` | `8/4B` | A pointer to a SERVICE_NOTIFY structure that contains notification information, such as a pointer to the callback function. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the service has been marked for deletion, the return value is ERROR_SERVICE_MARKED_FOR_DELETE and the handle to the service must be closed.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `ERROR_SERVICE_NOTIFY_CLIENT_LAGGING`
+- **Possible Error / Status Codes:** `ERROR_SERVICE_MARKED_FOR_DELETE`, `ERROR_SERVICE_NOTIFY_CLIENT_LAGGING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeNotifyServiceStatusChangeA(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13243,7 +13243,7 @@ Enables an application to receive notification when the specified service is cre
 | 2 | `pNotifyBuffer` | `void*` | `in` | `8/4B` | A pointer to a SERVICE_NOTIFY structure that contains notification information, such as a pointer to the callback function. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the service has been marked for deletion, the return value is ERROR_SERVICE_MARKED_FOR_DELETE and the handle to the service must be closed.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `ERROR_SERVICE_NOTIFY_CLIENT_LAGGING`
+- **Possible Error / Status Codes:** `ERROR_SERVICE_MARKED_FOR_DELETE`, `ERROR_SERVICE_NOTIFY_CLIENT_LAGGING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeNotifyServiceStatusChangeW(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13317,7 +13317,7 @@ Routine `ObjectCloseAuditAlarmW` in the Win32 security, registry, and services l
 | 2 | `generateOnClose` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying generate on close. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeObjectCloseAuditAlarmW(L"", nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13365,7 +13365,7 @@ Routine `ObjectDeleteAuditAlarmW` in the Win32 security, registry, and services 
 | 2 | `generateOnClose` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying generate on close. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NO_TOKEN`, `ERROR_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_TOKEN`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NO_TOKEN`, `ERROR_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_TOKEN`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeObjectDeleteAuditAlarmW(L"", nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13434,7 +13434,7 @@ Routine `ObjectOpenAuditAlarmW` in the Win32 security, registry, and services li
 | 11 | `generateOnClose` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing generate on close storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INVALID_HANDLE`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_UNKNOWN_REVISION`, `STATUS_SUCCESS`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INVALID_HANDLE`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_UNKNOWN_REVISION`
+- **Possible Error / Status Codes:** `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INVALID_HANDLE`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_UNKNOWN_REVISION`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INVALID_HANDLE`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_UNKNOWN_REVISION`
 ```cpp
 wchar_t objectTypeNameBuf[64]{};
 wchar_t objectNameBuf[64]{};
@@ -13491,7 +13491,7 @@ Routine `ObjectPrivilegeAuditAlarmW` in the Win32 security, registry, and servic
 | 5 | `accessGranted` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying access granted. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INVALID_HANDLE`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_SUCCESS`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INVALID_HANDLE`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INVALID_HANDLE`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INVALID_HANDLE`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeObjectPrivilegeAuditAlarmW(L"", nullptr, nullptr, 0U, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13561,7 +13561,7 @@ Opens an encrypted file in order to backup (export) or restore (import) the file
 | 2 | `pvContext` | `void**` | `out` | `8/4B` | The address of a context block that must be presented in subsequent calls to ReadEncryptedFileRaw , WriteEncryptedFileRaw , or CloseEncryptedFileRaw . Do not modify it. |
 
 - **Returns:** If the function succeeds, it returns ERROR_SUCCESS . If the function fails, it returns a nonzero error code defined in WinError.h. You can use FormatMessage with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic text description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_IO_PENDING`
+- **Possible Error / Status Codes:** `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_IO_PENDING`
 ```cpp
 void* pvContextOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeOpenEncryptedFileRawA("", 0U, &pvContextOut);
@@ -13586,7 +13586,7 @@ Opens an encrypted file in order to backup (export) or restore (import) the file
 | 2 | `pvContext` | `void**` | `out` | `8/4B` | The address of a context block that must be presented in subsequent calls to ReadEncryptedFileRaw , WriteEncryptedFileRaw , or CloseEncryptedFileRaw . Do not modify it. |
 
 - **Returns:** If the function succeeds, it returns ERROR_SUCCESS . If the function fails, it returns a nonzero error code defined in WinError.h. You can use FormatMessage with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic text description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 void* pvContextOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeOpenEncryptedFileRawW(L"", 0U, &pvContextOut);
@@ -13647,7 +13647,7 @@ The OpenProcessToken function opens the access token associated with a process.
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernel32!OpenProcessToken`, `kernelbase!OpenProcessToken`
 - **Syscall Reach:** `NtOpenProcessToken`
-- **Callers (248 across corpus):** `accessibilitycpl!`anonymous namespace'::IsWizardUser`, `aclayers!NS_VirtualRegistry::GetStringSID`, `aclayers!NS_VirtualRegistry::UseHKLM`, `aclui!EnablePrivileges`, `acspecfc!ShimLib::EnvironmentValues::Initialize`, `advpack!MyNTReboot`
+- **Callers (248 across corpus):** `` accessibilitycpl!`anonymous namespace'::IsWizardUser ``, `aclayers!NS_VirtualRegistry::GetStringSID`, `aclayers!NS_VirtualRegistry::UseHKLM`, `aclui!EnablePrivileges`, `acspecfc!ShimLib::EnvironmentValues::Initialize`, `advpack!MyNTReboot`
 - **Signature:** `std::int32_t CBNT_WINAPI OpenProcessToken(HANDLE processHandle, std::uint32_t desiredAccess, HANDLE* tokenHandle)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -13657,7 +13657,7 @@ The OpenProcessToken function opens the access token associated with a process.
 | 2 | `tokenHandle` | `HANDLE*` | `out` | `8/4B` | A pointer to a handle that identifies the newly opened access token when the function returns. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_GEN_FAILURE`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_GEN_FAILURE`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNSUCCESSFUL`
 ```cpp
 HANDLE tokenHandleVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeOpenProcessToken(nullptr, 0U, &tokenHandleVal);
@@ -13683,7 +13683,7 @@ Establishes a connection to the service control manager on the specified compute
 | 2 | `dwDesiredAccess` | `std::uint32_t` | `in` | `4/4B` | The access to the service control manager. For a list of access rights, see Service Security and Access Rights . |
 
 - **Returns:** If the function succeeds, the return value is a handle to the specified service control manager database.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeOpenSCManagerA("", "", 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -13708,7 +13708,7 @@ Establishes a connection to the service control manager on the specified compute
 | 2 | `dwDesiredAccess` | `std::uint32_t` | `in` | `4/4B` | The access to the service control manager. For a list of access rights, see Service Security and Access Rights . |
 
 - **Returns:** If the function succeeds, the return value is a handle to the specified service control manager database.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeOpenSCManagerW(L"", L"", 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -13733,7 +13733,7 @@ Opens an existing service. In `advapi32.dll`, it accepts 3 parameter(s) (`hSCMan
 | 2 | `dwDesiredAccess` | `std::uint32_t` | `in` | `4/4B` | The access to the service. For a list of access rights, see Service Security and Access Rights . |
 
 - **Returns:** If the function succeeds, the return value is a handle to the service. If the function fails, the return value is NULL.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_NAME`, `ERROR_SERVICE_DOES_NOT_EXIST`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_NAME`, `ERROR_SERVICE_DOES_NOT_EXIST`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeOpenServiceA(nullptr, "", 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -13758,7 +13758,7 @@ Opens an existing service. In `advapi32.dll`, it accepts 3 parameter(s) (`hSCMan
 | 2 | `dwDesiredAccess` | `std::uint32_t` | `in` | `4/4B` | The access to the service. For a list of access rights, see Service Security and Access Rights . |
 
 - **Returns:** If the function succeeds, the return value is a handle to the service. If the function fails, the return value is NULL.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_NAME`, `ERROR_SERVICE_DOES_NOT_EXIST`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_NAME`, `ERROR_SERVICE_DOES_NOT_EXIST`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeOpenServiceW(nullptr, L"", 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -13784,7 +13784,7 @@ The OpenThreadToken function opens the access token associated with a thread.
 | 3 | `tokenHandle` | `HANDLE*` | `out` | `8/4B` | A pointer to a variable that receives the handle to the newly opened access token. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_TOKEN`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_GEN_FAILURE`, `STATUS_SUCCESS`, `STATUS_NO_TOKEN`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_TOKEN`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_GEN_FAILURE`, `STATUS_NO_TOKEN`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_UNSUCCESSFUL`
 ```cpp
 HANDLE tokenHandleVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeOpenThreadToken(nullptr, 0U, 0, &tokenHandleVal);
@@ -13809,7 +13809,7 @@ Creates a new WCT session. In `advapi32.dll`, it accepts 2 parameter(s) (`flags`
 | 1 | `callback` | `void*` | `in, opt` | `8/4B` | If the session is asynchronous, this parameter can be a pointer to a WaitChainCallback callback function. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the newly created session. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER_4`
+- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER_4`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeOpenThreadWaitChainSession(0U, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -13831,7 +13831,7 @@ The OpenTrace function opens an ETW trace processing handle for consuming events
 | 0 | `logfile` | `void*` | `inout` | `8/4B` | Pointer to an EVENT_TRACE_LOGFILE structure. The structure specifies the source from which to consume events (from an ETW log file or a real-time ETW session) and specifies the callbacks the consumer wants to use to receive the events. |
 
 - **Returns:** If the function succeeds, it returns the trace processing handle. The handle should be closed using CloseTrace.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_BAD_PATHNAME`, `ERROR_ACCESS_DENIED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_BAD_PATHNAME`, `ERROR_ACCESS_DENIED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeOpenTraceA(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13854,7 +13854,7 @@ The OpenTrace function opens an ETW trace processing handle for consuming events
 | 0 | `logfile` | `void*` | `inout` | `8/4B` | Pointer to an EVENT_TRACE_LOGFILE structure. The structure specifies the source from which to consume events (from an ETW log file or a real-time ETW session) and specifies the callbacks the consumer wants to use to receive the events. |
 
 - **Returns:** If the function succeeds, it returns the trace processing handle. The handle should be closed using CloseTrace.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_BAD_PATHNAME`, `ERROR_ACCESS_DENIED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_BAD_PATHNAME`, `ERROR_ACCESS_DENIED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeOpenTraceW(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13924,7 +13924,7 @@ Adds performance counter specifications to the specified query. In `advapi32.dll
 | 2 | `cbCounters` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer that the pCounters parameter specifies, in bytes. |
 
 - **Returns:** If the function succeeds, it returns ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokePerfAddCounters(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -13948,7 +13948,7 @@ Closes a query handle that you opened by calling PerfOpenQueryHandle .
 | 0 | `hQuery` | `HANDLE` | `in` | `8/4B` | A handle to the query that you want to close |
 
 - **Returns:** If the function succeeds, it returns ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokePerfCloseQueryHandle(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13973,7 +13973,7 @@ Creates an instance of the specified counter set. Providers use this function. (
 | 3 | `id` | `std::uint32_t` | `in` | `4/4B` | Unique identifier for this instance of the counter set. The identifier can be a serial number that you increment for each new instance. |
 
 - **Returns:** A PERF_COUNTERSET_INSTANCE structure that contains the instance of the counter set or NULL if PERFLIB could not create the instance.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokePerfCreateInstance(nullptr, nullptr, L"", 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -13997,7 +13997,7 @@ Decrements the value of a counter whose value is a 4-byte unsigned integer. Prov
 | 3 | `value` | `std::uint32_t` | `in` | `4/4B` | Value by which to decrement the counter. |
 
 - **Returns:** If the function succeeds, it returns ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokePerfDecrementULongCounterValue(nullptr, nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14021,7 +14021,7 @@ Decrements the value of a counter whose value is an 8-byte unsigned integer. Pro
 | 3 | `value` | `std::uint64_t` | `in` | `8/8B` | Value by which to decrement the counter. |
 
 - **Returns:** If the function succeeds, it returns ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokePerfDecrementULongLongCounterValue(nullptr, nullptr, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -14045,7 +14045,7 @@ Removes the specified performance counter specifications from the specified quer
 | 2 | `cbCounters` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer that the pCounters parameter specifies, in bytes. |
 
 - **Returns:** If the function succeeds, it returns ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokePerfDeleteCounters(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14067,7 +14067,7 @@ Deletes an instance of the counter set created by the PerfCreateInstance functio
 | 1 | `instanceBlock` | `void*` | `in` | `8/4B` | A PERF_COUNTERSET_INSTANCE structure that contains the instance of the counter set to delete. |
 
 - **Returns:** If the function succeeds, it returns ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokePerfDeleteInstance(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -14094,7 +14094,7 @@ Gets the counter set identifiers of the counter sets that are registered on the 
 | 3 | `pcCounterSetIdsActual` | `std::uint32_t*` | `out` | `8/4B` | The size of the buffer actually required to get the counter set identifiers. The meaning depends on the value that the function returns. |
 
 - **Returns:** For other types of failures, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ARITHMETIC_OVERFLOW`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ARITHMETIC_OVERFLOW`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t pcCounterSetIdsActualVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokePerfEnumerateCounterSet(L"", nullptr, 0U, &pcCounterSetIdsActualVal);
@@ -14123,7 +14123,7 @@ Gets the names and identifiers of the active instances of a counter set on the s
 | 4 | `pcbInstancesActual` | `std::uint32_t*` | `out` | `8/4B` | The size of the buffer actually required to get the information about of the active instances. The meaning depends on the value that the function returns. |
 
 - **Returns:** For other types of failures, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t pcbInstancesActualVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokePerfEnumerateCounterSetInstances(L"", nullptr, nullptr, 0U, &pcbInstancesActualVal);
@@ -14149,7 +14149,7 @@ Increments the value of a counter whose value is a 4-byte unsigned integer. Prov
 | 3 | `value` | `std::uint32_t` | `in` | `4/4B` | Value by which to increment the counter. |
 
 - **Returns:** If the function succeeds, it returns ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokePerfIncrementULongCounterValue(nullptr, nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14173,7 +14173,7 @@ Increments the value of a counter whose value is an 8-byte unsigned integer. Pro
 | 3 | `value` | `std::uint64_t` | `in` | `8/8B` | Value by which to increment the counter. |
 
 - **Returns:** If the function succeeds, it returns ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokePerfIncrementULongLongCounterValue(nullptr, nullptr, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -14198,7 +14198,7 @@ Creates a handle that references a query on the specified system. A query is a l
 | 1 | `phQuery` | `HANDLE*` | `out` | `8/4B` | The handle to the query. Call PerfCloseQueryHandle to close ths handle when you no longer need it. |
 
 - **Returns:** If the function succeeds, it returns ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `WAIT_ABANDONED`, `WAIT_OBJECT_0`, `WAIT_TIMEOUT`, `WAIT_FAILED`, `WAIT_IO_COMPLETION`, `ERROR_ALERTED`, `ERROR_SXS_CORRUPT_ACTIVATION_STACK`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `WAIT_ABANDONED`, `WAIT_OBJECT_0`, `WAIT_TIMEOUT`, `WAIT_FAILED`, `WAIT_IO_COMPLETION`, `ERROR_ALERTED`, `ERROR_SXS_CORRUPT_ACTIVATION_STACK`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 HANDLE phQueryVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokePerfOpenQueryHandle(L"", &phQueryVal);
@@ -14226,7 +14226,7 @@ Gets the values of the performance counters that match the counter specification
 | 3 | `pcbCounterBlockActual` | `std::uint32_t*` | `out` | `8/4B` | The size of the buffer actually required to get the performance counter values. The meaning depends on the value that the function returns. |
 
 - **Returns:** For other types of failures, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t pcbCounterBlockActualVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokePerfQueryCounterData(nullptr, nullptr, 0U, &pcbCounterBlockActualVal);
@@ -14254,7 +14254,7 @@ Gets the counter specifications in the specified query. In `advapi32.dll`, it ac
 | 3 | `pcbCountersActual` | `std::uint32_t*` | `out` | `8/4B` | The size of the buffer actually required to get the counter specifications. The meaning depends on the value that the function returns. |
 
 - **Returns:** For other types of failures, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t pcbCountersActualVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokePerfQueryCounterInfo(nullptr, nullptr, 0U, &pcbCountersActualVal);
@@ -14285,7 +14285,7 @@ Gets information about a counter set on the specified system. In `advapi32.dll`,
 | 6 | `pcbRegInfoActual` | `std::uint32_t*` | `out` | `8/4B` | The size of the buffer actually required to get the information about the counter set. The meaning depends on the value that the function returns. |
 
 - **Returns:** For other types of failures, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t pcbRegInfoActualVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokePerfQueryCounterSetRegistrationInfo(L"", nullptr, 0U, 0U, nullptr, 0U, &pcbRegInfoActualVal);
@@ -14311,7 +14311,7 @@ Retrieves a pointer to the specified counter set instance. Providers use this fu
 | 3 | `id` | `std::uint32_t` | `in` | `4/4B` | Unique identifier of the counter set instance that you want to retrieve. |
 
 - **Returns:** A PERF_COUNTERSET_INSTANCE structure that contains the counter set instance or NULL if the instance does not exist. This function returns NULL if an error occurred. To determine the error that occurred, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokePerfQueryInstance(nullptr, nullptr, L"", 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14335,7 +14335,7 @@ Routine `PerfRegCloseKey` in the Win32 security, registry, and services library 
 | 0 | `outKey` | `HKEY*` | `out, opt` | `8/4B` | Pointer (`HKEY*`) to caller-supplied storage receiving out key on output. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_WAIT_NO_CHILDREN`, `ERROR_NOT_OWNER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_SUCCESS`, `ERROR_GEN_FAILURE`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_WAIT_NO_CHILDREN`, `ERROR_NOT_OWNER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokePerfRegCloseKey(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -14352,19 +14352,19 @@ Routine `PerfRegEnumKey` in the Win32 security, registry, and services library (
 - **Direct Callees:** `ntdll!RtlRunOnceExecuteOnce`
 - **Syscall Reach:** `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
 - **Callers (1 across corpus):** `kernelbase!BaseRegEnumKeyOld`
-- **Signature:** `std::uintptr_t CBNT_WINAPI PerfRegEnumKey(std::uintptr_t contextValue, std::uint32_t flags, std::uint16_t* outputWords, std::uintptr_t contextValue2, std::uint16_t* outputWords2, std::uint64_t* outQword)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI PerfRegEnumKey(std::uintptr_t reservedAbiField, std::uint32_t flags, std::uint16_t* outputWords, std::uintptr_t reservedAbiFieldPrimary, std::uint16_t* outputWords2, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PerfRegEnumKey` in ETW/event tracing session; callers should pass zero for calling-convention compatibility. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PerfRegEnumKey` in ETW/event tracing session; callers should pass zero for calling-convention compatibility. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
-| 3 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PerfRegEnumKey` in ETW/event tracing session; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PerfRegEnumKey` in ETW/event tracing session; callers should pass zero for calling-convention compatibility. |
 | 4 | `outputWords2` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words2. |
 | 5 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint64_t outQwordVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokePerfRegEnumKey(0ULL, 0U, nullptr, 0ULL, nullptr, &outQwordVal);
@@ -14382,7 +14382,7 @@ Routine `PerfRegEnumValue` in the Win32 security, registry, and services library
 - **Direct Callees:** `ntdll!RtlRunOnceExecuteOnce`, `ntdll!RtlCopyUnicodeString`, `advapi32!PerfRegQueryValueEx`, `advapi32!PerfEnumTextValue`
 - **Syscall Reach:** `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
 - **Callers (1 across corpus):** `kernelbase!BaseRegEnumValueOld`
-- **Signature:** `std::uint32_t CBNT_WINAPI PerfRegEnumValue(HKEY key, std::uint32_t flags, void* destinationString, std::uint32_t* outValue, std::uint32_t* outValue2, std::uint8_t* outputBytes, std::uint32_t* outValue3, std::uint32_t* outValue4)`
+- **Signature:** `std::uint32_t CBNT_WINAPI PerfRegEnumValue(HKEY key, std::uint32_t flags, void* destinationString, std::uint32_t* traceCountOut, std::uint32_t* traceCountOutPrimary, std::uint8_t* outputBytes, std::uint32_t* traceCountOutSecondary, std::uint32_t* traceCountOutTertiary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14396,7 +14396,7 @@ Routine `PerfRegEnumValue` in the Win32 security, registry, and services library
 | 7 | `traceCountOutTertiary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `PerfRegEnumValue` directly into `PerfEnumTextValue` (slot 7) during ETW/event tracing session processing. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -14417,7 +14417,7 @@ Routine `PerfRegQueryInfoKey` in the Win32 security, registry, and services libr
 - **Direct Callees:** `ntdll!RtlRunOnceExecuteOnce`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlCopyUnicodeString`, `advapi32!PerfRegQueryValueEx`, `ntdll!NtOpenKey`, `ntdll!NtQuerySecurityObject`, `ntdll!NtClose`, `advapi32!WPP_SF_d`, `advapi32!PerfpDosError`
 - **Syscall Reach:** `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
 - **Callers (1 across corpus):** `kernelbase!BaseRegQueryInfoKeyOldInternal`
-- **Signature:** `std::uint32_t CBNT_WINAPI PerfRegQueryInfoKey(HKEY key, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3, std::uint32_t* outValue4, std::uint32_t* outValue5, std::uint32_t* outValue6, std::uint32_t* lengthNeeded, std::uint64_t* outQword)`
+- **Signature:** `std::uint32_t CBNT_WINAPI PerfRegQueryInfoKey(HKEY key, std::uintptr_t traceState, std::uintptr_t reservedAbiField, std::uint32_t* traceValueOut, std::uint32_t* traceValueOutPrimary, std::uint32_t* traceValueOutSecondary, std::uint32_t* traceValueOutTertiary, std::uint32_t* traceValueOutQuaternary, std::uint32_t* traceValueOutExtra, std::uint32_t* lengthNeeded, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14434,7 +14434,7 @@ Routine `PerfRegQueryInfoKey` in the Win32 security, registry, and services libr
 | 10 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -14457,7 +14457,7 @@ Routine `PerfRegQueryValue` in the Win32 security, registry, and services librar
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Direct Callees:** `advapi32!PerfRegQueryValueEx`
 - **Callers (1 across corpus):** `kernelbase!BaseRegQueryValueInternal`
-- **Signature:** `std::uintptr_t CBNT_WINAPI PerfRegQueryValue(HKEY key, const void* inputBuffer, std::uint32_t* outValue, std::uint32_t* outValue2, std::uint8_t* outputBytes, std::uint32_t* outValue3, std::uint32_t* outValue4)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI PerfRegQueryValue(HKEY key, const void* inputBuffer, std::uint32_t* traceValueOut, std::uint32_t* traceValueOutPrimary, std::uint8_t* outputBytes, std::uint32_t* traceValueOutSecondary, std::uint32_t* traceValueOutTertiary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14491,7 +14491,7 @@ Routine `PerfRegSetValue` in the Win32 security, registry, and services library 
 - **Direct Callees:** `ntdll!RtlRunOnceExecuteOnce`, `advapi32!WPP_SF_S`, `advapi32!GetQueryType`, `advapi32!PerflibciGetKeyPerflib`, `advapi32!PrivateRegQueryValueExT`, `ntdll!RtlGetThreadPreferredUILanguages`, `advapi32!operator new`, `kernel32!LocalFreeStub`, `ntdll!RtlInitUnicodeString`, `advapi32!PerfGetNames`
 - **Syscall Reach:** `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
 - **Callers (2 across corpus):** `kernelbase!BaseRegSetValueInternal`, `kernelbase!RegSetValueExW`
-- **Signature:** `std::uintptr_t CBNT_WINAPI PerfRegSetValue(std::int32_t value, wchar_t* string1, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint8_t* outputBytes, std::uint32_t flags)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI PerfRegSetValue(std::int32_t value, wchar_t* string1, std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uint8_t* outputBytes, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14503,7 +14503,7 @@ Routine `PerfRegSetValue` in the Win32 security, registry, and services library 
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 wchar_t string1Buf[64]{};
 const auto res = CbNt::Layers::AdvApi32::InvokePerfRegSetValue(0, string1Buf, 0ULL, 0ULL, nullptr, 0U);
@@ -14528,7 +14528,7 @@ Updates the value of a counter whose value is a pointer to the actual data. Prov
 | 3 | `address` | `void*` | `in` | `8/4B` | Pointer to the actual counter data. If NULL , the consumer receives ERROR_NO_DATA. |
 
 - **Returns:** If the function succeeds, it returns ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokePerfSetCounterRefValue(nullptr, nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -14551,7 +14551,7 @@ Specifies the layout of a particular counter set. (Forwarded directly from `adva
 | 2 | `templateSize` | `std::uint32_t` | `in` | `4/4B` | Size, in bytes, of the pTemplate buffer. |
 
 - **Returns:** If the function succeeds, it returns ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokePerfSetCounterSetInfo(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14575,7 +14575,7 @@ Updates the value of a counter whose value is a 4-byte unsigned integer. Provide
 | 3 | `value` | `std::uint32_t` | `in` | `4/4B` | New 4-byte counter value. |
 
 - **Returns:** If the function succeeds, it returns ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokePerfSetULongCounterValue(nullptr, nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14600,7 +14600,7 @@ Updates the value of a counter whose value is an 8-byte unsigned integer. Provid
 | 3 | `value` | `std::uint64_t` | `in` | `8/8B` | New 8-byte counter value. |
 
 - **Returns:** If the function succeeds, it returns ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokePerfSetULongLongCounterValue(nullptr, nullptr, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -14623,7 +14623,7 @@ Registers the provider. (Forwarded directly from `advapi32!PerfStartProvider` to
 | 2 | `phProvider` | `HANDLE*` | `out` | `8/4B` | Handle to the provider. You must call PerfStopProvider to release resources associated with the handle. |
 
 - **Returns:** If the function succeeds, it returns ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 HANDLE phProviderVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokePerfStartProvider(nullptr, nullptr, &phProviderVal);
@@ -14647,7 +14647,7 @@ Registers the provider. (Forwarded directly from `advapi32!PerfStartProviderEx` 
 | 2 | `provider` | `HANDLE*` | `out` | `8/4B` | Handle to the provider. You must call PerfStopProvider to release resources associated with the handle. |
 
 - **Returns:** If the function succeeds, it returns ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 HANDLE providerVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokePerfStartProviderEx(nullptr, nullptr, &providerVal);
@@ -14669,7 +14669,7 @@ Removes the provider's registration from the list of registered providers and fr
 | 0 | `providerHandle` | `HANDLE` | `in` | `8/4B` | Handle to the provider. |
 
 - **Returns:** If the function succeeds, it returns ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokePerfStopProvider(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -14694,7 +14694,7 @@ The PrivilegeCheck function determines whether a specified set of privileges are
 | 2 | `pfResult` | `std::int32_t*` | `out` | `8/4B` | A pointer to a value the function sets to indicate whether any or all of the specified privileges are enabled in the access token. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_NOACCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `STATUS_SUCCESS`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_ACCESS_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`
+- **Possible Error / Status Codes:** `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_NOACCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_ACCESS_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`
 ```cpp
 std::int32_t pfResultVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokePrivilegeCheck(nullptr, nullptr, &pfResultVal);
@@ -14747,7 +14747,7 @@ Routine `PrivilegedServiceAuditAlarmW` in the Win32 security, registry, and serv
 | 4 | `accessGranted` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying access granted. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INVALID_HANDLE`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOACCESS`, `STATUS_SUCCESS`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INVALID_HANDLE`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_DATATYPE_MISALIGNMENT`
+- **Possible Error / Status Codes:** `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INVALID_HANDLE`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOACCESS`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INVALID_HANDLE`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_DATATYPE_MISALIGNMENT`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokePrivilegedServiceAuditAlarmW(L"", L"", nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -14816,7 +14816,7 @@ The ProcessTrace function delivers events from one or more ETW trace processing 
 | 3 | `endTime` | `FILETIME*` | `in, opt` | `8/4B` | Pointer to an optional FILETIME structure that specifies the ending time period for which you want to receive events. The function does not deliver events with timestamps after _EndTime_. Windows Server 2003: This value is ignored for real-time event delivery. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_TIME`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_CANCELLED`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_TIME`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_CANCELLED`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeProcessTrace(nullptr, 0U, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -14839,7 +14839,7 @@ The QueryAllTraces function retrieves the properties and statistics for all even
 | 2 | `loggerCount` | `std::uint32_t*` | `out` | `8/4B` | Receives the number of traces for which data is returned. This may differ from the actual number of running event tracing sessions running if the caller does not have permissions to query all sessions. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_OUTOFMEMORY`
 ```cpp
 std::uint32_t loggerCountVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeQueryAllTracesA(nullptr, 0U, &loggerCountVal);
@@ -14865,7 +14865,7 @@ The QueryAllTraces function retrieves the properties and statistics for all even
 | 2 | `loggerCount` | `std::uint32_t*` | `out` | `8/4B` | Receives the number of traces for which data is returned. This may differ from the actual number of running event tracing sessions running if the caller does not have permissions to query all sessions. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_OUTOFMEMORY`, `ERROR_BAD_LENGTH`, `ERROR_BAD_PATHNAME`, `ERROR_ACCESS_DENIED`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_OUTOFMEMORY`, `ERROR_BAD_LENGTH`, `ERROR_BAD_PATHNAME`, `ERROR_ACCESS_DENIED`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`
 ```cpp
 std::uint32_t loggerCountVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeQueryAllTracesW(nullptr, 0U, &loggerCountVal);
@@ -14881,7 +14881,7 @@ Routine `QueryLocalUserServiceName` in the Win32 security, registry, and service
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!QueryLocalUserServiceName`
 - **Syscall Reach:** `NtOpenEvent`, `NtOpenProcessToken`, `NtClose`, `NtOpenThreadToken`, `NtSetInformationThread`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtTerminateProcess`
-- **Signature:** `std::uint32_t CBNT_WINAPI QueryLocalUserServiceName(std::uintptr_t contextValue, char* buffer, std::uint32_t* outValue)`
+- **Signature:** `std::uint32_t CBNT_WINAPI QueryLocalUserServiceName(std::uintptr_t secTarget, char* buffer, std::uint32_t* secValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14890,7 +14890,7 @@ Routine `QueryLocalUserServiceName` in the Win32 security, registry, and service
 | 2 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `QueryLocalUserServiceName` directly into `__imp_QueryLocalUserServiceName` (slot 2) during security and registry processing. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
 ```cpp
 char bufferBuf[64]{};
 std::uint32_t outValueVal{};
@@ -14915,7 +14915,7 @@ Retrieves a list of recovery agents for the specified file. In `advapi32.dll`, i
 | 1 | `pRecoveryAgents` | `void*` | `out` | `8/4B` | A pointer to a ENCRYPTION_CERTIFICATE_HASH_LIST structure that receives a list of recovery agents. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS . If the function fails, the return value is a system error code. For a complete list of error codes, see System Error Codes or the header file WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeQueryRecoveryAgentsOnEncryptedFile(L"", nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -14963,7 +14963,7 @@ Retrieves the optional configuration parameters of the specified service.
 | 4 | `pcbBytesNeeded` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of bytes required to store the configuration information, if the function fails with ERROR_INSUFFICIENT_BUFFER . |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeQueryServiceConfig2A(nullptr, 0U, nullptr, 0U, &pcbBytesNeededVal);
@@ -14991,7 +14991,7 @@ Retrieves the optional configuration parameters of the specified service.
 | 4 | `pcbBytesNeeded` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of bytes required to store the configuration information, if the function fails with ERROR_INSUFFICIENT_BUFFER . |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_DATA`, `ERROR_INVALID_LEVEL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_DATA`, `ERROR_INVALID_LEVEL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeQueryServiceConfig2W(nullptr, 0U, nullptr, 0U, &pcbBytesNeededVal);
@@ -15017,7 +15017,7 @@ Retrieves the configuration parameters of the specified service. Optional config
 | 3 | `pcbBytesNeeded` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of bytes needed to store all the configuration information, if the function fails with ERROR_INSUFFICIENT_BUFFER. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeQueryServiceConfigA(nullptr, nullptr, 0U, &pcbBytesNeededVal);
@@ -15044,7 +15044,7 @@ Retrieves the configuration parameters of the specified service. Optional config
 | 3 | `pcbBytesNeeded` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of bytes needed to store all the configuration information, if the function fails with ERROR_INSUFFICIENT_BUFFER. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeQueryServiceConfigW(nullptr, nullptr, 0U, &pcbBytesNeededVal);
@@ -15066,10 +15066,10 @@ Retrieves dynamic information related to the current service start. In `advapi32
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hServiceStatus` | `SERVICE_STATUS_HANDLE` | `in` | `4/4B` | A service status handle provided by RegisterServiceCtrlHandlerEx |
 | 1 | `dwInfoLevel` | `std::uint32_t` | `in` | `4/4B` | Indicates the information level. |
-| 2 | `ppDynamicInfo` | `void**` | `in` | `8/4B` | A dynamic information buffer. If this parameter is valid, the callback function must free the buffer after use with the LocalFree function. |
+| 2 | `ppDynamicInfo` | `void**` | `out` | `8/4B` | A dynamic information buffer. If this parameter is valid, the callback function must free the buffer after use with the LocalFree function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE. If the function fails, the return value is FALSE. When this happens the GetLastError function should be called to retrieve the error code.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* ppDynamicInfoOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeQueryServiceDynamicInformation(SERVICE_STATUS_HANDLE{}, 0U, &ppDynamicInfoOut);
@@ -15148,7 +15148,7 @@ The QueryServiceObjectSecurity function retrieves a copy of the security descrip
 | 4 | `pcbBytesNeeded` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of bytes needed to return the requested security descriptor information, if the function fails. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SECURITY_DESCR`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SECURITY_DESCR`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeQueryServiceObjectSecurity(nullptr, 0U, nullptr, 0U, &pcbBytesNeededVal);
@@ -15173,7 +15173,7 @@ Retrieves the current status of the specified service. This function has been su
 | 1 | `serviceStatus` | `SERVICE_STATUS*` | `out` | `8/4B` | A pointer to a SERVICE_STATUS structure that receives the status information. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeQueryServiceStatus(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15200,7 +15200,7 @@ Retrieves the current status of the specified service based on the specified inf
 | 4 | `pcbBytesNeeded` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of bytes needed to store all status information, if the function fails with ERROR_INSUFFICIENT_BUFFER. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The following errors can be returned.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_LEVEL`, `ERROR_SHUTDOWN_IN_PROGRESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_LEVEL`, `ERROR_SHUTDOWN_IN_PROGRESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeQueryServiceStatusEx(nullptr, 0U, nullptr, 0U, &pcbBytesNeededVal);
@@ -15225,7 +15225,7 @@ The QueryTrace function retrieves the property settings and session statistics f
 | 2 | `properties` | `void*` | `out` | `8/4B` | Pointer to an initialized EVENT_TRACE_PROPERTIES structure. You only need to set the Wnode.BufferSize member of the EVENT_TRACE_PROPERTIES structure. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `ERROR_BAD_PATHNAME`, `ERROR_MORE_DATA`, `ERROR_ACTIVE_CONNECTIONS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `ERROR_BAD_PATHNAME`, `ERROR_MORE_DATA`, `ERROR_ACTIVE_CONNECTIONS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeQueryTraceA(0ULL, "", nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15253,7 +15253,7 @@ Retrieves information about an ETW trace processing session opened by OpenTrace.
 | 6 | `returnLength` | `std::uint32_t*` | `out` | `8/4B` | The size in bytes of the data that the API wrote into _OutBuffer_. Used for variable length returns. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t returnLengthVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeQueryTraceProcessingHandle(0ULL, 0U, nullptr, 0U, nullptr, 0U, &returnLengthVal);
@@ -15279,7 +15279,7 @@ The QueryTrace function retrieves the property settings and session statistics f
 | 2 | `properties` | `void*` | `out` | `8/4B` | Pointer to an initialized EVENT_TRACE_PROPERTIES structure. You only need to set the Wnode.BufferSize member of the EVENT_TRACE_PROPERTIES structure. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `ERROR_BAD_PATHNAME`, `ERROR_MORE_DATA`, `ERROR_ACTIVE_CONNECTIONS`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `ERROR_BAD_PATHNAME`, `ERROR_MORE_DATA`, `ERROR_ACTIVE_CONNECTIONS`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeQueryTraceW(0ULL, L"", nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15294,7 +15294,7 @@ Routine `QueryUserServiceName` in the Win32 security, registry, and services lib
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!QueryUserServiceName`
 - **Syscall Reach:** `NtOpenEvent`, `NtOpenProcessToken`, `NtClose`, `NtOpenThreadToken`, `NtSetInformationThread`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtTerminateProcess`
-- **Signature:** `std::uint32_t CBNT_WINAPI QueryUserServiceName(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::int32_t value, char* buffer, std::uint32_t* outValue)`
+- **Signature:** `std::uint32_t CBNT_WINAPI QueryUserServiceName(std::uintptr_t secTarget, std::uintptr_t secAttribute, std::int32_t value, char* buffer, std::uint32_t* secValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -15305,7 +15305,7 @@ Routine `QueryUserServiceName` in the Win32 security, registry, and services lib
 | 4 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `QueryUserServiceName` directly into `__imp_QueryUserServiceName` (slot 4) during security and registry processing. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
 ```cpp
 char bufferBuf[64]{};
 std::uint32_t outValueVal{};
@@ -15331,7 +15331,7 @@ Routine `QueryUserServiceNameForContext` in the Win32 security, registry, and se
 | 3 | `bufferLength` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) referencing buffer length storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 wchar_t bufferBuf[64]{};
 std::uint32_t bufferLengthVal{};
@@ -15356,7 +15356,7 @@ Retrieves a list of users for the specified file. In `advapi32.dll`, it accepts 
 | 1 | `pUsers` | `void*` | `out` | `8/4B` | A pointer to a ENCRYPTION_CERTIFICATE_HASH_LIST structure that receives the list of users. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS . If the function fails, the return value is a system error code. For a complete list of error codes, see System Error Codes or the header file WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeQueryUsersOnEncryptedFile(L"", nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15379,7 +15379,7 @@ Backs up (export) encrypted files. This is one of a group of Encrypted File Syst
 | 2 | `pvContext` | `void*` | `in` | `8/4B` | A pointer to a system-defined context block. The context block is returned by the OpenEncryptedFileRaw function. Do not modify it. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS . If the function fails, it returns a nonzero error code defined in WinError.h. You can use FormatMessage with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic text description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeReadEncryptedFileRaw(nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15461,7 +15461,7 @@ Closes a handle to the specified registry key. In `advapi32.dll`, it accepts 1 p
 | 0 | `hKey` | `HKEY` | `in` | `8/4B` | A handle to the open key to be closed. The handle must have been opened by the RegCreateKeyEx , RegCreateKeyTransacted , RegOpenKeyEx , RegOpenKeyTransacted , or RegConnectRegistry function. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `STATUS_SINGLE_STEP`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `STATUS_SINGLE_STEP`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegCloseKey(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15486,7 +15486,7 @@ Establishes a connection to a predefined registry key on another computer.
 | 2 | `phkResult` | `HKEY*` | `out` | `8/4B` | A pointer to a variable that receives a key handle identifying the predefined handle on the remote computer. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `ERROR_FILENAME_EXCED_RANGE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegConnectRegistryA("", nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15538,7 +15538,7 @@ Routine `RegConnectRegistryExW` in the Win32 security, registry, and services li
 | 3 | `phkResult` | `HKEY*` | `out` | `8/4B` | Pointer (`HKEY*`) to caller-supplied storage receiving phk result on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_BUFFER_OVERFLOW`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_GEN_FAILURE`, `ERROR_ENVVAR_NOT_FOUND`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_BUFFER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_UNSUCCESSFUL`, `STATUS_VARIABLE_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_BUFFER_OVERFLOW`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_GEN_FAILURE`, `ERROR_ENVVAR_NOT_FOUND`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_BUFFER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_UNSUCCESSFUL`, `STATUS_VARIABLE_NOT_FOUND`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegConnectRegistryExW(L"", nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15563,7 +15563,7 @@ Establishes a connection to a predefined registry key on another computer.
 | 2 | `phkResult` | `HKEY*` | `out` | `8/4B` | A pointer to a variable that receives a key handle identifying the predefined handle on the remote computer. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_BUFFER_OVERFLOW`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_GEN_FAILURE`, `ERROR_ENVVAR_NOT_FOUND`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_BUFFER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_UNSUCCESSFUL`, `STATUS_VARIABLE_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_BUFFER_OVERFLOW`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_GEN_FAILURE`, `ERROR_ENVVAR_NOT_FOUND`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_BUFFER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_UNSUCCESSFUL`, `STATUS_VARIABLE_NOT_FOUND`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegConnectRegistryW(L"", nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15588,7 +15588,7 @@ Copies the specified registry key, along with its values and subkeys, to the spe
 | 2 | `hKeyDest` | `HKEY` | `in` | `8/4B` | A handle to the destination key. The calling process must have KEY_CREATE_SUB_KEY access to the key. This handle is returned by the RegCreateKeyEx or RegOpenKeyEx function, or it can be one of the predefined keys . |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegCopyTreeA(nullptr, "", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15612,7 +15612,7 @@ Copies the specified registry key, along with its values and subkeys, to the spe
 | 2 | `hKeyDest` | `HKEY` | `in` | `8/4B` | A handle to the destination key. The calling process must have KEY_CREATE_SUB_KEY access to the key. This handle is returned by the RegCreateKeyEx or RegOpenKeyEx function, or it can be one of the predefined keys . |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegCopyTreeW(nullptr, L"", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15637,7 +15637,7 @@ Creates the specified registry key. If the key already exists in the registry, t
 | 2 | `phkResult` | `HKEY*` | `out` | `8/4B` | A pointer to a variable that receives a handle to the opened or created key. If the key is not one of the predefined registry keys, call the RegCloseKey function after you have finished using the handle. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegCreateKeyA(nullptr, "", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15668,7 +15668,7 @@ Creates the specified registry key. If the key already exists, the function open
 | 8 | `disposition` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives one of the following disposition values. If lpdwDisposition is NULL , no disposition information is returned. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 char bufferBuf[64]{};
 std::uint32_t dispositionVal{};
@@ -15701,7 +15701,7 @@ Creates the specified registry key. If the key already exists, the function open
 | 8 | `disposition` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives one of the following disposition values. If lpdwDisposition is NULL , no disposition information is returned. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t wideBufferBuf[64]{};
 std::uint32_t dispositionVal{};
@@ -15735,7 +15735,7 @@ Creates the specified registry key and associates it with a transaction. If the 
 | 10 | `pExtendedParemeter` | `void*` | `in` | `8/4B` | This parameter is reserved and must be NULL . |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_TRANSACTION`, `ERROR_INVALID_HANDLE`, `ERROR_BADKEY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_TRANSACTION`, `ERROR_INVALID_HANDLE`, `ERROR_BADKEY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 char bufferBuf[64]{};
 std::uint32_t dispositionVal{};
@@ -15770,7 +15770,7 @@ Creates the specified registry key and associates it with a transaction. If the 
 | 10 | `pExtendedParemeter` | `void*` | `in` | `8/4B` | This parameter is reserved and must be NULL . |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_TRANSACTION`, `ERROR_INVALID_HANDLE`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_TRANSACTION`, `ERROR_INVALID_HANDLE`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t wideBufferBuf[64]{};
 std::uint32_t dispositionVal{};
@@ -15797,7 +15797,7 @@ Creates the specified registry key. If the key already exists in the registry, t
 | 2 | `phkResult` | `HKEY*` | `out` | `8/4B` | A pointer to a variable that receives a handle to the opened or created key. If the key is not one of the predefined registry keys, call the RegCloseKey function after you have finished using the handle. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegCreateKeyW(nullptr, L"", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15821,7 +15821,7 @@ Deletes a subkey and its values. Note that key names are not case sensitive. 64-
 | 1 | `subKey` | `const char*` | `in` | `8/4B` | The name of the key to be deleted. It must be a subkey of the key that hKey identifies, but it cannot have subkeys. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. To get a generic description of the error, you can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_IO_PENDING`, `ERROR_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_IO_PENDING`, `ERROR_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegDeleteKeyA(nullptr, "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15847,7 +15847,7 @@ Deletes a subkey and its values from the specified platform-specific view of the
 | 3 | `reserved` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved and must be zero. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_2`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_2`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegDeleteKeyExA(nullptr, "", 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15873,7 +15873,7 @@ Deletes a subkey and its values from the specified platform-specific view of the
 | 3 | `reserved` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved and must be zero. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegDeleteKeyExW(nullptr, L"", 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15900,7 +15900,7 @@ Deletes a subkey and its values from the specified platform-specific view of the
 | 5 | `pExtendedParameter` | `void*` | `in` | `8/4B` | This parameter is reserved and must be NULL . |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_TRANSACTION`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_2`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_TRANSACTION`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_2`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegDeleteKeyTransactedA(nullptr, "", 0U, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15928,7 +15928,7 @@ Deletes a subkey and its values from the specified platform-specific view of the
 | 5 | `pExtendedParameter` | `void*` | `in` | `8/4B` | This parameter is reserved and must be NULL . |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_TRANSACTION`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_TRANSACTION`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegDeleteKeyTransactedW(nullptr, L"", 0U, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15952,7 +15952,7 @@ Removes the specified value from the specified registry key and subkey.
 | 2 | `valueName` | `const char*` | `in, opt` | `8/4B` | The registry value to be removed from the key. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegDeleteKeyValueA(nullptr, "", "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15977,7 +15977,7 @@ Removes the specified value from the specified registry key and subkey.
 | 2 | `valueName` | `const wchar_t*` | `in, opt` | `8/4B` | The registry value to be removed from the key. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegDeleteKeyValueW(nullptr, L"", L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16001,7 +16001,7 @@ Deletes a subkey and its values. Note that key names are not case sensitive. 64-
 | 1 | `subKey` | `const wchar_t*` | `in` | `8/4B` | The name of the key to be deleted. It must be a subkey of the key that hKey identifies, but it cannot have subkeys. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. To get a generic description of the error, you can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_GEN_FAILURE`, `ERROR_INVALID_OWNER`, `ERROR_ALREADY_EXISTS`, `ERROR_IO_PENDING`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_GEN_FAILURE`, `ERROR_INVALID_OWNER`, `ERROR_ALREADY_EXISTS`, `ERROR_IO_PENDING`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegDeleteKeyW(nullptr, L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16024,7 +16024,7 @@ Deletes the subkeys and values of the specified key recursively. In `advapi32.dl
 | 1 | `subKey` | `const char*` | `in, opt` | `8/4B` | The name of the key. This key must be a subkey of the key identified by the hKey parameter. If this parameter is NULL , the subkeys and values of hKey are deleted. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegDeleteTreeA(nullptr, "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16048,7 +16048,7 @@ Deletes the subkeys and values of the specified key recursively. In `advapi32.dl
 | 1 | `subKey` | `const wchar_t*` | `in, opt` | `8/4B` | The name of the key. This key must be a subkey of the key identified by the hKey parameter. If this parameter is NULL , the subkeys and values of hKey are deleted. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegDeleteTreeW(nullptr, L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16072,7 +16072,7 @@ Removes a named value from the specified registry key. Note that value names are
 | 1 | `valueName` | `const char*` | `in, opt` | `8/4B` | The registry value to be removed. If this parameter is NULL or an empty string, the value set by the RegSetValueEx function is removed. For more information, see Registry Element Size Limits . |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegDeleteValueA(nullptr, "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16096,7 +16096,7 @@ Removes a named value from the specified registry key. Note that value names are
 | 1 | `valueName` | `const wchar_t*` | `in, opt` | `8/4B` | The registry value to be removed. If this parameter is NULL or an empty string, the value set by the RegSetValue function is removed. For more information, see Registry Element Size Limits . |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_FILE_NOT_FOUND`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_FILE_NOT_FOUND`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegDeleteValueW(nullptr, L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16114,7 +16114,7 @@ Disables handle caching of the predefined registry handle for HKEY_CURRENT_USER 
 - **Signature:** `std::int32_t CBNT_WINAPI RegDisablePredefinedCache()`
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_ACCESS_DENIED`, `ERROR_ALERTED`, `WAIT_TIMEOUT`, `ERROR_KERNEL_APC`, `ERROR_USER_APC`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_ALERTED`, `WAIT_TIMEOUT`, `ERROR_KERNEL_APC`, `ERROR_USER_APC`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegDisablePredefinedCache();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16132,7 +16132,7 @@ Disables handle caching for all predefined registry handles for the current proc
 - **Signature:** `std::int32_t CBNT_WINAPI RegDisablePredefinedCacheEx()`
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_ACCESS_DENIED`, `ERROR_ALERTED`, `WAIT_TIMEOUT`, `ERROR_KERNEL_APC`, `ERROR_USER_APC`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_ALERTED`, `WAIT_TIMEOUT`, `ERROR_KERNEL_APC`, `ERROR_USER_APC`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegDisablePredefinedCacheEx();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16153,7 +16153,7 @@ Disables registry reflection for the specified key. Disabling reflection for a k
 | 0 | `hBase` | `HKEY` | `in` | `8/4B` | A handle to an open registry key. This handle is returned by the RegCreateKeyEx , RegCreateKeyTransacted , RegOpenKeyEx , or RegOpenKeyTransacted function; it cannot specify a key on a remote computer. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegDisableReflectionKey(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16174,7 +16174,7 @@ Restores registry reflection for the specified disabled key. Restoring reflectio
 | 0 | `hBase` | `HKEY` | `in` | `8/4B` | A handle to the registry key that was previously disabled using the RegDisableReflectionKey function. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegEnableReflectionKey(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16200,7 +16200,7 @@ Enumerates the subkeys of the specified open registry key. The function retrieve
 | 3 | `cchName` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer pointed to by the lpName parameter, in TCHARs . To determine the required buffer size, use the RegQueryInfoKey function to determine the size of the largest subkey for the key identified by the hKey parameter. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 char nameBuf[64]{};
 const auto res = CbNt::Layers::AdvApi32::InvokeRegEnumKeyA(nullptr, 0U, nameBuf, 0U);
@@ -16231,7 +16231,7 @@ Enumerates the subkeys of the specified open registry key. The function retrieve
 | 7 | `lastWriteTime` | `FILETIME*` | `out, opt` | `8/4B` | A pointer to FILETIME structure that receives the time at which the enumerated subkey was last written. This parameter can be NULL . |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 char nameBuf[64]{};
 std::uint32_t name2Val{};
@@ -16266,7 +16266,7 @@ Enumerates the subkeys of the specified open registry key. The function retrieve
 | 7 | `lastWriteTime` | `FILETIME*` | `out, opt` | `8/4B` | A pointer to FILETIME structure that receives the time at which the enumerated subkey was last written. This parameter can be NULL . |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t nameBuf[64]{};
 std::uint32_t name2Val{};
@@ -16297,7 +16297,7 @@ Enumerates the subkeys of the specified open registry key. The function retrieve
 | 3 | `cchName` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer pointed to by the lpName parameter, in TCHARs . To determine the required buffer size, use the RegQueryInfoKey function to determine the size of the largest subkey for the key identified by the hKey parameter. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t nameBuf[64]{};
 const auto res = CbNt::Layers::AdvApi32::InvokeRegEnumKeyW(nullptr, 0U, nameBuf, 0U);
@@ -16328,7 +16328,7 @@ Enumerates the values for the specified open registry key. The function copies o
 | 7 | `data2` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a variable that specifies the size of the buffer pointed to by the lpData parameter, in bytes. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 char valueNameBuf[64]{};
 std::uint32_t valueName2Val{};
@@ -16363,7 +16363,7 @@ Enumerates the values for the specified open registry key. The function copies o
 | 7 | `data2` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a variable that specifies the size of the buffer pointed to by the lpData parameter, in bytes. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a system error code . If there are no more values available, the function returns ERROR_NO_MORE_ITEMS. If the lpData buffer is too small to receive the value, the function returns ERROR_MORE_DATA.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t valueNameBuf[64]{};
 std::uint32_t valueName2Val{};
@@ -16391,7 +16391,7 @@ Writes all the attributes of the specified open registry key into the registry.
 | 0 | `hKey` | `HKEY` | `in` | `8/4B` | A handle to an open registry key. The key must have been opened with the KEY_QUERY_VALUE access right. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_READY`, `ERROR_REGISTRY_IO_FAILED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_READY`, `ERROR_REGISTRY_IO_FAILED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegFlushKey(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16417,7 +16417,7 @@ The RegGetKeySecurity function retrieves a copy of the security descriptor prote
 | 3 | `securityDescriptor` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a buffer that receives a copy of the requested security descriptor. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t securityDescriptorVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeRegGetKeySecurity(nullptr, 0U, nullptr, &securityDescriptorVal);
@@ -16447,7 +16447,7 @@ Retrieves the type and data for the specified registry value. In `advapi32.dll`,
 | 6 | `pcbData` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a variable that specifies the size of the buffer pointed to by the pvData parameter, in bytes. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t pdwTypeVal{};
 std::uint32_t pcbDataVal{};
@@ -16478,7 +16478,7 @@ Retrieves the type and data for the specified registry value. In `advapi32.dll`,
 | 6 | `pcbData` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a variable that specifies the size of the buffer pointed to by the pvData parameter, in bytes. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t pdwTypeVal{};
 std::uint32_t pcbDataVal{};
@@ -16506,7 +16506,7 @@ Loads the specified registry hive as an application hive. In `advapi32.dll`, it 
 | 4 | `reserved` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_BAD_TOKEN_TYPE`, `ERROR_NOT_READY`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_BAD_TOKEN_TYPE`, `ERROR_NOT_READY`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegLoadAppKeyA("", nullptr, 0U, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16533,7 +16533,7 @@ Loads the specified registry hive as an application hive. In `advapi32.dll`, it 
 | 4 | `reserved` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_BAD_TOKEN_TYPE`, `ERROR_NOT_READY`, `ERROR_INVALID_HANDLE`, `STATUS_NAME_TOO_LONG`, `STATUS_SUCCESS`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_PARAMETER_1`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_CALLBACK_BYPASS`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_BAD_TOKEN_TYPE`, `ERROR_NOT_READY`, `ERROR_INVALID_HANDLE`, `STATUS_NAME_TOO_LONG`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_PARAMETER_1`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_CALLBACK_BYPASS`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegLoadAppKeyW(L"", nullptr, 0U, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16557,7 +16557,7 @@ Creates a subkey under HKEY_USERS or HKEY_LOCAL_MACHINE and loads the data from 
 | 2 | `file` | `const char*` | `in` | `8/4B` | The name of the file containing the registry data. This file must be a local file that was created with the RegSaveKey function. If this file does not exist, a file is created with the specified name. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegLoadKeyA(nullptr, "", "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16582,7 +16582,7 @@ Creates a subkey under HKEY_USERS or HKEY_LOCAL_MACHINE and loads the data from 
 | 2 | `file` | `const wchar_t*` | `in` | `8/4B` | The name of the file containing the registry data. This file must be a local file that was created with the RegSaveKey function. If this file does not exist, a file is created with the specified name. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegLoadKeyW(nullptr, L"", L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16609,7 +16609,7 @@ Loads the specified string from the specified key and subkey. In `advapi32.dll`,
 | 6 | `pszDirectory` | `const char*` | `in, opt` | `8/4B` | The directory path. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a system error code . If the pcbData buffer is too small to receive the string, the function returns ERROR_MORE_DATA. The ANSI version of this function returns ERROR_CALL_NOT_IMPLEMENTED.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_CALL_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_CALL_NOT_IMPLEMENTED`
 ```cpp
 char pszOutBufBuf[64]{};
 std::uint32_t pcbDataVal{};
@@ -16640,7 +16640,7 @@ Loads the specified string from the specified key and subkey. In `advapi32.dll`,
 | 6 | `pszDirectory` | `const wchar_t*` | `in, opt` | `8/4B` | The directory path. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a system error code . If the pcbData buffer is too small to receive the string, the function returns ERROR_MORE_DATA. The ANSI version of this function returns ERROR_CALL_NOT_IMPLEMENTED.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILE_NOT_FOUND`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILE_NOT_FOUND`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 wchar_t pszOutBufBuf[64]{};
 std::uint32_t pcbDataVal{};
@@ -16669,7 +16669,7 @@ Notifies the caller about changes to the attributes or contents of a specified r
 | 4 | `fAsynchronous` | `std::int32_t` | `in` | `4/4B` | If this parameter is TRUE , the function returns immediately and reports changes by signaling the specified event. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegNotifyChangeKeyValue(nullptr, 0, 0U, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16693,7 +16693,7 @@ Retrieves a handle to the HKEY_CURRENT_USER key for the user the current thread 
 | 1 | `phkResult` | `HKEY*` | `out` | `8/4B` | A pointer to a variable that receives a handle to the opened key. When you no longer need the returned handle, call the RegCloseKey function to close it. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegOpenCurrentUser(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16718,7 +16718,7 @@ Opens the specified registry key. Note This function is provided only for compat
 | 2 | `phkResult` | `HKEY*` | `out` | `8/4B` | A pointer to a variable that receives a handle to the opened key. If the key is not one of the predefined registry keys, call the RegCloseKey function after you have finished using the handle. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegOpenKeyA(nullptr, "", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16745,7 +16745,7 @@ Opens the specified registry key. Note that key names are not case sensitive. To
 | 4 | `phkResult` | `HKEY*` | `out` | `8/4B` | A pointer to a variable that receives a handle to the opened key. If the key is not one of the predefined registry keys, call the RegCloseKey function after you have finished using the handle. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegOpenKeyExA(nullptr, "", 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16772,7 +16772,7 @@ Opens the specified registry key. Note that key names are not case sensitive. To
 | 4 | `phkResult` | `HKEY*` | `out` | `8/4B` | A pointer to a variable that receives a handle to the opened key. If the key is not one of the predefined registry keys, call the RegCloseKey function after you have finished using the handle. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegOpenKeyExW(nullptr, L"", 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16800,7 +16800,7 @@ Opens the specified registry key and associates it with a transaction. Note that
 | 6 | `pExtendedParemeter` | `void*` | `in` | `8/4B` | This parameter is reserved and must be NULL . |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_TRANSACTION`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_TRANSACTION`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegOpenKeyTransactedA(nullptr, "", 0U, 0U, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16829,7 +16829,7 @@ Opens the specified registry key and associates it with a transaction. Note that
 | 6 | `pExtendedParemeter` | `void*` | `in` | `8/4B` | This parameter is reserved and must be NULL . |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_TRANSACTION`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_TRANSACTION`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegOpenKeyTransactedW(nullptr, L"", 0U, 0U, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16854,7 +16854,7 @@ Opens the specified registry key. Note This function is provided only for compat
 | 2 | `phkResult` | `HKEY*` | `out` | `8/4B` | A pointer to a variable that receives a handle to the opened key. If the key is not one of the predefined registry keys, call the RegCloseKey function after you have finished using the handle. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegOpenKeyW(nullptr, L"", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16880,7 +16880,7 @@ Retrieves a handle to the HKEY_CLASSES_ROOT key for a specified user. The user i
 | 3 | `phkResult` | `HKEY*` | `out` | `8/4B` | A pointer to a variable that receives a handle to the opened key. When you no longer need the returned handle, call the RegCloseKey function to close it. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_TOKEN`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_NOT_FOUND`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_NO_TOKEN`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_TOKEN`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_NO_TOKEN`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegOpenUserClassesRoot(nullptr, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16904,7 +16904,7 @@ Maps a predefined registry key to the specified registry key. In `advapi32.dll`,
 | 1 | `hNewHKey` | `HKEY` | `in, opt` | `8/4B` | A handle to an open registry key. This handle is returned by the RegCreateKeyEx or RegOpenKeyEx function. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_HANDLE_REVOKED`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_HANDLE_REVOKED`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegOverridePredefKey(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16938,7 +16938,7 @@ Retrieves information about the specified registry key. In `advapi32.dll`, it ac
 | 11 | `lastWriteTime` | `void*` | `out, opt` | `8/4B` | A pointer to a FILETIME structure that receives the last write time. This parameter can be NULL . The function sets the members of the FILETIME structure to indicate the last time that the key or any of its value entries is modified. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a system error code . If the lpClass buffer is too small to receive the name of the class, the function returns ERROR_MORE_DATA.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 char bufferBuf[64]{};
 std::uint32_t outValueVal{};
@@ -16982,7 +16982,7 @@ Retrieves information about the specified registry key. In `advapi32.dll`, it ac
 | 11 | `lastWriteTime` | `FILETIME*` | `out, opt` | `8/4B` | A pointer to a FILETIME structure that receives the last write time. This parameter can be NULL . The function sets the members of the FILETIME structure to indicate the last time that the key or any of its value entries is modified. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a system error code . If the lpClass buffer is too small to receive the name of the class, the function returns ERROR_MORE_DATA.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_GEN_FAILURE`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_GEN_FAILURE`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t wideBufferBuf[64]{};
 std::uint32_t outValueVal{};
@@ -17018,8 +17018,8 @@ Retrieves the type and data for a list of value names associated with an open re
 | 3 | `valueBuf` | `char*` | `out, opt` | `8/4B` | A pointer to a buffer. If the function succeeds, the buffer receives the data for each value. |
 | 4 | `ldwTotsize` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a variable that specifies the size of the buffer pointed to by the lpValueBuf parameter, in bytes. |
 
-- **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the following error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_CANTREAD`, `ERROR_MORE_DATA`, `ERROR_TRANSFER_TOO_LONG`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_CANTREAD`, `ERROR_MORE_DATA`, `ERROR_TRANSFER_TOO_LONG`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 char valueBufBuf[64]{};
 std::uint32_t ldwTotsizeVal{};
@@ -17047,8 +17047,8 @@ Retrieves the type and data for a list of value names associated with an open re
 | 3 | `valueBuf` | `wchar_t*` | `out, opt` | `8/4B` | A pointer to a buffer. If the function succeeds, the buffer receives the data for each value. |
 | 4 | `ldwTotsize` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a variable that specifies the size of the buffer pointed to by the lpValueBuf parameter, in bytes. |
 
-- **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the following error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_CANTREAD`, `ERROR_MORE_DATA`, `ERROR_TRANSFER_TOO_LONG`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_CANTREAD`, `ERROR_MORE_DATA`, `ERROR_TRANSFER_TOO_LONG`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t valueBufBuf[64]{};
 std::uint32_t ldwTotsizeVal{};
@@ -17072,7 +17072,7 @@ Determines whether reflection has been disabled or enabled for the specified key
 | 1 | `bIsReflectionDisabled` | `std::int32_t*` | `out` | `8/4B` | A value that indicates whether reflection has been disabled through RegDisableReflectionKey or enabled through RegEnableReflectionKey . |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 std::int32_t bIsReflectionDisabledVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeRegQueryReflectionKey(nullptr, &bIsReflectionDisabledVal);
@@ -17099,7 +17099,7 @@ Retrieves the data associated with the default or unnamed value of a specified r
 | 3 | `data2` | `std::int32_t*` | `inout, opt` | `8/4B` | A pointer to a variable that specifies the size of the buffer pointed to by the lpValue parameter, in bytes. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a system error code . If the lpValue buffer is too small to receive the value, the function returns ERROR_MORE_DATA.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_FILE_NOT_FOUND`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_FILE_NOT_FOUND`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 char dataBuf[64]{};
 std::int32_t data2Val{};
@@ -17129,7 +17129,7 @@ Retrieves the type and data for the specified value name associated with an open
 | 5 | `data2` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a variable that specifies the size of the buffer pointed to by the lpData parameter, in bytes. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t reservedVal{};
 std::uint32_t typeVal{};
@@ -17160,7 +17160,7 @@ Retrieves the type and data for the specified value name associated with an open
 | 5 | `data2` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a variable that specifies the size of the buffer pointed to by the lpData parameter, in bytes. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t reservedVal{};
 std::uint32_t typeVal{};
@@ -17189,7 +17189,7 @@ Retrieves the data associated with the default or unnamed value of a specified r
 | 3 | `data2` | `std::int32_t*` | `inout, opt` | `8/4B` | A pointer to a variable that specifies the size of the buffer pointed to by the lpValue parameter, in bytes. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a system error code . If the lpValue buffer is too small to receive the value, the function returns ERROR_MORE_DATA.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_FILE_NOT_FOUND`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_FILE_NOT_FOUND`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t dataBuf[64]{};
 std::int32_t data2Val{};
@@ -17216,7 +17216,7 @@ Routine `RegRenameKey` in the Win32 security, registry, and services library (`a
 | 2 | `newKeyName` | `const wchar_t*` | `in, opt` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying new key name. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_WRITE_PROTECT`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_READY`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_WRITE_PROTECT`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_READY`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegRenameKey(nullptr, L"", L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17241,7 +17241,7 @@ Replaces the file backing a registry key and all its subkeys with another file, 
 | 3 | `oldFile` | `const char*` | `in` | `8/4B` | The name of the file that receives a backup copy of the registry information being replaced. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_IO_PENDING`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_GEN_FAILURE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_OWNER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_IO_PENDING`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_GEN_FAILURE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_OWNER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegReplaceKeyA(nullptr, "", "", "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17267,7 +17267,7 @@ Replaces the file backing a registry key and all its subkeys with another file, 
 | 3 | `oldFile` | `const wchar_t*` | `in` | `8/4B` | The name of the file that receives a backup copy of the registry information being replaced. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_IO_PENDING`, `ERROR_GEN_FAILURE`, `ERROR_INVALID_OWNER`, `ERROR_ALREADY_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_IO_PENDING`, `ERROR_GEN_FAILURE`, `ERROR_INVALID_OWNER`, `ERROR_ALREADY_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegReplaceKeyW(nullptr, L"", L"", L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17291,7 +17291,7 @@ Reads the registry information in a specified file and copies it over the specif
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | The flags that indicate how the key or keys are to be restored. This parameter can be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegRestoreKeyA(nullptr, "", 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17316,7 +17316,7 @@ Reads the registry information in a specified file and copies it over the specif
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | The flags that indicate how the key or keys are to be restored. This parameter can be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegRestoreKeyW(nullptr, L"", 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17340,7 +17340,7 @@ Saves the specified key and all of its subkeys and values to a new file, in the 
 | 2 | `securityAttributes` | `const SECURITY_ATTRIBUTES*` | `in, opt` | `8/4B` | A pointer to a SECURITY_ATTRIBUTES structure that specifies a security descriptor for the new file. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_ALREADY_EXISTS`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_IO_PENDING`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `ERROR_INVALID_OWNER`
+- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_IO_PENDING`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `ERROR_INVALID_OWNER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegSaveKeyA(nullptr, "", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17365,7 +17365,7 @@ Saves the specified key and all of its subkeys and values to a registry file, in
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | The format of the saved key or hive. This parameter can be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegSaveKeyExA(nullptr, "", nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17390,7 +17390,7 @@ Saves the specified key and all of its subkeys and values to a registry file, in
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | The format of the saved key or hive. This parameter can be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegSaveKeyExW(nullptr, L"", nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17415,7 +17415,7 @@ Saves the specified key and all of its subkeys and values to a new file, in the 
 | 2 | `securityAttributes` | `const SECURITY_ATTRIBUTES*` | `in, opt` | `8/4B` | A pointer to a SECURITY_ATTRIBUTES structure that specifies a security descriptor for the new file. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_ALREADY_EXISTS`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_IO_PENDING`, `ERROR_INVALID_PARAMETER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_GEN_FAILURE`, `ERROR_INVALID_OWNER`
+- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_IO_PENDING`, `ERROR_INVALID_PARAMETER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_GEN_FAILURE`, `ERROR_INVALID_OWNER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegSaveKeyW(nullptr, L"", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17440,7 +17440,7 @@ The RegSetKeySecurity function sets the security of an open registry key.
 | 2 | `pSecurityDescriptor` | `void*` | `in` | `8/4B` | A pointer to a SECURITY_DESCRIPTOR structure that specifies the security attributes to set for the specified key. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_BADKEY`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`
+- **Possible Error / Status Codes:** `ERROR_BADKEY`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegSetKeySecurity(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17467,7 +17467,7 @@ Sets the data for the specified value in the specified registry key and subkey.
 | 5 | `cbData` | `std::uint32_t` | `in` | `4/4B` | The size of the information pointed to by the lpData parameter, in bytes. If the data is of type REG_SZ, REG_EXPAND_SZ, or REG_MULTI_SZ, cbData must include the size of the terminating null character or characters. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegSetKeyValueA(nullptr, "", "", 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17495,7 +17495,7 @@ Sets the data for the specified value in the specified registry key and subkey.
 | 5 | `cbData` | `std::uint32_t` | `in` | `4/4B` | The size of the information pointed to by the lpData parameter, in bytes. If the data is of type REG_SZ, REG_EXPAND_SZ, or REG_MULTI_SZ, cbData must include the size of the terminating null character or characters. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegSetKeyValueW(nullptr, L"", L"", 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17522,7 +17522,7 @@ Sets the data for the default or unnamed value of a specified registry key. The 
 | 4 | `cbData` | `std::uint32_t` | `in` | `4/4B` | This parameter is ignored. The function calculates this value based on the size of the data in the lpData parameter. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_BADKEY`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_BADKEY`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegSetValueA(nullptr, "", 0U, "", 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17550,7 +17550,7 @@ Sets the data and type of a specified value under a registry key. In `advapi32.d
 | 5 | `cbData` | `std::uint32_t` | `in` | `4/4B` | The size of the information pointed to by the lpData parameter, in bytes. If the data is of type REG_SZ, REG_EXPAND_SZ, or REG_MULTI_SZ, cbData must include the size of the terminating null character or characters. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegSetValueExA(nullptr, "", 0U, 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17578,7 +17578,7 @@ Sets the data and type of a specified value under a registry key. In `advapi32.d
 | 5 | `cbData` | `std::uint32_t` | `in` | `4/4B` | The size of the information pointed to by the lpData parameter, in bytes. If the data is of type REG_SZ, REG_EXPAND_SZ, or REG_MULTI_SZ, cbData must include the size of the terminating null character or characters. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegSetValueExW(nullptr, L"", 0U, 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17605,7 +17605,7 @@ Sets the data for the default or unnamed value of a specified registry key. The 
 | 4 | `cbData` | `std::uint32_t` | `in` | `4/4B` | This parameter is ignored. The function calculates this value based on the size of the data in the lpData parameter. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegSetValueW(nullptr, L"", 0U, L"", 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17628,7 +17628,7 @@ Unloads the specified registry key and its subkeys from the registry. Applicatio
 | 1 | `subKey` | `const char*` | `in, opt` | `8/4B` | The name of the subkey to be unloaded. The key referred to by the lpSubKey parameter must have been created by using the RegLoadKey function. Key names are not case sensitive. For more information, see Registry Element Size Limits . |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegUnLoadKeyA(nullptr, "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17652,7 +17652,7 @@ Unloads the specified registry key and its subkeys from the registry. Applicatio
 | 1 | `subKey` | `const wchar_t*` | `in, opt` | `8/4B` | The name of the subkey to be unloaded. The key referred to by the lpSubKey parameter must have been created by using the RegLoadKey function. Key names are not case sensitive. For more information, see Registry Element Size Limits . |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_GEN_FAILURE`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_GEN_FAILURE`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegUnLoadKeyW(nullptr, L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17713,17 +17713,17 @@ Routine `RegisterIdleTask` in the Win32 security, registry, and services library
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernel32!GetCurrentProcessId`, `kernel32!CreateEventW`, `kernel32!GetLastError`, `rpcrt4!NdrClientCall3`, `kernel32!CloseHandle`
 - **Syscall Reach:** `NtCreateEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
-- **Signature:** `std::uint32_t CBNT_WINAPI RegisterIdleTask(std::int32_t value, std::uintptr_t contextValue, HANDLE* outHandle, HANDLE* outHandle2)`
+- **Signature:** `std::uint32_t CBNT_WINAPI RegisterIdleTask(std::int32_t value, std::uintptr_t registryAttribute, HANDLE* outHandle, HANDLE* outHandle2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RegisterIdleTask` directly into `ItCliRegisterIdleTask` (slot 1) during registry key or value processing. |
+| 1 | `registryAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RegisterIdleTask` directly into `ItCliRegisterIdleTask` (slot 1) during registry key or value processing. |
 | 2 | `outHandle` | `HANDLE*` | `out` | `8/4B` | Pointer (`HANDLE*`) to caller-supplied storage receiving out handle on output. |
 | 3 | `outHandle2` | `HANDLE*` | `out` | `8/4B` | Pointer (`HANDLE*`) to caller-supplied storage receiving out handle2 on output. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER_4`
+- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER_4`
 ```cpp
 HANDLE outHandleVal{};
 HANDLE outHandle2Val{};
@@ -17748,7 +17748,7 @@ Registers a function to handle service control requests. This function has been 
 | 1 | `handlerProc` | `void*` | `in` | `8/4B` | A pointer to the handler function to be registered. For more information, see Handler . |
 
 - **Returns:** If the function succeeds, the return value is a service status handle. If the function fails, the return value is zero. To get extended error information, call GetLastError . The following error codes can be set by the service control manager.
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_SERVICE_NOT_IN_EXE`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_SERVICE_NOT_IN_EXE`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegisterServiceCtrlHandlerA("", nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -17772,7 +17772,7 @@ Registers a function to handle extended service control requests. In `advapi32.d
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Any user-defined data. This parameter, which is passed to the handler function, can help identify the service when multiple services share a process. |
 
 - **Returns:** If the function succeeds, the return value is a service status handle. If the function fails, the return value is zero. To get extended error information, call GetLastError . The following error codes can be set by the service control manager.
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_SERVICE_NOT_IN_EXE`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_SERVICE_NOT_IN_EXE`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRegisterServiceCtrlHandlerExA("", nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -17848,7 +17848,7 @@ The RegisterTraceGuids function registers a Classic (Windows 2000-style) ETW eve
 | 7 | `registrationHandle` | `std::uint64_t*` | `out` | `8/4B` | Receives the provider's registration handle. Use the returned handle when you call the UnregisterTraceGuids function. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
 ```cpp
 std::uint64_t registrationHandleVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeRegisterTraceGuidsA(nullptr, nullptr, nullptr, 0U, nullptr, "", "", &registrationHandleVal);
@@ -17878,7 +17878,7 @@ The RegisterTraceGuids function registers a Classic (Windows 2000-style) ETW eve
 | 7 | `registrationHandle` | `std::uint64_t*` | `out` | `8/4B` | Receives the provider's registration handle. Use the returned handle when you call the UnregisterTraceGuids function. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint64_t registrationHandleVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeRegisterTraceGuidsW(nullptr, nullptr, nullptr, 0U, nullptr, L"", L"", &registrationHandleVal);
@@ -17903,7 +17903,7 @@ Register COM callback functions for WCT. In `advapi32.dll`, it accepts 2 paramet
 | 1 | `activationStateCallback` | `const void*` | `in` | `8/4B` | The address of the CoGetActivationState function. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::AdvApi32::InvokeRegisterWaitChainCOMCallback(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -17917,14 +17917,14 @@ Routine `RemoteRegEnumKeyWrapper` in the Win32 security, registry, and services 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `msvcrt!memmove`, `kernel32!LocalFreeStub`
 - **Callers (2 across corpus):** `kernelbase!RegEnumKeyExA`, `kernelbase!RegEnumKeyExW`
-- **Signature:** `std::uintptr_t CBNT_WINAPI RemoteRegEnumKeyWrapper(std::uintptr_t contextValue, std::uint32_t flags, std::uintptr_t contextValue2, std::uintptr_t contextValue3, void* context)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI RemoteRegEnumKeyWrapper(std::uintptr_t flagsPrimary, std::uint32_t flags, std::uintptr_t secState, std::uintptr_t secStatePrimary, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` bitmask tested by `RemoteRegEnumKeyWrapper` to select security and registry execution options. |
+| 0 | `flagsPrimary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` bitmask tested by `RemoteRegEnumKeyWrapper` to select security and registry execution options. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegEnumKeyWrapper` directly into `NdrClientCall3` (slot 5) during security and registry processing. |
-| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegEnumKeyWrapper` directly into `NdrClientCall3` (slot 7) during security and registry processing. |
+| 2 | `secState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegEnumKeyWrapper` directly into `NdrClientCall3` (slot 5) during security and registry processing. |
+| 3 | `secStatePrimary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegEnumKeyWrapper` directly into `NdrClientCall3` (slot 7) during security and registry processing. |
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -17943,7 +17943,7 @@ Routine `RemoteRegEnumValueWrapper` in the Win32 security, registry, and service
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!I_RpcSNCHOption`, `rpcrt4!NdrClientCall3`, `msvcrt!memmove`, `kernel32!LocalFreeStub`
 - **Callers (2 across corpus):** `kernelbase!RegEnumValueA`, `kernelbase!RegEnumValueW`
-- **Signature:** `std::uint32_t CBNT_WINAPI RemoteRegEnumValueWrapper(std::uintptr_t contextValue, std::uint32_t flags, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5, std::uintptr_t contextValue6)`
+- **Signature:** `std::uint32_t CBNT_WINAPI RemoteRegEnumValueWrapper(std::uintptr_t flagsPrimary, std::uint32_t flags, std::uintptr_t secState, std::uintptr_t secExtent, std::uintptr_t secContext, std::uintptr_t secAuxData, std::uintptr_t secTag)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17971,7 +17971,7 @@ Routine `RemoteRegQueryInfoKeyWrapper` in the Win32 security, registry, and serv
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!SafeBaseRegQueryInfoKey`, `msvcrt!memmove`, `kernel32!LocalFreeStub`
 - **Callers (2 across corpus):** `kernelbase!RegQueryInfoKeyA`, `kernelbase!RegQueryInfoKeyW`
-- **Signature:** `std::uintptr_t CBNT_WINAPI RemoteRegQueryInfoKeyWrapper(void* keySrc, std::uintptr_t param, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5, std::uintptr_t contextValue6, std::uintptr_t contextValue7, std::uintptr_t contextValue8)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI RemoteRegQueryInfoKeyWrapper(void* keySrc, std::uintptr_t secState, std::uintptr_t secControl, std::uintptr_t secExtent, std::uintptr_t secContext, std::uintptr_t secAuxData, std::uintptr_t secTag, std::uintptr_t secExtra, std::uintptr_t secSubject, std::uintptr_t secAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18003,19 +18003,19 @@ Routine `RemoteRegQueryMultipleValues2Wrapper` in the Win32 security, registry, 
 - **Direct Callees:** `rpcrt4!I_RpcSNCHOption`, `kernelbase!LocalAlloc`, `msvcrt!memset`, `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (2 across corpus):** `kernelbase!RegQueryMultipleValuesA`, `kernelbase!RegQueryMultipleValuesW`
-- **Signature:** `std::uint32_t CBNT_WINAPI RemoteRegQueryMultipleValues2Wrapper(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint32_t flags, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5)`
+- **Signature:** `std::uint32_t CBNT_WINAPI RemoteRegQueryMultipleValues2Wrapper(std::uintptr_t secTarget, std::uintptr_t secAttribute, std::uint32_t flags, std::uintptr_t secExtent, std::uintptr_t secContext, std::uintptr_t secAuxData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValues2Wrapper` directly into `NdrClientCall3` (slot 3) during security and registry processing. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValues2Wrapper` directly into `NdrClientCall3` (slot 4) during security and registry processing. |
+| 0 | `secTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValues2Wrapper` directly into `NdrClientCall3` (slot 3) during security and registry processing. |
+| 1 | `secAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValues2Wrapper` directly into `NdrClientCall3` (slot 4) during security and registry processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValues2Wrapper` directly into `NdrClientCall3` (slot 7) during security and registry processing. |
-| 4 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValues2Wrapper` directly into `NdrClientCall3` (slot 8) during security and registry processing. |
-| 5 | `__int64Quaternary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValues2Wrapper` directly into `NdrClientCall3` (slot 9) during security and registry processing. |
+| 3 | `secExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValues2Wrapper` directly into `NdrClientCall3` (slot 7) during security and registry processing. |
+| 4 | `secContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValues2Wrapper` directly into `NdrClientCall3` (slot 8) during security and registry processing. |
+| 5 | `secAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValues2Wrapper` directly into `NdrClientCall3` (slot 9) during security and registry processing. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRemoteRegQueryMultipleValues2Wrapper(0ULL, 0ULL, 0U, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -18031,18 +18031,18 @@ Routine `RemoteRegQueryMultipleValuesWrapper` in the Win32 security, registry, a
 - **Direct Callees:** `rpcrt4!I_RpcSNCHOption`, `kernelbase!LocalAlloc`, `msvcrt!memset`, `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (2 across corpus):** `kernelbase!RegQueryMultipleValuesA`, `kernelbase!RegQueryMultipleValuesW`
-- **Signature:** `std::uint32_t CBNT_WINAPI RemoteRegQueryMultipleValuesWrapper(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint32_t flags, std::uintptr_t contextValue3, std::uintptr_t contextValue4)`
+- **Signature:** `std::uint32_t CBNT_WINAPI RemoteRegQueryMultipleValuesWrapper(std::uintptr_t secTarget, std::uintptr_t secAttribute, std::uint32_t flags, std::uintptr_t secExtent, std::uintptr_t secContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValuesWrapper` directly into `NdrClientCall3` (slot 3) during security and registry processing. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValuesWrapper` directly into `NdrClientCall3` (slot 4) during security and registry processing. |
+| 0 | `secTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValuesWrapper` directly into `NdrClientCall3` (slot 3) during security and registry processing. |
+| 1 | `secAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValuesWrapper` directly into `NdrClientCall3` (slot 4) during security and registry processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValuesWrapper` directly into `NdrClientCall3` (slot 7) during security and registry processing. |
-| 4 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValuesWrapper` directly into `NdrClientCall3` (slot 8) during security and registry processing. |
+| 3 | `secExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValuesWrapper` directly into `NdrClientCall3` (slot 7) during security and registry processing. |
+| 4 | `secContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValuesWrapper` directly into `NdrClientCall3` (slot 8) during security and registry processing. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRemoteRegQueryMultipleValuesWrapper(0ULL, 0ULL, 0U, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -18057,7 +18057,7 @@ Routine `RemoteRegQueryValueWrapper` in the Win32 security, registry, and servic
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`).
 - **Direct Callees:** `rpcrt4!I_RpcSNCHOption`, `rpcrt4!NdrClientCall3`
 - **Callers (2 across corpus):** `kernelbase!RegQueryValueExA`, `kernelbase!RegQueryValueExW`
-- **Signature:** `std::int32_t CBNT_WINAPI RemoteRegQueryValueWrapper(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5, std::uintptr_t contextValue6)`
+- **Signature:** `std::int32_t CBNT_WINAPI RemoteRegQueryValueWrapper(std::uintptr_t flags, std::uintptr_t secAttribute, std::uintptr_t secControl, std::uintptr_t secExtent, std::uintptr_t secContext, std::uintptr_t secAuxData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18091,7 +18091,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 0 | `pGuid` | `const GUID*` | `in` | `8/4B` | Pointer to the class GUID of the event trace class for which the callback receives events. Use the same class GUID that you passed to the SetTraceCallback to begin receiving the events. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_WMI_GUID_NOT_FOUND`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_WMI_GUID_NOT_FOUND`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRemoveTraceCallback(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -18114,7 +18114,7 @@ Removes specified certificate hashes from a specified file. In `advapi32.dll`, i
 | 1 | `pHashes` | `void*` | `in` | `8/4B` | A pointer to an ENCRYPTION_CERTIFICATE_HASH_LIST structure that contains a list of certificate hashes to be removed from the file. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS . If the function fails, the return value is a system error code. For a complete list of error codes, see System Error Codes or the header file WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRemoveUsersFromEncryptedFile(L"", nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -18195,7 +18195,7 @@ The RevertToSelf function terminates the impersonation of a client application.
 - **Signature:** `std::int32_t CBNT_WINAPI RevertToSelf()`
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_TOKEN_TYPE`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_TOKEN_TYPE`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRevertToSelf();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18210,14 +18210,14 @@ Routine `SafeBaseRegGetKeySecurity` in the Win32 security, registry, and service
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
 - **Callers (1 across corpus):** `kernelbase!RegGetKeySecurity`
-- **Signature:** `std::intptr_t CBNT_WINAPI SafeBaseRegGetKeySecurity(std::uintptr_t contextValue, std::int32_t value, std::uintptr_t contextValue2, std::uintptr_t contextValue3)`
+- **Signature:** `std::intptr_t CBNT_WINAPI SafeBaseRegGetKeySecurity(std::uintptr_t secTarget, std::int32_t value, std::uintptr_t secControl, std::uintptr_t secExtent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `SafeBaseRegGetKeySecurity` directly into `NdrClientCall3` (slot 3) during security and registry processing. |
+| 0 | `secTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `SafeBaseRegGetKeySecurity` directly into `NdrClientCall3` (slot 3) during security and registry processing. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `SafeBaseRegGetKeySecurity` directly into `NdrClientCall3` (slot 5) during security and registry processing. |
-| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `SafeBaseRegGetKeySecurity` directly into `NdrClientCall3` (slot 6) during security and registry processing. |
+| 2 | `secControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `SafeBaseRegGetKeySecurity` directly into `NdrClientCall3` (slot 5) during security and registry processing. |
+| 3 | `secExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `SafeBaseRegGetKeySecurity` directly into `NdrClientCall3` (slot 6) during security and registry processing. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -18410,7 +18410,7 @@ The SaferRecordEventLogEntry function saves messages to an event log.
 | 2 | `reserved` | `void*` | `in` | `8/4B` | Reserved for future use. This parameter should be set to NULL . |
 
 - **Returns:** TRUE if the function succeeds; otherwise, FALSE . For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_GEN_FAILURE`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_TOKEN_TYPE`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_ACCESS_DISABLED_BY_POLICY_PATH`, `STATUS_ACCESS_DISABLED_BY_POLICY_OTHER`, `STATUS_ACCESS_DISABLED_NO_SAFER_UI_BY_POLICY`, `STATUS_ACCESS_DISABLED_BY_POLICY_DEFAULT`, `STATUS_ACCESS_DISABLED_BY_POLICY_PUBLISHER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_GEN_FAILURE`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_TOKEN_TYPE`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_ACCESS_DISABLED_BY_POLICY_PATH`, `STATUS_ACCESS_DISABLED_BY_POLICY_OTHER`, `STATUS_ACCESS_DISABLED_NO_SAFER_UI_BY_POLICY`, `STATUS_ACCESS_DISABLED_BY_POLICY_DEFAULT`, `STATUS_ACCESS_DISABLED_BY_POLICY_PUBLISHER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSaferRecordEventLogEntry(nullptr, L"", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18538,7 +18538,7 @@ Routine `SaferiIsDllAllowed` in the Win32 security, registry, and services libra
 | 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_NOACCESS`, `ERROR_GEN_FAILURE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_MEDIA_CHANGED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INVALID_HANDLE`, `ERROR_WAIT_NO_CHILDREN`, `STATUS_ACCESS_DISABLED_BY_POLICY_DEFAULT`, `STATUS_NOT_FOUND`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `ERROR_NOACCESS`, `ERROR_GEN_FAILURE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_MEDIA_CHANGED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INVALID_HANDLE`, `ERROR_WAIT_NO_CHILDREN`, `STATUS_ACCESS_DISABLED_BY_POLICY_DEFAULT`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNSUCCESSFUL`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeSaferiIsDllAllowed(nullptr, &outPointerOut);
@@ -18579,7 +18579,7 @@ Routine `SaferiPopulateDefaultsInRegistry` in the Win32 security, registry, and 
 - **Direct Callees:** `msvcrt!memset`, `ntdll!RtlInitUnicodeString`, `ntdll!NtOpenKey`, `ntdll!NtCreateKey`, `ntdll!NtQueryValueKey`, `ntdll!NtSetValueKey`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFreeHeap`, `advapi32!SaferpSetSingleIdentificationPath`, `ntdll!NtClose`
 - **Syscall Reach:** `NtOpenKey`, `NtCreateKey`, `NtQueryValueKey`, `NtSetValueKey`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`
 - **Callers (1 across corpus):** `certmgr!sub_1800566D8`
-- **Signature:** `std::int32_t CBNT_WINAPI SaferiPopulateDefaultsInRegistry(void* context, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI SaferiPopulateDefaultsInRegistry(void* context, std::uint32_t* securityValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18613,7 +18613,7 @@ Routine `SaferiRecordEventLogEntry` in the Win32 security, registry, and service
 | 2 | `reserved` | `void*` | `in, opt` | `8/4B` | Reserved ABI parameter (`void*`); ignored by the retired stub. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_GEN_FAILURE`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_TOKEN_TYPE`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_ACCESS_DISABLED_BY_POLICY_PATH`, `STATUS_ACCESS_DISABLED_BY_POLICY_OTHER`, `STATUS_ACCESS_DISABLED_NO_SAFER_UI_BY_POLICY`, `STATUS_ACCESS_DISABLED_BY_POLICY_DEFAULT`, `STATUS_ACCESS_DISABLED_BY_POLICY_PUBLISHER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_GEN_FAILURE`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_TOKEN_TYPE`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_ACCESS_DISABLED_BY_POLICY_PATH`, `STATUS_ACCESS_DISABLED_BY_POLICY_OTHER`, `STATUS_ACCESS_DISABLED_NO_SAFER_UI_BY_POLICY`, `STATUS_ACCESS_DISABLED_BY_POLICY_DEFAULT`, `STATUS_ACCESS_DISABLED_BY_POLICY_PUBLISHER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSaferiRecordEventLogEntry(nullptr, L"", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18630,7 +18630,7 @@ Routine `SaferiSearchMatchingHashRules` in the Win32 security, registry, and ser
 - **Direct Callees:** `kernel32!BaseSetLastNTError`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlEnterCriticalSection`, `advapi32!CodeAuthzpImmediateReloadCacheTables`, `ntdll!RtlEnumerateGenericTableWithoutSplaying`, `msvcrt!memcmp`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `wintrust!_UpdateSignatureStateFromFileHash`
-- **Signature:** `std::int32_t CBNT_WINAPI SaferiSearchMatchingHashRules(std::uint32_t flags, std::uint64_t* buf2, std::int32_t value, std::uint32_t flags2, std::uint32_t* outValue, std::uint32_t* outValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SaferiSearchMatchingHashRules(std::uint32_t flags, std::uint64_t* buf2, std::int32_t value, std::uint32_t flags2, std::uint32_t* securityValueOut, std::uint32_t* securityValueOutPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18777,7 +18777,7 @@ The SetEntriesInAcl function creates a new access control list (ACL) by merging 
 | 3 | `newAcl` | `ACL**` | `out` | `8/4B` | A pointer to a variable that receives a pointer to the new ACL. If the function succeeds, you must call the LocalFree function to free the returned buffer. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSetEntriesInAclA(0U, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -18802,7 +18802,7 @@ The SetEntriesInAcl function creates a new access control list (ACL) by merging 
 | 3 | `newAcl` | `ACL**` | `out` | `8/4B` | A pointer to a variable that receives a pointer to the new ACL. If the function succeeds, you must call the LocalFree function to free the returned buffer. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSetEntriesInAclW(0U, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -18909,7 +18909,7 @@ Routine `SetFileSecurityW` in the Win32 security, registry, and services library
 | 2 | `pSecurityDescriptor` | `void*` | `in, opt` | `8/4B` | Pointer to a `SECURITY_DESCRIPTOR` controlling object access permissions. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_NAME`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_CANT_ACCESS_FILE`, `ERROR_FILE_NOT_FOUND`, `ERROR_CANT_RESOLVE_FILENAME`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_IO_REPARSE_TAG_NOT_HANDLED`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_REPARSE_POINT_NOT_RESOLVED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_NAME`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_CANT_ACCESS_FILE`, `ERROR_FILE_NOT_FOUND`, `ERROR_CANT_RESOLVE_FILENAME`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_IO_REPARSE_TAG_NOT_HANDLED`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_REPARSE_POINT_NOT_RESOLVED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSetFileSecurityW(L"", 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18988,7 +18988,7 @@ The SetKernelObjectSecurity function sets the security of a kernel object. For e
 | 2 | `securityDescriptor` | `void*` | `in` | `8/4B` | A pointer to a SECURITY_DESCRIPTOR structure that contains the new security information. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_NOACCESS`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_FILE_NOT_FOUND`, `ERROR_UNKNOWN_REVISION`, `ERROR_INVALID_ACL`, `ERROR_INVALID_SID`, `STATUS_SUCCESS`, `STATUS_ACCESS_VIOLATION`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_UNKNOWN_REVISION`, `STATUS_INVALID_ACL`, `STATUS_INVALID_SID`
+- **Possible Error / Status Codes:** `ERROR_NOACCESS`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_FILE_NOT_FOUND`, `ERROR_UNKNOWN_REVISION`, `ERROR_INVALID_ACL`, `ERROR_INVALID_SID`, `STATUS_ACCESS_VIOLATION`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_UNKNOWN_REVISION`, `STATUS_INVALID_ACL`, `STATUS_INVALID_SID`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSetKernelObjectSecurity(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19016,7 +19016,7 @@ The SetNamedSecurityInfo function sets specified security information in the sec
 | 6 | `pSacl` | `ACL*` | `in, opt` | `8/4B` | A pointer to the new SACL for the object. The SecurityInfo parameter must include any of the following flags: SACL_SECURITY_INFORMATION, LABEL_SECURITY_INFORMATION, ATTRIBUTE_SECURITY_INFORMATION, SCOPE_SECURITY_INFORMATION, or BACKUP_SECURITY_INFORMATION. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 char pObjectNameBuf[64]{};
 const auto res = CbNt::Layers::AdvApi32::InvokeSetNamedSecurityInfoA(pObjectNameBuf, 0U, 0U, nullptr, nullptr, nullptr, nullptr);
@@ -19047,7 +19047,7 @@ Routine `SetNamedSecurityInfoExA` in the Win32 security, registry, and services 
 | 8 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER_4`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER_4`
 ```cpp
 char multiByteStringBuf[64]{};
 char bufferBuf[64]{};
@@ -19067,7 +19067,7 @@ Routine `SetNamedSecurityInfoExW` in the Win32 security, registry, and services 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForPath`, `advapi32!ConvertAListToNamedBasedW`, `kernel32!CreateEventW`, `kernel32!GetLastError`, `ntdll!RtlNtStatusToDosError`, `kernel32!CloseHandle`, `advapi32!GetOverlappedAccessResults`, `advapi32!CSList::~CSList`
 - **Syscall Reach:** `NtCreateEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
-- **Signature:** `std::int32_t CBNT_WINAPI SetNamedSecurityInfoExW(char* multiByteString, std::uint32_t flags, std::uint32_t flags2, const wchar_t* str1, void* context, void* context2, std::uintptr_t contextValue, std::uintptr_t contextValue2, void** outPointer)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetNamedSecurityInfoExW(char* multiByteString, std::uint32_t flags, std::uint32_t flags2, const wchar_t* str1, void* context, void* context2, std::uintptr_t secTag, std::uintptr_t secExtra, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19082,7 +19082,7 @@ Routine `SetNamedSecurityInfoExW` in the Win32 security, registry, and services 
 | 8 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER_4`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER_4`
 ```cpp
 char multiByteStringBuf[64]{};
 void* outPointerOut = nullptr;
@@ -19112,7 +19112,7 @@ The SetNamedSecurityInfo function sets specified security information in the sec
 | 6 | `pSacl` | `ACL*` | `in, opt` | `8/4B` | A pointer to the new SACL for the object. The SecurityInfo parameter must include any of the following flags: SACL_SECURITY_INFORMATION, LABEL_SECURITY_INFORMATION, ATTRIBUTE_SECURITY_INFORMATION, SCOPE_SECURITY_INFORMATION, or BACKUP_SECURITY_INFORMATION. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 wchar_t pObjectNameBuf[64]{};
 const auto res = CbNt::Layers::AdvApi32::InvokeSetNamedSecurityInfoW(pObjectNameBuf, 0U, 0U, nullptr, nullptr, nullptr, nullptr);
@@ -19240,7 +19240,7 @@ The SetSecurityDescriptorDacl function sets information in a discretionary acces
 | 3 | `bDaclDefaulted` | `std::int32_t` | `in` | `4/4B` | A flag that indicates the source of the DACL. If this flag is TRUE , the DACL has been retrieved by some default mechanism. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_UNKNOWN_REVISION`, `ERROR_INVALID_SECURITY_DESCR`, `STATUS_UNKNOWN_REVISION`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_UNKNOWN_REVISION`, `ERROR_INVALID_SECURITY_DESCR`, `STATUS_UNKNOWN_REVISION`, `STATUS_INVALID_SECURITY_DESCR`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSetSecurityDescriptorDacl(nullptr, 0, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19264,7 +19264,7 @@ The SetSecurityDescriptorGroup function sets the primary group information of an
 | 2 | `bGroupDefaulted` | `std::int32_t` | `in` | `4/4B` | Indicates whether the primary group information was derived from a default mechanism. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_UNKNOWN_REVISION`, `ERROR_INVALID_SECURITY_DESCR`, `STATUS_UNKNOWN_REVISION`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_UNKNOWN_REVISION`, `ERROR_INVALID_SECURITY_DESCR`, `STATUS_UNKNOWN_REVISION`, `STATUS_INVALID_SECURITY_DESCR`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSetSecurityDescriptorGroup(nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19288,7 +19288,7 @@ The SetSecurityDescriptorOwner function sets the owner information of an absolut
 | 2 | `bOwnerDefaulted` | `std::int32_t` | `in` | `4/4B` | Indicates whether the owner information is derived from a default mechanism. If this value is TRUE , it is default information. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_UNKNOWN_REVISION`, `ERROR_INVALID_SECURITY_DESCR`, `STATUS_UNKNOWN_REVISION`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_UNKNOWN_REVISION`, `ERROR_INVALID_SECURITY_DESCR`, `STATUS_UNKNOWN_REVISION`, `STATUS_INVALID_SECURITY_DESCR`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSetSecurityDescriptorOwner(nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19310,7 +19310,7 @@ The SetSecurityDescriptorRMControl function sets the resource manager control bi
 | 1 | `RMControl` | `std::uint8_t*` | `in, opt` | `8/4B` | A pointer to the bitfield value that the resource manager control bits in the SECURITY_DESCRIPTOR structure will be set to. If the value of this parameter is NULL , the resource manager control bits will be cleared. |
 
 - **Returns:** The return value is ERROR_SUCCESS.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSetSecurityDescriptorRMControl(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -19363,7 +19363,7 @@ The SetSecurityInfo function sets specified security information in the security
 | 6 | `pSacl` | `ACL*` | `in, opt` | `8/4B` | A pointer to the new SACL for the object. The SecurityInfo parameter must include any of the following flags: SACL_SECURITY_INFORMATION, LABEL_SECURITY_INFORMATION, ATTRIBUTE_SECURITY_INFORMATION, SCOPE_SECURITY_INFORMATION, or BACKUP_SECURITY_INFORMATION. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSetSecurityInfo(nullptr, 0U, 0U, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -19393,7 +19393,7 @@ Routine `SetSecurityInfoExA` in the Win32 security, registry, and services libra
 | 8 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER_4`
+- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER_4`
 ```cpp
 char bufferBuf[64]{};
 char buffer2Buf[64]{};
@@ -19413,7 +19413,7 @@ Routine `SetSecurityInfoExW` in the Win32 security, registry, and services libra
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForHandle`, `advapi32!ConvertAListToNamedBasedW`, `kernel32!CreateEventW`, `kernel32!GetLastError`, `ntdll!RtlNtStatusToDosError`, `kernel32!CloseHandle`, `advapi32!GetOverlappedAccessResults`, `advapi32!CSList::~CSList`
 - **Syscall Reach:** `NtCreateEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
-- **Signature:** `std::int32_t CBNT_WINAPI SetSecurityInfoExW(char* multiByteString, std::uint32_t flags, std::uint32_t flags2, const wchar_t* str1, void* context, void* context2, std::uintptr_t contextValue, std::uintptr_t contextValue2, void** outPointer)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetSecurityInfoExW(char* multiByteString, std::uint32_t flags, std::uint32_t flags2, const wchar_t* str1, void* context, void* context2, std::uintptr_t secTag, std::uintptr_t secExtra, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19428,7 +19428,7 @@ Routine `SetSecurityInfoExW` in the Win32 security, registry, and services libra
 | 8 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER_4`
+- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER_4`
 ```cpp
 char multiByteStringBuf[64]{};
 void* outPointerOut = nullptr;
@@ -19480,7 +19480,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 2 | `securityDescriptor` | `void*` | `in` | `8/4B` | A pointer to a SECURITY_DESCRIPTOR structure that contains the new security information. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSetServiceObjectSecurity(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19504,7 +19504,7 @@ Updates the service control manager's status information for the calling service
 | 1 | `serviceStatus` | `SERVICE_STATUS*` | `in` | `8/4B` | A handle to the status information structure for the current service. This handle is returned by the RegisterServiceCtrlHandlerEx function. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSetServiceStatus(SERVICE_STATUS_HANDLE{}, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19528,7 +19528,7 @@ The SetThreadToken function assigns an impersonation token to a thread. The func
 | 1 | `token` | `HANDLE` | `in, opt` | `8/4B` | A handle to the impersonation token to assign to the thread. This handle must have been opened with TOKEN_IMPERSONATE access rights. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_TOKEN_TYPE`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_TOKEN_TYPE`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 HANDLE threadVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeSetThreadToken(&threadVal, nullptr);
@@ -19555,7 +19555,7 @@ The SetTokenInformation function sets various types of information for a specifi
 | 3 | `tokenInformationLength` | `std::uint32_t` | `in` | `4/4B` | Specifies the length, in bytes, of the buffer pointed to by *TokenInformation*. |
 
 - **Returns:** If the function succeeds, the function returns a non-zero value. If the function fails, it returns zero. To get extended error information, call GetLastError.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_TOKEN_ALREADY_IN_USE`, `ERROR_NOT_SUPPORTED`, `ERROR_NOT_APPCONTAINER`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_TOKEN_ALREADY_IN_USE`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_APPCONTAINER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_TOKEN_ALREADY_IN_USE`, `ERROR_NOT_SUPPORTED`, `ERROR_NOT_APPCONTAINER`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_INVALID_INFO_CLASS`, `STATUS_TOKEN_ALREADY_IN_USE`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_APPCONTAINER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSetTokenInformation(nullptr, 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19578,7 +19578,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 1 | `eventCallback` | `void*` | `in` | `8/4B` | Pointer to an EventCallback function used to process events belonging to the event trace class. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes. The following are some common errors and their causes. ERROR_INVALID_PARAMETER One of the following is true: _pGuid_ is NULL. _EventCallback_ is NULL.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSetTraceCallback(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -19599,7 +19599,7 @@ Sets the user's current key to the specified certificate. In `advapi32.dll`, it 
 | 0 | `pEncryptionCertificate` | `void*` | `in` | `8/4B` | A pointer to a certificate that will be the user's key. This parameter is a pointer to an ENCRYPTION_CERTIFICATE structure. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS . If the function fails, the return value is a system error code. For a complete list of error codes, see System Error Codes or the header file WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSetUserFileEncryptionKey(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -19649,7 +19649,7 @@ Starts a service. In `advapi32.dll`, it accepts 3 parameter(s) (`hService`, `dwN
 | 2 | `serviceArgVectors` | `const char**` | `in, opt` | `8/4B` | The null-terminated strings to be passed to the ServiceMain function for the service as arguments. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_PATH_NOT_FOUND`, `ERROR_SERVICE_ALREADY_RUNNING`, `ERROR_SERVICE_DATABASE_LOCKED`, `ERROR_SERVICE_DEPENDENCY_DELETED`, `ERROR_SERVICE_DEPENDENCY_FAIL`, `ERROR_SERVICE_DISABLED`, `ERROR_SERVICE_LOGON_FAILED`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `ERROR_SERVICE_NO_THREAD`, `ERROR_SERVICE_REQUEST_TIMEOUT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_PATH_NOT_FOUND`, `ERROR_SERVICE_ALREADY_RUNNING`, `ERROR_SERVICE_DATABASE_LOCKED`, `ERROR_SERVICE_DEPENDENCY_DELETED`, `ERROR_SERVICE_DEPENDENCY_FAIL`, `ERROR_SERVICE_DISABLED`, `ERROR_SERVICE_LOGON_FAILED`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `ERROR_SERVICE_NO_THREAD`, `ERROR_SERVICE_REQUEST_TIMEOUT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeStartServiceA(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19671,7 +19671,7 @@ Connects the main thread of a service process to the service control manager, wh
 | 0 | `serviceStartTable` | `const void*` | `in` | `8/4B` | A pointer to an array of SERVICE_TABLE_ENTRY structures containing one entry for each service that can execute in the calling process. The members of the last entry in the table must have NULL values to designate the end of the table. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_FAILED_SERVICE_CONTROLLER_CONNECT`, `ERROR_INVALID_DATA`, `ERROR_SERVICE_ALREADY_RUNNING`, `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_FAILED_SERVICE_CONTROLLER_CONNECT`, `ERROR_INVALID_DATA`, `ERROR_SERVICE_ALREADY_RUNNING`, `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeStartServiceCtrlDispatcherA(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19693,7 +19693,7 @@ Connects the main thread of a service process to the service control manager, wh
 | 0 | `serviceStartTable` | `const void*` | `in` | `8/4B` | A pointer to an array of SERVICE_TABLE_ENTRY structures containing one entry for each service that can execute in the calling process. The members of the last entry in the table must have NULL values to designate the end of the table. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_FAILED_SERVICE_CONTROLLER_CONNECT`, `ERROR_INVALID_DATA`, `ERROR_SERVICE_ALREADY_RUNNING`, `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_FAILED_SERVICE_CONTROLLER_CONNECT`, `ERROR_INVALID_DATA`, `ERROR_SERVICE_ALREADY_RUNNING`, `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeStartServiceCtrlDispatcherW(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19718,7 +19718,7 @@ Starts a service. In `advapi32.dll`, it accepts 3 parameter(s) (`hService`, `dwN
 | 2 | `serviceArgVectors` | `const wchar_t**` | `in, opt` | `8/4B` | The null-terminated strings to be passed to the ServiceMain function for the service as arguments. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_PATH_NOT_FOUND`, `ERROR_SERVICE_ALREADY_RUNNING`, `ERROR_SERVICE_DATABASE_LOCKED`, `ERROR_SERVICE_DEPENDENCY_DELETED`, `ERROR_SERVICE_DEPENDENCY_FAIL`, `ERROR_SERVICE_DISABLED`, `ERROR_SERVICE_LOGON_FAILED`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `ERROR_SERVICE_NO_THREAD`, `ERROR_SERVICE_REQUEST_TIMEOUT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_PATH_NOT_FOUND`, `ERROR_SERVICE_ALREADY_RUNNING`, `ERROR_SERVICE_DATABASE_LOCKED`, `ERROR_SERVICE_DEPENDENCY_DELETED`, `ERROR_SERVICE_DEPENDENCY_FAIL`, `ERROR_SERVICE_DISABLED`, `ERROR_SERVICE_LOGON_FAILED`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `ERROR_SERVICE_NO_THREAD`, `ERROR_SERVICE_REQUEST_TIMEOUT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeStartServiceW(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19743,7 +19743,7 @@ The StartTrace function registers and starts an event tracing session. [!Importa
 | 2 | `properties` | `void*` | `inout` | `8/4B` | Pointer to an EVENT_TRACE_PROPERTIES structure that specifies the behavior of the session. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_ALREADY_EXISTS`, `ERROR_BAD_PATHNAME`, `ERROR_DISK_FULL`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_NAME_TOO_LONG`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_ALREADY_EXISTS`, `ERROR_BAD_PATHNAME`, `ERROR_DISK_FULL`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
 ```cpp
 std::uint64_t traceIdVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeStartTraceA(&traceIdVal, "", nullptr);
@@ -19769,7 +19769,7 @@ The StartTrace function registers and starts an event tracing session. [!Importa
 | 2 | `properties` | `void*` | `inout` | `8/4B` | Pointer to an EVENT_TRACE_PROPERTIES structure that specifies the behavior of the session. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_ALREADY_EXISTS`, `ERROR_BAD_PATHNAME`, `ERROR_DISK_FULL`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_ALREADY_EXISTS`, `ERROR_BAD_PATHNAME`, `ERROR_DISK_FULL`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint64_t traceIdVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeStartTraceW(&traceIdVal, L"", nullptr);
@@ -19794,7 +19794,7 @@ The StopTrace function stops the specified event tracing session. This function 
 | 2 | `properties` | `void*` | `out` | `8/4B` | Pointer to an EVENT_TRACE_PROPERTIES structure that receives the final properties and statistics for the session. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_PATHNAME`, `ERROR_MORE_DATA`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `ERROR_ACTIVE_CONNECTIONS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_PATHNAME`, `ERROR_MORE_DATA`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `ERROR_ACTIVE_CONNECTIONS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeStopTraceA(0ULL, "", nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -19819,7 +19819,7 @@ The StopTrace function stops the specified event tracing session. This function 
 | 2 | `properties` | `void*` | `out` | `8/4B` | Pointer to an EVENT_TRACE_PROPERTIES structure that receives the final properties and statistics for the session. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_PATHNAME`, `ERROR_MORE_DATA`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `ERROR_ACTIVE_CONNECTIONS`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_PATHNAME`, `ERROR_MORE_DATA`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `ERROR_ACTIVE_CONNECTIONS`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeStopTraceW(0ULL, L"", nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -19856,7 +19856,7 @@ Export `SystemFunction002` in `advapi32.dll` implements system function 002; it 
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptbase!SystemFunction002`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cryptbase!SystemFunction002`
-- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction002(std::uint32_t* outValue, std::uint8_t* outputBytes, std::uint32_t* outValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction002(std::uint32_t* secValueOut, std::uint8_t* outputBytes, std::uint32_t* secValueOutPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19903,7 +19903,7 @@ Export `SystemFunction004` in `advapi32.dll` implements system function 004; it 
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptbase!SystemFunction004`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cryptbase!SystemFunction004`
-- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction004(std::uintptr_t contextValue, std::int64_t* outInt64, HLOCAL item)`
+- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction004(std::uintptr_t secSubject, std::int64_t* outInt64, HLOCAL item)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19927,7 +19927,7 @@ Export `SystemFunction005` in `advapi32.dll` implements system function 005; it 
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptbase!SystemFunction005`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cryptbase!SystemFunction005`
-- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction005(std::uintptr_t contextValue, std::int64_t* outInt64, HLOCAL item)`
+- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction005(std::uintptr_t secSubject, std::int64_t* outInt64, HLOCAL item)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20041,12 +20041,12 @@ Export `SystemFunction010` in `advapi32.dll` implements system function 010; it 
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction010`; Executes 2 conditional branch(es) and 0 loop(s) across ~19 decompiled lines.
 - **Direct Callees:** `cryptsp!SystemFunction010`
-- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction010(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint8_t* outputBytes)`
+- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction010(std::uintptr_t secSubject, std::uintptr_t secAttribute, std::uint8_t* outputBytes)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security and registry routine `SystemFunction010`. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for security and registry routine `SystemFunction010`. |
+| 0 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `SystemFunction010` when dispatching through `SystemFunction010`. |
+| 1 | `secAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `SystemFunction010` when dispatching through `SystemFunction010`. |
 | 2 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -20064,12 +20064,12 @@ Export `SystemFunction011` in `advapi32.dll` implements system function 011; it 
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction011`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!SystemFunction011`
-- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction011(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint8_t* outputBytes)`
+- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction011(std::uintptr_t secSubject, std::uintptr_t secAttribute, std::uint8_t* outputBytes)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security and registry routine `SystemFunction011`. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for security and registry routine `SystemFunction011`. |
+| 0 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `SystemFunction011` when dispatching through `SystemFunction011`. |
+| 1 | `secAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `SystemFunction011` when dispatching through `SystemFunction011`. |
 | 2 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -20110,7 +20110,7 @@ Export `SystemFunction013` in `advapi32.dll` implements system function 013; it 
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction013`; Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `cryptsp!SystemFunction013`
-- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction013(std::uint32_t* outValue, std::uint8_t* outputBytes, std::uint32_t* outValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction013(std::uint32_t* secValueOut, std::uint8_t* outputBytes, std::uint32_t* secValueOutPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20158,7 +20158,7 @@ Export `SystemFunction015` in `advapi32.dll` implements system function 015; it 
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction015`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!SystemFunction015`
-- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction015(std::uint32_t* outValue, std::uint8_t* outputBytes, std::uint32_t* outValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction015(std::uint32_t* secValueOut, std::uint8_t* outputBytes, std::uint32_t* secValueOutPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20207,7 +20207,7 @@ Routine `SystemFunction017` in the Win32 security, registry, and services librar
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `cryptbase!SystemFunction002`
 - **Callers (2 across corpus):** `advapi32!SystemFunction019`, `iassam!IASChangePassword1`
-- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction017(std::uint32_t* outValue, std::uint8_t* outputBytes, std::uint32_t* outValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction017(std::uint32_t* secValueOut, std::uint8_t* outputBytes, std::uint32_t* secValueOutPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20256,7 +20256,7 @@ Routine `SystemFunction019` in the Win32 security, registry, and services librar
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `cryptbase!SystemFunction002`
 - **Callers (2 across corpus):** `advapi32!SystemFunction019`, `iassam!IASChangePassword1`
-- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction019(std::uint32_t* outValue, std::uint8_t* outputBytes, std::uint32_t* outValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction019(std::uint32_t* secValueOut, std::uint8_t* outputBytes, std::uint32_t* secValueOutPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20304,7 +20304,7 @@ Export `SystemFunction021` in `advapi32.dll` implements system function 021; it 
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction021`.
 - **Direct Callees:** `cryptsp!SystemFunction021`
-- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction021(std::uint32_t* outValue, std::uint8_t* outputBytes, std::uint32_t* outValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction021(std::uint32_t* secValueOut, std::uint8_t* outputBytes, std::uint32_t* secValueOutPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20352,7 +20352,7 @@ Export `SystemFunction023` in `advapi32.dll` implements system function 023; it 
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction023`.
 - **Direct Callees:** `cryptsp!SystemFunction023`
-- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction023(std::uint32_t* outValue, std::uint8_t* outputBytes, std::uint32_t* outValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction023(std::uint32_t* secValueOut, std::uint8_t* outputBytes, std::uint32_t* secValueOutPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20400,7 +20400,7 @@ Export `SystemFunction025` in `advapi32.dll` implements system function 025; it 
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction025`; Executes 2 conditional branch(es) and 1 loop(s) across ~28 decompiled lines.
 - **Direct Callees:** `cryptsp!SystemFunction025`
-- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction025(std::uint32_t* outValue, char* buffer, std::uint32_t* outValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction025(std::uint32_t* secValueOut, char* buffer, std::uint32_t* secValueOutPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20449,7 +20449,7 @@ Export `SystemFunction027` in `advapi32.dll` implements system function 027; it 
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction027`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!SystemFunction027`
-- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction027(std::uint32_t* outValue, char* buffer, std::uint32_t* outValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction027(std::uint32_t* secValueOut, char* buffer, std::uint32_t* secValueOutPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20498,7 +20498,7 @@ Export `SystemFunction029` in `advapi32.dll` implements system function 029; it 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptbase!SystemFunction029`; Handles standard pseudo-handle(s): `NtCurrentThread`; Supports synchronous mode (waits via `NtWaitForSingleObject` on `STATUS_PENDING`) and asynchronous/overlapped I/O (`ERROR_IO_PENDING`); Acquires synchronization primitive(s): `NtWaitForSingleObject`.
 - **Synchronization / Locks:** `NtWaitForSingleObject`
 - **Direct Callees:** `cryptbase!SystemFunction029`
-- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction029(std::uintptr_t contextValue, void* outputBuffer)`
+- **Signature:** `std::int32_t CBNT_WINAPI SystemFunction029(std::uintptr_t secSubject, void* outputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20730,7 +20730,7 @@ A RegisterTraceGuids-based ("Classic") event provider uses the TraceEvent functi
 | 1 | `eventTrace` | `void*` | `in` | `8/4B` | Pointer to an EVENT_TRACE_HEADER structure. Event-specific data is optionally appended to the structure. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_FLAG_NUMBER`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_WMI_ALREADY_DISABLED`, `STATUS_SHUTDOWN_IN_PROGRESS`
+- **Possible Error / Status Codes:** `ERROR_INVALID_FLAG_NUMBER`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_WMI_ALREADY_DISABLED`, `STATUS_SHUTDOWN_IN_PROGRESS`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeTraceEvent(0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -20755,7 +20755,7 @@ A RegisterTraceGuids-based ("Classic") event provider uses the TraceEventInstanc
 | 3 | `parentInstInfo` | `void*` | `in` | `8/4B` | Pointer to an EVENT_INSTANCE_INFO structure, which contains the registration handle for the parent event trace class and its instance identifier. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_FLAGS`, `ERROR_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_MORE_DATA`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_WMI_ALREADY_DISABLED`, `STATUS_SHUTDOWN_IN_PROGRESS`
+- **Possible Error / Status Codes:** `ERROR_INVALID_FLAGS`, `ERROR_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_MORE_DATA`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_WMI_ALREADY_DISABLED`, `STATUS_SHUTDOWN_IN_PROGRESS`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeTraceEventInstance(0ULL, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -20780,7 +20780,7 @@ A RegisterTraceGuids-based ("Classic") event provider uses the TraceMessage func
 | 3 | `messageNumber` | `std::uint16_t` | `in` | `2/2B` | Number that uniquely identifies each occurrence of the message. You must define the value specified for this parameter; the value should be meaningful to the application. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `STATUS_SUCCESS`, `STATUS_WX86_EXCEPTION_CONTINUE`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `STATUS_WX86_EXCEPTION_CONTINUE`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`
 ```cpp
 if (auto fn = CbNt::Layers::AdvApi32::ResolveTraceMessage(); fn.has_value())
 {
@@ -20808,7 +20808,7 @@ A RegisterTraceGuids-based ("Classic") event provider uses the TraceMessageVa fu
 | 4 | `messageArgList` | `void*` | `in` | `8/4B` | List of variable arguments to be appended to the message. The list must be composed of pairs of arguments, as follows. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `STATUS_SUCCESS`, `STATUS_WX86_EXCEPTION_CONTINUE`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `STATUS_WX86_EXCEPTION_CONTINUE`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeTraceMessageVa(0ULL, 0U, nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -20833,8 +20833,8 @@ The TraceQueryInformation function provides information about an event tracing s
 | 3 | `informationLength` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the data returned in the _TraceInformation_ buffer. If the function fails, this value indicates the required size of the _TraceInformation_ buffer that is needed. |
 | 4 | `returnLength` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer a value that receives the size, in bytes, of the specific data returned in the _TraceInformation_ buffer. |
 
-- **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the following error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_USER_BUFFER`, `ERROR_INVALID_FUNCTION`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+- **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_USER_BUFFER`, `ERROR_INVALID_FUNCTION`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
 ```cpp
 std::uint32_t returnLengthVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeTraceQueryInformation(0ULL, 0U, nullptr, 0U, &returnLengthVal);
@@ -20859,8 +20859,8 @@ The TraceSetInformation function configures event tracing session settings.
 | 2 | `traceInformation` | `void*` | `in` | `8/4B` | A pointer to information class specific data. The information class determines the contents of this parameter. |
 | 3 | `informationLength` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the data in the _TraceInformation_ buffer. |
 
-- **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the following error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INVALID_USER_BUFFER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INVALID_USER_BUFFER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeTraceSetInformation(0ULL, 0U, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -20890,7 +20890,7 @@ This version of this function is not supported. The wide character version of th
 | 10 | `args` | `void*` | `in, opt` | `8/4B` | A pointer to a VOID for progress function arguments specified by the caller. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns an error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 char objectNameBuf[64]{};
 const auto res = CbNt::Layers::AdvApi32::InvokeTreeResetNamedSecurityInfoA(objectNameBuf, 0U, 0U, nullptr, nullptr, nullptr, nullptr, 0, nullptr, 0U, nullptr);
@@ -20923,7 +20923,7 @@ The TreeResetNamedSecurityInfo function resets specified security information in
 | 10 | `args` | `void*` | `in, opt` | `8/4B` | A pointer to a VOID for progress function arguments specified by the caller. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns an error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 wchar_t objectNameBuf[64]{};
 const auto res = CbNt::Layers::AdvApi32::InvokeTreeResetNamedSecurityInfoW(objectNameBuf, 0U, 0U, nullptr, nullptr, nullptr, nullptr, 0, nullptr, 0U, nullptr);
@@ -20954,7 +20954,7 @@ This version of this function is not supported. The wide character version of th
 | 10 | `args` | `void*` | `in, opt` | `8/4B` | A pointer to a VOID for progress function arguments specified by the caller. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS . If the function fails, it returns an error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 char objectNameBuf[64]{};
 const auto res = CbNt::Layers::AdvApi32::InvokeTreeSetNamedSecurityInfoA(objectNameBuf, 0U, 0U, nullptr, nullptr, nullptr, nullptr, 0U, nullptr, 0U, nullptr);
@@ -20987,7 +20987,7 @@ The TreeSetNamedSecurityInfo function sets specified security information in the
 | 10 | `args` | `void*` | `in, opt` | `8/4B` | A pointer to a VOID for progress function arguments specified by the caller. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS . If the function fails, it returns an error code defined in WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 wchar_t objectNameBuf[64]{};
 const auto res = CbNt::Layers::AdvApi32::InvokeTreeSetNamedSecurityInfoW(objectNameBuf, 0U, 0U, nullptr, nullptr, nullptr, nullptr, 0U, nullptr, 0U, nullptr);
@@ -21003,7 +21003,7 @@ Routine `TrusteeAccessToObjectA` in the Win32 security, registry, and services l
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!AccProvpInitProviders`, `advapi32!ConvertStringAToStringW`, `advapi32!AccProvpGetProviderForPath`, `advapi32!ConvertTrusteeAToTrusteeW`, `ntdll!RtlNtStatusToDosError`, `kernel32!LocalFreeStub`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `std::int32_t CBNT_WINAPI TrusteeAccessToObjectA(char* multiByteString, std::uint32_t flags, char* buffer, void* context, std::uint32_t flags2, std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI TrusteeAccessToObjectA(char* multiByteString, std::uint32_t flags, char* buffer, void* context, std::uint32_t flags2, std::uintptr_t secAuxData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21012,10 +21012,10 @@ Routine `TrusteeAccessToObjectA` in the Win32 security, registry, and services l
 | 2 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 4 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
-| 5 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security and registry routine `TrusteeAccessToObjectA`. |
+| 5 | `secAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `TrusteeAccessToObjectA` when dispatching through `AccProvpInitProviders`. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 char multiByteStringBuf[64]{};
 char bufferBuf[64]{};
@@ -21032,7 +21032,7 @@ Routine `TrusteeAccessToObjectW` in the Win32 security, registry, and services l
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForPath`, `ntdll!RtlNtStatusToDosError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `std::uint32_t CBNT_WINAPI TrusteeAccessToObjectW(char* multiByteString, std::uint32_t flags, const wchar_t* str1, std::uintptr_t contextValue, std::uint32_t flags2, std::uintptr_t contextValue2)`
+- **Signature:** `std::uint32_t CBNT_WINAPI TrusteeAccessToObjectW(char* multiByteString, std::uint32_t flags, const wchar_t* str1, std::uintptr_t secExtent, std::uint32_t flags2, std::uintptr_t secAuxData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21044,7 +21044,7 @@ Routine `TrusteeAccessToObjectW` in the Win32 security, registry, and services l
 | 5 | `secAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `TrusteeAccessToObjectW` when dispatching through `AccProvpInitProviders`. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 char multiByteStringBuf[64]{};
 const auto res = CbNt::Layers::AdvApi32::InvokeTrusteeAccessToObjectW(multiByteStringBuf, 0U, L"", 0ULL, 0U, 0ULL);
@@ -21067,7 +21067,7 @@ The UninstallApplication function uninstalls a group policy application that han
 | 1 | `dwStatus` | `std::uint32_t` | `in` | `4/4B` | The status of the uninstall attempt. The dwStatus parameter is the Windows success code of the uninstall attempt returned by MsiConfigureProduct . |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS . Otherwise, the function returns one of the system error codes. For a complete list of error codes, see System Error Codes or the header file WinError.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 wchar_t productCodeBuf[64]{};
 const auto res = CbNt::Layers::AdvApi32::InvokeUninstallApplication(productCodeBuf, 0U);
@@ -21082,7 +21082,7 @@ if (res.has_value()) { /* consume *res */ }
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `rpcrt4!NdrClientCall2`, `advapi32!ScMapRpcError`, `kernel32!SetLastErrorStub`
-- **Callers (3 across corpus):** `catsrv!CCatalogServer::CreateApplicationService`, `catsrv!`CCatalogServer::CreateApplicationService'::`1'::fin`, `gpprefcl!apmNtServiceMgr::Unlock`
+- **Callers (3 across corpus):** `catsrv!CCatalogServer::CreateApplicationService`, `` catsrv!`CCatalogServer::CreateApplicationService'::`1'::fin ``, `gpprefcl!apmNtServiceMgr::Unlock`
 - **Signature:** `std::int32_t CBNT_WINAPI UnlockServiceDatabase(void* scLock)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -21105,7 +21105,7 @@ Routine `UnregisterIdleTask` in the Win32 security, registry, and services libra
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Direct Callees:** `advapi32!ItCliUnregisterIdleTask`
 - **Callers (1 across corpus):** `sysmain!PfsIdleTaskMgrUnregister`
-- **Signature:** `std::uintptr_t CBNT_WINAPI UnregisterIdleTask(std::uintptr_t contextValue, HANDLE hObject, HANDLE handle)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI UnregisterIdleTask(std::uintptr_t secSubject, HANDLE hObject, HANDLE handle)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21136,7 +21136,7 @@ The UnregisterTraceGuids function unregisters a Classic (Windows 2000-style) ETW
 | 0 | `registrationHandle` | `std::uint64_t` | `in` | `8/8B` | Handle to the event trace provider, obtained from an earlier call to the RegisterTraceGuids function. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeUnregisterTraceGuids(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -21160,7 +21160,7 @@ The UpdateTrace function updates the property setting of the specified event tra
 | 2 | `properties` | `void*` | `inout` | `8/4B` | Pointer to an initialized EVENT_TRACE_PROPERTIES structure. On input, the members must specify the new values for the properties to update. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_PATHNAME`, `ERROR_MORE_DATA`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `ERROR_ACTIVE_CONNECTIONS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_PATHNAME`, `ERROR_MORE_DATA`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `ERROR_ACTIVE_CONNECTIONS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeUpdateTraceA(0ULL, "", nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -21185,7 +21185,7 @@ The UpdateTrace function updates the property setting of the specified event tra
 | 2 | `properties` | `void*` | `inout` | `8/4B` | Pointer to an initialized EVENT_TRACE_PROPERTIES structure. On input, the members must specify the new values for the properties to update. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the system error codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_PATHNAME`, `ERROR_MORE_DATA`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `ERROR_ACTIVE_CONNECTIONS`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_PATHNAME`, `ERROR_MORE_DATA`, `ERROR_WMI_INSTANCE_NOT_FOUND`, `ERROR_ACTIVE_CONNECTIONS`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeUpdateTraceW(0ULL, L"", nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -21200,13 +21200,13 @@ Routine `UsePinForEncryptedFilesA` in the Win32 security, registry, and services
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LoadAndInitFeClient`, `kernel32!GetLastError`
 - **Callers (1 across corpus):** `advapi32!UsePinForEncryptedFilesW`
-- **Signature:** `std::uint32_t CBNT_WINAPI UsePinForEncryptedFilesA(std::uint32_t flags, std::uintptr_t contextValue, std::uintptr_t contextValue2)`
+- **Signature:** `std::uint32_t CBNT_WINAPI UsePinForEncryptedFilesA(std::uint32_t flags, std::uintptr_t secAttribute, std::uintptr_t secControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security and registry routine `UsePinForEncryptedFilesA`. |
-| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for security and registry routine `UsePinForEncryptedFilesA`. |
+| 1 | `secAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `UsePinForEncryptedFilesA` when dispatching through `LoadAndInitFeClient`. |
+| 2 | `secControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `UsePinForEncryptedFilesA` when dispatching through `LoadAndInitFeClient`. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
@@ -21225,7 +21225,7 @@ Routine `UsePinForEncryptedFilesW` in the Win32 security, registry, and services
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `ntdll!RtlUnicodeStringToAnsiString`, `ntdll!RtlNtStatusToDosError`, `advapi32!UsePinForEncryptedFilesA`, `ntdll!RtlFreeAnsiString`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `efsadu!EfsUIUtilpPromptForPinDialog`
-- **Signature:** `std::uint32_t CBNT_WINAPI UsePinForEncryptedFilesW(std::uint32_t flags, std::uintptr_t contextValue, const wchar_t* sourceString)`
+- **Signature:** `std::uint32_t CBNT_WINAPI UsePinForEncryptedFilesW(std::uint32_t flags, std::uintptr_t secAttribute, const wchar_t* sourceString)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21259,7 +21259,7 @@ Routine `WaitServiceState` in the Win32 security, registry, and services library
 | 3 | `hCancelEvent` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target cancel event. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeWaitServiceState(nullptr, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -21282,7 +21282,7 @@ Routine `WmiCloseBlock` in the Win32 security, registry, and services library (`
 | 0 | `handle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target handle. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `ERROR_PROCESS_ABORTED`, `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`
+- **Possible Error / Status Codes:** `ERROR_PROCESS_ABORTED`, `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeWmiCloseBlock(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -21348,7 +21348,7 @@ Routine `WmiEnumerateGuids` in the Win32 security, registry, and services librar
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `ntdll!RtlAllocateHeap`, `advapi32!WmipSendWmiKMRequest`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `std::uint32_t CBNT_WINAPI WmiEnumerateGuids(std::uintptr_t contextValue, std::uint32_t* outValue)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WmiEnumerateGuids(std::uintptr_t secSubject, std::uint32_t* guids)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21356,7 +21356,7 @@ Routine `WmiEnumerateGuids` in the Win32 security, registry, and services librar
 | 1 | `guids` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `WmiEnumerateGuids` with security and registry output data. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeWmiEnumerateGuids(0ULL, &outValueVal);
@@ -21372,7 +21372,7 @@ Routine `WmiExecuteMethodA` in the Win32 security, registry, and services librar
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!AnsiToUnicode_0`, `advapi32!WmiExecuteMethodW`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `std::uint32_t CBNT_WINAPI WmiExecuteMethodA(std::uintptr_t contextValue, const char* multiByteStr, std::uint32_t flags, std::size_t size, void* src, std::uint32_t* outValue, HLOCAL dst)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WmiExecuteMethodA(std::uintptr_t secSubject, const char* multiByteStr, std::uint32_t flags, std::size_t size, void* src, std::uint32_t* secValueOut, HLOCAL dst)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21385,7 +21385,7 @@ Routine `WmiExecuteMethodA` in the Win32 security, registry, and services librar
 | 6 | `dst` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying dst. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `ERROR_PROCESS_ABORTED`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_PROCESS_ABORTED`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeWmiExecuteMethodA(0ULL, "", 0U, 0ULL, nullptr, &outValueVal, nullptr);
@@ -21402,7 +21402,7 @@ Routine `WmiExecuteMethodW` in the Win32 security, registry, and services librar
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `msvcrt!memset`, `msvcrt!memmove`, `ntdll!RtlFreeHeap`, `kernel32!SetLastErrorStub`, `advapi32!WmipSendWmiKMRequest`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (6 across corpus):** `advapi32!WmiExecuteMethodA`, `storprop!MPIOpExecuteMethod`, `usbui!sub_180001FC0`, `usbui!sub_180009360`, `usbui!sub_18000C274`, `usbui!sub_18000C3DC`
-- **Signature:** `std::uint32_t CBNT_WINAPI WmiExecuteMethodW(std::uintptr_t contextValue, std::uint16_t* outputWords, std::uint32_t flags, std::size_t size, void* src, std::uint32_t* outValue, HLOCAL dst)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WmiExecuteMethodW(std::uintptr_t secSubject, std::uint16_t* outputWords, std::uint32_t flags, std::size_t size, void* src, std::uint32_t* secValueOut, HLOCAL dst)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21415,7 +21415,7 @@ Routine `WmiExecuteMethodW` in the Win32 security, registry, and services librar
 | 6 | `dst` | `HLOCAL` | `in, opt` | `8/4B` | Value parameter (`HLOCAL`) specifying dst. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeWmiExecuteMethodW(0ULL, nullptr, 0U, 0ULL, nullptr, &outValueVal, nullptr);
@@ -21431,7 +21431,7 @@ Routine `WmiFileHandleToInstanceNameA` in the Win32 security, registry, and serv
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `ntdll!RtlAllocateHeap`, `advapi32!WmiFileHandleToInstanceNameW`, `advapi32!AnsiSizeForUnicodeString`, `advapi32!UnicodeToAnsi`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `std::uint32_t CBNT_WINAPI WmiFileHandleToInstanceNameA(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint32_t* outValue, char* multiByteStr)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WmiFileHandleToInstanceNameA(std::uintptr_t secSubject, std::uintptr_t secAttribute, std::uint32_t* instanceName, char* multiByteStr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21441,7 +21441,7 @@ Routine `WmiFileHandleToInstanceNameA` in the Win32 security, registry, and serv
 | 3 | `multiByteStr` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for multi byte str. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `ERROR_PROCESS_ABORTED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_PROCESS_ABORTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 char multiByteStrBuf[64]{};
@@ -21459,7 +21459,7 @@ Routine `WmiFileHandleToInstanceNameW` in the Win32 security, registry, and serv
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `ntdll!RtlAllocateHeap`, `advapi32!WmipSendWmiKMRequest`, `ntdll!RtlFreeHeap`, `advapi32!StringCbPrintfW`, `advapi32!StringCchCopyW`, `advapi32!StringCchCatW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `advapi32!WmiFileHandleToInstanceNameA`
-- **Signature:** `std::uint32_t CBNT_WINAPI WmiFileHandleToInstanceNameW(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint32_t* outValue, wchar_t* pszDest)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WmiFileHandleToInstanceNameW(std::uintptr_t secSubject, std::uintptr_t secAttribute, std::uint32_t* instanceName, wchar_t* pszDest)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21469,7 +21469,7 @@ Routine `WmiFileHandleToInstanceNameW` in the Win32 security, registry, and serv
 | 3 | `pszDest` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for dest. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `ERROR_PROCESS_ABORTED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_PROCESS_ABORTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 wchar_t pszDestBuf[64]{};
@@ -21494,7 +21494,7 @@ Routine `WmiFreeBuffer` in the Win32 security, registry, and services library (`
 | 0 | `baseAddress` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing base address storage. |
 
 - **Returns:** Returns `std::uint8_t`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeWmiFreeBuffer(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -21509,7 +21509,7 @@ Routine `WmiMofEnumerateResourcesA` in the Win32 security, registry, and service
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `advapi32!WmiMofEnumerateResourcesW`, `advapi32!AnsiSizeForUnicodeString`, `ntdll!RtlAllocateHeap`, `advapi32!UnicodeToAnsi`, `ntdll!RtlFreeHeap`, `advapi32!WmiFreeBuffer`, `kernel32!SetLastErrorStub`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `std::uint32_t CBNT_WINAPI WmiMofEnumerateResourcesA(std::uintptr_t contextValue, std::uint32_t* outValue, std::uint64_t* outQword)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WmiMofEnumerateResourcesA(std::uintptr_t secSubject, std::uint32_t* secCountOut, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21518,7 +21518,7 @@ Routine `WmiMofEnumerateResourcesA` in the Win32 security, registry, and service
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`
 ```cpp
 std::uint32_t outValueVal{};
 std::uint64_t outQwordVal{};
@@ -21536,7 +21536,7 @@ Routine `WmiMofEnumerateResourcesW` in the Win32 security, registry, and service
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `ntdll!RtlAllocateHeap`, `advapi32!WmipGetMofResourceList`, `advapi32!WmipGetLanguageList`, `ntdll!RtlFreeHeap`, `msvcrt!memset`, `advapi32!WmipRegistryToImagePath`, `advapi32!WmipCopyMRString`, `advapi32!WmipBuildMUIPath`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `advapi32!WmiMofEnumerateResourcesA`
-- **Signature:** `std::uint32_t CBNT_WINAPI WmiMofEnumerateResourcesW(std::uintptr_t contextValue, std::uint32_t* outValue, std::uint64_t* outQword)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WmiMofEnumerateResourcesW(std::uintptr_t secSubject, std::uint32_t* secCountOut, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21545,7 +21545,7 @@ Routine `WmiMofEnumerateResourcesW` in the Win32 security, registry, and service
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 std::uint64_t outQwordVal{};
@@ -21561,14 +21561,14 @@ Routine `WmiNotificationRegistrationA` in the Win32 security, registry, and serv
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmipNotificationRegistration`
-- **Signature:** `std::uint32_t CBNT_WINAPI WmiNotificationRegistrationA(std::uint32_t* outValue, char ch, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::int32_t value)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WmiNotificationRegistrationA(std::uint32_t* secValueOut, char ch, std::uintptr_t secControl, std::uintptr_t secExtent, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `WmiNotificationRegistrationA` with security and registry output data. |
 | 1 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
-| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security and registry routine `WmiNotificationRegistrationA`. |
-| 3 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for security and registry routine `WmiNotificationRegistrationA`. |
+| 2 | `secControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `WmiNotificationRegistrationA` when dispatching through `RtlDllShutdownInProgress`. |
+| 3 | `secExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `WmiNotificationRegistrationA` when dispatching through `RtlDllShutdownInProgress`. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
@@ -21588,14 +21588,14 @@ Routine `WmiNotificationRegistrationW` in the Win32 security, registry, and serv
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmipNotificationRegistration`
 - **Callers (4 across corpus):** `mprdim!BindingsNotificationsRegister`, `mprdim!MediaSenseRegister`, `netman!BluetoothConnection::HrEnableOrDisableAndWait`, `netman!ConnectionManager::HrEnsureRegisteredOrDeregisteredW`
-- **Signature:** `std::uint32_t CBNT_WINAPI WmiNotificationRegistrationW(std::uint32_t* outValue, char ch, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::int32_t value)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WmiNotificationRegistrationW(std::uint32_t* secValueOut, char ch, std::uintptr_t secControl, std::uintptr_t secExtent, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `WmiNotificationRegistrationW` with security and registry output data. |
 | 1 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
-| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security and registry routine `WmiNotificationRegistrationW`. |
-| 3 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for security and registry routine `WmiNotificationRegistrationW`. |
+| 2 | `secControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `WmiNotificationRegistrationW` when dispatching through `RtlDllShutdownInProgress`. |
+| 3 | `secExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `WmiNotificationRegistrationW` when dispatching through `RtlDllShutdownInProgress`. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
@@ -21625,7 +21625,7 @@ Routine `WmiOpenBlock` in the Win32 security, registry, and services library (`a
 | 2 | `outHandle` | `HANDLE*` | `out` | `8/4B` | Pointer (`HANDLE*`) to caller-supplied storage receiving out handle on output. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`
 ```cpp
 HANDLE outHandleVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeWmiOpenBlock(nullptr, 0U, &outHandleVal);
@@ -21650,7 +21650,7 @@ Routine `WmiQueryAllDataA` in the Win32 security, registry, and services library
 | 2 | `buffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing buffer storage. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `ERROR_PROCESS_ABORTED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_PROCESS_ABORTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t bufferSizeVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeWmiQueryAllDataA(nullptr, &bufferSizeVal, nullptr);
@@ -21666,7 +21666,7 @@ Routine `WmiQueryAllDataMultipleA` in the Win32 security, registry, and services
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmiQueryAllDataMultipleW`, `advapi32!WmipConvertWADToAnsi`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `std::uint32_t CBNT_WINAPI WmiQueryAllDataMultipleA(std::uintptr_t contextValue, std::uint32_t flags, std::size_t* outSize, std::uint32_t* outputBuffer)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WmiQueryAllDataMultipleA(std::uintptr_t secTarget, std::uint32_t flags, std::size_t* outSize, std::uint32_t* outputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21676,7 +21676,7 @@ Routine `WmiQueryAllDataMultipleA` in the Win32 security, registry, and services
 | 3 | `outputBuffer` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `ERROR_PROCESS_ABORTED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_PROCESS_ABORTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::size_t outSizeVal{};
 std::uint32_t outputBufferVal{};
@@ -21694,7 +21694,7 @@ Routine `WmiQueryAllDataMultipleW` in the Win32 security, registry, and services
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `advapi32!WmipSendWmiKMRequest`, `ntdll!RtlFreeHeap`, `kernel32!SetLastErrorStub`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `advapi32!WmiQueryAllDataMultipleA`
-- **Signature:** `std::uint32_t CBNT_WINAPI WmiQueryAllDataMultipleW(std::uintptr_t contextValue, std::uint32_t flags, std::size_t* outSize, std::uint32_t* outputBuffer)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WmiQueryAllDataMultipleW(std::uintptr_t secTarget, std::uint32_t flags, std::size_t* outSize, std::uint32_t* outputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21704,7 +21704,7 @@ Routine `WmiQueryAllDataMultipleW` in the Win32 security, registry, and services
 | 3 | `outputBuffer` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::size_t outSizeVal{};
 std::uint32_t outputBufferVal{};
@@ -21731,7 +21731,7 @@ Routine `WmiQueryAllDataW` in the Win32 security, registry, and services library
 | 2 | `buffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing buffer storage. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t bufferSizeVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeWmiQueryAllDataW(nullptr, &bufferSizeVal, nullptr);
@@ -21746,7 +21746,7 @@ Routine `WmiQueryGuidInformation` in the Win32 security, registry, and services 
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `advapi32!WmipSendWmiKMRequest`, `kernel32!SetLastErrorStub`
-- **Signature:** `std::uint32_t CBNT_WINAPI WmiQueryGuidInformation(std::uintptr_t contextValue, std::uintptr_t contextValue2)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WmiQueryGuidInformation(std::uintptr_t secTarget, std::uintptr_t secState)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21779,7 +21779,7 @@ Routine `WmiQuerySingleInstanceA` in the Win32 security, registry, and services 
 | 3 | `buffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing buffer storage. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t bufferSizeVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeWmiQuerySingleInstanceA(nullptr, "", &bufferSizeVal, nullptr);
@@ -21795,7 +21795,7 @@ Routine `WmiQuerySingleInstanceMultipleA` in the Win32 security, registry, and s
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `msvcrt!memset`, `advapi32!AnsiToUnicode_0`, `advapi32!WmiQuerySingleInstanceMultipleW`, `advapi32!WmipCountedUnicodeToCountedAnsi`, `ntdll!RtlFreeHeap`, `kernel32!SetLastErrorStub`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `std::uint32_t CBNT_WINAPI WmiQuerySingleInstanceMultipleA(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint32_t flags, std::uint32_t* outValue, std::uintptr_t outputBuffer)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WmiQuerySingleInstanceMultipleA(std::uintptr_t secTarget, std::uintptr_t secAttribute, std::uint32_t flags, std::uint32_t* secValueOut, std::uintptr_t outputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21806,7 +21806,7 @@ Routine `WmiQuerySingleInstanceMultipleA` in the Win32 security, registry, and s
 | 4 | `outputBuffer` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying output buffer. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeWmiQuerySingleInstanceMultipleA(0ULL, 0ULL, 0U, &outValueVal, 0ULL);
@@ -21823,7 +21823,7 @@ Routine `WmiQuerySingleInstanceMultipleW` in the Win32 security, registry, and s
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `advapi32!WmipSendWmiKMRequest`, `ntdll!RtlFreeHeap`, `kernel32!SetLastErrorStub`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `advapi32!WmiQuerySingleInstanceMultipleA`
-- **Signature:** `std::uint32_t CBNT_WINAPI WmiQuerySingleInstanceMultipleW(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint32_t flags, std::uint32_t* outValue, std::uintptr_t outputBuffer)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WmiQuerySingleInstanceMultipleW(std::uintptr_t secTarget, std::uintptr_t secAttribute, std::uint32_t flags, std::uint32_t* singleInstanceMultiple, std::uintptr_t outputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21834,7 +21834,7 @@ Routine `WmiQuerySingleInstanceMultipleW` in the Win32 security, registry, and s
 | 4 | `outputBuffer` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying output buffer. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeWmiQuerySingleInstanceMultipleW(0ULL, 0ULL, 0U, &outValueVal, 0ULL);
@@ -21861,7 +21861,7 @@ Routine `WmiQuerySingleInstanceW` in the Win32 security, registry, and services 
 | 3 | `buffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing buffer storage. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t bufferSizeVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeWmiQuerySingleInstanceW(nullptr, L"", &bufferSizeVal, nullptr);
@@ -21876,14 +21876,14 @@ Routine `WmiReceiveNotificationsA` in the Win32 security, registry, and services
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmipReceiveNotifications`
-- **Signature:** `std::uint32_t CBNT_WINAPI WmiReceiveNotificationsA(std::uint32_t flags, std::uintptr_t contextValue, void* callback3, std::uintptr_t contextValue2)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WmiReceiveNotificationsA(std::uint32_t flags, std::uintptr_t secAttribute, void* callback3, std::uintptr_t secExtent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security and registry routine `WmiReceiveNotificationsA`. |
+| 1 | `secAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `WmiReceiveNotificationsA` when dispatching through `RtlDllShutdownInProgress`. |
 | 2 | `callback3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback3 storage. |
-| 3 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for security and registry routine `WmiReceiveNotificationsA`. |
+| 3 | `secExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `WmiReceiveNotificationsA` when dispatching through `RtlDllShutdownInProgress`. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
 - **Possible Error / Status Codes:** `ERROR_PROCESS_ABORTED`
@@ -21901,14 +21901,14 @@ Routine `WmiReceiveNotificationsW` in the Win32 security, registry, and services
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmipReceiveNotifications`
 - **Callers (1 across corpus):** `pwsso!sub_180003058`
-- **Signature:** `std::uint32_t CBNT_WINAPI WmiReceiveNotificationsW(std::uint32_t flags, std::uintptr_t contextValue, void* callback3, std::uintptr_t contextValue2)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WmiReceiveNotificationsW(std::uint32_t flags, std::uintptr_t secAttribute, void* callback3, std::uintptr_t secExtent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security and registry routine `WmiReceiveNotificationsW`. |
+| 1 | `secAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `WmiReceiveNotificationsW` when dispatching through `RtlDllShutdownInProgress`. |
 | 2 | `callback3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback3 storage. |
-| 3 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for security and registry routine `WmiReceiveNotificationsW`. |
+| 3 | `secExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `WmiReceiveNotificationsW` when dispatching through `RtlDllShutdownInProgress`. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
 - **Possible Error / Status Codes:** `ERROR_PROCESS_ABORTED`
@@ -21926,7 +21926,7 @@ Routine `WmiSetSingleInstanceA` in the Win32 security, registry, and services li
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!AnsiToUnicode_0`, `advapi32!WmiSetSingleInstanceW`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `std::uint32_t CBNT_WINAPI WmiSetSingleInstanceA(std::uintptr_t contextValue, const char* multiByteStr, std::uint32_t flags, std::size_t outputBufferLength, void* src)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WmiSetSingleInstanceA(std::uintptr_t secTarget, const char* multiByteStr, std::uint32_t flags, std::size_t outputBufferLength, void* src)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21937,7 +21937,7 @@ Routine `WmiSetSingleInstanceA` in the Win32 security, registry, and services li
 | 4 | `src` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing src storage. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `ERROR_PROCESS_ABORTED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_PROCESS_ABORTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeWmiSetSingleInstanceA(0ULL, "", 0U, 0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -21953,7 +21953,7 @@ Routine `WmiSetSingleInstanceW` in the Win32 security, registry, and services li
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `msvcrt!memset`, `msvcrt!memmove`, `advapi32!WmipSendWmiKMRequest`, `ntdll!RtlFreeHeap`, `kernel32!SetLastErrorStub`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (3 across corpus):** `advapi32!WmiSetSingleInstanceA`, `devmgr!CPowerEnable::Set`, `storprop!MPIOpUpdateDsmCounters`
-- **Signature:** `std::uint32_t CBNT_WINAPI WmiSetSingleInstanceW(std::uintptr_t contextValue, std::uint16_t* outputWords, std::uint32_t flags, std::size_t outputBufferLength, void* src)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WmiSetSingleInstanceW(std::uintptr_t secTarget, std::uint16_t* outputWords, std::uint32_t flags, std::size_t outputBufferLength, void* src)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21964,7 +21964,7 @@ Routine `WmiSetSingleInstanceW` in the Win32 security, registry, and services li
 | 4 | `src` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing src storage. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeWmiSetSingleInstanceW(0ULL, nullptr, 0U, 0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -21979,7 +21979,7 @@ Routine `WmiSetSingleItemA` in the Win32 security, registry, and services librar
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!AnsiToUnicode_0`, `advapi32!WmiSetSingleItemW`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `std::uint32_t CBNT_WINAPI WmiSetSingleItemA(std::uintptr_t contextValue, const char* multiByteStr, std::uint32_t flags, std::uint32_t flags2, std::int32_t value, void* src)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WmiSetSingleItemA(std::uintptr_t secTarget, const char* multiByteStr, std::uint32_t flags, std::uint32_t flags2, std::int32_t value, void* src)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21991,7 +21991,7 @@ Routine `WmiSetSingleItemA` in the Win32 security, registry, and services librar
 | 5 | `src` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing src storage. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `ERROR_PROCESS_ABORTED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_PROCESS_ABORTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeWmiSetSingleItemA(0ULL, "", 0U, 0U, 0, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -22007,7 +22007,7 @@ Routine `WmiSetSingleItemW` in the Win32 security, registry, and services librar
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `msvcrt!memset`, `msvcrt!memmove`, `advapi32!WmipSendWmiKMRequest`, `ntdll!RtlFreeHeap`, `kernel32!SetLastErrorStub`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `advapi32!WmiSetSingleItemA`
-- **Signature:** `std::uint32_t CBNT_WINAPI WmiSetSingleItemW(std::uintptr_t contextValue, std::uint16_t* outputWords, std::uint32_t flags, std::uint32_t flags2, std::size_t outputBufferLength, void* src)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WmiSetSingleItemW(std::uintptr_t secTarget, std::uint16_t* outputWords, std::uint32_t flags, std::uint32_t flags2, std::size_t outputBufferLength, void* src)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -22019,7 +22019,7 @@ Routine `WmiSetSingleItemW` in the Win32 security, registry, and services librar
 | 5 | `src` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing src storage. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeWmiSetSingleItemW(0ULL, nullptr, 0U, 0U, 0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -22042,7 +22042,7 @@ Restores (import) encrypted files. This is one of a group of Encrypted File Syst
 | 2 | `pvContext` | `void*` | `in` | `8/4B` | A pointer to a system-defined context block. The context block is returned by the OpenEncryptedFileRaw function. Do not modify it. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS . If the function fails, it returns a nonzero error code defined in WinError.h. You can use FormatMessage with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic text description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeWriteEncryptedFileRaw(nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }

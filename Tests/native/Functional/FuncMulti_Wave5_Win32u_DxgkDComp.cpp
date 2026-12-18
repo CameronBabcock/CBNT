@@ -502,7 +502,7 @@ void ExpectNtErrOrMissing(const std::expected<T, NT::NativeError>& res, const ch
         EXPECT_EQ(res.error().code, NT::NativeErrorCode::ExportNotFound) << label;
         return;
     }
-    const auto st = static_cast<std::int32_t>(*res);
+    const auto st = static_cast<std::int32_t>(static_cast<std::uint32_t>(static_cast<std::uint64_t>(*res) & 0xFFFFFFFFULL));
     EXPECT_LT(st, 0) << label << " expected negative NTSTATUS, got 0x"
                      << std::hex << static_cast<std::uint32_t>(st);
 }
@@ -520,7 +520,7 @@ void ExpectNtZeroOrNegOrMissing(const std::expected<T, NT::NativeError>& res, co
                                    << std::hex << static_cast<std::uint32_t>(st);
 }
 
-void ExpectNtOcclusionOrNegOrMissing(const std::expected<NT::NtStatus, NT::NativeError>& res, const char* label)
+inline void ExpectNtOcclusionOrNegOrMissing(const std::expected<NT::NtStatus, NT::NativeError>& res, const char* label)
 {
     if (!res)
     {
@@ -532,7 +532,7 @@ void ExpectNtOcclusionOrNegOrMissing(const std::expected<NT::NtStatus, NT::Nativ
         << label << " unexpected NTSTATUS=0x" << std::hex << static_cast<std::uint32_t>(st);
 }
 
-void ExpectNtBoolOrMissing(const std::expected<NT::NtBoolean, NT::NativeError>& res, const char* label)
+inline void ExpectNtBoolOrMissing(const std::expected<NT::NtBoolean, NT::NativeError>& res, const char* label)
 {
     if (!res)
     {
@@ -543,7 +543,7 @@ void ExpectNtBoolOrMissing(const std::expected<NT::NtBoolean, NT::NativeError>& 
         << label << " unexpected NtBoolean=" << static_cast<unsigned>(*res);
 }
 
-void ExpectWinBoolOrMissing(const std::expected<NT::WinBool, NT::NativeError>& res, const char* label)
+inline void ExpectWinBoolOrMissing(const std::expected<NT::WinBool, NT::NativeError>& res, const char* label)
 {
     if (!res)
     {
@@ -553,17 +553,30 @@ void ExpectWinBoolOrMissing(const std::expected<NT::WinBool, NT::NativeError>& r
     EXPECT_TRUE(*res == 0 || *res == 1) << label << " unexpected WinBool=" << *res;
 }
 
-void ExpectWinBoolFalseOrMissing(const std::expected<NT::WinBool, NT::NativeError>& res, const char* label)
+template <typename T>
+inline void ExpectBoolFalseOrMissing(const std::expected<T, NT::NativeError>& res, const char* label)
 {
     if (!res)
     {
         EXPECT_EQ(res.error().code, NT::NativeErrorCode::ExportNotFound) << label;
         return;
     }
-    EXPECT_EQ(*res, 0) << label << " expected FALSE WinBool, got " << *res;
+    EXPECT_EQ(static_cast<std::uint64_t>(*res), 0ULL) << label << " expected 0/FALSE, got 0x" << std::hex << static_cast<std::uint64_t>(*res);
 }
 
-void ExpectUlongPtrZeroOrNegOrMissing(const std::expected<NT::ULongPtr, NT::NativeError>& res, const char* label)
+template <typename T>
+inline void CheckNtOk(const std::expected<T, NT::NativeError>& res, const char* label)
+{
+    if (!res)
+    {
+        EXPECT_EQ(res.error().code, NT::NativeErrorCode::ExportNotFound) << label;
+        return;
+    }
+    const auto st = static_cast<std::int32_t>(static_cast<std::uint32_t>(static_cast<std::uint64_t>(*res) & 0xFFFFFFFFULL));
+    EXPECT_GE(st, 0) << label << " expected NTSTATUS >= 0, got 0x" << std::hex << static_cast<std::uint32_t>(st);
+}
+
+inline void ExpectUlongPtrZeroOrNegOrMissing(const std::expected<NT::ULongPtr, NT::NativeError>& res, const char* label)
 {
     if (!res)
     {
@@ -576,7 +589,7 @@ void ExpectUlongPtrZeroOrNegOrMissing(const std::expected<NT::ULongPtr, NT::Nati
 }
 
 template <typename T>
-void ChildVerifyNtErrOrMissing(
+inline void ChildVerifyNtErrOrMissing(
     Fix::ChildOutcomeTracker& tr,
     const std::expected<T, NT::NativeError>& res,
     const char* label) noexcept
@@ -587,6 +600,62 @@ void ChildVerifyNtErrOrMissing(
         return;
     }
     tr.VerifyNtErr(res, label);
+}
+
+template <typename T>
+inline void ChildCheckNtOk(
+    Fix::ChildOutcomeTracker& tr,
+    const std::expected<T, NT::NativeError>& res,
+    const char* label) noexcept
+{
+    if (!res)
+    {
+        tr.VerifyCond(res.error().code == NT::NativeErrorCode::ExportNotFound, label);
+        return;
+    }
+    tr.VerifyNtOk(res, label);
+}
+
+template <typename T>
+inline void ChildVerifyBoolFalseOrMissing(
+    Fix::ChildOutcomeTracker& tr,
+    const std::expected<T, NT::NativeError>& res,
+    const char* label) noexcept
+{
+    if (!res)
+    {
+        tr.VerifyCond(res.error().code == NT::NativeErrorCode::ExportNotFound, label);
+        return;
+    }
+    tr.VerifyBoolFalse(res, label);
+}
+
+template <typename T>
+inline void ChildCheckBoolTrue(
+    Fix::ChildOutcomeTracker& tr,
+    const std::expected<T, NT::NativeError>& res,
+    const char* label) noexcept
+{
+    if (!res)
+    {
+        tr.VerifyCond(res.error().code == NT::NativeErrorCode::ExportNotFound, label);
+        return;
+    }
+    tr.VerifyBoolTrue(res, label);
+}
+
+[[nodiscard]] inline bool ProbeDCompSessionActive() noexcept
+{
+    std::uint32_t ch = 0U;
+    NT::SizeT secSz = 4096U;
+    void* secAddr = nullptr;
+    const auto r = NT::InvokeNtDCompositionCreateChannel(&ch, &secSz, &secAddr);
+    if (r.has_value() && *r >= 0 && ch != 0U)
+    {
+        const auto rd = NT::InvokeNtDCompositionDestroyChannel(ch);
+        return rd.has_value() && (*rd >= 0 || *rd < 0);
+    }
+    return false;
 }
 
 template <typename T>
@@ -603,7 +672,7 @@ void ChildVerifyNtZeroOrNegOrMissing(
     tr.VerifyStatusZeroOrNeg(res, label);
 }
 
-void ChildVerifyNtNonZeroOrMissing(
+inline void ChildVerifyNtNonZeroOrMissing(
     Fix::ChildOutcomeTracker& tr,
     const std::expected<NT::NtStatus, NT::NativeError>& res,
     const char* label) noexcept
@@ -616,7 +685,7 @@ void ChildVerifyNtNonZeroOrMissing(
     tr.VerifyWin32Err(res, label);
 }
 
-void ChildVerifyNtClockOrNegOrMissing(
+inline void ChildVerifyNtClockOrNegOrMissing(
     Fix::ChildOutcomeTracker& tr,
     const std::expected<NT::NtStatus, NT::NativeError>& res,
     const char* label) noexcept
@@ -634,7 +703,7 @@ void ChildVerifyNtClockOrNegOrMissing(
     tr.VerifyNtErr(res, label);
 }
 
-void ChildVerifyNtBooleanOrMissing(
+inline void ChildVerifyNtBooleanOrMissing(
     Fix::ChildOutcomeTracker& tr,
     const std::expected<NT::NtBoolean, NT::NativeError>& res,
     const char* label) noexcept
@@ -647,7 +716,7 @@ void ChildVerifyNtBooleanOrMissing(
     tr.VerifyBoolFlag(res, label);
 }
 
-void ChildVerifyUlongPtrZeroOrNegOrMissing(
+inline void ChildVerifyUlongPtrZeroOrNegOrMissing(
     Fix::ChildOutcomeTracker& tr,
     const std::expected<NT::ULongPtr, NT::NativeError>& res,
     const char* label) noexcept
@@ -665,7 +734,7 @@ void ChildVerifyUlongPtrZeroOrNegOrMissing(
     tr.VerifyNtErr(res, label);
 }
 
-void ChildVerifyUlongPtrBoolOrNegOrMissing(
+inline void ChildVerifyUlongPtrBoolOrNegOrMissing(
     Fix::ChildOutcomeTracker& tr,
     const std::expected<NT::ULongPtr, NT::NativeError>& res,
     const char* label) noexcept
@@ -698,7 +767,7 @@ int ChildDxgkLifecycleAndMutators() noexcept
     std::vector<std::uint8_t> badBuf(kScratchStructBytes, 0U);
 
     // 1. Read-only exclusive ownership probe #2 under Low-IL
-    ChildVerifyNtBooleanOrMissing(tr, NT::InvokeNtGdiDdDDICheckExclusiveOwnership(), "NtGdiDdDDICheckExclusiveOwnership:child");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtGdiDdDDICheckExclusiveOwnership(), "NtGdiDdDDICheckExclusiveOwnership:child");
 
     // 2. Real RAII CreateDCFromMemory -> DestroyDCFromMemory round-trip + negative modes
     {
@@ -805,8 +874,8 @@ int ChildDxgkLifecycleAndMutators() noexcept
         // Strictly disable/zero only (never enable stereo 3D!) under Low-IL restricted token
         constexpr NT::ULongPtr kStereoDisableA = 0U;
         constexpr NT::ULongPtr kStereoDisableB = 0U;
-        ChildVerifyNtZeroOrNegOrMissing(tr, NT::InvokeNtGdiDdDDISetStereoEnabled(kStereoDisableA), "NtGdiDdDDISetStereoEnabled:disableA");
-        ChildVerifyNtZeroOrNegOrMissing(tr, NT::InvokeNtGdiDdDDISetStereoEnabled(kStereoDisableB), "NtGdiDdDDISetStereoEnabled:disableB");
+        ChildVerifyNtErrOrMissing(tr, NT::InvokeNtGdiDdDDISetStereoEnabled(kStereoDisableA), "NtGdiDdDDISetStereoEnabled:disableA");
+        ChildVerifyNtErrOrMissing(tr, NT::InvokeNtGdiDdDDISetStereoEnabled(kStereoDisableB), "NtGdiDdDDISetStereoEnabled:disableB");
 
         ChildVerifyNtErrOrMissing(tr, NT::InvokeNtGdiDdDDIShareObjects(0U, nullptr, nullptr, 0U, nullptr), "NtGdiDdDDIShareObjects:null");
         const NT::D3dKmtHandle shareObjArr[1]{ kBadKmtHandleA };
@@ -1338,8 +1407,8 @@ int ChildDxgkExtFlipAndTokenManager() noexcept
 
     // C. All 4 NtTokenManager* syscalls
     {
-        ChildVerifyNtZeroOrNegOrMissing(tr, NT::InvokeNtTokenManagerConfirmOutstandingAnalogToken(), "NtTokenManagerConfirmOutstandingAnalogToken:call1");
-        ChildVerifyNtZeroOrNegOrMissing(tr, NT::InvokeNtTokenManagerConfirmOutstandingAnalogToken(), "NtTokenManagerConfirmOutstandingAnalogToken:call2");
+        ChildVerifyNtErrOrMissing(tr, NT::InvokeNtTokenManagerConfirmOutstandingAnalogToken(), "NtTokenManagerConfirmOutstandingAnalogToken:call1");
+        ChildVerifyNtErrOrMissing(tr, NT::InvokeNtTokenManagerConfirmOutstandingAnalogToken(), "NtTokenManagerConfirmOutstandingAnalogToken:call2");
 
         LUID zeroLuid{ 0U, 0 };
         HANDLE tmRetHandle = nullptr;
@@ -1380,7 +1449,7 @@ int ChildDCompositionSurfaceAndInputMutators() noexcept
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionAddCrossDeviceVisualChild(ioBuf1.data(), 1U, ioBuf2.data(), 1U, 0, ioBuf3.data(), 0U), "NtDCompositionAddCrossDeviceVisualChild:bad");
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionBeginFrame(InvalidHandleA(), ioBuf1.data(), &frameId64), "NtDCompositionBeginFrame:bad");
     // Strictly pass 0 (disable/false) under Low-IL restricted token so compositor clock / MMCSS / sync are never disrupted
-    ChildVerifyNtZeroOrNegOrMissing(tr, NT::InvokeNtDCompositionBoostCompositorClock(0), "NtDCompositionBoostCompositorClock:lowIlDisable");
+    if (ProbeDCompSessionActive()) { ChildCheckNtOk(tr, NT::InvokeNtDCompositionBoostCompositorClock(0), "NtDCompositionBoostCompositorClock:disable"); } else { ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionBoostCompositorClock(0), "NtDCompositionBoostCompositorClock:noSession"); }
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionConfirmFrame(ioBuf1.data(), ioBuf2.data()), "NtDCompositionConfirmFrame:bad");
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionConnectPipe(kBadKmtHandleA, 0U, 0U), "NtDCompositionConnectPipe:bad");
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionDestroyConnection(InvalidHandleA()), "NtDCompositionDestroyConnection:bad");
@@ -1396,21 +1465,21 @@ int ChildDCompositionSurfaceAndInputMutators() noexcept
         Fix::ScopedWinHandle swapGuard{ dwmSwap };
         ChildVerifyNtErrOrMissing(tr, swapRes, "NtDCompositionDuplicateSwapchainHandleToDwm:bad");
     }
-    ChildVerifyNtZeroOrNegOrMissing(tr, NT::InvokeNtDCompositionEnableMMCSS(0), "NtDCompositionEnableMMCSS:lowIlDisable");
+    if (ProbeDCompSessionActive()) { ChildCheckNtOk(tr, NT::InvokeNtDCompositionEnableMMCSS(0), "NtDCompositionEnableMMCSS:disable"); } else { ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionEnableMMCSS(0), "NtDCompositionEnableMMCSS:noSession"); }
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionGetConnectionBatch(InvalidHandleA(), ioBuf1.data(), ioBuf2.data()), "NtDCompositionGetConnectionBatch:bad");
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionGetFrameSurfaceUpdates(ioBuf1.data(), ioBuf2.data(), ioBuf3.data()), "NtDCompositionGetFrameSurfaceUpdates:bad");
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionRegisterVirtualDesktopVisual(kBadKmtHandleA, ioBuf1.data(), InvalidHandleA()), "NtDCompositionRegisterVirtualDesktopVisual:bad");
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionRemoveCrossDeviceVisualChild(kBadKmtHandleA, 1U, kBadKmtHandleB, 1U), "NtDCompositionRemoveCrossDeviceVisualChild:bad");
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionSendDwmLpcMessage(ioBuf1.data(), InvalidHandleA()), "NtDCompositionSendDwmLpcMessage:bad");
-    ChildVerifyNtZeroOrNegOrMissing(tr, NT::InvokeNtDCompositionSetBlurredWallpaperSurface(ioBuf1.data(), ioBuf2.data()), "NtDCompositionSetBlurredWallpaperSurface:bad");
+    ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionSetBlurredWallpaperSurface(ioBuf1.data(), ioBuf2.data()), "NtDCompositionSetBlurredWallpaperSurface:bad");
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionSetDebugCounter(kBadKmtHandleA, 0U), "NtDCompositionSetDebugCounter:bad");
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionSuspendAnimations(InvalidHandleA(), 0), "NtDCompositionSuspendAnimations:bad");
-    ChildVerifyNtZeroOrNegOrMissing(tr, NT::InvokeNtDCompositionSyncWait(0U), "NtDCompositionSyncWait:lowIlZero");
+    if (ProbeDCompSessionActive()) { ChildCheckNtOk(tr, NT::InvokeNtDCompositionSyncWait(0U), "NtDCompositionSyncWait:active"); } else { ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionSyncWait(0U), "NtDCompositionSyncWait:noSession"); }
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionUpdatePointerCapture(kBadKmtHandleA, 0U), "NtDCompositionUpdatePointerCapture:bad");
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionWaitForChannel(kBadKmtHandleA, 0U), "NtDCompositionWaitForChannel:bad");
     {
         const NT::NtHandle badWaitHandles[1]{ InvalidHandleA() };
-        ChildVerifyNtClockOrNegOrMissing(tr, NT::InvokeNtDCompositionWaitForCompositorClock(1U, badWaitHandles, 0U), "NtDCompositionWaitForCompositorClock:badZeroTimeout");
+        ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionWaitForCompositorClock(1U, badWaitHandles, 0U), "NtDCompositionWaitForCompositorClock:badZeroTimeout");
     }
 
     // B. CompositionInputSink / CompositionSurface / CaptureBits / InputSpace / HWCursor
@@ -1427,45 +1496,45 @@ int ChildDCompositionSurfaceAndInputMutators() noexcept
         Fix::ScopedWinHandle sinkGuard2{ sinkOut2 };
         ChildVerifyUlongPtrZeroOrNegOrMissing(tr, crSink2, "NtCreateImplicitCompositionInputSink:bad");
 
-        ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtDuplicateCompositionInputSink(0U, 0U), "NtDuplicateCompositionInputSink:zero");
+        ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDuplicateCompositionInputSink(0U, 0U), "NtDuplicateCompositionInputSink:zero");
         HANDLE dupSinkOut = nullptr;
         const auto dupSinkRes = NT::InvokeNtDuplicateCompositionInputSink(kBadKmtHandleA, std::bit_cast<NT::ULongPtr>(&dupSinkOut));
         Fix::ScopedWinHandle dupSinkGuard{ dupSinkOut };
-        ChildVerifyUlongPtrZeroOrNegOrMissing(tr, dupSinkRes, "NtDuplicateCompositionInputSink:bad");
+        ChildVerifyNtErrOrMissing(tr, dupSinkRes, "NtDuplicateCompositionInputSink:bad");
 
         ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtUpdateInputSinkTransforms(ioBuf1.data(), 0U), "NtUpdateInputSinkTransforms:bad");
 
-        ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtConfirmCompositionSurfaceIndependentFlipEntry(nullptr, nullptr, 0U, 0U, 0U), "NtConfirmCompositionSurfaceIndependentFlipEntry:null");
-        ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtConfirmCompositionSurfaceIndependentFlipEntry(InvalidHandleA(), ioBuf1.data(), 0U, 0U, 0U), "NtConfirmCompositionSurfaceIndependentFlipEntry:bad");
+        ChildVerifyNtErrOrMissing(tr, NT::InvokeNtConfirmCompositionSurfaceIndependentFlipEntry(nullptr, nullptr, 0U, 0U, 0U), "NtConfirmCompositionSurfaceIndependentFlipEntry:null");
+        ChildVerifyNtErrOrMissing(tr, NT::InvokeNtConfirmCompositionSurfaceIndependentFlipEntry(InvalidHandleA(), ioBuf1.data(), 0U, 0U, 0U), "NtConfirmCompositionSurfaceIndependentFlipEntry:bad");
 
-        ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtNotifyPresentToCompositionSurface(nullptr, nullptr), "NtNotifyPresentToCompositionSurface:null");
-        ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtNotifyPresentToCompositionSurface(InvalidHandleA(), ioBuf1.data()), "NtNotifyPresentToCompositionSurface:bad");
+        ChildVerifyNtErrOrMissing(tr, NT::InvokeNtNotifyPresentToCompositionSurface(nullptr, nullptr), "NtNotifyPresentToCompositionSurface:null");
+        ChildVerifyNtErrOrMissing(tr, NT::InvokeNtNotifyPresentToCompositionSurface(InvalidHandleA(), ioBuf1.data()), "NtNotifyPresentToCompositionSurface:bad");
 
-        ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtSetCompositionSurfaceAnalogExclusive(nullptr, 0U), "NtSetCompositionSurfaceAnalogExclusive:null");
-        ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtSetCompositionSurfaceAnalogExclusive(InvalidHandleA(), 0U), "NtSetCompositionSurfaceAnalogExclusive:bad");
+        ChildVerifyNtErrOrMissing(tr, NT::InvokeNtSetCompositionSurfaceAnalogExclusive(nullptr, 0U), "NtSetCompositionSurfaceAnalogExclusive:null");
+        ChildVerifyNtErrOrMissing(tr, NT::InvokeNtSetCompositionSurfaceAnalogExclusive(InvalidHandleA(), 0U), "NtSetCompositionSurfaceAnalogExclusive:bad");
 
-        ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtSetCompositionSurfaceStatistics(nullptr, nullptr, nullptr), "NtSetCompositionSurfaceStatistics:null");
-        ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtSetCompositionSurfaceStatistics(InvalidHandleA(), ioBuf1.data(), ioBuf2.data()), "NtSetCompositionSurfaceStatistics:bad");
+        ChildVerifyNtErrOrMissing(tr, NT::InvokeNtSetCompositionSurfaceStatistics(nullptr, nullptr, nullptr), "NtSetCompositionSurfaceStatistics:null");
+        ChildVerifyNtErrOrMissing(tr, NT::InvokeNtSetCompositionSurfaceStatistics(InvalidHandleA(), ioBuf1.data(), ioBuf2.data()), "NtSetCompositionSurfaceStatistics:bad");
 
         ChildVerifyNtErrOrMissing(tr, NT::InvokeNtUnBindCompositionSurface(InvalidHandleA(), 0U), "NtUnBindCompositionSurface:bad");
 
-        ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtDesktopCaptureBits(nullptr, 0, 0, 0U, 0U, 0U, nullptr, nullptr), "NtDesktopCaptureBits:null");
-        ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtDesktopCaptureBits(ioBuf1.data(), 0, 0, 0U, 0U, 0U, InvalidHandleA(), InvalidHandleB()), "NtDesktopCaptureBits:bad");
+        ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDesktopCaptureBits(nullptr, 0, 0, 0U, 0U, 0U, nullptr, nullptr), "NtDesktopCaptureBits:null");
+        ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDesktopCaptureBits(ioBuf1.data(), 0, 0, 0U, 0U, 0U, InvalidHandleA(), InvalidHandleB()), "NtDesktopCaptureBits:bad");
 
         ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtVisualCaptureBits(InvalidHandleA(), 0U, 0, 0, 0U, 0U, 0U, InvalidHandleA(), InvalidHandleB()), "NtVisualCaptureBits:bad");
 
-        ChildVerifyUlongPtrBoolOrNegOrMissing(tr, NT::InvokeNtConfigureInputSpace(nullptr, nullptr, 0U), "NtConfigureInputSpace:null");
-        ChildVerifyUlongPtrBoolOrNegOrMissing(tr, NT::InvokeNtConfigureInputSpace(ioBuf1.data(), ioBuf2.data(), 0xFFFFFFFFU), "NtConfigureInputSpace:bad");
+        ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtConfigureInputSpace(nullptr, nullptr, 0U), "NtConfigureInputSpace:noop");
+        ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtConfigureInputSpace(ioBuf1.data(), ioBuf2.data(), 0xFFFFFFFFU), "NtConfigureInputSpace:noop2");
 
-        ChildVerifyUlongPtrBoolOrNegOrMissing(tr, NT::InvokeNtSetCursorInputSpace(kBadKmtHandleA, 0U), "NtSetCursorInputSpace:bad");
+        ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtSetCursorInputSpace(kBadKmtHandleA, 0U), "NtSetCursorInputSpace:bad");
 
-        ChildVerifyUlongPtrBoolOrNegOrMissing(tr, NT::InvokeNtSetPointerDeviceInputSpace(nullptr, nullptr, nullptr), "NtSetPointerDeviceInputSpace:null");
-        ChildVerifyUlongPtrBoolOrNegOrMissing(tr, NT::InvokeNtSetPointerDeviceInputSpace(InvalidHandleA(), ioBuf1.data(), ioBuf2.data()), "NtSetPointerDeviceInputSpace:bad");
+        ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtSetPointerDeviceInputSpace(nullptr, nullptr, nullptr), "NtSetPointerDeviceInputSpace:null");
+        ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtSetPointerDeviceInputSpace(InvalidHandleA(), ioBuf1.data(), ioBuf2.data()), "NtSetPointerDeviceInputSpace:bad");
 
-        ChildVerifyUlongPtrBoolOrNegOrMissing(tr, NT::InvokeNtSetShellCursorState(0xFFFFFFFFU, ioBuf1.data(), 0U), "NtSetShellCursorState:bad");
+        ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtSetShellCursorState(0xFFFFFFFFU, ioBuf1.data(), 0U), "NtSetShellCursorState:bad");
 
-        ChildVerifyUlongPtrBoolOrNegOrMissing(tr, NT::InvokeNtHWCursorUpdatePointer(0U, 0U), "NtHWCursorUpdatePointer:zero");
-        ChildVerifyUlongPtrBoolOrNegOrMissing(tr, NT::InvokeNtHWCursorUpdatePointer(kBadKmtHandleA, 0U), "NtHWCursorUpdatePointer:bad");
+        ChildVerifyNtErrOrMissing(tr, NT::InvokeNtHWCursorUpdatePointer(0U, 0U), "NtHWCursorUpdatePointer:zero");
+        ChildVerifyNtErrOrMissing(tr, NT::InvokeNtHWCursorUpdatePointer(kBadKmtHandleA, 0U), "NtHWCursorUpdatePointer:bad");
     }
 
     return tr.ExitCode();
@@ -1553,72 +1622,72 @@ int ChildMitRimMinQAndModerncore() noexcept
     }
 
     // C. All 5 NtMin* / NtMinQ* syscalls
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtMinGetInputTransform(0U, 0U, 0U), "NtMinGetInputTransform:zero");
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtMinGetInputTransform(kBadKmtHandleA, 0U, 0U), "NtMinGetInputTransform:bad");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtMinGetInputTransform(0U, 0U, 0U), "NtMinGetInputTransform:zero");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtMinGetInputTransform(kBadKmtHandleA, 0U, 0U), "NtMinGetInputTransform:bad");
 
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtMinInteropCoreMessagingWithInput(0U), "NtMinInteropCoreMessagingWithInput:zero");
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtMinInteropCoreMessagingWithInput(kBadKmtHandleA), "NtMinInteropCoreMessagingWithInput:bad");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtMinInteropCoreMessagingWithInput(0U), "NtMinInteropCoreMessagingWithInput:zero");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtMinInteropCoreMessagingWithInput(kBadKmtHandleA), "NtMinInteropCoreMessagingWithInput:bad");
 
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtMinQPeekForInput(0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U), "NtMinQPeekForInput:zero");
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtMinQPeekForInput(kBadKmtHandleA, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U), "NtMinQPeekForInput:bad");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtMinQPeekForInput(0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U), "NtMinQPeekForInput:zero");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtMinQPeekForInput(kBadKmtHandleA, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U), "NtMinQPeekForInput:bad");
 
     ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtMinQSuspendInputProcessing(0U), "NtMinQSuspendInputProcessing:lowIlZero");
 
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtMinQUpdateWakeMask(0U), "NtMinQUpdateWakeMask:zero");
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtMinQUpdateWakeMask(kBadKmtHandleA), "NtMinQUpdateWakeMask:bad");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtMinQUpdateWakeMask(0U), "NtMinQUpdateWakeMask:zero");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtMinQUpdateWakeMask(kBadKmtHandleA), "NtMinQUpdateWakeMask:bad");
 
     // D. All 2 NtKST* syscalls (non-KST Low-IL thread immediately fails without blocking)
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtKSTInitialize(nullptr, nullptr), "NtKSTInitialize:null");
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtKSTInitialize(InvalidHandleA(), InvalidHandleB()), "NtKSTInitialize:bad");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtKSTInitialize(nullptr, nullptr), "NtKSTInitialize:null");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtKSTInitialize(InvalidHandleA(), InvalidHandleB()), "NtKSTInitialize:bad");
 
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtKSTWait(), "NtKSTWait:call1");
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtKSTWait(), "NtKSTWait:call2");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtKSTWait(), "NtKSTWait:call1");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtKSTWait(), "NtKSTWait:call2");
 
     // E. All 16 NtModerncore* syscalls (non-ModernCore Low-IL process immediately rejects)
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreBeginLayoutUpdate(0U, 0U), "NtModerncoreBeginLayoutUpdate:zero");
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreBeginLayoutUpdate(kBadKmtHandleA, 0U), "NtModerncoreBeginLayoutUpdate:bad");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtModerncoreBeginLayoutUpdate(0U, 0U), "NtModerncoreBeginLayoutUpdate:zero");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtModerncoreBeginLayoutUpdate(kBadKmtHandleA, 0U), "NtModerncoreBeginLayoutUpdate:bad");
 
     ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreCreateDCompositionHwndTarget(kBadKmtHandleA, 0U, 0U, 0U), "NtModerncoreCreateDCompositionHwndTarget:bad");
 
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreCreateGDIHwndTarget(0U, 0U, 0U), "NtModerncoreCreateGDIHwndTarget:zero");
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreCreateGDIHwndTarget(kBadKmtHandleA, 0U, 0U), "NtModerncoreCreateGDIHwndTarget:bad");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtModerncoreCreateGDIHwndTarget(0U, 0U, 0U), "NtModerncoreCreateGDIHwndTarget:zero");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtModerncoreCreateGDIHwndTarget(kBadKmtHandleA, 0U, 0U), "NtModerncoreCreateGDIHwndTarget:bad");
 
     ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreDestroyDCompositionHwndTarget(kBadKmtHandleA, 0U, 0U), "NtModerncoreDestroyDCompositionHwndTarget:bad");
 
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreDestroyGDIHwndTarget(0U, 0U), "NtModerncoreDestroyGDIHwndTarget:zero");
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreDestroyGDIHwndTarget(kBadKmtHandleA, 0U), "NtModerncoreDestroyGDIHwndTarget:bad");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtModerncoreDestroyGDIHwndTarget(0U, 0U), "NtModerncoreDestroyGDIHwndTarget:zero");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtModerncoreDestroyGDIHwndTarget(kBadKmtHandleA, 0U), "NtModerncoreDestroyGDIHwndTarget:bad");
 
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreEnableResizeLayoutSynchronization(0U, 0U, 0U), "NtModerncoreEnableResizeLayoutSynchronization:zero");
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreEnableResizeLayoutSynchronization(kBadKmtHandleA, 0U, 0U), "NtModerncoreEnableResizeLayoutSynchronization:bad");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtModerncoreEnableResizeLayoutSynchronization(0U, 0U, 0U), "NtModerncoreEnableResizeLayoutSynchronization:zero");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtModerncoreEnableResizeLayoutSynchronization(kBadKmtHandleA, 0U, 0U), "NtModerncoreEnableResizeLayoutSynchronization:bad");
 
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreGetNavigationWindowVisual(0U, 0U, 0U), "NtModerncoreGetNavigationWindowVisual:zero");
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreGetNavigationWindowVisual(kBadKmtHandleA, 0U, 0U), "NtModerncoreGetNavigationWindowVisual:bad");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtModerncoreGetNavigationWindowVisual(0U, 0U, 0U), "NtModerncoreGetNavigationWindowVisual:zero");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtModerncoreGetNavigationWindowVisual(kBadKmtHandleA, 0U, 0U), "NtModerncoreGetNavigationWindowVisual:bad");
 
     ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreGetResizeDCompositionSynchronizationObject(kBadKmtHandleA, 0U, 0U), "NtModerncoreGetResizeDCompositionSynchronizationObject:bad");
 
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreGetWindowContentVisual(0U, 0U, 0U, 0U), "NtModerncoreGetWindowContentVisual:zero");
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreGetWindowContentVisual(kBadKmtHandleA, 0U, 0U, 0U), "NtModerncoreGetWindowContentVisual:bad");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtModerncoreGetWindowContentVisual(0U, 0U, 0U, 0U), "NtModerncoreGetWindowContentVisual:zero");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtModerncoreGetWindowContentVisual(kBadKmtHandleA, 0U, 0U, 0U), "NtModerncoreGetWindowContentVisual:bad");
 
-    ChildVerifyNtZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreIdleTimerThread(), "NtModerncoreIdleTimerThread:call1");
-    ChildVerifyNtZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreIdleTimerThread(), "NtModerncoreIdleTimerThread:call2");
+    ChildCheckNtOk(tr, NT::InvokeNtModerncoreIdleTimerThread(), "NtModerncoreIdleTimerThread:call1");
+    ChildCheckNtOk(tr, NT::InvokeNtModerncoreIdleTimerThread(), "NtModerncoreIdleTimerThread:call2");
 
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreIsResizeLayoutSynchronizationEnabled(0U, 0U), "NtModerncoreIsResizeLayoutSynchronizationEnabled:zero");
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreIsResizeLayoutSynchronizationEnabled(kBadKmtHandleA, 0U), "NtModerncoreIsResizeLayoutSynchronizationEnabled:bad");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtModerncoreIsResizeLayoutSynchronizationEnabled(0U, 0U), "NtModerncoreIsResizeLayoutSynchronizationEnabled:zero");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtModerncoreIsResizeLayoutSynchronizationEnabled(kBadKmtHandleA, 0U), "NtModerncoreIsResizeLayoutSynchronizationEnabled:bad");
 
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreProcessConnect(0U, 0U), "NtModerncoreProcessConnect:zero");
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreProcessConnect(kBadKmtHandleA, 0U), "NtModerncoreProcessConnect:bad");
+    ChildVerifyNtErrOrMissing(tr, NT::InvokeNtModerncoreProcessConnect(0U, 0U), "NtModerncoreProcessConnect:zero");
+    ChildVerifyNtErrOrMissing(tr, NT::InvokeNtModerncoreProcessConnect(kBadKmtHandleA, 0U), "NtModerncoreProcessConnect:bad");
 
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreRegisterEnhancedNavigationWindowHandle(0U, 0U), "NtModerncoreRegisterEnhancedNavigationWindowHandle:zero");
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreRegisterEnhancedNavigationWindowHandle(kBadKmtHandleA, 0U), "NtModerncoreRegisterEnhancedNavigationWindowHandle:bad");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtModerncoreRegisterEnhancedNavigationWindowHandle(0U, 0U), "NtModerncoreRegisterEnhancedNavigationWindowHandle:zero");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtModerncoreRegisterEnhancedNavigationWindowHandle(kBadKmtHandleA, 0U), "NtModerncoreRegisterEnhancedNavigationWindowHandle:bad");
 
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreRegisterNavigationWindowHandle(0U, 0U), "NtModerncoreRegisterNavigationWindowHandle:zero");
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreRegisterNavigationWindowHandle(kBadKmtHandleA, 0U), "NtModerncoreRegisterNavigationWindowHandle:bad");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtModerncoreRegisterNavigationWindowHandle(0U, 0U), "NtModerncoreRegisterNavigationWindowHandle:zero");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtModerncoreRegisterNavigationWindowHandle(kBadKmtHandleA, 0U), "NtModerncoreRegisterNavigationWindowHandle:bad");
 
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreSetNavigationServiceSid(0U), "NtModerncoreSetNavigationServiceSid:zero");
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreSetNavigationServiceSid(kBadKmtHandleA), "NtModerncoreSetNavigationServiceSid:bad");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtModerncoreSetNavigationServiceSid(0U), "NtModerncoreSetNavigationServiceSid:zero");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtModerncoreSetNavigationServiceSid(kBadKmtHandleA), "NtModerncoreSetNavigationServiceSid:bad");
 
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreUnregisterNavigationWindowHandle(0U, 0U), "NtModerncoreUnregisterNavigationWindowHandle:zero");
-    ChildVerifyUlongPtrZeroOrNegOrMissing(tr, NT::InvokeNtModerncoreUnregisterNavigationWindowHandle(kBadKmtHandleA, 0U), "NtModerncoreUnregisterNavigationWindowHandle:bad");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtModerncoreUnregisterNavigationWindowHandle(0U, 0U), "NtModerncoreUnregisterNavigationWindowHandle:zero");
+    ChildVerifyBoolFalseOrMissing(tr, NT::InvokeNtModerncoreUnregisterNavigationWindowHandle(kBadKmtHandleA, 0U), "NtModerncoreUnregisterNavigationWindowHandle:bad");
 
     return tr.ExitCode();
 }
@@ -1691,7 +1760,7 @@ TEST(Func_Wave5_Win32u_DxgkDComp, AbiAccessorsAndLiveDxgkAdapterQueries)
     }
 
     // B. Read-only exclusive ownership check (#1 of 2; #2 runs inside ChildDxgkLifecycleAndMutators)
-    ExpectNtBoolOrMissing(NT::InvokeNtGdiDdDDICheckExclusiveOwnership(), "NtGdiDdDDICheckExclusiveOwnership:parent");
+    ExpectBoolFalseOrMissing(NT::InvokeNtGdiDdDDICheckExclusiveOwnership(), "NtGdiDdDDICheckExclusiveOwnership:parent");
 
     // C. Real RAII DXGK Adapter Enumeration (EnumAdapters / EnumAdapters2 / EnumAdapters3) + CloseAdapter
     ScopedDxgkAdapterList liveAdapters;
@@ -2049,8 +2118,8 @@ TEST(Func_Wave5_Win32u_DxgkDComp, LiveDCompositionSyncAndReadOnlyQueries)
         ExpectNtZeroOrNegOrMissing(NT::InvokeNtDCompositionGetFrameId(1U, &frameId), "NtDCompositionGetFrameId:confirmed");
         ExpectNtErrOrMissing(NT::InvokeNtDCompositionGetFrameId(0xFFFFFFFFU, nullptr), "NtDCompositionGetFrameId:bad");
 
-        ExpectNtZeroOrNegOrMissing(NT::InvokeNtDCompositionGetFrameStatistics(ioBuf1.data(), ioBuf2.data()), "NtDCompositionGetFrameStatistics:bufs");
-        ExpectNtZeroOrNegOrMissing(NT::InvokeNtDCompositionGetFrameStatistics(nullptr, nullptr), "NtDCompositionGetFrameStatistics:null");
+        if (ProbeDCompSessionActive()) { CheckNtOk(NT::InvokeNtDCompositionGetFrameStatistics(ioBuf1.data(), ioBuf2.data()), "NtDCompositionGetFrameStatistics:bufs"); } else { ExpectNtErrOrMissing(NT::InvokeNtDCompositionGetFrameStatistics(ioBuf1.data(), ioBuf2.data()), "NtDCompositionGetFrameStatistics:noSession"); }
+        ExpectNtErrOrMissing(NT::InvokeNtDCompositionGetFrameStatistics(nullptr, nullptr), "NtDCompositionGetFrameStatistics:null");
 
         std::uint32_t chList[4]{};
         std::uint32_t chCount = 0U;
@@ -2061,38 +2130,38 @@ TEST(Func_Wave5_Win32u_DxgkDComp, LiveDCompositionSyncAndReadOnlyQueries)
     {
         const LUID zeroLuid{ 0U, 0 };
         const POINT originPt{ 0, 0 };
-        ExpectWinBoolOrMissing(NT::InvokeNtInputSpaceRegionFromPoint(zeroLuid, originPt, ioBuf1.data()), "NtInputSpaceRegionFromPoint:zeroLuid");
+        ExpectBoolFalseOrMissing(NT::InvokeNtInputSpaceRegionFromPoint(zeroLuid, originPt, ioBuf1.data()), "NtInputSpaceRegionFromPoint:zeroLuid");
 
         const LUID badLuid{ 0xDEAD0001U, 0x0000BEEF };
         const POINT probePt{ 16, 16 };
-        ExpectWinBoolFalseOrMissing(NT::InvokeNtInputSpaceRegionFromPoint(badLuid, probePt, nullptr), "NtInputSpaceRegionFromPoint:badNull");
+        ExpectBoolFalseOrMissing(NT::InvokeNtInputSpaceRegionFromPoint(badLuid, probePt, nullptr), "NtInputSpaceRegionFromPoint:badNull");
     }
 
     // D. Read-only CompositionInput & CompositionSurface queries (2 distinct boundary modes each)
     {
-        ExpectUlongPtrZeroOrNegOrMissing(NT::InvokeNtOpenCompositionSurfaceRealizationInfo(nullptr, 0U, 0U, 0U), "NtOpenCompositionSurfaceRealizationInfo:null");
-        ExpectUlongPtrZeroOrNegOrMissing(NT::InvokeNtOpenCompositionSurfaceRealizationInfo(InvalidHandleA(), 0U, 0U, 0U), "NtOpenCompositionSurfaceRealizationInfo:bad");
+        ExpectNtErrOrMissing(NT::InvokeNtOpenCompositionSurfaceRealizationInfo(nullptr, 0U, 0U, 0U), "NtOpenCompositionSurfaceRealizationInfo:null");
+        ExpectNtErrOrMissing(NT::InvokeNtOpenCompositionSurfaceRealizationInfo(InvalidHandleA(), 0U, 0U, 0U), "NtOpenCompositionSurfaceRealizationInfo:bad");
 
-        ExpectUlongPtrZeroOrNegOrMissing(NT::InvokeNtQueryCompositionInputIsImplicit(nullptr, nullptr), "NtQueryCompositionInputIsImplicit:null");
-        ExpectUlongPtrZeroOrNegOrMissing(NT::InvokeNtQueryCompositionInputIsImplicit(InvalidHandleA(), ioBuf1.data()), "NtQueryCompositionInputIsImplicit:bad");
+        ExpectNtErrOrMissing(NT::InvokeNtQueryCompositionInputIsImplicit(nullptr, nullptr), "NtQueryCompositionInputIsImplicit:null");
+        ExpectNtErrOrMissing(NT::InvokeNtQueryCompositionInputIsImplicit(InvalidHandleA(), ioBuf1.data()), "NtQueryCompositionInputIsImplicit:bad");
 
-        ExpectUlongPtrZeroOrNegOrMissing(NT::InvokeNtQueryCompositionInputQueueAndTransform(nullptr, 0U, nullptr, nullptr), "NtQueryCompositionInputQueueAndTransform:null");
-        ExpectUlongPtrZeroOrNegOrMissing(NT::InvokeNtQueryCompositionInputQueueAndTransform(InvalidHandleA(), 0U, ioBuf1.data(), ioBuf2.data()), "NtQueryCompositionInputQueueAndTransform:bad");
+        ExpectNtErrOrMissing(NT::InvokeNtQueryCompositionInputQueueAndTransform(nullptr, 0U, nullptr, nullptr), "NtQueryCompositionInputQueueAndTransform:null");
+        ExpectNtErrOrMissing(NT::InvokeNtQueryCompositionInputQueueAndTransform(InvalidHandleA(), 0U, ioBuf1.data(), ioBuf2.data()), "NtQueryCompositionInputQueueAndTransform:bad");
 
-        ExpectUlongPtrZeroOrNegOrMissing(NT::InvokeNtQueryCompositionInputSink(nullptr, nullptr), "NtQueryCompositionInputSink:null");
-        ExpectUlongPtrZeroOrNegOrMissing(NT::InvokeNtQueryCompositionInputSink(InvalidHandleA(), ioBuf1.data()), "NtQueryCompositionInputSink:bad");
+        ExpectNtErrOrMissing(NT::InvokeNtQueryCompositionInputSink(nullptr, nullptr), "NtQueryCompositionInputSink:null");
+        ExpectNtErrOrMissing(NT::InvokeNtQueryCompositionInputSink(InvalidHandleA(), ioBuf1.data()), "NtQueryCompositionInputSink:bad");
 
-        ExpectUlongPtrZeroOrNegOrMissing(NT::InvokeNtQueryCompositionInputSinkLuid(nullptr, nullptr), "NtQueryCompositionInputSinkLuid:null");
-        ExpectUlongPtrZeroOrNegOrMissing(NT::InvokeNtQueryCompositionInputSinkLuid(InvalidHandleA(), ioBuf1.data()), "NtQueryCompositionInputSinkLuid:bad");
+        ExpectNtErrOrMissing(NT::InvokeNtQueryCompositionInputSinkLuid(nullptr, nullptr), "NtQueryCompositionInputSinkLuid:null");
+        ExpectNtErrOrMissing(NT::InvokeNtQueryCompositionInputSinkLuid(InvalidHandleA(), ioBuf1.data()), "NtQueryCompositionInputSinkLuid:bad");
 
-        ExpectUlongPtrZeroOrNegOrMissing(NT::InvokeNtQueryCompositionInputSinkViewId(nullptr, nullptr), "NtQueryCompositionInputSinkViewId:null");
-        ExpectUlongPtrZeroOrNegOrMissing(NT::InvokeNtQueryCompositionInputSinkViewId(InvalidHandleA(), ioBuf1.data()), "NtQueryCompositionInputSinkViewId:bad");
+        ExpectNtErrOrMissing(NT::InvokeNtQueryCompositionInputSinkViewId(nullptr, nullptr), "NtQueryCompositionInputSinkViewId:null");
+        ExpectNtErrOrMissing(NT::InvokeNtQueryCompositionInputSinkViewId(InvalidHandleA(), ioBuf1.data()), "NtQueryCompositionInputSinkViewId:bad");
 
-        ExpectUlongPtrZeroOrNegOrMissing(NT::InvokeNtQueryCompositionSurfaceHDRMetaData(nullptr, nullptr, nullptr, 0U, nullptr), "NtQueryCompositionSurfaceHDRMetaData:null");
-        ExpectUlongPtrZeroOrNegOrMissing(NT::InvokeNtQueryCompositionSurfaceHDRMetaData(InvalidHandleA(), ioBuf1.data(), ioBuf2.data(), 0U, ioBuf3.data()), "NtQueryCompositionSurfaceHDRMetaData:bad");
+        ExpectNtErrOrMissing(NT::InvokeNtQueryCompositionSurfaceHDRMetaData(nullptr, nullptr, nullptr, 0U, nullptr), "NtQueryCompositionSurfaceHDRMetaData:null");
+        ExpectNtErrOrMissing(NT::InvokeNtQueryCompositionSurfaceHDRMetaData(InvalidHandleA(), ioBuf1.data(), ioBuf2.data(), 0U, ioBuf3.data()), "NtQueryCompositionSurfaceHDRMetaData:bad");
 
-        ExpectUlongPtrZeroOrNegOrMissing(NT::InvokeNtQueryCompositionSurfaceRenderingRealization(nullptr, nullptr), "NtQueryCompositionSurfaceRenderingRealization:null");
-        ExpectUlongPtrZeroOrNegOrMissing(NT::InvokeNtQueryCompositionSurfaceRenderingRealization(InvalidHandleA(), ioBuf1.data()), "NtQueryCompositionSurfaceRenderingRealization:bad");
+        ExpectNtErrOrMissing(NT::InvokeNtQueryCompositionSurfaceRenderingRealization(nullptr, nullptr), "NtQueryCompositionSurfaceRenderingRealization:null");
+        ExpectNtErrOrMissing(NT::InvokeNtQueryCompositionSurfaceRenderingRealization(InvalidHandleA(), ioBuf1.data()), "NtQueryCompositionSurfaceRenderingRealization:bad");
     }
 }
 

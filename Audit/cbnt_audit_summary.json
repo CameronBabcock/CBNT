@@ -205,18 +205,18 @@
       "L1_sdk_lib": 13609,
       "L1_x86_stack": 17914,
       "L2_service_table_sa": 2481,
-      "L3_sdk_ast": 6745,
+      "L3_sdk_ast": 6778,
       "L4_pdb_tpi": 550,
       "L5_probe_invariants": 3805,
       "L6_live_gtest": 18417
     },
-    "compile_time_sdk_ast_static_asserts": 6750,
+    "compile_time_sdk_ast_static_asserts": 6783,
     "compile_time_ucrt_ast_static_asserts": 451,
     "compile_time_forwarder_identity_static_asserts": 516,
     "compile_time_onecore_alias_static_asserts": 1060,
     "compile_time_native_zw_alias_static_asserts": 490,
     "compile_time_native_etw_ast_static_asserts": 17,
-    "compile_time_total_ast_static_asserts": 8833,
+    "compile_time_total_ast_static_asserts": 8866,
     "ntdll_linked_kernel_syscall_paths": 613,
     "native_win32_caller_links": 991
   },
@@ -232,9 +232,9 @@
     "total_user_mode_exports": 18842,
     "accounted_pct": 100.0,
     "tier_counts": {
-      "child_isolated_verified": 2564,
+      "child_isolated_verified": 3147,
       "hard_barrier_verified": 425,
-      "roundtrip_raii_verified": 15853
+      "roundtrip_raii_verified": 15270
     },
     "unique_live_invoked_exports": 18417,
     "functional_suite_observations": 18417,
@@ -244,18 +244,18 @@
     "tier2_only_total": 0,
     "single_mode_parameterized_total": 0,
     "dimension_totals": {
-      "buffer_sizing_verified": 4088,
-      "flags_enum_matrix_verified": 6928,
-      "negative_boundary_verified": 16164,
-      "optional_param_verified": 10563,
-      "positive_verified": 15087
+      "buffer_sizing_verified": 551,
+      "flags_enum_matrix_verified": 1510,
+      "negative_boundary_verified": 10593,
+      "optional_param_verified": 3256,
+      "positive_verified": 14046
     },
     "flow_coverage_totals": {
       "data_content": 27,
       "hard_barrier": 425,
-      "negative_only": 3142,
-      "positive": 2038,
-      "positive_and_negative": 13022,
+      "negative_only": 4183,
+      "positive": 7609,
+      "positive_and_negative": 6410,
       "retired_status": 143,
       "terminal_status": 45
     }

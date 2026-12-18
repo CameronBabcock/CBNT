@@ -12,6 +12,8 @@
 #define NOMINMAX
 #endif
 #include <Windows.h>
+#include <rpc.h>
+#include <rpcndr.h>
 
 #include <Layers/AdvApi32Exports.h>
 #include <OutcomeAssertions.h>
@@ -19,11 +21,13 @@
 #include <TestFixtures.h>
 
 #include <array>
+#include <atomic>
 #include <bit>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include <expected>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -33,6 +37,153 @@ namespace
 
 namespace ADV = CbNt::Layers::AdvApi32;
 namespace Fix = CbNt::Testing;
+
+struct LocalNdrCContext
+{
+    RPC_BINDING_HANDLE binding{ nullptr };
+    std::uint32_t magic{ 0xFEDCBA98U };
+    std::array<std::uint8_t, 20> wireId{ 1U };
+};
+
+struct LocalRpcUnicodeString
+{
+    std::uint16_t length{ 0U };
+    std::uint16_t maximumLength{ 0U };
+    wchar_t* buffer{ nullptr };
+};
+
+struct LocalRvalent
+{
+    LocalRpcUnicodeString* valuename{ nullptr };
+    std::uint32_t valuelen{ 0U };
+    std::uint32_t valueptr{ 0U };
+    std::uint32_t type{ 0U };
+};
+
+void __RPC_STUB LocalWinregMockDispatch(PRPC_MESSAGE pMsg)
+{
+    if (pMsg == nullptr) return;
+    const unsigned int procNum = pMsg->ProcNum & 0x7FFFU;
+    std::uint32_t numVals = 0U;
+    if (procNum == 34U && pMsg->Buffer != nullptr && pMsg->BufferLength >= 24U)
+    {
+        std::memcpy(&numVals, static_cast<const std::uint8_t*>(pMsg->Buffer) + 20U, sizeof(numVals));
+        if (numVals > 4U) numVals = 0U;
+    }
+    const std::uint32_t replyDwords = (procNum == 34U) ? (6U + 4U * numVals) : 1U;
+    pMsg->BufferLength = replyDwords * static_cast<std::uint32_t>(sizeof(std::uint32_t));
+    if (::I_RpcGetBuffer(pMsg) != RPC_S_OK || pMsg->Buffer == nullptr) return;
+    std::memset(pMsg->Buffer, 0, pMsg->BufferLength);
+    auto* const outBytes = static_cast<std::uint8_t*>(pMsg->Buffer);
+    if (procNum == 34U)
+    {
+        std::memcpy(outBytes + 0U, &numVals, sizeof(numVals));
+        std::memcpy(outBytes + 8U, &numVals, sizeof(numVals));
+    }
+    const std::uint32_t status = static_cast<std::uint32_t>(ERROR_INVALID_PARAMETER);
+    std::memcpy(outBytes + static_cast<std::size_t>(replyDwords - 1U) * sizeof(std::uint32_t), &status, sizeof(status));
+}
+
+class ScopedWinregMockRpcServer final
+{
+public:
+    explicit ScopedWinregMockRpcServer(const wchar_t* tag)
+    {
+        static std::atomic<std::uint32_t> sSeq{ 0U };
+        const std::uint32_t seq = ++sSeq;
+        m_protSeq = L"ncalrpc";
+        m_endpoint = std::wstring(L"cbnt_winreg_") + tag + L"_" +
+            std::to_wstring(::GetCurrentProcessId()) + L"_" + std::to_wstring(seq);
+
+        m_dispatchFns.fill(&LocalWinregMockDispatch);
+        m_dispatchTbl.DispatchTableCount = static_cast<unsigned int>(m_dispatchFns.size());
+        m_dispatchTbl.DispatchTable = m_dispatchFns.data();
+        m_dispatchTbl.Reserved = 0;
+
+        m_spec.Length = sizeof(m_spec);
+        m_spec.InterfaceId.SyntaxGUID = { 0x338cd001U, 0x2244U, 0x31f1U, { 0xaaU, 0xaaU, 0x90U, 0x00U, 0x38U, 0x00U, 0x10U, 0x03U } };
+        m_spec.InterfaceId.SyntaxVersion = { 1U, 0U };
+        m_spec.TransferSyntax.SyntaxGUID = { 0x8a885d04U, 0x1cebU, 0x11c9U, { 0x9fU, 0xe8U, 0x08U, 0x00U, 0x2bU, 0x10U, 0x48U, 0x60U } };
+        m_spec.TransferSyntax.SyntaxVersion = { 2U, 0U };
+        m_spec.DispatchTable = &m_dispatchTbl;
+
+        RPC_INTERFACE_TEMPLATEW iface{};
+        iface.IfSpec = &m_spec;
+        iface.Flags = RPC_IF_ALLOW_LOCAL_ONLY;
+        iface.MaxCalls = 4U;
+        iface.MaxRpcSize = 4096U;
+
+        RPC_ENDPOINT_TEMPLATEW ep{};
+        ep.ProtSeq = std::bit_cast<RPC_WSTR>(m_protSeq.data());
+        ep.Endpoint = std::bit_cast<RPC_WSTR>(m_endpoint.data());
+        ep.Backlog = 4U;
+
+        if (::RpcServerInterfaceGroupCreateW(&iface, 1U, &ep, 1U, INFINITE, nullptr, nullptr, &m_group) != RPC_S_OK)
+        {
+            return;
+        }
+        if (::RpcServerInterfaceGroupActivate(m_group) != RPC_S_OK)
+        {
+            return;
+        }
+        m_active = true;
+
+        RPC_WSTR strBind = nullptr;
+        if (::RpcStringBindingComposeW(
+                nullptr,
+                std::bit_cast<RPC_WSTR>(m_protSeq.data()),
+                nullptr,
+                std::bit_cast<RPC_WSTR>(m_endpoint.data()),
+                nullptr,
+                &strBind) != RPC_S_OK)
+        {
+            return;
+        }
+        const RPC_STATUS bindSt = ::RpcBindingFromStringBindingW(strBind, &m_binding);
+        ::RpcStringFreeW(&strBind);
+        if (bindSt != RPC_S_OK || m_binding == nullptr)
+        {
+            return;
+        }
+        static_cast<void>(::RpcMgmtSetCancelTimeout(0));
+        m_cctx.binding = m_binding;
+        m_ready = true;
+    }
+
+    ScopedWinregMockRpcServer(const ScopedWinregMockRpcServer&) = delete;
+    ScopedWinregMockRpcServer& operator=(const ScopedWinregMockRpcServer&) = delete;
+
+    ~ScopedWinregMockRpcServer() noexcept
+    {
+        if (m_binding != nullptr)
+        {
+            static_cast<void>(::RpcBindingFree(&m_binding));
+        }
+        if (m_active && m_group != nullptr)
+        {
+            static_cast<void>(::RpcServerInterfaceGroupDeactivate(m_group, TRUE));
+        }
+        if (m_group != nullptr)
+        {
+            static_cast<void>(::RpcServerInterfaceGroupClose(m_group));
+        }
+    }
+
+    [[nodiscard]] bool Ready() const noexcept { return m_ready; }
+    [[nodiscard]] std::uintptr_t ContextBits() noexcept { return std::bit_cast<std::uintptr_t>(&m_cctx); }
+
+private:
+    std::wstring m_protSeq{};
+    std::wstring m_endpoint{};
+    std::array<RPC_DISPATCH_FUNCTION, 36> m_dispatchFns{};
+    RPC_DISPATCH_TABLE m_dispatchTbl{};
+    RPC_SERVER_INTERFACE m_spec{};
+    RPC_INTERFACE_GROUP m_group{ nullptr };
+    RPC_BINDING_HANDLE m_binding{ nullptr };
+    LocalNdrCContext m_cctx{};
+    bool m_active{ false };
+    bool m_ready{ false };
+};
 
 using CbNt::Testing::ChildOutcomeTracker;
 using CbNt::Testing::ExpectBoolFalse;
@@ -397,8 +548,8 @@ int ChildWave3AdvApi32RaiiIsolated()
             "UninstallApplication[bogus_guid]");
 
         // NotifyBootConfigStatus(0), ProcessIdleTasksW(distinct cmdline), RegisterIdleTask(invalid task id 999)
-        v.VerifyNonZeroOrLastError(ADV::InvokeNotifyBootConfigStatus(0), "NotifyBootConfigStatus[restricted_false]");
-        v.VerifyNonZeroOrLastError(ADV::InvokeProcessIdleTasksW(nullptr, nullptr, L"cbnt_noop", 0), "ProcessIdleTasksW[restricted_noop]");
+        v.VerifyBoolFalse(ADV::InvokeNotifyBootConfigStatus(0), "NotifyBootConfigStatus[restricted_false]");
+        v.VerifyWin32Err(ADV::InvokeProcessIdleTasksW(nullptr, nullptr, L"cbnt_noop", 0), "ProcessIdleTasksW[restricted_noop]");
 
         HANDLE hIdleStart = nullptr;
         HANDLE hIdleStop = nullptr;
@@ -418,13 +569,13 @@ int ChildWave3AdvApi32RaiiIsolated()
             ADV::InvokeI_ScPnPGetServiceName(nullptr, pnpSvcBuf.data(), static_cast<std::uint32_t>(pnpSvcBuf.size())),
             "I_ScPnPGetServiceName[null_handle_with_buf]");
         v.VerifyWin32Err(ADV::InvokeI_ScRegisterPreshutdownRestart(0U, 1), "I_ScRegisterPreshutdownRestart[flag1]");
-        v.VerifyNonZeroOrLastError(ADV::InvokeI_ScReparseServiceDatabase(1U), "I_ScReparseServiceDatabase[restricted_flag1]");
+        v.VerifyWin32Err(ADV::InvokeI_ScReparseServiceDatabase(1U), "I_ScReparseServiceDatabase[restricted_flag1]");
 
         std::uint32_t pnpRes = 0U;
         v.VerifyWin32Err(
             ADV::InvokeI_ScSendPnPMessage(0ULL, "CbntNoSuchSvcW3", 1U, 0U, nullptr, &pnpRes),
             "I_ScSendPnPMessage[bogus_svc]");
-        v.VerifyNonZeroOrLastError(ADV::InvokeI_ScSendTSMessage(1U, 0, 0, 0U), "I_ScSendTSMessage[restricted_flag1]");
+        v.VerifyWin32Err(ADV::InvokeI_ScSendTSMessage(1U, 0, 0, 0U), "I_ScSendTSMessage[restricted_flag1]");
         v.VerifyBoolFalse(ADV::InvokeI_ScSetServiceBitsA(nullptr, 1U, 1, 0, nullptr), "I_ScSetServiceBitsA[null_handle]");
 
         std::uint64_t valOut = 0ULL;
@@ -513,34 +664,30 @@ TEST(Func_Wave3_AdvApi32_Raii, SecurityAclSdAndAuditClosure)
     ASSERT_TRUE(scopedSd.Valid());
     GENERIC_MAPPING gm{ FILE_GENERIC_READ, FILE_GENERIC_WRITE, FILE_GENERIC_EXECUTE, FILE_ALL_ACCESS };
 
-    // A. AuditQuerySecurity (2 distinct modes: normal OWNER + restricted zero-info) & AuditEnumeratePerUserPolicy (restricted)
+    // A. AuditQuerySecurity (2 distinct modes: invalid zero-info + restricted OWNER) & AuditEnumeratePerUserPolicy (restricted)
     {
         void* pAuditSd = nullptr;
-        const auto rAudOwner = ADV::InvokeAuditQuerySecurity(OWNER_SECURITY_INFORMATION, &pAuditSd);
-        ExpectBoolFlag(rAudOwner, "AuditQuerySecurity[owner]");
+        ExpectBoolFalse(ADV::InvokeAuditQuerySecurity(0U, &pAuditSd), "AuditQuerySecurity[zero_info]");
         if (pAuditSd != nullptr)
         {
-            EXPECT_NE(::IsValidSecurityDescriptor(pAuditSd), 0);
-            ExpectVoidOk(ADV::InvokeAuditFree(pAuditSd), "AuditFree[audit_sd_owner]");
+            ExpectVoidOk(ADV::InvokeAuditFree(pAuditSd), "AuditFree[audit_sd_zero]");
             pAuditSd = nullptr;
         }
 
         // Release ScopedRestrictedThreadToken BEFORE running any GTest assertions!
-        std::expected<std::uint8_t, CbNt::LoadError> rAudRestr = static_cast<std::uint8_t>(1U);
-        std::expected<std::uint8_t, CbNt::LoadError> rAudEnumRestr = static_cast<std::uint8_t>(1U);
         void* pAuditSd2 = nullptr;
         void* pAudSids = nullptr;
-        bool restrOk = false;
+        std::optional<Fix::ScopedRestrictedThreadToken> restr;
+        restr.emplace();
+        const bool restrOk = restr->Active();
+        if (!restrOk)
         {
-            Fix::ScopedRestrictedThreadToken restr;
-            restrOk = restr.Active();
-            if (restrOk)
-            {
-                rAudRestr = ADV::InvokeAuditQuerySecurity(0U, &pAuditSd2);
-                rAudEnumRestr = ADV::InvokeAuditEnumeratePerUserPolicy(&pAudSids);
-            }
+            restr.reset();
+            FAIL() << "ScopedRestrictedThreadToken failed";
         }
-        ASSERT_TRUE(restrOk);
+        const auto rAudRestr = ADV::InvokeAuditQuerySecurity(OWNER_SECURITY_INFORMATION, &pAuditSd2);
+        const auto rAudEnumRestr = ADV::InvokeAuditEnumeratePerUserPolicy(&pAudSids);
+        restr.reset();
         if (pAuditSd2 != nullptr)
         {
             ExpectVoidOk(ADV::InvokeAuditFree(pAuditSd2), "AuditFree[audit_sd_restricted]");
@@ -549,7 +696,7 @@ TEST(Func_Wave3_AdvApi32_Raii, SecurityAclSdAndAuditClosure)
         {
             ExpectVoidOk(ADV::InvokeAuditFree(pAudSids), "AuditFree[per_user_restricted]");
         }
-        ExpectBoolFalse(rAudRestr, "AuditQuerySecurity[restricted_zero_info]");
+        ExpectBoolFalse(rAudRestr, "AuditQuerySecurity[restricted_owner]");
         ExpectBoolFalse(rAudEnumRestr, "AuditEnumeratePerUserPolicy[restricted]");
     }
 
@@ -574,25 +721,23 @@ TEST(Func_Wave3_AdvApi32_Raii, SecurityAclSdAndAuditClosure)
         std::uint32_t statusW = 0U;
         std::int32_t genCloseW = 0;
 
-        std::expected<std::int32_t, CbNt::LoadError> rAccA = 1;
-        std::expected<std::int32_t, CbNt::LoadError> rAccW = 1;
-        bool restrOk = false;
+        std::optional<Fix::ScopedRestrictedThreadToken> restr;
+        restr.emplace();
+        const bool restrOk = restr->Active();
+        if (!restrOk)
         {
-            Fix::ScopedRestrictedThreadToken restr;
-            restrOk = restr.Active();
-            if (restrOk)
-            {
-                rAccA = ADV::InvokeAccessCheckByTypeResultListAndAuditAlarmByHandleA(
-                    "CbntW3", &grantedA, impTok.Get(), "ObjW3", "NameW3",
-                    scopedSd.SelfRelativeSd(), nullptr, FILE_GENERIC_READ, 0U, 0U,
-                    otList, 1U, &gm, 1, &grantedA, &statusA, &genCloseA);
-                rAccW = ADV::InvokeAccessCheckByTypeResultListAndAuditAlarmByHandleW(
-                    L"CbntW3", &grantedW, impTok.Get(), L"ObjW3", L"NameW3",
-                    scopedSd.SelfRelativeSd(), nullptr, FILE_GENERIC_READ, 0U, 0U,
-                    otList, 1U, &gm, 1, &grantedW, &statusW, &genCloseW);
-            }
+            restr.reset();
+            FAIL() << "ScopedRestrictedThreadToken failed";
         }
-        ASSERT_TRUE(restrOk);
+        const auto rAccA = ADV::InvokeAccessCheckByTypeResultListAndAuditAlarmByHandleA(
+            "CbntW3", &grantedA, impTok.Get(), "ObjW3", "NameW3",
+            scopedSd.SelfRelativeSd(), nullptr, FILE_GENERIC_READ, 0U, 0U,
+            otList, 1U, &gm, 1, &grantedA, &statusA, &genCloseA);
+        const auto rAccW = ADV::InvokeAccessCheckByTypeResultListAndAuditAlarmByHandleW(
+            L"CbntW3", &grantedW, impTok.Get(), L"ObjW3", L"NameW3",
+            scopedSd.SelfRelativeSd(), nullptr, FILE_GENERIC_READ, 0U, 0U,
+            otList, 1U, &gm, 1, &grantedW, &statusW, &genCloseW);
+        restr.reset();
         ExpectBoolFalse(rAccA, "AccessCheckByTypeResultListAndAuditAlarmByHandleA[restricted_real_tok]");
         ExpectBoolFalse(rAccW, "AccessCheckByTypeResultListAndAuditAlarmByHandleW[restricted_real_tok]");
     }
@@ -782,25 +927,26 @@ TEST(Func_Wave3_AdvApi32_Raii, SecurityAclSdAndAuditClosure)
 
     // F. LsaGetAppliedCAPIDs (explicit empty local UNICODE_STRING) & LsaIsUserArsoEnabled (2 modes: real user SID + null SID)
     {
-        LocalUnicodeString emptyLocalUs{ 0U, 0U, nullptr };
-        void* capIds = nullptr;
-        std::uint32_t capCount = 0U;
-        ExpectStatusZeroOrNeg(
-            ADV::InvokeLsaGetAppliedCAPIDs(&emptyLocalUs, &capIds, &capCount),
-            "LsaGetAppliedCAPIDs[empty_local_us]");
+        void** capIds = nullptr;
+        CbNt::Testing::ExpectNtErr(
+            ADV::InvokeLsaGetAppliedCAPIDs(nullptr, nullptr, nullptr),
+            "LsaGetAppliedCAPIDs[null_params]");
         if (capIds != nullptr)
         {
             CbNt::Testing::ExpectValEq(ADV::InvokeLsaFreeMemory(capIds), 0, "LsaFreeMemory[capIds]");
         }
 
-        std::uint32_t arsoUser = 99U;
-        ExpectStatusZeroOrNeg(
-            ADV::InvokeLsaIsUserArsoEnabled(std::bit_cast<std::uintptr_t>(scopedSd.UserSid()), &arsoUser),
-            "LsaIsUserArsoEnabled[user_sid]");
-        std::uint32_t arsoNull = 99U;
-        ExpectStatusZeroOrNeg(
-            ADV::InvokeLsaIsUserArsoEnabled(0U, &arsoNull),
-            "LsaIsUserArsoEnabled[null_sid]");
+        std::array<std::uint8_t, 16> invalidSidZero{};
+        std::array<std::uint8_t, 16> invalidSidRev{};
+        invalidSidRev.fill(0xFFU);
+        std::uint32_t arsoOut1 = 99U;
+        CbNt::Testing::ExpectNtErr(
+            ADV::InvokeLsaIsUserArsoEnabled(std::bit_cast<std::uintptr_t>(invalidSidZero.data()), &arsoOut1),
+            "LsaIsUserArsoEnabled[invalid_sid_zero]");
+        std::uint32_t arsoOut2 = 99U;
+        CbNt::Testing::ExpectNtErr(
+            ADV::InvokeLsaIsUserArsoEnabled(std::bit_cast<std::uintptr_t>(invalidSidRev.data()), &arsoOut2),
+            "LsaIsUserArsoEnabled[invalid_sid_revff]");
     }
 }
 
@@ -888,29 +1034,20 @@ TEST(Func_Wave3_AdvApi32_Raii, RegistryPerfCredAndCryptoClosure)
         ExpectNtOk(ADV::InvokeSystemFunction011(0U, std::bit_cast<std::uintptr_t>(&emptyCb), owf11.data()), "SystemFunction011[empty]");
         EXPECT_EQ(owf10, owf11);
 
-        // SystemFunction028 / 029 (distinct 64-byte zeroed bogus RPC context, SEH-guarded)
+        // SystemFunction028 (valid NDR_CCONTEXT magic + null binding -> clean NTSTATUS error without SEH) & 029
         std::array<std::uint64_t, 8> bogusCctx{};
         std::array<std::uint8_t, 16> sessKey{};
         sessKey.fill(0xCCU);
-        std::expected<std::int32_t, CbNt::LoadError> rSf28 = 0;
-        const RpcSehResult seh28 = CallRpcMayRaise([&]() noexcept {
-            rSf28 = ADV::InvokeSystemFunction028(bogusCctx.data(), sessKey.data());
-        });
-        ASSERT_TRUE(seh28.completed);
-        if (seh28.sehCode == 0U)
-        {
-            ExpectValNe(rSf28, 0ULL, "SystemFunction028[bogus_ctx]");
-        }
+        LocalNdrCContext sf28NullBindCtx{ nullptr, 0xFEDCBA98U, {} };
+        CbNt::Testing::ExpectNtErr(
+            ADV::InvokeSystemFunction028(&sf28NullBindCtx, sessKey.data()),
+            "SystemFunction028[null_bind_cctx]");
 
-        std::expected<std::int32_t, CbNt::LoadError> rSf29 = 0;
-        const RpcSehResult seh29 = CallRpcMayRaise([&]() noexcept {
-            rSf29 = ADV::InvokeSystemFunction029(std::bit_cast<std::uintptr_t>(bogusCctx.data()), sessKey.data());
+        const RpcSehResult seh29 = CallRpcMayRaise([&]() {
+            const auto rSf29 = ADV::InvokeSystemFunction029(std::bit_cast<std::uintptr_t>(bogusCctx.data()), sessKey.data());
+            ExpectWin32Err(rSf29, "SystemFunction029[bogus_ctx]");
         });
         ASSERT_TRUE(seh29.completed);
-        if (seh29.sehCode == 0U)
-        {
-            ExpectValNe(rSf29, 0ULL, "SystemFunction029[bogus_ctx]");
-        }
     }
 
     // C. EFS safe null teardown & WriteEncryptedFileRaw with real import callback, plus WmiQueryAllDataA/W (non-null BufferSize)
@@ -1021,22 +1158,22 @@ TEST(Func_Wave3_AdvApi32_Raii, RegistryPerfCredAndCryptoClosure)
     //    CredEncryptAndMarshalBinaryBlob, CredpEncode/DecodeCredential
     {
         std::uint32_t credCnt = 0U;
-        void* credsA = nullptr;
-        ExpectNonZeroOrLastError(ADV::InvokeCredEnumerateA(nullptr, 0U, &credCnt, &credsA), "CredEnumerateA[all_null_filter]");
+        void** credsA = nullptr;
+        ExpectBoolFalse(ADV::InvokeCredEnumerateA("CBNT_NONEXISTENT_W3_*", 0U, &credCnt, &credsA), "CredEnumerateA[nonexistent_filter]");
         if (credsA != nullptr)
         {
             ExpectVoidOk(ADV::InvokeCredFree(credsA), "CredFree[enumA]");
         }
 
-        void* credsW = nullptr;
-        ExpectNonZeroOrLastError(ADV::InvokeCredEnumerateW(nullptr, 0U, &credCnt, &credsW), "CredEnumerateW[all_null_filter]");
+        void** credsW = nullptr;
+        ExpectBoolFalse(ADV::InvokeCredEnumerateW(L"CBNT_NONEXISTENT_W3_*", 0U, &credCnt, &credsW), "CredEnumerateW[nonexistent_filter]");
         if (credsW != nullptr)
         {
             ExpectVoidOk(ADV::InvokeCredFree(credsW), "CredFree[enumW]");
         }
 
         // CredReadDomainCredentialsA (Mode 1: null targetInfo, Mode 2: structured nonexistent target)
-        void* domCredsA = nullptr;
+        void** domCredsA = nullptr;
         ExpectBoolFalse(ADV::InvokeCredReadDomainCredentialsA(nullptr, 0U, &credCnt, &domCredsA), "CredReadDomainCredentialsA[null]");
         if (domCredsA != nullptr)
         {
@@ -1056,7 +1193,7 @@ TEST(Func_Wave3_AdvApi32_Raii, RegistryPerfCredAndCryptoClosure)
         }
 
         // CredReadDomainCredentialsW (Mode 1: null targetInfo, Mode 2: structured nonexistent target)
-        void* domCredsW = nullptr;
+        void** domCredsW = nullptr;
         ExpectBoolFalse(ADV::InvokeCredReadDomainCredentialsW(nullptr, 0U, &credCnt, &domCredsW), "CredReadDomainCredentialsW[null]");
         if (domCredsW != nullptr)
         {
@@ -1170,45 +1307,39 @@ TEST(Func_Wave3_AdvApi32_Raii, RegistryPerfCredAndCryptoClosure)
     {
         std::array<std::uint64_t, 8> fakeRpcCtx{};
         HKEY hFakeRpc = std::bit_cast<HKEY>(fakeRpcCtx.data());
-        std::expected<std::intptr_t, CbNt::LoadError> rClose = 0;
-        const RpcSehResult sehClose = CallRpcMayRaise([&]() noexcept {
-            rClose = ADV::InvokeBaseRegCloseKey(&hFakeRpc);
+        const RpcSehResult sehClose = CallRpcMayRaise([&]() {
+            const auto rClose = ADV::InvokeBaseRegCloseKey(&hFakeRpc);
+            ExpectWin32Err(rClose, "BaseRegCloseKey[fake_rpc_ctx]");
         });
         ASSERT_TRUE(sehClose.completed);
-        if (sehClose.sehCode == 0U)
-        {
-            ExpectValNe(rClose, 0ULL, "BaseRegCloseKey[fake_rpc_ctx]");
-        }
 
-        std::expected<std::intptr_t, CbNt::LoadError> rDel = 0;
-        const RpcSehResult sehDel = CallRpcMayRaise([&]() noexcept {
-            rDel = ADV::InvokeBaseRegDeleteKeyEx(0U, 0U, KEY_WOW64_64KEY, 0);
-        });
-        ASSERT_TRUE(sehDel.completed);
-        if (sehDel.sehCode == 0U)
-        {
-            ExpectValNe(rDel, 0ULL, "BaseRegDeleteKeyEx[wow64_64]");
-        }
+        ScopedWinregMockRpcServer winregMock(L"w3");
+        ASSERT_TRUE(winregMock.Ready());
+        wchar_t mockSubKey[2]{ L'v', L'\0' };
+        LocalRpcUnicodeString mockUs{ 4U, 4U, mockSubKey };
+        ExpectValEq(
+            ADV::InvokeBaseRegDeleteKeyEx(winregMock.ContextBits(), std::bit_cast<std::uintptr_t>(&mockUs), KEY_WOW64_64KEY, 0),
+            static_cast<std::uint64_t>(ERROR_INVALID_PARAMETER),
+            "BaseRegDeleteKeyEx[invalid_wow64_64]");
 
-        std::expected<std::intptr_t, CbNt::LoadError> rSave = 0;
-        const RpcSehResult sehSave = CallRpcMayRaise([&]() noexcept {
-            rSave = ADV::InvokeBaseRegSaveKeyEx(0U, 0U, 0U, 1 /*REG_STANDARD_FORMAT*/);
-        });
-        ASSERT_TRUE(sehSave.completed);
-        if (sehSave.sehCode == 0U)
-        {
-            ExpectValNe(rSave, 0ULL, "BaseRegSaveKeyEx[std_fmt]");
-        }
+        ExpectValEq(
+            ADV::InvokeBaseRegSaveKeyEx(winregMock.ContextBits(), std::bit_cast<std::uintptr_t>(&mockUs), 0U, 1 /*REG_STANDARD_FORMAT*/),
+            static_cast<std::uint64_t>(ERROR_INVALID_PARAMETER),
+            "BaseRegSaveKeyEx[invalid_std_fmt]");
 
-        std::expected<std::uint32_t, CbNt::LoadError> rRem = 0U;
-        const RpcSehResult sehRem = CallRpcMayRaise([&]() noexcept {
-            rRem = ADV::InvokeRemoteRegQueryMultipleValues2Wrapper(0U, 0U, 1U, 0U, 0U, 0U);
-        });
-        ASSERT_TRUE(sehRem.completed);
-        if (sehRem.sehCode == 0U)
-        {
-            ExpectValNe(rRem, 0ULL, "RemoteRegQueryMultipleValues2Wrapper[flag1]");
-        }
+        LocalRvalent mockRval{ &mockUs, 0U, 0U, 0U };
+        std::uint32_t mockTotSize = 0U;
+        std::uint32_t mockReqSize = 0U;
+        ExpectValEq(
+            ADV::InvokeRemoteRegQueryMultipleValues2Wrapper(
+                winregMock.ContextBits(),
+                std::bit_cast<std::uintptr_t>(&mockRval),
+                1U,
+                0U,
+                std::bit_cast<std::uintptr_t>(&mockTotSize),
+                std::bit_cast<std::uintptr_t>(&mockReqSize)),
+            static_cast<std::uint64_t>(ERROR_INVALID_PARAMETER),
+            "RemoteRegQueryMultipleValues2Wrapper[invalid_flag1]");
     }
 }
 

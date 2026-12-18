@@ -4,7 +4,7 @@
 /// @file Gdi32FullExports.h
 /// @brief Complete Build 10.0.26340.10032 C++23 export catalog & oracle-verified dynamic resolvers for gdi32full.dll.
 /// @note Win32 full GDI client implementation (directly above win32u.dll).
-///       Total exports: 1017 | Typed wrappers: 1017/1017 (100.0%: 1017 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 1017 | Data: 0 | Untyped: 0 | Forwarded: 3 | Undocumented: 1017 | Added in 26340: 0.
+///       Total exports: 1017 | Typed wrappers: 1017/1017 (100.0%: 1017 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 1017 | Data: 0 | Untyped: 0 | Forwarded: 3 | Undocumented: 640 | Added in 26340: 0.
 
 #include "LayerCommon.h"
 
@@ -27,7 +27,7 @@ inline constexpr std::size_t kDataExportCount = 0U;
 inline constexpr std::size_t kRetiredForwarderCount = 0U;
 inline constexpr std::size_t kUntypedExportCount = 0U;
 inline constexpr std::size_t kForwardedCount = 3U;
-inline constexpr std::size_t kUndocumentedCount = 1017U;
+inline constexpr std::size_t kUndocumentedCount = 640U;
 inline constexpr std::size_t kAddedIn26340Count = 0U;
 
 inline constexpr std::array<ExportDescriptor, 1017U> kExports{{
@@ -42,166 +42,166 @@ inline constexpr std::array<ExportDescriptor, 1017U> kExports{{
     ExportDescriptor{ "", 1010U, ExportKind::OrdinalOnly, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::DecompOracleVerified, 4, false },
     ExportDescriptor{ "", 1013U, ExportKind::OrdinalOnly, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::DecompOracleVerified, 4, false },
     ExportDescriptor{ "AbortDocImpl", 1004U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbCppOracleVerified, 4, false },
-    ExportDescriptor{ "AbortPath", 1056U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "AddFontMemResourceEx", 1057U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "AbortPath", 1056U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "AddFontMemResourceEx", 1057U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "AddFontResourceA", 1058U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "AddFontResourceExA", 1059U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "AddFontResourceExW", 1060U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "AddFontResourceExA", 1059U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "AddFontResourceExW", 1060U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "AddFontResourceTracking", 1061U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "AddFontResourceWImpl", 1062U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "AngleArc", 1063U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "AnimatePalette", 1064U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "AngleArc", 1063U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "AnimatePalette", 1064U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "AnyLinkedFonts", 1065U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::DecompOracleVerified, 0, false },
-    ExportDescriptor{ "Arc", 1066U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
-    ExportDescriptor{ "ArcTo", 1067U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
-    ExportDescriptor{ "BeginPath", 1068U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "Arc", 1066U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
+    ExportDescriptor{ "ArcTo", 1067U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
+    ExportDescriptor{ "BeginPath", 1068U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "BeginPathImpl", 1069U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "BitBlt", 1070U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
-    ExportDescriptor{ "CancelDC", 1071U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CheckColorsInGamut", 1072U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "ChoosePixelFormat", 1073U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "Chord", 1074U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
+    ExportDescriptor{ "BitBlt", 1070U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
+    ExportDescriptor{ "CancelDC", 1071U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CheckColorsInGamut", 1072U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "ChoosePixelFormat", 1073U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "Chord", 1074U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
     ExportDescriptor{ "ClearBitmapAttributes", 1075U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "ClearBrushAttributes", 1076U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::DecompOracleVerified, 8, false },
-    ExportDescriptor{ "CloseEnhMetaFile", 1077U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CloseFigure", 1078U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CloseEnhMetaFile", 1077U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CloseFigure", 1078U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "CloseFigureImpl", 1079U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "CloseMetaFile", 1080U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "ColorCorrectPalette", 1081U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "ColorMatchToTarget", 1082U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CombineTransform", 1083U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CopyEnhMetaFileA", 1084U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CopyEnhMetaFileW", 1085U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CloseMetaFile", 1080U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "ColorCorrectPalette", 1081U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "ColorMatchToTarget", 1082U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CombineTransform", 1083U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CopyEnhMetaFileA", 1084U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CopyEnhMetaFileW", 1085U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CopyMetaFileA", 1086U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CopyMetaFileW", 1087U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CreateBitmap", 1088U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CreateBitmapIndirect", 1089U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CreateBrushIndirect", 1090U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CreateColorSpaceA", 1091U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CreateColorSpaceW", 1092U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CreateCompatibleBitmap", 1093U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CreateCompatibleDC", 1094U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CreateDCA", 1095U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CreateBitmap", 1088U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CreateBitmapIndirect", 1089U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CreateBrushIndirect", 1090U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CreateColorSpaceA", 1091U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CreateColorSpaceW", 1092U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CreateCompatibleBitmap", 1093U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CreateCompatibleDC", 1094U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CreateDCA", 1095U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "CreateDCAImpl", 1008U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::PdbCppOracleVerified, 16, false },
     ExportDescriptor{ "CreateDCExW", 1096U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "CreateDCW", 1097U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 4, true, "GDI32.CreateDCW", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CreateDIBPatternBrush", 1098U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CreateDIBPatternBrushPt", 1099U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CreateDIBSection", 1100U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "CreateDIBitmap", 1101U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CreateDCW", 1097U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 4, true, "GDI32.CreateDCW", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CreateDIBPatternBrush", 1098U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CreateDIBPatternBrushPt", 1099U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CreateDIBSection", 1100U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "CreateDIBitmap", 1101U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "CreateDPIScaledDIBSection", 1102U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::ManualOracleVerified, 28, false },
-    ExportDescriptor{ "CreateDiscardableBitmap", 1103U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CreateEllipticRgn", 1104U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CreateEllipticRgnIndirect", 1105U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CreateEnhMetaFileA", 1106U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CreateEnhMetaFileW", 1107U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CreateFontA", 1108U, ExportKind::Function, DocStatus::Undocumented, 26100U, 14, true, "", "General", AbiSource::SdkOracleVerified, 56, false },
-    ExportDescriptor{ "CreateFontIndirectA", 1109U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CreateDiscardableBitmap", 1103U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CreateEllipticRgn", 1104U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CreateEllipticRgnIndirect", 1105U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CreateEnhMetaFileA", 1106U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CreateEnhMetaFileW", 1107U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CreateFontA", 1108U, ExportKind::Function, DocStatus::Documented, 26100U, 14, true, "", "General", AbiSource::SdkOracleVerified, 56, false },
+    ExportDescriptor{ "CreateFontIndirectA", 1109U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "CreateFontIndirectExA", 1110U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "CreateFontIndirectExW", 1111U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CreateFontIndirectW", 1112U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CreateFontIndirectW", 1112U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "CreateFontIndirectWImpl", 1113U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "CreateFontW", 1114U, ExportKind::Function, DocStatus::Undocumented, 26100U, 14, true, "", "General", AbiSource::SdkOracleVerified, 56, false },
-    ExportDescriptor{ "CreateHalftonePalette", 1115U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CreateHatchBrush", 1116U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CreateICA", 1117U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CreateICW", 1118U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 4, true, "GDI32.CreateICW", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CreateMetaFileA", 1119U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CreateMetaFileW", 1120U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CreatePalette", 1121U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "CreatePatternBrush", 1122U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CreatePen", 1123U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CreatePenIndirect", 1124U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CreatePolyPolygonRgn", 1125U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CreateRectRgn", 1126U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CreateRoundRectRgn", 1127U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CreateScalableFontResourceA", 1128U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CreateFontW", 1114U, ExportKind::Function, DocStatus::Documented, 26100U, 14, true, "", "General", AbiSource::SdkOracleVerified, 56, false },
+    ExportDescriptor{ "CreateHalftonePalette", 1115U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CreateHatchBrush", 1116U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CreateICA", 1117U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CreateICW", 1118U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 4, true, "GDI32.CreateICW", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CreateMetaFileA", 1119U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CreateMetaFileW", 1120U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CreatePalette", 1121U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
+    ExportDescriptor{ "CreatePatternBrush", 1122U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CreatePen", 1123U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CreatePenIndirect", 1124U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CreatePolyPolygonRgn", 1125U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CreateRectRgn", 1126U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CreateRoundRectRgn", 1127U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CreateScalableFontResourceA", 1128U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "CreateScalableFontResourceWImpl", 1129U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "CreateScaledCompatibleBitmap", 1130U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::DecompOracleVerified, 16, false },
     ExportDescriptor{ "CreateSessionMappedDIBSection", 1131U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "CreateSolidBrush", 1132U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "DPtoLP", 1133U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "DeleteColorSpace", 1134U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "DeleteDC", 1135U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 1, true, "GDI32.DeleteDC", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CreateSolidBrush", 1132U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "DPtoLP", 1133U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "DeleteColorSpace", 1134U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "DeleteDC", 1135U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 1, true, "GDI32.DeleteDC", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "DeleteEMFSpoolData", 1136U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "DeleteEnhMetaFile", 1137U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "DeleteEnhMetaFile", 1137U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "DeleteFont", 1011U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbCppOracleVerified, 4, false },
-    ExportDescriptor{ "DeleteMetaFile", 1138U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "DescribePixelFormat", 1139U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "DeleteMetaFile", 1138U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "DescribePixelFormat", 1139U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "DeviceCapabilitiesExA", 1012U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::PdbCppOracleVerified, 24, false },
-    ExportDescriptor{ "DrawEscape", 1140U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "DrawEscape", 1140U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "DwmCreatedBitmapRemotingOutput", 1141U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::DecompOracleVerified, 0, false },
     ExportDescriptor{ "DwmGetDirtyRgnImpl", 1142U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::ManualOracleVerified, 20, false },
-    ExportDescriptor{ "Ellipse", 1143U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "EndDoc", 1144U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "Ellipse", 1143U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "EndDoc", 1144U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "EndDocImpl", 1014U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbCppOracleVerified, 4, false },
     ExportDescriptor{ "EndFormPage", 1015U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbCppOracleVerified, 4, false },
-    ExportDescriptor{ "EndPage", 1145U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "EndPage", 1145U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "EndPageImpl", 1016U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbCppOracleVerified, 4, false },
-    ExportDescriptor{ "EndPath", 1146U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "EndPath", 1146U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "EndPathImpl", 1147U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "EngAcquireSemaphore", 1148U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "EngComputeGlyphSet", 1149U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "EngAcquireSemaphore", 1148U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "EngComputeGlyphSet", 1149U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "EngCreateBitmap", 1150U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "EngCreateDeviceBitmap", 1151U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "EngCreateDeviceSurface", 1152U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "EngCreatePalette", 1153U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "EngCreateSemaphore", 1154U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "EngCreateSemaphore", 1154U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
     ExportDescriptor{ "EngDeletePalette", 1155U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "EngDeleteSemaphore", 1156U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "EngDeleteSemaphore", 1156U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "EngDeleteSurface", 1157U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "EngFindResource", 1158U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "EngFreeModule", 1159U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "EngGetCurrentCodePage", 1160U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "EngGetDriverName", 1161U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "EngGetPrinterDataFileName", 1162U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "EngLoadModule", 1163U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "EngMultiByteToUnicodeN", 1164U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "EngMultiByteToWideChar", 1165U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "EngFindResource", 1158U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "EngFreeModule", 1159U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "EngGetCurrentCodePage", 1160U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "EngGetDriverName", 1161U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "EngGetPrinterDataFileName", 1162U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "EngLoadModule", 1163U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "EngMultiByteToUnicodeN", 1164U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "EngMultiByteToWideChar", 1165U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "EngQueryEMFInfo", 1166U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "EngQueryLocalTime", 1167U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "EngReleaseSemaphore", 1168U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "EngUnicodeToMultiByteN", 1169U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "EngWideCharToMultiByte", 1170U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "EnumEnhMetaFile", 1171U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "EnumFontFamiliesA", 1172U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "EnumFontFamiliesExA", 1173U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "EnumFontFamiliesExW", 1174U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "EnumFontFamiliesW", 1175U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "EnumFontsA", 1176U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "EnumFontsW", 1177U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "EnumICMProfilesA", 1178U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "EnumICMProfilesW", 1179U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "EnumMetaFile", 1180U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "EngReleaseSemaphore", 1168U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "EngUnicodeToMultiByteN", 1169U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "EngWideCharToMultiByte", 1170U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "EnumEnhMetaFile", 1171U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "EnumFontFamiliesA", 1172U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "EnumFontFamiliesExA", 1173U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "EnumFontFamiliesExW", 1174U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "EnumFontFamiliesW", 1175U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "EnumFontsA", 1176U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "EnumFontsW", 1177U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "EnumICMProfilesA", 1178U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "EnumICMProfilesW", 1179U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "EnumMetaFile", 1180U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "EnumObjects", 1181U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "EscapeImpl", 1017U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::PdbCppOracleVerified, 20, false },
     ExportDescriptor{ "EudcLoadLinkW", 1182U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::ManualOracleVerified, 16, false },
     ExportDescriptor{ "EudcUnloadLinkW", 1183U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::DecompOracleVerified, 8, false },
-    ExportDescriptor{ "ExcludeClipRect", 1184U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "ExtCreatePen", 1185U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "ExcludeClipRect", 1184U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "ExtCreatePen", 1185U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "ExtEscapeImpl", 1018U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::PdbCppOracleVerified, 24, false },
-    ExportDescriptor{ "ExtFloodFill", 1186U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "ExtFloodFill", 1186U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "ExtSelectClipRgnImpl", 1187U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "ExtTextOutA", 1188U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "ExtTextOutA", 1188U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
     ExportDescriptor{ "ExtTextOutAImpl", 1019U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::PdbCppOracleVerified, 32, false },
-    ExportDescriptor{ "ExtTextOutW", 1189U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "ExtTextOutW", 1189U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
     ExportDescriptor{ "ExtTextOutWImpl", 1020U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::PdbCppOracleVerified, 32, false },
-    ExportDescriptor{ "FillPath", 1190U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "FillPath", 1190U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "FillPathImpl", 1191U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "FillRgn", 1192U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "FixBrushOrgEx", 1193U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "FlattenPath", 1194U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "FloodFill", 1195U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "FillRgn", 1192U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "FixBrushOrgEx", 1193U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "FlattenPath", 1194U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "FloodFill", 1195U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "FontIsLinked", 1196U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "FrameRgn", 1197U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "FrameRgn", 1197U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "GdiAddFontResourceW", 1198U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "GdiAddGlsBounds", 1199U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "GdiAddGlsRecord", 1200U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "GdiAddInitialFonts", 1201U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::DecompOracleVerified, 0, false },
-    ExportDescriptor{ "GdiAlphaBlend", 1202U, ExportKind::Function, DocStatus::Undocumented, 26100U, 11, true, "", "General", AbiSource::SdkOracleVerified, 44, false },
+    ExportDescriptor{ "GdiAlphaBlend", 1202U, ExportKind::Function, DocStatus::Documented, 26100U, 11, true, "", "General", AbiSource::SdkOracleVerified, 44, false },
     ExportDescriptor{ "GdiArtificialDecrementDriver", 1203U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "GdiCleanCacheDC", 1021U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbCppOracleVerified, 4, false },
-    ExportDescriptor{ "GdiComment", 1204U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GdiComment", 1204U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "GdiConsoleTextOut", 1022U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::PdbCppOracleVerified, 16, false },
     ExportDescriptor{ "GdiConvertAndCheckDC", 1205U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "GdiConvertBitmap", 1023U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
@@ -218,14 +218,14 @@ inline constexpr std::array<ExportDescriptor, 1017U> kExports{{
     ExportDescriptor{ "GdiCreateLocalMetaFilePict", 1214U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "GdiCurrentProcessSplWow64", 1026U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::PdbCppOracleVerified, 0, false },
     ExportDescriptor{ "GdiDeleteLocalDC", 1027U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbCppOracleVerified, 4, false },
-    ExportDescriptor{ "GdiDeleteSpoolFileHandle", 1215U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GdiDeleteSpoolFileHandle", 1215U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "GdiDescribePixelFormat", 1216U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "GdiDisableUMPDSandboxing", 1217U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::DecompOracleVerified, 0, false },
     ExportDescriptor{ "GdiDllInitialize", 1218U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "GdiDllInitializeWrapper", 1219U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::DecompOracleVerified, 0, false },
     ExportDescriptor{ "GdiDrawStream", 1220U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "GdiEndDocEMF", 1221U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GdiEndPageEMF", 1222U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GdiEndDocEMF", 1221U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GdiEndPageEMF", 1222U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "GdiEntry1", 1223U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "GdiEntry10", 1224U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "GdiEntry11", 1225U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
@@ -242,20 +242,20 @@ inline constexpr std::array<ExportDescriptor, 1017U> kExports{{
     ExportDescriptor{ "GdiEntry8", 1236U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "GdiEntry9", 1237U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
     ExportDescriptor{ "GdiFixUpHandle", 1238U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "GdiFlush", 1239U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "GdiGetBatchLimit", 1240U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "GdiFlush", 1239U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "GdiGetBatchLimit", 1240U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
     ExportDescriptor{ "GdiGetBitmapBitsSize", 1241U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::DecompOracleVerified, 4, false },
     ExportDescriptor{ "GdiGetCharDimensions", 1242U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "GdiGetDC", 1243U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GdiGetDevmodeForPage", 1244U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GdiGetDC", 1243U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GdiGetDevmodeForPage", 1244U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "GdiGetLocalBrush", 1028U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "GdiGetLocalDC", 1029U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "GdiGetLocalFont", 1030U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "GdiGetPageCount", 1245U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GdiGetPageHandle", 1246U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "GdiGetSpoolFileHandle", 1247U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GdiGetPageCount", 1245U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GdiGetPageHandle", 1246U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GdiGetSpoolFileHandle", 1247U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "GdiGetVariationStoreDelta", 1248U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::DecompOracleVerified, 24, false },
-    ExportDescriptor{ "GdiGradientFill", 1249U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "GdiGradientFill", 1249U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "GdiHandleBeingTracked", 1031U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbCppOracleVerified, 4, false },
     ExportDescriptor{ "GdiInitializeLanguagePack", 1250U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::ManualOracleVerified, 4, false },
     ExportDescriptor{ "GdiIsMetaFileDC", 1032U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbCppOracleVerified, 4, false },
@@ -267,7 +267,7 @@ inline constexpr std::array<ExportDescriptor, 1017U> kExports{{
     ExportDescriptor{ "GdiPlayDCScript", 1256U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::DecompOracleVerified, 24, false },
     ExportDescriptor{ "GdiPlayEMF", 1257U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::ManualOracleVerified, 20, false },
     ExportDescriptor{ "GdiPlayJournal", 1258U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::DecompOracleVerified, 20, false },
-    ExportDescriptor{ "GdiPlayPageEMF", 1259U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "GdiPlayPageEMF", 1259U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "GdiPlayPrivatePageEMF", 1260U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "GdiPlayScript", 1261U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::DecompOracleVerified, 28, false },
     ExportDescriptor{ "GdiPrinterThunk", 1262U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::ManualOracleVerified, 16, false },
@@ -275,166 +275,166 @@ inline constexpr std::array<ExportDescriptor, 1017U> kExports{{
     ExportDescriptor{ "GdiQueryTable", 1033U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::PdbCppOracleVerified, 0, false },
     ExportDescriptor{ "GdiRealizationInfo", 1264U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "GdiReleaseLocalDC", 1034U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbCppOracleVerified, 4, false },
-    ExportDescriptor{ "GdiResetDCEMF", 1265U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GdiResetDCEMF", 1265U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "GdiSetAttrs", 1035U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbCppOracleVerified, 4, false },
-    ExportDescriptor{ "GdiSetBatchLimit", 1266U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GdiSetBatchLimit", 1266U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "GdiSetPixelFormat", 1267U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "GdiSetServerAttr", 1036U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "GdiStartDocEMF", 1268U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "GdiStartPageEMF", 1269U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GdiStartDocEMF", 1268U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GdiStartPageEMF", 1269U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "GdiSupportsFontChangeEvent", 1270U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::DecompOracleVerified, 0, false },
     ExportDescriptor{ "GdiSwapBuffers", 1271U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "GdiTrackHCreate", 1272U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "GdiTrackHDelete", 1273U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "GdiTransparentBlt", 1274U, ExportKind::Function, DocStatus::Undocumented, 26100U, 11, true, "", "General", AbiSource::SdkOracleVerified, 44, false },
+    ExportDescriptor{ "GdiTransparentBlt", 1274U, ExportKind::Function, DocStatus::Documented, 26100U, 11, true, "", "General", AbiSource::SdkOracleVerified, 44, false },
     ExportDescriptor{ "GdiValidateHandle", 1275U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "GdiWaitForTextReady", 1276U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::DecompOracleVerified, 0, false },
     ExportDescriptor{ "GditGetCallerTLStorage", 1277U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::DecompOracleVerified, 0, false },
     ExportDescriptor{ "GditPopCallerInfo", 1278U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::CrossDllOracleVerified, 0, false },
     ExportDescriptor{ "GditPushCallerInfo", 1279U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "GetArcDirection", 1280U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GetAspectRatioFilterEx", 1281U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetArcDirection", 1280U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetAspectRatioFilterEx", 1281U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "GetBitmapAttributes", 1282U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "GetBitmapBits", 1283U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "GetBitmapDimensionEx", 1284U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "GetBkColor", 1285U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GetBkMode", 1286U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GetBoundsRect", 1287U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetBitmapBits", 1283U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetBitmapDimensionEx", 1284U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetBkColor", 1285U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetBkMode", 1286U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetBoundsRect", 1287U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "GetBrushAttributes", 1288U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "GetBrushOrgEx", 1289U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "GetCharABCWidthsA", 1290U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "GetCharABCWidthsFloatA", 1291U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GetBrushOrgEx", 1289U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetCharABCWidthsA", 1290U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GetCharABCWidthsFloatA", 1291U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "GetCharABCWidthsFloatI", 1292U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::ManualOracleVerified, 20, false },
-    ExportDescriptor{ "GetCharABCWidthsFloatW", 1293U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "GetCharABCWidthsI", 1294U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "GetCharABCWidthsW", 1295U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "GetCharWidth32A", 1296U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "GetCharWidth32W", 1297U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "GetCharWidthA", 1298U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "GetCharWidthFloatA", 1299U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "GetCharWidthFloatW", 1300U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "GetCharWidthI", 1301U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "GetCharWidthW", 1302U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "GetCharacterPlacementA", 1303U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "GetCharacterPlacementW", 1304U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "GetClipBox", 1305U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetCharABCWidthsFloatW", 1293U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GetCharABCWidthsI", 1294U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "GetCharABCWidthsW", 1295U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GetCharWidth32A", 1296U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GetCharWidth32W", 1297U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GetCharWidthA", 1298U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GetCharWidthFloatA", 1299U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GetCharWidthFloatW", 1300U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GetCharWidthI", 1301U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "GetCharWidthW", 1302U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GetCharacterPlacementA", 1303U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "GetCharacterPlacementW", 1304U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "GetClipBox", 1305U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "GetClipBoxImpl", 1037U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "GetClipRgn", 1306U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetClipRgn", 1306U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "GetCodePage", 1307U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "GetColorAdjustment", 1308U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "GetColorSpace", 1309U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GetCurrentObject", 1310U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "GetCurrentPositionEx", 1311U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "GetDCBrushColor", 1312U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetColorAdjustment", 1308U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetColorSpace", 1309U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetCurrentObject", 1310U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetCurrentPositionEx", 1311U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetDCBrushColor", 1312U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "GetDCDpiScaleValue", 1313U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "GetDCOrgEx", 1314U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "GetDCPenColor", 1315U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GetDIBColorTable", 1316U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "GetDIBits", 1317U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "GetDeviceCaps", 1318U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "GetDeviceGammaRamp", 1319U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetDCOrgEx", 1314U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetDCPenColor", 1315U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetDIBColorTable", 1316U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GetDIBits", 1317U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "GetDeviceCaps", 1318U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetDeviceGammaRamp", 1319U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "GetETM", 1320U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "GetEUDCTimeStamp", 1321U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::DecompOracleVerified, 0, false },
     ExportDescriptor{ "GetEUDCTimeStampExW", 1322U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::DecompOracleVerified, 4, false },
-    ExportDescriptor{ "GetEnhMetaFileA", 1323U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GetEnhMetaFileBits", 1324U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "GetEnhMetaFileDescriptionA", 1325U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "GetEnhMetaFileDescriptionW", 1326U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "GetEnhMetaFileHeader", 1327U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "GetEnhMetaFilePaletteEntries", 1328U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "GetEnhMetaFilePixelFormat", 1329U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "GetEnhMetaFileW", 1330U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetEnhMetaFileA", 1323U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetEnhMetaFileBits", 1324U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetEnhMetaFileDescriptionA", 1325U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetEnhMetaFileDescriptionW", 1326U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetEnhMetaFileHeader", 1327U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetEnhMetaFilePaletteEntries", 1328U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetEnhMetaFilePixelFormat", 1329U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetEnhMetaFileW", 1330U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "GetFontAssocStatus", 1331U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::DecompOracleVerified, 4, false },
-    ExportDescriptor{ "GetFontData", 1332U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "GetFontData", 1332U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "GetFontDataImpl", 1038U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::PdbCppOracleVerified, 20, false },
     ExportDescriptor{ "GetFontFileData", 1333U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::ManualOracleVerified, 24, false },
     ExportDescriptor{ "GetFontFileInfo", 1334U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "GetFontLanguageInfo", 1335U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetFontLanguageInfo", 1335U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "GetFontRealizationInfo", 1336U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "GetFontResourceInfoW", 1337U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "GetFontUnicodeRanges", 1338U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "GetGlyphIndicesA", 1339U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "GetGlyphIndicesW", 1340U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "GetGlyphOutlineA", 1341U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "GetGlyphOutlineW", 1342U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "GetFontUnicodeRanges", 1338U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetGlyphIndicesA", 1339U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "GetGlyphIndicesW", 1340U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "GetGlyphOutlineA", 1341U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "GetGlyphOutlineW", 1342U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
     ExportDescriptor{ "GetGlyphOutlineWow", 1039U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::PdbCppOracleVerified, 28, false },
-    ExportDescriptor{ "GetGraphicsMode", 1343U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetGraphicsMode", 1343U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "GetHFONT", 1344U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::DecompOracleVerified, 4, false },
-    ExportDescriptor{ "GetICMProfileA", 1345U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "GetICMProfileW", 1346U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "GetKerningPairsA", 1347U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "GetKerningPairsW", 1348U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "GetLayout", 1349U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GetLogColorSpaceA", 1350U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "GetLogColorSpaceW", 1351U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "GetMapMode", 1352U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GetMetaFileA", 1353U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GetMetaFileBitsEx", 1354U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "GetMetaFileW", 1355U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GetMetaRgn", 1356U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "GetMiterLimit", 1357U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "GetNearestColor", 1358U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "GetNearestPaletteIndex", 1359U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "GetObjectA", 1360U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "GetObjectType", 1361U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GetObjectW", 1362U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "GetOutlineTextMetricsA", 1363U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "GetOutlineTextMetricsW", 1364U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "GetPaletteEntries", 1365U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "GetPath", 1366U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "GetPixel", 1367U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "GetPixelFormat", 1368U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GetPolyFillMode", 1369U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetICMProfileA", 1345U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
+    ExportDescriptor{ "GetICMProfileW", 1346U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
+    ExportDescriptor{ "GetKerningPairsA", 1347U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetKerningPairsW", 1348U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetLayout", 1349U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetLogColorSpaceA", 1350U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetLogColorSpaceW", 1351U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetMapMode", 1352U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetMetaFileA", 1353U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetMetaFileBitsEx", 1354U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetMetaFileW", 1355U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetMetaRgn", 1356U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetMiterLimit", 1357U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetNearestColor", 1358U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetNearestPaletteIndex", 1359U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetObjectA", 1360U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetObjectType", 1361U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetObjectW", 1362U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetOutlineTextMetricsA", 1363U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetOutlineTextMetricsW", 1364U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetPaletteEntries", 1365U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GetPath", 1366U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GetPixel", 1367U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetPixelFormat", 1368U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetPolyFillMode", 1369U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "GetProcessSessionFonts", 1370U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::ManualOracleVerified, 20, false },
-    ExportDescriptor{ "GetROP2", 1371U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GetRandomRgn", 1372U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "GetRasterizerCaps", 1373U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "GetRegionData", 1374U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetROP2", 1371U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetRandomRgn", 1372U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetRasterizerCaps", 1373U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetRegionData", 1374U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "GetRelAbs", 1375U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::ManualOracleVerified, 8, false },
-    ExportDescriptor{ "GetRgnBox", 1376U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "GetStockObject", 1377U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GetStretchBltMode", 1378U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetRgnBox", 1376U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetStockObject", 1377U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetStretchBltMode", 1378U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "GetStringBitmapA", 1379U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "GetSystemPaletteEntries", 1380U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "GetSystemPaletteUse", 1381U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GetTextAlign", 1382U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GetTextCharacterExtra", 1383U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GetTextCharset", 1384U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GetTextCharsetInfo", 1385U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "GetTextColor", 1386U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetSystemPaletteEntries", 1380U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GetSystemPaletteUse", 1381U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetTextAlign", 1382U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetTextCharacterExtra", 1383U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetTextCharset", 1384U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetTextCharsetInfo", 1385U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetTextColor", 1386U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "GetTextExtentExPointA", 1387U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "GetTextExtentExPointI", 1388U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "GetTextExtentExPointI", 1388U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
     ExportDescriptor{ "GetTextExtentExPointW", 1389U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
     ExportDescriptor{ "GetTextExtentExPointWPri", 1390U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::DecompOracleVerified, 28, false },
-    ExportDescriptor{ "GetTextExtentPoint32A", 1391U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "GetTextExtentPoint32W", 1392U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "GetTextExtentPointA", 1393U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "GetTextExtentPointI", 1394U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "GetTextExtentPointW", 1395U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "GetTextFaceA", 1396U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetTextExtentPoint32A", 1391U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GetTextExtentPoint32W", 1392U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GetTextExtentPointA", 1393U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GetTextExtentPointI", 1394U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GetTextExtentPointW", 1395U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GetTextFaceA", 1396U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "GetTextFaceAliasW", 1397U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "GetTextFaceW", 1398U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "GetTextMetricsA", 1399U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetTextFaceW", 1398U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "GetTextMetricsA", 1399U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "GetTextMetricsAImpl", 1040U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::PdbCppOracleVerified, 8, false },
-    ExportDescriptor{ "GetTextMetricsW", 1400U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetTextMetricsW", 1400U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "GetTransform", 1401U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "GetViewportExtEx", 1402U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "GetViewportOrgEx", 1403U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "GetWinMetaFileBits", 1404U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "GetWindowExtEx", 1405U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "GetWindowOrgEx", 1406U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "GetWorldTransform", 1407U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetViewportExtEx", 1402U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetViewportOrgEx", 1403U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetWinMetaFileBits", 1404U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "GetWindowExtEx", 1405U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetWindowOrgEx", 1406U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetWorldTransform", 1407U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "IcmDeleteLocalDC", 1408U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "IcmReleaseCachedColorSpace", 1409U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::DecompOracleVerified, 4, false },
     ExportDescriptor{ "InternalDeleteDC", 1410U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "IntersectClipRect", 1411U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "IntersectClipRect", 1411U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "IntersectClipRectImpl", 1412U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "InvertRgn", 1413U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "InvertRgn", 1413U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "IsValidEnhMetaRecord", 1414U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "IsValidEnhMetaRecordOffExt", 1415U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "LPtoDP", 1416U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "LineDDA", 1417U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "LineTo", 1418U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "LPtoDP", 1416U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "LineDDA", 1417U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "LineTo", 1418U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "LineToImpl", 1041U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::PdbCppOracleVerified, 12, false },
     ExportDescriptor{ "LpkDrawTextEx", 1419U, ExportKind::Function, DocStatus::Undocumented, 26100U, 10, true, "", "General", AbiSource::CrossDllOracleVerified, 40, false },
     ExportDescriptor{ "LpkExtTextOut", 1420U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "General", AbiSource::CrossDllOracleVerified, 36, false },
@@ -446,13 +446,13 @@ inline constexpr std::array<ExportDescriptor, 1017U> kExports{{
     ExportDescriptor{ "LpkTabbedTextOut", 1426U, ExportKind::Function, DocStatus::Undocumented, 26100U, 12, true, "", "General", AbiSource::CrossDllOracleVerified, 48, false },
     ExportDescriptor{ "LpkUseGDIWidthCache", 1427U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
     ExportDescriptor{ "MF_DeleteObjectHelper", 1042U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbCppOracleVerified, 4, false },
-    ExportDescriptor{ "MaskBlt", 1428U, ExportKind::Function, DocStatus::Undocumented, 26100U, 12, true, "", "General", AbiSource::SdkOracleVerified, 48, false },
+    ExportDescriptor{ "MaskBlt", 1428U, ExportKind::Function, DocStatus::Documented, 26100U, 12, true, "", "General", AbiSource::SdkOracleVerified, 48, false },
     ExportDescriptor{ "MirrorRgn", 1429U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "ModerncoreCreateICW", 1430U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::DecompOracleVerified, 16, false },
     ExportDescriptor{ "ModerncoreDeleteDC", 1431U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::DecompOracleVerified, 4, false },
     ExportDescriptor{ "ModerncoreGdiInit", 1432U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::DecompOracleVerified, 0, false },
-    ExportDescriptor{ "ModifyWorldTransform", 1433U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "MoveToEx", 1434U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "ModifyWorldTransform", 1433U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "MoveToEx", 1434U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "MoveToExImpl", 1435U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "NamedEscape", 1436U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
     ExportDescriptor{ "NtGdiAbortDoc", 1437U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
@@ -862,185 +862,185 @@ inline constexpr std::array<ExportDescriptor, 1017U> kExports{{
     ExportDescriptor{ "NtGdiXLATEOBJ_cGetPalette", 1841U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "NtGdiXLATEOBJ_hGetColorTransform", 1842U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "NtGdiXLATEOBJ_iXlate", 1843U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "OffsetClipRgn", 1844U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "OffsetViewportOrgEx", 1845U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "OffsetWindowOrgEx", 1846U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "PaintRgn", 1847U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "PatBlt", 1848U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "PathToRegion", 1849U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "Pie", 1850U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
-    ExportDescriptor{ "PlayEnhMetaFile", 1851U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "PlayEnhMetaFileRecord", 1852U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "PlayMetaFile", 1853U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "PlayMetaFileRecord", 1854U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "PlgBlt", 1855U, ExportKind::Function, DocStatus::Undocumented, 26100U, 10, true, "", "General", AbiSource::SdkOracleVerified, 40, false },
-    ExportDescriptor{ "PolyBezier", 1856U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "PolyBezierTo", 1857U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "OffsetClipRgn", 1844U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "OffsetViewportOrgEx", 1845U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "OffsetWindowOrgEx", 1846U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "PaintRgn", 1847U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "PatBlt", 1848U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "PathToRegion", 1849U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "Pie", 1850U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
+    ExportDescriptor{ "PlayEnhMetaFile", 1851U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "PlayEnhMetaFileRecord", 1852U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "PlayMetaFile", 1853U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "PlayMetaFileRecord", 1854U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "PlgBlt", 1855U, ExportKind::Function, DocStatus::Documented, 26100U, 10, true, "", "General", AbiSource::SdkOracleVerified, 40, false },
+    ExportDescriptor{ "PolyBezier", 1856U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "PolyBezierTo", 1857U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "PolyBezierToImpl", 1858U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "PolyDrawImpl", 1859U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "PolyPatBlt", 1860U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "PolyPolygon", 1861U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "PolyPolyline", 1862U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "PolyTextOutA", 1863U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "PolyTextOutW", 1864U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "Polygon", 1865U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "Polyline", 1866U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "PolyPolygon", 1861U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "PolyPolyline", 1862U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "PolyTextOutA", 1863U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "PolyTextOutW", 1864U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "Polygon", 1865U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "Polyline", 1866U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "PolylineToImpl", 1867U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "PtInRegion", 1868U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "PtVisible", 1869U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "PtInRegion", 1868U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "PtVisible", 1869U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "QueryFontAssocStatus", 1870U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::ManualOracleVerified, 0, false },
-    ExportDescriptor{ "RealizePalette", 1871U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RectVisible", 1872U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "Rectangle", 1873U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "RealizePalette", 1871U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RectVisible", 1872U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "Rectangle", 1873U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "RectangleImpl", 1043U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::PdbCppOracleVerified, 20, false },
-    ExportDescriptor{ "RemoveFontMemResourceEx", 1874U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RemoveFontResourceA", 1875U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RemoveFontResourceExA", 1876U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "RemoveFontResourceExW", 1877U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "RemoveFontMemResourceEx", 1874U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RemoveFontResourceA", 1875U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RemoveFontResourceExA", 1876U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "RemoveFontResourceExW", 1877U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "RemoveFontResourceTracking", 1878U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "RemoveFontResourceWImpl", 1879U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "ResetDCA", 1880U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "ResetDCA", 1880U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "ResetDCWImpl", 1044U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::PdbCppOracleVerified, 8, false },
-    ExportDescriptor{ "ResizePalette", 1881U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RestoreDC", 1882U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "ResizePalette", 1881U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RestoreDC", 1882U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "RestoreDCImpl", 1045U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::PdbCppOracleVerified, 8, false },
-    ExportDescriptor{ "RoundRect", 1883U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "SaveDC", 1884U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RoundRect", 1883U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "SaveDC", 1884U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "SaveDCImpl", 1046U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbCppOracleVerified, 4, false },
-    ExportDescriptor{ "ScaleViewportExtEx", 1885U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "ScaleWindowExtEx", 1886U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "ScriptApplyDigitSubstitution", 1887U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "ScriptApplyLogicalWidth", 1888U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
-    ExportDescriptor{ "ScriptBreak", 1889U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "ScriptCPtoX", 1890U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
-    ExportDescriptor{ "ScriptCacheGetHeight", 1891U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "ScriptFreeCache", 1892U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "ScriptGetCMap", 1893U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "ScriptGetFontAlternateGlyphs", 1894U, ExportKind::Function, DocStatus::Undocumented, 26100U, 10, true, "", "General", AbiSource::SdkOracleVerified, 40, false },
-    ExportDescriptor{ "ScriptGetFontFeatureTags", 1895U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
-    ExportDescriptor{ "ScriptGetFontLanguageTags", 1896U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "ScriptGetFontProperties", 1897U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "ScriptGetFontScriptTags", 1898U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "ScriptGetGlyphABCWidth", 1899U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "ScriptGetLogicalWidths", 1900U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "ScriptGetProperties", 1901U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "ScriptIsComplex", 1902U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "ScriptItemize", 1903U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "ScriptItemizeOpenType", 1904U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
-    ExportDescriptor{ "ScriptJustify", 1905U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "ScriptLayout", 1906U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "ScriptPlace", 1907U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
-    ExportDescriptor{ "ScriptPlaceOpenType", 1908U, ExportKind::Function, DocStatus::Undocumented, 26100U, 18, true, "", "General", AbiSource::SdkOracleVerified, 72, false },
-    ExportDescriptor{ "ScriptPositionSingleGlyph", 1909U, ExportKind::Function, DocStatus::Undocumented, 26100U, 12, true, "", "General", AbiSource::SdkOracleVerified, 52, false },
-    ExportDescriptor{ "ScriptRecordDigitSubstitution", 1910U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "ScriptShape", 1911U, ExportKind::Function, DocStatus::Undocumented, 26100U, 10, true, "", "General", AbiSource::SdkOracleVerified, 40, false },
-    ExportDescriptor{ "ScriptShapeOpenType", 1912U, ExportKind::Function, DocStatus::Undocumented, 26100U, 16, true, "", "General", AbiSource::SdkOracleVerified, 64, false },
-    ExportDescriptor{ "ScriptStringAnalyse", 1913U, ExportKind::Function, DocStatus::Undocumented, 26100U, 13, true, "", "General", AbiSource::SdkOracleVerified, 52, false },
-    ExportDescriptor{ "ScriptStringCPtoX", 1914U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "ScriptStringFree", 1915U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "ScriptStringGetLogicalWidths", 1916U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "ScriptStringGetOrder", 1917U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "ScriptStringOut", 1918U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::ManualOracleVerified, 32, false },
-    ExportDescriptor{ "ScriptStringValidate", 1919U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "ScriptStringXtoCP", 1920U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "ScriptString_pLogAttr", 1921U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "ScriptString_pSize", 1922U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::ManualOracleVerified, 4, false },
-    ExportDescriptor{ "ScriptString_pcOutChars", 1923U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "ScriptSubstituteSingleGlyph", 1924U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
-    ExportDescriptor{ "ScriptTextOut", 1925U, ExportKind::Function, DocStatus::Undocumented, 26100U, 14, true, "", "General", AbiSource::SdkOracleVerified, 56, false },
-    ExportDescriptor{ "ScriptXtoCP", 1926U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
+    ExportDescriptor{ "ScaleViewportExtEx", 1885U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "ScaleWindowExtEx", 1886U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "ScriptApplyDigitSubstitution", 1887U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "ScriptApplyLogicalWidth", 1888U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
+    ExportDescriptor{ "ScriptBreak", 1889U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "ScriptCPtoX", 1890U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
+    ExportDescriptor{ "ScriptCacheGetHeight", 1891U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "ScriptFreeCache", 1892U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "ScriptGetCMap", 1893U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "ScriptGetFontAlternateGlyphs", 1894U, ExportKind::Function, DocStatus::Documented, 26100U, 10, true, "", "General", AbiSource::SdkOracleVerified, 40, false },
+    ExportDescriptor{ "ScriptGetFontFeatureTags", 1895U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "ScriptGetFontLanguageTags", 1896U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "ScriptGetFontProperties", 1897U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "ScriptGetFontScriptTags", 1898U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "ScriptGetGlyphABCWidth", 1899U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "ScriptGetLogicalWidths", 1900U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "ScriptGetProperties", 1901U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "ScriptIsComplex", 1902U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "ScriptItemize", 1903U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "ScriptItemizeOpenType", 1904U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "ScriptJustify", 1905U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "ScriptLayout", 1906U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "ScriptPlace", 1907U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
+    ExportDescriptor{ "ScriptPlaceOpenType", 1908U, ExportKind::Function, DocStatus::Documented, 26100U, 18, true, "", "General", AbiSource::SdkOracleVerified, 72, false },
+    ExportDescriptor{ "ScriptPositionSingleGlyph", 1909U, ExportKind::Function, DocStatus::Documented, 26100U, 12, true, "", "General", AbiSource::SdkOracleVerified, 52, false },
+    ExportDescriptor{ "ScriptRecordDigitSubstitution", 1910U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "ScriptShape", 1911U, ExportKind::Function, DocStatus::Documented, 26100U, 10, true, "", "General", AbiSource::SdkOracleVerified, 40, false },
+    ExportDescriptor{ "ScriptShapeOpenType", 1912U, ExportKind::Function, DocStatus::Documented, 26100U, 16, true, "", "General", AbiSource::SdkOracleVerified, 64, false },
+    ExportDescriptor{ "ScriptStringAnalyse", 1913U, ExportKind::Function, DocStatus::Documented, 26100U, 13, true, "", "General", AbiSource::SdkOracleVerified, 52, false },
+    ExportDescriptor{ "ScriptStringCPtoX", 1914U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "ScriptStringFree", 1915U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "ScriptStringGetLogicalWidths", 1916U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "ScriptStringGetOrder", 1917U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "ScriptStringOut", 1918U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::ManualOracleVerified, 32, false },
+    ExportDescriptor{ "ScriptStringValidate", 1919U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "ScriptStringXtoCP", 1920U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "ScriptString_pLogAttr", 1921U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "ScriptString_pSize", 1922U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::ManualOracleVerified, 4, false },
+    ExportDescriptor{ "ScriptString_pcOutChars", 1923U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "ScriptSubstituteSingleGlyph", 1924U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
+    ExportDescriptor{ "ScriptTextOut", 1925U, ExportKind::Function, DocStatus::Documented, 26100U, 14, true, "", "General", AbiSource::SdkOracleVerified, 56, false },
+    ExportDescriptor{ "ScriptXtoCP", 1926U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
     ExportDescriptor{ "SelectBrushLocal", 1047U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::PdbCppOracleVerified, 8, false },
-    ExportDescriptor{ "SelectClipPath", 1927U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SelectClipPath", 1927U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "SelectClipPathImpl", 1928U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "SelectClipRgn", 1929U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SelectClipRgn", 1929U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "SelectClipRgnImpl", 1930U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "SelectFontLocal", 1048U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::PdbCppOracleVerified, 8, false },
-    ExportDescriptor{ "SelectObject", 1931U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SelectObject", 1931U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "SelectObjectImpl", 1049U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::PdbCppOracleVerified, 8, false },
-    ExportDescriptor{ "SelectPalette", 1932U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "SetAbortProc", 1933U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "SetArcDirection", 1934U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SelectPalette", 1932U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "SetAbortProc", 1933U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetArcDirection", 1934U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "SetBitmapAttributes", 1935U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::DecompOracleVerified, 8, false },
-    ExportDescriptor{ "SetBitmapBits", 1936U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "SetBitmapDimensionEx", 1937U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "SetBkColor", 1938U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "SetBkMode", 1939U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetBitmapBits", 1936U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "SetBitmapDimensionEx", 1937U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "SetBkColor", 1938U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetBkMode", 1939U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "SetBkModeImpl", 1940U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "SetBoundsRect", 1941U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "SetBoundsRect", 1941U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "SetBrushAttributes", 1942U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::DecompOracleVerified, 8, false },
-    ExportDescriptor{ "SetBrushOrgEx", 1943U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "SetColorAdjustment", 1944U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "SetColorSpace", 1945U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "SetDCBrushColor", 1946U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "SetDCPenColor", 1947U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "SetDIBColorTable", 1948U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "SetDIBits", 1949U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "SetDIBitsToDevice", 1950U, ExportKind::Function, DocStatus::Undocumented, 26100U, 12, true, "", "General", AbiSource::SdkOracleVerified, 48, false },
-    ExportDescriptor{ "SetDeviceGammaRamp", 1951U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "SetEnhMetaFileBits", 1952U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetBrushOrgEx", 1943U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "SetColorAdjustment", 1944U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetColorSpace", 1945U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetDCBrushColor", 1946U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetDCPenColor", 1947U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetDIBColorTable", 1948U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "SetDIBits", 1949U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "SetDIBitsToDevice", 1950U, ExportKind::Function, DocStatus::Documented, 26100U, 12, true, "", "General", AbiSource::SdkOracleVerified, 48, false },
+    ExportDescriptor{ "SetDeviceGammaRamp", 1951U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetEnhMetaFileBits", 1952U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "SetFontEnumeration", 1953U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "SetGraphicsMode", 1954U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetGraphicsMode", 1954U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "SetICMModeImpl", 1050U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::PdbCppOracleVerified, 8, false },
-    ExportDescriptor{ "SetICMProfileA", 1955U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "SetICMProfileW", 1956U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "SetLayout", 1957U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetICMProfileA", 1955U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetICMProfileW", 1956U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetLayout", 1957U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "SetLayoutWidth", 1958U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "SetMapMode", 1959U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "SetMapperFlags", 1960U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "SetMetaFileBitsEx", 1961U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "SetMetaRgn", 1962U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "SetMapMode", 1959U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetMapperFlags", 1960U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetMetaFileBitsEx", 1961U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetMetaRgn", 1962U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "SetMiterLimitImpl", 1963U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::ManualOracleVerified, 12, false },
-    ExportDescriptor{ "SetPaletteEntries", 1964U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "SetPixel", 1965U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "SetPixelFormat", 1966U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "SetPixelV", 1967U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "SetPolyFillMode", 1968U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetPaletteEntries", 1964U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "SetPixel", 1965U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "SetPixelFormat", 1966U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "SetPixelV", 1967U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "SetPolyFillMode", 1968U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "SetPolyFillModeImpl", 1969U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "SetROP2", 1970U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetROP2", 1970U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "SetRelAbs", 1971U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "SetStretchBltMode", 1972U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetStretchBltMode", 1972U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "SetStretchBltModeImpl", 1973U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "SetSystemPaletteUse", 1974U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "SetTextAlign", 1975U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetSystemPaletteUse", 1974U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetTextAlign", 1975U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "SetTextAlignImpl", 1976U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "SetTextCharacterExtra", 1977U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "SetTextColor", 1978U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetTextCharacterExtra", 1977U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetTextColor", 1978U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "SetTextColorImpl", 1979U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "SetTextJustification", 1980U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "SetViewportExtEx", 1981U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "SetViewportOrgEx", 1982U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "SetTextJustification", 1980U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "SetViewportExtEx", 1981U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "SetViewportOrgEx", 1982U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "SetVirtualResolution", 1983U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "SetWinMetaFileBits", 1984U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "SetWindowExtEx", 1985U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "SetWindowOrgEx", 1986U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "SetWorldTransform", 1987U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetWinMetaFileBits", 1984U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "SetWindowExtEx", 1985U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "SetWindowOrgEx", 1986U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "SetWorldTransform", 1987U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "SetWorldTransformImpl", 1988U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "StartDocA", 1989U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "StartDocW", 1990U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "StartDocA", 1989U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "StartDocW", 1990U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "StartDocWImpl", 1051U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::PdbCppOracleVerified, 8, false },
     ExportDescriptor{ "StartFormPage", 1052U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "StartPage", 1991U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "StartPage", 1991U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "StartPageImpl", 1053U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbCppOracleVerified, 4, false },
-    ExportDescriptor{ "StretchBlt", 1992U, ExportKind::Function, DocStatus::Undocumented, 26100U, 11, true, "", "General", AbiSource::SdkOracleVerified, 44, false },
-    ExportDescriptor{ "StretchDIBits", 1993U, ExportKind::Function, DocStatus::Undocumented, 26100U, 13, true, "", "General", AbiSource::SdkOracleVerified, 52, false },
+    ExportDescriptor{ "StretchBlt", 1992U, ExportKind::Function, DocStatus::Documented, 26100U, 11, true, "", "General", AbiSource::SdkOracleVerified, 44, false },
+    ExportDescriptor{ "StretchDIBits", 1993U, ExportKind::Function, DocStatus::Documented, 26100U, 13, true, "", "General", AbiSource::SdkOracleVerified, 52, false },
     ExportDescriptor{ "StretchDIBitsImpl", 1994U, ExportKind::Function, DocStatus::Undocumented, 26100U, 13, true, "", "General", AbiSource::CrossDllOracleVerified, 52, false },
-    ExportDescriptor{ "StrokeAndFillPath", 1995U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "StrokeAndFillPath", 1995U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "StrokePathImpl", 1996U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "SwapBuffers", 1997U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "TextOutA", 1998U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "TextOutW", 1999U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "TextOutA", 1998U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "TextOutW", 1999U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "TraceLoggingGdiBatchInProcessing", 2000U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "TranslateCharsetInfo", 2001U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "TranslateCharsetInfo", 2001U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "UnloadNetworkFonts", 2002U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::ManualOracleVerified, 4, false },
-    ExportDescriptor{ "UnrealizeObject", 2003U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "UpdateColors", 2004U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "UpdateICMRegKeyA", 2005U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "UpdateICMRegKeyW", 2006U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "UnrealizeObject", 2003U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "UpdateColors", 2004U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "UpdateICMRegKeyA", 2005U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "UpdateICMRegKeyW", 2006U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "UspAllocCache", 2007U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "UspAllocTemp", 2008U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "UspFreeMem", 2009U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "WidenPath", 2010U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "XLATEOBJ_piVector", 2011U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "WidenPath", 2010U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "XLATEOBJ_piVector", 2011U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "bInitSystemAndFontsDirectoriesW", 2012U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "bMakePathNameW", 2013U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "cGetTTFFromFOT", 2014U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
@@ -2523,7 +2523,7 @@ using TFnDeleteDC = std::int32_t(CBNT_WINAPI*)(HDC hdc);
     return (*fn)(hdc);
 }
 /// @brief Dynamic wrapper for `DeleteEMFSpoolData` (ord=1136 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
-using TFnDeleteEMFSpoolData =void(CBNT_WINAPI*)(HLOCAL item);
+using TFnDeleteEMFSpoolData = void(CBNT_WINAPI*)(HLOCAL item);
 [[nodiscard]] inline std::expected<TFnDeleteEMFSpoolData, LoadError> ResolveDeleteEMFSpoolData() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
@@ -4520,13 +4520,13 @@ using TFnGdiGetDC = HDC(CBNT_WINAPI*)(HANDLE spoolFileHandle);
     return (*fn)(spoolFileHandle);
 }
 /// @brief Dynamic wrapper for `GdiGetDevmodeForPage` (ord=1244 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGdiGetDevmodeForPage = std::int32_t(CBNT_WINAPI*)(HANDLE spoolFileHandle, std::uint32_t dwPageNumber, void* pCurrDM, void* pLastDM);
+using TFnGdiGetDevmodeForPage = std::int32_t(CBNT_WINAPI*)(HANDLE spoolFileHandle, std::uint32_t dwPageNumber, void** pCurrDM, void** pLastDM);
 [[nodiscard]] inline std::expected<TFnGdiGetDevmodeForPage, LoadError> ResolveGdiGetDevmodeForPage() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGdiGetDevmodeForPage>(s_cache, ModuleName, "GdiGetDevmodeForPage");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGdiGetDevmodeForPage(HANDLE spoolFileHandle, std::uint32_t dwPageNumber, void* pCurrDM, void* pLastDM) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGdiGetDevmodeForPage(HANDLE spoolFileHandle, std::uint32_t dwPageNumber, void** pCurrDM, void** pLastDM) noexcept
 {
     const auto fn = ResolveGdiGetDevmodeForPage();
     if (!fn)
@@ -10603,20 +10603,20 @@ using TFnNtGdiEngFillPath = std::uintptr_t(CBNT_WINAPI*)(void* pso, void* ppo, v
     return (*fn)(pso, ppo, pco, pbo, pptlBrushOrg, mix, options);
 }
 /// @brief Direct win32u!NtGdiEngGradientFill syscall wrapper (exact x86_bytes=40). (ord=1609 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=40B)
-using TFnNtGdiEngGradientFill = std::uintptr_t(CBNT_WINAPI*)(void* psoDest, void* pco, void* pxlo, void* vertex, std::uint32_t vertex2, void* mesh, std::uint32_t mesh2, void* prclExtents, void* pptlDitherOrg, std::uint32_t mode);
+using TFnNtGdiEngGradientFill = std::uintptr_t(CBNT_WINAPI*)(void* psoDest, void* pco, void* pxlo, void* vertex, std::uint32_t vertexSize, void* mesh, std::uint32_t meshSize, void* prclExtents, void* pptlDitherOrg, std::uint32_t mode);
 [[nodiscard]] inline std::expected<TFnNtGdiEngGradientFill, LoadError> ResolveNtGdiEngGradientFill() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnNtGdiEngGradientFill>(s_cache, ModuleName, "NtGdiEngGradientFill");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeNtGdiEngGradientFill(void* psoDest, void* pco, void* pxlo, void* vertex, std::uint32_t vertex2, void* mesh, std::uint32_t mesh2, void* prclExtents, void* pptlDitherOrg, std::uint32_t mode) noexcept
+[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeNtGdiEngGradientFill(void* psoDest, void* pco, void* pxlo, void* vertex, std::uint32_t vertexSize, void* mesh, std::uint32_t meshSize, void* prclExtents, void* pptlDitherOrg, std::uint32_t mode) noexcept
 {
     const auto fn = ResolveNtGdiEngGradientFill();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(psoDest, pco, pxlo, vertex, vertex2, mesh, mesh2, prclExtents, pptlDitherOrg, mode);
+    return (*fn)(psoDest, pco, pxlo, vertex, vertexSize, mesh, meshSize, prclExtents, pptlDitherOrg, mode);
 }
 /// @brief Direct win32u!NtGdiEngLineTo syscall wrapper (exact x86_bytes=36). (ord=1610 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=36B)
 using TFnNtGdiEngLineTo = std::uintptr_t(CBNT_WINAPI*)(void* pso, void* pco, void* pbo, std::int32_t x1, std::int32_t y1, std::int32_t x2, std::int32_t y2, void* prclBounds, std::uint32_t mix);
@@ -12540,20 +12540,20 @@ using TFnNtGdiGetWidthTable = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t contex
     return (*fn)(contextValue, contextValue2, item, contextValue3, contextValue4, contextValue5, contextValue6);
 }
 /// @brief Enriched via 103-DLL clean-room SSA caller propagation. Direct win32u!NtGdiGradientFill syscall wrapper (exact x86_bytes=24). (ord=1730 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=24B)
-using TFnNtGdiGradientFill = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* vertex, std::uint32_t vertex2, void* mesh, std::uint32_t mesh2, std::uint32_t mode);
+using TFnNtGdiGradientFill = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* vertex, std::uint32_t vertexSize, void* mesh, std::uint32_t meshSize, std::uint32_t mode);
 [[nodiscard]] inline std::expected<TFnNtGdiGradientFill, LoadError> ResolveNtGdiGradientFill() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnNtGdiGradientFill>(s_cache, ModuleName, "NtGdiGradientFill");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeNtGdiGradientFill(HDC hdc, void* vertex, std::uint32_t vertex2, void* mesh, std::uint32_t mesh2, std::uint32_t mode) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeNtGdiGradientFill(HDC hdc, void* vertex, std::uint32_t vertexSize, void* mesh, std::uint32_t meshSize, std::uint32_t mode) noexcept
 {
     const auto fn = ResolveNtGdiGradientFill();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hdc, vertex, vertex2, mesh, mesh2, mode);
+    return (*fn)(hdc, vertex, vertexSize, mesh, meshSize, mode);
 }
 /// @brief Direct win32u!NtGdiHLSurfGetInformation syscall wrapper (exact x86_bytes=16). (ord=1731 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B)
 using TFnNtGdiHLSurfGetInformation = std::uintptr_t(CBNT_WINAPI*)(HANDLE logicalSurfaceHandle, std::uint32_t operationClass, const void* inputBuffer, void* outputPointer);
@@ -15180,13 +15180,13 @@ using TFnScriptCPtoX = std::int32_t(CBNT_WINAPI*)(std::int32_t iCP, std::int32_t
     return (*fn)(iCP, fTrailing, cChars, cGlyphs, pwLogClust, psva, piAdvance, psa, piX);
 }
 /// @brief Dynamic wrapper for `ScriptCacheGetHeight` (ord=1891 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnScriptCacheGetHeight = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, std::int32_t* tmHeight);
+using TFnScriptCacheGetHeight = std::int32_t(CBNT_WINAPI*)(HDC hdc, void** psc, std::int32_t* tmHeight);
 [[nodiscard]] inline std::expected<TFnScriptCacheGetHeight, LoadError> ResolveScriptCacheGetHeight() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScriptCacheGetHeight>(s_cache, ModuleName, "ScriptCacheGetHeight");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptCacheGetHeight(HDC hdc, void* psc, std::int32_t* tmHeight) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptCacheGetHeight(HDC hdc, void** psc, std::int32_t* tmHeight) noexcept
 {
     const auto fn = ResolveScriptCacheGetHeight();
     if (!fn)
@@ -15196,13 +15196,13 @@ using TFnScriptCacheGetHeight = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, s
     return (*fn)(hdc, psc, tmHeight);
 }
 /// @brief Dynamic wrapper for `ScriptFreeCache` (ord=1892 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnScriptFreeCache = std::int32_t(CBNT_WINAPI*)(void* psc);
+using TFnScriptFreeCache = std::int32_t(CBNT_WINAPI*)(void** psc);
 [[nodiscard]] inline std::expected<TFnScriptFreeCache, LoadError> ResolveScriptFreeCache() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScriptFreeCache>(s_cache, ModuleName, "ScriptFreeCache");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptFreeCache(void* psc) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptFreeCache(void** psc) noexcept
 {
     const auto fn = ResolveScriptFreeCache();
     if (!fn)
@@ -15212,13 +15212,13 @@ using TFnScriptFreeCache = std::int32_t(CBNT_WINAPI*)(void* psc);
     return (*fn)(psc);
 }
 /// @brief Dynamic wrapper for `ScriptGetCMap` (ord=1893 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnScriptGetCMap = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, const wchar_t* pwcInChars, std::int32_t cChars, std::uint32_t dwFlags, std::uint16_t* pwOutGlyphs);
+using TFnScriptGetCMap = std::int32_t(CBNT_WINAPI*)(HDC hdc, void** psc, const wchar_t* pwcInChars, std::int32_t cChars, std::uint32_t dwFlags, std::uint16_t* pwOutGlyphs);
 [[nodiscard]] inline std::expected<TFnScriptGetCMap, LoadError> ResolveScriptGetCMap() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScriptGetCMap>(s_cache, ModuleName, "ScriptGetCMap");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptGetCMap(HDC hdc, void* psc, const wchar_t* pwcInChars, std::int32_t cChars, std::uint32_t dwFlags, std::uint16_t* pwOutGlyphs) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptGetCMap(HDC hdc, void** psc, const wchar_t* pwcInChars, std::int32_t cChars, std::uint32_t dwFlags, std::uint16_t* pwOutGlyphs) noexcept
 {
     const auto fn = ResolveScriptGetCMap();
     if (!fn)
@@ -15228,13 +15228,13 @@ using TFnScriptGetCMap = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, const wc
     return (*fn)(hdc, psc, pwcInChars, cChars, dwFlags, pwOutGlyphs);
 }
 /// @brief Dynamic wrapper for `ScriptGetFontAlternateGlyphs` (ord=1894 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=40B).
-using TFnScriptGetFontAlternateGlyphs = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::uint32_t tagFeature, std::uint16_t wGlyphId, std::int32_t cMaxAlternates, std::uint16_t* pAlternateGlyphs, std::int32_t* pcAlternates);
+using TFnScriptGetFontAlternateGlyphs = std::int32_t(CBNT_WINAPI*)(HDC hdc, void** psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::uint32_t tagFeature, std::uint16_t wGlyphId, std::int32_t cMaxAlternates, std::uint16_t* pAlternateGlyphs, std::int32_t* pcAlternates);
 [[nodiscard]] inline std::expected<TFnScriptGetFontAlternateGlyphs, LoadError> ResolveScriptGetFontAlternateGlyphs() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScriptGetFontAlternateGlyphs>(s_cache, ModuleName, "ScriptGetFontAlternateGlyphs");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptGetFontAlternateGlyphs(HDC hdc, void* psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::uint32_t tagFeature, std::uint16_t wGlyphId, std::int32_t cMaxAlternates, std::uint16_t* pAlternateGlyphs, std::int32_t* pcAlternates) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptGetFontAlternateGlyphs(HDC hdc, void** psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::uint32_t tagFeature, std::uint16_t wGlyphId, std::int32_t cMaxAlternates, std::uint16_t* pAlternateGlyphs, std::int32_t* pcAlternates) noexcept
 {
     const auto fn = ResolveScriptGetFontAlternateGlyphs();
     if (!fn)
@@ -15244,13 +15244,13 @@ using TFnScriptGetFontAlternateGlyphs = std::int32_t(CBNT_WINAPI*)(HDC hdc, void
     return (*fn)(hdc, psc, psa, tagScript, tagLangSys, tagFeature, wGlyphId, cMaxAlternates, pAlternateGlyphs, pcAlternates);
 }
 /// @brief Dynamic wrapper for `ScriptGetFontFeatureTags` (ord=1895 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnScriptGetFontFeatureTags = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::int32_t cMaxTags, std::uint32_t* pFeatureTags, std::int32_t* pcTags);
+using TFnScriptGetFontFeatureTags = std::int32_t(CBNT_WINAPI*)(HDC hdc, void** psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::int32_t cMaxTags, std::uint32_t* pFeatureTags, std::int32_t* pcTags);
 [[nodiscard]] inline std::expected<TFnScriptGetFontFeatureTags, LoadError> ResolveScriptGetFontFeatureTags() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScriptGetFontFeatureTags>(s_cache, ModuleName, "ScriptGetFontFeatureTags");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptGetFontFeatureTags(HDC hdc, void* psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::int32_t cMaxTags, std::uint32_t* pFeatureTags, std::int32_t* pcTags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptGetFontFeatureTags(HDC hdc, void** psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::int32_t cMaxTags, std::uint32_t* pFeatureTags, std::int32_t* pcTags) noexcept
 {
     const auto fn = ResolveScriptGetFontFeatureTags();
     if (!fn)
@@ -15260,13 +15260,13 @@ using TFnScriptGetFontFeatureTags = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* ps
     return (*fn)(hdc, psc, psa, tagScript, tagLangSys, cMaxTags, pFeatureTags, pcTags);
 }
 /// @brief Dynamic wrapper for `ScriptGetFontLanguageTags` (ord=1896 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnScriptGetFontLanguageTags = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, void* psa, std::uint32_t tagScript, std::int32_t cMaxTags, std::uint32_t* pLangsysTags, std::int32_t* pcTags);
+using TFnScriptGetFontLanguageTags = std::int32_t(CBNT_WINAPI*)(HDC hdc, void** psc, void* psa, std::uint32_t tagScript, std::int32_t cMaxTags, std::uint32_t* pLangsysTags, std::int32_t* pcTags);
 [[nodiscard]] inline std::expected<TFnScriptGetFontLanguageTags, LoadError> ResolveScriptGetFontLanguageTags() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScriptGetFontLanguageTags>(s_cache, ModuleName, "ScriptGetFontLanguageTags");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptGetFontLanguageTags(HDC hdc, void* psc, void* psa, std::uint32_t tagScript, std::int32_t cMaxTags, std::uint32_t* pLangsysTags, std::int32_t* pcTags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptGetFontLanguageTags(HDC hdc, void** psc, void* psa, std::uint32_t tagScript, std::int32_t cMaxTags, std::uint32_t* pLangsysTags, std::int32_t* pcTags) noexcept
 {
     const auto fn = ResolveScriptGetFontLanguageTags();
     if (!fn)
@@ -15276,13 +15276,13 @@ using TFnScriptGetFontLanguageTags = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* p
     return (*fn)(hdc, psc, psa, tagScript, cMaxTags, pLangsysTags, pcTags);
 }
 /// @brief Dynamic wrapper for `ScriptGetFontProperties` (ord=1897 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnScriptGetFontProperties = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, void* sfp);
+using TFnScriptGetFontProperties = std::int32_t(CBNT_WINAPI*)(HDC hdc, void** psc, void* sfp);
 [[nodiscard]] inline std::expected<TFnScriptGetFontProperties, LoadError> ResolveScriptGetFontProperties() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScriptGetFontProperties>(s_cache, ModuleName, "ScriptGetFontProperties");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptGetFontProperties(HDC hdc, void* psc, void* sfp) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptGetFontProperties(HDC hdc, void** psc, void* sfp) noexcept
 {
     const auto fn = ResolveScriptGetFontProperties();
     if (!fn)
@@ -15292,13 +15292,13 @@ using TFnScriptGetFontProperties = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc
     return (*fn)(hdc, psc, sfp);
 }
 /// @brief Dynamic wrapper for `ScriptGetFontScriptTags` (ord=1898 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnScriptGetFontScriptTags = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, void* psa, std::int32_t cMaxTags, std::uint32_t* pScriptTags, std::int32_t* pcTags);
+using TFnScriptGetFontScriptTags = std::int32_t(CBNT_WINAPI*)(HDC hdc, void** psc, void* psa, std::int32_t cMaxTags, std::uint32_t* pScriptTags, std::int32_t* pcTags);
 [[nodiscard]] inline std::expected<TFnScriptGetFontScriptTags, LoadError> ResolveScriptGetFontScriptTags() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScriptGetFontScriptTags>(s_cache, ModuleName, "ScriptGetFontScriptTags");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptGetFontScriptTags(HDC hdc, void* psc, void* psa, std::int32_t cMaxTags, std::uint32_t* pScriptTags, std::int32_t* pcTags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptGetFontScriptTags(HDC hdc, void** psc, void* psa, std::int32_t cMaxTags, std::uint32_t* pScriptTags, std::int32_t* pcTags) noexcept
 {
     const auto fn = ResolveScriptGetFontScriptTags();
     if (!fn)
@@ -15308,13 +15308,13 @@ using TFnScriptGetFontScriptTags = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc
     return (*fn)(hdc, psc, psa, cMaxTags, pScriptTags, pcTags);
 }
 /// @brief Dynamic wrapper for `ScriptGetGlyphABCWidth` (ord=1899 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnScriptGetGlyphABCWidth = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, std::uint16_t wGlyph, ABC* pABC);
+using TFnScriptGetGlyphABCWidth = std::int32_t(CBNT_WINAPI*)(HDC hdc, void** psc, std::uint16_t wGlyph, ABC* pABC);
 [[nodiscard]] inline std::expected<TFnScriptGetGlyphABCWidth, LoadError> ResolveScriptGetGlyphABCWidth() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScriptGetGlyphABCWidth>(s_cache, ModuleName, "ScriptGetGlyphABCWidth");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptGetGlyphABCWidth(HDC hdc, void* psc, std::uint16_t wGlyph, ABC* pABC) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptGetGlyphABCWidth(HDC hdc, void** psc, std::uint16_t wGlyph, ABC* pABC) noexcept
 {
     const auto fn = ResolveScriptGetGlyphABCWidth();
     if (!fn)
@@ -15340,13 +15340,13 @@ using TFnScriptGetLogicalWidths = std::int32_t(CBNT_WINAPI*)(const void* psa, st
     return (*fn)(psa, cChars, cGlyphs, piGlyphWidth, pwLogClust, psva, piDx);
 }
 /// @brief Dynamic wrapper for `ScriptGetProperties` (ord=1901 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnScriptGetProperties = std::int32_t(CBNT_WINAPI*)(void* ppSp, std::int32_t* piNumScripts);
+using TFnScriptGetProperties = std::int32_t(CBNT_WINAPI*)(const void*** ppSp, std::int32_t* piNumScripts);
 [[nodiscard]] inline std::expected<TFnScriptGetProperties, LoadError> ResolveScriptGetProperties() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScriptGetProperties>(s_cache, ModuleName, "ScriptGetProperties");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptGetProperties(void* ppSp, std::int32_t* piNumScripts) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptGetProperties(const void*** ppSp, std::int32_t* piNumScripts) noexcept
 {
     const auto fn = ResolveScriptGetProperties();
     if (!fn)
@@ -15436,13 +15436,13 @@ using TFnScriptLayout = std::int32_t(CBNT_WINAPI*)(std::int32_t cRuns, const std
     return (*fn)(cRuns, pbLevel, piVisualToLogical, piLogicalToVisual);
 }
 /// @brief Dynamic wrapper for `ScriptPlace` (ord=1907 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=36B).
-using TFnScriptPlace = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, const std::uint16_t* pwGlyphs, std::int32_t cGlyphs, const void* psva, void* psa, std::int32_t* piAdvance, std::uint64_t* pGoffset, ABC* pABC);
+using TFnScriptPlace = std::int32_t(CBNT_WINAPI*)(HDC hdc, void** psc, const std::uint16_t* pwGlyphs, std::int32_t cGlyphs, const void* psva, void* psa, std::int32_t* piAdvance, std::uint64_t* pGoffset, ABC* pABC);
 [[nodiscard]] inline std::expected<TFnScriptPlace, LoadError> ResolveScriptPlace() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScriptPlace>(s_cache, ModuleName, "ScriptPlace");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptPlace(HDC hdc, void* psc, const std::uint16_t* pwGlyphs, std::int32_t cGlyphs, const void* psva, void* psa, std::int32_t* piAdvance, std::uint64_t* pGoffset, ABC* pABC) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptPlace(HDC hdc, void** psc, const std::uint16_t* pwGlyphs, std::int32_t cGlyphs, const void* psva, void* psa, std::int32_t* piAdvance, std::uint64_t* pGoffset, ABC* pABC) noexcept
 {
     const auto fn = ResolveScriptPlace();
     if (!fn)
@@ -15452,13 +15452,13 @@ using TFnScriptPlace = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, const std:
     return (*fn)(hdc, psc, pwGlyphs, cGlyphs, psva, psa, piAdvance, pGoffset, pABC);
 }
 /// @brief Dynamic wrapper for `ScriptPlaceOpenType` (ord=1908 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=72B).
-using TFnScriptPlaceOpenType = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::int32_t* rcRangeChars, void** rpRangeProperties, std::int32_t cRanges, const wchar_t* pwcChars, std::uint16_t* pwLogClust, void* pCharProps, std::int32_t cChars, const std::uint16_t* pwGlyphs, const void* pGlyphProps, std::int32_t cGlyphs, std::int32_t* piAdvance, std::uint64_t* pGoffset, void* pABC);
+using TFnScriptPlaceOpenType = std::int32_t(CBNT_WINAPI*)(HDC hdc, void** psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::int32_t* rcRangeChars, void** rpRangeProperties, std::int32_t cRanges, const wchar_t* pwcChars, std::uint16_t* pwLogClust, void* pCharProps, std::int32_t cChars, const std::uint16_t* pwGlyphs, const void* pGlyphProps, std::int32_t cGlyphs, std::int32_t* piAdvance, std::uint64_t* pGoffset, void* pABC);
 [[nodiscard]] inline std::expected<TFnScriptPlaceOpenType, LoadError> ResolveScriptPlaceOpenType() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScriptPlaceOpenType>(s_cache, ModuleName, "ScriptPlaceOpenType");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptPlaceOpenType(HDC hdc, void* psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::int32_t* rcRangeChars, void** rpRangeProperties, std::int32_t cRanges, const wchar_t* pwcChars, std::uint16_t* pwLogClust, void* pCharProps, std::int32_t cChars, const std::uint16_t* pwGlyphs, const void* pGlyphProps, std::int32_t cGlyphs, std::int32_t* piAdvance, std::uint64_t* pGoffset, void* pABC) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptPlaceOpenType(HDC hdc, void** psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::int32_t* rcRangeChars, void** rpRangeProperties, std::int32_t cRanges, const wchar_t* pwcChars, std::uint16_t* pwLogClust, void* pCharProps, std::int32_t cChars, const std::uint16_t* pwGlyphs, const void* pGlyphProps, std::int32_t cGlyphs, std::int32_t* piAdvance, std::uint64_t* pGoffset, void* pABC) noexcept
 {
     const auto fn = ResolveScriptPlaceOpenType();
     if (!fn)
@@ -15468,13 +15468,13 @@ using TFnScriptPlaceOpenType = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, vo
     return (*fn)(hdc, psc, psa, tagScript, tagLangSys, rcRangeChars, rpRangeProperties, cRanges, pwcChars, pwLogClust, pCharProps, cChars, pwGlyphs, pGlyphProps, cGlyphs, piAdvance, pGoffset, pABC);
 }
 /// @brief Dynamic wrapper for `ScriptPositionSingleGlyph` (ord=1909 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=52B).
-using TFnScriptPositionSingleGlyph = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::uint32_t tagFeature, std::int32_t lParameter, std::uint16_t wGlyphId, std::int32_t iAdvance, std::uint64_t GOffset, std::int32_t* piOutAdvance, std::uint64_t* pOutGoffset);
+using TFnScriptPositionSingleGlyph = std::int32_t(CBNT_WINAPI*)(HDC hdc, void** psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::uint32_t tagFeature, std::int32_t lParameter, std::uint16_t wGlyphId, std::int32_t iAdvance, std::uint64_t GOffset, std::int32_t* piOutAdvance, std::uint64_t* pOutGoffset);
 [[nodiscard]] inline std::expected<TFnScriptPositionSingleGlyph, LoadError> ResolveScriptPositionSingleGlyph() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScriptPositionSingleGlyph>(s_cache, ModuleName, "ScriptPositionSingleGlyph");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptPositionSingleGlyph(HDC hdc, void* psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::uint32_t tagFeature, std::int32_t lParameter, std::uint16_t wGlyphId, std::int32_t iAdvance, std::uint64_t GOffset, std::int32_t* piOutAdvance, std::uint64_t* pOutGoffset) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptPositionSingleGlyph(HDC hdc, void** psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::uint32_t tagFeature, std::int32_t lParameter, std::uint16_t wGlyphId, std::int32_t iAdvance, std::uint64_t GOffset, std::int32_t* piOutAdvance, std::uint64_t* pOutGoffset) noexcept
 {
     const auto fn = ResolveScriptPositionSingleGlyph();
     if (!fn)
@@ -15500,13 +15500,13 @@ using TFnScriptRecordDigitSubstitution = std::int32_t(CBNT_WINAPI*)(std::uint32_
     return (*fn)(locale, psds);
 }
 /// @brief Dynamic wrapper for `ScriptShape` (ord=1911 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=40B).
-using TFnScriptShape = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, const wchar_t* pwcChars, std::int32_t cChars, std::int32_t cMaxGlyphs, void* psa, std::uint16_t* pwOutGlyphs, std::uint16_t* pwLogClust, void* psva, std::int32_t* pcGlyphs);
+using TFnScriptShape = std::int32_t(CBNT_WINAPI*)(HDC hdc, void** psc, const wchar_t* pwcChars, std::int32_t cChars, std::int32_t cMaxGlyphs, void* psa, std::uint16_t* pwOutGlyphs, std::uint16_t* pwLogClust, void* psva, std::int32_t* pcGlyphs);
 [[nodiscard]] inline std::expected<TFnScriptShape, LoadError> ResolveScriptShape() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScriptShape>(s_cache, ModuleName, "ScriptShape");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptShape(HDC hdc, void* psc, const wchar_t* pwcChars, std::int32_t cChars, std::int32_t cMaxGlyphs, void* psa, std::uint16_t* pwOutGlyphs, std::uint16_t* pwLogClust, void* psva, std::int32_t* pcGlyphs) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptShape(HDC hdc, void** psc, const wchar_t* pwcChars, std::int32_t cChars, std::int32_t cMaxGlyphs, void* psa, std::uint16_t* pwOutGlyphs, std::uint16_t* pwLogClust, void* psva, std::int32_t* pcGlyphs) noexcept
 {
     const auto fn = ResolveScriptShape();
     if (!fn)
@@ -15516,13 +15516,13 @@ using TFnScriptShape = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, const wcha
     return (*fn)(hdc, psc, pwcChars, cChars, cMaxGlyphs, psa, pwOutGlyphs, pwLogClust, psva, pcGlyphs);
 }
 /// @brief Dynamic wrapper for `ScriptShapeOpenType` (ord=1912 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=64B).
-using TFnScriptShapeOpenType = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::int32_t* rcRangeChars, void** rpRangeProperties, std::int32_t cRanges, const wchar_t* pwcChars, std::int32_t cChars, std::int32_t cMaxGlyphs, std::uint16_t* pwLogClust, void* pCharProps, std::uint16_t* pwOutGlyphs, void* pOutGlyphProps, std::int32_t* pcGlyphs);
+using TFnScriptShapeOpenType = std::int32_t(CBNT_WINAPI*)(HDC hdc, void** psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::int32_t* rcRangeChars, void** rpRangeProperties, std::int32_t cRanges, const wchar_t* pwcChars, std::int32_t cChars, std::int32_t cMaxGlyphs, std::uint16_t* pwLogClust, void* pCharProps, std::uint16_t* pwOutGlyphs, void* pOutGlyphProps, std::int32_t* pcGlyphs);
 [[nodiscard]] inline std::expected<TFnScriptShapeOpenType, LoadError> ResolveScriptShapeOpenType() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScriptShapeOpenType>(s_cache, ModuleName, "ScriptShapeOpenType");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptShapeOpenType(HDC hdc, void* psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::int32_t* rcRangeChars, void** rpRangeProperties, std::int32_t cRanges, const wchar_t* pwcChars, std::int32_t cChars, std::int32_t cMaxGlyphs, std::uint16_t* pwLogClust, void* pCharProps, std::uint16_t* pwOutGlyphs, void* pOutGlyphProps, std::int32_t* pcGlyphs) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptShapeOpenType(HDC hdc, void** psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::int32_t* rcRangeChars, void** rpRangeProperties, std::int32_t cRanges, const wchar_t* pwcChars, std::int32_t cChars, std::int32_t cMaxGlyphs, std::uint16_t* pwLogClust, void* pCharProps, std::uint16_t* pwOutGlyphs, void* pOutGlyphProps, std::int32_t* pcGlyphs) noexcept
 {
     const auto fn = ResolveScriptShapeOpenType();
     if (!fn)
@@ -15532,13 +15532,13 @@ using TFnScriptShapeOpenType = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, vo
     return (*fn)(hdc, psc, psa, tagScript, tagLangSys, rcRangeChars, rpRangeProperties, cRanges, pwcChars, cChars, cMaxGlyphs, pwLogClust, pCharProps, pwOutGlyphs, pOutGlyphProps, pcGlyphs);
 }
 /// @brief Dynamic wrapper for `ScriptStringAnalyse` (ord=1913 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=52B).
-using TFnScriptStringAnalyse = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* pString, std::int32_t cString, std::int32_t cGlyphs, std::int32_t iCharset, std::uint32_t dwFlags, std::int32_t iReqWidth, void* psControl, void* psState, const std::int32_t* piDx, void* pTabdef, const std::uint8_t* pbInClass, void* pssa);
+using TFnScriptStringAnalyse = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* pString, std::int32_t cString, std::int32_t cGlyphs, std::int32_t iCharset, std::uint32_t dwFlags, std::int32_t iReqWidth, void* psControl, void* psState, const std::int32_t* piDx, void* pTabdef, const std::uint8_t* pbInClass, void** pssa);
 [[nodiscard]] inline std::expected<TFnScriptStringAnalyse, LoadError> ResolveScriptStringAnalyse() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScriptStringAnalyse>(s_cache, ModuleName, "ScriptStringAnalyse");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptStringAnalyse(HDC hdc, const void* pString, std::int32_t cString, std::int32_t cGlyphs, std::int32_t iCharset, std::uint32_t dwFlags, std::int32_t iReqWidth, void* psControl, void* psState, const std::int32_t* piDx, void* pTabdef, const std::uint8_t* pbInClass, void* pssa) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptStringAnalyse(HDC hdc, const void* pString, std::int32_t cString, std::int32_t cGlyphs, std::int32_t iCharset, std::uint32_t dwFlags, std::int32_t iReqWidth, void* psControl, void* psState, const std::int32_t* piDx, void* pTabdef, const std::uint8_t* pbInClass, void** pssa) noexcept
 {
     const auto fn = ResolveScriptStringAnalyse();
     if (!fn)
@@ -15564,13 +15564,13 @@ using TFnScriptStringCPtoX = std::int32_t(CBNT_WINAPI*)(void* ssa, std::int32_t 
     return (*fn)(ssa, icp, fTrailing, pX);
 }
 /// @brief Dynamic wrapper for `ScriptStringFree` (ord=1915 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnScriptStringFree = std::int32_t(CBNT_WINAPI*)(void* pssa);
+using TFnScriptStringFree = std::int32_t(CBNT_WINAPI*)(void** pssa);
 [[nodiscard]] inline std::expected<TFnScriptStringFree, LoadError> ResolveScriptStringFree() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScriptStringFree>(s_cache, ModuleName, "ScriptStringFree");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptStringFree(void* pssa) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptStringFree(void** pssa) noexcept
 {
     const auto fn = ResolveScriptStringFree();
     if (!fn)
@@ -15708,13 +15708,13 @@ using TFnScriptString_pcOutChars = const std::int32_t*(CBNT_WINAPI*)(void* ssa);
     return (*fn)(ssa);
 }
 /// @brief Dynamic wrapper for `ScriptSubstituteSingleGlyph` (ord=1924 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=36B).
-using TFnScriptSubstituteSingleGlyph = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::uint32_t tagFeature, std::int32_t lParameter, std::uint16_t wGlyphId, std::uint16_t* pwOutGlyphId);
+using TFnScriptSubstituteSingleGlyph = std::int32_t(CBNT_WINAPI*)(HDC hdc, void** psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::uint32_t tagFeature, std::int32_t lParameter, std::uint16_t wGlyphId, std::uint16_t* pwOutGlyphId);
 [[nodiscard]] inline std::expected<TFnScriptSubstituteSingleGlyph, LoadError> ResolveScriptSubstituteSingleGlyph() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScriptSubstituteSingleGlyph>(s_cache, ModuleName, "ScriptSubstituteSingleGlyph");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptSubstituteSingleGlyph(HDC hdc, void* psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::uint32_t tagFeature, std::int32_t lParameter, std::uint16_t wGlyphId, std::uint16_t* pwOutGlyphId) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptSubstituteSingleGlyph(HDC hdc, void** psc, void* psa, std::uint32_t tagScript, std::uint32_t tagLangSys, std::uint32_t tagFeature, std::int32_t lParameter, std::uint16_t wGlyphId, std::uint16_t* pwOutGlyphId) noexcept
 {
     const auto fn = ResolveScriptSubstituteSingleGlyph();
     if (!fn)
@@ -15724,13 +15724,13 @@ using TFnScriptSubstituteSingleGlyph = std::int32_t(CBNT_WINAPI*)(HDC hdc, void*
     return (*fn)(hdc, psc, psa, tagScript, tagLangSys, tagFeature, lParameter, wGlyphId, pwOutGlyphId);
 }
 /// @brief Dynamic wrapper for `ScriptTextOut` (ord=1925 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=56B).
-using TFnScriptTextOut = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, std::int32_t x, std::int32_t y, std::uint32_t fuOptions, const RECT* rect, const void* psa, const wchar_t* pwcReserved, std::int32_t iReserved, const std::uint16_t* pwGlyphs, std::int32_t cGlyphs, const std::int32_t* piAdvance, const std::int32_t* piJustify, const std::uint64_t* pGoffset);
+using TFnScriptTextOut = std::int32_t(CBNT_WINAPI*)(HDC hdc, void** psc, std::int32_t x, std::int32_t y, std::uint32_t fuOptions, const RECT* rect, const void* psa, const wchar_t* pwcReserved, std::int32_t iReserved, const std::uint16_t* pwGlyphs, std::int32_t cGlyphs, const std::int32_t* piAdvance, const std::int32_t* piJustify, const std::uint64_t* pGoffset);
 [[nodiscard]] inline std::expected<TFnScriptTextOut, LoadError> ResolveScriptTextOut() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScriptTextOut>(s_cache, ModuleName, "ScriptTextOut");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptTextOut(HDC hdc, void* psc, std::int32_t x, std::int32_t y, std::uint32_t fuOptions, const RECT* rect, const void* psa, const wchar_t* pwcReserved, std::int32_t iReserved, const std::uint16_t* pwGlyphs, std::int32_t cGlyphs, const std::int32_t* piAdvance, const std::int32_t* piJustify, const std::uint64_t* pGoffset) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptTextOut(HDC hdc, void** psc, std::int32_t x, std::int32_t y, std::uint32_t fuOptions, const RECT* rect, const void* psa, const wchar_t* pwcReserved, std::int32_t iReserved, const std::uint16_t* pwGlyphs, std::int32_t cGlyphs, const std::int32_t* piAdvance, const std::int32_t* piJustify, const std::uint64_t* pGoffset) noexcept
 {
     const auto fn = ResolveScriptTextOut();
     if (!fn)
@@ -17068,7 +17068,7 @@ using TFnTranslateCharsetInfo = std::int32_t(CBNT_WINAPI*)(std::uint32_t* src, C
     return (*fn)(src, cs, dwFlags);
 }
 /// @brief GDI font helper + SysWOW64 ret 4 (4B stdcall). (ord=2002 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=4B)
-using TFnUnloadNetworkFonts =void(CBNT_WINAPI*)(std::uint32_t reserved);
+using TFnUnloadNetworkFonts = void(CBNT_WINAPI*)(std::uint32_t reserved);
 [[nodiscard]] inline std::expected<TFnUnloadNetworkFonts, LoadError> ResolveUnloadNetworkFonts() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
@@ -17261,20 +17261,20 @@ using TFnbMakePathNameW = std::uintptr_t(CBNT_WINAPI*)(wchar_t* buffer, wchar_t*
     return (*fn)(buffer, fileName, filePart, outValue);
 }
 /// @brief Dynamic wrapper for `cGetTTFFromFOT` (ord=2014 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=28B).
-using TFncGetTTFFromFOT = std::uintptr_t(CBNT_WINAPI*)(wchar_t* sourceString, std::uint32_t flags, char* dosPathName, std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3, std::int32_t value);
+using TFncGetTTFFromFOT = std::uintptr_t(CBNT_WINAPI*)(wchar_t* sourceString, std::uint32_t flags, char* dosPathName, std::uint32_t* outValue, std::uint32_t* outValueSize, std::uint32_t* outValue3, std::int32_t value);
 [[nodiscard]] inline std::expected<TFncGetTTFFromFOT, LoadError> ResolvecGetTTFFromFOT() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFncGetTTFFromFOT>(s_cache, ModuleName, "cGetTTFFromFOT");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokecGetTTFFromFOT(wchar_t* sourceString, std::uint32_t flags, char* dosPathName, std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokecGetTTFFromFOT(wchar_t* sourceString, std::uint32_t flags, char* dosPathName, std::uint32_t* outValue, std::uint32_t* outValueSize, std::uint32_t* outValue3, std::int32_t value) noexcept
 {
     const auto fn = ResolvecGetTTFFromFOT();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(sourceString, flags, dosPathName, outValue, outValue2, outValue3, value);
+    return (*fn)(sourceString, flags, dosPathName, outValue, outValueSize, outValue3, value);
 }
 /// @brief Dynamic wrapper for `ftsWordBreak` (ord=2015 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=20B).
 using TFnftsWordBreak = std::uintptr_t(CBNT_WINAPI*)(const wchar_t* pString, std::int32_t cString, std::uint8_t* outputBytes, std::int32_t value, std::int32_t iCharset);
@@ -17325,7 +17325,7 @@ using TFnhdcCreateDCW = void*(CBNT_WINAPI*)(void* context, void* context2, const
     return (*fn)(context, context2, inputBuffer, value, value2, value3);
 }
 /// @brief Dynamic wrapper for `vFreeUFIHashTable` (ord=2016 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B).
-using TFnvFreeUFIHashTable =void(CBNT_WINAPI*)(std::int64_t* outInt64, char ch);
+using TFnvFreeUFIHashTable = void(CBNT_WINAPI*)(std::int64_t* outInt64, char ch);
 [[nodiscard]] inline std::expected<TFnvFreeUFIHashTable, LoadError> ResolvevFreeUFIHashTable() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };

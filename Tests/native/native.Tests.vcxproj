@@ -90,6 +90,12 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CoexistenceAndAbiTests.cpp" />
+    <ClCompile Include="Functional\FuncRaii_NtDll_LdrRtlStringsAndCrt.cpp" />
+    <ClCompile Include="Functional\FuncRaii_NtDll_RtlSecurityMemProc.cpp" />
+    <ClCompile Include="Functional\FuncRaii_NtDll_Syscalls_Nt.cpp" />
+    <ClCompile Include="Functional\FuncRaii_NtDll_Syscalls_Zw.cpp" />
+    <ClCompile Include="Functional\FuncRaii_Win32u_GdiCoreFontEngAndPrint.cpp" />
+    <ClCompile Include="Functional\FuncRaii_Win32u_UserCompositionAndDxgk.cpp" />
     <ClCompile Include="Functional\Func_Arguments_RtlSid.cpp" />
     <ClCompile Include="Functional\Func_Arguments_DesktopFields.cpp" />
     <ClCompile Include="Functional\Func_Arguments_NativeFormat.cpp" />
@@ -117,8 +123,6 @@
     <ClCompile Include="Functional\FuncMulti_Wave5_Win32u_DxgkDComp.cpp" />
     <ClCompile Include="Functional\FuncMulti_Wave5_Win32u_UserB.cpp" />
     <ClCompile Include="Functional\FuncMulti_Wave5_Win32u_GdiUserA.cpp" />
-    <ClCompile Include="Functional\FuncMulti_NtDll.cpp" />
-    <ClCompile Include="Functional\FuncMulti_Win32u.cpp" />
     <ClCompile Include="Functional\FuncBatch3_NtDll_SyscallsAndZwTwins.cpp" />
     <ClCompile Include="Functional\FuncBatch3_NtDll_RtlCrtTpLdrAndChild.cpp" />
     <ClCompile Include="Functional\FuncBatch8_Win32u.cpp" />
@@ -127,8 +131,6 @@
     <ClCompile Include="Functional\FuncCap_NtDll_RtlLdrTpAlpc.cpp" />
     <ClCompile Include="Functional\FuncCap2_Wave4_Win32u.cpp" />
     <ClCompile Include="Functional\FuncCap2_Wave5_NtDll.cpp" />
-    <ClCompile Include="Functional\Func_Cap3_NtDll.cpp" />
-    <ClCompile Include="Functional\Func_Cap3_Win32u.cpp" />
     <ClCompile Include="Functional\Func_Cap3_ChildRepeats.cpp" />
     <ClCompile Include="Functional\Func_Cap3_DualMode_Native.cpp" />
   </ItemGroup>

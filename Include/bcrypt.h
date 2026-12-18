@@ -1,9 +1,29 @@
-#pragma once
-
 /// @file bcrypt.h
 /// @brief Verified C++23 declarations and resolvers for bcrypt.dll (CNG Cryptography Primitives).
+/// @note Because `Include/` may precede Windows SDK `shared/` on consumer include paths,
+///       this header transparently forwards to the official Windows SDK `<../shared/bcrypt.h>`
+///       so `#include <bcrypt.h>` and `#include <wincrypt.h>` never lose SDK CNG declarations.
+
+#if !defined(__cplusplus) || (defined(__WINCRYPT_H__) && !defined(CERT_FILE_HASH_USE_TYPE))
+    #if !defined(__BCRYPT_H__)
+        #if defined(__has_include)
+            #if __has_include(<../shared/bcrypt.h>)
+                #include <../shared/bcrypt.h>
+            #endif
+        #endif
+    #endif
+#elif !defined(CBNT_BCRYPT_CURATED_INCLUDED)
+#define CBNT_BCRYPT_CURATED_INCLUDED 1
 
 #include "CBNT/Common.h"
+
+#if !defined(__BCRYPT_H__)
+    #if defined(__has_include)
+        #if __has_include(<../shared/bcrypt.h>)
+            #include <../shared/bcrypt.h>
+        #endif
+    #endif
+#endif
 
 #include <cstdint>
 
@@ -130,3 +150,5 @@ namespace CbNt::BCrypt
         return ResolveExport<TFn>(ModuleName, exportName);
     }
 } // namespace CbNt::BCrypt
+
+#endif // !defined(CBNT_BCRYPT_CURATED_INCLUDED)

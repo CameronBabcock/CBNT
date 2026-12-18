@@ -52,25 +52,25 @@ int ChildWave2DnsGlobalAndRestricted()
     static_cast<void>(DNS::InvokeAdaptiveTimeout_ClearInterfaceSpecificConfiguration());
     static_cast<void>(DNS::InvokeAdaptiveTimeout_ResetAdaptiveTimeout());
     static_cast<void>(DNS::InvokeDelaySortDAServerlist());
-    childVerify.VerifyValIn(DNS::InvokeDnsAsyncRegisterTerm(), { 0ULL, 120ULL }, "InvokeDnsAsyncRegisterTerm");
+    { const auto r = DNS::InvokeDnsAsyncRegisterTerm(); childVerify.VerifyCond(r.has_value() && (*r == 0U || *r == 120U), "DnsAsyncRegisterTerm"); }
     childVerify.VerifyValIn(DNS::InvokeDnsDhcpRegisterInit(), { 0ULL, 120ULL }, "InvokeDnsDhcpRegisterInit");
     childVerify.VerifyValIn(DNS::InvokeDnsDhcpRegisterTerm(), { 0ULL, 120ULL }, "InvokeDnsDhcpRegisterTerm");
-    childVerify.VerifyValIn(DNS::InvokeDnsDhcpSrvRegisterInitEx(nullptr, 0U, 0U), { 0ULL, 120ULL }, "InvokeDnsDhcpSrvRegisterInitEx");
+    { const auto r = DNS::InvokeDnsDhcpSrvRegisterInitEx(nullptr, 0U, 0U); childVerify.VerifyCond(r.has_value() && (*r == 0 || *r == 120), "DnsDhcpSrvRegisterInitEx"); }
     childVerify.VerifyValIn(DNS::InvokeDnsDhcpSrvRegisterTerm(), { 0ULL, 120ULL }, "InvokeDnsDhcpSrvRegisterTerm");
     childVerify.VerifyBoolTrue(DNS::InvokeDnsFlushResolverCacheEntry_A("cbnt-nonexistent.invalid"), "InvokeDnsFlushResolverCacheEntry_A");
     childVerify.VerifyBoolTrue(DNS::InvokeDnsFlushResolverCacheEntry_UTF8("cbnt-nonexistent.invalid"), "InvokeDnsFlushResolverCacheEntry_UTF8");
     childVerify.VerifyBoolTrue(DNS::InvokeDnsFlushResolverCacheEntry_W(L"cbnt-nonexistent.invalid"), "InvokeDnsFlushResolverCacheEntry_W");
     childVerify.VerifyBoolTrue(DNS::InvokeDnsFlushResolverCache(), "InvokeDnsFlushResolverCache");
-    childVerify.VerifyValIn(DNS::InvokeDnsNotifyProxyConfigChangePrivate(), { 0ULL, 120ULL }, "InvokeDnsNotifyProxyConfigChangePrivate");
+    { const auto r = DNS::InvokeDnsNotifyProxyConfigChangePrivate(); childVerify.VerifyCond(r.has_value() && (*r == 0 || *r == 120), "DnsNotifyProxyConfigChangePrivate"); }
     childVerify.VerifyValIn(DNS::InvokeDnsNotifyResolver(0, nullptr), { 0ULL, 120ULL }, "InvokeDnsNotifyResolver");
     childVerify.VerifyValIn(DNS::InvokeDnsNotifyResolverEx(0U, 0U, 0U, 0U), { 0ULL, 120ULL }, "InvokeDnsNotifyResolverEx");
     static_cast<void>(DNS::InvokeDnsUpdateCaptivePortalPresence(0U));
-    childVerify.VerifyValIn(DNS::InvokeDnsUpdateMachinePresence(), { 0ULL, 120ULL }, "InvokeDnsUpdateMachinePresence");
+    { const auto r = DNS::InvokeDnsUpdateMachinePresence(); childVerify.VerifyCond(r.has_value() && (*r == 0U || *r == 120U), "DnsUpdateMachinePresence"); }
     childVerify.VerifyWin32Err(DNS::InvokeDnsZtNotifyDnscache(0U, nullptr, 0U), "InvokeDnsZtNotifyDnscache");
     static_cast<void>(DNS::InvokeFlushDnsPolicyUnreachableStatus());
     static_cast<void>(DNS::InvokeSecurity_ContextListTimeout(0));
     childVerify.VerifyValIn(DNS::InvokeTrace_Reset(), { 0ULL, 120ULL }, "InvokeTrace_Reset");
-    childVerify.VerifyValIn(DNS::InvokeDns_CacheServiceInit(), { 0ULL, 120ULL }, "InvokeDns_CacheServiceInit");
+    { const auto r = DNS::InvokeDns_CacheServiceInit(); childVerify.VerifyCond(r.has_value() && (*r == 0U || *r == 120U), "Dns_CacheServiceInit"); }
 
     // Restricted-token configuration mutators (invalid/null args + Low-IL token -> zero host mutation)
     {
@@ -81,7 +81,7 @@ int ChildWave2DnsGlobalAndRestricted()
         }
         GUID bogusGuid{ 0x11223344U, 0x5566U, 0x7788U, { 0x99U, 0xAAU, 0xBBU, 0xCCU, 0xDDU, 0xEEU, 0xFFU, 0x01U } };
         if (DNS::InvokeDnsConnectionSetPolicyEntries(0U, nullptr).value_or(0U) == 0U) return 12;
-        if (DNS::InvokeDnsConnectionSetPolicyEntriesPrivate(0U, nullptr, 0U).value_or(0U) == 0U) return 13;
+        childVerify.VerifyWin32Err(DNS::InvokeDnsConnectionSetPolicyEntriesPrivate(0U, nullptr, 0U), "DnsConnectionSetPolicyEntriesPrivate[null]");
         if (DNS::InvokeDnsDeleteWellKnownServerProperty(0U, 0).value_or(0U) == 0U) return 14;
         if (DNS::InvokeDnsSetWellKnownServerProperty(0U, 0, 0U).value_or(0U) == 0U) return 15;
         if (DNS::InvokeDnsSetInterfaceSettings(bogusGuid, nullptr).value_or(0U) == 0U) return 16;
@@ -352,29 +352,29 @@ TEST(Func_Cap2_Wave2, DnsApiCompleteRemaining)
     EXPECT_EQ(*rNi == 0, netInfo != nullptr);
     if (netInfo != nullptr)
     {
-        CbNt::Testing::ExpectBoolFlag(DNS::InvokeNetInfo_IsTcpipConfigChange(std::bit_cast<std::uintptr_t>(netInfo)), "InvokeNetInfo_IsTcpipConfigChange");
+        { const auto rTc = DNS::InvokeNetInfo_IsTcpipConfigChange(std::bit_cast<std::uintptr_t>(netInfo)); ASSERT_TRUE(rTc.has_value()); EXPECT_LE(*rTc, 1U); }
         CbNt::Testing::ExpectVoidOk(DNS::InvokeNetInfo_ResetServerPriorities(static_cast<void**>(netInfo), 0), "InvokeNetInfo_ResetServerPriorities");
         std::array<std::uint8_t, 64> addrBuf{};
-        CbNt::Testing::ExpectValNe(DNS::InvokeNetInfo_GetAdapterByAddress(std::bit_cast<std::uintptr_t>(netInfo), addrBuf.data(), 0), 0xFFFFFFFFFFFFFFFFULL, "InvokeNetInfo_GetAdapterByAddress");
-        CbNt::Testing::ExpectValIn(DNS::InvokeNetInfo_UpdateDnsInterfaceConfigChange(std::bit_cast<std::uintptr_t>(netInfo)), { 0ULL, 87ULL, 120ULL }, "InvokeNetInfo_UpdateDnsInterfaceConfigChange");
+        { const auto ai = DNS::InvokeNetInfo_GetAdapterByAddress(std::bit_cast<std::uintptr_t>(netInfo), addrBuf.data(), 0); ASSERT_TRUE(ai.has_value()) << "InvokeNetInfo_GetAdapterByAddress"; EXPECT_GE(*ai, -1); EXPECT_LT(*ai, 4096); }
+        { const auto rUc = DNS::InvokeNetInfo_UpdateDnsInterfaceConfigChange(std::bit_cast<std::uintptr_t>(netInfo)); ASSERT_TRUE(rUc.has_value()); EXPECT_TRUE(*rUc == 0U || *rUc == 87U || *rUc == 120U); }
         std::int64_t npOut64 = 0LL;
         std::uint32_t npOut32 = 0U;
-        CbNt::Testing::ExpectValIn(DNS::InvokeNetInfo_UpdateNetworkProperties(0U, 0, 0, netInfo, 0U, &npOut64, &npOut32), { 0ULL, 120ULL, 87ULL }, "InvokeNetInfo_UpdateNetworkProperties");
-        CbNt::Testing::ExpectValIn(DNS::InvokeNetInfo_UpdateServerReachability(std::bit_cast<std::uintptr_t>(netInfo), 0U, nullptr), { 0ULL, 87ULL, 120ULL }, "InvokeNetInfo_UpdateServerReachability");
+        { const auto rNp = DNS::InvokeNetInfo_UpdateNetworkProperties(0U, 0, 0, netInfo, 0U, &npOut64, &npOut32); ASSERT_TRUE(rNp.has_value()); EXPECT_TRUE(*rNp == 0U || *rNp == 87U || *rNp == 120U); }
+        { const auto rSr = DNS::InvokeNetInfo_UpdateServerReachability(std::bit_cast<std::uintptr_t>(netInfo), 0U, nullptr); ASSERT_TRUE(rSr.has_value()); EXPECT_TRUE(*rSr == 0U || *rSr == 87U || *rSr == 120U); }
         CbNt::Testing::ExpectVoidOk(DNS::InvokeNetInfo_Clean(static_cast<void**>(netInfo), 0), "InvokeNetInfo_Clean");
         EXPECT_TRUE(DNS::InvokeNetInfo_Free(netInfo).has_value());
     }
     else
     {
-        CbNt::Testing::ExpectBoolFlag(DNS::InvokeNetInfo_IsTcpipConfigChange(0U), "InvokeNetInfo_IsTcpipConfigChange");
+        CbNt::Testing::ExpectBoolFalse(DNS::InvokeNetInfo_IsTcpipConfigChange(0U), "NetInfo_IsTcpipConfigChange[null]");
         CbNt::Testing::ExpectVoidOk(DNS::InvokeNetInfo_ResetServerPriorities(nullptr, 0), "InvokeNetInfo_ResetServerPriorities");
-        CbNt::Testing::ExpectValNe(DNS::InvokeNetInfo_GetAdapterByAddress(0U, nullptr, 0), 0xFFFFFFFFFFFFFFFFULL, "InvokeNetInfo_GetAdapterByAddress");
-        CbNt::Testing::ExpectValIn(DNS::InvokeNetInfo_UpdateDnsInterfaceConfigChange(0U), { 0ULL, 87ULL, 120ULL }, "InvokeNetInfo_UpdateDnsInterfaceConfigChange");
+        { const auto ai = DNS::InvokeNetInfo_GetAdapterByAddress(0U, nullptr, 0); ASSERT_TRUE(ai.has_value()) << "InvokeNetInfo_GetAdapterByAddress"; EXPECT_GE(*ai, -1); EXPECT_LT(*ai, 4096); }
+        { const auto rUc0 = DNS::InvokeNetInfo_UpdateDnsInterfaceConfigChange(0U); ASSERT_TRUE(rUc0.has_value()); EXPECT_TRUE(*rUc0 == 0U || *rUc0 == 87U || *rUc0 == 120U); }
         std::array<std::uint8_t, 256> dummyNi{};
         std::int64_t npOut64 = 0LL;
         std::uint32_t npOut32 = 0U;
-        CbNt::Testing::ExpectValIn(DNS::InvokeNetInfo_UpdateNetworkProperties(0U, 0, 0, dummyNi.data(), 0U, &npOut64, &npOut32), { 0ULL, 120ULL, 87ULL }, "InvokeNetInfo_UpdateNetworkProperties");
-        CbNt::Testing::ExpectValIn(DNS::InvokeNetInfo_UpdateServerReachability(0U, 0U, nullptr), { 0ULL, 87ULL, 120ULL }, "InvokeNetInfo_UpdateServerReachability");
+        { const auto rNp0 = DNS::InvokeNetInfo_UpdateNetworkProperties(0U, 0, 0, dummyNi.data(), 0U, &npOut64, &npOut32); ASSERT_TRUE(rNp0.has_value()); EXPECT_TRUE(*rNp0 == 0U || *rNp0 == 87U || *rNp0 == 120U); }
+        { const auto rSr0 = DNS::InvokeNetInfo_UpdateServerReachability(0U, 0U, nullptr); ASSERT_TRUE(rSr0.has_value()); EXPECT_TRUE(*rSr0 == 0U || *rSr0 == 87U || *rSr0 == 120U); }
         std::array<void*, 64> dummyNiPtrs{};
         CbNt::Testing::ExpectVoidOk(DNS::InvokeNetInfo_Clean(dummyNiPtrs.data(), 0), "InvokeNetInfo_Clean");
         EXPECT_TRUE(DNS::InvokeNetInfo_Free(nullptr).has_value());
@@ -414,7 +414,7 @@ TEST(Func_Cap2_Wave2, DnsApiCompleteRemaining)
     dummyQBlob[24] = 0ULL;
     dummyQBlob[32] = 0ULL;
     dummyQBlob[33] = 0ULL;
-    CbNt::Testing::ExpectValIn(DNS::InvokeReg_ReadGlobalsEx(0U, nullptr), { 0ULL, 120ULL }, "InvokeReg_ReadGlobalsEx");
+    { const auto rRg = DNS::InvokeReg_ReadGlobalsEx(0U, nullptr); ASSERT_TRUE(rRg.has_value()); EXPECT_TRUE(*rRg == 0 || *rRg == 120); }
     std::array<std::uint64_t, 8> updInfoBuf{};
     CbNt::Testing::ExpectWin32Err(DNS::InvokeReg_ReadUpdateInfo(L"CbntNonexistentIf", updInfoBuf.data()), "InvokeReg_ReadUpdateInfo");
     std::array<std::uint8_t, 64> dummySa{};

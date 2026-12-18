@@ -4,7 +4,7 @@
 /// @file ComBaseExports.h
 /// @brief Complete Build 10.0.26340.10032 C++23 export catalog & oracle-verified dynamic resolvers for combase.dll.
 /// @note Modern COM / WinRT activation & apartment runtime (below ole32.dll).
-///       Total exports: 608 | Typed wrappers: 607/607 (100.0%: 607 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 558 | Data: 1 | Untyped: 0 | Forwarded: 0 | Undocumented: 608 | Added in 26340: 2.
+///       Total exports: 608 | Typed wrappers: 607/607 (100.0%: 607 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 558 | Data: 1 | Untyped: 0 | Forwarded: 0 | Undocumented: 468 | Added in 26340: 2.
 
 #include "LayerCommon.h"
 
@@ -35,7 +35,7 @@ inline constexpr std::size_t kDataExportCount = 1U;
 inline constexpr std::size_t kRetiredForwarderCount = 0U;
 inline constexpr std::size_t kUntypedExportCount = 0U;
 inline constexpr std::size_t kForwardedCount = 0U;
-inline constexpr std::size_t kUndocumentedCount = 608U;
+inline constexpr std::size_t kUndocumentedCount = 468U;
 inline constexpr std::size_t kAddedIn26340Count = 2U;
 
 inline constexpr std::array<ExportDescriptor, 608U> kExports{{
@@ -190,9 +190,9 @@ inline constexpr std::array<ExportDescriptor, 608U> kExports{{
     ExportDescriptor{ "CLIPFORMAT_UserUnmarshal", 107U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "CLIPFORMAT_UserUnmarshal64", 108U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
     ExportDescriptor{ "CLSIDFromOle1Class", 109U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "CLSIDFromProgID", 113U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CLSIDFromProgIDEx", 114U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CLSIDFromString", 115U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CLSIDFromProgID", 113U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CLSIDFromProgIDEx", 114U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CLSIDFromString", 115U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CStdAsyncStubBuffer2_Connect", 116U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "CStdAsyncStubBuffer2_Disconnect", 117U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "CStdAsyncStubBuffer2_Release", 118U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
@@ -221,133 +221,133 @@ inline constexpr std::array<ExportDescriptor, 608U> kExports{{
     ExportDescriptor{ "CleanupTlsOleState", 251U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "ClearCleanupFlag", 252U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "CoAddComDependencyOnPackage", 253U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbIpiVerified, 4, false },
-    ExportDescriptor{ "CoAddRefServerProcess", 254U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "CoAllowUnmarshalerCLSID", 255U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CoCancelCall", 256U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CoCopyProxy", 257U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CoAddRefServerProcess", 254U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "CoAllowUnmarshalerCLSID", 255U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CoCancelCall", 256U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CoCopyProxy", 257U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CoCreateErrorInfo", 258U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbIpiVerified, 4, false },
-    ExportDescriptor{ "CoCreateFreeThreadedMarshaler", 259U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CoCreateGuid", 260U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CoCreateInstance", 261U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "CoCreateInstanceEx", 262U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CoCreateFreeThreadedMarshaler", 259U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CoCreateGuid", 260U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CoCreateInstance", 261U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "CoCreateInstanceEx", 262U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "CoCreateInstanceExFromPackage", 263U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "CoCreateInstanceFromApp", 264U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CoCreateInstanceFromApp", 264U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "CoCreateInstanceFromPackage", 265U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
     ExportDescriptor{ "CoCreateObjectInContext", 266U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "CoDeactivateObject", 267U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "CoDecodeProxy", 268U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::PdbIpiVerified, 16, false },
-    ExportDescriptor{ "CoDecrementMTAUsage", 269U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CoDisableCallCancellation", 270U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CoDisconnectContext", 271U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CoDisconnectObject", 272U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CoEnableCallCancellation", 273U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CoFileTimeNow", 274U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CoFreeUnusedLibraries", 275U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "CoFreeUnusedLibrariesEx", 276U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CoDecodeProxy", 268U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::PdbIpiVerified, 16, false },
+    ExportDescriptor{ "CoDecrementMTAUsage", 269U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CoDisableCallCancellation", 270U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CoDisconnectContext", 271U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CoDisconnectObject", 272U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CoEnableCallCancellation", 273U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CoFileTimeNow", 274U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CoFreeUnusedLibraries", 275U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "CoFreeUnusedLibrariesEx", 276U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CoGetActivationState", 277U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::PdbIpiVerified, 24, false },
     ExportDescriptor{ "CoGetApartmentID", 278U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "CoGetApartmentType", 279U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CoGetCallContext", 280U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CoGetApartmentType", 279U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CoGetCallContext", 280U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CoGetCallState", 281U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "CoGetCallerTID", 282U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CoGetCancelObject", 283U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CoGetClassObject", 284U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CoGetCallerTID", 282U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CoGetCancelObject", 283U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CoGetClassObject", 284U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "CoGetClassObjectFromPackage", 285U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
     ExportDescriptor{ "CoGetClassVersion", 286U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::PdbIpiVerified, 12, false },
-    ExportDescriptor{ "CoGetContextToken", 287U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CoGetCurrentLogicalThreadId", 288U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CoGetCurrentProcess", 289U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "CoGetDefaultContext", 290U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::PdbIpiVerified, 12, false },
+    ExportDescriptor{ "CoGetContextToken", 287U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CoGetCurrentLogicalThreadId", 288U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CoGetCurrentProcess", 289U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "CoGetDefaultContext", 290U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::PdbIpiVerified, 12, false },
     ExportDescriptor{ "CoGetErrorInfo", 291U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "CoGetInstanceFromFile", 292U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
-    ExportDescriptor{ "CoGetInstanceFromIStorage", 293U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "CoGetInterfaceAndReleaseStream", 294U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CoGetMalloc", 295U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CoGetMarshalSizeMax", 296U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CoGetInstanceFromFile", 292U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "CoGetInstanceFromIStorage", 293U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "CoGetInterfaceAndReleaseStream", 294U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CoGetMalloc", 295U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CoGetMarshalSizeMax", 296U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "CoGetModuleArchitecture", 297U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "CoGetModuleType", 298U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "CoGetObjectContext", 299U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CoGetPSClsid", 300U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CoGetObjectContext", 299U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CoGetPSClsid", 300U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CoGetProcessIdentifier", 301U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "CoGetStandardMarshal", 302U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CoGetStdMarshalEx", 303U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CoGetSystemSecurityPermissions", 304U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::PdbIpiVerified, 8, false },
-    ExportDescriptor{ "CoGetTreatAsClass", 305U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CoImpersonateClient", 306U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "CoIncrementMTAUsage", 307U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CoInitializeEx", 308U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CoInitializeSecurity", 309U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
+    ExportDescriptor{ "CoGetStandardMarshal", 302U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CoGetStdMarshalEx", 303U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CoGetSystemSecurityPermissions", 304U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::PdbIpiVerified, 8, false },
+    ExportDescriptor{ "CoGetTreatAsClass", 305U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CoImpersonateClient", 306U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "CoIncrementMTAUsage", 307U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CoInitializeEx", 308U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CoInitializeSecurity", 309U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
     ExportDescriptor{ "CoInitializeWOW", 310U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::ManualOracleVerified, 8, false },
-    ExportDescriptor{ "CoInvalidateRemoteMachineBindings", 311U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CoIsHandlerConnected", 312U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CoIsOle1Class", 313U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CoLockObjectExternal", 314U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CoMarshalHresult", 315U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CoMarshalInterThreadInterfaceInStream", 316U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CoMarshalInterface", 317U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CoInvalidateRemoteMachineBindings", 311U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CoIsHandlerConnected", 312U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CoIsOle1Class", 313U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CoLockObjectExternal", 314U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CoMarshalHresult", 315U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CoMarshalInterThreadInterfaceInStream", 316U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CoMarshalInterface", 317U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "CoPopServiceDomain", 318U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "CoPushServiceDomain", 319U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "CoQueryAuthenticationServices", 320U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "CoQueryClientBlanket", 321U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "CoQueryProxyBlanket", 322U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "CoQueryAuthenticationServices", 320U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
+    ExportDescriptor{ "CoQueryClientBlanket", 321U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "CoQueryProxyBlanket", 322U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
     ExportDescriptor{ "CoReactivateObject", 323U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "CoRegisterActivationFilter", 324U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CoRegisterClassObject", 325U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CoRegisterActivationFilter", 324U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CoRegisterClassObject", 325U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "CoRegisterConsoleHandles", 326U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "CoRegisterDeviceCatalog", 327U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CoRegisterInitializeSpy", 328U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CoRegisterMallocSpy", 329U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CoRegisterMessageFilter", 330U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CoRegisterPSClsid", 331U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CoRegisterDeviceCatalog", 327U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CoRegisterInitializeSpy", 328U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CoRegisterMallocSpy", 329U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CoRegisterMessageFilter", 330U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CoRegisterPSClsid", 331U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CoRegisterRacActivationToken", 332U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::PdbIpiVerified, 8, false },
-    ExportDescriptor{ "CoRegisterSurrogate", 333U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CoRegisterSurrogate", 333U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "CoRegisterSurrogateEx", 334U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "CoReleaseMarshalData", 335U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CoReleaseServerProcess", 336U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "CoResumeClassObjects", 337U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "CoReleaseMarshalData", 335U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CoReleaseServerProcess", 336U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "CoResumeClassObjects", 337U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
     ExportDescriptor{ "CoRetireServer", 338U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbIpiVerified, 4, false },
-    ExportDescriptor{ "CoRevertToSelf", 339U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "CoRevokeClassObject", 340U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CoRevertToSelf", 339U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "CoRevokeClassObject", 340U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "CoRevokeConsoleHandles", 341U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbIpiVerified, 8, false },
-    ExportDescriptor{ "CoRevokeDeviceCatalog", 342U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::ManualOracleVerified, 4, false },
-    ExportDescriptor{ "CoRevokeInitializeSpy", 343U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CoRevokeMallocSpy", 344U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "CoRevokeDeviceCatalog", 342U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::ManualOracleVerified, 4, false },
+    ExportDescriptor{ "CoRevokeInitializeSpy", 343U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CoRevokeMallocSpy", 344U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
     ExportDescriptor{ "CoRevokeRacActivationToken", 345U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbIpiVerified, 8, false },
-    ExportDescriptor{ "CoSetCancelObject", 346U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CoSetCancelObject", 346U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "CoSetErrorInfo", 347U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "CoSetOutgoingCallState", 348U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "CoSetProxyBlanket", 349U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
-    ExportDescriptor{ "CoSuspendClassObjects", 350U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "CoSwitchCallContext", 351U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CoTaskMemAlloc", 352U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "CoTaskMemFree", 353U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CoSetProxyBlanket", 349U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "CoSuspendClassObjects", 350U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "CoSwitchCallContext", 351U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CoTaskMemAlloc", 352U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
+    ExportDescriptor{ "CoTaskMemFree", 353U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "CoTaskMemRealloc", 354U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "CoTestCancel", 355U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "CoTreatAsClass", 356U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CoUninitialize", 357U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "CoTestCancel", 355U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "CoTreatAsClass", 356U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CoUninitialize", 357U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
     ExportDescriptor{ "CoUnloadingWOW", 358U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbIpiVerified, 4, false },
-    ExportDescriptor{ "CoUnmarshalHresult", 359U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CoUnmarshalInterface", 360U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CoUnmarshalHresult", 359U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CoUnmarshalInterface", 360U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "CoVrfCheckThreadState", 361U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::ManualOracleVerified, 4, false },
     ExportDescriptor{ "CoVrfGetThreadState", 362U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "CoVrfReleaseThreadState", 363U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "CoWaitForMultipleHandles", 364U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CoWaitForMultipleObjects", 365U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CreateErrorInfo", 366U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CreateStreamOnHGlobal", 367U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "DcomChannelSetHResult", 368U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CoWaitForMultipleHandles", 364U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CoWaitForMultipleObjects", 365U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CreateErrorInfo", 366U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CreateStreamOnHGlobal", 367U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "DcomChannelSetHResult", 368U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "DllDebugObjectRPCHook", 369U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "DllGetActivationFactory", 370U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "DllGetClassObject", 371U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "DllGetClassObject", 371U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "EnableHookObject", 372U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "FreePropVariantArray", 373U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "FreePropVariantArray", 373U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "FreePropVariantArrayWorker", 374U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "GetCatalogHelper", 375U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "GetErrorInfo", 376U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetErrorInfo", 376U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "GetFuncDescs", 377U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "GetHGlobalFromStream", 378U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetHGlobalFromStream", 378U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "GetHookInterface", 379U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::ManualOracleVerified, 4, false },
-    ExportDescriptor{ "GetRestrictedErrorInfo", 380U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
+    ExportDescriptor{ "GetRestrictedErrorInfo", 380U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "HACCEL_UserFree", 381U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "HACCEL_UserFree64", 382U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
     ExportDescriptor{ "HACCEL_UserMarshal", 383U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
@@ -445,7 +445,7 @@ inline constexpr std::array<ExportDescriptor, 608U> kExports{{
     ExportDescriptor{ "HWND_UserUnmarshal", 467U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "HWND_UserUnmarshal64", 468U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
     ExportDescriptor{ "HkOleRegisterObject", 469U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "IIDFromString", 470U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "IIDFromString", 470U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "InternalAppInvokeExceptionFilter", 471U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "InternalCAggIdRelease", 472U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "InternalCAggIdSetHandler", 473U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::PdbIpiVerified, 8, false },
@@ -506,7 +506,7 @@ inline constexpr std::array<ExportDescriptor, 608U> kExports{{
     ExportDescriptor{ "InternalStubInvoke", 528U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::PdbIpiVerified, 24, false },
     ExportDescriptor{ "InternalTlsAllocData", 529U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "InternalUnmarshalObjRef", 530U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::PdbIpiVerified, 12, false },
-    ExportDescriptor{ "IsErrorPropagationEnabled", 531U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::PdbIpiVerified, 0, false },
+    ExportDescriptor{ "IsErrorPropagationEnabled", 531U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "NdrCStdStubBuffer2_Release", 532U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "NdrCStdStubBuffer_Release", 533U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "NdrExtStubInitialize", 534U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
@@ -573,50 +573,50 @@ inline constexpr std::array<ExportDescriptor, 608U> kExports{{
     ExportDescriptor{ "ObjectStublessClient7", 6U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::CrossDllOracleVerified, 0, false },
     ExportDescriptor{ "ObjectStublessClient8", 7U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::CrossDllOracleVerified, 0, false },
     ExportDescriptor{ "ObjectStublessClient9", 8U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::CrossDllOracleVerified, 0, false },
-    ExportDescriptor{ "ProgIDFromCLSID", 538U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "PropVariantClear", 539U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "PropVariantCopy", 540U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "ProgIDFromCLSID", 538U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "PropVariantClear", 539U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "PropVariantCopy", 540U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "ReleaseFuncDescs", 541U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::DecompOracleVerified, 8, false },
-    ExportDescriptor{ "RoActivateInstance", 542U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "RoCaptureErrorContext", 543U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "RoClearError", 544U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::PdbIpiVerified, 0, false },
-    ExportDescriptor{ "RoFailFastWithErrorContext", 545U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
+    ExportDescriptor{ "RoActivateInstance", 542U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
+    ExportDescriptor{ "RoCaptureErrorContext", 543U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
+    ExportDescriptor{ "RoClearError", 544U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::PdbIpiVerified, 0, false },
+    ExportDescriptor{ "RoFailFastWithErrorContext", 545U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "RoFailFastWithErrorContextInternal", 83U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "RoFailFastWithErrorContextInternal2", 82U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "RoFreeParameterizedTypeExtra", 546U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "RoGetActivatableClassRegistration", 547U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "RoGetActivationFactory", 548U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "RoGetAgileReference", 549U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::PdbIpiVerified, 16, false },
-    ExportDescriptor{ "RoGetApartmentIdentifier", 550U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "RoGetErrorReportingFlags", 551U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "RoGetMatchingRestrictedErrorInfo", 552U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
+    ExportDescriptor{ "RoFreeParameterizedTypeExtra", 546U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
+    ExportDescriptor{ "RoGetActivatableClassRegistration", 547U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
+    ExportDescriptor{ "RoGetActivationFactory", 548U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
+    ExportDescriptor{ "RoGetAgileReference", 549U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::PdbIpiVerified, 16, false },
+    ExportDescriptor{ "RoGetApartmentIdentifier", 550U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
+    ExportDescriptor{ "RoGetErrorReportingFlags", 551U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
+    ExportDescriptor{ "RoGetMatchingRestrictedErrorInfo", 552U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "RoGetParameterizedTypeInstanceIID", 553U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
     ExportDescriptor{ "RoGetServerActivatableClasses", 554U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "RoInitialize", 555U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "RoInspectCapturedStackBackTrace", 556U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "RoInspectThreadErrorInfo", 557U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "RoOriginateError", 558U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "RoOriginateErrorW", 559U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::PdbIpiVerified, 12, false },
-    ExportDescriptor{ "RoOriginateLanguageException", 560U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "RoParameterizedTypeExtraGetTypeSignature", 561U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbIpiVerified, 4, false },
-    ExportDescriptor{ "RoRegisterActivationFactories", 562U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "RoRegisterForApartmentShutdown", 563U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::PdbIpiVerified, 12, false },
+    ExportDescriptor{ "RoInitialize", 555U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
+    ExportDescriptor{ "RoInspectCapturedStackBackTrace", 556U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "RoInspectThreadErrorInfo", 557U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "RoOriginateError", 558U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
+    ExportDescriptor{ "RoOriginateErrorW", 559U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::PdbIpiVerified, 12, false },
+    ExportDescriptor{ "RoOriginateLanguageException", 560U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
+    ExportDescriptor{ "RoParameterizedTypeExtraGetTypeSignature", 561U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::PdbIpiVerified, 4, false },
+    ExportDescriptor{ "RoRegisterActivationFactories", 562U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "RoRegisterForApartmentShutdown", 563U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::PdbIpiVerified, 12, false },
     ExportDescriptor{ "RoReportCapabilityCheckFailure", 564U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "RoReportFailedDelegate", 565U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "RoReportUnhandledError", 566U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "RoResolveRestrictedErrorInfoReference", 567U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "RoRevokeActivationFactories", 568U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "RoSetErrorReportingFlags", 569U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "RoTransformError", 570U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "RoTransformErrorW", 571U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "RoUninitialize", 572U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::PdbIpiVerified, 0, false },
-    ExportDescriptor{ "RoUnregisterForApartmentShutdown", 573U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
+    ExportDescriptor{ "RoReportFailedDelegate", 565U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
+    ExportDescriptor{ "RoReportUnhandledError", 566U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
+    ExportDescriptor{ "RoResolveRestrictedErrorInfoReference", 567U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
+    ExportDescriptor{ "RoRevokeActivationFactories", 568U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
+    ExportDescriptor{ "RoSetErrorReportingFlags", 569U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
+    ExportDescriptor{ "RoTransformError", 570U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
+    ExportDescriptor{ "RoTransformErrorW", 571U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "RoUninitialize", 572U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::PdbIpiVerified, 0, false },
+    ExportDescriptor{ "RoUnregisterForApartmentShutdown", 573U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "SetCleanupFlag", 574U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "SetErrorInfo", 575U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "SetRestrictedErrorInfo", 576U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbIpiVerified, 4, false },
-    ExportDescriptor{ "StringFromCLSID", 577U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "StringFromGUID2", 578U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "StringFromIID", 579U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetErrorInfo", 575U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetRestrictedErrorInfo", 576U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::PdbIpiVerified, 4, false },
+    ExportDescriptor{ "StringFromCLSID", 577U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "StringFromGUID2", 578U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "StringFromIID", 579U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "UpdateDCOMSettings", 580U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "UpdateProcessTracing", 84U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::PdbIpiVerified, 8, false },
     ExportDescriptor{ "WdtpInterfacePointer_UserFree", 581U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::ManualOracleVerified, 4, false },
@@ -627,22 +627,22 @@ inline constexpr std::array<ExportDescriptor, 608U> kExports{{
     ExportDescriptor{ "WdtpInterfacePointer_UserSize64", 586U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::PdbIpiVerified, -1, false },
     ExportDescriptor{ "WdtpInterfacePointer_UserUnmarshal", 587U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "WdtpInterfacePointer_UserUnmarshal64", 588U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::PdbIpiVerified, -1, false },
-    ExportDescriptor{ "WindowsCompareStringOrdinal", 589U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
+    ExportDescriptor{ "WindowsCompareStringOrdinal", 589U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "WindowsConcatString", 590U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "WindowsCreateString", 591U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "WindowsCreateStringReference", 592U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "WindowsDeleteString", 593U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "WindowsDeleteStringBuffer", 594U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
+    ExportDescriptor{ "WindowsDeleteString", 593U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
+    ExportDescriptor{ "WindowsDeleteStringBuffer", 594U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "WindowsDuplicateString", 595U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "WindowsGetStringLen", 596U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "WindowsGetStringRawBuffer", 597U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "WindowsInspectString", 598U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "WindowsInspectString2", 599U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::PdbIpiVerified, 28, false },
-    ExportDescriptor{ "WindowsIsStringEmpty", 600U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
+    ExportDescriptor{ "WindowsGetStringLen", 596U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
+    ExportDescriptor{ "WindowsGetStringRawBuffer", 597U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
+    ExportDescriptor{ "WindowsInspectString", 598U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "WindowsInspectString2", 599U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::PdbIpiVerified, 28, false },
+    ExportDescriptor{ "WindowsIsStringEmpty", 600U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "WindowsPreallocateStringBuffer", 601U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "WindowsPromoteStringBuffer", 602U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "WindowsReplaceString", 603U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "WindowsStringHasEmbeddedNull", 604U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
+    ExportDescriptor{ "WindowsStringHasEmbeddedNull", 604U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "WindowsSubstring", 605U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "WindowsSubstringWithSpecifiedLength", 606U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "WindowsTrimStringEnd", 607U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
@@ -3687,13 +3687,13 @@ using TFnCoCreateErrorInfo = std::int32_t(CBNT_WINAPI*)(void** iCreateErrorInfo)
     return (*fn)(iCreateErrorInfo);
 }
 /// @brief Dynamic wrapper for `CoCreateFreeThreadedMarshaler` (ord=259 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnCoCreateFreeThreadedMarshaler = std::int32_t(CBNT_WINAPI*)(void* punkOuter, void* ppunkMarshal);
+using TFnCoCreateFreeThreadedMarshaler = std::int32_t(CBNT_WINAPI*)(void* punkOuter, void** ppunkMarshal);
 [[nodiscard]] inline std::expected<TFnCoCreateFreeThreadedMarshaler, LoadError> ResolveCoCreateFreeThreadedMarshaler() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCoCreateFreeThreadedMarshaler>(s_cache, ModuleName, "CoCreateFreeThreadedMarshaler");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoCreateFreeThreadedMarshaler(void* punkOuter, void* ppunkMarshal) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoCreateFreeThreadedMarshaler(void* punkOuter, void** ppunkMarshal) noexcept
 {
     const auto fn = ResolveCoCreateFreeThreadedMarshaler();
     if (!fn)
@@ -3719,13 +3719,13 @@ using TFnCoCreateGuid = std::int32_t(CBNT_WINAPI*)(GUID* pguid);
     return (*fn)(pguid);
 }
 /// @brief Dynamic wrapper for `CoCreateInstance` (ord=261 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=20B).
-using TFnCoCreateInstance = std::int32_t(CBNT_WINAPI*)(const void* rclsid, void* pUnkOuter, std::uint32_t dwClsContext, const void* riid, void* ppv);
+using TFnCoCreateInstance = std::int32_t(CBNT_WINAPI*)(const void* rclsid, void* pUnkOuter, std::uint32_t dwClsContext, const void* riid, void** ppv);
 [[nodiscard]] inline std::expected<TFnCoCreateInstance, LoadError> ResolveCoCreateInstance() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCoCreateInstance>(s_cache, ModuleName, "CoCreateInstance");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoCreateInstance(const void* rclsid, void* pUnkOuter, std::uint32_t dwClsContext, const void* riid, void* ppv) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoCreateInstance(const void* rclsid, void* pUnkOuter, std::uint32_t dwClsContext, const void* riid, void** ppv) noexcept
 {
     const auto fn = ResolveCoCreateInstance();
     if (!fn)
@@ -4121,20 +4121,20 @@ using TFnCoGetClassObjectFromPackage = std::int32_t(CBNT_WINAPI*)(void* rclsid, 
     return (*fn)(rclsid, packageFamilyName, contextValue, riid, ppvClassObj);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (combase.pdb). (ord=286 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=12B)
-using TFnCoGetClassVersion = std::int32_t(CBNT_WINAPI*)(void* objectContext, std::uint32_t* outValue, std::uint32_t* outValue2);
+using TFnCoGetClassVersion = std::int32_t(CBNT_WINAPI*)(void* objectContext, std::uint32_t* outValue, std::uint32_t* outValueSize);
 [[nodiscard]] inline std::expected<TFnCoGetClassVersion, LoadError> ResolveCoGetClassVersion() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCoGetClassVersion>(s_cache, ModuleName, "CoGetClassVersion");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoGetClassVersion(void* objectContext, std::uint32_t* outValue, std::uint32_t* outValue2) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoGetClassVersion(void* objectContext, std::uint32_t* outValue, std::uint32_t* outValueSize) noexcept
 {
     const auto fn = ResolveCoGetClassVersion();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(objectContext, outValue, outValue2);
+    return (*fn)(objectContext, outValue, outValueSize);
 }
 /// @brief Dynamic wrapper for `CoGetContextToken` (ord=287 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnCoGetContextToken = std::int32_t(CBNT_WINAPI*)(std::uintptr_t* pToken);
@@ -4265,13 +4265,13 @@ using TFnCoGetInterfaceAndReleaseStream = std::int32_t(CBNT_WINAPI*)(void* pStm,
     return (*fn)(pStm, iid, ppv);
 }
 /// @brief Dynamic wrapper for `CoGetMalloc` (ord=295 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnCoGetMalloc = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwMemContext, void* ppMalloc);
+using TFnCoGetMalloc = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwMemContext, void** ppMalloc);
 [[nodiscard]] inline std::expected<TFnCoGetMalloc, LoadError> ResolveCoGetMalloc() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCoGetMalloc>(s_cache, ModuleName, "CoGetMalloc");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoGetMalloc(std::uint32_t dwMemContext, void* ppMalloc) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoGetMalloc(std::uint32_t dwMemContext, void** ppMalloc) noexcept
 {
     const auto fn = ResolveCoGetMalloc();
     if (!fn)
@@ -4377,13 +4377,13 @@ using TFnCoGetProcessIdentifier = std::int32_t(CBNT_WINAPI*)(void* objectContext
     return (*fn)(objectContext);
 }
 /// @brief Dynamic wrapper for `CoGetStandardMarshal` (ord=302 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnCoGetStandardMarshal = std::int32_t(CBNT_WINAPI*)(const GUID* riid, void* pUnk, std::uint32_t dwDestContext, void* pvDestContext, std::uint32_t mshlflags, void* ppMarshal);
+using TFnCoGetStandardMarshal = std::int32_t(CBNT_WINAPI*)(const GUID* riid, void* pUnk, std::uint32_t dwDestContext, void* pvDestContext, std::uint32_t mshlflags, void** ppMarshal);
 [[nodiscard]] inline std::expected<TFnCoGetStandardMarshal, LoadError> ResolveCoGetStandardMarshal() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCoGetStandardMarshal>(s_cache, ModuleName, "CoGetStandardMarshal");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoGetStandardMarshal(const GUID* riid, void* pUnk, std::uint32_t dwDestContext, void* pvDestContext, std::uint32_t mshlflags, void* ppMarshal) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoGetStandardMarshal(const GUID* riid, void* pUnk, std::uint32_t dwDestContext, void* pvDestContext, std::uint32_t mshlflags, void** ppMarshal) noexcept
 {
     const auto fn = ResolveCoGetStandardMarshal();
     if (!fn)
@@ -4393,13 +4393,13 @@ using TFnCoGetStandardMarshal = std::int32_t(CBNT_WINAPI*)(const GUID* riid, voi
     return (*fn)(riid, pUnk, dwDestContext, pvDestContext, mshlflags, ppMarshal);
 }
 /// @brief Dynamic wrapper for `CoGetStdMarshalEx` (ord=303 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCoGetStdMarshalEx = std::int32_t(CBNT_WINAPI*)(void* pUnkOuter, std::uint32_t smexflags, void* ppUnkInner);
+using TFnCoGetStdMarshalEx = std::int32_t(CBNT_WINAPI*)(void* pUnkOuter, std::uint32_t smexflags, void** ppUnkInner);
 [[nodiscard]] inline std::expected<TFnCoGetStdMarshalEx, LoadError> ResolveCoGetStdMarshalEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCoGetStdMarshalEx>(s_cache, ModuleName, "CoGetStdMarshalEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoGetStdMarshalEx(void* pUnkOuter, std::uint32_t smexflags, void* ppUnkInner) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoGetStdMarshalEx(void* pUnkOuter, std::uint32_t smexflags, void** ppUnkInner) noexcept
 {
     const auto fn = ResolveCoGetStdMarshalEx();
     if (!fn)
@@ -4457,13 +4457,13 @@ using TFnCoImpersonateClient = std::int32_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `CoIncrementMTAUsage` (ord=307 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnCoIncrementMTAUsage = std::int32_t(CBNT_WINAPI*)(void* pCookie);
+using TFnCoIncrementMTAUsage = std::int32_t(CBNT_WINAPI*)(void** pCookie);
 [[nodiscard]] inline std::expected<TFnCoIncrementMTAUsage, LoadError> ResolveCoIncrementMTAUsage() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCoIncrementMTAUsage>(s_cache, ModuleName, "CoIncrementMTAUsage");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoIncrementMTAUsage(void* pCookie) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoIncrementMTAUsage(void** pCookie) noexcept
 {
     const auto fn = ResolveCoIncrementMTAUsage();
     if (!fn)
@@ -4601,13 +4601,13 @@ using TFnCoMarshalHresult = std::int32_t(CBNT_WINAPI*)(void* pstm, std::int32_t 
     return (*fn)(pstm, hresult);
 }
 /// @brief Dynamic wrapper for `CoMarshalInterThreadInterfaceInStream` (ord=316 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCoMarshalInterThreadInterfaceInStream = std::int32_t(CBNT_WINAPI*)(const GUID* riid, void* pUnk, void* ppStm);
+using TFnCoMarshalInterThreadInterfaceInStream = std::int32_t(CBNT_WINAPI*)(const GUID* riid, void* pUnk, void** ppStm);
 [[nodiscard]] inline std::expected<TFnCoMarshalInterThreadInterfaceInStream, LoadError> ResolveCoMarshalInterThreadInterfaceInStream() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCoMarshalInterThreadInterfaceInStream>(s_cache, ModuleName, "CoMarshalInterThreadInterfaceInStream");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoMarshalInterThreadInterfaceInStream(const GUID* riid, void* pUnk, void* ppStm) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoMarshalInterThreadInterfaceInStream(const GUID* riid, void* pUnk, void** ppStm) noexcept
 {
     const auto fn = ResolveCoMarshalInterThreadInterfaceInStream();
     if (!fn)
@@ -4681,13 +4681,13 @@ using TFnCoQueryAuthenticationServices = std::int32_t(CBNT_WINAPI*)(std::uint32_
     return (*fn)(pcAuthSvc, asAuthSvc);
 }
 /// @brief Dynamic wrapper for `CoQueryClientBlanket` (ord=321 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnCoQueryClientBlanket = std::int32_t(CBNT_WINAPI*)(std::uint32_t* pAuthnSvc, std::uint32_t* pAuthzSvc, wchar_t** pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pPrivs, std::uint32_t* pCapabilities);
+using TFnCoQueryClientBlanket = std::int32_t(CBNT_WINAPI*)(std::uint32_t* pAuthnSvc, std::uint32_t* pAuthzSvc, wchar_t** pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void** pPrivs, std::uint32_t* pCapabilities);
 [[nodiscard]] inline std::expected<TFnCoQueryClientBlanket, LoadError> ResolveCoQueryClientBlanket() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCoQueryClientBlanket>(s_cache, ModuleName, "CoQueryClientBlanket");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoQueryClientBlanket(std::uint32_t* pAuthnSvc, std::uint32_t* pAuthzSvc, wchar_t** pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pPrivs, std::uint32_t* pCapabilities) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoQueryClientBlanket(std::uint32_t* pAuthnSvc, std::uint32_t* pAuthzSvc, wchar_t** pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void** pPrivs, std::uint32_t* pCapabilities) noexcept
 {
     const auto fn = ResolveCoQueryClientBlanket();
     if (!fn)
@@ -4697,13 +4697,13 @@ using TFnCoQueryClientBlanket = std::int32_t(CBNT_WINAPI*)(std::uint32_t* pAuthn
     return (*fn)(pAuthnSvc, pAuthzSvc, pServerPrincName, pAuthnLevel, pImpLevel, pPrivs, pCapabilities);
 }
 /// @brief Dynamic wrapper for `CoQueryProxyBlanket` (ord=322 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnCoQueryProxyBlanket = std::int32_t(CBNT_WINAPI*)(void* pProxy, std::uint32_t* pwAuthnSvc, std::uint32_t* pAuthzSvc, wchar_t** pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pAuthInfo, std::uint32_t* pCapabilites);
+using TFnCoQueryProxyBlanket = std::int32_t(CBNT_WINAPI*)(void* pProxy, std::uint32_t* pwAuthnSvc, std::uint32_t* pAuthzSvc, wchar_t** pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void** pAuthInfo, std::uint32_t* pCapabilites);
 [[nodiscard]] inline std::expected<TFnCoQueryProxyBlanket, LoadError> ResolveCoQueryProxyBlanket() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCoQueryProxyBlanket>(s_cache, ModuleName, "CoQueryProxyBlanket");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoQueryProxyBlanket(void* pProxy, std::uint32_t* pwAuthnSvc, std::uint32_t* pAuthzSvc, wchar_t** pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pAuthInfo, std::uint32_t* pCapabilites) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoQueryProxyBlanket(void* pProxy, std::uint32_t* pwAuthnSvc, std::uint32_t* pAuthzSvc, wchar_t** pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void** pAuthInfo, std::uint32_t* pCapabilites) noexcept
 {
     const auto fn = ResolveCoQueryProxyBlanket();
     if (!fn)
@@ -4777,13 +4777,13 @@ using TFnCoRegisterConsoleHandles = std::int32_t(CBNT_WINAPI*)(HANDLE stdInputHa
     return (*fn)(stdInputHandle, stdOutputHandle, stdErrorHandle, consoleHandlesId);
 }
 /// @brief Dynamic wrapper for `CoRegisterDeviceCatalog` (ord=327 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnCoRegisterDeviceCatalog = std::int32_t(CBNT_WINAPI*)(const wchar_t* deviceInstanceId, void* cookie);
+using TFnCoRegisterDeviceCatalog = std::int32_t(CBNT_WINAPI*)(const wchar_t* deviceInstanceId, void** cookie);
 [[nodiscard]] inline std::expected<TFnCoRegisterDeviceCatalog, LoadError> ResolveCoRegisterDeviceCatalog() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCoRegisterDeviceCatalog>(s_cache, ModuleName, "CoRegisterDeviceCatalog");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoRegisterDeviceCatalog(const wchar_t* deviceInstanceId, void* cookie) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoRegisterDeviceCatalog(const wchar_t* deviceInstanceId, void** cookie) noexcept
 {
     const auto fn = ResolveCoRegisterDeviceCatalog();
     if (!fn)
@@ -4825,13 +4825,13 @@ using TFnCoRegisterMallocSpy = std::int32_t(CBNT_WINAPI*)(void* pMallocSpy);
     return (*fn)(pMallocSpy);
 }
 /// @brief Dynamic wrapper for `CoRegisterMessageFilter` (ord=330 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnCoRegisterMessageFilter = std::int32_t(CBNT_WINAPI*)(void* messageFilter, void* messageFilter2);
+using TFnCoRegisterMessageFilter = std::int32_t(CBNT_WINAPI*)(void* messageFilter, void** messageFilter2);
 [[nodiscard]] inline std::expected<TFnCoRegisterMessageFilter, LoadError> ResolveCoRegisterMessageFilter() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCoRegisterMessageFilter>(s_cache, ModuleName, "CoRegisterMessageFilter");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoRegisterMessageFilter(void* messageFilter, void* messageFilter2) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoRegisterMessageFilter(void* messageFilter, void** messageFilter2) noexcept
 {
     const auto fn = ResolveCoRegisterMessageFilter();
     if (!fn)
@@ -5420,13 +5420,13 @@ using TFnCreateErrorInfo = std::int32_t(CBNT_WINAPI*)(void** pperrinfo);
     return (*fn)(pperrinfo);
 }
 /// @brief Dynamic wrapper for `CreateStreamOnHGlobal` (ord=367 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCreateStreamOnHGlobal = std::int32_t(CBNT_WINAPI*)(HGLOBAL hGlobal, std::int32_t fDeleteOnRelease, void* ppstm);
+using TFnCreateStreamOnHGlobal = std::int32_t(CBNT_WINAPI*)(HGLOBAL hGlobal, std::int32_t fDeleteOnRelease, void** ppstm);
 [[nodiscard]] inline std::expected<TFnCreateStreamOnHGlobal, LoadError> ResolveCreateStreamOnHGlobal() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateStreamOnHGlobal>(s_cache, ModuleName, "CreateStreamOnHGlobal");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateStreamOnHGlobal(HGLOBAL hGlobal, std::int32_t fDeleteOnRelease, void* ppstm) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateStreamOnHGlobal(HGLOBAL hGlobal, std::int32_t fDeleteOnRelease, void** ppstm) noexcept
 {
     const auto fn = ResolveCreateStreamOnHGlobal();
     if (!fn)
@@ -8070,20 +8070,20 @@ using TFnInternalReleaseMarshalObjRef = std::int32_t(CBNT_WINAPI*)(void* targetO
     return (*fn)(targetObject);
 }
 /// @brief Dynamic wrapper for `InternalRevokeWindowPropInterface` (ord=523 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=20B).
-using TFnInternalRevokeWindowPropInterface = std::int32_t(CBNT_WINAPI*)(void* hWnd, std::uintptr_t dwCookie, void* iid, std::uint32_t* outValue, std::uint32_t* outValue2);
+using TFnInternalRevokeWindowPropInterface = std::int32_t(CBNT_WINAPI*)(void* hWnd, std::uintptr_t dwCookie, void* iid, std::uint32_t* outValue, std::uint32_t* outValueSize);
 [[nodiscard]] inline std::expected<TFnInternalRevokeWindowPropInterface, LoadError> ResolveInternalRevokeWindowPropInterface() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnInternalRevokeWindowPropInterface>(s_cache, ModuleName, "InternalRevokeWindowPropInterface");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInternalRevokeWindowPropInterface(void* hWnd, std::uintptr_t dwCookie, void* iid, std::uint32_t* outValue, std::uint32_t* outValue2) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInternalRevokeWindowPropInterface(void* hWnd, std::uintptr_t dwCookie, void* iid, std::uint32_t* outValue, std::uint32_t* outValueSize) noexcept
 {
     const auto fn = ResolveInternalRevokeWindowPropInterface();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, dwCookie, iid, outValue, outValue2);
+    return (*fn)(hWnd, dwCookie, iid, outValue, outValueSize);
 }
 /// @brief Dynamic wrapper for `InternalSTAInvoke` (ord=524 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=28B).
 using TFnInternalSTAInvoke = std::int32_t(CBNT_WINAPI*)(void* pMsg, std::uint32_t callCatIn, void* pStub, void* pChnl, void* pv, void* pIPIDEntry, std::uint32_t* pdwFault);
@@ -9331,13 +9331,13 @@ using TFnObjectStublessClient9 = void(CBNT_WINAPI*)();
     return {};
 }
 /// @brief Dynamic wrapper for `ProgIDFromCLSID` (ord=538 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnProgIDFromCLSID = std::int32_t(CBNT_WINAPI*)(const GUID* clsid, void* progID);
+using TFnProgIDFromCLSID = std::int32_t(CBNT_WINAPI*)(const GUID* clsid, wchar_t** progID);
 [[nodiscard]] inline std::expected<TFnProgIDFromCLSID, LoadError> ResolveProgIDFromCLSID() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnProgIDFromCLSID>(s_cache, ModuleName, "ProgIDFromCLSID");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeProgIDFromCLSID(const GUID* clsid, void* progID) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeProgIDFromCLSID(const GUID* clsid, wchar_t** progID) noexcept
 {
     const auto fn = ResolveProgIDFromCLSID();
     if (!fn)
@@ -9528,13 +9528,13 @@ using TFnRoGetActivatableClassRegistration = std::int32_t(CBNT_WINAPI*)(void* ac
     return (*fn)(activatableClassId, activatableClassRegistration);
 }
 /// @brief Dynamic wrapper for `RoGetActivationFactory` (ord=548 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
-using TFnRoGetActivationFactory = std::int32_t(CBNT_WINAPI*)(void* activatableClassId, void* iid, void* factory);
+using TFnRoGetActivationFactory = std::int32_t(CBNT_WINAPI*)(void* activatableClassId, const GUID* iid, void** factory);
 [[nodiscard]] inline std::expected<TFnRoGetActivationFactory, LoadError> ResolveRoGetActivationFactory() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRoGetActivationFactory>(s_cache, ModuleName, "RoGetActivationFactory");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRoGetActivationFactory(void* activatableClassId, void* iid, void* factory) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRoGetActivationFactory(void* activatableClassId, const GUID* iid, void** factory) noexcept
 {
     const auto fn = ResolveRoGetActivationFactory();
     if (!fn)
@@ -9656,13 +9656,13 @@ using TFnRoInitialize = std::int32_t(CBNT_WINAPI*)(std::int32_t initType);
     return (*fn)(initType);
 }
 /// @brief Dynamic wrapper for `RoInspectCapturedStackBackTrace` (ord=556 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=24B).
-using TFnRoInspectCapturedStackBackTrace = std::int32_t(CBNT_WINAPI*)(std::uintptr_t targetErrorInfoAddress, std::uint16_t machine, void* readMemoryCallback, void* context, std::uint32_t* frameCount, std::uint8_t* targetBackTraceAddress);
+using TFnRoInspectCapturedStackBackTrace = std::int32_t(CBNT_WINAPI*)(std::uintptr_t targetErrorInfoAddress, std::uint16_t machine, void* readMemoryCallback, void* context, std::uint32_t* frameCount, std::uintptr_t* targetBackTraceAddress);
 [[nodiscard]] inline std::expected<TFnRoInspectCapturedStackBackTrace, LoadError> ResolveRoInspectCapturedStackBackTrace() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRoInspectCapturedStackBackTrace>(s_cache, ModuleName, "RoInspectCapturedStackBackTrace");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRoInspectCapturedStackBackTrace(std::uintptr_t targetErrorInfoAddress, std::uint16_t machine, void* readMemoryCallback, void* context, std::uint32_t* frameCount, std::uint8_t* targetBackTraceAddress) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRoInspectCapturedStackBackTrace(std::uintptr_t targetErrorInfoAddress, std::uint16_t machine, void* readMemoryCallback, void* context, std::uint32_t* frameCount, std::uintptr_t* targetBackTraceAddress) noexcept
 {
     const auto fn = ResolveRoInspectCapturedStackBackTrace();
     if (!fn)
@@ -9672,13 +9672,13 @@ using TFnRoInspectCapturedStackBackTrace = std::int32_t(CBNT_WINAPI*)(std::uintp
     return (*fn)(targetErrorInfoAddress, machine, readMemoryCallback, context, frameCount, targetBackTraceAddress);
 }
 /// @brief Dynamic wrapper for `RoInspectThreadErrorInfo` (ord=557 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=20B).
-using TFnRoInspectThreadErrorInfo = std::int32_t(CBNT_WINAPI*)(std::uintptr_t targetTebAddress, std::int16_t machine, void* readMemoryCallback, std::uintptr_t context, std::uint64_t* targetErrorInfoAddress);
+using TFnRoInspectThreadErrorInfo = std::int32_t(CBNT_WINAPI*)(std::uintptr_t targetTebAddress, std::uint16_t machine, void* readMemoryCallback, void* context, std::uintptr_t* targetErrorInfoAddress);
 [[nodiscard]] inline std::expected<TFnRoInspectThreadErrorInfo, LoadError> ResolveRoInspectThreadErrorInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRoInspectThreadErrorInfo>(s_cache, ModuleName, "RoInspectThreadErrorInfo");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRoInspectThreadErrorInfo(std::uintptr_t targetTebAddress, std::int16_t machine, void* readMemoryCallback, std::uintptr_t context, std::uint64_t* targetErrorInfoAddress) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRoInspectThreadErrorInfo(std::uintptr_t targetTebAddress, std::uint16_t machine, void* readMemoryCallback, void* context, std::uintptr_t* targetErrorInfoAddress) noexcept
 {
     const auto fn = ResolveRoInspectThreadErrorInfo();
     if (!fn)
@@ -9688,20 +9688,20 @@ using TFnRoInspectThreadErrorInfo = std::int32_t(CBNT_WINAPI*)(std::uintptr_t ta
     return (*fn)(targetTebAddress, machine, readMemoryCallback, context, targetErrorInfoAddress);
 }
 /// @brief Dynamic wrapper for `RoOriginateError` (ord=558 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B).
-using TFnRoOriginateError = std::uintptr_t(CBNT_WINAPI*)(std::int32_t error, void* string);
+using TFnRoOriginateError = std::int32_t(CBNT_WINAPI*)(std::int32_t error, void* message);
 [[nodiscard]] inline std::expected<TFnRoOriginateError, LoadError> ResolveRoOriginateError() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRoOriginateError>(s_cache, ModuleName, "RoOriginateError");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeRoOriginateError(std::int32_t error, void* string) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRoOriginateError(std::int32_t error, void* message) noexcept
 {
     const auto fn = ResolveRoOriginateError();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(error, string);
+    return (*fn)(error, message);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (combase.pdb). (ord=559 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=12B)
 using TFnRoOriginateErrorW = std::int32_t(CBNT_WINAPI*)(std::int32_t error, std::uint32_t cchMax, const wchar_t* str);
@@ -9720,20 +9720,20 @@ using TFnRoOriginateErrorW = std::int32_t(CBNT_WINAPI*)(std::int32_t error, std:
     return (*fn)(error, cchMax, str);
 }
 /// @brief Dynamic wrapper for `RoOriginateLanguageException` (ord=560 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
-using TFnRoOriginateLanguageException = std::uintptr_t(CBNT_WINAPI*)(std::uint32_t error, void** string, void* error_0);
+using TFnRoOriginateLanguageException = std::int32_t(CBNT_WINAPI*)(std::int32_t error, void* message, void* languageException);
 [[nodiscard]] inline std::expected<TFnRoOriginateLanguageException, LoadError> ResolveRoOriginateLanguageException() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRoOriginateLanguageException>(s_cache, ModuleName, "RoOriginateLanguageException");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeRoOriginateLanguageException(std::uint32_t error, void** string, void* error_0) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRoOriginateLanguageException(std::int32_t error, void* message, void* languageException) noexcept
 {
     const auto fn = ResolveRoOriginateLanguageException();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(error, string, error_0);
+    return (*fn)(error, message, languageException);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (combase.pdb). (ord=561 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=4B)
 using TFnRoParameterizedTypeExtraGetTypeSignature = const char*(CBNT_WINAPI*)(void* rOPARAMIIDHANDLE);
@@ -9752,13 +9752,13 @@ using TFnRoParameterizedTypeExtraGetTypeSignature = const char*(CBNT_WINAPI*)(vo
     return (*fn)(rOPARAMIIDHANDLE);
 }
 /// @brief Dynamic wrapper for `RoRegisterActivationFactories` (ord=562 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B).
-using TFnRoRegisterActivationFactories = std::int32_t(CBNT_WINAPI*)(std::uintptr_t activatableClassIds, void* activationFactoryCallbacks, std::uint32_t count, void** cookie);
+using TFnRoRegisterActivationFactories = std::int32_t(CBNT_WINAPI*)(void** activatableClassIds, void** activationFactoryCallbacks, std::uint32_t count, void** cookie);
 [[nodiscard]] inline std::expected<TFnRoRegisterActivationFactories, LoadError> ResolveRoRegisterActivationFactories() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRoRegisterActivationFactories>(s_cache, ModuleName, "RoRegisterActivationFactories");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRoRegisterActivationFactories(std::uintptr_t activatableClassIds, void* activationFactoryCallbacks, std::uint32_t count, void** cookie) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRoRegisterActivationFactories(void** activatableClassIds, void** activationFactoryCallbacks, std::uint32_t count, void** cookie) noexcept
 {
     const auto fn = ResolveRoRegisterActivationFactories();
     if (!fn)
@@ -9848,29 +9848,30 @@ using TFnRoResolveRestrictedErrorInfoReference = std::int32_t(CBNT_WINAPI*)(cons
     return (*fn)(reference, ppRestrictedErrorInfo);
 }
 /// @brief Dynamic wrapper for `RoRevokeActivationFactories` (ord=568 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
-using TFnRoRevokeActivationFactories = std::int32_t(CBNT_WINAPI*)(void* cookie);
+using TFnRoRevokeActivationFactories = void(CBNT_WINAPI*)(void* cookie);
 [[nodiscard]] inline std::expected<TFnRoRevokeActivationFactories, LoadError> ResolveRoRevokeActivationFactories() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRoRevokeActivationFactories>(s_cache, ModuleName, "RoRevokeActivationFactories");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRoRevokeActivationFactories(void* cookie) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeRoRevokeActivationFactories(void* cookie) noexcept
 {
     const auto fn = ResolveRoRevokeActivationFactories();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(cookie);
+    (*fn)(cookie);
+    return {};
 }
 /// @brief Dynamic wrapper for `RoSetErrorReportingFlags` (ord=569 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
-using TFnRoSetErrorReportingFlags = std::uintptr_t(CBNT_WINAPI*)(std::uint32_t flags);
+using TFnRoSetErrorReportingFlags = std::int32_t(CBNT_WINAPI*)(std::uint32_t flags);
 [[nodiscard]] inline std::expected<TFnRoSetErrorReportingFlags, LoadError> ResolveRoSetErrorReportingFlags() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRoSetErrorReportingFlags>(s_cache, ModuleName, "RoSetErrorReportingFlags");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeRoSetErrorReportingFlags(std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRoSetErrorReportingFlags(std::uint32_t flags) noexcept
 {
     const auto fn = ResolveRoSetErrorReportingFlags();
     if (!fn)
@@ -9880,29 +9881,29 @@ using TFnRoSetErrorReportingFlags = std::uintptr_t(CBNT_WINAPI*)(std::uint32_t f
     return (*fn)(flags);
 }
 /// @brief Dynamic wrapper for `RoTransformError` (ord=570 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
-using TFnRoTransformError = std::uintptr_t(CBNT_WINAPI*)(std::int32_t oldError, std::uint32_t newError, void* string);
+using TFnRoTransformError = std::int32_t(CBNT_WINAPI*)(std::int32_t oldError, std::int32_t newError, void* message);
 [[nodiscard]] inline std::expected<TFnRoTransformError, LoadError> ResolveRoTransformError() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRoTransformError>(s_cache, ModuleName, "RoTransformError");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeRoTransformError(std::int32_t oldError, std::uint32_t newError, void* string) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRoTransformError(std::int32_t oldError, std::int32_t newError, void* message) noexcept
 {
     const auto fn = ResolveRoTransformError();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(oldError, newError, string);
+    return (*fn)(oldError, newError, message);
 }
 /// @brief Dynamic wrapper for `RoTransformErrorW` (ord=571 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B).
-using TFnRoTransformErrorW = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t oldError, std::uintptr_t newError, const void* cchMax, const wchar_t* message);
+using TFnRoTransformErrorW = std::int32_t(CBNT_WINAPI*)(std::int32_t oldError, std::int32_t newError, std::uint32_t cchMax, const wchar_t* message);
 [[nodiscard]] inline std::expected<TFnRoTransformErrorW, LoadError> ResolveRoTransformErrorW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRoTransformErrorW>(s_cache, ModuleName, "RoTransformErrorW");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeRoTransformErrorW(std::uintptr_t oldError, std::uintptr_t newError, const void* cchMax, const wchar_t* message) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRoTransformErrorW(std::int32_t oldError, std::int32_t newError, std::uint32_t cchMax, const wchar_t* message) noexcept
 {
     const auto fn = ResolveRoTransformErrorW();
     if (!fn)
@@ -9994,13 +9995,13 @@ using TFnSetRestrictedErrorInfo = std::int32_t(CBNT_WINAPI*)(void* iRestrictedEr
     return (*fn)(iRestrictedErrorInfo);
 }
 /// @brief Dynamic wrapper for `StringFromCLSID` (ord=577 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnStringFromCLSID = std::int32_t(CBNT_WINAPI*)(const GUID* rclsid, void* outStr);
+using TFnStringFromCLSID = std::int32_t(CBNT_WINAPI*)(const GUID* rclsid, wchar_t** outStr);
 [[nodiscard]] inline std::expected<TFnStringFromCLSID, LoadError> ResolveStringFromCLSID() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnStringFromCLSID>(s_cache, ModuleName, "StringFromCLSID");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeStringFromCLSID(const GUID* rclsid, void* outStr) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeStringFromCLSID(const GUID* rclsid, wchar_t** outStr) noexcept
 {
     const auto fn = ResolveStringFromCLSID();
     if (!fn)

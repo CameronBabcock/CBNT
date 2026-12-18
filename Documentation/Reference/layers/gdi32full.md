@@ -42,7 +42,7 @@ By-ordinal export `DwmHLsurfSetPresentFlags` (ordinal #1001) in `gdi32full.dll` 
 - **Direct Callees:** `win32u!NtGdiHLSurfSetInformation`
 - **Syscall Reach:** `NtGdiHLSurfSetInformation`
 - **Callers (1 across corpus):** `gdi32!DwmHLsurfSetPresentFlags`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_1001(std::uintptr_t param, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_1001(std::uintptr_t gdiSubject, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -66,7 +66,7 @@ By-ordinal export `DwmHLsurfSetUpdatedId` (ordinal #1002) in `gdi32full.dll` imp
 - **Direct Callees:** `win32u!NtGdiHLSurfSetInformation`
 - **Syscall Reach:** `NtGdiHLSurfSetInformation`
 - **Callers (1 across corpus):** `gdi32!DwmHLsurfSetUpdatedId`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_1002(std::uintptr_t param, std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_1002(std::uintptr_t gdiSubject, std::uintptr_t gdiAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -90,7 +90,7 @@ By-ordinal export `DwmGetSurfaceData` (ordinal #1003) in `gdi32full.dll` impleme
 - **Direct Callees:** `win32u!NtGdiHLSurfGetInformation`
 - **Syscall Reach:** `NtGdiHLSurfGetInformation`
 - **Callers (4 across corpus):** `dwmcore!CGdiSpriteBitmap::CreateBitmap`, `dwmcore!CGdiSpriteBitmap::EnsureBitmapRealization`, `dwmcore!CGdiSpriteBitmap::GetCurrentRenderingRealization`, `gdi32!DwmGetSurfaceData`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_1003(std::uintptr_t param, std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_1003(std::uintptr_t gdiSubject, std::uintptr_t gdiAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -131,7 +131,7 @@ By-ordinal export `DwmGetRedirectionStyle` (ordinal #1006) in `gdi32full.dll` im
 - **Direct Callees:** `win32u!NtGdiHLSurfGetInformation`
 - **Syscall Reach:** `NtGdiHLSurfGetInformation`
 - **Callers (1 across corpus):** `gdi32!DwmGetRedirectionStyle`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_1006(std::uintptr_t param, std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_1006(std::uintptr_t gdiSubject, std::uintptr_t gdiAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -165,7 +165,7 @@ By-ordinal export `DwmHLSurfGetDirtyRgn` (ordinal #1007) in `gdi32full.dll` impl
 | 3 | `outAlphaRgn` | `HRGN*` | `out` | `8/4B` | Pointer (`HRGN*`) to caller-supplied storage receiving out alpha rgn on output. |
 | 4 | `outClipRgn` | `HRGN*` | `out` | `8/4B` | Pointer (`HRGN*`) to caller-supplied storage receiving out clip rgn on output. |
 | 5 | `outTimestamp` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out timestamp on output. |
-| 6 | `outFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling out flags behavior. |
+| 6 | `outFlags` | `std::uint32_t*` | `out` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling out flags behavior. |
 | 7 | `outState` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out state on output. |
 | 8 | `outCount` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out count on output. |
 
@@ -190,7 +190,7 @@ By-ordinal export `DwmHLSurfOpenCompositorRef` (ordinal #1009) in `gdi32full.dll
 - **Direct Callees:** `win32u!NtGdiHLSurfSetInformation`
 - **Syscall Reach:** `NtGdiHLSurfSetInformation`
 - **Callers (2 across corpus):** `dwmcore!CRedirectedGDISurface::Initialize`, `gdi32!DwmHLSurfOpenCompositorRef`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_1009(std::uintptr_t param)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_1009(std::uintptr_t gdiSubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -213,7 +213,7 @@ By-ordinal export `DwmHLSurfCloseCompositorRef` (ordinal #1010) in `gdi32full.dl
 - **Direct Callees:** `win32u!NtGdiHLSurfSetInformation`
 - **Syscall Reach:** `NtGdiHLSurfSetInformation`
 - **Callers (2 across corpus):** `dwmcore!CRedirectedGDISurface::~CRedirectedGDISurface`, `gdi32!DwmHLSurfCloseCompositorRef`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_1010(std::uintptr_t param)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_1010(std::uintptr_t gdiSubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -266,7 +266,7 @@ Routine `AbortDocImpl` in the GDI graphics engine (`gdi32full.dll`) aborts doc i
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeAbortDocImpl(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -339,7 +339,7 @@ The AddFontResource function adds the font resource from the specified file to t
 | 0 | `text` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated character string that contains a valid font file name. |
 
 - **Returns:** If the function succeeds, the return value specifies the number of fonts added. If the function fails, the return value is zero. No extended error information is available.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeAddFontResourceA("");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -364,7 +364,7 @@ The AddFontResourceEx function adds the font resource from the specified file to
 | 2 | `res` | `void*` | `in` | `8/4B` | Reserved. Must be zero. |
 
 - **Returns:** If the function succeeds, the return value specifies the number of fonts added. If the function fails, the return value is zero. No extended error information is available.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeAddFontResourceExA("", 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -389,7 +389,7 @@ The AddFontResourceEx function adds the font resource from the specified file to
 | 2 | `res` | `void*` | `in` | `8/4B` | Reserved. Must be zero. |
 
 - **Returns:** If the function succeeds, the return value specifies the number of fonts added. If the function fails, the return value is zero. No extended error information is available.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeAddFontResourceExW(L"", 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -413,7 +413,7 @@ Routine `AddFontResourceTracking` in the GDI graphics engine (`gdi32full.dll`) a
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_FILE_NOT_FOUND`, `ERROR_INTERNAL_ERROR`, `ERROR_SXS_KEY_NOT_FOUND`, `ERROR_SHARING_VIOLATION`, `EINVAL`, `ERANGE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_FILE_NOT_FOUND`, `ERROR_INTERNAL_ERROR`, `ERROR_SXS_KEY_NOT_FOUND`, `ERROR_SHARING_VIOLATION`, `EINVAL`, `ERANGE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 char multiByteStringBuf[64]{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeAddFontResourceTracking(multiByteStringBuf, 0);
@@ -437,7 +437,7 @@ Routine `AddFontResourceWImpl` in the GDI graphics engine (`gdi32full.dll`) adds
 | 0 | `dosFileName` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for dos file name. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 wchar_t dosFileNameBuf[64]{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeAddFontResourceWImpl(dosFileNameBuf);
@@ -649,7 +649,7 @@ The BitBlt function performs a bit-block transfer of the color data correspondin
 | 8 | `rop` | `std::uint32_t` | `in` | `4/4B` | A raster-operation code. These codes define how the color data for the source rectangle is to be combined with the color data for the destination rectangle to achieve the final color. The following list shows some common raster operation codes. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeBitBlt(nullptr, 0, 0, 0, 0, nullptr, 0, 0, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -698,7 +698,7 @@ The CheckColorsInGamut function determines whether a specified set of RGB triple
 | 3 | `nCount` | `std::uint32_t` | `in` | `4/4B` | The number of elements in the array of triples. |
 
 - **Returns:** If this function succeeds, the return value is a nonzero value. If this function fails, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCheckColorsInGamut(nullptr, nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -769,11 +769,11 @@ Routine `ClearBitmapAttributes` in the GDI graphics engine (`gdi32full.dll`) cle
 - **Direct Callees:** `win32u!NtGdiClearBitmapAttributes`
 - **Syscall Reach:** `NtGdiClearBitmapAttributes`
 - **Callers (1 across corpus):** `gdi32!ClearBitmapAttributes`
-- **Signature:** `HGDIOBJ CBNT_WINAPI ClearBitmapAttributes(std::uintptr_t contextValue, std::int32_t value)`
+- **Signature:** `HGDIOBJ CBNT_WINAPI ClearBitmapAttributes(std::uintptr_t BitmapAttributesContext, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `ClearBitmapAttributes` directly into `NtGdiClearBitmapAttributes` (slot 0) during GDI graphics processing. |
+| 0 | `BitmapAttributesContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `ClearBitmapAttributes` directly into `NtGdiClearBitmapAttributes` (slot 0) during GDI graphics processing. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HGDIOBJ`: valid handle/pointer on success, or `nullptr` on failure.
@@ -793,7 +793,7 @@ Routine `ClearBrushAttributes` in the GDI graphics engine (`gdi32full.dll`) clea
 - **Direct Callees:** `win32u!NtGdiClearBrushAttributes`
 - **Syscall Reach:** `NtGdiClearBrushAttributes`
 - **Callers (1 across corpus):** `gdi32!ClearBrushAttributes`
-- **Signature:** `std::uintptr_t CBNT_WINAPI ClearBrushAttributes(std::uintptr_t contextValue, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI ClearBrushAttributes(std::uintptr_t reservedAbiField, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -824,7 +824,7 @@ The CloseEnhMetaFile function closes an enhanced-metafile device context and ret
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle to an enhanced-metafile device context. |
 
 - **Returns:** If the function succeeds, the return value is a handle to an enhanced metafile. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `ERROR_NEGATIVE_SEEK`, `NO_ERROR`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_ACCESS_DENIED`, `ERROR_IO_PENDING`, `ERROR_INVALID_USER_BUFFER`, `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PORT_ALREADY_SET`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_NEGATIVE_SEEK`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_ACCESS_DENIED`, `ERROR_IO_PENDING`, `ERROR_INVALID_USER_BUFFER`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PORT_ALREADY_SET`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCloseEnhMetaFile(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -892,7 +892,7 @@ The CloseMetaFile function closes a metafile device context and returns a handle
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle to a metafile device context used to create a Windows-format metafile. |
 
 - **Returns:** If the function succeeds, the return value is a handle to a Windows-format metafile. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_INVALID_USER_BUFFER`, `ERROR_OPERATION_ABORTED`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_ACCESS_DENIED`, `ERROR_HANDLE_REVOKED`, `ERROR_NEGATIVE_SEEK`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_INVALID_USER_BUFFER`, `ERROR_OPERATION_ABORTED`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_ACCESS_DENIED`, `ERROR_HANDLE_REVOKED`, `ERROR_NEGATIVE_SEEK`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCloseMetaFile(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -918,7 +918,7 @@ The ColorCorrectPalette function corrects the entries of a palette using the WCS
 | 3 | `num` | `std::uint32_t` | `in` | `4/4B` | Specifies the number of entries to color correct. |
 
 - **Returns:** If this function succeeds, the return value is TRUE . If this function fails, the return value is FALSE .
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeColorCorrectPalette(nullptr, HPALETTE{}, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -944,7 +944,7 @@ The ColorMatchToTarget function enables you to preview colors as they would appe
 | 2 | `action` | `std::uint32_t` | `in` | `4/4B` | A constant that can have one of the following values. |
 
 - **Returns:** If this function succeeds, the return value is TRUE . If this function fails, the return value is FALSE .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeColorMatchToTarget(nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -993,7 +993,7 @@ The CopyEnhMetaFile function copies the contents of an enhanced-format metafile 
 | 1 | `fileName` | `const char*` | `in` | `8/4B` | A pointer to the name of the destination file. If this parameter is NULL , the source metafile is copied to memory. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the copy of the enhanced metafile. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `INVALID_HANDLE_VALUE`, `ERROR_ALREADY_EXISTS`, `ERROR_DISK_FULL`, `ERROR_INVALID_PARAMETER`, `ERROR_NEEDS_REMEDIATION`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_LOCK_VIOLATION`, `ERROR_BAD_EXE_FORMAT`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NEEDS_REMEDIATION`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_6`
+- **Possible Error / Status Codes:** `INVALID_HANDLE_VALUE`, `ERROR_ALREADY_EXISTS`, `ERROR_DISK_FULL`, `ERROR_INVALID_PARAMETER`, `ERROR_NEEDS_REMEDIATION`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_LOCK_VIOLATION`, `ERROR_BAD_EXE_FORMAT`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NEEDS_REMEDIATION`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_6`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCopyEnhMetaFileA(HENHMETAFILE{}, "");
 if (res.has_value()) { /* consume *res */ }
@@ -1017,7 +1017,7 @@ The CopyEnhMetaFile function copies the contents of an enhanced-format metafile 
 | 1 | `fileName` | `const wchar_t*` | `in` | `8/4B` | A pointer to the name of the destination file. If this parameter is NULL , the source metafile is copied to memory. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the copy of the enhanced metafile. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `INVALID_HANDLE_VALUE`, `ERROR_ALREADY_EXISTS`, `ERROR_DISK_FULL`, `ERROR_INVALID_PARAMETER`, `ERROR_NEEDS_REMEDIATION`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_LOCK_VIOLATION`, `ERROR_BAD_EXE_FORMAT`, `ERROR_FILE_INVALID`, `ERROR_ACCESS_DENIED`, `STATUS_NEEDS_REMEDIATION`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_6`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_FILE_LOCK_CONFLICT`, `STATUS_INVALID_FILE_FOR_SECTION`, `STATUS_MAPPED_FILE_SIZE_ZERO`
+- **Possible Error / Status Codes:** `INVALID_HANDLE_VALUE`, `ERROR_ALREADY_EXISTS`, `ERROR_DISK_FULL`, `ERROR_INVALID_PARAMETER`, `ERROR_NEEDS_REMEDIATION`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_LOCK_VIOLATION`, `ERROR_BAD_EXE_FORMAT`, `ERROR_FILE_INVALID`, `ERROR_ACCESS_DENIED`, `STATUS_NEEDS_REMEDIATION`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_6`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_FILE_LOCK_CONFLICT`, `STATUS_INVALID_FILE_FOR_SECTION`, `STATUS_MAPPED_FILE_SIZE_ZERO`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCopyEnhMetaFileW(HENHMETAFILE{}, L"");
 if (res.has_value()) { /* consume *res */ }
@@ -1041,7 +1041,7 @@ The CopyMetaFile function copies the content of a Windows-format metafile to the
 | 1 | `text` | `const char*` | `in` | `8/4B` | A pointer to the name of the destination file. If this parameter is NULL , the source metafile is copied to memory. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the copy of the Windows-format metafile. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `ERROR_REQUEST_ABORTED`, `ERROR_ACCESS_DENIED`, `ERROR_ENCRYPTION_FAILED`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_FILE_IS_A_DIRECTORY`
+- **Possible Error / Status Codes:** `ERROR_REQUEST_ABORTED`, `ERROR_ACCESS_DENIED`, `ERROR_ENCRYPTION_FAILED`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_FILE_IS_A_DIRECTORY`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCopyMetaFileA(HMETAFILE{}, "");
 if (res.has_value()) { /* consume *res */ }
@@ -1092,7 +1092,7 @@ The CreateBitmap function creates a bitmap with the specified width, height, and
 | 4 | `bits` | `const void*` | `in` | `8/4B` | A pointer to an array of color data used to set the colors in a rectangle of pixels. |
 
 - **Returns:** If the function succeeds, the return value is a handle to a bitmap. If the function fails, the return value is NULL . This function can return the following value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_BITMAP`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_BITMAP`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateBitmap(0, 0, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1114,8 +1114,8 @@ The CreateBitmapIndirect function creates a bitmap with the specified width, hei
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pbm` | `const void*` | `in` | `8/4B` | A pointer to a BITMAP structure that contains information about the bitmap. If an application sets the bmWidth or bmHeight members to zero, CreateBitmapIndirect returns the handle to a 1-by-1 pixel, monochrome bitmap. |
 
-- **Returns:** If the function succeeds, the return value is a handle to the bitmap. If the function fails, the return value is NULL . This function can return the following values.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_BITMAP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is a handle to the bitmap. If the function fails, the return value is NULL . This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_BITMAP`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateBitmapIndirect(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1138,7 +1138,7 @@ The CreateBrushIndirect function creates a logical brush that has the specified 
 | 0 | `plbrush` | `const LOGBRUSH*` | `in` | `8/4B` | A pointer to a LOGBRUSH structure that contains information about the brush. |
 
 - **Returns:** If the function succeeds, the return value identifies a logical brush. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_LOCKED`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateBrushIndirect(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1160,7 +1160,7 @@ The CreateColorSpace function creates a logical color space. In `gdi32full.dll`,
 | 0 | `lcs` | `void*` | `in` | `8/4B` | Pointer to the LOGCOLORSPACE data structure. |
 
 - **Returns:** If this function succeeds, the return value is a handle that identifies a color space. If this function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateColorSpaceA(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1207,7 +1207,7 @@ The CreateCompatibleBitmap function creates a bitmap compatible with the device 
 | 2 | `cy` | `std::int32_t` | `in` | `4/4B` | The bitmap height, in pixels. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the compatible bitmap (DDB). If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateCompatibleBitmap(nullptr, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -1230,7 +1230,7 @@ The CreateCompatibleDC function creates a memory device context (DC) compatible 
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to an existing DC. If this handle is NULL , the function creates a memory DC compatible with the application's current screen. |
 
 - **Returns:** If the function succeeds, the return value is the handle to a memory DC. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateCompatibleDC(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1280,7 +1280,7 @@ Routine `CreateDCAImpl` in the GDI graphics engine (`gdi32full.dll`) creates DCA
 | 3 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateDCAImpl("", "", "", nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1307,7 +1307,7 @@ Routine `CreateDCExW` in the GDI graphics engine (`gdi32full.dll`) creates devic
 | 4 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 
 - **Returns:** `std::uint64_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 wchar_t string1Buf[64]{};
 wchar_t wideBufferBuf[64]{};
@@ -1357,7 +1357,7 @@ The CreateDIBPatternBrush function creates a logical brush that has the pattern 
 | 1 | `iUsage` | `std::uint32_t` | `in` | `4/4B` | Specifies whether the bmiColors member of the BITMAPINFO structure is initialized and, if so, whether this member contains explicit red, green, blue (RGB) values or indexes into a logical palette. The fuColorSpec parameter must be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value identifies a logical brush. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_LOCKED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateDIBPatternBrush(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -1381,7 +1381,7 @@ The CreateDIBPatternBrushPt function creates a logical brush that has the patter
 | 1 | `iUsage` | `std::uint32_t` | `in` | `4/4B` | Specifies whether the bmiColors member of the BITMAPINFO structure contains a valid color table and, if so, whether the entries in this color table contain explicit red, green, blue (RGB) values or palette indexes. |
 
 - **Returns:** If the function succeeds, the return value identifies a logical brush. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateDIBPatternBrushPt(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -1409,7 +1409,7 @@ The CreateDIBSection function creates a DIB that applications can write to direc
 | 5 | `offset` | `std::uint32_t` | `in` | `4/4B` | The offset from the beginning of the file-mapping object referenced by hSection where storage for the bitmap bit values is to begin. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the newly created DIB, and * ppvBits points to the bitmap bit values.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 void* ppvBitsOut = nullptr;
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateDIBSection(nullptr, nullptr, 0U, &ppvBitsOut, nullptr, 0U);
@@ -1438,7 +1438,7 @@ The CreateDIBitmap function creates a compatible bitmap (DDB) from a DIB and, op
 | 5 | `iUsage` | `std::uint32_t` | `in` | `4/4B` | Specifies whether the bmiColors member of the BITMAPINFO structure was initialized and, if so, whether bmiColors contains explicit red, green, blue (RGB) values or palette indexes. The fuUsage parameter must be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the compatible bitmap. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateDIBitmap(nullptr, nullptr, 0U, nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -1467,7 +1467,7 @@ Routine `CreateDPIScaledDIBSection` in the GDI graphics engine (`gdi32full.dll`)
 | 6 | `dpiFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling dpi flags behavior. |
 
 - **Returns:** Returns `HBITMAP`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 void* bitsOut = nullptr;
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateDPIScaledDIBSection(nullptr, nullptr, 0U, &bitsOut, nullptr, 0U, 0U);
@@ -1493,7 +1493,7 @@ The CreateDiscardableBitmap function creates a discardable bitmap that is compat
 | 2 | `cy` | `std::int32_t` | `in` | `4/4B` | The height, in pixels, of the bitmap. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the compatible bitmap (DDB). If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateDiscardableBitmap(nullptr, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -1519,7 +1519,7 @@ The CreateEllipticRgn function creates an elliptical region. In `gdi32full.dll`,
 | 3 | `y2` | `std::int32_t` | `in` | `4/4B` | Specifies the y-coordinate in logical units, of the lower-right corner of the bounding rectangle of the ellipse. |
 
 - **Returns:** If the function succeeds, the return value is the handle to the region. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateEllipticRgn(0, 0, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -1542,7 +1542,7 @@ The CreateEllipticRgnIndirect function creates an elliptical region.
 | 0 | `rect` | `const RECT*` | `in` | `8/4B` | Pointer to a RECT structure that contains the coordinates of the upper-left and lower-right corners of the bounding rectangle of the ellipse in logical units. |
 
 - **Returns:** If the function succeeds, the return value is the handle to the region. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateEllipticRgnIndirect(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1568,7 +1568,7 @@ The CreateEnhMetaFile function creates a device context for an enhanced-format m
 | 3 | `desc` | `const char*` | `in` | `8/4B` | A pointer to a string that specifies the name of the application that created the picture, as well as the picture's title. This parameter can be NULL ; for more information, see Remarks. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the device context for the enhanced metafile. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateEnhMetaFileA(nullptr, "", nullptr, "");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1594,7 +1594,7 @@ The CreateEnhMetaFile function creates a device context for an enhanced-format m
 | 3 | `desc` | `const wchar_t*` | `in` | `8/4B` | A pointer to a string that specifies the name of the application that created the picture, as well as the picture's title. This parameter can be NULL ; for more information, see Remarks. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the device context for the enhanced metafile. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateEnhMetaFileW(nullptr, L"", nullptr, L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1630,7 +1630,7 @@ The CreateFont function creates a logical font with the specified characteristic
 | 13 | `pszFaceName` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string that specifies the typeface name of the font. |
 
 - **Returns:** If the function succeeds, the return value is a handle to a logical font. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_INTERNAL_ERROR`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_INTERNAL_ERROR`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateFontA(0, 0, 0, 0, 0, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, "");
 if (res.has_value()) { /* consume *res */ }
@@ -1653,7 +1653,7 @@ The CreateFontIndirect function creates a logical font that has the specified ch
 | 0 | `logFont` | `const LOGFONTA*` | `in` | `8/4B` | A pointer to a LOGFONT structure that defines the characteristics of the logical font. |
 
 - **Returns:** If the function succeeds, the return value is a handle to a logical font. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_INTERNAL_ERROR`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_INTERNAL_ERROR`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateFontIndirectA(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1676,7 +1676,7 @@ The CreateFontIndirectEx function specifies a logical font that has the characte
 | 0 | `inputBuffer` | `const void*` | `in` | `8/4B` | Pointer to an ENUMLOGFONTEXDV structure that defines the characteristics of a multiple master font. Note, this function ignores the elfDesignVector member in ENUMLOGFONTEXDV . |
 
 - **Returns:** If the function succeeds, the return value is the handle to the new ENUMLOGFONTEXDV structure. If the function fails, the return value is zero. No extended error information is available.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_INTERNAL_ERROR`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_INTERNAL_ERROR`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateFontIndirectExA(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1700,7 +1700,7 @@ The CreateFontIndirectEx function specifies a logical font that has the characte
 | 0 | `inputBuffer` | `const void*` | `in` | `8/4B` | Pointer to an ENUMLOGFONTEXDV structure that defines the characteristics of a multiple master font. Note, this function ignores the elfDesignVector member in ENUMLOGFONTEXDV . |
 
 - **Returns:** If the function succeeds, the return value is the handle to the new ENUMLOGFONTEXDV structure. If the function fails, the return value is zero. No extended error information is available.
-- **Possible Error / Status Codes:** `STATUS_INTERNAL_ERROR`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INTERNAL_ERROR`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateFontIndirectExW(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1723,7 +1723,7 @@ The CreateFontIndirect function creates a logical font that has the specified ch
 | 0 | `logFont` | `const LOGFONTW*` | `in` | `8/4B` | A pointer to a LOGFONT structure that defines the characteristics of the logical font. |
 
 - **Returns:** If the function succeeds, the return value is a handle to a logical font. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_INTERNAL_ERROR`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_INTERNAL_ERROR`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateFontIndirectW(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1746,7 +1746,7 @@ Routine `CreateFontIndirectWImpl` in the GDI graphics engine (`gdi32full.dll`) c
 | 0 | `pv` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing pv storage. |
 
 - **Returns:** Returns `HFONT`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_INTERNAL_ERROR`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_INTERNAL_ERROR`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateFontIndirectWImpl(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1782,7 +1782,7 @@ The CreateFont function creates a logical font with the specified characteristic
 | 13 | `pszFaceName` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string that specifies the typeface name of the font. |
 
 - **Returns:** If the function succeeds, the return value is a handle to a logical font. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_INTERNAL_ERROR`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_INTERNAL_ERROR`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateFontW(0, 0, 0, 0, 0, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, L"");
 if (res.has_value()) { /* consume *res */ }
@@ -1828,7 +1828,7 @@ The CreateHatchBrush function creates a logical brush that has the specified hat
 | 1 | `color` | `std::uint32_t` | `in` | `4/4B` | The foreground color of the brush that is used for the hatches. To create a COLORREF color value, use the RGB macro. |
 
 - **Returns:** If the function succeeds, the return value identifies a logical brush. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateHatchBrush(0, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -1854,7 +1854,7 @@ The CreateIC function creates an information context for the specified device. T
 | 3 | `pdm` | `const DEVMODEA*` | `in` | `8/4B` | A pointer to a DEVMODE structure containing device-specific initialization data for the device driver. |
 
 - **Returns:** If the function succeeds, the return value is the handle to an information context. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateICA("", "", "", nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1901,7 +1901,7 @@ The CreateMetaFile function creates a device context for a Windows-format metafi
 | 0 | `pszFile` | `const char*` | `in` | `8/4B` | A pointer to the file name for the Windows-format metafile to be created. If this parameter is NULL , the Windows-format metafile is memory based and its contents are lost when it is deleted by using the DeleteMetaFile function. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the device context for the Windows-format metafile. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_NAME`, `INVALID_HANDLE_VALUE`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_NAME`, `INVALID_HANDLE_VALUE`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateMetaFileA("");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1924,7 +1924,7 @@ The CreateMetaFile function creates a device context for a Windows-format metafi
 | 0 | `pszFile` | `const wchar_t*` | `in` | `8/4B` | A pointer to the file name for the Windows-format metafile to be created. If this parameter is NULL , the Windows-format metafile is memory based and its contents are lost when it is deleted by using the DeleteMetaFile function. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the device context for the Windows-format metafile. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_NAME`, `INVALID_HANDLE_VALUE`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_NAME`, `INVALID_HANDLE_VALUE`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateMetaFileW(L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1947,7 +1947,7 @@ The CreatePalette function creates a logical palette. In `gdi32full.dll`, it acc
 | 0 | `plpal` | `const void*` | `in` | `8/4B` | A pointer to a LOGPALETTE structure that contains information about the colors in the logical palette. |
 
 - **Returns:** If the function succeeds, the return value is a handle to a logical palette. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreatePalette(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1970,7 +1970,7 @@ The CreatePatternBrush function creates a logical brush with the specified bitma
 | 0 | `hbm` | `HBITMAP` | `in` | `8/4B` | A handle to the bitmap to be used to create the logical brush. |
 
 - **Returns:** If the function succeeds, the return value identifies a logical brush. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreatePatternBrush(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1995,7 +1995,7 @@ The CreatePen function creates a logical pen that has the specified style, width
 | 2 | `color` | `std::uint32_t` | `in` | `4/4B` | A color reference for the pen color. To generate a COLORREF structure, use the RGB macro. |
 
 - **Returns:** If the function succeeds, the return value is a handle that identifies a logical pen. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreatePen(0, 0, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -2018,7 +2018,7 @@ The CreatePenIndirect function creates a logical cosmetic pen that has the style
 | 0 | `plpen` | `const LOGPEN*` | `in` | `8/4B` | Pointer to a LOGPEN structure that specifies the pen's style, width, and color. |
 
 - **Returns:** If the function succeeds, the return value is a handle that identifies a logical cosmetic pen. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreatePenIndirect(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2044,7 +2044,7 @@ The CreatePolyPolygonRgn function creates a region consisting of a series of pol
 | 3 | `iMode` | `std::int32_t` | `in` | `4/4B` | The fill mode used to determine which pixels are in the region. This parameter can be one of the following values. For more information about these modes, see the SetPolyFillMode function. |
 
 - **Returns:** If the function succeeds, the return value is the handle to the region. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreatePolyPolygonRgn(nullptr, nullptr, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -2097,7 +2097,7 @@ The CreateRoundRectRgn function creates a rectangular region with rounded corner
 | 5 | `h` | `std::int32_t` | `in` | `4/4B` | Specifies the height of the ellipse used to create the rounded corners in device units. |
 
 - **Returns:** If the function succeeds, the return value is the handle to the region. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateRoundRectRgn(0, 0, 0, 0, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -2122,7 +2122,7 @@ if (res.has_value()) { /* consume *res */ }
 | 3 | `path` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string specifying the path to the scalable font file. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. If lpszFontRes specifies an existing font file, GetLastError returns ERROR_FILE_EXISTS
-- **Possible Error / Status Codes:** `ERROR_FILE_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_FILE_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateScalableFontResourceA(0U, "", "", "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2148,7 +2148,7 @@ Routine `CreateScalableFontResourceWImpl` in the GDI graphics engine (`gdi32full
 | 3 | `wideBuffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wide buffer. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `S_OK`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_FILE_NOT_FOUND`, `ERROR_INTERNAL_ERROR`, `ERROR_SXS_KEY_NOT_FOUND`, `ERROR_SHARING_VIOLATION`, `ERROR_INVALID_NAME`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_FILE_NOT_FOUND`, `ERROR_INTERNAL_ERROR`, `ERROR_SXS_KEY_NOT_FOUND`, `ERROR_SHARING_VIOLATION`, `ERROR_INVALID_NAME`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t pszSrcBuf[64]{};
 wchar_t wideBufferBuf[64]{};
@@ -2225,7 +2225,7 @@ The CreateSolidBrush function creates a logical brush that has the specified sol
 | 0 | `color` | `std::uint32_t` | `in` | `4/4B` | The color of the brush. To create a COLORREF color value, use the RGB macro. |
 
 - **Returns:** If the function succeeds, the return value identifies a logical brush. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateSolidBrush(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -2316,7 +2316,7 @@ Routine `DeleteEMFSpoolData` in the GDI graphics engine (`gdi32full.dll`) delete
 | 0 | `item` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying item. |
 
 - **Returns:** `void` (no return value).
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeDeleteEMFSpoolData(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2361,8 +2361,8 @@ The DeleteFont macro deletes a font object, freeing all system resources associa
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hfont` | `void*` | `in` | `8/4B` | A handle to the font object. |
 
-- **Returns:** Type: BOOL If DeleteFont succeeds, the return value is nonzero. If the specified handle is not valid or is currently selected into a Device Context, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If DeleteFont succeeds, the return value is nonzero. If the specified handle is not valid or is currently selected into a Device Context, the return value is zero.
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeDeleteFont(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2496,7 +2496,7 @@ Routine `DwmGetDirtyRgnImpl` in the GDI graphics engine (`gdi32full.dll`) implem
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Trivial constant-return stub returning `false`.
 - **Direct Callees:** `gdi32!GdiSetLastError`
 - **Callers (3 across corpus):** `gdi32!DwmGetDirtyRgn`, `gdi32!UpdateICMRegKeyA`, `gdi32!UpdateICMRegKeyW`
-- **Signature:** `std::int32_t CBNT_WINAPI DwmGetDirtyRgnImpl(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5)`
+- **Signature:** `std::int32_t CBNT_WINAPI DwmGetDirtyRgnImpl(std::uintptr_t gdiTarget, std::uintptr_t gdiAttribute, std::uintptr_t gdiControl, std::uintptr_t gdiExtent, std::uintptr_t gdiContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2713,7 +2713,7 @@ The EngAcquireSemaphore function acquires the resource associated with the semap
 | 0 | `hsem` | `void*` | `in` | `8/4B` | Handle to the semaphore associated with the resource to be acquired. |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Gdi32Full::InvokeEngAcquireSemaphore(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -2737,7 +2737,7 @@ The EngComputeGlyphSet function computes the glyph set supported on a device.
 | 2 | `cChars` | `std::int32_t` | `in` | `4/4B` | Specifies the number of ANSI characters supported. |
 
 - **Returns:** If the glyph set is computed successfully, the function returns a pointer to an FD_GLYPHSET structure. If an error occurs, the function returns NULL .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEngComputeGlyphSet(0, 0, 0);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -2764,7 +2764,7 @@ The EngCreateBitmap function requests that GDI create and manage a bitmap.
 | 4 | `pvBits` | `void*` | `in` | `8/4B` | Pointer to the first scan line of the bitmap that is to be created. If this parameter is NULL , GDI allocates the storage space for the pixels of the bitmap. If pvBits is not NULL , it is a pointer to the buffer for the bitmap. |
 
 - **Returns:** If the function completes successfully, the return value is a handle that identifies the created bitmap. Otherwise, the return value is 0. EngCreateBitmap does not log an error code.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEngCreateBitmap(SIZEL{}, 0, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2789,7 +2789,7 @@ The EngCreateDeviceBitmap function requests GDI to create a handle for a device 
 | 2 | `iFormatCompat` | `std::uint32_t` | `in` | `4/4B` | Specifies the compatible engine format of the device surface being created. This is used by GDI if a temporary buffer is needed to simulate a complicated drawing call. |
 
 - **Returns:** The return value is a handle that identifies the bitmap if the function is successful. Otherwise, it is zero, and an error code is logged.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEngCreateDeviceBitmap(nullptr, SIZEL{}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -2814,7 +2814,7 @@ The EngCreateDeviceSurface function creates and returns a handle for a device su
 | 2 | `iFormatCompat` | `std::uint32_t` | `in` | `4/4B` | Specifies the compatible engine format of the device surface being created. This is used by GDI if a temporary buffer is needed to simulate a complicated drawing call. |
 
 - **Returns:** The return value is a handle that identifies the surface if the function is successful. Otherwise, it is zero, and an error code is logged.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEngCreateDeviceSurface(nullptr, SIZEL{}, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -2842,7 +2842,7 @@ The EngCreatePalette function sends a request to GDI to create an RGB palette.
 | 5 | `flBlue` | `std::uint32_t` | `in` | `4/4B` | If the iMode parameter is PAL_BITFIELDS, the flRed , flGreen and flBlue parameters are masks that show which bits correspond to red, green, and blue. |
 
 - **Returns:** The return value is a handle to the new palette if the function is successful. Otherwise, it is zero, and an error code is logged.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t pulColorsVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeEngCreatePalette(0U, 0U, &pulColorsVal, 0U, 0U, 0U);
@@ -2862,7 +2862,7 @@ The EngCreateSemaphore function creates a semaphore object. In `gdi32full.dll`, 
 - **Signature:** `void* CBNT_WINAPI EngCreateSemaphore()`
 
 - **Returns:** If the function succeeds, the return value is a handle to the semaphore object. A null pointer is returned if the function fails.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEngCreateSemaphore();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -2908,7 +2908,7 @@ The EngDeleteSemaphore function deletes a semaphore object from the system's res
 | 0 | `hsem` | `void*` | `in` | `8/4B` | Handle to the semaphore to be deleted. The semaphore was created in EngCreateSemaphore . |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Gdi32Full::InvokeEngDeleteSemaphore(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -2956,7 +2956,7 @@ The EngFindResource function determines the location of a resource in a module.
 | 3 | `pulSize` | `std::uint32_t*` | `out` | `8/4B` | Pointer to a ULONG in which the resource's size, in bytes, is returned. |
 
 - **Returns:** The return value is a pointer to the address of the specified resource. The function returns NULL if an error occurs.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t pulSizeVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeEngFindResource(nullptr, 0, 0, &pulSizeVal);
@@ -2980,7 +2980,7 @@ The EngFreeModule function unmaps a file from system memory. In `gdi32full.dll`,
 | 0 | `h` | `HANDLE` | `in` | `8/4B` | Handle to the memory-mapped file to be freed. This handle was obtained from EngLoadModule or EngLoadModuleForWrite . |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_PROC_NOT_FOUND`, `STATUS_INVALID_IMAGE_FORMAT`, `STATUS_DLL_NOT_FOUND`, `STATUS_RETRY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Gdi32Full::InvokeEngFreeModule(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -3097,7 +3097,7 @@ The EngMultiByteToUnicodeN function converts the specified ANSI source string in
 | 4 | `bytesInMultiByteString` | `std::uint32_t` | `in` | `4/4B` | Specifies the number of bytes in MultiByteString. |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     wchar_t unicodeStringBuf[64]{};
     std::uint32_t bytesInUnicodeStringVal{};
@@ -3125,7 +3125,7 @@ The EngMultiByteToWideChar function converts an ANSI source string into a wide c
 | 4 | `bytesInMultiByteString` | `std::int32_t` | `in` | `4/4B` | Specifies the number of bytes in MultiByteString. |
 
 - **Returns:** The EngMultiByteToWideChar function returns the number of bytes it converted to wide character form, if successful. Otherwise, the function returns -1.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 wchar_t wideCharStringBuf[64]{};
 char multiByteStringBuf[64]{};
@@ -3172,7 +3172,7 @@ The EngQueryLocalTime function queries the local time. In `gdi32full.dll`, it ac
 | 0 | `objectContext` | `void*` | `out` | `8/4B` | Pointer to an ENG_TIME_FIELDS structure that receives the local time. |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Gdi32Full::InvokeEngQueryLocalTime(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -3195,7 +3195,7 @@ The EngReleaseSemaphore function releases the specified semaphore. In `gdi32full
 | 0 | `hsem` | `void*` | `in` | `8/4B` | Handle to the semaphore to be released. |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Gdi32Full::InvokeEngReleaseSemaphore(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -3220,7 +3220,7 @@ The EngUnicodeToMultiByteN function converts the specified Unicode string into a
 | 4 | `bytesInUnicodeString` | `std::uint32_t` | `in` | `4/4B` | Specifies the number of bytes in UnicodeString. |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t bytesInMultiByteStringVal{};
     wchar_t unicodeStringBuf[64]{};
@@ -3248,7 +3248,7 @@ The EngWideCharToMultiByte function converts a wide character string into an ANS
 | 4 | `bytesInMultiByteString` | `std::int32_t` | `in` | `4/4B` | Specifies the number of bytes in MultiByteString . If MultiByteString is not large enough to contain the translation, EngWideCharToMultiByte truncates the string, and does not report an error. |
 
 - **Returns:** EngWideCharToMultiByte returns the number of bytes converted into multibyte form, if successful. Otherwise, it returns -1.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 wchar_t wideCharStringBuf[64]{};
 char multiByteStringBuf[64]{};
@@ -3527,7 +3527,7 @@ The EnumObjects function enumerates the pens or brushes available for the specif
 | 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | A pointer to the application-defined data. The data is passed to the callback function along with the object information. |
 
 - **Returns:** If the function succeeds, the return value is the last value returned by the callback function. Its meaning is user-defined. If the objects cannot be enumerated (for example, there are too many objects), the function returns zero without calling the callback function.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEnumObjects(nullptr, 0, nullptr, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3554,7 +3554,7 @@ Routine `EscapeImpl` in the GDI graphics engine (`gdi32full.dll`) implements esc
 | 4 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_5`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER_5`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEscapeImpl(nullptr, 0, 0, "", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3596,7 +3596,7 @@ Routine `EudcUnloadLinkW` in the GDI graphics engine (`gdi32full.dll`) implement
 - **Direct Callees:** `win32u!NtGdiEudcLoadUnloadLink`
 - **Syscall Reach:** `NtGdiEudcLoadUnloadLink`
 - **Callers (1 across corpus):** `gdi32!EudcUnloadLinkW`
-- **Signature:** `std::uintptr_t CBNT_WINAPI EudcUnloadLinkW(std::uintptr_t str1, std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI EudcUnloadLinkW(std::uintptr_t str1, std::uintptr_t gdiAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3630,7 +3630,7 @@ The ExcludeClipRect function creates a new clipping region that consists of the 
 | 3 | `right` | `std::int32_t` | `in` | `4/4B` | The x-coordinate, in logical units, of the lower-right corner of the rectangle. |
 | 4 | `bottom` | `std::int32_t` | `in` | `4/4B` | The y-coordinate, in logical units, of the lower-right corner of the rectangle. |
 
-- **Returns:** The return value specifies the new clipping region's complexity; it can be one of the following values.
+- **Returns:** The return value specifies the new clipping region's complexity; it can be one of the documented status/error codes listed below.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeExcludeClipRect(nullptr, 0, 0, 0, 0);
@@ -3658,7 +3658,7 @@ The ExtCreatePen function creates a logical cosmetic or geometric pen that has t
 | 4 | `pstyle` | `const std::uint32_t*` | `in` | `8/4B` | A pointer to an array. The first value specifies the length of the first dash in a user-defined style, the second value specifies the length of the first space, and so on. |
 
 - **Returns:** If the function succeeds, the return value is a handle that identifies a logical pen. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `NO_ERROR`, `ERROR_NOT_LOCKED`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_NOT_LOCKED`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeExtCreatePen(0U, 0U, nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3686,7 +3686,7 @@ Routine `ExtEscapeImpl` in the GDI graphics engine (`gdi32full.dll`) implements 
 | 5 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 char bufferBuf[64]{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeExtEscapeImpl(nullptr, 0, 0, "", 0, bufferBuf);
@@ -3739,7 +3739,7 @@ Routine `ExtSelectClipRgnImpl` in the GDI graphics engine (`gdi32full.dll`) impl
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `GDI_ERROR`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `GDI_ERROR`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeExtSelectClipRgnImpl(nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3857,7 +3857,7 @@ Routine `ExtTextOutWImpl` in the GDI graphics engine (`gdi32full.dll`) implement
 | 7 | `inputInts` | `const std::int32_t*` | `in` | `8/4B` | Read-only pointer (`const std::int32_t*`) supplying input ints input data. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeExtTextOutWImpl(nullptr, 0, 0, 0U, nullptr, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4066,7 +4066,7 @@ Routine `GdiAddFontResourceW` in the GDI graphics engine (`gdi32full.dll`) adds 
 - **Direct Callees:** `gdi32full!pwszAllocNtMultiplePath`, `gdi32full!NtGdiAddFontResourceWWrapper`, `ntdll!RtlFreeHeap`, `ntdll!RtlDosPathNameToNtPathName_U`, `ntdll!RtlFreeAnsiString`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (6 across corpus):** `gdi32!GdiAddFontResourceW`, `gdi32full!AddFontResourceExA`, `gdi32full!AddFontResourceExW`, `gdi32full!AddFontResourceTracking`, `gdi32full!AddFontResourceWImpl`, `gdi32full!AddType1Font`
-- **Signature:** `std::uintptr_t CBNT_WINAPI GdiAddFontResourceW(wchar_t* dosFileName, std::uint32_t fl, std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GdiAddFontResourceW(wchar_t* dosFileName, std::uint32_t fl, std::uintptr_t fontControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4075,7 +4075,7 @@ Routine `GdiAddFontResourceW` in the GDI graphics engine (`gdi32full.dll`) adds 
 | 2 | `fontControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GdiAddFontResourceW` directly into `NtGdiAddFontResourceWWrapper` (slot 5) during font or glyph state processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 wchar_t dosFileNameBuf[64]{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiAddFontResourceW(dosFileNameBuf, 0U, 0ULL);
@@ -4092,12 +4092,12 @@ Routine `GdiAddGlsBounds` in the GDI graphics engine (`gdi32full.dll`) adds gls 
 - **Direct Callees:** `win32u!NtGdiSetBoundsRect`
 - **Syscall Reach:** `NtGdiSetBoundsRect`
 - **Callers (1 across corpus):** `gdi32!GdiAddGlsBounds`
-- **Signature:** `std::int32_t CBNT_WINAPI GdiAddGlsBounds(std::uintptr_t contextValue, std::uintptr_t contextValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI GdiAddGlsBounds(std::uintptr_t gdiSubject, std::uintptr_t Src)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for GDI graphics routine `GdiAddGlsBounds`. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for GDI graphics routine `GdiAddGlsBounds`. |
+| 0 | `gdiSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `GdiAddGlsBounds` when dispatching through `NtGdiSetBoundsRect`. |
+| 1 | `Src` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`Src`) recovered from binary symbol analysis for GDI graphics routine `GdiAddGlsBounds`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -4332,17 +4332,17 @@ Routine `GdiConvertBitmapV5` in the GDI graphics engine (`gdi32full.dll`) conver
 - **Direct Callees:** `gdi32full!IcmInitialize`, `gdi32full!GdiGetBitmapBitsSizeSpecificHeight`, `ntdll!RtlAllocateHeap`, `kernelbase!GlobalLock`, `ucrtbase!memset`, `gdi32full!IcmGetBitmapColorSpace`, `gdi32full!IcmGetOrCreateColorSpaceByColorSpace`, `gdi32full!IcmRealizeColorProfile`, `gdi32full!IcmAreIccProfiles`, `ucrtbase!memmove`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `gdi32!GdiConvertBitmapV5`
-- **Signature:** `HBITMAP CBNT_WINAPI GdiConvertBitmapV5(void* pbmi, std::uint32_t flags, std::uintptr_t contextValue, std::int32_t value)`
+- **Signature:** `HBITMAP CBNT_WINAPI GdiConvertBitmapV5(void* pbmi, std::uint32_t flags, std::uintptr_t reservedAbiField, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pbmi` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing pbmi storage. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiConvertBitmapV5` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiConvertBitmapV5` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `HBITMAP`.
-- **Possible Error / Status Codes:** `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_LOCKED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiConvertBitmapV5(nullptr, 0U, 0ULL, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -4451,7 +4451,7 @@ Routine `GdiConvertMetaFilePict` in the GDI graphics engine (`gdi32full.dll`) co
 | 0 | `hMem` | `HGLOBAL` | `in` | `8/4B` | Value parameter (`HGLOBAL`) specifying mem. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_LOCKED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiConvertMetaFilePict(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4516,7 +4516,7 @@ Routine `GdiConvertToDevmodeW` in the GDI graphics engine (`gdi32full.dll`) conv
 | 0 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiConvertToDevmodeW(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4620,7 +4620,7 @@ The GdiDeleteSpoolFileHandle function releases a spool file handle. In `gdi32ful
 | 0 | `spoolFileHandle` | `HANDLE` | `in` | `8/4B` | Caller-supplied spool file handle, obtained by a previous call to GdiGetSpoolFileHandle . |
 
 - **Returns:** If the operation succeeds, the function returns TRUE . Otherwise the function returns FALSE .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiDeleteSpoolFileHandle(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4717,16 +4717,16 @@ Routine `GdiDrawStream` in the GDI graphics engine (`gdi32full.dll`) renders str
 - **Direct Callees:** `win32u!NtGdiDrawStream`, `ucrtbase!memset`, `gdi32!DeleteObject`, `gdi32full!CreateDIBitmap`, `gdi32full!CreateCompatibleDC`, `gdi32!SelectObject`, `gdi32full!GdiTransparentBlt`, `gdi32full!GdiAlphaBlend`, `gdi32full!BitBlt`, `gdi32!CreateRectRgn`
 - **Syscall Reach:** `NtGdiDrawStream`, `NtGdiCreateDIBitmapInternal`, `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`
 - **Callers (1 across corpus):** `gdi32!GdiDrawStream`
-- **Signature:** `std::uintptr_t CBNT_WINAPI GdiDrawStream(HDC hdc, std::uintptr_t contextValue, std::uint32_t* outValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GdiDrawStream(HDC hdc, std::uintptr_t Size, std::uint32_t* Src)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GdiDrawStream` directly into `NtGdiDrawStream` (slot 1) during GDI graphics processing. |
+| 1 | `Size` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GdiDrawStream` directly into `NtGdiDrawStream` (slot 1) during GDI graphics processing. |
 | 2 | `Src` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `GdiDrawStream` directly into `NtGdiDrawStream` (slot 2) during GDI graphics processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `GDI_ERROR`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `GDI_ERROR`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiDrawStream(nullptr, 0ULL, &outValueVal);
@@ -4750,7 +4750,7 @@ The GdiEndDocEMF function ends EMF playback operations for an EMF-formatted prin
 | 0 | `spoolFileHandle` | `HANDLE` | `in` | `8/4B` | Caller-supplied spool file handle, obtained by a previous call to GdiGetSpoolFileHandle . |
 
 - **Returns:** If the operation succeeds, the function returns TRUE . Otherwise the function returns FALSE , and an error code can be obtained by calling GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiEndDocEMF(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4774,7 +4774,7 @@ The GdiEndPageEMF function ends EMF playback operations for a physical page of a
 | 1 | `dwOptimization` | `std::uint32_t` | `in` | `4/4B` | Caller-supplied flags. The following flag is defined: EMF_PP_COLOR_OPTIMIZATION Enable color optimization. For more information, see Remarks. |
 
 - **Returns:** If the operation succeeds, the function returns TRUE . Otherwise the function returns FALSE , and an error code can be obtained by calling GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiEndPageEMF(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4922,7 +4922,7 @@ Build 26340 `GDI graphics` constant-return stub for `entry16` in `gdi32full.dll`
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `1`.
 - **Callers (5 across corpus):** `gdi32!GdiDeleteLocalDC`, `gdi32!GdiEntry16`, `gdi32!GdiReleaseLocalDC`, `gdi32!GdiSetAttrs`, `gdi32!GdiSupportsFontChangeEvent`
-- **Signature:** `std::int32_t CBNT_WINAPI GdiEntry16(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `std::int32_t CBNT_WINAPI GdiEntry16(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4958,7 +4958,7 @@ Build 26340 `GDI graphics` constant-return stub for `entry2` in `gdi32full.dll` 
 | 6 | `pD3dDriverData` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing d3d driver data storage. |
 | 7 | `pD3dBufferCallbacks` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing d3d buffer callbacks storage. |
 | 8 | `pD3dTextureFormats` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing d3d texture formats storage. |
-| 9 | `pdwFourCC` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing four cc storage. |
+| 9 | `pdwFourCC` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) referencing four cc storage. |
 | 10 | `pvmList` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pvm list storage. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -5120,7 +5120,7 @@ Routine `GdiEntry9` in the GDI graphics engine (`gdi32full.dll`) implements entr
 | 5 | `dwOffset` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying offset. |
 
 - **Returns:** Returns `HBITMAP`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INTEGER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INTEGER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 void* ppvBitsOut = nullptr;
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiEntry9(nullptr, nullptr, 0U, &ppvBitsOut, nullptr, 0U);
@@ -5194,7 +5194,7 @@ Routine `GdiGetBitmapBitsSize` in the GDI graphics engine (`gdi32full.dll`) retr
 - **Internal Behavior / Modes:** Executes 7 conditional branch(es) and 0 loop(s) across ~60 decompiled lines.
 - **Direct Callees:** `gdi32full!CJSCAN`
 - **Callers (1 across corpus):** `gdi32!GdiGetBitmapBitsSize`
-- **Signature:** `std::uintptr_t CBNT_WINAPI GdiGetBitmapBitsSize(std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GdiGetBitmapBitsSize(std::uintptr_t surfaceLength)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5227,7 +5227,7 @@ Routine `GdiGetCharDimensions` in the GDI graphics engine (`gdi32full.dll`) retr
 | 2 | `outInt` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int on output. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::int32_t outIntVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiGetCharDimensions(nullptr, nullptr, &outIntVal);
@@ -5360,7 +5360,7 @@ The GdiGetPageCount function returns the number of pages in a print job.
 | 0 | `spoolFileHandle` | `HANDLE` | `in` | `8/4B` | Caller-supplied spool file handle, obtained by a previous call to GdiGetSpoolFileHandle. |
 
 - **Returns:** If the operation succeeds, the function returns the number of pages in the current print job. Otherwise the function returns zero.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiGetPageCount(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5385,7 +5385,7 @@ The GdiGetPageHandle function returns a handle to the specified page across a pr
 | 2 | `pdwPageType` | `std::uint32_t*` | `out` | `8/4B` | Caller-supplied pointer to a location that receives the page type. The possible page types are shown in the following table: \| Page Type \| Meaning \| \|---\|---\| \| EMF_PP_FORM \| The page is a form or has a watermark. |
 
 - **Returns:** If the operation succeeds, the function returns TRUE. Otherwise the function returns FALSE, and an error code can be obtained by calling GetLastError.
-- **Possible Error / Status Codes:** `ERROR_NO_MORE_ITEMS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_NO_MORE_ITEMS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t pdwPageTypeVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiGetPageHandle(nullptr, 0U, &pdwPageTypeVal);
@@ -5411,7 +5411,7 @@ The GdiGetSpoolFileHandle function returns a handle to a print job's EMF file.
 | 2 | `pwszDocName` | `wchar_t*` | `in` | `8/4B` | Caller-supplied pointer to the print job's document name. See the following Remarks section. |
 
 - **Returns:** If the operation succeeds, the function returns a spool file handle. Otherwise the function returns NULL.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 wchar_t pwszPrinterNameBuf[64]{};
 wchar_t pwszDocNameBuf[64]{};
@@ -5428,7 +5428,7 @@ Routine `GdiGetVariationStoreDelta` in the GDI graphics engine (`gdi32full.dll`)
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!std::vector<float,std::allocator<float> >::_Buy_nonzero`, `ucrtbase!memset`, `gdi32full!ItemVariationInterpolator::GetItemDelta`, `gdi32full!std::_Deallocate<16,0>`
 - **Callers (2 across corpus):** `gdi32!GdiGetVariationStoreDelta`, `gdi32full!CUspShapingFont::GetVariationStoreValue`
-- **Signature:** `std::uintptr_t CBNT_WINAPI GdiGetVariationStoreDelta(std::uintptr_t contextValue, std::uint32_t flags, std::uintptr_t contextValue2, std::uint32_t flags2, std::uint16_t codeUnit, std::uint16_t codeUnit2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GdiGetVariationStoreDelta(std::uintptr_t gdiTarget, std::uint32_t flags, std::uintptr_t gdiControl, std::uint32_t flags2, std::uint16_t codeUnit, std::uint16_t codeUnit2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5468,7 +5468,7 @@ The GdiGradientFill function fills rectangle and triangle structures.
 | 5 | `ulMode` | `std::uint32_t` | `in` | `4/4B` | The gradient fill mode. This parameter can be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiGradientFill(nullptr, nullptr, 0U, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5513,7 +5513,7 @@ Routine `GdiInitializeLanguagePack` in the GDI graphics engine (`gdi32full.dll`)
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiInitializeLanguagePack(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5621,7 +5621,7 @@ Routine `GdiIsUMPDSandboxingEnabled` in the GDI graphics engine (`gdi32full.dll`
 - **Signature:** `std::uintptr_t CBNT_WINAPI GdiIsUMPDSandboxingEnabled()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiIsUMPDSandboxingEnabled();
 if (res.has_value()) { /* consume *res */ }
@@ -5640,7 +5640,7 @@ Routine `GdiLoadType1Fonts` in the GDI graphics engine (`gdi32full.dll`) loads t
 - **Signature:** `std::int32_t CBNT_WINAPI GdiLoadType1Fonts()`
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_NO_MORE_ITEMS`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_NO_MORE_ITEMS`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiLoadType1Fonts();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5654,7 +5654,7 @@ Build 26340 `GDI graphics` constant-return stub for `play dc script` in `gdi32fu
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI GdiPlayDCScript(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6)`
+- **Signature:** `std::int32_t CBNT_WINAPI GdiPlayDCScript(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary, std::uintptr_t reservedAbiFieldTertiary, std::uintptr_t reservedAbiFieldQuaternary, std::uintptr_t reservedAbiFieldExtra)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5693,7 +5693,7 @@ Routine `GdiPlayEMF` in the GDI graphics engine (`gdi32full.dll`) implements pla
 | 4 | `userData` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing user data storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_MORE_ITEMS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_INVALID_USER_BUFFER`, `ERROR_OPERATION_ABORTED`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_MORE_ITEMS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_INVALID_USER_BUFFER`, `ERROR_OPERATION_ABORTED`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 wchar_t printerNameBuf[64]{};
 wchar_t docNameBuf[64]{};
@@ -5709,7 +5709,7 @@ Build 26340 `GDI graphics` constant-return stub for `play journal` in `gdi32full
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI GdiPlayJournal(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
+- **Signature:** `std::int32_t CBNT_WINAPI GdiPlayJournal(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary, std::uintptr_t reservedAbiFieldTertiary, std::uintptr_t reservedAbiFieldQuaternary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5747,7 +5747,7 @@ The GdiPlayPageEMF function plays the EMF records across a specified rectangle f
 | 4 | `prectClip` | `RECT*` | `in` | `8/4B` | Caller-supplied pointer to a RECT structure specifying the coordinates of the page's clip region (if any). Can be NULL . |
 
 - **Returns:** If the operation succeeds, the function returns TRUE . Otherwise the function returns FALSE , and an error code can be obtained by calling GetLastError .
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_INVALID_USER_BUFFER`, `ERROR_OPERATION_ABORTED`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_HANDLE_REVOKED`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_INVALID_USER_BUFFER`, `ERROR_OPERATION_ABORTED`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_HANDLE_REVOKED`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiPlayPageEMF(nullptr, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5763,7 +5763,7 @@ Routine `GdiPlayPrivatePageEMF` in the GDI graphics engine (`gdi32full.dll`) imp
 - **Direct Callees:** `gdi32full!GdiPlayPageEMF`
 - **Syscall Reach:** `NtQueryInformationProcess`, `NtQueryWnfStateData`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`
 - **Callers (1 across corpus):** `gdi32!GdiPlayPrivatePageEMF`
-- **Signature:** `std::int32_t CBNT_WINAPI GdiPlayPrivatePageEMF(HANDLE spoolFileHandle, std::uintptr_t contextValue, void* prectDocument)`
+- **Signature:** `std::int32_t CBNT_WINAPI GdiPlayPrivatePageEMF(HANDLE spoolFileHandle, std::uintptr_t deviceAttribute, void* prectDocument)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5772,7 +5772,7 @@ Routine `GdiPlayPrivatePageEMF` in the GDI graphics engine (`gdi32full.dll`) imp
 | 2 | `prectDocument` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing prect document storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_INVALID_USER_BUFFER`, `ERROR_OPERATION_ABORTED`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_INVALID_USER_BUFFER`, `ERROR_OPERATION_ABORTED`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiPlayPrivatePageEMF(nullptr, 0ULL, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5786,7 +5786,7 @@ Build 26340 `GDI graphics` constant-return stub for `play script` in `gdi32full.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI GdiPlayScript(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7)`
+- **Signature:** `std::int32_t CBNT_WINAPI GdiPlayScript(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary, std::uintptr_t reservedAbiFieldTertiary, std::uintptr_t reservedAbiFieldQuaternary, std::uintptr_t reservedAbiFieldExtra, std::uintptr_t reservedAbiFieldAux)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5846,7 +5846,7 @@ Routine `GdiProcessSetup` in the GDI graphics engine (`gdi32full.dll`) processes
 - **Signature:** `std::int32_t CBNT_WINAPI GdiProcessSetup()`
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiProcessSetup();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5865,7 +5865,7 @@ Routine `GdiQueryTable` in the GDI graphics engine (`gdi32full.dll`) queries tab
 - **Signature:** `void* CBNT_WINAPI GdiQueryTable()`
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiQueryTable();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5882,7 +5882,7 @@ Routine `GdiRealizationInfo` in the GDI graphics engine (`gdi32full.dll`) implem
 - **Direct Callees:** `gdi32!GdiGetEntry`, `ntdll!RtlEnterCriticalSection`, `gdi32full!pcfLocateCFONT`, `ucrtbase!memmove`, `gdi32full!ReturnValueTracer<long>::ReturnValueTracer<long>`, `ntdll!RtlLeaveCriticalSection`, `win32u!NtGdiGetRealizationInfo`, `ucrtbase!memset`, `gdi32full!HANDLE_TO_INDEX`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
 - **Callers (2 across corpus):** `gdi32!GdiRealizationInfo`, `gdi32full!GetFaceAndSizeMetrics`
-- **Signature:** `std::int32_t CBNT_WINAPI GdiRealizationInfo(HDC hdc, std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI GdiRealizationInfo(HDC hdc, std::uintptr_t gdiState)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5890,7 +5890,7 @@ Routine `GdiRealizationInfo` in the GDI graphics engine (`gdi32full.dll`) implem
 | 1 | `gdiState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `GdiRealizationInfo` to read GDI graphics fields. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiRealizationInfo(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5994,7 +5994,7 @@ Routine `GdiSetPixelFormat` in the GDI graphics engine (`gdi32full.dll`) configu
 - **Direct Callees:** `win32u!NtGdiSetPixelFormat`
 - **Syscall Reach:** `NtGdiSetPixelFormat`
 - **Callers (1 across corpus):** `gdi32!GdiSetPixelFormat`
-- **Signature:** `std::uintptr_t CBNT_WINAPI GdiSetPixelFormat(HDC dcHandle, std::uint32_t optionValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GdiSetPixelFormat(HDC dcHandle, std::uint32_t surfaceOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6047,7 +6047,7 @@ The GdiStartDocEMF function performs initialization operations for an EMF-format
 | 1 | `pDocInfo` | `void*` | `in` | `8/4B` | Caller-supplied pointer to a DOCINFOW structure (described in the Microsoft Window SDK documentation). |
 
 - **Returns:** If the operation succeeds, the function returns TRUE . Otherwise the function returns FALSE , and an error code can be obtained by calling GetLastError .
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiStartDocEMF(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6125,14 +6125,14 @@ Routine `GdiTrackHCreate` in the GDI graphics engine (`gdi32full.dll`) implement
 - **Direct Callees:** `kernel32!GetCurrentProcess`, `user32!NtUserGetGuiResources_0`, `kernelbase!InitOnceExecuteOnce`, `gdi32full!CGDIHandleLeakTracker::TrackHandleCreation`
 - **Syscall Reach:** `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
 - **Callers (43 across corpus):** `gdi32!CreateDCW`, `gdi32!CreateHalftonePalette`, `gdi32!CreateICW`, `gdi32!CreatePolygonRgn`, `gdi32!CreateRectRgn`, `gdi32!CreateRectRgnIndirect`
-- **Signature:** `HDC CBNT_WINAPI GdiTrackHCreate(std::uintptr_t contextValue)`
+- **Signature:** `HDC CBNT_WINAPI GdiTrackHCreate(std::uintptr_t gdiSubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `gdiSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GdiTrackHCreate` directly into `TrackHandleCreation` (slot 0) during GDI graphics processing. |
 
 - **Returns:** `HDC`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiTrackHCreate(0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6305,7 +6305,7 @@ The GetArcDirection function retrieves the current arc direction for the specifi
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle to the device context. |
 
-- **Returns:** The return value specifies the current arc direction; it can be any one of the following values:
+- **Returns:** The return value specifies the current arc direction; it can be any one of the documented status/error codes listed below.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetArcDirection(nullptr);
@@ -6468,7 +6468,7 @@ The GetBoundsRect function obtains the current accumulated bounding rectangle fo
 | 1 | `rect` | `RECT*` | `out` | `8/4B` | A pointer to the RECT structure that will receive the current bounding rectangle. The application's rectangle is returned in logical coordinates, and the bounding rectangle is returned in screen coordinates. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Specifies how the GetBoundsRect function will behave. This parameter can be the following value. |
 
-- **Returns:** The return value specifies the state of the accumulated bounding rectangle; it can be one of the following values.
+- **Returns:** The return value specifies the state of the accumulated bounding rectangle; it can be one of the documented status/error codes listed below.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetBoundsRect(nullptr, nullptr, 0U);
@@ -6877,7 +6877,7 @@ The GetCharacterPlacement function retrieves information about a character strin
 | 5 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Specifies how to process the string into the required arrays. This parameter can be one or more of the following values. |
 
 - **Returns:** If the function succeeds, the return value is the width and height of the string in logical units. The width is the low-order word and the height is the high-order word. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharacterPlacementA(nullptr, "", 0, 0, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -6905,7 +6905,7 @@ The GetCharacterPlacement function retrieves information about a character strin
 | 5 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Specifies how to process the string into the required arrays. This parameter can be one or more of the following values. |
 
 - **Returns:** If the function succeeds, the return value is the width and height of the string in logical units. The width is the low-order word and the height is the high-order word. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_FAIL`, `GDI_ERROR`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_FAIL`, `GDI_ERROR`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharacterPlacementW(nullptr, L"", 0, 0, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -7239,7 +7239,7 @@ The GetDIBits function retrieves the bits of the specified compatible bitmap and
 | 6 | `usage` | `std::uint32_t` | `in` | `4/4B` | The format of the bmiColors member of the BITMAPINFO structure. It must be one of the following values. |
 
 - **Returns:** If the lpvBits parameter is non- NULL and the function succeeds, the return value is the number of scan lines copied from the bitmap.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetDIBits(nullptr, nullptr, 0U, 0U, nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7309,7 +7309,7 @@ Routine `GetETM` in the GDI graphics engine (`gdi32full.dll`) retrieves ETM; inv
 | 1 | `pPalEntries` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pal entries storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetETM(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7344,7 +7344,7 @@ Routine `GetEUDCTimeStampExW` in the GDI graphics engine (`gdi32full.dll`) retri
 - **Direct Callees:** `win32u!NtGdiGetEudcTimeStampEx`
 - **Syscall Reach:** `NtGdiGetEudcTimeStampEx`
 - **Callers (1 across corpus):** `gdi32!GetEUDCTimeStampExW`
-- **Signature:** `std::uintptr_t CBNT_WINAPI GetEUDCTimeStampExW(std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GetEUDCTimeStampExW(std::uintptr_t gdiTarget)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7373,7 +7373,7 @@ The GetEnhMetaFile function creates a handle that identifies the enhanced-format
 | 0 | `name` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string that specifies the name of an enhanced metafile. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the enhanced metafile. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetEnhMetaFileA("");
 if (res.has_value()) { /* consume *res */ }
@@ -7557,7 +7557,7 @@ Routine `GetFontAssocStatus` in the GDI graphics engine (`gdi32full.dll`) retrie
 - **Direct Callees:** `win32u!NtGdiQueryFontAssocInfo`
 - **Syscall Reach:** `NtGdiQueryFontAssocInfo`
 - **Callers (1 across corpus):** `gdi32!GetFontAssocStatus`
-- **Signature:** `std::uintptr_t CBNT_WINAPI GetFontAssocStatus(std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GetFontAssocStatus(std::uintptr_t DcHandle)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7644,7 +7644,7 @@ Routine `GetFontFileData` in the GDI graphics engine (`gdi32full.dll`) retrieves
 | 4 | `bufferBytes` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of buffer bytes. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetFontFileData(0U, 0U, 0ULL, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7660,7 +7660,7 @@ Routine `GetFontFileInfo` in the GDI graphics engine (`gdi32full.dll`) retrieves
 - **Direct Callees:** `win32u!NtGdiGetFontFileInfo`, `ntdll!RtlpEnsureBufferSize`, `ucrtbase!memmove`, `ntdll!RtlNtPathNameToDosPathName`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`, `ntdll!RtlFreeAnsiString`
 - **Syscall Reach:** `NtGdiGetFontFileInfo`, `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`
 - **Callers (3 across corpus):** `d2d1!dxc::TextConvertor::FindOrCreateFontResource`, `dwrite!GdiFontFileLoader::FileInfo::FileInfo`, `gdi32!GetFontFileInfo`
-- **Signature:** `std::int32_t CBNT_WINAPI GetFontFileInfo(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uint64_t* outQword)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetFontFileInfo(std::uintptr_t gdiTarget, std::uintptr_t reservedAbiField, std::uintptr_t gdiControl, std::uintptr_t gdiExtent, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7712,7 +7712,7 @@ Routine `GetFontRealizationInfo` in the GDI graphics engine (`gdi32full.dll`) re
 - **Direct Callees:** `gdi32!GdiGetEntry`, `ntdll!RtlEnterCriticalSection`, `gdi32full!pcfLocateCFONT`, `ucrtbase!memmove`, `gdi32full!ReturnValueTracer<long>::ReturnValueTracer<long>`, `ntdll!RtlLeaveCriticalSection`, `win32u!NtGdiGetRealizationInfo`, `ucrtbase!memset`, `gdi32full!HANDLE_TO_INDEX`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
 - **Callers (5 across corpus):** `d2d1!dxc::TextConvertor::FindOrCreateFontResource`, `dwrite!GdiFontFileLoader::CreateFontFace`, `gdi32!GetFontRealizationInfo`, `gdi32full!ReverseCmap::GetMap`, `gdi32full!LoadFont`
-- **Signature:** `std::uintptr_t CBNT_WINAPI GetFontRealizationInfo(HDC hdc, std::uint32_t* outValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GetFontRealizationInfo(HDC hdc, std::uint32_t* Dst)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7720,7 +7720,7 @@ Routine `GetFontRealizationInfo` in the GDI graphics engine (`gdi32full.dll`) re
 | 1 | `Dst` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `GetFontRealizationInfo` directly into `memcpy` (slot 0) during GDI graphics processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetFontRealizationInfo(nullptr, &outValueVal);
@@ -7737,7 +7737,7 @@ Routine `GetFontResourceInfoW` in the GDI graphics engine (`gdi32full.dll`) retr
 - **Direct Callees:** `gdi32full!bMakePathNameW`, `gdi32full!cGetTTFFromFOT`, `ucrtbase!_o__wcsicmp`, `ucrtbase!memmove`, `gdi32full!pwszAllocNtMultiplePath`, `win32u!NtGdiGetFontResourceInfoInternalW`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
 - **Callers (1 across corpus):** `gdi32!GetFontResourceInfoW`
-- **Signature:** `std::uintptr_t CBNT_WINAPI GetFontResourceInfoW(wchar_t* fileName, std::uint32_t* outValue, void* context, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GetFontResourceInfoW(wchar_t* fileName, std::uint32_t* gdiValueOut, void* context, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7747,7 +7747,7 @@ Routine `GetFontResourceInfoW` in the GDI graphics engine (`gdi32full.dll`) retr
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_FILE_NOT_FOUND`, `ERROR_INTERNAL_ERROR`, `ERROR_SXS_KEY_NOT_FOUND`, `ERROR_SHARING_VIOLATION`, `E_INVALIDARG`, `EINVAL`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_FILE_NOT_FOUND`, `ERROR_INTERNAL_ERROR`, `ERROR_SXS_KEY_NOT_FOUND`, `ERROR_SHARING_VIOLATION`, `E_INVALIDARG`, `EINVAL`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t fileNameBuf[64]{};
 std::uint32_t outValueVal{};
@@ -7799,7 +7799,7 @@ The GetGlyphIndices function translates a string into an array of glyph indices.
 | 4 | `fl` | `std::uint32_t` | `in` | `4/4B` | Specifies how glyphs should be handled if they are not supported. This parameter can be the following value. |
 
 - **Returns:** If the function succeeds, it returns the number of bytes (for the ANSI function) or WORDs (for the Unicode function) converted. If the function fails, the return value is GDI_ERROR.
-- **Possible Error / Status Codes:** `GDI_ERROR`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `GDI_ERROR`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetGlyphIndicesA(nullptr, "", 0, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -7948,7 +7948,7 @@ Routine `GetHFONT` in the GDI graphics engine (`gdi32full.dll`) retrieves font; 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32!GdiGetEntry`
 - **Callers (1 across corpus):** `gdi32!GetHFONT`
-- **Signature:** `std::uintptr_t CBNT_WINAPI GetHFONT(std::uintptr_t param)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GetHFONT(std::uintptr_t gdiTarget)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7980,7 +7980,7 @@ The GetICMProfile function retrieves the file name of the current output color p
 | 2 | `pszFilename` | `char*` | `out` | `8/4B` | Points to the buffer that receives the path name of the profile. |
 
 - **Returns:** If this function succeeds, the return value is TRUE . It also returns TRUE if the lpszFilename parameter is NULL and the size required for the buffer is copied into lpcbName. If this function fails, the return value is FALSE .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 std::uint32_t pBufSizeVal{};
 char pszFilenameBuf[64]{};
@@ -8033,7 +8033,7 @@ The GetKerningPairs function retrieves the character-kerning pairs for the curre
 | 2 | `kernPair` | `KERNINGPAIR*` | `out` | `8/4B` | A pointer to an array of KERNINGPAIR structures that receives the kerning pairs. The array must contain at least as many structures as specified by the nNumPairs parameter. |
 
 - **Returns:** If the function succeeds, the return value is the number of kerning pairs returned. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetKerningPairsA(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8105,7 +8105,7 @@ The GetLogColorSpace function retrieves the color space definition identified by
 | 2 | `nSize` | `std::uint32_t` | `in` | `4/4B` | Specifies the maximum size of the buffer. |
 
 - **Returns:** If this function succeeds, the return value is TRUE. If this function fails, the return value is FALSE .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetLogColorSpaceA(HCOLORSPACE{}, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8174,7 +8174,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 0 | `name` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string that specifies the name of a metafile. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the metafile. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetMetaFileA("");
 if (res.has_value()) { /* consume *res */ }
@@ -8341,7 +8341,7 @@ The GetObject function retrieves information for the specified graphics object.
 | 2 | `pv` | `void*` | `out` | `8/4B` | A pointer to a buffer that receives the information about the specified graphics object. |
 
 - **Returns:** If the function succeeds, and lpvObject is a valid pointer, the return value is the number of bytes stored into the buffer.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetObjectA(nullptr, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8413,7 +8413,7 @@ The GetOutlineTextMetrics function retrieves text metrics for TrueType fonts.
 | 2 | `potm` | `void*` | `out, opt` | `8/4B` | A pointer to an OUTLINETEXTMETRIC structure. If this parameter is NULL , the function returns the size of the buffer required for the retrieved metric data. |
 
 - **Returns:** If the function succeeds, the return value is nonzero or the size of the required buffer. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetOutlineTextMetricsA(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8790,7 +8790,7 @@ Routine `GetStringBitmapA` in the GDI graphics engine (`gdi32full.dll`) retrieve
 - **Direct Callees:** `kernelbase!MultiByteToWideChar`, `win32u!NtGdiGetStringBitmapW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `gdi32!GetStringBitmapA`
-- **Signature:** `std::uintptr_t CBNT_WINAPI GetStringBitmapA(std::uintptr_t contextValue, const char* multiByteStr, std::uint32_t cbMultiByte, std::uint32_t flags, std::uintptr_t contextValue2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GetStringBitmapA(std::uintptr_t DcHandle, const char* multiByteStr, std::uint32_t cbMultiByte, std::uint32_t flags, std::uintptr_t gdiContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8801,7 +8801,7 @@ Routine `GetStringBitmapA` in the GDI graphics engine (`gdi32full.dll`) retrieve
 | 4 | `gdiContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `GetStringBitmapA` when dispatching through `MultiByteToWideChar`. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetStringBitmapA(0ULL, "", 0U, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -8849,7 +8849,7 @@ The GetSystemPaletteUse function retrieves the current state of the system (phys
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context. |
 
-- **Returns:** If the function succeeds, the return value is the current state of the system palette. This parameter can be one of the following values.
+- **Returns:** If the function succeeds, the return value is the current state of the system palette. This parameter can be one of the documented status/error codes listed below.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetSystemPaletteUse(nullptr);
@@ -8993,7 +8993,7 @@ The GetTextExtentExPoint function retrieves the number of characters in a specif
 | 6 | `size` | `SIZE*` | `out` | `8/4B` | A pointer to a SIZE structure that receives the dimensions of the string, in logical units. This parameter cannot be NULL . |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `S_OK`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 std::int32_t fitVal{};
 std::int32_t dxVal{};
@@ -9055,7 +9055,7 @@ The GetTextExtentExPoint function retrieves the number of characters in a specif
 | 6 | `size` | `SIZE*` | `out` | `8/4B` | A pointer to a SIZE structure that receives the dimensions of the string, in logical units. This parameter cannot be NULL . |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `S_OK`, `E_INVALIDARG`, `E_POINTER`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `E_INVALIDARG`, `E_POINTER`, `ERROR_FILE_NOT_FOUND`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::int32_t fitVal{};
 std::int32_t dxVal{};
@@ -9073,7 +9073,7 @@ Routine `GetTextExtentExPointWPri` in the GDI graphics engine (`gdi32full.dll`) 
 - **Direct Callees:** `win32u!NtGdiGetTextExtentExW`
 - **Syscall Reach:** `NtGdiGetTextExtentExW`
 - **Callers (1 across corpus):** `gdi32!GetTextExtentExPointWPri`
-- **Signature:** `std::uintptr_t CBNT_WINAPI GetTextExtentExPointWPri(std::uintptr_t param, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5, std::uintptr_t contextValue6)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GetTextExtentExPointWPri(std::uintptr_t DcHandle, std::uintptr_t Src, std::uintptr_t String2, std::uintptr_t MaxExtent, std::uintptr_t LpnFit, std::uintptr_t Dst, std::uintptr_t Size)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9138,7 +9138,7 @@ The GetTextExtentPoint32 function computes the width and height of the specified
 | 3 | `psizl` | `SIZE*` | `out` | `8/4B` | A pointer to a SIZE structure that receives the dimensions of the string, in logical units. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `GDI_ERROR`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `S_OK`, `E_INVALIDARG`, `E_POINTER`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `GDI_ERROR`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `E_INVALIDARG`, `E_POINTER`, `ERROR_FILE_NOT_FOUND`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetTextExtentPoint32W(nullptr, L"", 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9216,7 +9216,7 @@ The GetTextExtentPoint function computes the width and height of the specified s
 | 3 | `str` | `SIZE*` | `out` | `8/4B` | A pointer to a SIZE structure that receives the dimensions of the string, in logical units. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `GDI_ERROR`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `S_OK`, `E_INVALIDARG`, `E_POINTER`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `GDI_ERROR`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `E_INVALIDARG`, `E_POINTER`, `ERROR_FILE_NOT_FOUND`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetTextExtentPointW(nullptr, L"", 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9241,7 +9241,7 @@ The GetTextFace function retrieves the typeface name of the font that is selecte
 | 2 | `name` | `char*` | `out` | `8/4B` | A pointer to the buffer that receives the typeface name. If this parameter is NULL , the function returns the number of characters in the name, including the terminating null character. |
 
 - **Returns:** If the function succeeds, the return value is the number of characters copied to the buffer. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 char nameBuf[64]{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetTextFaceA(nullptr, 0, nameBuf);
@@ -9258,7 +9258,7 @@ Routine `GetTextFaceAliasW` in the GDI graphics engine (`gdi32full.dll`) retriev
 - **Direct Callees:** `win32u!NtGdiGetTextFaceW`, `gdi32!GdiSetLastError`
 - **Syscall Reach:** `NtGdiGetTextFaceW`
 - **Callers (2 across corpus):** `gdi32!GetTextFaceAliasW`, `gdi32full!ResolveFallbackFont`
-- **Signature:** `std::int32_t CBNT_WINAPI GetTextFaceAliasW(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetTextFaceAliasW(std::uintptr_t DcHandle, std::uintptr_t Source, std::uintptr_t Dst)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9340,7 +9340,7 @@ Routine `GetTextMetricsAImpl` in the GDI graphics engine (`gdi32full.dll`) retri
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetTextMetricsAImpl(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9365,7 +9365,7 @@ The GetTextMetrics function fills the specified buffer with the metrics for the 
 | 1 | `textMetric` | `TEXTMETRICW*` | `out` | `8/4B` | A pointer to the TEXTMETRIC structure that receives the text metrics. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetTextMetricsW(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9551,7 +9551,7 @@ Routine `IcmDeleteLocalDC` in the GDI graphics engine (`gdi32full.dll`) implemen
 - **Direct Callees:** `win32u!NtGdiSetIcmMode`, `ntdll!RtlEnterCriticalSection`, `gdi32full!IcmCleanupIcmInfo`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtGdiSetIcmMode`, `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`
 - **Callers (4 across corpus):** `gdi32!GdiReleaseDC`, `gdi32full!RestoreDCImpl`, `gdi32full!IcmInitLocalDC`, `gdi32full!InternalDeleteDC`
-- **Signature:** `std::uintptr_t CBNT_WINAPI IcmDeleteLocalDC(HDC hdc, std::uintptr_t contextValue, std::uint64_t* baseAddress)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI IcmDeleteLocalDC(HDC hdc, std::uintptr_t gdiState, std::uint64_t* baseAddress)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9560,7 +9560,7 @@ Routine `IcmDeleteLocalDC` in the GDI graphics engine (`gdi32full.dll`) implemen
 | 2 | `baseAddress` | `std::uint64_t*` | `in, opt` | `8/4B` | Pointer (`std::uint64_t*`) referencing base address storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint64_t baseAddressVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeIcmDeleteLocalDC(nullptr, 0ULL, &baseAddressVal);
@@ -9585,7 +9585,7 @@ Routine `IcmReleaseCachedColorSpace` in the GDI graphics engine (`gdi32full.dll`
 | 0 | `targetObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing target object storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeIcmReleaseCachedColorSpace(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -9609,7 +9609,7 @@ Routine `InternalDeleteDC` in the GDI graphics engine (`gdi32full.dll`) implemen
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeInternalDeleteDC(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9633,7 +9633,7 @@ The IntersectClipRect function creates a new clipping region from the intersecti
 | 3 | `right` | `std::int32_t` | `in` | `4/4B` | The x-coordinate, in logical units, of the lower-right corner of the rectangle. |
 | 4 | `bottom` | `std::int32_t` | `in` | `4/4B` | The y-coordinate, in logical units, of the lower-right corner of the rectangle. |
 
-- **Returns:** The return value specifies the new clipping region's type and can be one of the following values.
+- **Returns:** The return value specifies the new clipping region's type and can be one of the documented status/error codes listed below.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeIntersectClipRect(nullptr, 0, 0, 0, 0);
@@ -9700,7 +9700,7 @@ Routine `IsValidEnhMetaRecord` in the GDI graphics engine (`gdi32full.dll`) test
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!MRCREATEBRUSHINDIRECT::bCheckRecord`
 - **Callers (1 across corpus):** `gdi32!IsValidEnhMetaRecord`
-- **Signature:** `std::int32_t CBNT_WINAPI IsValidEnhMetaRecord(std::uintptr_t contextValue, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI IsValidEnhMetaRecord(std::uintptr_t gdiSubject, std::uint32_t* gdiValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9848,7 +9848,7 @@ Routine `LpkDrawTextEx` in the GDI graphics engine (`gdi32full.dll`) implements 
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~20 decompiled lines.
 - **Direct Callees:** `gdi32full!LpkCharsetDraw`, `gdi32full!LpkGetNextWord`
-- **Signature:** `std::int32_t CBNT_WINAPI LpkDrawTextEx(HDC hdc, std::uintptr_t contextValue, std::int32_t iY, const wchar_t* pString, std::int32_t cString, std::int32_t value, std::int32_t value2, std::uintptr_t contextValue2, std::int32_t value3, std::int32_t value4)`
+- **Signature:** `std::int32_t CBNT_WINAPI LpkDrawTextEx(HDC hdc, std::uintptr_t reservedAbiField, std::int32_t iY, const wchar_t* pString, std::int32_t cString, std::int32_t value, std::int32_t value2, std::uintptr_t gdiState, std::int32_t value3, std::int32_t value4)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9923,7 +9923,7 @@ Routine `LpkGetCharacterPlacement` in the GDI graphics engine (`gdi32full.dll`) 
 | 6 | `reserved` | `std::int32_t` | `in, opt` | `4/4B` | Reserved ABI parameter (`std::int32_t`); ignored by the retired stub. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_FAIL`, `GDI_ERROR`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_FAIL`, `GDI_ERROR`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeLpkGetCharacterPlacement(nullptr, L"", 0, 0, nullptr, 0U, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -9954,7 +9954,7 @@ Routine `LpkGetTextExtentExPoint` in the GDI graphics engine (`gdi32full.dll`) i
 | 8 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `S_OK`, `E_INVALIDARG`, `E_POINTER`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `E_INVALIDARG`, `E_POINTER`, `ERROR_FILE_NOT_FOUND`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::int32_t fitVal{};
 std::int32_t piDxVal{};
@@ -9979,7 +9979,7 @@ Routine `LpkInitialize` in the GDI graphics engine (`gdi32full.dll`) implements 
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeLpkInitialize(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10037,7 +10037,7 @@ Routine `LpkTabbedTextOut` in the GDI graphics engine (`gdi32full.dll`) implemen
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!GetBkMode`, `gdi32full!GetViewportExtEx`, `gdi32full!GetWindowExtEx`, `gdi32full!GetTextAlign`, `gdi32!SetTextAlign`, `gdi32full!GetObjectType`, `gdi32full!LpkStringAnalyse`, `gdi32full!ScriptStringOut`, `gdi32full!ScriptStringFree`, `gdi32full!GdiIsPlayMetafileDC`
 - **Syscall Reach:** `NtGdiGetDCPoint`, `NtGdiGetDCDword`, `NtGdiGetDCDpiScaleValue`, `NtGdiTransformPoints`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`
-- **Signature:** `std::uintptr_t CBNT_WINAPI LpkTabbedTextOut(HDC hdc, std::int32_t iX, std::int32_t iY, std::uintptr_t contextValue, std::int32_t value, std::int32_t value2, std::uint32_t* outValue, std::int32_t value3, std::int32_t value4, std::int32_t value5, std::int32_t value6, std::int32_t value7)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI LpkTabbedTextOut(HDC hdc, std::int32_t iX, std::int32_t iY, std::uintptr_t gdiExtent, std::int32_t value, std::int32_t value2, std::uint32_t* gdiValueOut, std::int32_t value3, std::int32_t value4, std::int32_t value5, std::int32_t value6, std::int32_t value7)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10055,7 +10055,7 @@ Routine `LpkTabbedTextOut` in the GDI graphics engine (`gdi32full.dll`) implemen
 | 11 | `value7` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value7. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `GDI_ERROR`, `S_OK`, `E_INVALIDARG`, `CLR_INVALID`, `E_OUTOFMEMORY`, `E_FAIL`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `GDI_ERROR`, `E_INVALIDARG`, `CLR_INVALID`, `E_OUTOFMEMORY`, `E_FAIL`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeLpkTabbedTextOut(nullptr, 0, 0, 0ULL, 0, 0, &outValueVal, 0, 0, 0, 0, 0);
@@ -10107,7 +10107,7 @@ Routine `MF_DeleteObjectHelper` in the GDI graphics engine (`gdi32full.dll`) imp
 | 0 | `targetObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing target object storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeMF_DeleteObjectHelper(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10178,7 +10178,7 @@ Build 26340 `Win32 GDI subsystem` constant-return stub for `moderncore create ic
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI ModerncoreCreateICW(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
+- **Signature:** `std::int32_t CBNT_WINAPI ModerncoreCreateICW(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary, std::uintptr_t reservedAbiFieldTertiary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10202,7 +10202,7 @@ Build 26340 `Win32 GDI subsystem` constant-return stub for `moderncore delete dc
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI ModerncoreDeleteDC(std::uintptr_t unused1)`
+- **Signature:** `std::int32_t CBNT_WINAPI ModerncoreDeleteDC(std::uintptr_t reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10317,7 +10317,7 @@ Routine `NamedEscape` in the GDI graphics engine (`gdi32full.dll`) implements na
 - **Direct Callees:** `gdi32!pldcGet`, `gdi32full!vSAPCallback`, `gdi32full!MF_WriteNamedEscape`, `win32u!NtGdiExtEscape`, `gdi32!GdiSetLastError`
 - **Syscall Reach:** `NtGdiExtEscape`
 - **Callers (4 across corpus):** `gdi32!GdipIsAssertEnabled`, `gdi32!NamedEscape`, `gdi32full!MRNAMEDESCAPE::bPlay`, `gdi32full!CreateScaledCompatibleBitmap`
-- **Signature:** `std::int32_t CBNT_WINAPI NamedEscape(std::uintptr_t contextValue, const wchar_t* wideText, std::uint32_t flags, std::size_t count, void* src, std::int32_t value, std::uintptr_t contextValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NamedEscape(std::uintptr_t flagsPrimary, const wchar_t* wideText, std::uint32_t flags, std::size_t count, void* src, std::int32_t value, std::uintptr_t address)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10367,7 +10367,7 @@ Routine `NtGdiAbortPath` in the GDI graphics engine (`gdi32full.dll`) aborts pat
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiAbortPath`
 - **Syscall Reach:** `NtGdiAbortPath`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiAbortPath(std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiAbortPath(std::uintptr_t Hdc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10412,7 +10412,7 @@ Routine `NtGdiAddFontMemResourceEx` in the GDI graphics engine (`gdi32full.dll`)
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiAddFontMemResourceEx`
 - **Syscall Reach:** `NtGdiAddFontMemResourceEx`
-- **Signature:** `HANDLE CBNT_WINAPI NtGdiAddFontMemResourceEx(std::uintptr_t contextValue, std::uint32_t flags, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4)`
+- **Signature:** `HANDLE CBNT_WINAPI NtGdiAddFontMemResourceEx(std::uintptr_t FileView, std::uint32_t flags, std::uintptr_t src, std::uintptr_t size, std::uintptr_t NumFonts)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10514,7 +10514,7 @@ Routine `NtGdiAlphaBlend` in the GDI graphics engine (`gdi32full.dll`) implement
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiAlphaBlend`
 - **Syscall Reach:** `NtGdiAlphaBlend`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiAlphaBlend(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::int32_t value, std::uintptr_t contextValue5, std::int32_t value2, std::int32_t value3, std::int32_t value4, std::int32_t value5, std::int32_t value6, std::uintptr_t contextValue6)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiAlphaBlend(std::uintptr_t HdcDest, std::uintptr_t XoriginDest, std::uintptr_t YoriginDest, std::uintptr_t Dest, std::int32_t value, std::uintptr_t HdcSrc, std::int32_t value2, std::int32_t value3, std::int32_t value4, std::int32_t value5, std::int32_t value6, std::uintptr_t hcmXform)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10547,7 +10547,7 @@ Routine `NtGdiAngleArc` in the GDI graphics engine (`gdi32full.dll`) implements 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiAngleArc`
 - **Syscall Reach:** `NtGdiAngleArc`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiAngleArc(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uint32_t flags, std::int32_t value, std::int32_t value2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiAngleArc(std::uintptr_t Hdc, std::uintptr_t gdiAttribute, std::uintptr_t gdiControl, std::uint32_t flags, std::int32_t value, std::int32_t value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10592,7 +10592,7 @@ Routine `NtGdiArcInternal` in the GDI graphics engine (`gdi32full.dll`) implemen
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiArcInternal`
 - **Syscall Reach:** `NtGdiArcInternal`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiArcInternal(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::int32_t value, std::int32_t value2, std::int32_t value3, std::int32_t value4, std::int32_t value5, std::int32_t value6)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiArcInternal(std::uintptr_t gdiSubject, std::uintptr_t Hdc, std::uintptr_t X1, std::uintptr_t Y1, std::int32_t value, std::int32_t value2, std::int32_t value3, std::int32_t value4, std::int32_t value5, std::int32_t value6)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10623,7 +10623,7 @@ Routine `NtGdiBRUSHOBJ_DeleteRbrush` in the GDI graphics engine (`gdi32full.dll`
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiBRUSHOBJ_DeleteRbrush`
 - **Syscall Reach:** `NtGdiBRUSHOBJ_DeleteRbrush`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiBRUSHOBJ_DeleteRbrush(std::uintptr_t BRUSHOBJ_DeleteRbrushObject, std::uintptr_t parameter)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiBRUSHOBJ_DeleteRbrush(std::uintptr_t BRUSHOBJ_DeleteRbrushObject, std::uintptr_t gdiAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10735,7 +10735,7 @@ Routine `NtGdiBeginGdiRendering` in the GDI graphics engine (`gdi32full.dll`) be
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiBeginGdiRendering`
 - **Syscall Reach:** `NtGdiBeginGdiRendering`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiBeginGdiRendering(std::uintptr_t gdiRenderingContext, std::uintptr_t parameter, std::uintptr_t parameter2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiBeginGdiRendering(std::uintptr_t gdiRenderingContext, std::uintptr_t gdiAttribute, std::uintptr_t gdiControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10781,7 +10781,7 @@ Routine `NtGdiBitBlt` in the GDI graphics engine (`gdi32full.dll`) implements bi
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiBitBlt`
 - **Syscall Reach:** `NtGdiBitBlt`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiBitBlt(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::int32_t value, std::uintptr_t contextValue5, std::int32_t value2, std::int32_t value3, std::int32_t value4, std::int32_t value5, std::int32_t value6)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiBitBlt(std::uintptr_t Hdc, std::uintptr_t surfaceAttribute, std::uintptr_t surfaceControl, std::uintptr_t Cx, std::int32_t value, std::uintptr_t HdcSrc, std::int32_t value2, std::int32_t value3, std::int32_t value4, std::int32_t value5, std::int32_t value6)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10931,14 +10931,14 @@ Routine `NtGdiCheckBitmapBits` in the GDI graphics engine (`gdi32full.dll`) chec
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCheckBitmapBits`
 - **Syscall Reach:** `NtGdiCheckBitmapBits`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCheckBitmapBits(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uint32_t flags, std::int32_t value, std::int32_t value2, std::uintptr_t contextValue5)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCheckBitmapBits(std::uintptr_t Hdc, std::uintptr_t RGBTriple, std::uintptr_t RGBTriplePrimary, std::uintptr_t surfaceExtent, std::uint32_t flags, std::int32_t value, std::int32_t value2, std::uintptr_t DlpBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCheckBitmapBits` directly into `__imp_NtGdiCheckBitmapBits` (slot 0) during bitmap or surface processing. |
 | 1 | `RGBTriple` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCheckBitmapBits` directly into `__imp_NtGdiCheckBitmapBits` (slot 1) during bitmap or surface processing. |
 | 2 | `RGBTriplePrimary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCheckBitmapBits` directly into `__imp_NtGdiCheckBitmapBits` (slot 2) during bitmap or surface processing. |
-| 3 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCheckBitmapBits` directly into `__imp_NtGdiCheckBitmapBits` (slot 3) during bitmap or surface processing. |
+| 3 | `surfaceExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCheckBitmapBits` directly into `__imp_NtGdiCheckBitmapBits` (slot 3) during bitmap or surface processing. |
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 6 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
@@ -11028,7 +11028,7 @@ Routine `NtGdiColorCorrectPalette` in the GDI graphics engine (`gdi32full.dll`) 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiColorCorrectPalette`
 - **Syscall Reach:** `NtGdiColorCorrectPalette`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiColorCorrectPalette(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint32_t flags, std::uint32_t flags2, std::uintptr_t contextValue3, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiColorCorrectPalette(std::uintptr_t Hdc, std::uintptr_t Pal, std::uint32_t flags, std::uint32_t flags2, std::uintptr_t Num, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11174,7 +11174,7 @@ Routine `NtGdiCreateBitmap` in the GDI graphics engine (`gdi32full.dll`) creates
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateBitmap`
 - **Syscall Reach:** `NtGdiCreateBitmap`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreateBitmap(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint32_t flags, std::uint32_t flags2, std::uintptr_t contextValue3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreateBitmap(std::uintptr_t Width, std::uintptr_t Height, std::uint32_t flags, std::uint32_t flags2, std::uintptr_t Bits)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11298,7 +11298,7 @@ Routine `NtGdiCreateColorTransform` in the GDI graphics engine (`gdi32full.dll`)
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateColorTransform`
 - **Syscall Reach:** `NtGdiCreateColorTransform`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreateColorTransform(HDC dcHandle, const void* inputBlock16, void* outputBuffer, std::uint32_t optionValue, void* outputBuffer2, std::uintptr_t enabled, void* outputBuffer3, std::uintptr_t enabled2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreateColorTransform(HDC dcHandle, const void* inputBlock16, void* outputBuffer, std::uint32_t paintOptions, void* outputBuffer2, std::uintptr_t enabled, void* outputBuffer3, std::uintptr_t enabled2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11373,14 +11373,14 @@ Routine `NtGdiCreateDIBBrush` in the GDI graphics engine (`gdi32full.dll`) creat
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateDIBBrush`
 - **Syscall Reach:** `NtGdiCreateDIBBrush`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreateDIBBrush(std::uintptr_t contextValue, std::uint32_t flags, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::int32_t value, std::uintptr_t contextValue4)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreateDIBBrush(std::uintptr_t src, std::uint32_t flags, std::uintptr_t size, std::uintptr_t paintExtent, std::int32_t value, std::uintptr_t PackedDIB)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBBrush` directly into `__imp_NtGdiCreateDIBBrush` (slot 0) during brush, pen, or color state processing. |
+| 0 | `src` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBBrush` directly into `__imp_NtGdiCreateDIBBrush` (slot 0) during brush, pen, or color state processing. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBBrush` directly into `__imp_NtGdiCreateDIBBrush` (slot 2) during brush, pen, or color state processing. |
-| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBBrush` directly into `__imp_NtGdiCreateDIBBrush` (slot 3) during brush, pen, or color state processing. |
+| 2 | `size` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBBrush` directly into `__imp_NtGdiCreateDIBBrush` (slot 2) during brush, pen, or color state processing. |
+| 3 | `paintExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBBrush` directly into `__imp_NtGdiCreateDIBBrush` (slot 3) during brush, pen, or color state processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 5 | `PackedDIB` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBBrush` directly into `__imp_NtGdiCreateDIBBrush` (slot 5) during brush, pen, or color state processing. |
 
@@ -11400,12 +11400,12 @@ Routine `NtGdiCreateDIBSection` in the GDI graphics engine (`gdi32full.dll`) cre
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateDIBSection`
 - **Syscall Reach:** `NtGdiCreateDIBSection`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreateDIBSection(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint32_t flags, std::uintptr_t contextValue3, std::int32_t value, std::int32_t value2, std::int32_t value3, void* context, std::uintptr_t contextValue4)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreateDIBSection(std::uintptr_t Hdc, std::uintptr_t handle, std::uint32_t flags, std::uintptr_t Pbmi, std::int32_t value, std::int32_t value2, std::int32_t value3, void* context, std::uintptr_t PbmiPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBSection` directly into `__imp_NtGdiCreateDIBSection` (slot 0) during GDI graphics processing. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBSection` directly into `__imp_NtGdiCreateDIBSection` (slot 1) during GDI graphics processing. |
+| 1 | `handle` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBSection` directly into `__imp_NtGdiCreateDIBSection` (slot 1) during GDI graphics processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 3 | `Pbmi` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBSection` directly into `__imp_NtGdiCreateDIBSection` (slot 3) during GDI graphics processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
@@ -11430,13 +11430,13 @@ Routine `NtGdiCreateDIBitmapInternal` in the GDI graphics engine (`gdi32full.dll
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateDIBitmapInternal`
 - **Syscall Reach:** `NtGdiCreateDIBitmapInternal`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreateDIBitmapInternal(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uint32_t flags, const void* inputBuffer, std::uintptr_t contextValue4, std::int32_t value, std::int32_t value2, std::int32_t value3, std::int32_t value4, std::uintptr_t contextValue5)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreateDIBitmapInternal(std::uintptr_t Hdc, std::uintptr_t surfaceAttribute, std::uintptr_t surfaceControl, std::uint32_t flags, const void* inputBuffer, std::uintptr_t Pbmi, std::int32_t value, std::int32_t value2, std::int32_t value3, std::int32_t value4, std::uintptr_t surfaceControlPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBitmapInternal` directly into `__imp_NtGdiCreateDIBitmapInternal` (slot 0) during bitmap or surface processing. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBitmapInternal` directly into `__imp_NtGdiCreateDIBitmapInternal` (slot 1) during bitmap or surface processing. |
-| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBitmapInternal` directly into `__imp_NtGdiCreateDIBitmapInternal` (slot 2) during bitmap or surface processing. |
+| 1 | `surfaceAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBitmapInternal` directly into `__imp_NtGdiCreateDIBitmapInternal` (slot 1) during bitmap or surface processing. |
+| 2 | `surfaceControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBitmapInternal` directly into `__imp_NtGdiCreateDIBitmapInternal` (slot 2) during bitmap or surface processing. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 4 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 5 | `Pbmi` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBitmapInternal` directly into `__imp_NtGdiCreateDIBitmapInternal` (slot 5) during bitmap or surface processing. |
@@ -11444,7 +11444,7 @@ Routine `NtGdiCreateDIBitmapInternal` in the GDI graphics engine (`gdi32full.dll
 | 7 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 8 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
 | 9 | `value4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value4. |
-| 10 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBitmapInternal` directly into `__imp_NtGdiCreateDIBitmapInternal` (slot 10) during bitmap or surface processing. |
+| 10 | `surfaceControlPrimary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBitmapInternal` directly into `__imp_NtGdiCreateDIBitmapInternal` (slot 10) during bitmap or surface processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11509,13 +11509,13 @@ Routine `NtGdiCreateHatchBrushInternal` in the GDI graphics engine (`gdi32full.d
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateHatchBrushInternal`
 - **Syscall Reach:** `NtGdiCreateHatchBrushInternal`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreateHatchBrushInternal(std::uintptr_t contextValue, std::uint32_t flags, std::uintptr_t contextValue2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreateHatchBrushInternal(std::uintptr_t Hatch, std::uint32_t flags, std::uintptr_t paintControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Hatch` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateHatchBrushInternal` directly into `__imp_NtGdiCreateHatchBrushInternal` (slot 0) during brush, pen, or color state processing. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateHatchBrushInternal` directly into `__imp_NtGdiCreateHatchBrushInternal` (slot 2) during brush, pen, or color state processing. |
+| 2 | `paintControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateHatchBrushInternal` directly into `__imp_NtGdiCreateHatchBrushInternal` (slot 2) during brush, pen, or color state processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11555,7 +11555,7 @@ Routine `NtGdiCreateOPMProtectedOutput` in the GDI graphics engine (`gdi32full.d
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateOPMProtectedOutput`
 - **Syscall Reach:** `NtGdiCreateOPMProtectedOutput`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreateOPMProtectedOutput(void* inputBuffer, void* outputPointer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreateOPMProtectedOutput(void* inputBuffer, void* gdiResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11628,7 +11628,7 @@ Routine `NtGdiCreatePatternBrushInternal` in the GDI graphics engine (`gdi32full
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreatePatternBrushInternal`
 - **Syscall Reach:** `NtGdiCreatePatternBrushInternal`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreatePatternBrushInternal(HBITMAP bitmapHandle, std::uintptr_t parameter, std::uintptr_t parameter2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreatePatternBrushInternal(HBITMAP bitmapHandle, std::uintptr_t paintAttribute, std::uintptr_t paintControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11652,14 +11652,14 @@ Routine `NtGdiCreatePen` in the GDI graphics engine (`gdi32full.dll`) creates pe
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreatePen`
 - **Syscall Reach:** `NtGdiCreatePen`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreatePen(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint32_t flags, std::uintptr_t contextValue3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreatePen(std::uintptr_t Style, std::uintptr_t Width, std::uint32_t flags, std::uintptr_t paintExtent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Style` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreatePen` directly into `__imp_NtGdiCreatePen` (slot 0) during brush, pen, or color state processing. |
 | 1 | `Width` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreatePen` directly into `__imp_NtGdiCreatePen` (slot 1) during brush, pen, or color state processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreatePen` directly into `__imp_NtGdiCreatePen` (slot 3) during brush, pen, or color state processing. |
+| 3 | `paintExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreatePen` directly into `__imp_NtGdiCreatePen` (slot 3) during brush, pen, or color state processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11729,7 +11729,7 @@ Routine `NtGdiCreateServerMetaFile` in the GDI graphics engine (`gdi32full.dll`)
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateServerMetaFile`
 - **Syscall Reach:** `NtGdiCreateServerMetaFile`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreateServerMetaFile(std::uintptr_t serverMetaFileContext, std::uint32_t optionValue, const void* inputBuffer, std::uintptr_t length, std::uintptr_t parameter, std::uintptr_t parameter2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreateServerMetaFile(std::uintptr_t serverMetaFileContext, std::uint32_t deviceOptions, const void* inputBuffer, std::uintptr_t length, std::uintptr_t deviceContext, std::uintptr_t deviceAuxData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11756,12 +11756,12 @@ Routine `NtGdiCreateSessionMappedDIBSection` in the GDI graphics engine (`gdi32f
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateSessionMappedDIBSection`
 - **Syscall Reach:** `NtGdiCreateSessionMappedDIBSection`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreateSessionMappedDIBSection(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint32_t flags, std::uintptr_t contextValue3, std::int32_t value, std::int32_t value2, std::int32_t value3, void* context)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreateSessionMappedDIBSection(std::uintptr_t Hdc, std::uintptr_t handle, std::uint32_t flags, std::uintptr_t Pbmi, std::int32_t value, std::int32_t value2, std::int32_t value3, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateSessionMappedDIBSection` directly into `__imp_NtGdiCreateSessionMappedDIBSection` (slot 0) during GDI graphics processing. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateSessionMappedDIBSection` directly into `__imp_NtGdiCreateSessionMappedDIBSection` (slot 1) during GDI graphics processing. |
+| 1 | `handle` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateSessionMappedDIBSection` directly into `__imp_NtGdiCreateSessionMappedDIBSection` (slot 1) during GDI graphics processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 3 | `Pbmi` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateSessionMappedDIBSection` directly into `__imp_NtGdiCreateSessionMappedDIBSection` (slot 3) during GDI graphics processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
@@ -11785,12 +11785,12 @@ Routine `NtGdiCreateSolidBrush` in the GDI graphics engine (`gdi32full.dll`) cre
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateSolidBrush`
 - **Syscall Reach:** `NtGdiCreateSolidBrush`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreateSolidBrush(std::uint32_t flags, std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiCreateSolidBrush(std::uint32_t flags, std::uintptr_t hbr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateSolidBrush` directly into `__imp_NtGdiCreateSolidBrush` (slot 1) during brush, pen, or color state processing. |
+| 1 | `hbr` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateSolidBrush` directly into `__imp_NtGdiCreateSolidBrush` (slot 1) during brush, pen, or color state processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11807,7 +11807,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `d3d context create` 
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiD3dContextCreate(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiD3dContextCreate(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary, std::uintptr_t reservedAbiFieldTertiary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11831,7 +11831,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `d3d context destroy`
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiD3dContextDestroy(std::uintptr_t unused1)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiD3dContextDestroy(std::uintptr_t reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11852,7 +11852,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `d3d context destroy 
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiD3dContextDestroyAll(std::uintptr_t unused1)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiD3dContextDestroyAll(std::uintptr_t reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11873,7 +11873,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `d3d draw primitives2
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiD3dDrawPrimitives2(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiD3dDrawPrimitives2(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary, std::uintptr_t reservedAbiFieldTertiary, std::uintptr_t reservedAbiFieldQuaternary, std::uintptr_t reservedAbiFieldExtra, std::uintptr_t reservedAbiFieldAux)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11900,7 +11900,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `d3d validate texture
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiD3dValidateTextureStageState(std::uintptr_t unused1)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiD3dValidateTextureStageState(std::uintptr_t reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11922,7 +11922,7 @@ Routine `NtGdiDDCCIGetCapabilitiesString` in the GDI graphics engine (`gdi32full
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDDCCIGetCapabilitiesString`
 - **Syscall Reach:** `NtGdiDDCCIGetCapabilitiesString`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiDDCCIGetCapabilitiesString(std::uint32_t optionValue, std::uint32_t optionValue2, std::uint32_t enabled)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiDDCCIGetCapabilitiesString(std::uint32_t deviceOptions, std::uint32_t deviceOptionsPrimary, std::uint32_t enabled)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11946,7 +11946,7 @@ Routine `NtGdiDDCCIGetCapabilitiesStringLength` in the GDI graphics engine (`gdi
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDDCCIGetCapabilitiesStringLength`
 - **Syscall Reach:** `NtGdiDDCCIGetCapabilitiesStringLength`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiDDCCIGetCapabilitiesStringLength(std::uint32_t optionValue, void* outputBuffer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiDDCCIGetCapabilitiesStringLength(std::uint32_t deviceOptions, void* outputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11969,7 +11969,7 @@ Routine `NtGdiDDCCIGetTimingReport` in the GDI graphics engine (`gdi32full.dll`)
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDDCCIGetTimingReport`
 - **Syscall Reach:** `NtGdiDDCCIGetTimingReport`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiDDCCIGetTimingReport(std::uint32_t optionValue, void* outputBuffer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiDDCCIGetTimingReport(std::uint32_t deviceOptions, void* outputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11992,7 +11992,7 @@ Routine `NtGdiDDCCIGetVCPFeature` in the GDI graphics engine (`gdi32full.dll`) i
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDDCCIGetVCPFeature`
 - **Syscall Reach:** `NtGdiDDCCIGetVCPFeature`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiDDCCIGetVCPFeature(std::uint32_t optionValue, std::uint32_t value, void* outputBuffer, void* outputBuffer2, void* outputBuffer3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiDDCCIGetVCPFeature(std::uint32_t deviceOptions, std::uint32_t value, void* outputBuffer, void* outputBuffer2, void* outputBuffer3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12018,7 +12018,7 @@ Routine `NtGdiDDCCISaveCurrentSettings` in the GDI graphics engine (`gdi32full.d
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDDCCISaveCurrentSettings`
 - **Syscall Reach:** `NtGdiDDCCISaveCurrentSettings`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiDDCCISaveCurrentSettings(std::uint32_t optionValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiDDCCISaveCurrentSettings(std::uint32_t deviceOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12040,7 +12040,7 @@ Routine `NtGdiDDCCISetVCPFeature` in the GDI graphics engine (`gdi32full.dll`) i
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDDCCISetVCPFeature`
 - **Syscall Reach:** `NtGdiDDCCISetVCPFeature`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiDDCCISetVCPFeature(std::uint32_t optionValue, std::uint32_t value, std::uint32_t flags)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiDDCCISetVCPFeature(std::uint32_t deviceOptions, std::uint32_t value, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12063,7 +12063,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd add attached surf
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdAddAttachedSurface(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdAddAttachedSurface(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12086,7 +12086,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd alpha blt` in `gd
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdAlphaBlt(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdAlphaBlt(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12109,7 +12109,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd attach surface` i
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdAttachSurface(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdAttachSurface(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12131,7 +12131,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd begin mo comp fra
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdBeginMoCompFrame(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdBeginMoCompFrame(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12153,7 +12153,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd blt` in `gdi32ful
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdBlt(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdBlt(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12176,7 +12176,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd can create d3 d b
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdCanCreateD3DBuffer(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdCanCreateD3DBuffer(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12198,7 +12198,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd can create surfac
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdCanCreateSurface(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdCanCreateSurface(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12220,7 +12220,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd color control` in
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdColorControl(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdColorControl(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12242,7 +12242,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd create d3 d buffe
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdCreateD3DBuffer(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7, std::uintptr_t unused8)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdCreateD3DBuffer(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary, std::uintptr_t reservedAbiFieldTertiary, std::uintptr_t reservedAbiFieldQuaternary, std::uintptr_t reservedAbiFieldExtra, std::uintptr_t reservedAbiFieldAux, std::uintptr_t reservedAbiFieldAlt)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12270,7 +12270,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd create direct dra
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdCreateDirectDrawObject(std::uintptr_t unused1)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdCreateDirectDrawObject(std::uintptr_t reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12316,7 +12316,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd create mo comp` i
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdCreateMoComp(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdCreateMoComp(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12338,7 +12338,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd create surface` i
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdCreateSurface(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7, std::uintptr_t unused8)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdCreateSurface(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary, std::uintptr_t reservedAbiFieldTertiary, std::uintptr_t reservedAbiFieldQuaternary, std::uintptr_t reservedAbiFieldExtra, std::uintptr_t reservedAbiFieldAux, std::uintptr_t reservedAbiFieldAlt)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12366,7 +12366,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd create surface ex
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdCreateSurfaceEx(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdCreateSurfaceEx(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12389,7 +12389,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd create surface ob
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdCreateSurfaceObject(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdCreateSurfaceObject(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary, std::uintptr_t reservedAbiFieldTertiary, std::uintptr_t reservedAbiFieldQuaternary, std::uintptr_t reservedAbiFieldExtra)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12415,7 +12415,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd delete direct dra
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdDeleteDirectDrawObject(std::uintptr_t unused1)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdDeleteDirectDrawObject(std::uintptr_t reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12436,7 +12436,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd delete surface ob
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdDeleteSurfaceObject(std::uintptr_t unused1)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdDeleteSurfaceObject(std::uintptr_t reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12457,7 +12457,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd destroy d3 d buff
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdDestroyD3DBuffer(std::uintptr_t unused1)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdDestroyD3DBuffer(std::uintptr_t reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12501,7 +12501,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd destroy mo comp` 
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdDestroyMoComp(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdDestroyMoComp(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12523,7 +12523,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd destroy surface` 
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdDestroySurface(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdDestroySurface(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12545,7 +12545,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd end mo comp frame
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdEndMoCompFrame(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdEndMoCompFrame(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12567,7 +12567,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd flip` in `gdi32fu
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdFlip(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdFlip(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary, std::uintptr_t reservedAbiFieldTertiary, std::uintptr_t reservedAbiFieldQuaternary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12592,7 +12592,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd flip to gdi surfa
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdFlipToGDISurface(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdFlipToGDISurface(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12614,7 +12614,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get avail driver 
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetAvailDriverMemory(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetAvailDriverMemory(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12636,7 +12636,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get blt status` i
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetBltStatus(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetBltStatus(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12658,7 +12658,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get dc` in `gdi32
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetDC(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetDC(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12680,7 +12680,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get driver info` 
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetDriverInfo(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetDriverInfo(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12702,7 +12702,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get driver state`
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetDriverState(std::uintptr_t unused1)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetDriverState(std::uintptr_t reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12723,7 +12723,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get dx handle` in
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetDxHandle(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetDxHandle(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12746,7 +12746,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get flip status` 
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetFlipStatus(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetFlipStatus(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12768,7 +12768,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get internal mo c
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetInternalMoCompInfo(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetInternalMoCompInfo(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12790,7 +12790,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get mo comp buff 
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetMoCompBuffInfo(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetMoCompBuffInfo(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12812,7 +12812,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get mo comp forma
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetMoCompFormats(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetMoCompFormats(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12834,7 +12834,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get mo comp guids
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetMoCompGuids(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetMoCompGuids(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12856,7 +12856,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get scan line` in
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetScanLine(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdGetScanLine(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12878,7 +12878,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd lock` in `gdi32fu
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdLock(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdLock(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12901,7 +12901,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd lock d3 d` in `gd
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdLockD3D(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdLockD3D(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12946,7 +12946,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd query direct draw
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdQueryDirectDrawObject(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7, std::uintptr_t unused8, std::uintptr_t unused9, std::uintptr_t unused10, std::uintptr_t unused11)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdQueryDirectDrawObject(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary, std::uintptr_t reservedAbiFieldTertiary, std::uintptr_t reservedAbiFieldQuaternary, std::uintptr_t reservedAbiFieldExtra, std::uintptr_t reservedAbiFieldAux, std::uintptr_t reservedAbiFieldAlt, std::uintptr_t reservedAbiFieldNext, std::uintptr_t reservedAbiFieldTail, std::uintptr_t reservedAbiFieldFinal)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12977,7 +12977,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd query mo comp sta
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdQueryMoCompStatus(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdQueryMoCompStatus(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13017,7 +13017,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd reenable direct d
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdReenableDirectDrawObject(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdReenableDirectDrawObject(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13039,7 +13039,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd release dc` in `g
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdReleaseDC(std::uintptr_t unused1)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdReleaseDC(std::uintptr_t reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13060,7 +13060,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd render mo comp` i
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdRenderMoComp(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdRenderMoComp(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13082,7 +13082,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd reset visrgn` in 
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdResetVisrgn(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdResetVisrgn(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13104,7 +13104,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd set color key` in
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdSetColorKey(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdSetColorKey(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13126,7 +13126,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd set exclusive mod
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdSetExclusiveMode(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdSetExclusiveMode(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13148,7 +13148,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd set gamma ramp` i
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdSetGammaRamp(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdSetGammaRamp(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13171,7 +13171,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd set overlay posit
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdSetOverlayPosition(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdSetOverlayPosition(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13216,7 +13216,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd unlock` in `gdi32
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdUnlock(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdUnlock(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13238,7 +13238,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd unlock d3 d` in `
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdUnlockD3D(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdUnlockD3D(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13260,7 +13260,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd update overlay` i
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdUpdateOverlay(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdUpdateOverlay(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13283,7 +13283,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd wait for vertical
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdWaitForVerticalBlank(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDdWaitForVerticalBlank(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13464,7 +13464,7 @@ Routine `NtGdiDoBanding` in the GDI graphics engine (`gdi32full.dll`) implements
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDoBanding`
 - **Syscall Reach:** `NtGdiDoBanding`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiDoBanding(HDC dcHandle, std::int32_t value, void* point, void* outputPointer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiDoBanding(HDC dcHandle, std::int32_t value, void* point, void* gdiResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13489,7 +13489,7 @@ Routine `NtGdiDoPalette` in the GDI graphics engine (`gdi32full.dll`) implements
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDoPalette`
 - **Syscall Reach:** `NtGdiDoPalette`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiDoPalette(std::uintptr_t contextValue, std::uint32_t flags, std::uint32_t flags2, std::uintptr_t contextValue2, std::int32_t value, std::int32_t value2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiDoPalette(std::uintptr_t Hdc, std::uint32_t flags, std::uint32_t flags2, std::uintptr_t PalEntries, std::int32_t value, std::int32_t value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13564,7 +13564,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp acquire notifica
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpAcquireNotification(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpAcquireNotification(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13587,7 +13587,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp can create video
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpCanCreateVideoPort(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpCanCreateVideoPort(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13609,7 +13609,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp color control` i
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpColorControl(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpColorControl(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13631,7 +13631,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp create video por
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpCreateVideoPort(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpCreateVideoPort(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13653,7 +13653,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp destroy video po
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpDestroyVideoPort(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpDestroyVideoPort(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13675,7 +13675,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp flip video port`
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpFlipVideoPort(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpFlipVideoPort(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary, std::uintptr_t reservedAbiFieldTertiary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13699,7 +13699,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video port b
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpGetVideoPortBandwidth(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpGetVideoPortBandwidth(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13721,7 +13721,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video port c
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpGetVideoPortConnectInfo(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpGetVideoPortConnectInfo(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13743,7 +13743,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video port f
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpGetVideoPortField(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpGetVideoPortField(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13765,7 +13765,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video port f
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpGetVideoPortFlipStatus(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpGetVideoPortFlipStatus(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13787,7 +13787,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video port i
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpGetVideoPortInputFormats(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpGetVideoPortInputFormats(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13809,7 +13809,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video port l
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpGetVideoPortLine(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpGetVideoPortLine(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13831,7 +13831,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video port o
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpGetVideoPortOutputFormats(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpGetVideoPortOutputFormats(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13853,7 +13853,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video signal
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpGetVideoSignalStatus(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpGetVideoSignalStatus(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13875,7 +13875,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp release notifica
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpReleaseNotification(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpReleaseNotification(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13897,7 +13897,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp update video por
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpUpdateVideoPort(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpUpdateVideoPort(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary, std::uintptr_t reservedAbiFieldTertiary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13921,7 +13921,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp wait for video p
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpWaitForVideoPortSync(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDvpWaitForVideoPortSync(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13961,7 +13961,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dxg generic thunk` i
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (76 across corpus):** `gdi32!EngQueryEMFInfo`, `gdi32!FixBrushOrgEx`, `gdi32!GdiEntry1`, `gdi32!GdiEntry10`, `gdi32!GdiEntry11`, `gdi32!GdiEntry14`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDxgGenericThunk(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiDxgGenericThunk(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary, std::uintptr_t reservedAbiFieldTertiary, std::uintptr_t reservedAbiFieldQuaternary, std::uintptr_t reservedAbiFieldExtra)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13988,7 +13988,7 @@ Routine `NtGdiEllipse` in the GDI graphics engine (`gdi32full.dll`) implements e
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEllipse`
 - **Syscall Reach:** `NtGdiEllipse`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiEllipse(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::int32_t value)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiEllipse(std::uintptr_t Hdc, std::uintptr_t Left, std::uintptr_t Top, std::uintptr_t Right, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14058,7 +14058,7 @@ Routine `NtGdiEndGdiRendering` in the GDI graphics engine (`gdi32full.dll`) comp
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEndGdiRendering`
 - **Syscall Reach:** `NtGdiEndGdiRendering`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiEndGdiRendering(std::uint32_t optionValue, std::uintptr_t parameter, void* outputPointer, std::uint32_t optionValue2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiEndGdiRendering(std::uint32_t gdiOptions, std::uintptr_t gdiAttribute, void* gdiResultPtr, std::uint32_t gdiOptionsPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14791,7 +14791,7 @@ Routine `NtGdiEnumFonts` in the GDI graphics engine (`gdi32full.dll`) enumerates
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEnumFonts`
 - **Syscall Reach:** `NtGdiEnumFonts`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiEnumFonts(HDC dcHandle, std::uint32_t value, std::uint32_t value2, const wchar_t* logfont, const void* source, void* logfont2, void* outputPointer, void* outputBuffer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiEnumFonts(HDC dcHandle, std::uint32_t value, std::uint32_t value2, const wchar_t* logfont, const void* source, void* logfont2, void* fontResultPtr, void* outputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14868,7 +14868,7 @@ Routine `NtGdiEudcLoadUnloadLink` in the GDI graphics engine (`gdi32full.dll`) i
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEudcLoadUnloadLink`
 - **Syscall Reach:** `NtGdiEudcLoadUnloadLink`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiEudcLoadUnloadLink(const wchar_t* string2, std::uintptr_t string2Length, const void* inputBuffer, std::uintptr_t count, std::uintptr_t parameter, std::uintptr_t parameter2, std::uintptr_t enabled)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiEudcLoadUnloadLink(const wchar_t* string2, std::uintptr_t string2Length, const void* inputBuffer, std::uintptr_t count, std::uintptr_t gdiContext, std::uintptr_t gdiAuxData, std::uintptr_t enabled)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14922,21 +14922,21 @@ Routine `NtGdiExtCreatePen` in the GDI graphics engine (`gdi32full.dll`) impleme
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiExtCreatePen`
 - **Syscall Reach:** `NtGdiExtCreatePen`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiExtCreatePen(std::uint32_t flags, std::uint32_t flags2, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::int32_t value, std::uintptr_t contextValue5, std::int32_t value2, std::int32_t value3, std::uintptr_t contextValue6)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiExtCreatePen(std::uint32_t flags, std::uint32_t flags2, std::uintptr_t paintControl, std::uintptr_t paintExtent, std::uintptr_t paintContext, std::uintptr_t paintAuxData, std::int32_t value, std::uintptr_t Pstyle, std::int32_t value2, std::int32_t value3, std::uintptr_t paintControlPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 1 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
-| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtCreatePen` directly into `__imp_NtGdiExtCreatePen` (slot 2) during brush, pen, or color state processing. |
-| 3 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtCreatePen` directly into `__imp_NtGdiExtCreatePen` (slot 3) during brush, pen, or color state processing. |
-| 4 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtCreatePen` directly into `__imp_NtGdiExtCreatePen` (slot 4) during brush, pen, or color state processing. |
-| 5 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtCreatePen` directly into `__imp_NtGdiExtCreatePen` (slot 5) during brush, pen, or color state processing. |
+| 2 | `paintControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtCreatePen` directly into `__imp_NtGdiExtCreatePen` (slot 2) during brush, pen, or color state processing. |
+| 3 | `paintExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtCreatePen` directly into `__imp_NtGdiExtCreatePen` (slot 3) during brush, pen, or color state processing. |
+| 4 | `paintContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtCreatePen` directly into `__imp_NtGdiExtCreatePen` (slot 4) during brush, pen, or color state processing. |
+| 5 | `paintAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtCreatePen` directly into `__imp_NtGdiExtCreatePen` (slot 5) during brush, pen, or color state processing. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 7 | `Pstyle` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtCreatePen` directly into `__imp_NtGdiExtCreatePen` (slot 7) during brush, pen, or color state processing. |
 | 8 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 9 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
-| 10 | `__int64Quaternary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtCreatePen` directly into `__imp_NtGdiExtCreatePen` (slot 10) during brush, pen, or color state processing. |
+| 10 | `paintControlPrimary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtCreatePen` directly into `__imp_NtGdiExtCreatePen` (slot 10) during brush, pen, or color state processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -14978,14 +14978,14 @@ Routine `NtGdiExtEscape` in the GDI graphics engine (`gdi32full.dll`) implements
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiExtEscape`
 - **Syscall Reach:** `NtGdiExtEscape`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiExtEscape(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::int32_t value, const char* text, std::int32_t value2, void* context)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiExtEscape(std::uintptr_t DcHandle, std::uintptr_t src, std::uintptr_t gdiControl, std::uintptr_t gdiExtent, std::int32_t value, const char* text, std::int32_t value2, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtEscape` directly into `__imp_NtGdiExtEscape` (slot 0) during GDI graphics processing. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtEscape` directly into `__imp_NtGdiExtEscape` (slot 1) during GDI graphics processing. |
-| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtEscape` directly into `__imp_NtGdiExtEscape` (slot 2) during GDI graphics processing. |
-| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtEscape` directly into `__imp_NtGdiExtEscape` (slot 3) during GDI graphics processing. |
+| 1 | `src` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtEscape` directly into `__imp_NtGdiExtEscape` (slot 1) during GDI graphics processing. |
+| 2 | `gdiControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtEscape` directly into `__imp_NtGdiExtEscape` (slot 2) during GDI graphics processing. |
+| 3 | `gdiExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtEscape` directly into `__imp_NtGdiExtEscape` (slot 3) during GDI graphics processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 5 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
 | 6 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
@@ -15007,7 +15007,7 @@ Routine `NtGdiExtFloodFill` in the GDI graphics engine (`gdi32full.dll`) impleme
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiExtFloodFill`
 - **Syscall Reach:** `NtGdiExtFloodFill`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiExtFloodFill(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uint32_t flags, std::int32_t value)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiExtFloodFill(std::uintptr_t Hdc, std::uintptr_t gdiAttribute, std::uintptr_t gdiControl, std::uint32_t flags, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -15033,12 +15033,12 @@ Routine `NtGdiExtGetObjectW` in the GDI graphics engine (`gdi32full.dll`) implem
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiExtGetObjectW`
 - **Syscall Reach:** `NtGdiExtGetObjectW`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiExtGetObjectW(HANDLE handle, std::uintptr_t contextValue, void* context)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiExtGetObjectW(HANDLE handle, std::uintptr_t size, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `handle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target handle. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtGetObjectW` directly into `__imp_NtGdiExtGetObjectW` (slot 1) during GDI graphics processing. |
+| 1 | `size` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtGetObjectW` directly into `__imp_NtGdiExtGetObjectW` (slot 1) during GDI graphics processing. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -15081,18 +15081,18 @@ Routine `NtGdiExtTextOutW` in the GDI graphics engine (`gdi32full.dll`) implemen
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiExtTextOutW`
 - **Syscall Reach:** `NtGdiExtTextOutW`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiExtTextOutW(HDC deviceContext, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, void* context, std::uintptr_t contextValue4, std::int32_t value, std::uintptr_t contextValue5, std::uint32_t flags)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiExtTextOutW(HDC deviceContext, std::uintptr_t fontAttribute, std::uintptr_t fontControl, std::uintptr_t fontExtent, void* context, std::uintptr_t String, std::int32_t value, std::uintptr_t fontExtra, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `deviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtTextOutW` directly into `__imp_NtGdiExtTextOutW` (slot 1) during font or glyph state processing. |
-| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtTextOutW` directly into `__imp_NtGdiExtTextOutW` (slot 2) during font or glyph state processing. |
-| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtTextOutW` directly into `__imp_NtGdiExtTextOutW` (slot 3) during font or glyph state processing. |
+| 1 | `fontAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtTextOutW` directly into `__imp_NtGdiExtTextOutW` (slot 1) during font or glyph state processing. |
+| 2 | `fontControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtTextOutW` directly into `__imp_NtGdiExtTextOutW` (slot 2) during font or glyph state processing. |
+| 3 | `fontExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtTextOutW` directly into `__imp_NtGdiExtTextOutW` (slot 3) during font or glyph state processing. |
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 5 | `String` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtTextOutW` directly into `__imp_NtGdiExtTextOutW` (slot 5) during font or glyph state processing. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 7 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtTextOutW` directly into `__imp_NtGdiExtTextOutW` (slot 7) during font or glyph state processing. |
+| 7 | `fontExtra` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtTextOutW` directly into `__imp_NtGdiExtTextOutW` (slot 7) during font or glyph state processing. |
 | 8 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -15282,7 +15282,7 @@ Routine `NtGdiFONTOBJ_vGetInfo` in the GDI graphics engine (`gdi32full.dll`) imp
 | 2 | `pfi` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pfi storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiFONTOBJ_vGetInfo(nullptr, 0U, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -15318,7 +15318,7 @@ Routine `NtGdiFillRgn` in the GDI graphics engine (`gdi32full.dll`) fills rgn; i
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiFillRgn`
 - **Syscall Reach:** `NtGdiFillRgn`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiFillRgn(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiFillRgn(std::uintptr_t Hdc, std::uintptr_t Hrgn, std::uintptr_t Hbr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -15342,7 +15342,7 @@ Routine `NtGdiFlattenPath` in the GDI graphics engine (`gdi32full.dll`) implemen
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiFlattenPath`
 - **Syscall Reach:** `NtGdiFlattenPath`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiFlattenPath(std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiFlattenPath(std::uintptr_t Hdc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -15427,7 +15427,7 @@ Routine `NtGdiFrameRgn` in the GDI graphics engine (`gdi32full.dll`) implements 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiFrameRgn`
 - **Syscall Reach:** `NtGdiFrameRgn`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiFrameRgn(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::int32_t value)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiFrameRgn(std::uintptr_t Hdc, std::uintptr_t Hrgn, std::uintptr_t Hbr, std::uintptr_t regionExtent, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -15480,12 +15480,12 @@ Routine `NtGdiGetAndSetDCDword` in the GDI graphics engine (`gdi32full.dll`) ret
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetAndSetDCDword`
 - **Syscall Reach:** `NtGdiGetAndSetDCDword`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetAndSetDCDword(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::int32_t value, std::uintptr_t contextValue3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetAndSetDCDword(std::uintptr_t Hdc, std::uintptr_t deviceAttribute, std::int32_t value, std::uintptr_t Mode)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetAndSetDCDword` directly into `__imp_NtGdiGetAndSetDCDword` (slot 0) during GDI device context or spool processing. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetAndSetDCDword` directly into `__imp_NtGdiGetAndSetDCDword` (slot 1) during GDI device context or spool processing. |
+| 1 | `deviceAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetAndSetDCDword` directly into `__imp_NtGdiGetAndSetDCDword` (slot 1) during GDI device context or spool processing. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 3 | `Mode` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetAndSetDCDword` directly into `__imp_NtGdiGetAndSetDCDword` (slot 3) during GDI device context or spool processing. |
 
@@ -15597,7 +15597,7 @@ Routine `NtGdiGetBoundsRect` in the GDI graphics engine (`gdi32full.dll`) retrie
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetBoundsRect`
 - **Syscall Reach:** `NtGdiGetBoundsRect`
-- **Signature:** `std::uint32_t CBNT_WINAPI NtGdiGetBoundsRect(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3)`
+- **Signature:** `std::uint32_t CBNT_WINAPI NtGdiGetBoundsRect(std::uintptr_t Hdc, std::uintptr_t Lprect, std::uintptr_t Flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -15621,7 +15621,7 @@ Routine `NtGdiGetCOPPCompatibleOPMInformation` in the GDI graphics engine (`gdi3
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetCOPPCompatibleOPMInformation`
 - **Syscall Reach:** `NtGdiGetCOPPCompatibleOPMInformation`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetCOPPCompatibleOPMInformation(std::uintptr_t parameter, const void* source, void* destination)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetCOPPCompatibleOPMInformation(std::uintptr_t gdiTarget, const void* source, void* destination)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -15645,7 +15645,7 @@ Routine `NtGdiGetCertificate` in the GDI graphics engine (`gdi32full.dll`) retri
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetCertificate`
 - **Syscall Reach:** `NtGdiGetCertificate`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetCertificate(const void* string1, std::uint32_t optionValue, void* outputBuffer, std::uintptr_t outputBufferLength)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetCertificate(const void* string1, std::uint32_t gdiOptions, void* outputBuffer, std::uintptr_t outputBufferLength)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -15695,7 +15695,7 @@ Routine `NtGdiGetCertificateSize` in the GDI graphics engine (`gdi32full.dll`) r
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetCertificateSize`
 - **Syscall Reach:** `NtGdiGetCertificateSize`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetCertificateSize(const void* string1, std::uint32_t optionValue, void* outputBuffer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetCertificateSize(const void* string1, std::uint32_t gdiOptions, void* outputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -15792,7 +15792,7 @@ Routine `NtGdiGetCharWidthInfo` in the GDI graphics engine (`gdi32full.dll`) ret
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetCharWidthInfo`
 - **Syscall Reach:** `NtGdiGetCharWidthInfo`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetCharWidthInfo(HDC dcHandle, std::uint64_t* outputValue64)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetCharWidthInfo(HDC dcHandle, std::uint64_t* fontOutput64)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -15960,7 +15960,7 @@ Routine `NtGdiGetDCDword` in the GDI graphics engine (`gdi32full.dll`) retrieves
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetDCDword`
 - **Syscall Reach:** `NtGdiGetDCDword`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetDCDword(HDC dcHandle, std::uintptr_t enabled, void* outputPointer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetDCDword(HDC dcHandle, std::uintptr_t enabled, void* deviceResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16007,7 +16007,7 @@ Routine `NtGdiGetDCPoint` in the GDI graphics engine (`gdi32full.dll`) retrieves
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetDCPoint`
 - **Syscall Reach:** `NtGdiGetDCPoint`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiGetDCPoint(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiGetDCPoint(std::uintptr_t Hdc, std::uintptr_t deviceAttribute, std::uintptr_t Lpsize)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16031,7 +16031,7 @@ Routine `NtGdiGetDCforBitmap` in the GDI graphics engine (`gdi32full.dll`) retri
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetDCforBitmap`
 - **Syscall Reach:** `NtGdiGetDCforBitmap`
-- **Signature:** `HDC CBNT_WINAPI NtGdiGetDCforBitmap(std::uintptr_t contextValue)`
+- **Signature:** `HDC CBNT_WINAPI NtGdiGetDCforBitmap(std::uintptr_t Hbm)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16053,7 +16053,7 @@ Routine `NtGdiGetDIBitsInternal` in the GDI graphics engine (`gdi32full.dll`) re
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetDIBitsInternal`
 - **Syscall Reach:** `NtGdiGetDIBitsInternal`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetDIBitsInternal(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint32_t flags, std::uint32_t flags2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::int32_t value, std::size_t count, std::int32_t value2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetDIBitsInternal(std::uintptr_t Hdc, std::uintptr_t Hbm, std::uint32_t flags, std::uint32_t flags2, std::uintptr_t LpvBits, std::uintptr_t Lpbmi, std::int32_t value, std::size_t count, std::int32_t value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16196,7 +16196,7 @@ Routine `NtGdiGetEmbUFI` in the GDI graphics engine (`gdi32full.dll`) retrieves 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetEmbUFI`
 - **Syscall Reach:** `NtGdiGetEmbUFI`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetEmbUFI(HDC dcHandle, void* outputBuffer, void* destination, std::uintptr_t parameter, void* outputPointer, void* outputPointer2, void* outputPointer3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetEmbUFI(HDC dcHandle, void* outputBuffer, void* destination, std::uintptr_t fontExtent, void* fontResultPtr, void* fontResultPtrPrimary, void* fontResultPtrSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16265,7 +16265,7 @@ Routine `NtGdiGetEudcTimeStampEx` in the GDI graphics engine (`gdi32full.dll`) r
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetEudcTimeStampEx`
 - **Syscall Reach:** `NtGdiGetEudcTimeStampEx`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetEudcTimeStampEx(std::uint32_t optionValue, std::uint32_t optionValue2, std::uintptr_t enabled)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetEudcTimeStampEx(std::uint32_t gdiOptions, std::uint32_t gdiOptionsPrimary, std::uintptr_t enabled)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16315,7 +16315,7 @@ Routine `NtGdiGetFontFileData` in the GDI graphics engine (`gdi32full.dll`) retr
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetFontFileData`
 - **Syscall Reach:** `NtGdiGetFontFileData`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetFontFileData(std::uint32_t value, std::uint32_t optionValue, const void* inputBuffer, void* outputBuffer, std::uintptr_t length)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetFontFileData(std::uint32_t value, std::uint32_t fontOptions, const void* inputBuffer, void* outputBuffer, std::uintptr_t length)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16341,7 +16341,7 @@ Routine `NtGdiGetFontFileInfo` in the GDI graphics engine (`gdi32full.dll`) retr
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetFontFileInfo`
 - **Syscall Reach:** `NtGdiGetFontFileInfo`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetFontFileInfo(std::uint32_t value, std::uint32_t optionValue, void* outputBuffer, std::uintptr_t length, void* outputBuffer2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetFontFileInfo(std::uint32_t value, std::uint32_t fontOptions, void* outputBuffer, std::uintptr_t length, void* outputBuffer2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16367,7 +16367,7 @@ Routine `NtGdiGetFontResourceInfoInternalW` in the GDI graphics engine (`gdi32fu
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetFontResourceInfoInternalW`
 - **Syscall Reach:** `NtGdiGetFontResourceInfoInternalW`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetFontResourceInfoInternalW(const wchar_t* string, std::size_t length, std::uint32_t value, std::size_t length2, void* outputPointer, void* destination, std::uint32_t value2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetFontResourceInfoInternalW(const wchar_t* string, std::size_t length, std::uint32_t value, std::size_t length2, void* fontResultPtr, void* destination, std::uint32_t value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16444,13 +16444,13 @@ Routine `NtGdiGetGlyphIndicesWInternal` in the GDI graphics engine (`gdi32full.d
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetGlyphIndicesWInternal`
 - **Syscall Reach:** `NtGdiGetGlyphIndicesWInternal`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetGlyphIndicesWInternal(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, HLOCAL item, std::int32_t value, std::int32_t value2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetGlyphIndicesWInternal(std::uintptr_t Hdc, std::uintptr_t String, std::uintptr_t fontControl, HLOCAL item, std::int32_t value, std::int32_t value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetGlyphIndicesWInternal` directly into `__imp_NtGdiGetGlyphIndicesWInternal` (slot 0) during font or glyph state processing. |
 | 1 | `String` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetGlyphIndicesWInternal` directly into `__imp_NtGdiGetGlyphIndicesWInternal` (slot 1) during font or glyph state processing. |
-| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetGlyphIndicesWInternal` directly into `__imp_NtGdiGetGlyphIndicesWInternal` (slot 2) during font or glyph state processing. |
+| 2 | `fontControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetGlyphIndicesWInternal` directly into `__imp_NtGdiGetGlyphIndicesWInternal` (slot 2) during font or glyph state processing. |
 | 3 | `item` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying item. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 5 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
@@ -16500,7 +16500,7 @@ Routine `NtGdiGetKerningPairs` in the GDI graphics engine (`gdi32full.dll`) retr
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetKerningPairs`
 - **Syscall Reach:** `NtGdiGetKerningPairs`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetKerningPairs(std::uintptr_t contextValue, std::uint32_t flags, std::uintptr_t contextValue2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetKerningPairs(std::uintptr_t Hdc, std::uint32_t flags, std::uintptr_t KernPair)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16524,13 +16524,13 @@ Routine `NtGdiGetLinkedUFIs` in the GDI graphics engine (`gdi32full.dll`) retrie
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetLinkedUFIs`
 - **Syscall Reach:** `NtGdiGetLinkedUFIs`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetLinkedUFIs(std::uintptr_t contextValue, HLOCAL item, std::uintptr_t contextValue2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetLinkedUFIs(std::uintptr_t Hdc, HLOCAL item, std::uintptr_t size)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetLinkedUFIs` directly into `__imp_NtGdiGetLinkedUFIs` (slot 0) during font or glyph state processing. |
 | 1 | `item` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying item. |
-| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetLinkedUFIs` directly into `__imp_NtGdiGetLinkedUFIs` (slot 2) during font or glyph state processing. |
+| 2 | `size` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetLinkedUFIs` directly into `__imp_NtGdiGetLinkedUFIs` (slot 2) during font or glyph state processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -16641,7 +16641,7 @@ Routine `NtGdiGetNumberOfPhysicalMonitors` in the GDI graphics engine (`gdi32ful
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetNumberOfPhysicalMonitors`
 - **Syscall Reach:** `NtGdiGetNumberOfPhysicalMonitors`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetNumberOfPhysicalMonitors(std::uintptr_t parameter, std::uintptr_t parameter2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetNumberOfPhysicalMonitors(std::uintptr_t gdiTarget, std::uintptr_t gdiAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16711,7 +16711,7 @@ Routine `NtGdiGetObjectBitmapHandle` in the GDI graphics engine (`gdi32full.dll`
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetObjectBitmapHandle`
 - **Syscall Reach:** `NtGdiGetObjectBitmapHandle`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetObjectBitmapHandle(HBRUSH brushHandle, void* outputPointer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetObjectBitmapHandle(HBRUSH brushHandle, void* Pal)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16734,7 +16734,7 @@ Routine `NtGdiGetOutlineTextMetricsInternalW` in the GDI graphics engine (`gdi32
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetOutlineTextMetricsInternalW`
 - **Syscall Reach:** `NtGdiGetOutlineTextMetricsInternalW`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetOutlineTextMetricsInternalW(HDC dcHandle, std::size_t length, void* destination, std::uint64_t* outputValue64)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetOutlineTextMetricsInternalW(HDC dcHandle, std::size_t length, void* destination, std::uint64_t* fontOutput64)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16785,7 +16785,7 @@ Routine `NtGdiGetPerBandInfo` in the GDI graphics engine (`gdi32full.dll`) retri
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetPerBandInfo`
 - **Syscall Reach:** `NtGdiGetPerBandInfo`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetPerBandInfo(HDC dcHandle, void* outputPointer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetPerBandInfo(HDC dcHandle, void* gdiResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16808,7 +16808,7 @@ Routine `NtGdiGetPhysicalMonitorDescription` in the GDI graphics engine (`gdi32f
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetPhysicalMonitorDescription`
 - **Syscall Reach:** `NtGdiGetPhysicalMonitorDescription`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetPhysicalMonitorDescription(std::uint32_t optionValue, std::uintptr_t parameter, void* outputBuffer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetPhysicalMonitorDescription(std::uint32_t gdiOptions, std::uintptr_t gdiAttribute, void* outputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16856,7 +16856,7 @@ Routine `NtGdiGetPhysicalMonitors` in the GDI graphics engine (`gdi32full.dll`) 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetPhysicalMonitors`
 - **Syscall Reach:** `NtGdiGetPhysicalMonitors`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetPhysicalMonitors(std::uintptr_t physicalMonitorsContext, std::uintptr_t parameter, std::uintptr_t parameter2, std::uintptr_t parameter3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetPhysicalMonitors(std::uintptr_t physicalMonitorsContext, std::uintptr_t gdiAttribute, std::uintptr_t gdiControl, std::uintptr_t gdiExtent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16881,13 +16881,13 @@ Routine `NtGdiGetPixel` in the GDI graphics engine (`gdi32full.dll`) retrieves p
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetPixel`
 - **Syscall Reach:** `NtGdiGetPixel`
-- **Signature:** `std::uint32_t CBNT_WINAPI NtGdiGetPixel(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3)`
+- **Signature:** `std::uint32_t CBNT_WINAPI NtGdiGetPixel(std::uintptr_t Hdc, std::uintptr_t left, std::uintptr_t top)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetPixel` directly into `__imp_NtGdiGetPixel` (slot 0) during bitmap or surface processing. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetPixel` directly into `__imp_NtGdiGetPixel` (slot 1) during bitmap or surface processing. |
-| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetPixel` directly into `__imp_NtGdiGetPixel` (slot 2) during bitmap or surface processing. |
+| 1 | `left` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetPixel` directly into `__imp_NtGdiGetPixel` (slot 1) during bitmap or surface processing. |
+| 2 | `top` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetPixel` directly into `__imp_NtGdiGetPixel` (slot 2) during bitmap or surface processing. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -16905,7 +16905,7 @@ Routine `NtGdiGetRandomRgn` in the GDI graphics engine (`gdi32full.dll`) retriev
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetRandomRgn`
 - **Syscall Reach:** `NtGdiGetRandomRgn`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetRandomRgn(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetRandomRgn(std::uintptr_t Hdc, std::uintptr_t Hrgn, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17225,7 +17225,7 @@ Routine `NtGdiGetTextExtentExW` in the GDI graphics engine (`gdi32full.dll`) ret
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetTextExtentExW`
 - **Syscall Reach:** `NtGdiGetTextExtentExW`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetTextExtentExW(std::uintptr_t contextValue, const std::uint16_t* inputWords, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::int32_t* outInt, std::uintptr_t contextValue5, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetTextExtentExW(std::uintptr_t Hdc, const std::uint16_t* inputWords, std::uintptr_t Glyphs, std::uintptr_t MaxExtent, std::uintptr_t LpnFit, std::int32_t* outInt, std::uintptr_t Size, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17305,7 +17305,7 @@ Routine `NtGdiGetTransform` in the GDI graphics engine (`gdi32full.dll`) retriev
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetTransform`
 - **Syscall Reach:** `NtGdiGetTransform`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetTransform(std::uintptr_t contextValue, std::uint32_t flags, std::uintptr_t contextValue2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetTransform(std::uintptr_t Hdc, std::uint32_t flags, std::uintptr_t Lpxf)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17329,7 +17329,7 @@ Routine `NtGdiGetUFI` in the GDI graphics engine (`gdi32full.dll`) retrieves UFI
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetUFI`
 - **Syscall Reach:** `NtGdiGetUFI`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetUFI(HDC dcHandle, void* outputBuffer, void* destination, void* outputPointer, void* outputPointer2, void* outputPointer3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetUFI(HDC dcHandle, void* outputBuffer, void* destination, void* fontResultPtr, void* fontResultPtrPrimary, void* fontResultPtrSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17356,7 +17356,7 @@ Routine `NtGdiGetUFIPathname` in the GDI graphics engine (`gdi32full.dll`) retri
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetUFIPathname`
 - **Syscall Reach:** `NtGdiGetUFIPathname`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetUFIPathname(const void* inputBuffer, void* outputBuffer, void* destination, void* outputBuffer2, std::uint32_t length, void* outputBuffer3, void* outputPointer, void* destination2, void* outputBuffer4, void* outputPointer2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetUFIPathname(const void* inputBuffer, void* outputBuffer, void* destination, void* outputBuffer2, std::uint32_t length, void* outputBuffer3, void* fontResultPtr, void* destination2, void* outputBuffer4, void* fontResultPtrPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17387,17 +17387,17 @@ Routine `NtGdiGetWidthTable` in the GDI graphics engine (`gdi32full.dll`) retrie
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetWidthTable`
 - **Syscall Reach:** `NtGdiGetWidthTable`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetWidthTable(std::uintptr_t contextValue, std::uintptr_t contextValue2, HLOCAL item, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5, std::uintptr_t contextValue6)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetWidthTable(std::uintptr_t Hdc, std::uintptr_t gdiAttribute, HLOCAL item, std::uintptr_t gdiExtent, std::uintptr_t gdiContext, std::uintptr_t gdiAuxData, std::uintptr_t gdiTag)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetWidthTable` directly into `__imp_NtGdiGetWidthTable` (slot 0) during GDI graphics processing. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetWidthTable` directly into `__imp_NtGdiGetWidthTable` (slot 1) during GDI graphics processing. |
+| 1 | `gdiAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetWidthTable` directly into `__imp_NtGdiGetWidthTable` (slot 1) during GDI graphics processing. |
 | 2 | `item` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying item. |
-| 3 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetWidthTable` directly into `__imp_NtGdiGetWidthTable` (slot 3) during GDI graphics processing. |
-| 4 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetWidthTable` directly into `__imp_NtGdiGetWidthTable` (slot 4) during GDI graphics processing. |
-| 5 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetWidthTable` directly into `__imp_NtGdiGetWidthTable` (slot 5) during GDI graphics processing. |
-| 6 | `__int64Quaternary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetWidthTable` directly into `__imp_NtGdiGetWidthTable` (slot 6) during GDI graphics processing. |
+| 3 | `gdiExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetWidthTable` directly into `__imp_NtGdiGetWidthTable` (slot 3) during GDI graphics processing. |
+| 4 | `gdiContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetWidthTable` directly into `__imp_NtGdiGetWidthTable` (slot 4) during GDI graphics processing. |
+| 5 | `gdiAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetWidthTable` directly into `__imp_NtGdiGetWidthTable` (slot 5) during GDI graphics processing. |
+| 6 | `gdiTag` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetWidthTable` directly into `__imp_NtGdiGetWidthTable` (slot 6) during GDI graphics processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -17442,7 +17442,7 @@ Routine `NtGdiHLSurfGetInformation` in the GDI graphics engine (`gdi32full.dll`)
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiHLSurfGetInformation`
 - **Syscall Reach:** `NtGdiHLSurfGetInformation`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiHLSurfGetInformation(HANDLE logicalSurfaceHandle, std::uint32_t operationClass, const void* inputBuffer, void* outputPointer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiHLSurfGetInformation(HANDLE logicalSurfaceHandle, std::uint32_t operationClass, const void* inputBuffer, void* surfaceResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17570,7 +17570,7 @@ Routine `NtGdiIcmBrushInfo` in the GDI graphics engine (`gdi32full.dll`) impleme
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiIcmBrushInfo`
 - **Syscall Reach:** `NtGdiIcmBrushInfo`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiIcmBrushInfo(HDC dcHandle, HBRUSH brushHandle, void* outputBuffer, void* outputBuffer2, void* outputPointer, void* outputPointer2, void* outputPointer3, std::uintptr_t enabled)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiIcmBrushInfo(HDC dcHandle, HBRUSH brushHandle, void* outputBuffer, void* outputBuffer2, void* paintResultPtr, void* paintResultPtrPrimary, void* paintResultPtrSecondary, std::uintptr_t enabled)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17653,14 +17653,14 @@ Routine `NtGdiIntersectClipRect` in the GDI graphics engine (`gdi32full.dll`) in
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiIntersectClipRect`
 - **Syscall Reach:** `NtGdiIntersectClipRect`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiIntersectClipRect(HDC deviceContext, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiIntersectClipRect(HDC deviceContext, std::uintptr_t regionAttribute, std::uintptr_t regionControl, std::uintptr_t regionExtent, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `deviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiIntersectClipRect` directly into `__imp_NtGdiIntersectClipRect` (slot 1) during clipping region or path processing. |
-| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiIntersectClipRect` directly into `__imp_NtGdiIntersectClipRect` (slot 2) during clipping region or path processing. |
-| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiIntersectClipRect` directly into `__imp_NtGdiIntersectClipRect` (slot 3) during clipping region or path processing. |
+| 1 | `regionAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiIntersectClipRect` directly into `__imp_NtGdiIntersectClipRect` (slot 1) during clipping region or path processing. |
+| 2 | `regionControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiIntersectClipRect` directly into `__imp_NtGdiIntersectClipRect` (slot 2) during clipping region or path processing. |
+| 3 | `regionExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiIntersectClipRect` directly into `__imp_NtGdiIntersectClipRect` (slot 3) during clipping region or path processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -17679,7 +17679,7 @@ Routine `NtGdiInvertRgn` in the GDI graphics engine (`gdi32full.dll`) implements
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiInvertRgn`
 - **Syscall Reach:** `NtGdiInvertRgn`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiInvertRgn(std::uintptr_t contextValue, std::uintptr_t contextValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiInvertRgn(std::uintptr_t Hdc, std::uintptr_t Hrgn)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17702,12 +17702,12 @@ Routine `NtGdiLineTo` in the GDI graphics engine (`gdi32full.dll`) implements li
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiLineTo`
 - **Syscall Reach:** `NtGdiLineTo`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiLineTo(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint32_t flags)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiLineTo(std::uintptr_t DcHandle, std::uintptr_t gdiAttribute, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiLineTo` directly into `__imp_NtGdiLineTo` (slot 0) during GDI graphics processing. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiLineTo` directly into `__imp_NtGdiLineTo` (slot 1) during GDI graphics processing. |
+| 1 | `gdiAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiLineTo` directly into `__imp_NtGdiLineTo` (slot 1) during GDI graphics processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -17726,7 +17726,7 @@ Routine `NtGdiMakeFontDir` in the GDI graphics engine (`gdi32full.dll`) implemen
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiMakeFontDir`
 - **Syscall Reach:** `NtGdiMakeFontDir`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiMakeFontDir(std::uint32_t value, void* outputPointer, std::uintptr_t bufferSize, const void* source, std::size_t length)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiMakeFontDir(std::uint32_t value, void* fontResultPtr, std::uintptr_t bufferSize, const void* source, std::size_t length)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17820,7 +17820,7 @@ Routine `NtGdiMaskBlt` in the GDI graphics engine (`gdi32full.dll`) implements m
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiMaskBlt`
 - **Syscall Reach:** `NtGdiMaskBlt`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiMaskBlt(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::int32_t value, std::uintptr_t contextValue5, std::int32_t value2, std::int32_t value3, std::uintptr_t contextValue6, std::int32_t value4, std::int32_t value5, std::int32_t value6, std::int32_t value7)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiMaskBlt(std::uintptr_t HdcDest, std::uintptr_t XDest, std::uintptr_t YDest, std::uintptr_t Width, std::int32_t value, std::uintptr_t HdcSrc, std::int32_t value2, std::int32_t value3, std::uintptr_t HbmMask, std::int32_t value4, std::int32_t value5, std::int32_t value6, std::int32_t value7)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17876,7 +17876,7 @@ Routine `NtGdiModifyWorldTransform` in the GDI graphics engine (`gdi32full.dll`)
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiModifyWorldTransform`
 - **Syscall Reach:** `NtGdiModifyWorldTransform`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiModifyWorldTransform(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint32_t flags)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiModifyWorldTransform(std::uintptr_t Hdc, std::uintptr_t Lpxf, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17995,7 +17995,7 @@ Routine `NtGdiOpenDCW` in the GDI graphics engine (`gdi32full.dll`) opens DCW; i
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiOpenDCW`
 - **Syscall Reach:** `NtGdiOpenDCW`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiOpenDCW(void* unicodeString, void* devicemodeW, std::uintptr_t unusedArg3, std::uintptr_t parameter, const char* device, std::uintptr_t deviceLength, std::uintptr_t parameter2, void* driverInfo2w, void* outputPointer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiOpenDCW(void* unicodeString, void* devicemodeW, std::uintptr_t reservedAbiField, std::uintptr_t deviceExtent, const char* device, std::uintptr_t deviceLength, std::uintptr_t deviceTag, void* driverInfo2w, void* deviceResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18142,7 +18142,7 @@ Routine `NtGdiPatBlt` in the GDI graphics engine (`gdi32full.dll`) implements pa
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiPatBlt`
 - **Syscall Reach:** `NtGdiPatBlt`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiPatBlt(HDC deviceContext, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::int32_t value, std::uint32_t flags)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiPatBlt(HDC deviceContext, std::uintptr_t surfaceAttribute, std::uintptr_t surfaceControl, std::uintptr_t surfaceExtent, std::int32_t value, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18191,7 +18191,7 @@ Routine `NtGdiPlgBlt` in the GDI graphics engine (`gdi32full.dll`) implements pl
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiPlgBlt`
 - **Syscall Reach:** `NtGdiPlgBlt`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiPlgBlt(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::int32_t value, std::int32_t value2, std::int32_t value3, std::uintptr_t contextValue5, std::int32_t value4, std::int32_t value5, std::int32_t value6)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiPlgBlt(std::uintptr_t HdcDest, std::uintptr_t Point, std::uintptr_t HdcSrc, std::uintptr_t XSrc, std::int32_t value, std::int32_t value2, std::int32_t value3, std::uintptr_t HbmMask, std::int32_t value4, std::int32_t value5, std::int32_t value6)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18248,14 +18248,14 @@ Routine `NtGdiPolyPatBlt` in the GDI graphics engine (`gdi32full.dll`) implement
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiPolyPatBlt`
 - **Syscall Reach:** `NtGdiPolyPatBlt`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiPolyPatBlt(HDC deviceContext, std::uint32_t flags, void* context, std::uintptr_t contextValue, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiPolyPatBlt(HDC deviceContext, std::uint32_t flags, void* context, std::uintptr_t surfaceExtent, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `deviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 3 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiPolyPatBlt` directly into `__imp_NtGdiPolyPatBlt` (slot 3) during bitmap or surface processing. |
+| 3 | `surfaceExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiPolyPatBlt` directly into `__imp_NtGdiPolyPatBlt` (slot 3) during bitmap or surface processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -18274,7 +18274,7 @@ Routine `NtGdiPolyPolyDraw` in the GDI graphics engine (`gdi32full.dll`) impleme
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiPolyPolyDraw`
 - **Syscall Reach:** `NtGdiPolyPolyDraw`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiPolyPolyDraw(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uint32_t flags, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiPolyPolyDraw(std::uintptr_t Hdc, std::uintptr_t Apt, std::uintptr_t Asz, std::uint32_t flags, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18300,7 +18300,7 @@ Routine `NtGdiPolyTextOutW` in the GDI graphics engine (`gdi32full.dll`) impleme
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiPolyTextOutW`
 - **Syscall Reach:** `NtGdiPolyTextOutW`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiPolyTextOutW(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uint32_t flags)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiPolyTextOutW(std::uintptr_t Hdc, std::uintptr_t Ppt, std::uintptr_t Nstrings, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18513,16 +18513,16 @@ Routine `NtGdiRemoveFontResourceW` in the GDI graphics engine (`gdi32full.dll`) 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiRemoveFontResourceW`
 - **Syscall Reach:** `NtGdiRemoveFontResourceW`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiRemoveFontResourceW(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uint32_t flags, std::int32_t value, std::uintptr_t contextValue4)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiRemoveFontResourceW(std::uintptr_t fontSubject, std::uintptr_t fontAttribute, std::uintptr_t fontControl, std::uint32_t flags, std::int32_t value, std::uintptr_t fontAuxData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiRemoveFontResourceW` directly into `__imp_NtGdiRemoveFontResourceW` (slot 0) during font or glyph state processing. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiRemoveFontResourceW` directly into `__imp_NtGdiRemoveFontResourceW` (slot 1) during font or glyph state processing. |
-| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiRemoveFontResourceW` directly into `__imp_NtGdiRemoveFontResourceW` (slot 2) during font or glyph state processing. |
+| 0 | `fontSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiRemoveFontResourceW` directly into `__imp_NtGdiRemoveFontResourceW` (slot 0) during font or glyph state processing. |
+| 1 | `fontAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiRemoveFontResourceW` directly into `__imp_NtGdiRemoveFontResourceW` (slot 1) during font or glyph state processing. |
+| 2 | `fontControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiRemoveFontResourceW` directly into `__imp_NtGdiRemoveFontResourceW` (slot 2) during font or glyph state processing. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 5 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiRemoveFontResourceW` directly into `__imp_NtGdiRemoveFontResourceW` (slot 5) during font or glyph state processing. |
+| 5 | `fontAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiRemoveFontResourceW` directly into `__imp_NtGdiRemoveFontResourceW` (slot 5) during font or glyph state processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -18563,15 +18563,15 @@ Routine `NtGdiResetDC` in the GDI graphics engine (`gdi32full.dll`) resets devic
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiResetDC`
 - **Syscall Reach:** `NtGdiResetDC`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiResetDC(std::uintptr_t contextValue, void* context, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiResetDC(std::uintptr_t Hdc, void* context, std::uintptr_t deviceControl, std::uintptr_t deviceExtent, std::uintptr_t deviceContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiResetDC` directly into `__imp_NtGdiResetDC` (slot 0) during GDI device context or spool processing. |
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiResetDC` directly into `__imp_NtGdiResetDC` (slot 2) during GDI device context or spool processing. |
-| 3 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiResetDC` directly into `__imp_NtGdiResetDC` (slot 3) during GDI device context or spool processing. |
-| 4 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiResetDC` directly into `__imp_NtGdiResetDC` (slot 4) during GDI device context or spool processing. |
+| 2 | `deviceControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiResetDC` directly into `__imp_NtGdiResetDC` (slot 2) during GDI device context or spool processing. |
+| 3 | `deviceExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiResetDC` directly into `__imp_NtGdiResetDC` (slot 3) during GDI device context or spool processing. |
+| 4 | `deviceContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiResetDC` directly into `__imp_NtGdiResetDC` (slot 4) during GDI device context or spool processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -18589,7 +18589,7 @@ Routine `NtGdiResizePalette` in the GDI graphics engine (`gdi32full.dll`) implem
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiResizePalette`
 - **Syscall Reach:** `NtGdiResizePalette`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiResizePalette(std::uintptr_t contextValue, std::uint32_t flags)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiResizePalette(std::uintptr_t Hpal, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18635,7 +18635,7 @@ Routine `NtGdiRoundRect` in the GDI graphics engine (`gdi32full.dll`) implements
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiRoundRect`
 - **Syscall Reach:** `NtGdiRoundRect`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiRoundRect(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::int32_t value, std::int32_t value2, std::int32_t value3)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiRoundRect(std::uintptr_t Hdc, std::uintptr_t Left, std::uintptr_t Top, std::uintptr_t Right, std::int32_t value, std::int32_t value2, std::int32_t value3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19139,13 +19139,13 @@ Routine `NtGdiSetBrushOrg` in the GDI graphics engine (`gdi32full.dll`) configur
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetBrushOrg`
 - **Syscall Reach:** `NtGdiSetBrushOrg`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiSetBrushOrg(HDC deviceContext, std::uintptr_t contextValue, std::uintptr_t contextValue2, void* context)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiSetBrushOrg(HDC deviceContext, std::uintptr_t paintAttribute, std::uintptr_t paintControl, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `deviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetBrushOrg` directly into `__imp_NtGdiSetBrushOrg` (slot 1) during brush, pen, or color state processing. |
-| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetBrushOrg` directly into `__imp_NtGdiSetBrushOrg` (slot 2) during brush, pen, or color state processing. |
+| 1 | `paintAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetBrushOrg` directly into `__imp_NtGdiSetBrushOrg` (slot 1) during brush, pen, or color state processing. |
+| 2 | `paintControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetBrushOrg` directly into `__imp_NtGdiSetBrushOrg` (slot 2) during brush, pen, or color state processing. |
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -19164,7 +19164,7 @@ Routine `NtGdiSetColorAdjustment` in the GDI graphics engine (`gdi32full.dll`) c
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetColorAdjustment`
 - **Syscall Reach:** `NtGdiSetColorAdjustment`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiSetColorAdjustment(std::uintptr_t contextValue, std::uintptr_t contextValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiSetColorAdjustment(std::uintptr_t Hdc, std::uintptr_t Lpca)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19210,7 +19210,7 @@ Routine `NtGdiSetDIBitsToDeviceInternal` in the GDI graphics engine (`gdi32full.
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetDIBitsToDeviceInternal`
 - **Syscall Reach:** `NtGdiSetDIBitsToDeviceInternal`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiSetDIBitsToDeviceInternal(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uint32_t flags, std::int32_t value, std::int32_t value2, std::int32_t value3, std::int32_t value4, std::int32_t value5, std::uintptr_t contextValue4, std::uintptr_t contextValue5, std::uintptr_t contextValue6, std::uintptr_t contextValue7, std::int32_t value6, std::int32_t value7, std::uintptr_t contextValue8)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiSetDIBitsToDeviceInternal(std::uintptr_t Hdc, std::uintptr_t XDest, std::uintptr_t YDest, std::uint32_t flags, std::int32_t value, std::int32_t value2, std::int32_t value3, std::int32_t value4, std::int32_t value5, std::uintptr_t LpvBits, std::uintptr_t Lpbmi, std::uintptr_t surfaceExtent, std::uintptr_t surfaceContext, std::int32_t value6, std::int32_t value7, std::uintptr_t surfaceExtra)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19225,11 +19225,11 @@ Routine `NtGdiSetDIBitsToDeviceInternal` in the GDI graphics engine (`gdi32full.
 | 8 | `value5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value5. |
 | 9 | `LpvBits` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetDIBitsToDeviceInternal` directly into `__imp_NtGdiSetDIBitsToDeviceInternal` (slot 9) during bitmap or surface processing. |
 | 10 | `Lpbmi` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetDIBitsToDeviceInternal` directly into `__imp_NtGdiSetDIBitsToDeviceInternal` (slot 10) during bitmap or surface processing. |
-| 11 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetDIBitsToDeviceInternal` directly into `__imp_NtGdiSetDIBitsToDeviceInternal` (slot 11) during bitmap or surface processing. |
-| 12 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetDIBitsToDeviceInternal` directly into `__imp_NtGdiSetDIBitsToDeviceInternal` (slot 12) during bitmap or surface processing. |
+| 11 | `surfaceExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetDIBitsToDeviceInternal` directly into `__imp_NtGdiSetDIBitsToDeviceInternal` (slot 11) during bitmap or surface processing. |
+| 12 | `surfaceContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetDIBitsToDeviceInternal` directly into `__imp_NtGdiSetDIBitsToDeviceInternal` (slot 12) during bitmap or surface processing. |
 | 13 | `value6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value6. |
 | 14 | `value7` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value7. |
-| 15 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetDIBitsToDeviceInternal` directly into `__imp_NtGdiSetDIBitsToDeviceInternal` (slot 15) during bitmap or surface processing. |
+| 15 | `surfaceExtra` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetDIBitsToDeviceInternal` directly into `__imp_NtGdiSetDIBitsToDeviceInternal` (slot 15) during bitmap or surface processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -19317,12 +19317,12 @@ Routine `NtGdiSetLayout` in the GDI graphics engine (`gdi32full.dll`) configures
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetLayout`
 - **Syscall Reach:** `NtGdiSetLayout`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiSetLayout(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint32_t flags)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiSetLayout(std::uintptr_t Hdc, std::uintptr_t gdiAttribute, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetLayout` directly into `__imp_NtGdiSetLayout` (slot 0) during GDI graphics processing. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetLayout` directly into `__imp_NtGdiSetLayout` (slot 1) during GDI graphics processing. |
+| 1 | `gdiAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetLayout` directly into `__imp_NtGdiSetLayout` (slot 1) during GDI graphics processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -19365,7 +19365,7 @@ Routine `NtGdiSetMagicColors` in the GDI graphics engine (`gdi32full.dll`) confi
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetMagicColors`
 - **Syscall Reach:** `NtGdiSetMagicColors`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiSetMagicColors(HDC dcHandle, std::uintptr_t parameter, std::uintptr_t parameter2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiSetMagicColors(HDC dcHandle, std::uintptr_t paintAttribute, std::uintptr_t paintControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19458,7 +19458,7 @@ Routine `NtGdiSetPUMPDOBJ` in the GDI graphics engine (`gdi32full.dll`) configur
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetPUMPDOBJ`
 - **Syscall Reach:** `NtGdiSetPUMPDOBJ`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiSetPUMPDOBJ(std::uint64_t* outputValue64, std::uintptr_t enabled, void* outputPointer, void* outputPointer2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiSetPUMPDOBJ(std::uint64_t* gdiOutput64, std::uintptr_t enabled, void* gdiResultPtr, void* gdiResultPtrPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19484,13 +19484,13 @@ Routine `NtGdiSetPixel` in the GDI graphics engine (`gdi32full.dll`) configures 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetPixel`
 - **Syscall Reach:** `NtGdiSetPixel`
-- **Signature:** `std::uint32_t CBNT_WINAPI NtGdiSetPixel(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uint32_t flags)`
+- **Signature:** `std::uint32_t CBNT_WINAPI NtGdiSetPixel(std::uintptr_t Hdc, std::uintptr_t surfaceAttribute, std::uintptr_t surfaceControl, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetPixel` directly into `__imp_NtGdiSetPixel` (slot 0) during bitmap or surface processing. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetPixel` directly into `__imp_NtGdiSetPixel` (slot 1) during bitmap or surface processing. |
-| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetPixel` directly into `__imp_NtGdiSetPixel` (slot 2) during bitmap or surface processing. |
+| 1 | `surfaceAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetPixel` directly into `__imp_NtGdiSetPixel` (slot 1) during bitmap or surface processing. |
+| 2 | `surfaceControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetPixel` directly into `__imp_NtGdiSetPixel` (slot 2) during bitmap or surface processing. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
@@ -19509,7 +19509,7 @@ Routine `NtGdiSetPixelFormat` in the GDI graphics engine (`gdi32full.dll`) confi
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetPixelFormat`
 - **Syscall Reach:** `NtGdiSetPixelFormat`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiSetPixelFormat(HDC dcHandle, std::uint32_t optionValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiSetPixelFormat(HDC dcHandle, std::uint32_t surfaceOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19677,7 +19677,7 @@ Routine `NtGdiStartDoc` in the GDI graphics engine (`gdi32full.dll`) starts doc;
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiStartDoc`
 - **Syscall Reach:** `NtGdiStartDoc`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiStartDoc(HDC dcHandle, void* docInfo, void* outputPointer, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiStartDoc(HDC dcHandle, void* docInfo, void* deviceResultPtr, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19724,7 +19724,7 @@ Routine `NtGdiStretchBlt` in the GDI graphics engine (`gdi32full.dll`) stretches
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiStretchBlt`
 - **Syscall Reach:** `NtGdiStretchBlt`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiStretchBlt(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::int32_t value, std::uintptr_t contextValue5, std::int32_t value2, std::int32_t value3, std::int32_t value4, std::int32_t value5, std::int32_t value6, std::int32_t value7)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiStretchBlt(std::uintptr_t HdcDest, std::uintptr_t XDest, std::uintptr_t YDest, std::uintptr_t Dest, std::int32_t value, std::uintptr_t HdcSrc, std::int32_t value2, std::int32_t value3, std::int32_t value4, std::int32_t value5, std::int32_t value6, std::int32_t value7)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19757,7 +19757,7 @@ Routine `NtGdiStretchDIBitsInternal` in the GDI graphics engine (`gdi32full.dll`
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiStretchDIBitsInternal`
 - **Syscall Reach:** `NtGdiStretchDIBitsInternal`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiStretchDIBitsInternal(HDC dcHandle, std::int32_t XDest, std::int32_t YDest, std::int32_t destWidth, std::int32_t destHeight, std::int32_t XSrc, std::int32_t YSrc, std::int32_t srcWidth, std::int32_t srcHeight, const void* bits, void* bitmapInfo, std::size_t length, std::uint32_t rop, std::size_t length2, std::uintptr_t parameter, void* outputBuffer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiStretchDIBitsInternal(HDC dcHandle, std::int32_t XDest, std::int32_t YDest, std::int32_t destWidth, std::int32_t destHeight, std::int32_t XSrc, std::int32_t YSrc, std::int32_t srcWidth, std::int32_t srcHeight, const void* bits, void* bitmapInfo, std::size_t length, std::uint32_t rop, std::size_t length2, std::uintptr_t surfaceTag, void* outputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19794,7 +19794,7 @@ Routine `NtGdiStrokeAndFillPath` in the GDI graphics engine (`gdi32full.dll`) im
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiStrokeAndFillPath`
 - **Syscall Reach:** `NtGdiStrokeAndFillPath`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiStrokeAndFillPath(std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiStrokeAndFillPath(std::uintptr_t Hdc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19886,7 +19886,7 @@ Routine `NtGdiTransparentBlt` in the GDI graphics engine (`gdi32full.dll`) imple
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiTransparentBlt`
 - **Syscall Reach:** `NtGdiTransparentBlt`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiTransparentBlt(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::int32_t value, std::uintptr_t contextValue5, std::int32_t value2, std::int32_t value3, std::int32_t value4, std::int32_t value5, std::int32_t value6)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiTransparentBlt(std::uintptr_t HdcDest, std::uintptr_t XoriginDest, std::uintptr_t YoriginDest, std::uintptr_t Dest, std::int32_t value, std::uintptr_t HdcSrc, std::int32_t value2, std::int32_t value3, std::int32_t value4, std::int32_t value5, std::int32_t value6)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20007,7 +20007,7 @@ Routine `NtGdiUpdateColors` in the GDI graphics engine (`gdi32full.dll`) updates
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiUpdateColors`
 - **Syscall Reach:** `NtGdiUpdateColors`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiUpdateColors(std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiUpdateColors(std::uintptr_t Hdc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20051,7 +20051,7 @@ Routine `NtGdiWidenPath` in the GDI graphics engine (`gdi32full.dll`) implements
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiWidenPath`
 - **Syscall Reach:** `NtGdiWidenPath`
-- **Signature:** `std::int32_t CBNT_WINAPI NtGdiWidenPath(std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI NtGdiWidenPath(std::uintptr_t Hdc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20073,7 +20073,7 @@ Routine `NtGdiXFORMOBJ_bApplyXform` in the GDI graphics engine (`gdi32full.dll`)
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiXFORMOBJ_bApplyXform`
 - **Syscall Reach:** `NtGdiXFORMOBJ_bApplyXform`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiXFORMOBJ_bApplyXform(void* pxo, std::uint32_t mode, std::uint32_t points, void* inValue, void* outValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiXFORMOBJ_bApplyXform(void* pxo, std::uint32_t mode, std::uint32_t points, void* inValue, void* gdiResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20202,7 +20202,7 @@ The OffsetClipRgn function moves the clipping region of a device context by the 
 | 1 | `x` | `std::int32_t` | `in` | `4/4B` | The number of logical units to move left or right. |
 | 2 | `y` | `std::int32_t` | `in` | `4/4B` | The number of logical units to move up or down. |
 
-- **Returns:** The return value specifies the new region's complexity and can be one of the following values.
+- **Returns:** The return value specifies the new region's complexity and can be one of the documented status/error codes listed below.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeOffsetClipRgn(nullptr, 0, 0);
@@ -20307,7 +20307,7 @@ The PatBlt function paints the specified rectangle using the brush that is curre
 | 5 | `rop` | `std::uint32_t` | `in` | `4/4B` | The raster operation code. This code can be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokePatBlt(nullptr, 0, 0, 0, 0, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20330,7 +20330,7 @@ The PathToRegion function creates a region from the path that is selected into t
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle to a device context that contains a closed path. |
 
 - **Returns:** If the function succeeds, the return value identifies a valid region. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `GDI_ERROR`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `GDI_ERROR`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokePathToRegion(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -20620,7 +20620,7 @@ Routine `PolyPatBlt` in the GDI graphics engine (`gdi32full.dll`) implements pol
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokePolyPatBlt(nullptr, 0U, nullptr, 0U, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20697,7 +20697,7 @@ The PolyTextOut function draws several strings using the font and text colors cu
 | 2 | `nstrings` | `std::int32_t` | `in` | `4/4B` | The number of POLYTEXT structures in the pptxt array. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokePolyTextOutA(nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21011,7 +21011,7 @@ The RemoveFontResource function removes the fonts in the specified file from the
 | 0 | `fileName` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string that names a font resource file. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeRemoveFontResourceA("");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21036,7 +21036,7 @@ The RemoveFontResourceEx function removes the fonts in the specified file from t
 | 2 | `pdv` | `void*` | `in` | `8/4B` | Reserved. Must be zero. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. No extended error information is available.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeRemoveFontResourceExA("", 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21061,7 +21061,7 @@ The RemoveFontResourceEx function removes the fonts in the specified file from t
 | 2 | `pdv` | `void*` | `in` | `8/4B` | Reserved. Must be zero. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. No extended error information is available.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeRemoveFontResourceExW(L"", 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21085,7 +21085,7 @@ Routine `RemoveFontResourceTracking` in the GDI graphics engine (`gdi32full.dll`
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_FILE_NOT_FOUND`, `ERROR_INTERNAL_ERROR`, `ERROR_SXS_KEY_NOT_FOUND`, `ERROR_SHARING_VIOLATION`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_FILE_NOT_FOUND`, `ERROR_INTERNAL_ERROR`, `ERROR_SXS_KEY_NOT_FOUND`, `ERROR_SHARING_VIOLATION`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char multiByteStringBuf[64]{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeRemoveFontResourceTracking(multiByteStringBuf, 0);
@@ -21109,7 +21109,7 @@ Routine `RemoveFontResourceWImpl` in the GDI graphics engine (`gdi32full.dll`) r
 | 0 | `name` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying name. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeRemoveFontResourceWImpl(L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21133,7 +21133,7 @@ The ResetDC function updates the specified printer or plotter device context (DC
 | 1 | `devMode` | `const DEVMODEA*` | `in` | `8/4B` | A pointer to a DEVMODE structure containing information about the new DC. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the original DC. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeResetDCA(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -21228,7 +21228,7 @@ Routine `RestoreDCImpl` in the GDI graphics engine (`gdi32full.dll`) restores de
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeRestoreDCImpl(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21384,7 +21384,7 @@ Applies the specified digit substitution settings to the specified script contro
 | 2 | `pss` | `void*` | `out` | `8/4B` | Pointer to a SCRIPT_STATE structure with the fDigitSubstitute member updated. |
 
 - **Returns:** Returns S_OK if successful. The function returns a nonzero HRESULT value if it does not succeed. The function returns E_INVALIDARG if it does not recognize the DigitSubstitute member of SCRIPT_DIGITSUBSTITUTE .
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `E_OUTOFMEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `E_OUTOFMEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptApplyDigitSubstitution(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21413,7 +21413,7 @@ Takes an array of advance widths for a run and generates an array of adjusted ad
 | 8 | `piJustify` | `std::int32_t*` | `out` | `8/4B` | Pointer to an array in which the function retrieves the glyph advance widths. This array is suitable for passing to the piJustify parameter of ScriptTextOut . |
 
 - **Returns:** Returns 0 if successful. The function returns a nonzero HRESULT value if it does not succeed. The application can test the return value with the SUCCEEDED and FAILED macros.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 std::int32_t piJustifyVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptApplyLogicalWidth(nullptr, 0, 0, nullptr, nullptr, nullptr, nullptr, nullptr, &piJustifyVal);
@@ -21439,7 +21439,7 @@ Retrieves information for determining line breaks. In `gdi32full.dll`, it accept
 | 3 | `psla` | `void*` | `out` | `8/4B` | Pointer to a buffer in which this function retrieves the character attributes as a SCRIPT_LOGATTR structure. |
 
 - **Returns:** Returns 0 if successful. The function returns a nonzero HRESULT value if it does not succeed. The application can test the return value with the SUCCEEDED and FAILED macros.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_FAIL`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_FAIL`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptBreak(L"", 0, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21469,7 +21469,7 @@ Generates the x offset from the left end or leading edge of a run to either the 
 | 8 | `piX` | `std::int32_t*` | `out` | `8/4B` | Pointer to the buffer in which the function retrieves the x position of the caret. |
 
 - **Returns:** Returns 0 if successful. This function returns a nonzero HRESULT value if it does not succeed. The application can test the return value with the SUCCEEDED and FAILED macros.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 std::int32_t piXVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptCPtoX(0, 0, 0, 0, nullptr, nullptr, nullptr, nullptr, &piXVal);
@@ -21495,7 +21495,7 @@ Retrieves the height of the currently cached font. In `gdi32full.dll`, it accept
 | 2 | `tmHeight` | `std::int32_t*` | `out` | `8/4B` | Pointer to a buffer in which the function retrieves the font height. |
 
 - **Returns:** Returns 0 if successful. The function returns a nonzero HRESULT value if it does not succeed. The application can test the return value with the SUCCEEDED and FAILED macros.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::int32_t tmHeightVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptCacheGetHeight(nullptr, nullptr, &tmHeightVal);
@@ -21520,7 +21520,7 @@ Frees a script cache. In `gdi32full.dll`, it accepts 1 parameter(s) (`psc`); tra
 | 0 | `psc` | `void*` | `inout` | `8/4B` | Pointer to the SCRIPT_CACHE structure. |
 
 - **Returns:** Returns 0 if successful. The function returns a nonzero HRESULT value if it does not succeed. The application cant test the return value with the SUCCEEDED and FAILED macros.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptFreeCache(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21547,7 +21547,7 @@ Retrieves the glyph indexes of the Unicode characters in a string according to e
 | 5 | `pwOutGlyphs` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a buffer in which the function retrieves an array of glyph indexes. This buffer should be of the same length as the input buffer indicated by pwcInChars . Each code point maps to a single glyph. |
 
 - **Returns:** Returns S_OK if all Unicode code points are present in the font. The function returns one of the nonzero HRESULT values listed below if it does not succeed.
-- **Possible Error / Status Codes:** `S_OK`, `E_HANDLE`, `S_FALSE`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_HANDLE`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptGetCMap(nullptr, nullptr, L"", 0, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21663,7 +21663,7 @@ Retrieves information from the font cache on the special glyphs used by a font.
 | 2 | `sfp` | `void*` | `out` | `8/4B` | Pointer to a SCRIPT_FONTPROPERTIES structure in which this function retrieves the information from the font cache. |
 
 - **Returns:** Returns 0 if successful. The function returns a nonzero HRESULT value if it does not succeed. The application can test the return value with the SUCCEEDED and FAILED macros.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptGetFontProperties(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21715,7 +21715,7 @@ Retrieves the ABC width of a given glyph. In `gdi32full.dll`, it accepts 4 param
 | 3 | `pABC` | `ABC*` | `out` | `8/4B` | Pointer to the ABC width of the specified glyph. |
 
 - **Returns:** Returns S_OK if the ABC width of the glyph is retrieved. The function returns a nonzero HRESULT value if it does not succeed. The function returns E_HANDLE if the font or operating system does not support glyph indexes.
-- **Possible Error / Status Codes:** `S_OK`, `E_HANDLE`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_HANDLE`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptGetGlyphABCWidth(nullptr, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21742,7 +21742,7 @@ Converts the glyph advance widths for a specific font into logical widths.
 | 6 | `piDx` | `std::int32_t*` | `out` | `8/4B` | Pointer to an array of logical widths. |
 
 - **Returns:** Currently returns S_OK in all cases.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 std::int32_t piDxVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptGetLogicalWidths(nullptr, 0, 0, nullptr, nullptr, nullptr, &piDxVal);
@@ -21765,7 +21765,7 @@ Retrieves information about the current scripts. In `gdi32full.dll`, it accepts 
 | 1 | `piNumScripts` | `std::int32_t*` | `out` | `8/4B` | Pointer to the number of scripts. The valid range for this value is 0 through piNumScripts -1. |
 
 - **Returns:** Returns 0 if successful. The function returns a nonzero HRESULT value if it does not succeed. The application can test the return value with the SUCCEEDED and FAILED macros.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 std::int32_t piNumScriptsVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptGetProperties(nullptr, &piNumScriptsVal);
@@ -21790,7 +21790,7 @@ Determines whether a Unicode string requires complex script processing.
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags specifying testing details. This parameter can have one of the following values. |
 
 - **Returns:** Returns S_OK if the string requires complex script processing. The function returns S_FALSE if the string can be handled by standard API function calls, that is, it contains only characters laid out side-by-side and left-to-right. The function returns a nonzero HRESULT value if it does not succeed.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_FAIL`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_FAIL`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptIsComplex(L"", 0, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21847,7 +21847,7 @@ Breaks a Unicode string into individually shapeable items and provides an array 
 | 7 | `pcItems` | `std::int32_t*` | `out` | `8/4B` | Pointer to the number of SCRIPT_ITEM structures processed. |
 
 - **Returns:** Returns 0 if successful. The function returns a nonzero HRESULT value if it does not succeed.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`, `S_OK`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`
 ```cpp
 std::uint32_t pScriptTagsVal{};
 std::int32_t pcItemsVal{};
@@ -21877,7 +21877,7 @@ Creates an advance widths table to allow text justification when passed to the S
 | 5 | `piJustify` | `std::int32_t*` | `out` | `8/4B` | Pointer to a buffer in which this function retrieves an array, of length indicated by cGlyphs , containing justified advance widths. The justified widths are sometimes called "cell widths" to distinguish them from unjustified advance widths. |
 
 - **Returns:** Returns 0 if successful. The function returns a nonzero HRESULT value if it does not succeed. The application can test the return value with the SUCCEEDED and FAILED macros.
-- **Possible Error / Status Codes:** `S_FALSE`, `E_INVALIDARG`, `S_OK`, `E_OUTOFMEMORY`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `E_FAIL`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `E_FAIL`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::int32_t piJustifyVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptJustify(nullptr, nullptr, 0, 0, 0, &piJustifyVal);
@@ -21904,7 +21904,7 @@ Converts an array of run embedding levels to a map of visual-to-logical position
 | 3 | `piLogicalToVisual` | `std::int32_t*` | `out, opt` | `8/4B` | Pointer to an array, of length indicated by cRuns , in which this function retrieves the visual run positions. |
 
 - **Returns:** Returns 0 if successful. The function returns a nonzero HRESULT value if it does not succeed. The application can test the return value with the SUCCEEDED and FAILED macros.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::int32_t piVisualToLogicalVal{};
 std::int32_t piLogicalToVisualVal{};
@@ -21938,7 +21938,7 @@ Generates glyph advance width and two-dimensional offset information from the ou
 | 8 | `pABC` | `ABC*` | `out` | `8/4B` | Pointer to an ABC structure in which this function retrieves the ABC width for the entire run . |
 
 - **Returns:** Returns 0 if successful. The function returns a nonzero HRESULT value if it does not succeed.
-- **Possible Error / Status Codes:** `E_PENDING`, `E_INVALIDARG`, `OLE_E_OLEVERB`, `S_OK`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_PENDING`, `E_INVALIDARG`, `OLE_E_OLEVERB`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::int32_t piAdvanceVal{};
 std::uint64_t pGoffsetVal{};
@@ -21978,7 +21978,7 @@ Generates glyphs and visual attributes for a Unicode run with OpenType informati
 | 17 | `pABC` | `void*` | `out, opt` | `8/4B` | Pointer to an ABC structure in which this function retrieves the ABC width for the entire run . |
 
 - **Returns:** Returns 0 if successful. The function returns a nonzero HRESULT value if it does not succeed.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_PENDING`, `S_OK`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_PENDING`, `E_INVALIDARG`
 ```cpp
 std::int32_t rcRangeCharsVal{};
 void* rpRangePropertiesOut = nullptr;
@@ -22040,7 +22040,7 @@ Reads the National Language Support (NLS) native digit and digit substitution se
 | 1 | `psds` | `void*` | `out` | `8/4B` | Pointer to a SCRIPT_DIGITSUBSTITUTE structure. This structure can be passed later to ScriptApplyDigitSubstitution . |
 
 - **Returns:** Returns S_OK if successful. The function returns a nonzero HRESULT value if it does not succeed. Error returns include: E_INVALIDARG. The Locale parameter indicates a locale that is invalid or not installed. E_POINTER. The psds parameter is set to NULL .
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_POINTER`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_POINTER`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptRecordDigitSubstitution(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22073,7 +22073,7 @@ Generates glyphs and visual attributes for a Unicode run. In `gdi32full.dll`, it
 | 9 | `pcGlyphs` | `std::int32_t*` | `out` | `8/4B` | Pointer to the location in which this function retrieves the number of glyphs indicated in pwOutGlyphs . |
 
 - **Returns:** Returns 0 if successful. The function returns a nonzero HRESULT value if it does not succeed.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_PENDING`, `S_OK`, `E_INVALIDARG`, `OLE_E_OLEVERB`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_PENDING`, `E_INVALIDARG`, `OLE_E_OLEVERB`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::int32_t pcGlyphsVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptShape(nullptr, nullptr, L"", 0, 0, nullptr, nullptr, nullptr, nullptr, &pcGlyphsVal);
@@ -22110,7 +22110,7 @@ Generates glyphs and visual attributes for a Unicode run with OpenType informati
 | 15 | `pcGlyphs` | `std::int32_t*` | `out` | `8/4B` | Pointer to the location in which this function retrieves the number of glyphs indicated in pwOutGlyphs . |
 
 - **Returns:** Returns 0 if successful. The function returns a nonzero HRESULT value if it does not succeed.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_PENDING`, `S_OK`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_PENDING`, `E_INVALIDARG`
 ```cpp
 std::int32_t rcRangeCharsVal{};
 void* rpRangePropertiesOut = nullptr;
@@ -22149,7 +22149,7 @@ Analyzes a plain text string. In `gdi32full.dll`, it accepts 13 parameter(s) (`h
 | 12 | `pssa` | `void*` | `out` | `8/4B` | Pointer to a buffer in which this function retrieves a SCRIPT_STRING_ANALYSIS structure. This structure is dynamically allocated on successful return from the function. |
 
 - **Returns:** Returns S_OK if successful. The function returns a nonzero HRESULT value if it does not succeed.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptStringAnalyse(nullptr, nullptr, 0, 0, 0, 0U, 0, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22174,7 +22174,7 @@ Retrieves the x coordinate for the leading or trailing edge of a character posit
 | 3 | `pX` | `std::int32_t*` | `out` | `8/4B` | Pointer to a buffer in which this function retrieves the x coordinate corresponding to the character position. |
 
 - **Returns:** Returns S_OK if successful. The function returns a nonzero HRESULT value if it does not succeed. The application can test the return value with the SUCCEEDED and FAILED macros.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 std::int32_t pXVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptStringCPtoX(nullptr, 0, 0, &pXVal);
@@ -22199,7 +22199,7 @@ Frees a SCRIPT_STRING_ANALYSIS structure. In `gdi32full.dll`, it accepts 1 param
 | 0 | `pssa` | `void*` | `inout` | `8/4B` | Pointer to a SCRIPT_STRING_ANALYSIS structure. |
 
 - **Returns:** Returns S_OK if successful. The function returns a nonzero HRESULT value if it does not succeed. The application can test the return value with the SUCCEEDED and FAILED macros.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_FAIL`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_FAIL`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptStringFree(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22222,7 +22222,7 @@ Converts visual widths into logical widths. In `gdi32full.dll`, it accepts 2 par
 | 1 | `piDx` | `std::int32_t*` | `out` | `8/4B` | Pointer to a buffer in which this function retrieves logical widths. The buffer should have room for at least the number of integers indicated by the ssa parameter of ScriptString_pcOutChars . |
 
 - **Returns:** Returns S_OK if successful. The function returns a nonzero HRESULT value if it does not succeed. The application can test the return value with the SUCCEEDED and FAILED macros.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 std::int32_t piDxVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptStringGetLogicalWidths(nullptr, &piDxVal);
@@ -22245,7 +22245,7 @@ Creates an array that maps an original character position to a glyph position.
 | 1 | `puOrder` | `std::uint32_t*` | `out` | `8/4B` | Pointer to a buffer in which this function retrieves an array of glyph positions, indexed by the original character position. The array should have room for at least the number of integers indicated by the ssa parameter of ScriptString_pcOutChars . |
 
 - **Returns:** Returns S_OK if successful. The function returns a nonzero HRESULT value if it does not succeed. The application can test the return value with the SUCCEEDED and FAILED macros.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 std::uint32_t puOrderVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptStringGetOrder(nullptr, &puOrderVal);
@@ -22276,7 +22276,7 @@ Displays a string generated by a prior call to ScriptStringAnalyse and optionall
 | 7 | `disabled` | `std::int32_t` | `in` | `4/4B` | TRUE if the operating system applies disabled-text highlighting by setting the background color to COLOR_HIGHLIGHT behind all selected characters. |
 
 - **Returns:** Returns S_OK if successful. The function returns a nonzero HRESULT value if it does not succeed. The application can't test the return value with the SUCCEEDED and FAILED macros.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `CLR_INVALID`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `CLR_INVALID`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptStringOut(nullptr, 0, 0, 0U, nullptr, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22297,7 +22297,7 @@ Checks a SCRIPT_STRING_ANALYSIS structure for invalid sequences. In `gdi32full.d
 | 0 | `ssa` | `void*` | `in` | `8/4B` | A SCRIPT_STRING_ANALYSIS structure for a string. |
 
 - **Returns:** Returns S_OK if no invalid sequences are found. The function returns S_FALSE if one or more invalid sequences are found. The function returns a nonzero HRESULT value if it does not succeed.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptStringValidate(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22322,7 +22322,7 @@ Converts an x coordinate to a character position. In `gdi32full.dll`, it accepts
 | 3 | `piTrailing` | `std::int32_t*` | `out` | `8/4B` | Pointer to a variable in which this function retrieves a value indicating if the x coordinate is for the leading edge or the trailing edge of the character position. For more information, see the Remarks section. |
 
 - **Returns:** Returns S_OK if successful. The function returns a nonzero HRESULT value if it does not succeed. The application can test the return value with the SUCCEEDED and FAILED macros.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 std::int32_t piChVal{};
 std::int32_t piTrailingVal{};
@@ -22452,7 +22452,7 @@ Displays text for the specified script shape and place information. In `gdi32ful
 | 13 | `pGoffset` | `const std::uint64_t*` | `in` | `8/4B` | Pointer to a GOFFSET structure containing the x and y offsets for the combining glyph. |
 
 - **Returns:** Returns 0 if successful. The function returns a nonzero HRESULT value if it does not succeed. The application can test the return value with the SUCCEEDED and FAILED macros.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_PENDING`, `E_FAIL`, `GDI_ERROR`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_PENDING`, `E_FAIL`, `GDI_ERROR`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptTextOut(nullptr, nullptr, 0, 0, 0U, nullptr, nullptr, L"", 0, nullptr, 0, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22482,7 +22482,7 @@ Generates the leading or trailing edge of a logical character cluster from the x
 | 8 | `piTrailing` | `std::int32_t*` | `out` | `8/4B` | Pointer to a buffer in which this function retrieves the distance, in code points, from the leading edge of the logical character to the iX position. |
 
 - **Returns:** Returns 0 if successful. The function returns a nonzero HRESULT value if it does not succeed. The application can test the return value with the SUCCEEDED and FAILED macros.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 std::int32_t piCPVal{};
 std::int32_t piTrailingVal{};
@@ -22573,7 +22573,7 @@ The SelectClipRgn function selects a region as the current clipping region for t
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context. |
 | 1 | `hrgn` | `HRGN` | `in` | `8/4B` | A handle to the region to be selected. |
 
-- **Returns:** The return value specifies the region's complexity and can be one of the following values.
+- **Returns:** The return value specifies the region's complexity and can be one of the documented status/error codes listed below.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSelectClipRgn(nullptr, nullptr);
@@ -22666,7 +22666,7 @@ Routine `SelectObjectImpl` in the GDI graphics engine (`gdi32full.dll`) selects 
 | 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `ERROR_INVALID_FUNCTION`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_FUNCTION`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSelectObjectImpl(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -22754,7 +22754,7 @@ Routine `SetBitmapAttributes` in the GDI graphics engine (`gdi32full.dll`) confi
 - **Direct Callees:** `win32u!NtGdiSetBitmapAttributes`
 - **Syscall Reach:** `NtGdiSetBitmapAttributes`
 - **Callers (1 across corpus):** `gdi32!SetBitmapAttributes`
-- **Signature:** `std::uintptr_t CBNT_WINAPI SetBitmapAttributes(std::uintptr_t contextValue, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI SetBitmapAttributes(std::uintptr_t reservedAbiField, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -22923,7 +22923,7 @@ Routine `SetBrushAttributes` in the GDI graphics engine (`gdi32full.dll`) config
 - **Direct Callees:** `win32u!NtGdiSetBrushAttributes`
 - **Syscall Reach:** `NtGdiSetBrushAttributes`
 - **Callers (1 across corpus):** `gdi32!SetBrushAttributes`
-- **Signature:** `std::uintptr_t CBNT_WINAPI SetBrushAttributes(std::uintptr_t contextValue, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI SetBrushAttributes(std::uintptr_t reservedAbiField, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -22957,7 +22957,7 @@ The SetBrushOrgEx function sets the brush origin that GDI assigns to the next br
 | 3 | `point` | `POINT*` | `out` | `8/4B` | A pointer to a POINT structure that receives the previous brush origin. This parameter can be NULL if the previous brush origin is not required. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetBrushOrgEx(nullptr, 0, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23028,7 +23028,7 @@ SetDCBrushColor function sets the current device context (DC) brush color to the
 | 1 | `color` | `std::uint32_t` | `in` | `4/4B` | The new brush color. |
 
 - **Returns:** If the function succeeds, the return value specifies the previous DC brush color as a COLORREF value. If the function fails, the return value is CLR_INVALID.
-- **Possible Error / Status Codes:** `CLR_INVALID`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CLR_INVALID`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetDCBrushColor(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -23052,7 +23052,7 @@ SetDCPenColor function sets the current device context (DC) pen color to the spe
 | 1 | `color` | `std::uint32_t` | `in` | `4/4B` | The new pen color. |
 
 - **Returns:** If the function succeeds, the return value specifies the previous DC pen color as a COLORREF value. If the function fails, the return value is CLR_INVALID.
-- **Possible Error / Status Codes:** `CLR_INVALID`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CLR_INVALID`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetDCPenColor(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -23107,7 +23107,7 @@ The SetDIBits function sets the pixels in a compatible bitmap (DDB) using the co
 | 6 | `colorUse` | `std::uint32_t` | `in` | `4/4B` | Indicates whether the bmiColors member of the BITMAPINFO structure was provided and, if so, whether bmiColors contains explicit red, green, blue (RGB) values or palette indexes. The fuColorUse parameter must be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value is the number of scan lines copied. If the function fails, the return value is zero. This can be the following value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `GDI_ERROR`, `ERROR_ARITHMETIC_OVERFLOW`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `GDI_ERROR`, `ERROR_ARITHMETIC_OVERFLOW`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetDIBits(nullptr, nullptr, 0U, 0U, nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23141,7 +23141,7 @@ The SetDIBitsToDevice function sets the pixels in the specified rectangle on the
 | 11 | `colorUse` | `std::uint32_t` | `in` | `4/4B` | Indicates whether the bmiColors member of the BITMAPINFO structure contains explicit red, green, blue (RGB) values or indexes into a palette. For more information, see the following Remarks section. The fuColorUse parameter must be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value is the number of scan lines set. If zero scan lines are set (such as when dwHeight is 0) or the function fails, the function returns zero.
-- **Possible Error / Status Codes:** `GDI_ERROR`, `ERROR_ARITHMETIC_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `GDI_ERROR`, `ERROR_ARITHMETIC_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetDIBitsToDevice(nullptr, 0, 0, 0U, 0U, 0, 0, 0U, 0U, nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23448,7 +23448,7 @@ The SetMetaRgn function intersects the current clipping region for the specified
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context. |
 
-- **Returns:** The return value specifies the new clipping region's complexity and can be one of the following values.
+- **Returns:** The return value specifies the new clipping region's complexity and can be one of the documented status/error codes listed below.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetMetaRgn(nullptr);
@@ -23985,7 +23985,7 @@ The SetWinMetaFileBits function converts a metafile from the older Windows forma
 | 3 | `mfp` | `const void*` | `in` | `8/4B` | A pointer to a METAFILEPICT structure that contains the suggested size of the metafile picture and the mapping mode that was used when the picture was created. |
 
 - **Returns:** If the function succeeds, the return value is a handle to a memory-based enhanced metafile. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NEGATIVE_SEEK`, `NO_ERROR`, `ERROR_SUCCESS`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NEGATIVE_SEEK`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetWinMetaFileBits(0U, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -24108,7 +24108,7 @@ The StartDoc function starts a print job. In `gdi32full.dll`, it accepts 2 param
 | 1 | `di` | `const DOCINFOA*` | `in` | `8/4B` | A pointer to a DOCINFO structure containing the name of the document file and the name of the output file. |
 
 - **Returns:** If the function succeeds, the return value is greater than zero. This value is the print job identifier for the document. If the function fails, the return value is less than or equal to zero.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeStartDocA(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24154,7 +24154,7 @@ Routine `StartDocWImpl` in the GDI graphics engine (`gdi32full.dll`) starts doc 
 | 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeStartDocWImpl(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24221,7 +24221,7 @@ Routine `StartPageImpl` in the GDI graphics engine (`gdi32full.dll`) starts page
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeStartPageImpl(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24323,7 +24323,7 @@ Routine `StretchDIBitsImpl` in the GDI graphics engine (`gdi32full.dll`) stretch
 | 12 | `flags3` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags3 behavior. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeStretchDIBitsImpl(nullptr, 0U, 0U, 0U, 0, 0, 0, 0U, 0U, nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24469,7 +24469,7 @@ Routine `TraceLoggingGdiBatchInProcessing` in the GDI graphics engine (`gdi32ful
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeTraceLoggingGdiBatchInProcessing(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24494,7 +24494,7 @@ Translates character set information and sets all members of a destination struc
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags specifying how to perform the translation. This parameter can be one of the following values. |
 
 - **Returns:** Returns a nonzero value if successful, or 0 otherwise. To get extended error information, the application can call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t srcVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeTranslateCharsetInfo(&srcVal, nullptr, 0U);
@@ -24641,7 +24641,7 @@ Routine `UspAllocCache` in the GDI graphics engine (`gdi32full.dll`) implements 
 | 1 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint64_t outQwordVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeUspAllocCache(0ULL, &outQwordVal);
@@ -24666,7 +24666,7 @@ Routine `UspAllocTemp` in the GDI graphics engine (`gdi32full.dll`) implements u
 | 1 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint64_t outQwordVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeUspAllocTemp(0ULL, &outQwordVal);
@@ -24683,7 +24683,7 @@ Routine `UspFreeMem` in the GDI graphics engine (`gdi32full.dll`) implements usp
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `kernel32!TlsGetValue`, `ntdll!RtlFreeHeap`, `kernelbase!GetLastError`, `gdi32full!UspInitMemory`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Callers (72 across corpus):** `gdi32full!CUspShapingCacheWriterBuffer::~CUspShapingCacheWrite`, `gdi32full!CUspShapingCacheWriterBuffer::`scalar deleting destr`, `gdi32full!ArabicTextOut`, `gdi32full!BuildExtenderGlyphTable`, `gdi32full!BuildFSM`, `gdi32full!CacheFontLinkingData`
+- **Callers (72 across corpus):** `gdi32full!CUspShapingCacheWriterBuffer::~CUspShapingCacheWrite`, `` gdi32full!CUspShapingCacheWriterBuffer::`scalar deleting destr ``, `gdi32full!ArabicTextOut`, `gdi32full!BuildExtenderGlyphTable`, `gdi32full!BuildFSM`, `gdi32full!CacheFontLinkingData`
 - **Signature:** `std::int32_t CBNT_WINAPI UspFreeMem(void** mem)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -24691,7 +24691,7 @@ Routine `UspFreeMem` in the GDI graphics engine (`gdi32full.dll`) implements usp
 | 0 | `mem` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned mem. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `E_FAIL`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_FAIL`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 void* memOut = nullptr;
 const auto res = CbNt::Layers::Gdi32Full::InvokeUspFreeMem(&memOut);
@@ -24760,7 +24760,7 @@ Routine `bInitSystemAndFontsDirectoriesW` in the GDI graphics engine (`gdi32full
 | 1 | `outBuffer2` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned out buffer2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char* outBufferOut = nullptr;
 char* outBuffer2Out = nullptr;
@@ -24779,7 +24779,7 @@ Routine `bMakePathNameW` in the GDI graphics engine (`gdi32full.dll`) implements
 - **Direct Callees:** `ntdll!RtlEnterCriticalSection`, `gdi32full!bInitSystemAndFontsDirectoriesW`, `ntdll!RtlLeaveCriticalSection`, `kernelbase!SearchPathW`, `ucrtbase!_o__wcsnicmp`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
 - **Callers (7 across corpus):** `gdi32!bMakePathNameW`, `gdi32full!AddFontResourceTracking`, `gdi32full!CreateScalableFontResourceWImpl`, `gdi32full!GetFontResourceInfoW`, `gdi32full!RemoveFontResourceTracking`, `gdi32full!cGetTTFFromFOT`
-- **Signature:** `std::uintptr_t CBNT_WINAPI bMakePathNameW(wchar_t* buffer, wchar_t* fileName, void* filePart, std::uint32_t* outValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI bMakePathNameW(wchar_t* buffer, wchar_t* fileName, void* filePart, std::uint32_t* gdiValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -24789,7 +24789,7 @@ Routine `bMakePathNameW` in the GDI graphics engine (`gdi32full.dll`) implements
 | 3 | `gdiValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `bMakePathNameW` with GDI graphics output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_FILE_NOT_FOUND`, `ERROR_INTERNAL_ERROR`, `ERROR_SXS_KEY_NOT_FOUND`, `ERROR_SHARING_VIOLATION`, `EINVAL`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_FILE_NOT_FOUND`, `ERROR_INTERNAL_ERROR`, `ERROR_SXS_KEY_NOT_FOUND`, `ERROR_SHARING_VIOLATION`, `EINVAL`, `ERANGE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t bufferBuf[64]{};
 wchar_t fileNameBuf[64]{};
@@ -24808,7 +24808,7 @@ Routine `cGetTTFFromFOT` in the GDI graphics engine (`gdi32full.dll`) implements
 - **Direct Callees:** `ucrtbase!memset`, `gdi32full!bMapFileUNICODEClideSide`, `gdi32full!bVerifyFOT`, `ntdll!RtlMultiByteToUnicodeN`, `gdi32full!vUnmapFileClideSide`, `gdi32full!bMakePathNameW`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
 - **Callers (3 across corpus):** `gdi32!cGetTTFFromFOT`, `gdi32full!GetFontResourceInfoW`, `gdi32full!pwszAllocNtMultiplePath`
-- **Signature:** `std::uintptr_t CBNT_WINAPI cGetTTFFromFOT(wchar_t* sourceString, std::uint32_t flags, char* dosPathName, std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI cGetTTFFromFOT(wchar_t* sourceString, std::uint32_t flags, char* dosPathName, std::uint32_t* gdiValueOut, std::uint32_t* gdiValueOutPrimary, std::uint32_t* gdiValueOutSecondary, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -24821,7 +24821,7 @@ Routine `cGetTTFFromFOT` in the GDI graphics engine (`gdi32full.dll`) implements
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_FILE_NOT_FOUND`, `ERROR_INTERNAL_ERROR`, `ERROR_SXS_KEY_NOT_FOUND`, `ERROR_SHARING_VIOLATION`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_FILE_NOT_FOUND`, `ERROR_INTERNAL_ERROR`, `ERROR_SXS_KEY_NOT_FOUND`, `ERROR_SHARING_VIOLATION`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 wchar_t sourceStringBuf[64]{};
 char dosPathNameBuf[64]{};
@@ -24852,7 +24852,7 @@ Routine `ftsWordBreak` in the GDI graphics engine (`gdi32full.dll`) implements f
 | 4 | `iCharset` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying charset. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_FAIL`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_FAIL`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeftsWordBreak(L"", 0, nullptr, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -24867,7 +24867,7 @@ Routine `gdiPlaySpoolStream` in the GDI graphics engine (`gdi32full.dll`) implem
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!GdiSetLastError`
 - **Callers (1 across corpus):** `gdi32!gdiPlaySpoolStream`
-- **Signature:** `void* CBNT_WINAPI gdiPlaySpoolStream(char* buffer, char* buffer2, char* buffer3, std::uint32_t flags, std::uint32_t* outValue, void* context)`
+- **Signature:** `void* CBNT_WINAPI gdiPlaySpoolStream(char* buffer, char* buffer2, char* buffer3, std::uint32_t flags, std::uint32_t* gdiValueOut, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -24912,7 +24912,7 @@ Routine `hdcCreateDCW` in the GDI graphics engine (`gdi32full.dll`) implements d
 | 5 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokehdcCreateDCW(nullptr, nullptr, nullptr, 0, 0, 0);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -24936,7 +24936,7 @@ Routine `vFreeUFIHashTable` in the GDI graphics engine (`gdi32full.dll`) impleme
 | 1 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 
 - **Returns:** `void` (no return value).
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 std::int64_t outInt64Val{};
 const auto res = CbNt::Layers::Gdi32Full::InvokevFreeUFIHashTable(&outInt64Val, char{});

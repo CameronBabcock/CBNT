@@ -79,7 +79,10 @@ TEST(Func_PositiveExpansion_Native, NtDllRtlCryptoStringPeLocaleLdrAndSysInfo)
     const auto rCrc32 = N::InvokeRtlCrc32(crcMsg, 9U, 0U);
     ASSERT_TRUE(rCrc32.has_value());
     EXPECT_EQ(*rCrc32, 0xE3069283U);
-    const auto rCrc32Chain = N::InvokeRtlCrc32(crcMsg + 4, 5U, N::InvokeRtlCrc32(crcMsg, 4U, 0U).value());
+    const auto rCrc32Part1 = N::InvokeRtlCrc32(crcMsg, 4U, 0U);
+    ASSERT_TRUE(rCrc32Part1.has_value());
+    EXPECT_NE(*rCrc32Part1, 0U);
+    const auto rCrc32Chain = N::InvokeRtlCrc32(crcMsg + 4, 5U, *rCrc32Part1);
     ASSERT_TRUE(rCrc32Chain.has_value());
     EXPECT_EQ(*rCrc32Chain, 0xE3069283U);
 

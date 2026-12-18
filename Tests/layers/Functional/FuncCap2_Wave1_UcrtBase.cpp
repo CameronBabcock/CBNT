@@ -78,22 +78,22 @@ int ChildUcrtConioAndRuntime()
 
     // 1. Pushback-backed _getche* / _getwche* + _o_* (8 exports: reads pushed char without blocking CONIN$!)
     childVerify.VerifyNe(UCRT::Invoke_ungetch('A'), 0ULL, "Invoke_ungetch");
-    if (UCRT::Invoke_getche().value_or(-1) != 'A') return 11;
+    childVerify.VerifyEq(UCRT::Invoke_getche(), static_cast<std::uint64_t>('A'), "_getche");
     childVerify.VerifyNe(UCRT::Invoke_ungetch('B'), 0ULL, "Invoke_ungetch");
-    if (UCRT::Invoke_getche_nolock().value_or(-1) != 'B') return 12;
+    childVerify.VerifyEq(UCRT::Invoke_getche_nolock(), static_cast<std::uint64_t>('B'), "_getche_nolock");
     childVerify.VerifyNe(UCRT::Invoke_ungetwch(static_cast<std::uint16_t>(L'C')), 0ULL, "Invoke_ungetwch");
-    if (UCRT::Invoke_getwche().value_or(std::uint16_t{ 0 }) != static_cast<std::uint16_t>(L'C')) return 13;
+    childVerify.VerifyEq(UCRT::Invoke_getwche(), static_cast<std::uint64_t>(L'C'), "_getwche");
     childVerify.VerifyNe(UCRT::Invoke_ungetwch(static_cast<std::uint16_t>(L'D')), 0ULL, "Invoke_ungetwch");
-    if (UCRT::Invoke_getwche_nolock().value_or(std::uint16_t{ 0 }) != static_cast<std::uint16_t>(L'D')) return 14;
+    childVerify.VerifyEq(UCRT::Invoke_getwche_nolock(), static_cast<std::uint64_t>(L'D'), "_getwche_nolock");
 
     childVerify.VerifyNe(UCRT::Invoke_o_ungetch('E'), 0ULL, "Invoke_o_ungetch");
-    if (UCRT::Invoke_o_getche().value_or(-1) != 'E') return 15;
+    childVerify.VerifyEq(UCRT::Invoke_o_getche(), static_cast<std::uint64_t>('E'), "_o__getche");
     childVerify.VerifyNe(UCRT::Invoke_o_ungetch('F'), 0ULL, "Invoke_o_ungetch");
-    if (UCRT::Invoke_o_getche_nolock().value_or(-1) != 'F') return 16;
+    childVerify.VerifyEq(UCRT::Invoke_o_getche_nolock(), static_cast<std::uint64_t>('F'), "_o__getche_nolock");
     childVerify.VerifyNe(UCRT::Invoke_o_ungetwch(static_cast<std::uint16_t>(L'G')), 0ULL, "Invoke_o_ungetwch");
-    if (UCRT::Invoke_o_getwche().value_or(std::uint16_t{ 0 }) != static_cast<std::uint16_t>(L'G')) return 17;
+    childVerify.VerifyEq(UCRT::Invoke_o_getwche(), static_cast<std::uint64_t>(L'G'), "_o__getwche");
     childVerify.VerifyNe(UCRT::Invoke_o_ungetwch(static_cast<std::uint16_t>(L'H')), 0ULL, "Invoke_o_ungetwch");
-    if (UCRT::Invoke_o_getwche_nolock().value_or(std::uint16_t{ 0 }) != static_cast<std::uint16_t>(L'H')) return 18;
+    childVerify.VerifyEq(UCRT::Invoke_o_getwche_nolock(), static_cast<std::uint64_t>(L'H'), "_o__getwche_nolock");
 
     // 2. Console output _putch* / _putwch* / _cputs / _cputws + _o_* (12 exports, headless child never pollutes parent)
     childVerify.VerifyNe(UCRT::Invoke_putch('x'), 0ULL, "Invoke_putch");
@@ -124,27 +124,28 @@ int ChildUcrtConioAndRuntime()
     childVerify.VerifyEq(UCRT::Invoke_conio_common_vcprintf(0ULL, "", nullptr, dummyVa), 0ULL, "Invoke_conio_common_vcprintf");
     childVerify.VerifyEq(UCRT::Invoke_conio_common_vcprintf_p(0ULL, "", nullptr, dummyVa), 0ULL, "Invoke_conio_common_vcprintf_p");
     childVerify.VerifyEq(UCRT::Invoke_conio_common_vcprintf_s(0ULL, "", nullptr, dummyVa), 0ULL, "Invoke_conio_common_vcprintf_s");
-    if (UCRT::Invoke_conio_common_vcscanf(0ULL, nullptr, nullptr, dummyVa).value_or(0) >= 0) return 31;
+    childVerify.VerifyNtErr(UCRT::Invoke_conio_common_vcscanf(0ULL, nullptr, nullptr, dummyVa), "__conio_common_vcscanf[null]");
     childVerify.VerifyEq(UCRT::Invoke_conio_common_vcwprintf(0ULL, L"", nullptr, dummyVa), 0ULL, "Invoke_conio_common_vcwprintf");
     childVerify.VerifyEq(UCRT::Invoke_conio_common_vcwprintf_p(0ULL, L"", nullptr, dummyVa), 0ULL, "Invoke_conio_common_vcwprintf_p");
     childVerify.VerifyEq(UCRT::Invoke_conio_common_vcwprintf_s(0ULL, L"", nullptr, dummyVa), 0ULL, "Invoke_conio_common_vcwprintf_s");
-    if (UCRT::Invoke_conio_common_vcwscanf(0ULL, nullptr, nullptr, dummyVa).value_or(0) >= 0) return 32;
+    childVerify.VerifyNtErr(UCRT::Invoke_conio_common_vcwscanf(0ULL, nullptr, nullptr, dummyVa), "__conio_common_vcwscanf[null]");
 
     childVerify.VerifyEq(UCRT::Invoke_o_conio_common_vcprintf(0ULL, "", nullptr, dummyVa), 0ULL, "Invoke_o_conio_common_vcprintf");
     childVerify.VerifyEq(UCRT::Invoke_o_conio_common_vcprintf_p(0ULL, "", nullptr, dummyVa), 0ULL, "Invoke_o_conio_common_vcprintf_p");
     childVerify.VerifyEq(UCRT::Invoke_o_conio_common_vcprintf_s(0ULL, "", nullptr, dummyVa), 0ULL, "Invoke_o_conio_common_vcprintf_s");
-    if (UCRT::Invoke_o_conio_common_vcscanf(0ULL, nullptr, nullptr, dummyVa).value_or(0) >= 0) return 33;
+    childVerify.VerifyNtErr(UCRT::Invoke_o_conio_common_vcscanf(0ULL, nullptr, nullptr, dummyVa), "_o___conio_common_vcscanf[null]");
     childVerify.VerifyEq(UCRT::Invoke_o_conio_common_vcwprintf(0ULL, L"", nullptr, dummyVa), 0ULL, "Invoke_o_conio_common_vcwprintf");
     childVerify.VerifyEq(UCRT::Invoke_o_conio_common_vcwprintf_p(0ULL, L"", nullptr, dummyVa), 0ULL, "Invoke_o_conio_common_vcwprintf_p");
     childVerify.VerifyEq(UCRT::Invoke_o_conio_common_vcwprintf_s(0ULL, L"", nullptr, dummyVa), 0ULL, "Invoke_o_conio_common_vcwprintf_s");
-    if (UCRT::Invoke_o_conio_common_vcwscanf(0ULL, nullptr, nullptr, dummyVa).value_or(0) >= 0) return 34;
+    childVerify.VerifyNtErr(UCRT::Invoke_o_conio_common_vcwscanf(0ULL, nullptr, nullptr, dummyVa), "_o___conio_common_vcwscanf[null]");
 
     // 5. Global CRT callbacks, _invalid_parameter_noinfo, _except1, _set_se_translator, _SetImageBase/_SetThrowImageBase
-    static_cast<void>(UCRT::Invoke_setusermatherr(std::bit_cast<void*>(&DummyMathErr)));
+    childVerify.VerifyVoid(UCRT::Invoke_setusermatherr(std::bit_cast<void*>(&DummyMathErr)), "__setusermatherr[handler]");
+    childVerify.VerifyVoid(UCRT::Invoke_setusermatherr(nullptr), "__setusermatherr[null]");
     static_cast<void>(UCRT::Invoke_SetWinRTOutOfMemoryExceptionCallback(std::bit_cast<void*>(&DummyOomCallback)));
-    static_cast<void>(UCRT::Invoke_register_thread_local_exe_atexit_callback(std::bit_cast<void*>(&DummyTlsAtExit)));
-    static_cast<void>(UCRT::Invoke_invalid_parameter_noinfo());
-    static_cast<void>(UCRT::Invoke_o_invalid_parameter_noinfo());
+    childVerify.VerifyVoid(UCRT::Invoke_register_thread_local_exe_atexit_callback(std::bit_cast<void*>(&DummyTlsAtExit)), "_register_thread_local_exe_atexit_callback[handler]");
+    childVerify.VerifyVoid(UCRT::Invoke_invalid_parameter_noinfo(), "_invalid_parameter_noinfo");
+    childVerify.VerifyVoid(UCRT::Invoke_o_invalid_parameter_noinfo(), "_o__invalid_parameter_noinfo");
     childVerify.VerifyNe(UCRT::Invoke_except1(0, 1, 1.0, 2.0, 0U), 0ULL, "Invoke_except1");
     childVerify.VerifyNe(UCRT::Invoke_o_except1(0, 1, 1.0, 2.0, 0U), 0ULL, "Invoke_o_except1");
     childVerify.VerifyNull(UCRT::Invoke_set_se_translator(0), "Invoke_set_se_translator");
@@ -227,8 +228,13 @@ int ChildUcrtSetjmpLongjmp()
 
 int EvalTypeofFilter(void* const ep, int* const outSame, int* const outOther) noexcept
 {
-    *outSame = UCRT::Invoke_is_exception_typeof(&typeid(RttiDerived), ep).value_or(-1);
-    *outOther = UCRT::Invoke_is_exception_typeof(&typeid(RttiUnrelated), ep).value_or(-1);
+    CbNt::Testing::ChildOutcomeTracker tv;
+    const auto rSame = UCRT::Invoke_is_exception_typeof(&typeid(RttiDerived), ep);
+    tv.VerifyEq(rSame, 1ULL, "_is_exception_typeof[derived]");
+    *outSame = rSame.value_or(-1);
+    const auto rOther = UCRT::Invoke_is_exception_typeof(&typeid(RttiUnrelated), ep);
+    tv.VerifyEq(rOther, 0ULL, "_is_exception_typeof[unrelated]");
+    *outOther = rOther.value_or(-1);
     return EXCEPTION_EXECUTE_HANDLER;
 }
 
@@ -262,16 +268,11 @@ int RunChildCxxEhHelpers()
         return 45;
     }
     void* pRecPtr = &nonCxxRec;
+    CbNt::Testing::ChildOutcomeTracker ehVerify;
     // Catch-all (pType == nullptr, adjectives == 0) returns 1; adjectives == 0x40 on non-C++ record returns 0
-    if (UCRT::Invoke_CxxExceptionFilter(&pRecPtr, nullptr, 0, nullptr).value_or(-1) != 1)
-    {
-        return 46;
-    }
-    if (UCRT::Invoke_CxxExceptionFilter(&pRecPtr, nullptr, 0x40, nullptr).value_or(-1) != 0)
-    {
-        return 47;
-    }
-    return 0;
+    ehVerify.VerifyEq(UCRT::Invoke_CxxExceptionFilter(&pRecPtr, nullptr, 0, nullptr), 1ULL, "__CxxExceptionFilter[catch_all]");
+    ehVerify.VerifyEq(UCRT::Invoke_CxxExceptionFilter(&pRecPtr, nullptr, 0x40, nullptr), 0ULL, "__CxxExceptionFilter[non_cxx]");
+    return ehVerify.ExitCode();
 }
 
 int ChildUcrtCxxThrowAndTypeof()
@@ -439,6 +440,11 @@ TEST(Func_Cap2_Wave1, UcrtBaseRttiEhHelpersFiltersAndDirectCalls)
 
     // Non-C++ exception record (ExceptionCode != 0xE06D7363, not unwinding) -> __CxxFrameHandler* returns ExceptionContinueSearch (1)
     // On x64, DISPATCHER_CONTEXT::HandlerData points to a DWORD RVA relative to ImageBase!
+    // Save/restore PTD _ImageBase / _ThrowImageBase since __CxxFrameHandler3/4 unconditionally overwrite them.
+    const auto origImgBase = UCRT::Invoke_GetImageBase();
+    const auto origThrowBase = UCRT::Invoke_GetThrowImageBase();
+    ASSERT_TRUE(origImgBase.has_value());
+    ASSERT_TRUE(origThrowBase.has_value());
     std::array<std::uint32_t, 16> emptyFuncInfo{};
     emptyFuncInfo[0] = 0x19930522U;
     std::uint32_t zeroRva = 0U;
@@ -465,6 +471,8 @@ TEST(Func_Cap2_Wave1, UcrtBaseRttiEhHelpersFiltersAndDirectCalls)
     {
         EXPECT_EQ(*rFh4, 1);
     }
+    CbNt::Testing::ExpectVoidOk(UCRT::Invoke_SetImageBase(*origImgBase), "Invoke_SetImageBase[restore]");
+    CbNt::Testing::ExpectVoidOk(UCRT::Invoke_SetThrowImageBase(*origThrowBase), "Invoke_SetThrowImageBase[restore]");
 #else
     static_cast<void>(UCRT::Resolve_C_specific_handler());
     static_cast<void>(UCRT::Resolve_C_specific_handler_noexcept());

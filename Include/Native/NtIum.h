@@ -17,6 +17,10 @@
 #include <cstdint>
 #include <string_view>
 
+#if !defined(CBNT_NTAPI)
+    #define CBNT_NTAPI __stdcall
+#endif
+
 #include "NtMacroGuardPush.inc"
 
 namespace CbNt::Native
@@ -50,25 +54,25 @@ struct IumExportDescriptor
 namespace IumCrypt
 {
 /// @brief SDK `wincrypt.h` (`crypt32!CryptEncodeObject`) 1:1 VTL1 trustlet typedef for `iumcrypt!iumCryptEncodeObject`.
-using TFniumCryptEncodeObject = std::int32_t(__stdcall*)(std::uint32_t dwCertEncodingType, const char* structType, const void* pvStructInfo, std::uint8_t* pbEncoded, std::uint32_t* pcbEncoded);
+using TFniumCryptEncodeObject = std::int32_t(CBNT_NTAPI*)(std::uint32_t dwCertEncodingType, const char* structType, const void* pvStructInfo, std::uint8_t* pbEncoded, std::uint32_t* pcbEncoded);
 /// @brief SDK `wincrypt.h` (`crypt32!CryptEncodeObjectEx`) 1:1 VTL1 trustlet typedef for `iumcrypt!iumCryptEncodeObjectEx`.
-using TFniumCryptEncodeObjectEx = std::int32_t(__stdcall*)(std::uint32_t dwCertEncodingType, const char* structType, const void* pvStructInfo, std::uint32_t dwFlags, const void* pEncodePara, void* pvEncoded, std::uint32_t* pcbEncoded);
+using TFniumCryptEncodeObjectEx = std::int32_t(CBNT_NTAPI*)(std::uint32_t dwCertEncodingType, const char* structType, const void* pvStructInfo, std::uint32_t dwFlags, const void* pEncodePara, void* pvEncoded, std::uint32_t* pcbEncoded);
 /// @brief SDK `wincrypt.h` (`crypt32!CryptExportPublicKeyInfoFromBCryptKeyHandle`) 1:1 VTL1 trustlet typedef for `iumcrypt!iumCryptExportPublicKeyInfoFromBCryptKeyHandle`.
-using TFniumCryptExportPublicKeyInfoFromBCryptKeyHandle = std::int32_t(__stdcall*)(void* hBCryptKey, std::uint32_t dwCertEncodingType, char* pszPublicKeyObjId, std::uint32_t dwFlags, void* pvAuxInfo, void* pInfo, std::uint32_t* pcbInfo);
+using TFniumCryptExportPublicKeyInfoFromBCryptKeyHandle = std::int32_t(CBNT_NTAPI*)(void* hBCryptKey, std::uint32_t dwCertEncodingType, char* pszPublicKeyObjId, std::uint32_t dwFlags, void* pvAuxInfo, void* pInfo, std::uint32_t* pcbInfo);
 /// @brief SDK `wincrypt.h` (`crypt32!CryptFindOIDInfo`) 1:1 VTL1 trustlet typedef for `iumcrypt!iumCryptFindOIDInfo`.
-using TFniumCryptFindOIDInfo = const void*(__stdcall*)(std::uint32_t dwKeyType, void* pvKey, std::uint32_t dwGroupId);
+using TFniumCryptFindOIDInfo = const void*(CBNT_NTAPI*)(std::uint32_t dwKeyType, void* pvKey, std::uint32_t dwGroupId);
 /// @brief SDK `wincrypt.h` (`crypt32!CryptMsgClose`) 1:1 VTL1 trustlet typedef for `iumcrypt!iumCryptMsgClose`.
-using TFniumCryptMsgClose = std::int32_t(__stdcall*)(void* hCryptMsg);
+using TFniumCryptMsgClose = std::int32_t(CBNT_NTAPI*)(void* hCryptMsg);
 /// @brief SDK `wincrypt.h` (`crypt32!CryptMsgDuplicate`) 1:1 VTL1 trustlet typedef for `iumcrypt!iumCryptMsgDuplicate`.
-using TFniumCryptMsgDuplicate = void*(__stdcall*)(void* hCryptMsg);
+using TFniumCryptMsgDuplicate = void*(CBNT_NTAPI*)(void* hCryptMsg);
 /// @brief SDK `wincrypt.h` (`crypt32!CryptMsgGetParam`) 1:1 VTL1 trustlet typedef for `iumcrypt!iumCryptMsgGetParam`.
-using TFniumCryptMsgGetParam = std::int32_t(__stdcall*)(void* hCryptMsg, std::uint32_t dwParamType, std::uint32_t dwIndex, void* pvData, std::uint32_t* pcbData);
+using TFniumCryptMsgGetParam = std::int32_t(CBNT_NTAPI*)(void* hCryptMsg, std::uint32_t dwParamType, std::uint32_t dwIndex, void* pvData, std::uint32_t* pcbData);
 /// @brief SDK `wincrypt.h` (`crypt32!CryptMsgOpenToEncode`) 1:1 VTL1 trustlet typedef for `iumcrypt!iumCryptMsgOpenToEncode`.
-using TFniumCryptMsgOpenToEncode = void*(__stdcall*)(std::uint32_t dwMsgEncodingType, std::uint32_t dwFlags, std::uint32_t dwMsgType, const void* pvMsgEncodeInfo, char* pszInnerContentObjID, const void* pStreamInfo);
+using TFniumCryptMsgOpenToEncode = void*(CBNT_NTAPI*)(std::uint32_t dwMsgEncodingType, std::uint32_t dwFlags, std::uint32_t dwMsgType, const void* pvMsgEncodeInfo, char* pszInnerContentObjID, const void* pStreamInfo);
 /// @brief SDK `wincrypt.h` (`crypt32!CryptMsgUpdate`) 1:1 VTL1 trustlet typedef for `iumcrypt!iumCryptMsgUpdate`.
-using TFniumCryptMsgUpdate = std::int32_t(__stdcall*)(void* hCryptMsg, const std::uint8_t* pbData, std::uint32_t cbData, std::int32_t fFinal);
+using TFniumCryptMsgUpdate = std::int32_t(CBNT_NTAPI*)(void* hCryptMsg, const std::uint8_t* pbData, std::uint32_t cbData, std::int32_t fFinal);
 /// @brief SDK `wincrypt.h` (`crypt32!CryptSignAndEncodeCertificate`) 1:1 VTL1 trustlet typedef for `iumcrypt!iumCryptSignAndEncodeCertificate`.
-using TFniumCryptSignAndEncodeCertificate = std::int32_t(__stdcall*)(void* hCryptProvOrNCryptKey, std::uint32_t dwKeySpec, std::uint32_t dwCertEncodingType, const char* structType, const void* pvStructInfo, const void* pSignatureAlgorithm, const void* pvHashAuxInfo, std::uint8_t* pbEncoded, std::uint32_t* pcbEncoded);
+using TFniumCryptSignAndEncodeCertificate = std::int32_t(CBNT_NTAPI*)(void* hCryptProvOrNCryptKey, std::uint32_t dwKeySpec, std::uint32_t dwCertEncodingType, const char* structType, const void* pvStructInfo, const void* pSignatureAlgorithm, const void* pvHashAuxInfo, std::uint8_t* pbEncoded, std::uint32_t* pcbEncoded);
 } // namespace IumCrypt
 } // namespace CbNt::Native
 

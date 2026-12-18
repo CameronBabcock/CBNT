@@ -161,7 +161,7 @@ By-ordinal export `OleStartDragOperationInternal` (ordinal #823) in `ole32.dll` 
 - **Direct Callees:** `ole32!McGenEventWrite_EventWriteTransfer`, `ole32!RegisterOLEAtoms`, `ole32!Microsoft::WRL::ComPtr<IUnknown>::InternalRelease`, `combase!CoGetCallContext`, `kernelbase!OpenProcessToken`, `kernelbase!DuplicateToken`, `kernelbase!GetLastError`, `kernelbase!CloseHandle`, `ole32!IsContainerDragOperation`, `ole32!Microsoft::WRL::Details::MakeAndInitialize<...>`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`, `NtOpenFile`, `NtProtectVirtualMemory`, `NtQueryAttributesFile`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
 - **Callers (2 across corpus):** `dataexchange!DragDropContainerProxy::OnHostDragEnter`, `ole32!OleCreateDragOperationInternal`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_823(void* context, std::int32_t value, const void* inputBuffer, void** outPointer, std::uintptr_t param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_823(void* context, std::int32_t value, const void* inputBuffer, void** outPointer, std::uintptr_t fWinRTDrag)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -172,7 +172,7 @@ By-ordinal export `OleStartDragOperationInternal` (ordinal #823) in `ole32.dll` 
 | 4 | `fWinRTDrag` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`fWinRTDrag`) recovered from cross-module export declaration for OLE/COM routine `Ordinal_823`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `RPC_E_CALL_COMPLETE`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`, `RPC_E_CALL_COMPLETE`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeOrdinal_823(nullptr, 0, nullptr, &outPointerOut, 0ULL);
@@ -198,7 +198,7 @@ Locates an object by means of its moniker, activates the object if it is inactiv
 | 3 | `ppvResult` | `void**` | `out` | `8/4B` | The address of pointer variable that receives the interface pointer requested in iidResult . |
 
 - **Returns:** This function can return the following error codes, or any of the error values returned by the IMoniker::BindToObject method.
-- **Possible Error / Status Codes:** `S_OK`, `MK_E_NOOBJECT`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `MK_E_NOOBJECT`, `E_INVALIDARG`, `E_OUTOFMEMORY`
 ```cpp
 void* ppvResultOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeBindMoniker(nullptr, 0U, nullptr, &ppvResultOut);
@@ -221,7 +221,7 @@ Frees resources on the server side when called by RPC stub files. (Forwarded dir
 | 1 | `userObject` | `std::uint16_t*` | `in` | `8/4B` | The object. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeCLIPFORMAT_UserFree(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -243,7 +243,7 @@ Frees resources on the server side when called by RPC stub files. (Forwarded dir
 | 1 | `userObject` | `std::uint16_t*` | `in` | `8/4B` | The object. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeCLIPFORMAT_UserFree64(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -258,7 +258,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!CLIPFORMAT_UserFree`
 - **Callers (1 across corpus):** `oleaut32!CLIPFORMAT_UserFree`
-- **Signature:** `void CBNT_WINAPI CLIPFORMAT_UserFreeExt(std::uint32_t* rpcFlags, std::uint16_t* userObject)`
+- **Signature:** `void CBNT_WINAPI CLIPFORMAT_UserFreeExt(std::uint32_t* oleFlags, std::uint16_t* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -266,7 +266,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 | 1 | `oleDataPtr` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` OLE/COM argument consumed by `CLIPFORMAT_UserFreeExt` when dispatching through `CLIPFORMAT_UserFree`. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeCLIPFORMAT_UserFreeExt(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -306,7 +306,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CLIPFORMAT_UserMarshal64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CLIPFORMAT_UserMarshal64`
 - **Syscall Reach:** `NtUserGetClipboardFormatName`
-- **Signature:** `std::uint8_t* CBNT_WINAPI CLIPFORMAT_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, std::uint16_t* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI CLIPFORMAT_UserMarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, std::uint16_t* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -332,7 +332,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 - **Direct Callees:** `combase!CLIPFORMAT_UserMarshal`
 - **Syscall Reach:** `NtUserGetClipboardFormatName`
 - **Callers (1 across corpus):** `oleaut32!CLIPFORMAT_UserMarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI CLIPFORMAT_UserMarshalExt(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, std::uint16_t* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI CLIPFORMAT_UserMarshalExt(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, std::uint16_t* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -357,7 +357,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CLIPFORMAT_UserSize`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CLIPFORMAT_UserSize`
 - **Syscall Reach:** `NtUserGetClipboardFormatName`
-- **Signature:** `std::uint32_t CBNT_WINAPI CLIPFORMAT_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, std::uint16_t* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CLIPFORMAT_UserSize(std::uint32_t* oleFlags, std::uint32_t wireSize, std::uint16_t* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -382,7 +382,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CLIPFORMAT_UserSize64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CLIPFORMAT_UserSize64`
 - **Syscall Reach:** `NtUserGetClipboardFormatName`
-- **Signature:** `std::uint32_t CBNT_WINAPI CLIPFORMAT_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, std::uint16_t* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CLIPFORMAT_UserSize64(std::uint32_t* oleFlags, std::uint32_t wireSize, std::uint16_t* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -408,7 +408,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 - **Direct Callees:** `combase!CLIPFORMAT_UserSize`
 - **Syscall Reach:** `NtUserGetClipboardFormatName`
 - **Callers (1 across corpus):** `oleaut32!CLIPFORMAT_UserSize`
-- **Signature:** `std::uint32_t CBNT_WINAPI CLIPFORMAT_UserSizeExt(std::uint32_t* rpcFlags, std::uint32_t wireSize, std::uint16_t* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CLIPFORMAT_UserSizeExt(std::uint32_t* oleFlags, std::uint32_t wireSize, std::uint16_t* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -433,7 +433,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CLIPFORMAT_UserUnmarshal`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CLIPFORMAT_UserUnmarshal`
 - **Syscall Reach:** `NtUserRegisterWindowMessage`
-- **Signature:** `std::uint8_t* CBNT_WINAPI CLIPFORMAT_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, std::uint16_t* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI CLIPFORMAT_UserUnmarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, std::uint16_t* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -458,7 +458,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CLIPFORMAT_UserUnmarshal64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CLIPFORMAT_UserUnmarshal64`
 - **Syscall Reach:** `NtUserRegisterWindowMessage`
-- **Signature:** `std::uint8_t* CBNT_WINAPI CLIPFORMAT_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, std::uint16_t* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI CLIPFORMAT_UserUnmarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, std::uint16_t* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -467,7 +467,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `oleDataPtr` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` OLE/COM argument consumed by `CLIPFORMAT_UserUnmarshal64` when dispatching through `CLIPFORMAT_UserUnmarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`, `STATUS_BUFFER_OVERFLOW`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeCLIPFORMAT_UserUnmarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -484,7 +484,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 - **Direct Callees:** `combase!CLIPFORMAT_UserUnmarshal`
 - **Syscall Reach:** `NtUserRegisterWindowMessage`
 - **Callers (1 across corpus):** `oleaut32!CLIPFORMAT_UserUnmarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI CLIPFORMAT_UserUnmarshalExt(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, std::uint16_t* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI CLIPFORMAT_UserUnmarshalExt(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, std::uint16_t* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -539,8 +539,8 @@ Looks up a CLSID in the registry, given a ProgID. (Forwarded directly from `ole3
 | 0 | `progID` | `const wchar_t*` | `in` | `8/4B` | A pointer to the ProgID whose CLSID is requested. |
 | 1 | `clsid` | `GUID*` | `out` | `8/4B` | Receives a pointer to the retrieved CLSID on return. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `CO_E_CLASSSTRING`, `REGDB_E_WRITEREGDB`, `E_INVALIDARG`, `E_UNEXPECTED`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `CO_E_CLASSSTRING`, `REGDB_E_WRITEREGDB`, `E_INVALIDARG`, `E_UNEXPECTED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCLSIDFromProgID(L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -562,8 +562,8 @@ Triggers automatic installation if the COMClassStore policy is enabled. This is 
 | 0 | `progID` | `const wchar_t*` | `in` | `8/4B` | A pointer to the ProgID whose CLSID is requested. |
 | 1 | `clsid` | `GUID*` | `out` | `8/4B` | Receives a pointer to the retrieved CLSID on return. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `CO_E_CLASSSTRING`, `REGDB_E_WRITEREGDB`, `E_INVALIDARG`, `E_UNEXPECTED`, `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `CO_E_CLASSSTRING`, `REGDB_E_WRITEREGDB`, `E_INVALIDARG`, `E_UNEXPECTED`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCLSIDFromProgIDEx(L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -584,7 +584,7 @@ Converts a string generated by the StringFromCLSID function back into the origin
 | 0 | `str` | `const wchar_t*` | `in` | `8/4B` | The zero terminated string representation of the CLSID or the ProgID or NULL . |
 | 1 | `pclsid` | `GUID*` | `out` | `8/4B` | A pointer to the CLSID. |
 
-- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the documented status/error codes listed below.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `CO_E_CLASSSTRING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCLSIDFromString(L"", nullptr);
@@ -607,7 +607,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 1 | `pUnkServer` | `void*` | `in` | `8/4B` | Pointer to the IUnknown interface of the server object. |
 
 - **Returns:** Returns S_OK if success. Returns E_NOINTERFACE on error.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCStdAsyncStubBuffer2_Connect(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -691,7 +691,7 @@ if (res.has_value()) { /* consume *res */ }
 | 1 | `pUnkServer` | `void*` | `in` | `8/4B` | Pointer to the IUnknown interface of the server object. |
 
 - **Returns:** Returns S_OK if success. Returns E_NOINTERFACE on error.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCStdAsyncStubBuffer_Connect(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -734,7 +734,7 @@ if (auto res = CbNt::Layers::Ole32::InvokeCStdAsyncStubBuffer_Disconnect(nullptr
 | 2 | `pRpcChannelBuffer` | `void*` | `in` | `8/4B` | Interface pointer to an IRpcChannelBuffer object. Channel used for communication between the client and server. |
 
 - **Returns:** Returns S_OK on success.
-- **Possible Error / Status Codes:** `S_OK`, `RPC_S_INVALID_BINDING`, `ERROR_OUTOFMEMORY`, `RPC_S_INTERNAL_ERROR`, `RPC_S_UNSUPPORTED_TRANS_SYN`
+- **Possible Error / Status Codes:** `RPC_S_INVALID_BINDING`, `ERROR_OUTOFMEMORY`, `RPC_S_INTERNAL_ERROR`, `RPC_S_UNSUPPORTED_TRANS_SYN`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCStdAsyncStubBuffer_Invoke(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -757,7 +757,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 2 | `ppvObject` | `void**` | `out` | `8/4B` | Address to a pointer whose interface is queried or NULL when an interface is not supported. |
 
 - **Returns:** Returns S_OK on success.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`
 ```cpp
 void* ppvObjectOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeCStdAsyncStubBuffer_QueryInterface(nullptr, nullptr, &ppvObjectOut);
@@ -801,7 +801,7 @@ if (res.has_value()) { /* consume *res */ }
 | 1 | `pUnkServer` | `void*` | `in` | `8/4B` | Pointer to the IUnknown interface of the server object. |
 
 - **Returns:** Returns S_OK if success. Returns E_NOINTERFACE on error.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCStdStubBuffer2_Connect(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -865,7 +865,7 @@ if (auto res = CbNt::Layers::Ole32::InvokeCStdStubBuffer2_Disconnect(nullptr); !
 | 2 | `ppvObject` | `void**` | `out` | `8/4B` | Address to a pointer whose interface is queried or NULL when an interface is not supported. |
 
 - **Returns:** Returns S_OK on success.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`
 ```cpp
 void* ppvObjectOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeCStdStubBuffer2_QueryInterface(nullptr, nullptr, &ppvObjectOut);
@@ -888,7 +888,7 @@ Routine `CheckInitDde` in the OLE and structured storage library (`ole32.dll`) c
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `CO_E_OLE1DDE_DISABLED`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `CO_E_OLE1DDE_DISABLED`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCheckInitDde(0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -924,7 +924,7 @@ Routine `ClipboardProcessUninitialize` in the OLE and structured storage library
 - **Signature:** `void CBNT_WINAPI ClipboardProcessUninitialize()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeClipboardProcessUninitialize(); !res.has_value()) { /* handle load error */ }
 ```
@@ -996,8 +996,8 @@ This function passes the foreground privilege (the privilege to set the foregrou
 | 0 | `pUnk` | `void*` | `in` | `8/4B` | A pointer to the IUnknown interface on the proxy of the target COM server. |
 | 1 | `reserved` | `void*` | `in` | `8/4B` | This parameter is reserved and must be NULL . |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_NOINTERFACE`, `E_ACCESSDENIED`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_NOINTERFACE`, `E_ACCESSDENIED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoAllowSetForegroundWindow(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1018,7 +1018,7 @@ Adds an unmarshaler CLSID to the allowed list for the calling process only. (For
 | 0 | `clsid` | `const GUID*` | `in` | `8/4B` | The CLSID of the unmarshaler to be added to the per-process allowed list. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `CO_E_NOTINITIALIZED`, `E_OUTOFMEMORY`, `E_FAIL`
+- **Possible Error / Status Codes:** `CO_E_NOTINITIALIZED`, `E_OUTOFMEMORY`, `E_FAIL`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoAllowUnmarshalerCLSID(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1055,8 +1055,8 @@ Requests cancellation of an outbound DCOM method call pending on a specified thr
 | 0 | `dwThreadId` | `std::uint32_t` | `in` | `4/4B` | The identifier of the thread on which the pending DCOM call is to be canceled. If this parameter is 0, the call is on the current thread. |
 | 1 | `ulTimeout` | `std::uint32_t` | `in` | `4/4B` | The number of seconds CoCancelCall waits for the server to complete the outbound call after the client requests cancellation. |
 
-- **Returns:** This function can return the standard return values E_FAIL, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `E_NOINTERFACE`, `CO_E_CANCEL_DISABLED`, `RPC_E_CALL_COMPLETE`, `RPC_E_CALL_CANCELED`
+- **Returns:** This function can return the standard return values E_FAIL, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `E_NOINTERFACE`, `CO_E_CANCEL_DISABLED`, `RPC_E_CALL_COMPLETE`, `RPC_E_CALL_CANCELED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoCancelCall(0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1078,7 +1078,7 @@ Routine `CoCheckElevationEnabled` in the OLE and structured storage library (`ol
 | 0 | `outInt` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int on output. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 std::int32_t outIntVal{};
 const auto res = CbNt::Layers::Ole32::InvokeCoCheckElevationEnabled(&outIntVal);
@@ -1100,8 +1100,8 @@ Makes a private copy of the specified proxy. (Forwarded directly from `ole32!CoC
 | 0 | `pProxy` | `void*` | `in` | `8/4B` | A pointer to the IUnknown interface on the proxy to be copied. This parameter cannot be NULL . |
 | 1 | `ppCopy` | `void**` | `out` | `8/4B` | Address of the pointer variable that receives the interface pointer to the copy of the proxy. This parameter cannot be NULL . |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_NOINTERFACE`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_NOINTERFACE`
 ```cpp
 void* ppCopyOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeCoCopyProxy(nullptr, &ppCopyOut);
@@ -1125,7 +1125,7 @@ Creates an aggregatable object capable of context-dependent marshaling. (Forward
 | 1 | `ppunkMarshal` | `void*` | `out` | `8/4B` | Address of the pointer variable that receives the interface pointer to the aggregatable marshaler. |
 
 - **Returns:** This function can return the standard return value E_OUTOFMEMORY, as well as the following value.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `RPC_E_WRONG_THREAD`, `E_INVALIDARG`, `E_NOINTERFACE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `RPC_E_WRONG_THREAD`, `E_INVALIDARG`, `E_NOINTERFACE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoCreateFreeThreadedMarshaler(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1146,7 +1146,7 @@ Creates a GUID, a unique 128-bit integer used for CLSIDs and interface identifie
 | 0 | `pguid` | `GUID*` | `out` | `8/4B` | A pointer to the requested GUID. |
 
 - **Returns:** Errors returned by UuidCreate are wrapped as an HRESULT .
-- **Possible Error / Status Codes:** `S_OK`, `HRESULT_FROM_WIN32(ERROR_SUCCESS)`, `E_INVALIDARG`, `RPC_S_OK`, `RPC_S_UUID_LOCAL_ONLY`, `RPC_S_UUID_NO_ADDRESS`, `ERROR_OUTOFMEMORY`, `ERROR_SUCCESS`
+- **Possible Error / Status Codes:** `HRESULT_FROM_WIN32(ERROR_SUCCESS)`, `E_INVALIDARG`, `RPC_S_UUID_LOCAL_ONLY`, `RPC_S_UUID_NO_ADDRESS`, `ERROR_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoCreateGuid(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1170,8 +1170,8 @@ Creates and default-initializes a single object of the class associated with a s
 | 3 | `riid` | `const void*` | `in` | `8/4B` | A reference to the identifier of the interface to be used to communicate with the object. |
 | 4 | `ppv` | `void*` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid . Upon successful return, * ppv contains the requested interface pointer. Upon failure, * ppv contains NULL . |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `E_POINTER`, `E_ACCESSDENIED`, `E_INVALIDARG`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `E_POINTER`, `E_ACCESSDENIED`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoCreateInstance(nullptr, nullptr, 0U, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1196,8 +1196,8 @@ Creates an instance of a specific class on a specific computer. (Forwarded direc
 | 4 | `dwCount` | `std::uint32_t` | `in` | `4/4B` | The number of structures in pResults . This value must be greater than 0. |
 | 5 | `pResults` | `void*` | `inout` | `8/4B` | An array of MULTI_QI structures. Each structure has three members: the identifier for a requested interface ( pIID ), the location to return the interface pointer ( pItf ) and the return value of the call to QueryInterface ( hr ). |
 
-- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `CO_E_NOT_SUPPORTED`, `ERROR_POSSIBLE_DEADLOCK`
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `CO_E_NOT_SUPPORTED`, `ERROR_POSSIBLE_DEADLOCK`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoCreateInstanceEx(nullptr, nullptr, 0U, nullptr, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1222,8 +1222,8 @@ Creates an instance of a specific class on a specific computer from within an ap
 | 4 | `dwCount` | `std::uint32_t` | `in` | `4/4B` | The number of structures in pResults . This value must be greater than 0. |
 | 5 | `pResults` | `void*` | `inout` | `8/4B` | An array of MULTI_QI structures. Each structure has three members: the identifier for a requested interface ( pIID ), the location to return the interface pointer ( pItf ) and the return value of the call to QueryInterface ( hr ). |
 
-- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `ERROR_POSSIBLE_DEADLOCK`, `CO_E_NOT_SUPPORTED`
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `ERROR_POSSIBLE_DEADLOCK`, `CO_E_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoCreateInstanceFromApp(nullptr, nullptr, 0U, nullptr, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1237,7 +1237,7 @@ Export `CoCreateObjectInContext` in `ole32.dll` creates object in context; it re
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CoCreateObjectInContext`; Executes 5 conditional branch(es) and 0 loop(s) across ~58 decompiled lines.
 - **Direct Callees:** `combase!CoCreateObjectInContext`
-- **Signature:** `std::int32_t CBNT_WINAPI CoCreateObjectInContext(void* context, std::uintptr_t contextValue, const void* riid, void** outPointer)`
+- **Signature:** `std::int32_t CBNT_WINAPI CoCreateObjectInContext(void* context, std::uintptr_t comAttribute, const void* riid, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1294,7 +1294,7 @@ Locates the implementation of a Component Object Model (COM) interface in a serv
 | 2 | `pServerInformation` | `void*` | `out` | `8/4B` | A structure that contains the process ID, the thread ID, and the address of the server. |
 
 - **Returns:** This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_ACCESSDENIED`, `RPC_E_INVALID_IPID`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_ACCESSDENIED`, `RPC_E_INVALID_IPID`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoDecodeProxy(0U, 0ULL, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1315,7 +1315,7 @@ Releases the increment made by a previous call to the CoIncrementMTAUsage functi
 | 0 | `cookie` | `void*` | `in` | `8/4B` | A PVOID variable that was set by a previous call to the CoIncrementMTAUsage function. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `ERROR_POSSIBLE_DEADLOCK`
+- **Possible Error / Status Codes:** `ERROR_POSSIBLE_DEADLOCK`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoDecrementMTAUsage(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1335,8 +1335,8 @@ Undoes the action of a call to CoEnableCallCancellation . Disables cancellation 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pReserved` | `void*` | `in, opt` | `8/4B` | This parameter is reserved and must be NULL . |
 
-- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_CANCEL_DISABLED`
+- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_CANCEL_DISABLED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoDisableCallCancellation(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1356,8 +1356,8 @@ Disconnects all proxy connections that are being maintained on behalf of all int
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dwTimeout` | `std::uint32_t` | `in` | `4/4B` | The time in milliseconds after which CoDisconnectContext returns even if the proxy connections for all objects have not been disconnected. INFINITE is an acceptable value for this parameter. |
 
-- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, and E_OUTOFMEMORY, as well as the following values.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `RPC_E_TIMEOUT`, `CO_E_NOTSUPPORTED`, `RPC_E_NO_CONTEXT`, `CO_E_NOT_SUPPORTED`
+- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, and E_OUTOFMEMORY, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `RPC_E_TIMEOUT`, `CO_E_NOTSUPPORTED`, `RPC_E_NO_CONTEXT`, `CO_E_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoDisconnectContext(0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1379,7 +1379,7 @@ Disconnects all remote process connections being maintained on behalf of all the
 | 1 | `dwReserved` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved and must be 0. |
 
 - **Returns:** This function returns S_OK to indicate that all connections to remote processes were successfully deleted.
-- **Possible Error / Status Codes:** `S_OK`, `CO_E_OBJNOTCONNECTED`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `CO_E_NOTINITIALIZED`
+- **Possible Error / Status Codes:** `CO_E_OBJNOTCONNECTED`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `CO_E_NOTINITIALIZED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoDisconnectObject(nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1403,7 +1403,7 @@ Converts the MS-DOS representation of the time and date to a FILETIME structure 
 | 2 | `fileTime` | `FILETIME*` | `out` | `8/4B` | A pointer to the FILETIME structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE ; otherwise, it is FALSE , probably because of invalid arguments.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoDosDateTimeToFileTime(0U, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1424,7 +1424,7 @@ Enables cancellation of synchronous calls on the calling thread. (Forwarded dire
 | 0 | `pReserved` | `void*` | `in, opt` | `8/4B` | This parameter is reserved and must be NULL . |
 
 - **Returns:** This function can return the standard return values S_OK, E_FAIL, E_INVALIDARG, and E_OUTOFMEMORY.
-- **Possible Error / Status Codes:** `S_OK`, `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoEnableCallCancellation(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1445,7 +1445,7 @@ Returns the current time as a FILETIME structure. Note This function is provided
 | 0 | `fileTime` | `FILETIME*` | `out` | `8/4B` | A pointer to the FILETIME structure that receives the current time. |
 
 - **Returns:** This function returns S_OK to indicate success.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoFileTimeNow(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1469,7 +1469,7 @@ Converts a FILETIME into MS-DOS date and time values. Note This function is prov
 | 2 | `dosTime` | `std::uint16_t*` | `out` | `8/4B` | Receives the MS-DOS time. |
 
 - **Returns:** If the function succeeds, the return value is TRUE ; otherwise, it is FALSE .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoFileTimeToDosDateTime(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1482,7 +1482,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 Frees all the DLLs that have been loaded with the CoLoadLibrary function (called internally by CoGetClassObject ), regardless of whether they are currently in use.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
-- **Callers (21 across corpus):** `ole32!CAntiMoniker::`vector deleting destructor'`, `ole32!CBaseMoniker::`vector deleting destructor'`, `ole32!CDefLink::`vector deleting destructor'`, `ole32!CFileMoniker::`vector deleting destructor'`, `ole32!CFrameFilter::`vector deleting destructor'`, `ole32!CItemMoniker::`vector deleting destructor'`
+- **Callers (21 across corpus):** `` ole32!CAntiMoniker::`vector deleting destructor' ``, `` ole32!CBaseMoniker::`vector deleting destructor' ``, `` ole32!CDefLink::`vector deleting destructor' ``, `` ole32!CFileMoniker::`vector deleting destructor' ``, `` ole32!CFrameFilter::`vector deleting destructor' ``, `` ole32!CItemMoniker::`vector deleting destructor' ``
 - **Signature:** `void CBNT_WINAPI CoFreeAllLibraries()`
 
 - **Returns:** None (`void`); does not return a status value.
@@ -1523,7 +1523,7 @@ Unloads any DLLs that are no longer in use, probably because the DLL no longer h
 - **Signature:** `void CBNT_WINAPI CoFreeUnusedLibraries()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `S_FALSE`, `S_OK`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeCoFreeUnusedLibraries(); !res.has_value()) { /* handle load error */ }
 ```
@@ -1544,7 +1544,7 @@ Unloads any DLLs that are no longer in use and whose unload delay has expired. (
 | 1 | `dwReserved` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved and must be 0. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `S_FALSE`, `S_OK`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeCoFreeUnusedLibrariesEx(0U, 0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -1557,7 +1557,7 @@ Export `CoGetActivationState` in `ole32.dll` retrieves activation state; it reso
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CoGetActivationState`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoGetActivationState`
-- **Signature:** `std::int32_t CBNT_WINAPI CoGetActivationState(GUID gUID, std::uint32_t flags, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetActivationState(GUID gUID, std::uint32_t flags, std::uint32_t* pdwServerPid)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1612,7 +1612,7 @@ Returns the current apartment type and type qualifier. (Forwarded directly from 
 | 1 | `pAptQualifier` | `void*` | `out` | `8/4B` | APTTYPEQUALIFIER enumeration value that specifies the type qualifier of the current apartment. |
 
 - **Returns:** Returns S_OK if the call succeeded. Otherwise, one of the following error codes is returned.
-- **Possible Error / Status Codes:** `S_OK`, `E_FAIL`, `E_INVALIDARG`, `CO_E_NOTINITIALIZED`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `CO_E_NOTINITIALIZED`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoGetApartmentType(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1634,8 +1634,8 @@ Retrieves the context of the current call on the current thread. (Forwarded dire
 | 0 | `riid` | `const GUID*` | `in` | `8/4B` | Interface identifier (IID) of the call context that is being requested. If you are using the default call context supported by standard marshaling, IID_IServerSecurity is available. |
 | 1 | `ppInterface` | `void**` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppInterface contains the requested interface pointer. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `RPC_E_CALL_COMPLETE`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_NOINTERFACE`, `RPC_E_CALL_COMPLETE`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 void* ppInterfaceOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeCoGetCallContext(nullptr, &ppInterfaceOut);
@@ -1650,7 +1650,7 @@ Retrieves call state within the COM runtime; operates directly in `combase.dll` 
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CoGetCallState`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoGetCallState`
-- **Signature:** `std::int32_t CBNT_WINAPI CoGetCallState(std::uint32_t flags, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetCallState(std::uint32_t flags, std::uint32_t* comValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1658,7 +1658,7 @@ Retrieves call state within the COM runtime; operates directly in `combase.dll` 
 | 1 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `CoGetCallState` with COM/WinRT activation or marshaling output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::Ole32::InvokeCoGetCallState(0U, &outValueVal);
@@ -1679,8 +1679,8 @@ Returns a pointer to a DWORD that contains the apartment ID of the caller's thre
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `tid` | `std::uint32_t*` | `out` | `8/4B` | Receives the apartment ID of the caller's thread. For a single threaded apartment (STA), this is the current thread ID. For a multithreaded apartment (MTA), the value is 0. For a neutral apartment (NA), the value is -1. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_FALSE`, `E_OUTOFMEMORY`, `E_INVALIDARG`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`
 ```cpp
 std::uint32_t tidVal{};
 const auto res = CbNt::Layers::Ole32::InvokeCoGetCallerTID(&tidVal);
@@ -1703,8 +1703,8 @@ Obtains a pointer to a call control interface, normally ICancelMethodCalls , on 
 | 1 | `iid` | `const GUID*` | `in` | `8/4B` | The globally unique identifier of an interface on the cancel object for the call to be canceled. This argument is usually IID_ICancelMethodCalls. |
 | 2 | `ppUnk` | `void**` | `out` | `8/4B` | Receives the address of a pointer to the interface specified by riid . |
 
-- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `E_NOINTERFACE`, `CO_E_CANCEL_DISABLED`, `RPC_E_NO_CONTEXT`
+- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `E_NOINTERFACE`, `CO_E_CANCEL_DISABLED`, `RPC_E_NO_CONTEXT`
 ```cpp
 void* ppUnkOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeCoGetCancelObject(0U, nullptr, &ppUnkOut);
@@ -1729,8 +1729,8 @@ Provides a pointer to an interface on a class object associated with a specified
 | 3 | `riid` | `const GUID*` | `in` | `8/4B` | Reference to the identifier of the interface, which will be supplied in _ppv_ on successful return. |
 | 4 | `ppv` | `void**` | `out` | `8/4B` | The address of pointer variable that receives the interface pointer requested in riid . Upon successful return, * ppv contains the requested interface pointer. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `REGDB_E_CLASSNOTREG`, `E_NOINTERFACE`, `REGDB_E_READREGDB`, `CO_E_DLLNOTFOUND`, `CO_E_APPNOTFOUND`, `E_ACCESSDENIED`, `CO_E_ERRORINDLL`, `CO_E_APPDIDNTREG`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `REGDB_E_CLASSNOTREG`, `E_NOINTERFACE`, `REGDB_E_READREGDB`, `CO_E_DLLNOTFOUND`, `CO_E_APPNOTFOUND`, `E_ACCESSDENIED`, `CO_E_ERRORINDLL`, `CO_E_APPDIDNTREG`
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeCoGetClassObject(nullptr, 0U, nullptr, nullptr, &ppvOut);
@@ -1745,7 +1745,7 @@ Export `CoGetClassVersion` in `ole32.dll` retrieves class version; it resolves a
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CoGetClassVersion`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoGetClassVersion`
-- **Signature:** `std::int32_t CBNT_WINAPI CoGetClassVersion(void* objectContext, std::uint32_t* outValue, std::uint32_t* outValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetClassVersion(void* objectContext, std::uint32_t* comValueOut, std::uint32_t* comValueOutPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1778,7 +1778,7 @@ Export `CoGetComCatalog` in `ole32.dll` retrieves COM catalog; it resolves at lo
 | 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeCoGetComCatalog(nullptr, &outPointerOut);
@@ -1799,8 +1799,8 @@ Returns a pointer to an implementation of IObjContext for the current context. (
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pToken` | `std::uintptr_t*` | `out` | `8/4B` | A pointer to an implementation of IObjContext for the current context. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `CO_E_NOTINITIALIZED`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_POINTER`, `CO_E_NOTINITIALIZED`
 ```cpp
 std::uintptr_t pTokenVal{};
 const auto res = CbNt::Layers::Ole32::InvokeCoGetContextToken(&pTokenVal);
@@ -1821,8 +1821,8 @@ Returns the logical thread identifier of the current physical thread. (Forwarded
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pguid` | `GUID*` | `out` | `8/4B` | A pointer to a GUID that contains the logical thread ID on return. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoGetCurrentLogicalThreadId(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1861,8 +1861,8 @@ Retrieves a reference to the default context of the specified apartment. (Forwar
 | 1 | `gUID` | `const GUID*` | `in` | `8/4B` | The interface identifier (IID) of the interface that is being requested on the default context. Typically, the caller requests IID_IObjectContext. The default context does not support all of the normal object context interfaces. |
 | 2 | `ppv` | `void**` | `out` | `8/4B` | A reference to the interface specified by riid on the default context. If the object's component is non-configured, (that is, the object's component has not been imported into a COM+ application), or if the CoGetDefaultContext function is called from a... |
 
-- **Returns:** This method can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `CO_E_NOTINITIALIZED`, `E_NOINTERFACE`
+- **Returns:** This method can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `CO_E_NOTINITIALIZED`, `E_NOINTERFACE`
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeCoGetDefaultContext(0, nullptr, &ppvOut);
@@ -1890,8 +1890,8 @@ Creates a new object and initializes it from a file using IPersistFile::Load . (
 | 6 | `dwCount` | `std::uint32_t` | `in` | `4/4B` | The number of structures in pResults . This parameter must be greater than 0. |
 | 7 | `pResults` | `void*` | `inout` | `8/4B` | An array of MULTI_QI structures. Each structure has three members: the identifier for a requested interface ( pIID ), the location to return the interface pointer ( pItf ) and the return value of the call to QueryInterface ( hr ). |
 
-- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `E_NOINTERFACE`, `ERROR_POSSIBLE_DEADLOCK`, `CO_E_NOT_SUPPORTED`
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_NOINTERFACE`, `ERROR_POSSIBLE_DEADLOCK`, `CO_E_NOT_SUPPORTED`
 ```cpp
 wchar_t pwszNameBuf[64]{};
 const auto res = CbNt::Layers::Ole32::InvokeCoGetInstanceFromFile(nullptr, nullptr, nullptr, 0U, 0U, pwszNameBuf, 0U, nullptr);
@@ -1918,8 +1918,8 @@ Creates a new object and initializes it from a storage object through an interna
 | 5 | `dwCount` | `std::uint32_t` | `in` | `4/4B` | The number of structures in pResults . This parameter must be greater than 0. |
 | 6 | `pResults` | `void*` | `inout` | `8/4B` | An array of MULTI_QI structures. Each structure has three members: the identifier for a requested interface ( pIID ), the location to return the interface pointer ( pItf ) and the return value of the call to QueryInterface ( hr ). |
 
-- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `E_NOINTERFACE`, `ERROR_POSSIBLE_DEADLOCK`, `CO_E_NOT_SUPPORTED`
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_NOINTERFACE`, `ERROR_POSSIBLE_DEADLOCK`, `CO_E_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoGetInstanceFromIStorage(nullptr, nullptr, nullptr, 0U, nullptr, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1944,8 +1944,8 @@ Instantiates the appropriate interceptor for the specified interface to be inter
 | 2 | `iid` | `const GUID*` | `in` | `8/4B` | A reference to the identifier of the interface desired on the interceptor. |
 | 3 | `ppv` | `void**` | `out` | `8/4B` | The address of a pointer variable that receives the interface pointer requested in iid . Upon successful return, ppv contains the requested interceptor pointer. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `E_UNEXPECTED`, `E_INVALIDARG`, `ERROR_SERVICE_DISABLED`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_UNEXPECTED`, `E_INVALIDARG`, `ERROR_SERVICE_DISABLED`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeCoGetInterceptor(nullptr, nullptr, nullptr, &ppvOut);
@@ -1973,7 +1973,7 @@ Routine `CoGetInterceptorForOle32` in the OLE and structured storage library (`o
 | 3 | `ppv` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned ppv. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_SERVICE_DISABLED`, `S_OK`, `REGDB_E_CLASSNOTREG`, `E_NOINTERFACE`, `REGDB_E_READREGDB`, `CO_E_DLLNOTFOUND`, `CO_E_APPNOTFOUND`, `E_ACCESSDENIED`, `CO_E_ERRORINDLL`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_SERVICE_DISABLED`, `REGDB_E_CLASSNOTREG`, `E_NOINTERFACE`, `REGDB_E_READREGDB`, `CO_E_DLLNOTFOUND`, `CO_E_APPNOTFOUND`, `E_ACCESSDENIED`, `CO_E_ERRORINDLL`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 char* ppvOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeCoGetInterceptorForOle32(nullptr, nullptr, nullptr, &ppvOut);
@@ -2001,7 +2001,7 @@ Routine `CoGetInterceptorFromTypeInfo` in the OLE and structured storage library
 | 4 | `ppv` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_SERVICE_DISABLED`, `S_OK`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_SERVICE_DISABLED`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeCoGetInterceptorFromTypeInfo(nullptr, nullptr, nullptr, nullptr, &ppvOut);
@@ -2025,7 +2025,7 @@ Unmarshals a buffer containing an interface pointer and releases the stream when
 | 2 | `ppv` | `void**` | `out` | `8/4B` | The address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppv contains the requested interface pointer to the unmarshaled interface. |
 
 - **Returns:** This function can return the standard return values S_OK and E_INVALIDARG, as well as any of the values returned by CoUnmarshalInterface .
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `ERROR_POSSIBLE_DEADLOCK`, `E_FAIL`, `STG_E_INVALIDPOINTER`, `CO_E_NOTINITIALIZED`, `CO_E_OBJNOTCONNECTED`, `REGDB_E_CLASSNOTREG`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_POSSIBLE_DEADLOCK`, `E_FAIL`, `STG_E_INVALIDPOINTER`, `CO_E_NOTINITIALIZED`, `CO_E_OBJNOTCONNECTED`, `REGDB_E_CLASSNOTREG`
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeCoGetInterfaceAndReleaseStream(nullptr, nullptr, &ppvOut);
@@ -2048,7 +2048,7 @@ Retrieves a pointer to the default OLE task memory allocator (which supports the
 | 1 | `ppMalloc` | `void*` | `out` | `8/4B` | The address of an IMalloc* pointer variable that receives the interface pointer to the memory allocator. |
 
 - **Returns:** This function can return the standard return values S_OK, E_INVALIDARG, and E_OUTOFMEMORY.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoGetMalloc(0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2073,8 +2073,8 @@ Returns an upper bound on the number of bytes needed to marshal the specified in
 | 4 | `pvDestContext` | `void*` | `in, opt` | `8/4B` | This parameter is reserved and must be NULL . |
 | 5 | `mshlflags` | `std::uint32_t` | `in` | `4/4B` | Indicates whether the data to be marshaled is to be transmitted back to the client process the normal case or written to a global table, where it can be retrieved by multiple clients. Values come from the enumeration MSHLFLAGS . |
 
-- **Returns:** This function can return the standard return value E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`
+- **Returns:** This function can return the standard return value E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`
 ```cpp
 std::uint32_t pulSizeVal{};
 const auto res = CbNt::Layers::Ole32::InvokeCoGetMarshalSizeMax(&pulSizeVal, nullptr, nullptr, 0U, nullptr, 0U);
@@ -2090,7 +2090,7 @@ Export `CoGetModuleType` in `ole32.dll` retrieves module type; it resolves at lo
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CoGetModuleType`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoGetModuleType`
 - **Syscall Reach:** `NtQueryInformationFile`, `NtCreateSection`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`
-- **Signature:** `std::int32_t CBNT_WINAPI CoGetModuleType(wchar_t* fileName, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetModuleType(wchar_t* fileName, std::uint32_t* comValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2098,7 +2098,7 @@ Export `CoGetModuleType` in `ole32.dll` retrieves module type; it resolves at lo
 | 1 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `CoGetModuleType` with COM/WinRT activation or marshaling output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_BAD_EXE_FORMAT`, `S_OK`, `E_OUTOFMEMORY`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_IO_PENDING`, `ERROR_ALERTED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_INVALID_INFO_CLASS`, `STATUS_FILE_HANDLE_REVOKED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_BAD_EXE_FORMAT`, `E_OUTOFMEMORY`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_IO_PENDING`, `ERROR_ALERTED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_INVALID_INFO_CLASS`, `STATUS_FILE_HANDLE_REVOKED`
 ```cpp
 wchar_t fileNameBuf[64]{};
 std::uint32_t outValueVal{};
@@ -2125,8 +2125,8 @@ Converts a display name into a moniker that identifies the object named, and the
 | 2 | `riid` | `const GUID*` | `in` | `8/4B` | A reference to the identifier of an interface that is implemented on the object to be created. |
 | 3 | `ppv` | `void**` | `out` | `8/4B` | The address of a pointer to the interface specified by riid on the object that is created. |
 
-- **Returns:** This function can return the standard return values E_FAIL, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `MK_E_SYNTAX`, `MK_E_NOOBJECT`, `MK_E_EXCEEDEDDEADLINE`, `MK_E_CONNECTMANUALLY`, `MK_E_INTERMEDIATEINTERFACENOTSUPPORTED`, `E_INVALIDARG`, `MK_E_UNAVAILABLE`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** This function can return the standard return values E_FAIL, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `MK_E_SYNTAX`, `MK_E_NOOBJECT`, `MK_E_EXCEEDEDDEADLINE`, `MK_E_CONNECTMANUALLY`, `MK_E_INTERMEDIATEINTERFACENOTSUPPORTED`, `E_INVALIDARG`, `MK_E_UNAVAILABLE`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeCoGetObject(L"", nullptr, nullptr, &ppvOut);
@@ -2148,8 +2148,8 @@ Returns the context for the current object. (Forwarded directly from `ole32!CoGe
 | 0 | `riid` | `const GUID*` | `in` | `8/4B` | A reference to the ID of an interface that is implemented on the context object. For objects running within COM applications, IID_IComThreadingInfo, IID_IContext, and IID_IContextCallback are available. |
 | 1 | `ppv` | `void**` | `out` | `8/4B` | The address of a pointer to the interface specified by riid on the context object. |
 
-- **Returns:** This function can return the standard return values E_OUTOFMEMORY and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `E_NOINTERFACE`, `CO_E_NOTINITIALIZED`
+- **Returns:** This function can return the standard return values E_OUTOFMEMORY and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `E_NOINTERFACE`, `CO_E_NOTINITIALIZED`
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeCoGetObjectContext(nullptr, &ppvOut);
@@ -2172,8 +2172,8 @@ Returns the CLSID of the DLL that implements the proxy and stub for the specifie
 | 0 | `riid` | `const GUID*` | `in` | `8/4B` | The interface whose proxy/stub CLSID is to be returned. |
 | 1 | `pClsid` | `GUID*` | `out` | `8/4B` | Specifies where to store the proxy/stub CLSID for the interface specified by riid . |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `REGDB_E_IIDNOTREG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `REGDB_E_IIDNOTREG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoGetPSClsid(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2194,7 +2194,7 @@ Export `CoGetProcessIdentifier` in `ole32.dll` retrieves process identifier; it 
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoGetProcessIdentifier(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2220,8 +2220,8 @@ Creates a default, or standard, marshaling object in either the client process o
 | 4 | `mshlflags` | `std::uint32_t` | `in` | `4/4B` | Indicates whether the data to be marshaled is to be transmitted back to the client process (the normal case) or written to a global table where it can be retrieved by multiple clients. Values come from the MSHLFLAGS enumeration. |
 | 5 | `ppMarshal` | `void*` | `out` | `8/4B` | The address of IMarshal* pointer variable that receives the interface pointer to the standard marshaler. |
 
-- **Returns:** This function can return the standard return values E_FAIL, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BAD_STACK`, `STATUS_UNWIND`, `STATUS_INVALID_DISPOSITION`, `STATUS_UNWIND_CONSOLIDATE`, `STATUS_LONGJUMP`, `STATUS_BAD_FUNCTION_TABLE`
+- **Returns:** This function can return the standard return values E_FAIL, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BAD_STACK`, `STATUS_UNWIND`, `STATUS_INVALID_DISPOSITION`, `STATUS_UNWIND_CONSOLIDATE`, `STATUS_LONGJUMP`, `STATUS_BAD_FUNCTION_TABLE`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoGetStandardMarshal(nullptr, nullptr, 0U, nullptr, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2244,7 +2244,7 @@ Creates an aggregated standard marshaler for use with lightweight client-side ha
 | 2 | `ppUnkInner` | `void*` | `out` | `8/4B` | On successful return, address of pointer to the IUnknown interface on the newly-created aggregated standard marshaler. If an error occurs, this value is NULL . |
 
 - **Returns:** This function returns S_OK.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoGetStdMarshalEx(nullptr, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2266,7 +2266,7 @@ Returns the default values of the Security Descriptors of the machine-wide launc
 | 1 | `ppSD` | `void**` | `out` | `8/4B` | Pointer to a caller-supplied variable that this routine sets to the address of a buffer containing the SECURITY_DESCRIPTOR for the system security permissions. |
 
 - **Returns:** This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_FAIL`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_FAIL`, `E_OUTOFMEMORY`
 ```cpp
 void* ppSDOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeCoGetSystemSecurityPermissions(0, &ppSDOut);
@@ -2290,7 +2290,7 @@ Retrieves the path of the system directory used by WOW64. This directory is not 
 | 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | The maximum size of the buffer, in TCHARs . |
 
 - **Returns:** If the function succeeds, the return value is the length, in TCHARs , of the string copied to the buffer, not including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_BAD_ARGUMENTS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_BAD_ARGUMENTS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::Ole32::InvokeCoGetSystemWow64DirectoryW(bufferBuf, 0U);
@@ -2313,7 +2313,7 @@ Returns the CLSID of an object that can emulate the specified object. (Forwarded
 | 1 | `pClsidNew` | `GUID*` | `out` | `8/4B` | A pointer to where the CLSID that can emulate clsidOld objects is retrieved. This parameter cannot be NULL . If there is no emulation information for clsidOld objects, the clsidOld parameter is supplied. |
 
 - **Returns:** This function can return the following values, as well as any error values returned by the CLSIDFromString function.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `REGDB_E_READREGDB`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `REGDB_E_READREGDB`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoGetTreatAsClass(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2330,7 +2330,7 @@ Called by message dispatchers on an ASTA thread after dispatching a windows mess
 - **Signature:** `void CBNT_WINAPI CoHandlePriorityEventsFromMessagePump()`
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeCoHandlePriorityEventsFromMessagePump(); !res.has_value()) { /* handle load error */ }
 ```
@@ -2347,7 +2347,7 @@ Enables the server to impersonate the client of the current call for the duratio
 - **Signature:** `std::int32_t CBNT_WINAPI CoImpersonateClient()`
 
 - **Returns:** This function supports the standard return values, including S_OK.
-- **Possible Error / Status Codes:** `S_OK`, `RPC_E_CALL_COMPLETE`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `RPC_E_CALL_COMPLETE`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoImpersonateClient();
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2368,7 +2368,7 @@ Keeps MTA support active when no MTA threads are running. (Forwarded directly fr
 | 0 | `pCookie` | `void*` | `out` | `8/4B` | Address of a PVOID variable that receives the cookie for the CoDecrementMTAUsage function, or NULL if the call fails. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_UNEXPECTED`, `ERROR_POSSIBLE_DEADLOCK`
+- **Possible Error / Status Codes:** `E_UNEXPECTED`, `ERROR_POSSIBLE_DEADLOCK`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoIncrementMTAUsage(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2389,8 +2389,8 @@ Initializes the COM library on the current thread and identifies the concurrency
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pvReserved` | `void*` | `in, opt` | `8/4B` | This parameter is reserved and must be NULL . |
 
-- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `S_FALSE`, `RPC_E_CHANGED_MODE`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `RPC_E_CHANGED_MODE`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoInitialize(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2411,8 +2411,8 @@ Initializes the COM library for use by the calling thread, sets the thread's con
 | 0 | `pvReserved` | `void*` | `in, opt` | `8/4B` | This parameter is reserved and must be NULL . |
 | 1 | `dwCoInit` | `std::uint32_t` | `in` | `4/4B` | The concurrency model and initialization options for the thread. Values for this parameter are taken from the COINIT enumeration. |
 
-- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `S_FALSE`, `RPC_E_CHANGED_MODE`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `RPC_E_CHANGED_MODE`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoInitializeEx(nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2441,8 +2441,8 @@ Registers security and sets the default security values for the process. (Forwar
 | 7 | `dwCapabilities` | `std::uint32_t` | `in` | `4/4B` | Additional capabilities of the client or server, specified by setting one or more EOLE_AUTHENTICATION_CAPABILITIES values. |
 | 8 | `pReserved3` | `void*` | `in, opt` | `8/4B` | This parameter is reserved and must be NULL . |
 
-- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `RPC_E_TOO_LATE`, `RPC_E_NO_GOOD_SECURITY_PACKAGES`, `E_OUT_OF_MEMORY`, `HRESULT_FROM_WIN32(ERROR_SUCCESS)`, `CO_E_NOTINITIALIZED`, `E_UNEXPECTED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `RPC_E_TOO_LATE`, `RPC_E_NO_GOOD_SECURITY_PACKAGES`, `E_OUT_OF_MEMORY`, `HRESULT_FROM_WIN32(ERROR_SUCCESS)`, `CO_E_NOTINITIALIZED`, `E_UNEXPECTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoInitializeSecurity(nullptr, 0, nullptr, nullptr, 0U, 0U, nullptr, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2464,7 +2464,7 @@ Routine `CoInitializeWOW` in the OLE and structured storage library (`ole32.dll`
 | 1 | `wowThunk` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing wow thunk storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `CO_E_INIT_TLS`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `S_FALSE`, `RPC_E_CHANGED_MODE`, `CO_E_NOTINITIALIZED`
+- **Possible Error / Status Codes:** `CO_E_INIT_TLS`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `RPC_E_CHANGED_MODE`, `CO_E_NOTINITIALIZED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoInitializeWOW(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2474,7 +2474,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `931` | **RVA:** `0x57CC0` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-coinstall)
 
-[This function is not supported and may be altered or unavailable in the future.] Installs the requested COM server application.
+Routine `CoInstall` in the OLE and structured storage library (`ole32.dll`) installs co install; invokes `advapi32!InstallApplication`, `ole32!IsWppLevelEnabled`, `ole32!ComTraceMessage`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!InstallApplication`, `ole32!IsWppLevelEnabled`, `ole32!ComTraceMessage`
@@ -2490,7 +2490,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 4 | `pszCodeBase` | `wchar_t*` | `in` | `8/4B` | Reserved for future use; this value must be NULL . |
 
 - **Returns:** This function supports the standard return value E_INVALIDARG, as well as the following.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t pszCodeBaseBuf[64]{};
 const auto res = CbNt::Layers::Ole32::InvokeCoInstall(nullptr, 0U, nullptr, nullptr, pszCodeBaseBuf);
@@ -2511,8 +2511,8 @@ Tells the service control manager to flush any cached RPC binding handles for th
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszMachineName` | `wchar_t*` | `in` | `8/4B` | The computer name for which binding handles should be flushed, or an empty string to signify that all handles in the cache should be flushed. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `E_ACCESSDENIED`, `E_INVALIDARG`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_ACCESSDENIED`, `E_INVALIDARG`
 ```cpp
 wchar_t pszMachineNameBuf[64]{};
 const auto res = CbNt::Layers::Ole32::InvokeCoInvalidateRemoteMachineBindings(pszMachineNameBuf);
@@ -2603,7 +2603,7 @@ Called either to lock an object to ensure that it stays in memory, or to release
 | 2 | `fLastUnlockReleases` | `std::int32_t` | `in` | `4/4B` | If the lock is the last reference that is supposed to keep an object alive, specify TRUE to release all pointers to the object (there may be other references that are not supposed to keep it alive). |
 
 - **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, E_UNEXPECTED, and S_OK.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_OBJNOTREG`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BAD_STACK`, `STATUS_UNWIND`, `STATUS_INVALID_DISPOSITION`, `STATUS_UNWIND_CONSOLIDATE`, `STATUS_LONGJUMP`, `STATUS_BAD_FUNCTION_TABLE`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_OBJNOTREG`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BAD_STACK`, `STATUS_UNWIND`, `STATUS_INVALID_DISPOSITION`, `STATUS_UNWIND_CONSOLIDATE`, `STATUS_LONGJUMP`, `STATUS_BAD_FUNCTION_TABLE`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoLockObjectExternal(nullptr, 0, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2624,8 +2624,8 @@ Marshals an HRESULT to the specified stream, from which it can be unmarshaled us
 | 0 | `pstm` | `void*` | `in` | `8/4B` | A pointer to the marshaling stream. See IStream . |
 | 1 | `hresult` | `std::int32_t` | `in` | `4/4B` | The HRESULT in the originating process. |
 
-- **Returns:** This function can return the standard return values E_OUTOFMEMORY and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `STG_E_INVALIDPOINTER`, `STG_E_MEDIUMFULL`, `E_INVALIDARG`
+- **Returns:** This function can return the standard return values E_OUTOFMEMORY and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `STG_E_INVALIDPOINTER`, `STG_E_MEDIUMFULL`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoMarshalHresult(nullptr, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2648,7 +2648,7 @@ Marshals an interface pointer from one thread to another thread in the same proc
 | 2 | `ppStm` | `void*` | `out` | `8/4B` | The address of the IStream * pointer variable that receives the interface pointer to the stream that contains the marshaled interface. |
 
 - **Returns:** This function can return the standard return values E_OUTOFMEMORY and S_OK.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoMarshalInterThreadInterfaceInStream(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2673,8 +2673,8 @@ Writes into a stream the data required to initialize a proxy object in some clie
 | 4 | `pvDestContext` | `void*` | `in, opt` | `8/4B` | This parameter is reserved and must be NULL . |
 | 5 | `mshlflags` | `std::uint32_t` | `in` | `4/4B` | The flags that specify whether the data to be marshaled is to be transmitted back to the client process (the typical case) or written to a global table, where it can be retrieved by multiple clients. The possible values come from the MSHLFLAGS enumeration. |
 
-- **Returns:** This function can return the standard return values E_FAIL, E_OUTOFMEMORY, and E_UNEXPECTED, the stream-access error values returned by IStream , as well as the following values.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `STATUS_BUFFER_OVERFLOW`
+- **Returns:** This function can return the standard return values E_FAIL, E_OUTOFMEMORY, and E_UNEXPECTED, the stream-access error values returned by IStream , as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoMarshalInterface(nullptr, nullptr, nullptr, 0U, nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2710,7 +2710,7 @@ Export `CoPushServiceDomain` in `ole32.dll` pushes service domain; it resolves a
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CoPushServiceDomain`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoPushServiceDomain`
-- **Signature:** `std::int32_t CBNT_WINAPI CoPushServiceDomain(std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI CoPushServiceDomain(std::uintptr_t comSubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2740,7 +2740,7 @@ Retrieves a list of the authentication services registered when the process call
 | 1 | `asAuthSvc` | `void**` | `out` | `8/4B` | A pointer to an array of SOLE_AUTHENTICATION_SERVICE structures. The list is allocated through a call to the CoTaskMemAlloc function. The caller must free the list when finished with it by calling the CoTaskMemFree function. |
 
 - **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and S_OK.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `ERROR_ARITHMETIC_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_ARITHMETIC_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t pcAuthSvcVal{};
 void* asAuthSvcOut = nullptr;
@@ -2770,7 +2770,7 @@ Called by the server to find out about the client that invoked the method execut
 | 6 | `pCapabilities` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to return flags indicating capabilities of the call. To request that the principal name be returned in fullsic form if Schannel is the authentication service, the caller can set the EOAC_MAKE_FULLSIC flag in this parameter. |
 
 - **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and S_OK.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `E_NOINTERFACE`, `RPC_E_CALL_COMPLETE`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_NOINTERFACE`, `RPC_E_CALL_COMPLETE`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 std::uint32_t pAuthnSvcVal{};
 std::uint32_t pAuthzSvcVal{};
@@ -2803,7 +2803,7 @@ Retrieves the authentication information the client uses to make calls on the sp
 | 7 | `pCapabilites` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the capabilities of the proxy. If the caller specifies NULL , the current capability flags are not retrieved. |
 
 - **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and S_OK.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `E_NOINTERFACE`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_NOINTERFACE`
 ```cpp
 std::uint32_t pwAuthnSvcVal{};
 std::uint32_t pAuthzSvcVal{};
@@ -2872,7 +2872,7 @@ Registers a process-wide filter to process activation requests. (Forwarded direc
 | 0 | `pActivationFilter` | `void*` | `in` | `8/4B` | Pointer to the filter to register. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `CO_E_NOT_SUPPORTED`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `CO_E_NOT_SUPPORTED`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoRegisterActivationFilter(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2894,7 +2894,7 @@ Registers a channel hook. (Forwarded directly from `ole32!CoRegisterChannelHook`
 | 1 | `pChannelHook` | `void*` | `in` | `8/4B` | The channel hook to register. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoRegisterChannelHook(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2918,8 +2918,8 @@ Registers an EXE class object with OLE so other applications can connect to it. 
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Indicates how connections are made to the class object. For information on these flags, see the REGCLS enumeration. |
 | 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a value that identifies the class object registered; later used by the CoRevokeClassObject function to revoke the registration. |
 
-- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`, `REGDB_E_CLASSNOTREG`
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`, `REGDB_E_CLASSNOTREG`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::Ole32::InvokeCoRegisterClassObject(nullptr, nullptr, 0U, 0U, &outValueVal);
@@ -2942,8 +2942,8 @@ Registers an implementation of the IInitializeSpy interface. The IInitializeSpy 
 | 0 | `pSpy` | `void*` | `in` | `8/4B` | A pointer to an instance of the IInitializeSpy implementation. |
 | 1 | `puliCookie` | `ULARGE_INTEGER*` | `out` | `8/4B` | The address at which to store a cookie that identifies this registration. |
 
-- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `E_NOINTERFACE`, `E_OUTOFMEMORY`, `CO_E_INIT_TLS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_NOINTERFACE`, `E_OUTOFMEMORY`, `CO_E_INIT_TLS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoRegisterInitializeSpy(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2964,8 +2964,8 @@ Registers an implementation of the IMallocSpy interface, thereafter requiring OL
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pMallocSpy` | `void*` | `in` | `8/4B` | A pointer to an instance of the IMallocSpy implementation. |
 
-- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `CO_E_OBJISREG`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `CO_E_OBJISREG`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoRegisterMallocSpy(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2988,7 +2988,7 @@ Registers with OLE the instance of an IMessageFilter interface, which is to be u
 | 1 | `messageFilter2` | `void*` | `out, opt` | `8/4B` | Address of the IMessageFilter * pointer variable that receives the interface pointer to the previously registered message filter. If there was no previously registered message filter for the current thread, the value of * lplpMessageFilter is NULL . |
 
 - **Returns:** If the instance was registered or revoked successfully, the return value is S_OK; otherwise, it is S_FALSE.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoRegisterMessageFilter(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3010,7 +3010,7 @@ Enables a downloaded DLL to register its custom interfaces within its running pr
 | 1 | `rclsid` | `const GUID*` | `in` | `8/4B` | A pointer to the CLSID of the DLL that contains the proxy/stub code for the custom interface specified by riid . |
 
 - **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and S_OK.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoRegisterPSClsid(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3031,7 +3031,7 @@ Registers the surrogate process through its ISurrogate interface pointer. (Forwa
 | 0 | `pSurrogate` | `void*` | `in` | `8/4B` | A pointer to the ISurrogate interface on the surrogate process to be registered. |
 
 - **Returns:** This function returns S_OK to indicate that the surrogate process was registered successfully.
-- **Possible Error / Status Codes:** `S_OK`, `CO_E_NOTINITIALIZED`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `CO_E_NOTINITIALIZED`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoRegisterSurrogate(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3054,7 +3054,7 @@ Routine `CoRegisterSurrogateEx` in the OLE and structured storage library (`ole3
 | 1 | `pISurrogate` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing i surrogate storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `CO_E_ALREADYINITIALIZED`, `CO_E_NOTINITIALIZED`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CO_E_ALREADYINITIALIZED`, `CO_E_NOTINITIALIZED`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoRegisterSurrogateEx(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3074,8 +3074,8 @@ Destroys a previously marshaled data packet. (Forwarded directly from `ole32!CoR
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pStm` | `void*` | `in` | `8/4B` | A pointer to the stream that contains the data packet to be destroyed. See IStream . |
 
-- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `STG_E_INVALIDPOINTER`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`
+- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `STG_E_INVALIDPOINTER`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoReleaseMarshalData(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3109,7 +3109,7 @@ Called by a server that can register multiple class objects to inform the SCM ab
 - **Signature:** `std::int32_t CBNT_WINAPI CoResumeClassObjects()`
 
 - **Returns:** This function returns S_OK to indicate that the CLSID was retrieved successfully.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoResumeClassObjects();
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3148,7 +3148,7 @@ Restores the authentication information on a thread of execution. (Forwarded dir
 - **Signature:** `std::int32_t CBNT_WINAPI CoRevertToSelf()`
 
 - **Returns:** This function supports the standard return values, including S_OK to indicate success.
-- **Possible Error / Status Codes:** `S_OK`, `RPC_E_CALL_COMPLETE`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `RPC_E_CALL_COMPLETE`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoRevertToSelf();
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3168,8 +3168,8 @@ Informs OLE that a class object, previously registered with the CoRegisterClassO
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dwRegister` | `std::uint32_t` | `in` | `4/4B` | A token previously returned from the CoRegisterClassObject function. |
 
-- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`, `CO_E_OBJNOTREG`
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`, `CO_E_OBJNOTREG`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoRevokeClassObject(0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3190,7 +3190,7 @@ Revokes a registered implementation of the IInitializeSpy interface. (Forwarded 
 | 0 | `uliCookie` | `ULARGE_INTEGER` | `in` | `8/8B` | A ULARGE_INTEGER cookie identifying the registration. |
 
 - **Returns:** This function can return the standard return value E_INVALIDARG, as well as S_OK to indicate success.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `CO_E_INIT_TLS`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `CO_E_INIT_TLS`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoRevokeInitializeSpy(ULARGE_INTEGER{});
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3206,8 +3206,8 @@ Revokes a registered IMallocSpy object. (Forwarded directly from `ole32!CoRevoke
 - **Direct Callees:** `combase!CoRevokeMallocSpy`
 - **Signature:** `std::int32_t CBNT_WINAPI CoRevokeMallocSpy()`
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `CO_E_OBJNOTREG`, `E_ACCESSDENIED`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `CO_E_OBJNOTREG`, `E_ACCESSDENIED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoRevokeMallocSpy();
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3227,8 +3227,8 @@ Sets (registers) or resets (unregisters) a cancel object for use during subseque
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pUnk` | `void*` | `in, opt` | `8/4B` | Pointer to the IUnknown interface on the cancel object to be set or reset on the current thread. If this parameter is NULL , the topmost cancel object is reset. |
 
-- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `E_ACCESSDENIED`, `E_NOINTERFACE`, `E_NOTIMPL`
+- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `E_ACCESSDENIED`, `E_NOINTERFACE`, `E_NOTIMPL`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoSetCancelObject(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3249,7 +3249,7 @@ Registers or unregisters the per-thread message dispatcher that is to be invoked
 | 0 | `iMessageDispatcher` | `void*` | `in, opt` | `8/4B` | If non-null, message dispatcher object to register. This object must also implement IWeakReferenceSource . If null, unregisters the current message dispatcher. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeCoSetMessageDispatcher(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -3275,8 +3275,8 @@ Sets the authentication information that will be used to make calls on the speci
 | 6 | `pAuthInfo` | `void*` | `in, opt` | `8/4B` | A pointer to an RPC_AUTH_IDENTITY_HANDLE value that establishes the identity of the client. |
 | 7 | `dwCapabilities` | `std::uint32_t` | `in` | `4/4B` | The capabilities of this proxy. For a list of possible values, see the EOLE_AUTHENTICATION_CAPABILITIES enumeration. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_NOINTERFACE`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_NOINTERFACE`
 ```cpp
 wchar_t pServerPrincNameBuf[64]{};
 const auto res = CbNt::Layers::Ole32::InvokeCoSetProxyBlanket(nullptr, 0U, 0U, pServerPrincNameBuf, 0U, 0U, nullptr, 0U);
@@ -3298,7 +3298,7 @@ Build 26340 `COM runtime` constant-return stub for `set state` in `ole32.dll` (a
 | 0 | `stateObject` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing state object storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoSetState(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3315,7 +3315,7 @@ Prevents any new activation requests from the SCM on all class objects registere
 - **Signature:** `std::int32_t CBNT_WINAPI CoSuspendClassObjects()`
 
 - **Returns:** This function returns S_OK to indicate that the activation of class objects was successfully suspended.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoSuspendClassObjects();
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3336,8 +3336,8 @@ Switches the call context object used by CoGetCallContext . (Forwarded directly 
 | 0 | `pNewObject` | `void*` | `in, opt` | `8/4B` | A pointer to an interface on the new call context object. COM stores this pointer without adding a reference to the pointer until CoSwitchCallContext is called with another object. |
 | 1 | `ppOldObject` | `void**` | `out` | `8/4B` | The address of pointer variable that receives a pointer to the call context object of the call currently in progress. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUT_OF_MEMORY`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_OUT_OF_MEMORY`
 ```cpp
 void* ppOldObjectOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeCoSwitchCallContext(nullptr, &ppOldObjectOut);
@@ -3360,7 +3360,7 @@ Allocates a block of task memory in the same way that IMalloc::Alloc does. (Forw
 | 0 | `cb` | `std::size_t` | `in` | `8/4B` | The size of the memory block to be allocated, in bytes. |
 
 - **Returns:** If the function succeeds, it returns the allocated memory block. Otherwise, it returns NULL .
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoTaskMemAlloc(0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3382,7 +3382,7 @@ Frees a block of task memory previously allocated through a call to the CoTaskMe
 | 0 | `pv` | `void*` | `in, opt` | `8/4B` | A pointer to the memory block to be freed. If this parameter is NULL , the function has no effect. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeCoTaskMemFree(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -3420,8 +3420,8 @@ Determines whether the call being executed on the server has been canceled by th
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`, `NtOpenFile`, `NtProtectVirtualMemory`, `NtQueryAttributesFile`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
 - **Signature:** `std::int32_t CBNT_WINAPI CoTestCancel()`
 
-- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `RPC_S_CALLPENDING`, `RPC_E_CALL_CANCELED`, `S_OK`, `E_NOINTERFACE`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `RPC_S_CALLPENDING`, `RPC_E_CALL_CANCELED`, `E_NOINTERFACE`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoTestCancel();
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3442,8 +3442,8 @@ Establishes or removes an emulation, in which objects of one class are treated a
 | 0 | `clsidOld` | `const GUID*` | `in` | `8/4B` | The CLSID of the object to be emulated. |
 | 1 | `clsidNew` | `const GUID*` | `in` | `8/4B` | The CLSID of the object that should emulate the original object. This replaces any existing emulation for clsidOld . This parameter can be CLSID_NULL, in which case any existing emulation for clsidOld is removed. |
 
-- **Returns:** This function can return the standard return values E_INVALIDARG, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `REGDB_E_WRITEREGDB`
+- **Returns:** This function can return the standard return values E_INVALIDARG, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `REGDB_E_WRITEREGDB`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoTreatAsClass(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3467,7 +3467,7 @@ Routine `CoTryGetInterceptorForAppModelVirtualization` in the OLE and structured
 | 3 | `ppv` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned ppv. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 char* ppvOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeCoTryGetInterceptorForAppModelVirtualization(nullptr, nullptr, nullptr, &ppvOut);
@@ -3486,7 +3486,7 @@ Closes the COM library on the current thread, unloads all DLLs loaded by the thr
 - **Signature:** `void CBNT_WINAPI CoUninitialize()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `S_FALSE`, `ERROR_POSSIBLE_DEADLOCK`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_FAIL_FAST_EXCEPTION`, `STATUS_TIMEOUT`, `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeCoUninitialize(); !res.has_value()) { /* handle load error */ }
 ```
@@ -3527,8 +3527,8 @@ Unmarshals an HRESULT type from the specified stream. (Forwarded directly from `
 | 0 | `pstm` | `void*` | `in` | `8/4B` | A pointer to the stream from which the HRESULT is to be unmarshaled. |
 | 1 | `phresult` | `std::int32_t*` | `out` | `8/4B` | A pointer to the unmarshaled HRESULT . |
 
-- **Returns:** This function can return the standard return values E_OUTOFMEMORY and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `STG_E_INVALIDPOINTER`, `E_INVALIDARG`
+- **Returns:** This function can return the standard return values E_OUTOFMEMORY and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `STG_E_INVALIDPOINTER`, `E_INVALIDARG`
 ```cpp
 std::int32_t phresultVal{};
 const auto res = CbNt::Layers::Ole32::InvokeCoUnmarshalHresult(nullptr, &phresultVal);
@@ -3551,8 +3551,8 @@ Initializes a newly created proxy using data written into the stream by a previo
 | 1 | `riid` | `const GUID*` | `in` | `8/4B` | A reference to the identifier of the interface to be unmarshaled. For IID_NULL , the returned interface is the one defined by the stream, objref.iid. |
 | 2 | `ppv` | `void**` | `out` | `8/4B` | The address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppv contains the requested interface pointer for the unmarshaled interface. |
 
-- **Returns:** This function can return the standard return value E_FAIL, errors returned by CoCreateInstance , and the following values.
-- **Possible Error / Status Codes:** `E_FAIL`, `S_OK`, `STG_E_INVALIDPOINTER`, `CO_E_NOTINITIALIZED`, `CO_E_OBJNOTCONNECTED`, `REGDB_E_CLASSNOTREG`, `E_NOINTERFACE`, `ERROR_POSSIBLE_DEADLOCK`
+- **Returns:** This function can return the standard return value E_FAIL, errors returned by CoCreateInstance , and the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_FAIL`, `STG_E_INVALIDPOINTER`, `CO_E_NOTINITIALIZED`, `CO_E_OBJNOTCONNECTED`, `REGDB_E_CLASSNOTREG`, `E_NOINTERFACE`, `ERROR_POSSIBLE_DEADLOCK`
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeCoUnmarshalInterface(nullptr, nullptr, &ppvOut);
@@ -3575,7 +3575,7 @@ Export `CoVrfCheckThreadState` in `ole32.dll` implements vrf check thread state;
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoVrfCheckThreadState(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3597,7 +3597,7 @@ Export `CoVrfGetThreadState` in `ole32.dll` implements vrf get thread state; it 
 | 0 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint64_t outQwordVal{};
 const auto res = CbNt::Layers::Ole32::InvokeCoVrfGetThreadState(&outQwordVal);
@@ -3643,7 +3643,7 @@ Waits for specified handles to be signaled or for a specified timeout period to 
 | 4 | `dwindex` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that, when the returned status is S_OK, receives a value indicating the event that caused the function to return. |
 
 - **Returns:** This function can return the following values. Note The return value of CoWaitForMultipleHandles can be nondeterministic if the COWAIT_ALERTABLE flag is set in dwFlags , or if pHandles includes one or more handles to mutex objects.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `S_OK`, `E_INVALIDARG`, `RPC_E_NO_SYNC`, `RPC_S_CALLPENDING`, `CO_E_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `RPC_E_NO_SYNC`, `RPC_S_CALLPENDING`, `CO_E_NOT_SUPPORTED`
 ```cpp
 HANDLE pHandlesVal{};
 std::uint32_t dwindexVal{};
@@ -3671,7 +3671,7 @@ A replacement for CoWaitForMultipleHandles . This replacement API hides the opti
 | 4 | `dwindex` | `std::uint32_t*` | `out` | `8/4B` | Receives the index of the handle that satisfied the wait. |
 
 - **Returns:** Same return values as CoWaitForMultipleHandles , except the ASTA-specific CO_E_NOTSUPPORTED cases instead return E_INVALIDARG from all apartment types.
-- **Possible Error / Status Codes:** `CO_E_NOTSUPPORTED`, `E_INVALIDARG`, `ERROR_SUCCESS`, `S_OK`, `RPC_E_NO_SYNC`, `RPC_S_CALLPENDING`, `CO_E_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CO_E_NOTSUPPORTED`, `E_INVALIDARG`, `RPC_E_NO_SYNC`, `RPC_S_CALLPENDING`, `CO_E_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t dwindexVal{};
 const auto res = CbNt::Layers::Ole32::InvokeCoWaitForMultipleObjects(0U, 0U, 0U, nullptr, &dwindexVal);
@@ -3709,7 +3709,7 @@ Routine `ComPs_NdrDllGetClassObject` in the OLE and structured storage library (
 - **Direct Callees:** `combase!NdrOleDllGetClassObject`, `ntdll!RtlAllocateHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (4 across corpus):** `msdtctm!CDtcTmManager::InitUIServer`, `msdtctm!DllGetClassObject`, `msdtctm!MapGwTxDllGetClassObject`, `msdtctm!MapTxDllGetClassObject`
-- **Signature:** `std::int32_t CBNT_WINAPI ComPs_NdrDllGetClassObject(const void* buf2, std::uintptr_t contextValue, std::uintptr_t contextValue2, void** outPointer, std::uint64_t* outQword, void* context)`
+- **Signature:** `std::int32_t CBNT_WINAPI ComPs_NdrDllGetClassObject(const void* buf2, std::uintptr_t comAttribute, std::uintptr_t comControl, void** outPointer, std::uint64_t* outQword, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3721,7 +3721,7 @@ Routine `ComPs_NdrDllGetClassObject` in the OLE and structured storage library (
 | 5 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `CLASS_E_CLASSNOTAVAILABLE`, `E_NOINTERFACE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CLASS_E_CLASSNOTAVAILABLE`, `E_NOINTERFACE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* outPointerOut = nullptr;
 std::uint64_t outQwordVal{};
@@ -3802,7 +3802,7 @@ Creates and returns a new anti-moniker. In `ole32.dll`, it accepts 1 parameter(s
 | 0 | `ppmk` | `void*` | `out` | `8/4B` | The address of an IMoniker * pointer variable that receives the interface pointer to the new anti-moniker. |
 
 - **Returns:** This function can return the standard return values E_OUTOFMEMORY and S_OK.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCreateAntiMoniker(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3826,7 +3826,7 @@ Returns a pointer to an implementation of IBindCtx (a bind context object). This
 | 1 | `ppbc` | `void*` | `out` | `8/4B` | Address of an IBindCtx * pointer variable that receives the interface pointer to the new bind context object. |
 
 - **Returns:** This function can return the standard return values E_OUTOFMEMORY and S_OK.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCreateBindCtx(0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3849,8 +3849,8 @@ Creates a class moniker that refers to the specified class. In `ole32.dll`, it a
 | 0 | `rclsid` | `const GUID*` | `in` | `8/4B` | A reference to the CLSID of the object type to which this moniker binds. |
 | 1 | `ppmk` | `void*` | `out` | `8/4B` | The address of an IMoniker * pointer variable that receives the interface pointer to the new class moniker. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCreateClassMoniker(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3874,7 +3874,7 @@ Retrieves a pointer to the OLE implementation of IDataAdviseHolder on the data a
 | 0 | `ppDAHolder` | `void*` | `out` | `8/4B` | Address of an IDataAdviseHolder pointer variable that receives the interface pointer to the new advise holder object. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCreateDataAdviseHolder(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3900,7 +3900,7 @@ Retrieves a pointer to a new instance of an OLE-provided implementation of a dat
 | 3 | `ppv` | `void**` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer to the supplied cache object. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeCreateDataCache(nullptr, nullptr, nullptr, &ppvOut);
@@ -3923,7 +3923,7 @@ Creates an instance of a generic error object. (Forwarded directly from `ole32!C
 | 0 | `pperrinfo` | `void**` | `out` | `8/4B` | A system-implemented generic error object. |
 
 - **Returns:** This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* pperrinfoOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeCreateErrorInfo(&pperrinfoOut);
@@ -3947,8 +3947,8 @@ Creates a file moniker based on the specified path. In `ole32.dll`, it accepts 2
 | 0 | `pathName` | `const wchar_t*` | `in` | `8/4B` | The path on which this moniker is to be based. This parameter can specify a relative path, a UNC path, or a drive-letter-based path. If based on a relative path, the resulting moniker must be composed onto another file moniker before it can be bound. |
 | 1 | `ppmk` | `void*` | `out` | `8/4B` | The address of an IMoniker * pointer variable that receives the interface pointer to the new file moniker. |
 
-- **Returns:** This function can return the standard return value E_OUTOFMEMORY, as well as the following values.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `MK_E_SYNTAX`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_NAME`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** This function can return the standard return value E_OUTOFMEMORY, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `MK_E_SYNTAX`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_NAME`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCreateFileMoniker(L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3971,8 +3971,8 @@ Performs a generic composition of two monikers and supplies a pointer to the res
 | 1 | `pmkRest` | `void*` | `in, opt` | `8/4B` | A pointer to the moniker to be composed to the right of the moniker to which pmkFirst points. Can point to any kind of moniker compatible with the type of the pmkRest moniker, including a generic composite. |
 | 2 | `ppmkComposite` | `void*` | `out` | `8/4B` | The address of an IMoniker * pointer variable that receives the interface pointer to the composite moniker object that is the result of composing pmkFirst and pmkRest . |
 
-- **Returns:** This function can return the standard return value E_OUTOFMEMORY, as well as the following values.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `MK_E_SYNTAX`, `MK_E_NEEDGENERIC`, `E_INVALIDARG`
+- **Returns:** This function can return the standard return value E_OUTOFMEMORY, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `MK_E_SYNTAX`, `MK_E_NEEDGENERIC`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCreateGenericComposite(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4020,7 +4020,7 @@ Creates an item moniker that identifies an object across a containing object (ty
 | 2 | `ppmk` | `void*` | `out` | `8/4B` | The address of an IMoniker * pointer variable that receives the interface pointer to the item moniker. |
 
 - **Returns:** This function can return the standard return values E_OUTOFMEMORY and S_OK.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCreateItemMoniker(L"", L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4042,7 +4042,7 @@ Creates an OBJREF moniker based on a pointer to an object. In `ole32.dll`, it ac
 | 1 | `ppmk` | `void*` | `out` | `8/4B` | Address of a pointer to the IMoniker interface on the OBJREF moniker that was created. |
 
 - **Returns:** This function can return the standard return values E_OUTOFMEMORY, E_UNEXPECTED, and S_OK.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCreateObjrefMoniker(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4066,7 +4066,7 @@ Creates an advise holder object for managing compound document notifications. It
 | 0 | `ppOAHolder` | `void*` | `out` | `8/4B` | Address of IOleAdviseHolder pointer variable that receives the interface pointer to the new advise holder object. |
 
 - **Returns:** This function returns S_OK on success and supports the standard return value E_OUTOFMEMORY.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCreateOleAdviseHolder(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4090,7 +4090,7 @@ Creates a pointer moniker based on a pointer to an object. In `ole32.dll`, it ac
 | 1 | `ppmk` | `void*` | `out` | `8/4B` | The address of an IMoniker * pointer variable that receives the interface pointer to the new pointer moniker. |
 
 - **Returns:** This function can return the standard return values E_OUTOFMEMORY, E_UNEXPECTED, and S_OK.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCreatePointerMoniker(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4116,7 +4116,7 @@ Routine `CreateStdProgressIndicator` in the OLE and structured storage library (
 | 3 | `ppIbsc` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ibsc. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_UNEXPECTED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* ppIbscOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeCreateStdProgressIndicator(nullptr, L"", nullptr, &ppIbscOut);
@@ -4141,7 +4141,7 @@ The CreateStreamOnHGlobal function creates a stream object that uses an HGLOBAL 
 | 2 | `ppstm` | `void*` | `out` | `8/4B` | The address of IStream * pointer variable that receives the interface pointer to the new stream object. Its value cannot be NULL . |
 
 - **Returns:** This function supports the standard return values E_INVALIDARG and E_OUTOFMEMORY, as well as the following.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCreateStreamOnHGlobal(nullptr, 0, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4164,7 +4164,7 @@ Export `DcomChannelSetHResult` in `ole32.dll` implements dcom channel set h resu
 | 2 | `appsHR` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying apps hr. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_UNEXPECTED`, `RPC_E_CALL_COMPLETE`, `CO_E_NOTINITIALIZED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_UNEXPECTED`, `RPC_E_CALL_COMPLETE`, `CO_E_NOTINITIALIZED`
 ```cpp
 std::uint32_t pulReservedVal{};
 const auto res = CbNt::Layers::Ole32::InvokeDcomChannelSetHResult(nullptr, &pulReservedVal, 0);
@@ -4192,7 +4192,7 @@ Routine `DdeBindToObject` in the OLE and structured storage library (`ole32.dll`
 | 4 | `ppv` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `S_FALSE`, `CO_E_APPDIDNTREG`, `CO_E_APPNOTFOUND`, `CO_E_OLE1DDE_DISABLED`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_APPDIDNTREG`, `CO_E_APPNOTFOUND`, `CO_E_OLE1DDE_DISABLED`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
 ```cpp
 wchar_t pszSrcBuf[64]{};
 void* ppvOut = nullptr;
@@ -4230,7 +4230,7 @@ Routine `DestroyRunningObjectTable` in the OLE and structured storage library (`
 - **Signature:** `void CBNT_WINAPI DestroyRunningObjectTable()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeDestroyRunningObjectTable(); !res.has_value()) { /* handle load error */ }
 ```
@@ -4274,8 +4274,8 @@ Retrieves the class object from a DLL object handler or object application. OLE 
 | 1 | `riid` | `const GUID*` | `in` | `8/4B` | A reference to the identifier of the interface that the caller is to use to communicate with the class object. Usually, this is IID_IClassFactory (defined in the OLE headers as the interface identifier for IClassFactory ). |
 | 2 | `ppv` | `void**` | `out` | `8/4B` | The address of a pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppv contains the requested interface pointer. If an error occurs, the interface pointer is NULL . |
 
-- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CLASS_E_CLASSNOTAVAILABLE`
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CLASS_E_CLASSNOTAVAILABLE`
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeDllGetClassObject(nullptr, nullptr, &ppvOut);
@@ -4316,8 +4316,8 @@ Instructs an in-process server to create its registry entries for all classes su
 - **Callers (1 across corpus):** `ole32!CDdeServerCallMgr::GetProtocolVersion`
 - **Signature:** `std::int32_t CBNT_WINAPI DllRegisterServer()`
 
-- **Returns:** This function can return the standard return values E_OUTOFMEMORY and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `E_NOTIMPL`
+- **Returns:** This function can return the standard return values E_OUTOFMEMORY and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `E_NOTIMPL`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeDllRegisterServer();
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4342,7 +4342,7 @@ Carries out an OLE drag and drop operation. Note You must call OleInitialize bef
 | 3 | `pdwEffect` | `std::uint32_t*` | `out` | `8/4B` | Pointer to a value that indicates how the OLE drag-and-drop operation affected the source data. The pdwEffect parameter is set only if the operation is not canceled. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `E_UNSPEC`, `E_INVALIDARG`, `CO_E_NOTINITIALIZED`, `OLE_E_ADVISENOTSUPPORTED`, `E_FAIL`
+- **Possible Error / Status Codes:** `E_UNSPEC`, `E_INVALIDARG`, `CO_E_NOTINITIALIZED`, `OLE_E_ADVISENOTSUPPORTED`, `E_FAIL`
 ```cpp
 std::uint32_t pdwEffectVal{};
 const auto res = CbNt::Layers::Ole32::InvokeDoDragDrop(nullptr, nullptr, 0U, &pdwEffectVal);
@@ -4410,7 +4410,7 @@ Routine `FindExt` in the OLE and structured storage library (`ole32.dll`) search
 | 0 | `start` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying start. |
 
 - **Returns:** `wchar_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeFindExt(L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4455,7 +4455,7 @@ The FreePropVariantArray function calls PropVariantClear on each of the PROPVARI
 | 1 | `rgvars` | `void*` | `in` | `8/4B` | Pointer to an initialized array of PROPVARIANT structures for which any deallocatable elements are to be freed. On exit, all zeroes are written to the PROPVARIANT structure (thus tagging them as VT_EMPTY). |
 
 - **Returns:** This function returns HRESULT.
-- **Possible Error / Status Codes:** `STG_E_INVALIDPARAMETER`, `S_OK`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `STG_E_INVALIDPARAMETER`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeFreePropVariantArray(0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4470,7 +4470,7 @@ Routine `GetActiveObjectExt` in the OLE and structured storage library (`ole32.d
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~33 decompiled lines.
 - **Direct Callees:** `ole32!CreateActiveObjectMoniker`, `ole32!GetRunningObjectTable`
 - **Callers (1 across corpus):** `oleaut32!GetActiveObject`
-- **Signature:** `std::int32_t CBNT_WINAPI GetActiveObjectExt(const void* rclsid, std::uintptr_t contextValue, std::uintptr_t contextValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetActiveObjectExt(const void* rclsid, std::uintptr_t reservedAbiField, std::uintptr_t oleControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4479,7 +4479,7 @@ Routine `GetActiveObjectExt` in the OLE and structured storage library (`ole32.d
 | 2 | `oleControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetActiveObjectExt` directly into `GetObjectA` (slot 1) during OLE/COM processing. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`
+- **Possible Error / Status Codes:** `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeGetActiveObjectExt(nullptr, 0ULL, 0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4501,8 +4501,8 @@ Returns the CLSID associated with the specified file name. In `ole32.dll`, it ac
 | 0 | `szFilename` | `const wchar_t*` | `in` | `8/4B` | A pointer to the filename for which you are requesting the associated CLSID. |
 | 1 | `pclsid` | `GUID*` | `out` | `8/4B` | A pointer to the location where the associated CLSID is written on return. |
 
-- **Returns:** This function can return any of the file system errors, as well as the following values.
-- **Possible Error / Status Codes:** `S_OK`, `MK_E_CANTOPENFILE`, `MK_E_INVALIDEXTENSION`
+- **Returns:** This function can return any of the file system errors, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `MK_E_CANTOPENFILE`, `MK_E_INVALIDEXTENSION`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeGetClassFile(L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4537,11 +4537,11 @@ Routine `GetDocumentBitStg` in the OLE and structured storage library (`ole32.dl
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `coml2!GetDocumentBitStg`
-- **Signature:** `std::int32_t CBNT_WINAPI GetDocumentBitStg(std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetDocumentBitStg(std::uintptr_t oleTarget)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for OLE/COM routine `GetDocumentBitStg`. |
+| 0 | `oleTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` OLE/COM argument consumed by `GetDocumentBitStg` when dispatching through `GetDocumentBitStg`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -4566,7 +4566,7 @@ Obtains the error information pointer set by the previous call to SetErrorInfo i
 | 1 | `pperrinfo` | `void**` | `out` | `8/4B` | An error object. |
 
 - **Returns:** This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 void* pperrinfoOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeGetErrorInfo(0U, &pperrinfoOut);
@@ -4612,7 +4612,7 @@ The GetHGlobalFromStream function retrieves the global memory handle to a stream
 | 1 | `phglobal` | `HGLOBAL*` | `out` | `8/4B` | Pointer to the current memory handle used by the specified stream object. |
 
 - **Returns:** This function returns HRESULT.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeGetHGlobalFromStream(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4657,7 +4657,7 @@ Routine `GetObjectFromRotByPath` in the OLE and structured storage library (`ole
 | 1 | `ppunkObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ppunk object storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_FALSE`, `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`
+- **Possible Error / Status Codes:** `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeGetObjectFromRotByPath(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4680,7 +4680,7 @@ Returns a pointer to the IRunningObjectTable interface on the local running obje
 | 1 | `pprot` | `void*` | `out` | `8/4B` | The address of an IRunningObjectTable * pointer variable that receives the interface pointer to the local ROT. When the function is successful, the caller is responsible for calling Release on the interface pointer. If an error occurs, * pprot is undefined. |
 
 - **Returns:** This function can return the standard return values E_UNEXPECTED and S_OK.
-- **Possible Error / Status Codes:** `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`
+- **Possible Error / Status Codes:** `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeGetRunningObjectTable(0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4694,7 +4694,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HACCEL_UserFree`; Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!HACCEL_UserFree`
-- **Signature:** `void CBNT_WINAPI HACCEL_UserFree(std::uint32_t* rpcFlags, HACCEL* userObject)`
+- **Signature:** `void CBNT_WINAPI HACCEL_UserFree(std::uint32_t* oleFlags, HACCEL* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4716,7 +4716,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HACCEL_UserFree64`; Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!HACCEL_UserFree64`
-- **Signature:** `void CBNT_WINAPI HACCEL_UserFree64(std::uint32_t* rpcFlags, HACCEL* userObject)`
+- **Signature:** `void CBNT_WINAPI HACCEL_UserFree64(std::uint32_t* oleFlags, HACCEL* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4738,7 +4738,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HACCEL_UserMarshal`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HACCEL_UserMarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HACCEL_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HACCEL* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HACCEL_UserMarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HACCEL* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4762,7 +4762,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HACCEL_UserMarshal64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HACCEL_UserMarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HACCEL_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HACCEL* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HACCEL_UserMarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HACCEL* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4786,7 +4786,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HACCEL_UserSize`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HACCEL_UserSize`
-- **Signature:** `std::uint32_t CBNT_WINAPI HACCEL_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, HACCEL* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HACCEL_UserSize(std::uint32_t* oleFlags, std::uint32_t wireSize, HACCEL* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4810,7 +4810,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HACCEL_UserSize64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HACCEL_UserSize64`
-- **Signature:** `std::uint32_t CBNT_WINAPI HACCEL_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, HACCEL* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HACCEL_UserSize64(std::uint32_t* oleFlags, std::uint32_t wireSize, HACCEL* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4834,7 +4834,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HACCEL_UserUnmarshal`; Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!HACCEL_UserUnmarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HACCEL_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HACCEL* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HACCEL_UserUnmarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HACCEL* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4843,7 +4843,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `oleDataPtr` | `HACCEL*` | `in` | `8/4B` | `HACCEL*` OLE/COM argument consumed by `HACCEL_UserUnmarshal` when dispatching through `HACCEL_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeHACCEL_UserUnmarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -4858,7 +4858,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HACCEL_UserUnmarshal64`; Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!HACCEL_UserUnmarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HACCEL_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HACCEL* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HACCEL_UserUnmarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HACCEL* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4867,7 +4867,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `oleDataPtr` | `HACCEL*` | `in` | `8/4B` | `HACCEL*` OLE/COM argument consumed by `HACCEL_UserUnmarshal64` when dispatching through `HACCEL_UserUnmarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeHACCEL_UserUnmarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -4882,7 +4882,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HBITMAP_UserFree`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HBITMAP_UserFree`
-- **Signature:** `void CBNT_WINAPI HBITMAP_UserFree(std::uint32_t* rpcFlags, HBITMAP* userObject)`
+- **Signature:** `void CBNT_WINAPI HBITMAP_UserFree(std::uint32_t* oleFlags, HBITMAP* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4890,7 +4890,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `oleDataPtr` | `HBITMAP*` | `in` | `8/4B` | `HBITMAP*` OLE/COM argument consumed by `HBITMAP_UserFree` when dispatching through `HBITMAP_UserFree`. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeHBITMAP_UserFree(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -4904,7 +4904,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HBITMAP_UserFree64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HBITMAP_UserFree64`
-- **Signature:** `void CBNT_WINAPI HBITMAP_UserFree64(std::uint32_t* rpcFlags, HBITMAP* userObject)`
+- **Signature:** `void CBNT_WINAPI HBITMAP_UserFree64(std::uint32_t* oleFlags, HBITMAP* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4912,7 +4912,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `oleDataPtr` | `HBITMAP*` | `in` | `8/4B` | `HBITMAP*` OLE/COM argument consumed by `HBITMAP_UserFree64` when dispatching through `HBITMAP_UserFree64`. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeHBITMAP_UserFree64(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -4927,7 +4927,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HBITMAP_UserMarshal`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HBITMAP_UserMarshal`
 - **Syscall Reach:** `NtGdiExtGetObjectW`, `NtGdiEnsureDpiDepDefaultGuiFontForPlateau`, `NtGdiGetBitmapBits`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HBITMAP_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HBITMAP* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBITMAP_UserMarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HBITMAP* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4952,7 +4952,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HBITMAP_UserMarshal64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HBITMAP_UserMarshal64`
 - **Syscall Reach:** `NtGdiExtGetObjectW`, `NtGdiEnsureDpiDepDefaultGuiFontForPlateau`, `NtGdiGetBitmapBits`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HBITMAP_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HBITMAP* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBITMAP_UserMarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HBITMAP* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4977,7 +4977,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HBITMAP_UserSize`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HBITMAP_UserSize`
 - **Syscall Reach:** `NtGdiExtGetObjectW`, `NtGdiEnsureDpiDepDefaultGuiFontForPlateau`
-- **Signature:** `std::uint32_t CBNT_WINAPI HBITMAP_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, HBITMAP* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HBITMAP_UserSize(std::uint32_t* oleFlags, std::uint32_t wireSize, HBITMAP* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5002,7 +5002,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HBITMAP_UserSize64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HBITMAP_UserSize64`
 - **Syscall Reach:** `NtGdiExtGetObjectW`, `NtGdiEnsureDpiDepDefaultGuiFontForPlateau`
-- **Signature:** `std::uint32_t CBNT_WINAPI HBITMAP_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, HBITMAP* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HBITMAP_UserSize64(std::uint32_t* oleFlags, std::uint32_t wireSize, HBITMAP* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5026,7 +5026,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HBITMAP_UserUnmarshal`; Executes 2 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `combase!HBITMAP_UserUnmarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HBITMAP_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HBITMAP* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBITMAP_UserUnmarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HBITMAP* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5050,7 +5050,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HBITMAP_UserUnmarshal64`; Executes 2 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `combase!HBITMAP_UserUnmarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HBITMAP_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HBITMAP* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBITMAP_UserUnmarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HBITMAP* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5074,7 +5074,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HBRUSH_UserFree`; Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!HBRUSH_UserFree`
-- **Signature:** `void CBNT_WINAPI HBRUSH_UserFree(std::uint32_t* rpcFlags, void** hBRUSH)`
+- **Signature:** `void CBNT_WINAPI HBRUSH_UserFree(std::uint32_t* oleFlags, void** hBRUSH)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5097,7 +5097,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HBRUSH_UserFree64`; Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!HBRUSH_UserFree64`
-- **Signature:** `void CBNT_WINAPI HBRUSH_UserFree64(std::uint32_t* rpcFlags, void** hBRUSH)`
+- **Signature:** `void CBNT_WINAPI HBRUSH_UserFree64(std::uint32_t* oleFlags, void** hBRUSH)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5120,7 +5120,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HBRUSH_UserMarshal`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HBRUSH_UserMarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HBRUSH_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HWND* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBRUSH_UserMarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HWND* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5144,7 +5144,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HBRUSH_UserMarshal64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HBRUSH_UserMarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HBRUSH_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void** hBRUSH)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBRUSH_UserMarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void** hBRUSH)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5169,7 +5169,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HBRUSH_UserSize`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HBRUSH_UserSize`
-- **Signature:** `std::uint32_t CBNT_WINAPI HBRUSH_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, void* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HBRUSH_UserSize(std::uint32_t* oleFlags, std::uint32_t wireSize, void* oleBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5193,7 +5193,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HBRUSH_UserSize64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HBRUSH_UserSize64`
-- **Signature:** `std::uint32_t CBNT_WINAPI HBRUSH_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, void** hBRUSH)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HBRUSH_UserSize64(std::uint32_t* oleFlags, std::uint32_t wireSize, void** hBRUSH)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5218,7 +5218,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HBRUSH_UserUnmarshal`; Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!HBRUSH_UserUnmarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HBRUSH_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HWND* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBRUSH_UserUnmarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HWND* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5227,7 +5227,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `oleDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` OLE/COM argument consumed by `HBRUSH_UserUnmarshal` when dispatching through `HBRUSH_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeHBRUSH_UserUnmarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -5242,7 +5242,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HBRUSH_UserUnmarshal64`; Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!HBRUSH_UserUnmarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HBRUSH_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void** hBRUSH)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBRUSH_UserUnmarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void** hBRUSH)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5251,7 +5251,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `hBRUSH` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned brush. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 void* hBRUSHOut = nullptr;
@@ -5267,7 +5267,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HDC_UserFree`; Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `combase!HDC_UserFree`
-- **Signature:** `void CBNT_WINAPI HDC_UserFree(std::uint32_t* rpcFlags, HDC* userObject)`
+- **Signature:** `void CBNT_WINAPI HDC_UserFree(std::uint32_t* oleFlags, HDC* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5275,7 +5275,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `oleDataPtr` | `HDC*` | `in` | `8/4B` | `HDC*` OLE/COM argument consumed by `HDC_UserFree` when dispatching through `HDC_UserFree`. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeHDC_UserFree(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -5289,7 +5289,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HDC_UserFree64`; Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!HDC_UserFree64`
-- **Signature:** `void CBNT_WINAPI HDC_UserFree64(std::uint32_t* rpcFlags, HDC* userObject)`
+- **Signature:** `void CBNT_WINAPI HDC_UserFree64(std::uint32_t* oleFlags, HDC* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5311,7 +5311,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HDC_UserMarshal`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HDC_UserMarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HDC_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HDC* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HDC_UserMarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HDC* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5335,7 +5335,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HDC_UserMarshal64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HDC_UserMarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HDC_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HDC* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HDC_UserMarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HDC* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5359,7 +5359,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HDC_UserSize`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HDC_UserSize`
-- **Signature:** `std::uint32_t CBNT_WINAPI HDC_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, HDC* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HDC_UserSize(std::uint32_t* oleFlags, std::uint32_t wireSize, HDC* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5383,7 +5383,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HDC_UserSize64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HDC_UserSize64`
-- **Signature:** `std::uint32_t CBNT_WINAPI HDC_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, HDC* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HDC_UserSize64(std::uint32_t* oleFlags, std::uint32_t wireSize, HDC* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5407,7 +5407,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HDC_UserUnmarshal`; Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!HDC_UserUnmarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HDC_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HDC* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HDC_UserUnmarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HDC* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5416,7 +5416,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `oleDataPtr` | `HDC*` | `in` | `8/4B` | `HDC*` OLE/COM argument consumed by `HDC_UserUnmarshal` when dispatching through `HDC_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeHDC_UserUnmarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -5431,7 +5431,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HDC_UserUnmarshal64`; Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!HDC_UserUnmarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HDC_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HDC* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HDC_UserUnmarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HDC* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5440,7 +5440,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `oleDataPtr` | `HDC*` | `in` | `8/4B` | `HDC*` OLE/COM argument consumed by `HDC_UserUnmarshal64` when dispatching through `HDC_UserUnmarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeHDC_UserUnmarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -5455,7 +5455,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_188`
-- **Signature:** `void CBNT_WINAPI HENHMETAFILE_UserFree(std::uint32_t* rpcFlags, void** hENHMETAFILE)`
+- **Signature:** `void CBNT_WINAPI HENHMETAFILE_UserFree(std::uint32_t* oleFlags, void** hENHMETAFILE)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5478,7 +5478,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_208`, `combase!HENHMETAFILE_UserFree64`
-- **Signature:** `void CBNT_WINAPI HENHMETAFILE_UserFree64(std::uint32_t* rpcFlags, void** hENHMETAFILE)`
+- **Signature:** `void CBNT_WINAPI HENHMETAFILE_UserFree64(std::uint32_t* oleFlags, void** hENHMETAFILE)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5501,7 +5501,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_186`, `combase!HENHMETAFILE_UserMarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HENHMETAFILE_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void** hENHMETAFILE)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HENHMETAFILE_UserMarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void** hENHMETAFILE)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5526,7 +5526,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_206`, `combase!HENHMETAFILE_UserMarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HENHMETAFILE_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void** hENHMETAFILE)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HENHMETAFILE_UserMarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void** hENHMETAFILE)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5551,7 +5551,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_185`, `combase!HENHMETAFILE_UserSize`
-- **Signature:** `std::uint32_t CBNT_WINAPI HENHMETAFILE_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, void** hENHMETAFILE)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HENHMETAFILE_UserSize(std::uint32_t* oleFlags, std::uint32_t wireSize, void** hENHMETAFILE)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5576,7 +5576,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_205`, `combase!HENHMETAFILE_UserSize64`
-- **Signature:** `std::uint32_t CBNT_WINAPI HENHMETAFILE_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, void** hENHMETAFILE)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HENHMETAFILE_UserSize64(std::uint32_t* oleFlags, std::uint32_t wireSize, void** hENHMETAFILE)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5601,7 +5601,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_187`, `combase!HENHMETAFILE_UserUnmarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HENHMETAFILE_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void** hENHMETAFILE)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HENHMETAFILE_UserUnmarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void** hENHMETAFILE)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5626,7 +5626,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_207`, `combase!HENHMETAFILE_UserUnmarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HENHMETAFILE_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void** hENHMETAFILE)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HENHMETAFILE_UserUnmarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void** hENHMETAFILE)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5652,7 +5652,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HGLOBAL_UserFree`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HGLOBAL_UserFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `void CBNT_WINAPI HGLOBAL_UserFree(std::uint32_t* rpcFlags, HGLOBAL* userObject)`
+- **Signature:** `void CBNT_WINAPI HGLOBAL_UserFree(std::uint32_t* oleFlags, HGLOBAL* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5660,7 +5660,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `oleDataPtr` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` OLE/COM argument consumed by `HGLOBAL_UserFree` when dispatching through `HGLOBAL_UserFree`. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeHGLOBAL_UserFree(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -5675,7 +5675,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HGLOBAL_UserFree64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HGLOBAL_UserFree64`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `void CBNT_WINAPI HGLOBAL_UserFree64(std::uint32_t* rpcFlags, HGLOBAL* userObject)`
+- **Signature:** `void CBNT_WINAPI HGLOBAL_UserFree64(std::uint32_t* oleFlags, HGLOBAL* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5683,7 +5683,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `oleDataPtr` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` OLE/COM argument consumed by `HGLOBAL_UserFree64` when dispatching through `HGLOBAL_UserFree64`. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeHGLOBAL_UserFree64(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -5698,7 +5698,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HGLOBAL_UserMarshal`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HGLOBAL_UserMarshal`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HGLOBAL_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HGLOBAL* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HGLOBAL_UserMarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HGLOBAL* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5707,7 +5707,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 | 2 | `oleDataPtr` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` OLE/COM argument consumed by `HGLOBAL_UserMarshal` when dispatching through `HGLOBAL_UserMarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `ERROR_NOT_LOCKED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeHGLOBAL_UserMarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -5723,7 +5723,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HGLOBAL_UserMarshal64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HGLOBAL_UserMarshal64`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HGLOBAL_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HGLOBAL* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HGLOBAL_UserMarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HGLOBAL* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5732,7 +5732,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 | 2 | `oleDataPtr` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` OLE/COM argument consumed by `HGLOBAL_UserMarshal64` when dispatching through `HGLOBAL_UserMarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `ERROR_NOT_LOCKED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeHGLOBAL_UserMarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -5748,7 +5748,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HGLOBAL_UserSize`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HGLOBAL_UserSize`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `std::uint32_t CBNT_WINAPI HGLOBAL_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, HGLOBAL* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HGLOBAL_UserSize(std::uint32_t* oleFlags, std::uint32_t wireSize, HGLOBAL* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5757,7 +5757,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 | 2 | `oleDataPtr` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` OLE/COM argument consumed by `HGLOBAL_UserSize` when dispatching through `HGLOBAL_UserSize`. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeHGLOBAL_UserSize(&rpcFlagsVal, 0U, nullptr);
@@ -5773,7 +5773,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HGLOBAL_UserSize64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HGLOBAL_UserSize64`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `std::uint32_t CBNT_WINAPI HGLOBAL_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, HGLOBAL* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HGLOBAL_UserSize64(std::uint32_t* oleFlags, std::uint32_t wireSize, HGLOBAL* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5782,7 +5782,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 | 2 | `oleDataPtr` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` OLE/COM argument consumed by `HGLOBAL_UserSize64` when dispatching through `HGLOBAL_UserSize64`. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeHGLOBAL_UserSize64(&rpcFlagsVal, 0U, nullptr);
@@ -5797,7 +5797,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HGLOBAL_UserUnmarshal`; Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `combase!HGLOBAL_UserUnmarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HGLOBAL_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HGLOBAL* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HGLOBAL_UserUnmarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HGLOBAL* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5821,7 +5821,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HGLOBAL_UserUnmarshal64`; Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `combase!HGLOBAL_UserUnmarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HGLOBAL_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HGLOBAL* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HGLOBAL_UserUnmarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HGLOBAL* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5845,7 +5845,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HICON_UserFree`; Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!HICON_UserFree`
-- **Signature:** `void CBNT_WINAPI HICON_UserFree(std::uint32_t* rpcFlags, HICON* userObject)`
+- **Signature:** `void CBNT_WINAPI HICON_UserFree(std::uint32_t* oleFlags, HICON* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5867,7 +5867,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HICON_UserFree64`; Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!HICON_UserFree64`
-- **Signature:** `void CBNT_WINAPI HICON_UserFree64(std::uint32_t* rpcFlags, HICON* userObject)`
+- **Signature:** `void CBNT_WINAPI HICON_UserFree64(std::uint32_t* oleFlags, HICON* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5889,7 +5889,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HICON_UserMarshal`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HICON_UserMarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HICON_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HICON* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HICON_UserMarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HICON* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5913,7 +5913,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HICON_UserMarshal64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HICON_UserMarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HICON_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HICON* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HICON_UserMarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HICON* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5937,7 +5937,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HICON_UserSize`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HICON_UserSize`
-- **Signature:** `std::uint32_t CBNT_WINAPI HICON_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, HICON* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HICON_UserSize(std::uint32_t* oleFlags, std::uint32_t wireSize, HICON* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5961,7 +5961,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HICON_UserSize64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HICON_UserSize64`
-- **Signature:** `std::uint32_t CBNT_WINAPI HICON_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, HICON* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HICON_UserSize64(std::uint32_t* oleFlags, std::uint32_t wireSize, HICON* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5985,7 +5985,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HICON_UserUnmarshal`; Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!HICON_UserUnmarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HICON_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HICON* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HICON_UserUnmarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HICON* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5994,7 +5994,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `oleDataPtr` | `HICON*` | `in` | `8/4B` | `HICON*` OLE/COM argument consumed by `HICON_UserUnmarshal` when dispatching through `HICON_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeHICON_UserUnmarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -6009,7 +6009,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HICON_UserUnmarshal64`; Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!HICON_UserUnmarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HICON_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HICON* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HICON_UserUnmarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HICON* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6018,7 +6018,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `oleDataPtr` | `HICON*` | `in` | `8/4B` | `HICON*` OLE/COM argument consumed by `HICON_UserUnmarshal64` when dispatching through `HICON_UserUnmarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeHICON_UserUnmarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -6033,7 +6033,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HMENU_UserFree`; Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!HMENU_UserFree`
-- **Signature:** `void CBNT_WINAPI HMENU_UserFree(std::uint32_t* rpcFlags, HMENU* userObject)`
+- **Signature:** `void CBNT_WINAPI HMENU_UserFree(std::uint32_t* oleFlags, HMENU* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6055,7 +6055,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HMENU_UserFree64`; Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!HMENU_UserFree64`
-- **Signature:** `void CBNT_WINAPI HMENU_UserFree64(std::uint32_t* rpcFlags, HMENU* userObject)`
+- **Signature:** `void CBNT_WINAPI HMENU_UserFree64(std::uint32_t* oleFlags, HMENU* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6077,7 +6077,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HMENU_UserMarshal`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HMENU_UserMarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMENU_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HMENU* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMENU_UserMarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HMENU* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6101,7 +6101,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HMENU_UserMarshal64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HMENU_UserMarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMENU_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HMENU* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMENU_UserMarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HMENU* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6125,7 +6125,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HMENU_UserSize`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HMENU_UserSize`
-- **Signature:** `std::uint32_t CBNT_WINAPI HMENU_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, HMENU* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HMENU_UserSize(std::uint32_t* oleFlags, std::uint32_t wireSize, HMENU* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6149,7 +6149,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HMENU_UserSize64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HMENU_UserSize64`
-- **Signature:** `std::uint32_t CBNT_WINAPI HMENU_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, HMENU* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HMENU_UserSize64(std::uint32_t* oleFlags, std::uint32_t wireSize, HMENU* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6173,7 +6173,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HMENU_UserUnmarshal`; Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!HMENU_UserUnmarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMENU_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HMENU* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMENU_UserUnmarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HMENU* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6182,7 +6182,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `oleDataPtr` | `HMENU*` | `in` | `8/4B` | `HMENU*` OLE/COM argument consumed by `HMENU_UserUnmarshal` when dispatching through `HMENU_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeHMENU_UserUnmarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -6197,7 +6197,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HMENU_UserUnmarshal64`; Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!HMENU_UserUnmarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMENU_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HMENU* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMENU_UserUnmarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HMENU* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6206,7 +6206,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `oleDataPtr` | `HMENU*` | `in` | `8/4B` | `HMENU*` OLE/COM argument consumed by `HMENU_UserUnmarshal64` when dispatching through `HMENU_UserUnmarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeHMENU_UserUnmarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -6221,7 +6221,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_192`, `combase!HMETAFILEPICT_UserFree`
-- **Signature:** `void CBNT_WINAPI HMETAFILEPICT_UserFree(std::uint32_t* rpcFlags, void** userObject)`
+- **Signature:** `void CBNT_WINAPI HMETAFILEPICT_UserFree(std::uint32_t* oleFlags, void** userObject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6244,7 +6244,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_212`
-- **Signature:** `void CBNT_WINAPI HMETAFILEPICT_UserFree64(std::uint32_t* rpcFlags, void** userObject)`
+- **Signature:** `void CBNT_WINAPI HMETAFILEPICT_UserFree64(std::uint32_t* oleFlags, void** userObject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6267,7 +6267,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_190`, `combase!HMETAFILEPICT_UserMarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILEPICT_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void** userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILEPICT_UserMarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void** userObject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6292,7 +6292,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_210`, `combase!HMETAFILEPICT_UserMarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILEPICT_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void** userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILEPICT_UserMarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void** userObject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6317,7 +6317,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_189`, `combase!HMETAFILEPICT_UserSize`
-- **Signature:** `std::uint32_t CBNT_WINAPI HMETAFILEPICT_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, void** userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HMETAFILEPICT_UserSize(std::uint32_t* oleFlags, std::uint32_t wireSize, void** userObject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6342,7 +6342,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_209`, `combase!HMETAFILEPICT_UserSize64`
-- **Signature:** `std::uint32_t CBNT_WINAPI HMETAFILEPICT_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, void** userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HMETAFILEPICT_UserSize64(std::uint32_t* oleFlags, std::uint32_t wireSize, void** userObject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6367,7 +6367,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_191`, `combase!HMETAFILEPICT_UserUnmarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILEPICT_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void** userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILEPICT_UserUnmarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void** userObject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6392,7 +6392,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_211`, `combase!HMETAFILEPICT_UserUnmarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILEPICT_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void** userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILEPICT_UserUnmarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void** userObject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6417,7 +6417,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_196`, `combase!HMETAFILE_UserFree`
-- **Signature:** `void CBNT_WINAPI HMETAFILE_UserFree(std::uint32_t* rpcFlags, void** hMETAFILE)`
+- **Signature:** `void CBNT_WINAPI HMETAFILE_UserFree(std::uint32_t* oleFlags, void** hMETAFILE)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6440,7 +6440,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_216`
-- **Signature:** `void CBNT_WINAPI HMETAFILE_UserFree64(std::uint32_t* rpcFlags, void** hMETAFILE)`
+- **Signature:** `void CBNT_WINAPI HMETAFILE_UserFree64(std::uint32_t* oleFlags, void** hMETAFILE)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6463,7 +6463,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_194`, `combase!HMETAFILE_UserMarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILE_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void** hMETAFILE)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILE_UserMarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void** hMETAFILE)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6488,7 +6488,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_214`, `combase!HMETAFILE_UserMarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILE_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void** hMETAFILE)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILE_UserMarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void** hMETAFILE)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6513,7 +6513,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_193`, `combase!HMETAFILE_UserSize`
-- **Signature:** `std::uint32_t CBNT_WINAPI HMETAFILE_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, void** hMETAFILE)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HMETAFILE_UserSize(std::uint32_t* oleFlags, std::uint32_t wireSize, void** hMETAFILE)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6538,7 +6538,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_213`, `combase!HMETAFILE_UserSize64`
-- **Signature:** `std::uint32_t CBNT_WINAPI HMETAFILE_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, void** hMETAFILE)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HMETAFILE_UserSize64(std::uint32_t* oleFlags, std::uint32_t wireSize, void** hMETAFILE)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6563,7 +6563,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_195`, `combase!HMETAFILE_UserUnmarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILE_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void** hMETAFILE)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILE_UserUnmarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void** hMETAFILE)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6588,7 +6588,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_215`, `combase!HMETAFILE_UserUnmarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILE_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void** hMETAFILE)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILE_UserUnmarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void** hMETAFILE)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6613,7 +6613,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HMONITOR_UserFree`; Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!HMONITOR_UserFree`
-- **Signature:** `void CBNT_WINAPI HMONITOR_UserFree(std::uint32_t* rpcFlags, HMONITOR* userObject)`
+- **Signature:** `void CBNT_WINAPI HMONITOR_UserFree(std::uint32_t* oleFlags, HMONITOR* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6635,7 +6635,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HMONITOR_UserFree64`; Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!HMONITOR_UserFree64`
-- **Signature:** `void CBNT_WINAPI HMONITOR_UserFree64(std::uint32_t* rpcFlags, HMONITOR* userObject)`
+- **Signature:** `void CBNT_WINAPI HMONITOR_UserFree64(std::uint32_t* oleFlags, HMONITOR* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6657,7 +6657,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HMONITOR_UserMarshal`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HMONITOR_UserMarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMONITOR_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HMONITOR* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMONITOR_UserMarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HMONITOR* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6681,7 +6681,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HMONITOR_UserMarshal64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HMONITOR_UserMarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMONITOR_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HMONITOR* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMONITOR_UserMarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HMONITOR* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6705,7 +6705,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HMONITOR_UserSize`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HMONITOR_UserSize`
-- **Signature:** `std::uint32_t CBNT_WINAPI HMONITOR_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, HMONITOR* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HMONITOR_UserSize(std::uint32_t* oleFlags, std::uint32_t wireSize, HMONITOR* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6729,7 +6729,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HMONITOR_UserSize64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HMONITOR_UserSize64`
-- **Signature:** `std::uint32_t CBNT_WINAPI HMONITOR_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, HMONITOR* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HMONITOR_UserSize64(std::uint32_t* oleFlags, std::uint32_t wireSize, HMONITOR* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6753,7 +6753,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HMONITOR_UserUnmarshal`; Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!HMONITOR_UserUnmarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMONITOR_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HMONITOR* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMONITOR_UserUnmarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HMONITOR* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6762,7 +6762,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `oleDataPtr` | `HMONITOR*` | `in` | `8/4B` | `HMONITOR*` OLE/COM argument consumed by `HMONITOR_UserUnmarshal` when dispatching through `HMONITOR_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeHMONITOR_UserUnmarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -6777,7 +6777,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HMONITOR_UserUnmarshal64`; Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!HMONITOR_UserUnmarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMONITOR_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HMONITOR* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMONITOR_UserUnmarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HMONITOR* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6786,7 +6786,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `oleDataPtr` | `HMONITOR*` | `in` | `8/4B` | `HMONITOR*` OLE/COM argument consumed by `HMONITOR_UserUnmarshal64` when dispatching through `HMONITOR_UserUnmarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeHMONITOR_UserUnmarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -6801,7 +6801,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HPALETTE_UserFree`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HPALETTE_UserFree`
-- **Signature:** `void CBNT_WINAPI HPALETTE_UserFree(std::uint32_t* rpcFlags, HPALETTE* userObject)`
+- **Signature:** `void CBNT_WINAPI HPALETTE_UserFree(std::uint32_t* oleFlags, HPALETTE* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6809,7 +6809,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `oleDataPtr` | `HPALETTE*` | `in` | `8/4B` | `HPALETTE*` OLE/COM argument consumed by `HPALETTE_UserFree` when dispatching through `HPALETTE_UserFree`. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeHPALETTE_UserFree(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -6823,7 +6823,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HPALETTE_UserFree64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HPALETTE_UserFree64`
-- **Signature:** `void CBNT_WINAPI HPALETTE_UserFree64(std::uint32_t* rpcFlags, HPALETTE* userObject)`
+- **Signature:** `void CBNT_WINAPI HPALETTE_UserFree64(std::uint32_t* oleFlags, HPALETTE* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6831,7 +6831,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `oleDataPtr` | `HPALETTE*` | `in` | `8/4B` | `HPALETTE*` OLE/COM argument consumed by `HPALETTE_UserFree64` when dispatching through `HPALETTE_UserFree64`. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeHPALETTE_UserFree64(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -6846,7 +6846,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!HPALETTE_UserFree64`
 - **Callers (1 across corpus):** `oleaut32!HPALETTE_UserFree`
-- **Signature:** `void CBNT_WINAPI HPALETTE_UserFreeExt(std::uint32_t* rpcFlags, void* userObject)`
+- **Signature:** `void CBNT_WINAPI HPALETTE_UserFreeExt(std::uint32_t* oleFlags, void* oleBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6854,7 +6854,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 | 1 | `oleBuffer` | `void*` | `in` | `8/4B` | `void*` OLE/COM argument consumed by `HPALETTE_UserFreeExt` when dispatching through `HPALETTE_UserFree64`. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeHPALETTE_UserFreeExt(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -6869,7 +6869,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HPALETTE_UserMarshal`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HPALETTE_UserMarshal`
 - **Syscall Reach:** `NtGdiDoPalette`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HPALETTE* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserMarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HPALETTE* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6894,7 +6894,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HPALETTE_UserMarshal64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HPALETTE_UserMarshal64`
 - **Syscall Reach:** `NtGdiDoPalette`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HPALETTE* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserMarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HPALETTE* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6920,7 +6920,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 - **Direct Callees:** `combase!HPALETTE_UserMarshal`
 - **Syscall Reach:** `NtGdiDoPalette`
 - **Callers (1 across corpus):** `oleaut32!HPALETTE_UserMarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserMarshalExt(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserMarshalExt(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void* oleBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6945,7 +6945,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HPALETTE_UserSize`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HPALETTE_UserSize`
 - **Syscall Reach:** `NtGdiDoPalette`
-- **Signature:** `std::uint32_t CBNT_WINAPI HPALETTE_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, HPALETTE* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HPALETTE_UserSize(std::uint32_t* oleFlags, std::uint32_t wireSize, HPALETTE* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6970,7 +6970,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HPALETTE_UserSize64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HPALETTE_UserSize64`
 - **Syscall Reach:** `NtGdiDoPalette`
-- **Signature:** `std::uint32_t CBNT_WINAPI HPALETTE_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, HPALETTE* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HPALETTE_UserSize64(std::uint32_t* oleFlags, std::uint32_t wireSize, HPALETTE* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6996,7 +6996,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 - **Direct Callees:** `combase!HPALETTE_UserSize`
 - **Syscall Reach:** `NtGdiDoPalette`
 - **Callers (1 across corpus):** `oleaut32!HPALETTE_UserSize`
-- **Signature:** `std::uint32_t CBNT_WINAPI HPALETTE_UserSizeExt(std::uint32_t* rpcFlags, std::uint32_t wireSize, void* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HPALETTE_UserSizeExt(std::uint32_t* oleFlags, std::uint32_t wireSize, void* oleBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7020,7 +7020,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HPALETTE_UserUnmarshal`; Executes 1 conditional branch(es) and 0 loop(s) across ~21 decompiled lines.
 - **Direct Callees:** `combase!HPALETTE_UserUnmarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HPALETTE* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserUnmarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HPALETTE* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7044,7 +7044,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HPALETTE_UserUnmarshal64`; Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `combase!HPALETTE_UserUnmarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HPALETTE* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserUnmarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HPALETTE* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7069,7 +7069,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!HPALETTE_UserUnmarshal`
 - **Callers (1 across corpus):** `oleaut32!HPALETTE_UserUnmarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserUnmarshalExt(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserUnmarshalExt(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void* oleBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7093,7 +7093,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HRGN_UserFree`; Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `combase!HRGN_UserFree`
-- **Signature:** `void CBNT_WINAPI HRGN_UserFree(std::uint32_t* rpcFlags, HRGN* userObject)`
+- **Signature:** `void CBNT_WINAPI HRGN_UserFree(std::uint32_t* oleFlags, HRGN* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7101,7 +7101,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `oleDataPtr` | `HRGN*` | `in` | `8/4B` | `HRGN*` OLE/COM argument consumed by `HRGN_UserFree` when dispatching through `HRGN_UserFree`. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeHRGN_UserFree(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -7115,7 +7115,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HRGN_UserMarshal`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HRGN_UserMarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HRGN_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HRGN* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HRGN_UserMarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HRGN* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7139,7 +7139,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HRGN_UserSize`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HRGN_UserSize`
-- **Signature:** `std::uint32_t CBNT_WINAPI HRGN_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, HRGN* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HRGN_UserSize(std::uint32_t* oleFlags, std::uint32_t wireSize, HRGN* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7163,7 +7163,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HRGN_UserUnmarshal`; Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!HRGN_UserUnmarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HRGN_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HRGN* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HRGN_UserUnmarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HRGN* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7172,7 +7172,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `oleDataPtr` | `HRGN*` | `in` | `8/4B` | `HRGN*` OLE/COM argument consumed by `HRGN_UserUnmarshal` when dispatching through `HRGN_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeHRGN_UserUnmarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -7187,7 +7187,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HWND_UserFree`; Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!HWND_UserFree`
-- **Signature:** `void CBNT_WINAPI HWND_UserFree(std::uint32_t* rpcFlags, HWND* userObject)`
+- **Signature:** `void CBNT_WINAPI HWND_UserFree(std::uint32_t* oleFlags, HWND* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7209,7 +7209,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HWND_UserFree64`; Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!HWND_UserFree64`
-- **Signature:** `void CBNT_WINAPI HWND_UserFree64(std::uint32_t* rpcFlags, HWND* userObject)`
+- **Signature:** `void CBNT_WINAPI HWND_UserFree64(std::uint32_t* oleFlags, HWND* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7231,7 +7231,7 @@ Routine `HWND_UserFree64Ext` in the OLE and structured storage library (`ole32.d
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!AsyncComClientCall::OnCancelRequestRequiringAcknowledgme`
-- **Signature:** `void CBNT_WINAPI HWND_UserFree64Ext(std::uint32_t* rpcFlags, void** hWND)`
+- **Signature:** `void CBNT_WINAPI HWND_UserFree64Ext(std::uint32_t* oleFlags, void** hWND)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7255,7 +7255,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!AsyncComClientCall::OnCancelRequestRequiringAcknowledgme`
 - **Callers (1 across corpus):** `oleaut32!HWND_UserFree_0`
-- **Signature:** `void CBNT_WINAPI HWND_UserFreeExt(std::uint32_t* rpcFlags, HWND* userObject)`
+- **Signature:** `void CBNT_WINAPI HWND_UserFreeExt(std::uint32_t* oleFlags, HWND* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7277,7 +7277,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HWND_UserMarshal`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HWND_UserMarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HWND* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserMarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HWND* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7301,7 +7301,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HWND_UserMarshal64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HWND_UserMarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HWND* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserMarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HWND* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7325,7 +7325,7 @@ Routine `HWND_UserMarshal64Ext` in the OLE and structured storage library (`ole3
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!HWND_UserMarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserMarshal64Ext(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void** hWND)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserMarshal64Ext(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void** hWND)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7351,7 +7351,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!HWND_UserMarshal`
 - **Callers (1 across corpus):** `oleaut32!HWND_UserMarshal_0`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserMarshalExt(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HWND* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserMarshalExt(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HWND* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7375,7 +7375,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HWND_UserSize`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HWND_UserSize`
-- **Signature:** `std::uint32_t CBNT_WINAPI HWND_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, HWND* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HWND_UserSize(std::uint32_t* oleFlags, std::uint32_t wireSize, HWND* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7399,7 +7399,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HWND_UserSize64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HWND_UserSize64`
-- **Signature:** `std::uint32_t CBNT_WINAPI HWND_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, HWND* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HWND_UserSize64(std::uint32_t* oleFlags, std::uint32_t wireSize, HWND* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7423,7 +7423,7 @@ Routine `HWND_UserSize64Ext` in the OLE and structured storage library (`ole32.d
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!HICON_UserSize64`
-- **Signature:** `std::uint32_t CBNT_WINAPI HWND_UserSize64Ext(std::uint32_t* rpcFlags, std::uint32_t wireSize, void** hWND)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HWND_UserSize64Ext(std::uint32_t* oleFlags, std::uint32_t wireSize, void** hWND)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7449,7 +7449,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!HICON_UserSize64`
 - **Callers (1 across corpus):** `oleaut32!HWND_UserSize_0`
-- **Signature:** `std::uint32_t CBNT_WINAPI HWND_UserSizeExt(std::uint32_t* rpcFlags, std::uint32_t wireSize, HWND* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HWND_UserSizeExt(std::uint32_t* oleFlags, std::uint32_t wireSize, HWND* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7473,7 +7473,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HWND_UserUnmarshal`; Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!HWND_UserUnmarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HWND* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserUnmarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HWND* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7482,7 +7482,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `oleDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` OLE/COM argument consumed by `HWND_UserUnmarshal` when dispatching through `HWND_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeHWND_UserUnmarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -7497,7 +7497,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HWND_UserUnmarshal64`; Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!HWND_UserUnmarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HWND* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserUnmarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HWND* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7506,7 +7506,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `oleDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` OLE/COM argument consumed by `HWND_UserUnmarshal64` when dispatching through `HWND_UserUnmarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeHWND_UserUnmarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -7521,7 +7521,7 @@ Routine `HWND_UserUnmarshal64Ext` in the OLE and structured storage library (`ol
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!HWND_UserUnmarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserUnmarshal64Ext(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void** hWND)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserUnmarshal64Ext(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void** hWND)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7530,7 +7530,7 @@ Routine `HWND_UserUnmarshal64Ext` in the OLE and structured storage library (`ol
 | 2 | `hWND` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned wnd. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 void* hWNDOut = nullptr;
@@ -7547,7 +7547,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!HWND_UserUnmarshal64`
 - **Callers (1 across corpus):** `oleaut32!HWND_UserUnmarshal_0`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserUnmarshalExt(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HWND* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserUnmarshalExt(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, HWND* oleDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7556,7 +7556,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 | 2 | `oleDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` OLE/COM argument consumed by `HWND_UserUnmarshalExt` when dispatching through `HWND_UserUnmarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeHWND_UserUnmarshalExt(&rpcFlagsVal, nullptr, nullptr);
@@ -7603,7 +7603,7 @@ Converts a string generated by the StringFromIID function back into the original
 | 1 | `iid` | `GUID*` | `out` | `8/4B` | A pointer to the requested IID on return. |
 
 - **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and S_OK.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `CO_E_IIDSTRING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `CO_E_IIDSTRING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeIIDFromString(L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -7629,7 +7629,7 @@ Determines whether the specified keystroke maps to an accelerator in the specifi
 | 3 | `cmd` | `std::uint16_t*` | `out` | `8/4B` | A pointer to a variable to receive the corresponding command identifier if there is an accelerator for the keystroke. This parameter may be NULL . |
 
 - **Returns:** If the message is for the object application, the return value is TRUE . If the message is not for the object and should be forwarded to the container, the return value is FALSE .
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeIsAccelerator(nullptr, 0, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -7668,14 +7668,14 @@ Routine `IsRoInitializeASTAAllowedInDesktop` in the OLE and structured storage l
 - **Direct Callees:** `user32!GetShellWindow`, `user32!GetWindowThreadProcessId`, `kernel32!GetCurrentProcessId`
 - **Syscall Reach:** `NtUserGetThreadState`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
 - **Callers (1 across corpus):** `combase!RoInitializeASTA`
-- **Signature:** `std::int32_t CBNT_WINAPI IsRoInitializeASTAAllowedInDesktop(std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI IsRoInitializeASTAAllowedInDesktop(std::uint32_t* oleValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `oleValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `IsRoInitializeASTAAllowedInDesktop` with OLE/COM output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::Ole32::InvokeIsRoInitializeASTAAllowedInDesktop(&outValueVal);
@@ -7711,11 +7711,11 @@ Routine `IsValidInterface` in the OLE and structured storage library (`ole32.dll
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (152 across corpus):** `ole32!CDAHolder::Advise`, `ole32!CDefObject::Advise`, `ole32!COAHolder::Advise`, `ole32!CCompositeMoniker::BindToObject`, `ole32!CFileMoniker::BindToObject`, `ole32!CItemMoniker::BindToObject`
-- **Signature:** `std::int32_t CBNT_WINAPI IsValidInterface(std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI IsValidInterface(std::uintptr_t oleSubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for OLE/COM routine `IsValidInterface`. |
+| 0 | `oleSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` OLE/COM argument supplied to `IsValidInterface` (slot 0). |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -7788,7 +7788,7 @@ Converts a string into a moniker that identifies the object named by the string.
 | 3 | `ppmk` | `void*` | `out` | `8/4B` | The address of the IMoniker * pointer variable that receives the interface pointer to the moniker that was built from szUserName . |
 
 - **Returns:** This function can return the standard return value E_OUTOFMEMORY, as well as the following values. This function can also return any of the error values returned by IMoniker::BindToObject , IOleItemContainer::GetObject , or IParseDisplayName::ParseDisplayName .
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `MK_E_SYNTAX`, `E_INVALIDARG`, `MK_E_UNAVAILABLE`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `MK_E_SYNTAX`, `E_INVALIDARG`, `MK_E_UNAVAILABLE`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t pchEatenVal{};
 const auto res = CbNt::Layers::Ole32::InvokeMkParseDisplayName(nullptr, L"", &pchEatenVal, nullptr);
@@ -7812,8 +7812,8 @@ Creates a new moniker based on the common prefix that this moniker (the one comp
 | 1 | `pmkOther` | `void*` | `in` | `8/4B` | A pointer to the IMoniker interface on the moniker to be compared with the first moniker. |
 | 2 | `ppmkCommon` | `void*` | `out` | `8/4B` | The address of an IMoniker * pointer variable that receives the interface pointer to the moniker based on the common prefix of pmkThis and pmkOther . |
 
-- **Returns:** This function can return the standard return values E_OUTOFMEMORY and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `MK_E_NOPREFIX`, `MK_E_NOTBINDABLE`
+- **Returns:** This function can return the standard return values E_OUTOFMEMORY and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `MK_E_NOPREFIX`, `MK_E_NOTBINDABLE`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeMonikerCommonPrefixWith(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -7837,7 +7837,7 @@ Routine `MonikerLoadTypeLib` in the OLE and structured storage library (`ole32.d
 | 1 | `typelib` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned typelib. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_INVALIDARG`, `MK_E_SYNTAX`, `MK_E_UNAVAILABLE`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`, `MK_E_SYNTAX`, `MK_E_UNAVAILABLE`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* typelibOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeMonikerLoadTypeLib(L"", &typelibOut);
@@ -7862,8 +7862,8 @@ Provides a moniker that, when composed onto the end of the first specified monik
 | 2 | `ppmkRelPath` | `void*` | `out` | `8/4B` | The address of an IMoniker * pointer variable that receives the interface pointer to the new relative moniker. |
 | 3 | `dwReserved` | `std::int32_t` | `in` | `4/4B` | This parameter is reserved and must be nonzero. |
 
-- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `MK_E_NOTBINDABLE`, `MK_E_SYNTAX`, `MK_E_NEEDGENERIC`
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `MK_E_NOTBINDABLE`, `MK_E_SYNTAX`, `MK_E_NEEDGENERIC`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeMonikerRelativePathTo(nullptr, nullptr, nullptr, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -9282,7 +9282,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 The OleConvertIStorageToOLESTREAMEx function converts the specified storage object from OLE 2 structured storage to the OLE 1 storage object model, including the presentation data. This is one of several functions included in Structured Storage to ensure compatibility between OLE1 and OLE2.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `ole32!CGenericObject::CGenericObject`, `ole32!IsValidInterface`, `ole32!UtGetHGLOBALFromStm`, `ole32!wConvertIStorageToOLESTREAM`, `ole32!CPres::`scalar deleting destructor'`, `ntdll!RtlAllocateHeap`, `kernelbase!GlobalLock`, `kernelbase!GlobalFree`, `ole32!CGenericObject::~CGenericObject`, `ole32!GenericObjectToOLESTREAM`
+- **Direct Callees:** `ole32!CGenericObject::CGenericObject`, `ole32!IsValidInterface`, `ole32!UtGetHGLOBALFromStm`, `ole32!wConvertIStorageToOLESTREAM`, `` ole32!CPres::`scalar deleting destructor' ``, `ntdll!RtlAllocateHeap`, `kernelbase!GlobalLock`, `kernelbase!GlobalFree`, `ole32!CGenericObject::~CGenericObject`, `ole32!GenericObjectToOLESTREAM`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Signature:** `std::int32_t CBNT_WINAPI OleConvertIStorageToOLESTREAMEx(void* pstg, std::uint16_t cfFormat, std::int32_t lWidth, std::int32_t lHeight, std::uint32_t dwSize, void* pmedium, void* polestm)`
 
@@ -9297,7 +9297,7 @@ The OleConvertIStorageToOLESTREAMEx function converts the specified storage obje
 | 6 | `polestm` | `void*` | `out` | `8/4B` | Pointer to a stream where the persistent representation of the object is saved using the OLE 1 storage model. |
 
 - **Returns:** This function supports the standard return value E_INVALIDARG, in addition to the following:
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `OLE_E_NOCACHE`, `OLE_E_CANT_GETMONIKER`, `S_OK`, `E_OUTOFMEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `OLE_E_NOCACHE`, `OLE_E_CANT_GETMONIKER`, `E_OUTOFMEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleConvertIStorageToOLESTREAMEx(nullptr, 0U, 0, 0, 0U, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -9375,7 +9375,7 @@ The OleConvertOLESTREAMToIStorageEx function converts the specified object from 
 | 6 | `pmedium` | `void*` | `out` | `8/4B` | Pointer to where the STGMEDIUM structure for the converted serialized data is returned. |
 
 - **Returns:** This function returns HRESULT.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `OLE_E_CANT_GETMONIKER`, `S_OK`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `OLE_E_CANT_GETMONIKER`, `ERROR_NOT_LOCKED`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::int32_t plwWidthVal{};
 std::int32_t plHeightVal{};
@@ -9391,7 +9391,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 Routine `OleConvertOLESTREAMToIStorageEx2` in the OLE and structured storage library (`ole32.dll`) implements OLE convert OLESTREAM to i storage extended 2; invokes `ole32!CGenericObject::CGenericObject`, `ole32!IsValidPtrOut`, `ole32!IsValidInterface`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `ole32!CGenericObject::CGenericObject`, `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!wConvertOLESTREAMToIStorage`, `ole32!GenericObjectToIStorage`, `user32!RegisterWindowMessageA`, `kernelbase!GlobalUnlock`, `ole32!CPres::`scalar deleting destructor'`, `ole32!CGenericObject::~CGenericObject`
+- **Direct Callees:** `ole32!CGenericObject::CGenericObject`, `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!wConvertOLESTREAMToIStorage`, `ole32!GenericObjectToIStorage`, `user32!RegisterWindowMessageA`, `kernelbase!GlobalUnlock`, `` ole32!CPres::`scalar deleting destructor' ``, `ole32!CGenericObject::~CGenericObject`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `ole32!OleConvertOLESTREAMToIStorageEx`
 - **Signature:** `std::int32_t CBNT_WINAPI OleConvertOLESTREAMToIStorageEx2(void* polestm, void* pstg, std::uint16_t* pcfFormat, std::int32_t* plwWidth, std::int32_t* plHeight, std::uint32_t* pdwSize, void* pmedium, std::uint32_t opt, void* pvCallbackContext, void* pQueryConvertOLELinkCallback)`
@@ -9402,7 +9402,7 @@ Routine `OleConvertOLESTREAMToIStorageEx2` in the OLE and structured storage lib
 | 1 | `pstg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pstg storage. |
 | 2 | `pcfFormat` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for pcf format. |
 | 3 | `plwWidth` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving plw width on output. |
-| 4 | `plHeight` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing pl height storage. |
+| 4 | `plHeight` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) referencing pl height storage. |
 | 5 | `pdwSize` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving size on output. |
 | 6 | `pmedium` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pmedium storage. |
 | 7 | `opt` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying opt. |
@@ -9410,7 +9410,7 @@ Routine `OleConvertOLESTREAMToIStorageEx2` in the OLE and structured storage lib
 | 9 | `pQueryConvertOLELinkCallback` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing query convert ole link callback storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `OLE_E_CANT_GETMONIKER`, `S_OK`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `OLE_E_CANT_GETMONIKER`, `ERROR_NOT_LOCKED`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::int32_t plwWidthVal{};
 std::int32_t plHeightVal{};
@@ -9442,7 +9442,7 @@ Creates an embedded object identified by a CLSID. You use it typically to implem
 | 6 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** This function returns S_OK on success and supports the standard return value E_OUTOFMEMORY.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_NOINTERFACE`, `E_INVALIDARG`, `OLE_E_NOCONNECTION`, `OLE_E_CLASSDIFF`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_NOINTERFACE`, `E_INVALIDARG`, `OLE_E_NOCONNECTION`, `OLE_E_CLASSDIFF`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeOleCreate(nullptr, nullptr, 0U, nullptr, nullptr, nullptr, &outPointerOut);
@@ -9467,7 +9467,7 @@ Creates a new instance of the default embedding handler. This instance is initia
 | 3 | `obj` | `void**` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly created handler. |
 
 - **Returns:** This function returns NOERROR on success and supports the standard return value E_OUTOFMEMORY.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_INVALIDARG`, `E_UNEXPECTED`, `E_NOINTERFACE`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`, `E_UNEXPECTED`, `E_NOINTERFACE`
 ```cpp
 void* objOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeOleCreateDefaultHandler(nullptr, nullptr, nullptr, &objOut);
@@ -9495,7 +9495,7 @@ Creates an OLE embedding helper object using application-supplied code aggregate
 | 5 | `obj` | `void**` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly created embedding helper. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `E_UNEXPECTED`, `E_NOINTERFACE`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`, `E_UNEXPECTED`, `E_NOINTERFACE`
 ```cpp
 void* objOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeOleCreateEmbeddingHelper(nullptr, nullptr, 0U, nullptr, nullptr, &objOut);
@@ -9530,7 +9530,7 @@ Extends OleCreate functionality by supporting more efficient instantiation of ob
 | 11 | `ppvObj` | `void**` | `out` | `8/4B` | Address of output pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly created object. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `E_INVALIDARG`, `OLE_E_NOCONNECTION`, `OLE_E_CLASSDIFF`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`, `E_INVALIDARG`, `OLE_E_NOCONNECTION`, `OLE_E_CLASSDIFF`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t rgAdvfVal{};
 std::uint32_t rgdwConnectionVal{};
@@ -9549,7 +9549,7 @@ Routine `OleCreateFontIndirectExt` in the OLE and structured storage library (`o
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ole32!CFont::CFont`, `ole32!CFont::ChkName`, `ucrtbase!_o_wcsncpy_s`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `oleaut32!OleCreateFontIndirect`
-- **Signature:** `std::int32_t CBNT_WINAPI OleCreateFontIndirectExt(void* context, std::uintptr_t contextValue, std::uint64_t* outQword)`
+- **Signature:** `std::int32_t CBNT_WINAPI OleCreateFontIndirectExt(void* context, std::uintptr_t comAttribute, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9558,7 +9558,7 @@ Routine `OleCreateFontIndirectExt` in the OLE and structured storage library (`o
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_POINTER`, `E_OUTOFMEMORY`, `S_OK`, `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_POINTER`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint64_t outQwordVal{};
 const auto res = CbNt::Layers::Ole32::InvokeOleCreateFontIndirectExt(nullptr, 0ULL, &outQwordVal);
@@ -9587,7 +9587,7 @@ Creates an embedded object from a data transfer object retrieved either from the
 | 6 | `ppvObj` | `void**` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly created object. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `OLE_E_STATIC`, `DV_E_FORMATETC`, `E_NOINTERFACE`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `OLE_E_STATIC`, `DV_E_FORMATETC`, `E_NOINTERFACE`, `E_INVALIDARG`, `E_OUTOFMEMORY`
 ```cpp
 void* ppvObjOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeOleCreateFromData(nullptr, nullptr, 0U, nullptr, nullptr, nullptr, &ppvObjOut);
@@ -9621,7 +9621,7 @@ Extends OleCreateFromData functionality by supporting more efficient instantiati
 | 11 | `ppvObj` | `void**` | `out` | `8/4B` | Address of output pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly created object. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`, `E_INVALIDARG`, `E_OUTOFMEMORY`
 ```cpp
 std::uint32_t rgAdvfVal{};
 std::uint32_t rgdwConnectionVal{};
@@ -9653,7 +9653,7 @@ Creates an embedded object from the contents of a named file. In `ole32.dll`, it
 | 7 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `STG_E_FILENOTFOUND`, `OLE_E_CANT_BINDTOSOURCE`, `STG_E_MEDIUMFULL`, `DV_E_TYMED`, `DV_E_LINDEX`, `DV_E_FORMATETC`, `E_NOINTERFACE`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `STG_E_FILENOTFOUND`, `OLE_E_CANT_BINDTOSOURCE`, `STG_E_MEDIUMFULL`, `DV_E_TYMED`, `DV_E_LINDEX`, `DV_E_FORMATETC`, `E_NOINTERFACE`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `E_OUTOFMEMORY`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeOleCreateFromFile(nullptr, L"", nullptr, 0U, nullptr, nullptr, nullptr, &outPointerOut);
@@ -9688,7 +9688,7 @@ Extends OleCreateFromFile functionality by supporting more efficient instantiati
 | 12 | `ppvObj` | `void**` | `out` | `8/4B` | Address of output pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly created object. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `E_OUTOFMEMORY`
 ```cpp
 std::uint32_t rgAdvfVal{};
 std::uint32_t rgdwConnectionVal{};
@@ -9719,7 +9719,7 @@ Creates an OLE compound-document linked object. In `ole32.dll`, it accepts 7 par
 | 6 | `ppvObj` | `void**` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid . Upon successful return, * ppvObj contains the requested interface pointer on the newly created object. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `OLE_E_CANT_BINDTOSOURCE`, `E_NOINTERFACE`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `OLE_E_CANT_BINDTOSOURCE`, `E_NOINTERFACE`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 void* ppvObjOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeOleCreateLink(nullptr, nullptr, 0U, nullptr, nullptr, nullptr, &ppvObjOut);
@@ -9754,7 +9754,7 @@ Extends OleCreateLink functionality by supporting more efficient instantiation o
 | 11 | `ppvObj` | `void**` | `out` | `8/4B` | Address of output pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly created object. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t rgAdvfVal{};
 std::uint32_t rgdwConnectionVal{};
@@ -9786,7 +9786,7 @@ Creates a linked object from a data transfer object retrieved either from the cl
 | 6 | `ppvObj` | `void**` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid. Upon successful return, ppvObj contains the requested interface pointer on the newly created object. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `CLIPBRD_E_CANT_OPEN`, `OLE_E_CANT_GETMONIKER`, `OLE_E_CANT_BINDTOSOURCE`, `E_NOINTERFACE`, `E_INVALIDARG`, `OLE_E_NOCONNECTION`, `MK_E_NOOBJECT`, `E_OUTOFMEMORY`, `OLE_E_CLASSDIFF`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CLIPBRD_E_CANT_OPEN`, `OLE_E_CANT_GETMONIKER`, `OLE_E_CANT_BINDTOSOURCE`, `E_NOINTERFACE`, `E_INVALIDARG`, `OLE_E_NOCONNECTION`, `MK_E_NOOBJECT`, `E_OUTOFMEMORY`, `OLE_E_CLASSDIFF`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 void* ppvObjOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeOleCreateLinkFromData(nullptr, nullptr, 0U, nullptr, nullptr, nullptr, &ppvObjOut);
@@ -9821,7 +9821,7 @@ Extends OleCreateLinkFromData functionality by supporting more efficient instant
 | 11 | `ppvObj` | `void**` | `out` | `8/4B` | Address of output pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly created object. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `E_INVALIDARG`, `OLE_E_NOCONNECTION`, `MK_E_NOOBJECT`, `E_OUTOFMEMORY`, `OLE_E_CLASSDIFF`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`, `E_INVALIDARG`, `OLE_E_NOCONNECTION`, `MK_E_NOOBJECT`, `E_OUTOFMEMORY`, `OLE_E_CLASSDIFF`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t rgAdvfVal{};
 std::uint32_t rgdwConnectionVal{};
@@ -9853,7 +9853,7 @@ Creates an object that is linked to a file. In `ole32.dll`, it accepts 7 paramet
 | 6 | `ppvObj` | `void**` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly created object. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `STG_E_FILENOTFOUND`, `OLE_E_CANT_BINDTOSOURCE`, `E_NOINTERFACE`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STG_E_FILENOTFOUND`, `OLE_E_CANT_BINDTOSOURCE`, `E_NOINTERFACE`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 void* ppvObjOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeOleCreateLinkToFile(L"", nullptr, 0U, nullptr, nullptr, nullptr, &ppvObjOut);
@@ -9888,7 +9888,7 @@ Extends OleCreateLinkToFile functionality by supporting more efficient instantia
 | 11 | `ppvObj` | `void**` | `out` | `8/4B` | Address of output pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly created object. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t rgAdvfVal{};
 std::uint32_t rgdwConnectionVal{};
@@ -9915,7 +9915,7 @@ Creates and returns an OLE menu descriptor (that is, an OLE-provided data struct
 | 1 | `menuWidths` | `void*` | `in` | `8/4B` | Pointer to an array of six LONG values giving the number of menus in each group. |
 
 - **Returns:** Returns the handle to the descriptor, or NULL if insufficient memory is available.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_LOCKED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleCreateMenuDescriptor(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -9931,7 +9931,7 @@ Routine `OleCreatePictureIndirectExt` in the OLE and structured storage library 
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ole32!CPicture::CPicture`, `ole32!CGdiCustodian::Create`, `ole32!CGdiCustodian::AddObj`, `ole32!CPicture::PictSetSize`, `ole32!_FHbmpsOfHicon`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (2 across corpus):** `ole32!OleLoadPictureFileExt`, `oleaut32!OleCreatePictureIndirect`
-- **Signature:** `std::int32_t CBNT_WINAPI OleCreatePictureIndirectExt(std::uintptr_t contextValue, void* context, std::int32_t value, void** outPointer)`
+- **Signature:** `std::int32_t CBNT_WINAPI OleCreatePictureIndirectExt(std::uintptr_t comState, void* context, std::int32_t value, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9941,7 +9941,7 @@ Routine `OleCreatePictureIndirectExt` in the OLE and structured storage library 
 | 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeOleCreatePictureIndirectExt(0ULL, nullptr, 0, &outPointerOut);
@@ -9964,7 +9964,7 @@ Routine `OleCreatePropertyFrameIndirectExt` in the OLE and structured storage li
 | 0 | `pParams` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing params storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_POINTER`, `E_INVALIDARG`, `E_FAIL`, `S_OK`
+- **Possible Error / Status Codes:** `E_POINTER`, `E_INVALIDARG`, `E_FAIL`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleCreatePropertyFrameIndirectExt(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -9993,7 +9993,7 @@ Creates a static object, that contains only a representation, with no native dat
 | 6 | `ppvObj` | `void**` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly created object. |
 
 - **Returns:** This function returns S_OK on success.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `OLE_E_CANT_BINDTOSOURCE`, `E_OUTOFMEMORY`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `ERROR_FILE_NOT_FOUND`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `OLE_E_CANT_BINDTOSOURCE`, `E_OUTOFMEMORY`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `ERROR_NOT_LOCKED`, `ERROR_FILE_NOT_FOUND`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 void* ppvObjOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeOleCreateStaticFromData(nullptr, nullptr, 0U, nullptr, nullptr, nullptr, &ppvObjOut);
@@ -10017,7 +10017,7 @@ Called by the container to free the shared menu descriptor allocated by the OleC
 | 0 | `holemenu` | `void*` | `in` | `8/4B` | Handle to the shared menu descriptor that was returned by the OleCreateMenuDescriptor function. |
 
 - **Returns:** This function does not return a value.
-- **Possible Error / Status Codes:** `S_OK`, `E_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_HANDLE`, `ERROR_NOT_LOCKED`, `ERROR_INVALID_HANDLE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleDestroyMenuDescriptor(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10040,8 +10040,8 @@ Automatically converts an object to a new class if automatic conversion for that
 | 0 | `pStg` | `void*` | `in` | `8/4B` | A pointer to the IStorage interface on the storage object to be converted. |
 | 1 | `pClsidNew` | `GUID*` | `out` | `8/4B` | A pointer to the new CLSID for the object being converted. If there was no automatic conversion, this may be the same as the original class. |
 
-- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `REGDB_E_KEYMISSING`, `E_FAIL`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `OLE_E_REGDB_KEY`, `REGDB_E_INVALIDVALUE`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `REGDB_E_KEYMISSING`, `E_FAIL`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `OLE_E_REGDB_KEY`, `REGDB_E_INVALIDVALUE`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleDoAutoConvert(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10066,7 +10066,7 @@ Enables drawing objects more easily. You can use it instead of calling IViewObje
 | 3 | `bounds` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying bounds input data. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `OLE_E_BLANK`, `E_ABORT`, `OLE_E_INVALIDRECT`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `DV_E_NOIVIEWOBJECT`
+- **Possible Error / Status Codes:** `OLE_E_BLANK`, `E_ABORT`, `OLE_E_INVALIDRECT`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `DV_E_NOIVIEWOBJECT`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleDraw(nullptr, 0U, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10091,7 +10091,7 @@ Duplicates the data found in the specified handle and returns a handle to the du
 | 2 | `uiFlags` | `std::uint32_t` | `in` | `4/4B` | Flags to be used to allocate global memory for the copied data. These flags are passed to GlobalAlloc. If the value of uiFlags is NULL , GMEM_MOVEABLE is used as a default flag. |
 
 - **Returns:** On success the HANDLE to the source data is returned; on failure a NULL value is returned.
-- **Possible Error / Status Codes:** `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_LOCKED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleDuplicateData(nullptr, 0U, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -10107,11 +10107,11 @@ Carries out the clipboard shutdown sequence. It also releases the IDataObject po
 - **Synchronization / Locks:** `InitOnce`
 - **Direct Callees:** `ole32!IsOleInitialized`, `kernelbase!InitOnceExecuteOnce`, `ole32!OleFlushClipboardInternal`, `ole32!McGenEventWrite_EventWriteTransfer`, `combase!CoVrfShouldCallOleInit`, `ole32!ClipboardInitializeBroker`, `ole32!ExecuteClipboardBrokerFunctionAndTryToRecoverIfFailureLi`, `ole32!OleInternalOriginateError`, `ole32!OleClipboardTracing::OleFlushClipboardEtw`
 - **Syscall Reach:** `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
-- **Callers (21 across corpus):** `avifil32!AVIClearClipboard`, `dskquoui!DetailsView::OnDestroy`, `dskquoui!`DetailsView::ThreadProc'::`1'::catch$0`, `edgehtml!FormClearClipboard`, `edgehtml!FormSetClipboard`, `edgehtml!ControlToEdgeIFlashShimHandlerOleSetClipboardApcCall`
+- **Callers (21 across corpus):** `avifil32!AVIClearClipboard`, `dskquoui!DetailsView::OnDestroy`, `` dskquoui!`DetailsView::ThreadProc'::`1'::catch$0 ``, `edgehtml!FormClearClipboard`, `edgehtml!FormSetClipboard`, `edgehtml!ControlToEdgeIFlashShimHandlerOleSetClipboardApcCall`
 - **Signature:** `std::int32_t CBNT_WINAPI OleFlushClipboard()`
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `CLIPBRD_E_CANT_OPEN`, `CLIPBRD_E_CANT_CLOSE`, `E_FAIL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CLIPBRD_E_CANT_OPEN`, `CLIPBRD_E_CANT_CLOSE`, `E_FAIL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleFlushClipboard();
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10133,8 +10133,8 @@ Determines whether the registry is set for objects of a specified CLSID to be au
 | 0 | `clsidOld` | `const GUID*` | `in` | `8/4B` | The CLSID for the object. |
 | 1 | `pClsidNew` | `GUID*` | `out` | `8/4B` | A pointer to a variable to receive the new CLSID, if any. If auto-conversion for clsidOld is not set in the registry, clsidOld is returned. The pClsidNew parameter is never NULL . |
 
-- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `REGDB_E_KEYMISSING`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `E_POINTER`, `E_ACCESSDENIED`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `REGDB_E_KEYMISSING`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `E_POINTER`, `E_ACCESSDENIED`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleGetAutoConvert(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10158,7 +10158,7 @@ Retrieves a data object that you can use to access the contents of the clipboard
 | 0 | `ppDataObj` | `void*` | `out` | `8/4B` | Address of IDataObject pointer variable that receives the interface pointer to the clipboard data object. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `CLIPBRD_E_CANT_OPEN`, `CLIPBRD_E_CANT_CLOSE`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_FAIL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CLIPBRD_E_CANT_OPEN`, `CLIPBRD_E_CANT_CLOSE`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_FAIL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleGetClipboard(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10184,7 +10184,7 @@ Enables Windows Information Protection enlightened applications to retrieve an I
 | 4 | `dataDescription` | `wchar_t**` | `out` | `8/4B` | The description of the data object to be used in auditing. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `CLIPBRD_E_CANT_OPEN`, `CLIPBRD_E_CANT_CLOSE`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `E_FAIL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CLIPBRD_E_CANT_OPEN`, `CLIPBRD_E_CANT_CLOSE`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `E_FAIL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 void* dataObjectOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeOleGetClipboardWithEnterpriseInfo(&dataObjectOut, nullptr, nullptr, nullptr, nullptr);
@@ -10210,7 +10210,7 @@ Returns a handle to a metafile containing an icon and a string label for the spe
 | 2 | `fUseTypeAsLabel` | `std::int32_t` | `in` | `4/4B` | Indicates whether to use the user type string in the CLSID as the icon label. |
 
 - **Returns:** If the function succeeds, the return value is a handle to a metafile that contains and icon and label for the specified CLSID. Otherwise, the function returns NULL .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_SUCCESS`, `ERROR_MOD_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_MOD_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 wchar_t labelBuf[64]{};
 const auto res = CbNt::Layers::Ole32::InvokeOleGetIconOfClass(nullptr, labelBuf, 0);
@@ -10235,7 +10235,7 @@ Returns a handle to a metafile containing an icon and string label for the speci
 | 1 | `fUseFileAsLabel` | `std::int32_t` | `in` | `4/4B` | Indicates whether to use the file name as the icon label. |
 
 - **Returns:** If the function succeeds, the return value is a handle to a metafile that contains and icon and label for the specified file. If there is no CLSID in the registration database for the file, then the function returns the string "Document". If lpszPath is NULL , the function returns NULL .
-- **Possible Error / Status Codes:** `E_FAIL`, `S_OK`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_SUCCESS`, `ERROR_MOD_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `E_FAIL`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_MOD_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 wchar_t pathBuf[64]{};
 const auto res = CbNt::Layers::Ole32::InvokeOleGetIconOfFile(pathBuf, 0);
@@ -10282,7 +10282,7 @@ Routine `OleIconToCursorExt` in the OLE and structured storage library (`ole32.d
 | 1 | `hIcon` | `HICON` | `in` | `8/4B` | Handle (`HICON`) identifying the target icon. |
 
 - **Returns:** Returns `HICON`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_LOCKED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleIconToCursorExt(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -10305,7 +10305,7 @@ Initializes the COM library on the current apartment, identifies the concurrency
 | 0 | `pvReserved` | `void*` | `in` | `8/4B` | This parameter is reserved and must be NULL . |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `OLE_E_WRONGCOMPOBJ`, `RPC_E_CHANGED_MODE`, `CO_E_OLE1DDE_DISABLED`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `OLE_E_WRONGCOMPOBJ`, `RPC_E_CHANGED_MODE`, `CO_E_OLE1DDE_DISABLED`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleInitialize(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10341,7 +10341,7 @@ Determines whether the data object pointer previously placed on the clipboard by
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ole32!OleIsCurrentClipboardInternal`
-- **Callers (19 across corpus):** `dskquoui!DetailsView::OnDestroy`, `dskquoui!`DetailsView::ThreadProc'::`1'::catch$0`, `edgehtml!FormClearClipboard`, `mfc140!COleDataSource::GetClipboardOwner`, `mfc140d!COleDataSource::GetClipboardOwner`, `mfc140d!COleDataSource::SetClipboard`
+- **Callers (19 across corpus):** `dskquoui!DetailsView::OnDestroy`, `` dskquoui!`DetailsView::ThreadProc'::`1'::catch$0 ``, `edgehtml!FormClearClipboard`, `mfc140!COleDataSource::GetClipboardOwner`, `mfc140d!COleDataSource::GetClipboardOwner`, `mfc140d!COleDataSource::SetClipboard`
 - **Signature:** `std::int32_t CBNT_WINAPI OleIsCurrentClipboard(void* pDataObj)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -10349,7 +10349,7 @@ Determines whether the data object pointer previously placed on the clipboard by
 | 0 | `pDataObj` | `void*` | `in` | `8/4B` | Pointer to the IDataObject interface on the data object containing clipboard data of interest, which the caller previously placed on the clipboard. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleIsCurrentClipboard(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10396,7 +10396,7 @@ Loads into memory an object nested across a specified storage object.
 | 3 | `ppvObj` | `void**` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly loaded object. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following. Additionally, this function can return any of the error values returned by the IPersistStorage::Load method.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`, `E_OUTOFMEMORY`
 ```cpp
 void* ppvObjOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeOleLoad(nullptr, nullptr, nullptr, &ppvObjOut);
@@ -10421,7 +10421,7 @@ Loads an object from the stream. In `ole32.dll`, it accepts 3 parameter(s) (`iSt
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following. This function can also return any of the error values returned by the ReadClassStm and CoCreateInstance functions, and the IPersistStream::Load method.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_NOINTERFACE`, `CO_E_NOT_SUPPORTED`, `E_INVALIDARG`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_POINTER`, `E_ACCESSDENIED`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_NOINTERFACE`, `CO_E_NOT_SUPPORTED`, `E_INVALIDARG`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_POINTER`, `E_ACCESSDENIED`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeOleLoadFromStream(nullptr, nullptr, &outPointerOut);
@@ -10452,7 +10452,7 @@ Routine `OleLoadPictureExt` in the OLE and structured storage library (`ole32.dl
 | 7 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_POINTER`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_POINTER`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeOleLoadPictureExt(nullptr, 0U, 0, nullptr, 0U, 0U, char{}, &outPointerOut);
@@ -10480,7 +10480,7 @@ Routine `OleLoadPictureFileExt` in the OLE and structured storage library (`ole3
 | 4 | `outPicture` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out picture. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `DISP_E_PARAMNOTFOUND`, `S_OK`, `E_POINTER`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `DISP_E_PARAMNOTFOUND`, `E_POINTER`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* outPictureOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeOleLoadPictureFileExt(CbNt::Layers::VariantValue{}, 0U, 0U, 0U, &outPictureOut);
@@ -10534,7 +10534,7 @@ Locks an already running object into its running state or unlocks it from its ru
 | 2 | `fLastUnlockCloses` | `std::int32_t` | `in` | `4/4B` | TRUE specifies that if the connection being released is the last external lock on the object, the object should close. FALSE specifies that the object should remain open until closed by the user or another process. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `E_UNEXPECTED`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`, `E_UNEXPECTED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleLockRunning(nullptr, 0, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10560,7 +10560,7 @@ Creates a metafile in which the specified icon and label are drawn. In `ole32.dl
 | 3 | `iIconIndex` | `std::uint32_t` | `in` | `4/4B` | The location of the icon within the file named by lpszSourceFile , expressed as an offset in bytes from the beginning of file. |
 
 - **Returns:** A global handle to a METAFILEPICT structure containing the icon and label. The metafile uses the MM_ANISOTROPIC mapping mode. If an error occurs, the returned handle is NULL . In this case, the caller can call GetLastError to obtain further information.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 wchar_t labelBuf[64]{};
 wchar_t sourceFileBuf[64]{};
@@ -10585,7 +10585,7 @@ Increments or decrements an external reference that keeps an object in the runni
 | 1 | `fVisible` | `std::int32_t` | `in` | `4/4B` | Whether the object is visible. If TRUE , OLE increments the reference count to hold the object visible and alive regardless of external or internal IUnknown::AddRef and IUnknown::Release operations, registrations, or revocation. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `E_UNEXPECTED`, `CO_E_OBJNOTREG`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BAD_STACK`, `STATUS_UNWIND`, `STATUS_INVALID_DISPOSITION`, `STATUS_UNWIND_CONSOLIDATE`, `STATUS_LONGJUMP`, `STATUS_BAD_FUNCTION_TABLE`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`, `E_UNEXPECTED`, `CO_E_OBJNOTREG`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BAD_STACK`, `STATUS_UNWIND`, `STATUS_INVALID_DISPOSITION`, `STATUS_UNWIND_CONSOLIDATE`, `STATUS_LONGJUMP`, `STATUS_BAD_FUNCTION_TABLE`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleNoteObjectVisible(nullptr, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10607,7 +10607,7 @@ Checks whether a data object has one of the formats that would allow it to becom
 | 0 | `pSrcDataObject` | `void*` | `in` | `8/4B` | Pointer to the IDataObject interface on the data transfer object to be queried. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleQueryCreateFromData(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10629,7 +10629,7 @@ Determines whether an OLE linked object (rather than an OLE embedded object) can
 | 0 | `pSrcDataObject` | `void*` | `in` | `8/4B` | Pointer to the IDataObject interface on the clipboard data object from which the object is to be created. |
 
 - **Returns:** Returns S_OK if the OleCreateLinkFromData function can be used to create the linked object; otherwise S_FALSE.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleQueryLinkFromData(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10653,7 +10653,7 @@ Creates an enumeration object that can be used to enumerate data formats that an
 | 2 | `ppenum` | `void*` | `out` | `8/4B` | Address of IEnumFORMATETC pointer variable that receives the interface pointer to the enumeration object. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `OLE_E_REGDB_KEY`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `OLE_E_REGDB_KEY`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleRegEnumFormatEtc(nullptr, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10677,7 +10677,7 @@ Supplies an enumeration of the registered verbs for the specified class. Develop
 | 1 | `ppenum` | `void*` | `out` | `8/4B` | Address of IEnumOLEVERB * pointer variable that receives the interface pointer to the new enumeration object. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `OLE_E_REGDB_KEY`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_SUCCESS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `OLE_E_REGDB_KEY`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleRegEnumVerbs(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10700,8 +10700,8 @@ Returns miscellaneous information about the presentation and behaviors supported
 | 1 | `dwAspect` | `std::uint32_t` | `in` | `4/4B` | The presentation aspect of the class for which information is requested. Possible values are taken from the DVASPECT enumeration. |
 | 2 | `pdwStatus` | `std::uint32_t*` | `out` | `8/4B` | A pointer to the variable that receives the status information. |
 
-- **Returns:** This function can return the standard return value E_OUTOFMEMORY, as well as the following values.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `OLE_E_REGDB_KEY`, `E_INVALIDARG`, `E_UNEXPECTED`, `ERROR_ACCESS_DENIED`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** This function can return the standard return value E_OUTOFMEMORY, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `OLE_E_REGDB_KEY`, `E_INVALIDARG`, `E_UNEXPECTED`, `ERROR_ACCESS_DENIED`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t pdwStatusVal{};
 const auto res = CbNt::Layers::Ole32::InvokeOleRegGetMiscStatus(nullptr, 0U, &pdwStatusVal);
@@ -10726,8 +10726,8 @@ Gets the user type of the specified class from the registry. Developers of custo
 | 1 | `dwFormOfType` | `std::uint32_t` | `in` | `4/4B` | The form of the user-presentable string. Possible values are taken from the enumeration USERCLASSTYPE . |
 | 2 | `pszUserType` | `wchar_t**` | `out` | `8/4B` | A pointer to a string that receives the user type. |
 
-- **Returns:** This function can return the standard return value E_OUTOFMEMORY, as well as the following values.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `OLE_E_REGDB_KEY`, `E_INVALIDARG`, `REGDB_E_INVALIDVALUE`, `E_UNEXPECTED`, `ERROR_ACCESS_DENIED`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** This function can return the standard return value E_OUTOFMEMORY, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `OLE_E_REGDB_KEY`, `E_INVALIDARG`, `REGDB_E_INVALIDVALUE`, `E_UNEXPECTED`, `ERROR_ACCESS_DENIED`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleRegGetUserType(nullptr, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10767,7 +10767,7 @@ Puts an OLE compound document object into the running state. In `ole32.dll`, it 
 | 0 | `pUnknown` | `void*` | `in` | `8/4B` | Pointer to the IUnknown interface on the object, with which it will query for a pointer to the IRunnableObject interface, and then call its Run method. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `OLE_E_CLASSDIFF`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `OLE_E_CLASSDIFF`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleRun(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10791,7 +10791,7 @@ Saves an object opened in transacted mode into the specified storage object.
 | 2 | `fSameAsLoad` | `std::int32_t` | `in` | `4/4B` | TRUE indicates that pStg is the same storage object from which the object was loaded or created; FALSE indicates that pStg was loaded or created from a different storage object. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleSave(nullptr, nullptr, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10814,7 +10814,7 @@ Routine `OleSavePictureFileExt` in the OLE and structured storage library (`ole3
 | 1 | `bstrFile` | `wchar_t*` | `in, opt` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for bstr file. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `DISP_E_NOTACOLLECTION`
+- **Possible Error / Status Codes:** `DISP_E_NOTACOLLECTION`
 ```cpp
 wchar_t bstrFileBuf[64]{};
 const auto res = CbNt::Layers::Ole32::InvokeOleSavePictureFileExt(nullptr, bstrFileBuf);
@@ -10838,7 +10838,7 @@ Saves an object with the IPersistStream interface on it to the specified stream.
 | 1 | `iStream` | `void*` | `in` | `8/4B` | Pointer to the IStream interface on the stream in which the object is to be saved. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following. This function can also return any of the error values returned by the WriteClassStm function or the IPersistStream::Save method.
-- **Possible Error / Status Codes:** `S_OK`, `OLE_E_BLANK`, `E_INVALIDARG`, `OLE_E_OLEVERB`
+- **Possible Error / Status Codes:** `OLE_E_BLANK`, `E_INVALIDARG`, `OLE_E_OLEVERB`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleSaveToStream(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10860,8 +10860,8 @@ Specifies a CLSID for automatic conversion to a different class when an object o
 | 0 | `clsidOld` | `const GUID*` | `in` | `8/4B` | The CLSID of the object class to be converted. |
 | 1 | `clsidNew` | `const GUID*` | `in` | `8/4B` | The CLSID of the object class that should replace clsidOld . This new CLSID replaces any existing auto-conversion information in the registry for clsidOld . |
 
-- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `REGDB_E_WRITEREGDB`, `REGDB_E_KEYMISSING`, `ERROR_ACCESS_DENIED`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `REGDB_E_WRITEREGDB`, `REGDB_E_KEYMISSING`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleSetAutoConvert(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10885,7 +10885,7 @@ Places a pointer to a specific data object onto the clipboard. This makes the da
 | 0 | `pDataObj` | `void*` | `in` | `8/4B` | Pointer to the IDataObject interface on the data object from which the data to be placed on the clipboard can be obtained. This parameter can be NULL ; in which case the clipboard is emptied. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `CLIPBRD_E_CANT_OPEN`, `CLIPBRD_E_CANT_EMPTY`, `CLIPBRD_E_CANT_CLOSE`, `CLIPBRD_E_CANT_SET`, `CO_E_NOTINITIALIZED`, `E_FAIL`, `ERROR_SUCCESS`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CLIPBRD_E_CANT_OPEN`, `CLIPBRD_E_CANT_EMPTY`, `CLIPBRD_E_CANT_CLOSE`, `CLIPBRD_E_CANT_SET`, `CO_E_NOTINITIALIZED`, `E_FAIL`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleSetClipboard(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10908,7 +10908,7 @@ Notifies an object that it is embedded in an OLE container, which ensures that r
 | 1 | `fContained` | `std::int32_t` | `in` | `4/4B` | TRUE if the object is an embedded object; FALSE otherwise. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `E_UNEXPECTED`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`, `E_UNEXPECTED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleSetContainedObject(nullptr, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10935,7 +10935,7 @@ Installs or removes OLE dispatching code from the container's frame window.
 | 4 | `activeObj` | `void*` | `in` | `8/4B` | Pointer to the IOleInPlaceActiveObject interface on the active in-place object. |
 
 - **Returns:** This function returns S_OK on success.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_HANDLE`, `E_OUTOFMEMORY`, `OLE_E_INVALIDHWND`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `ERROR_INVALID_WINDOW_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_HANDLE`, `E_OUTOFMEMORY`, `OLE_E_INVALIDHWND`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_LOCKED`, `ERROR_INVALID_WINDOW_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleSetMenuDescriptor(nullptr, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10960,7 +10960,7 @@ Called by the object application, allows an object's container to translate acce
 | 2 | `msg` | `MSG*` | `in` | `8/4B` | Pointer to an MSG structure containing the keystroke. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `E_FAIL`, `S_FALSE`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleTranslateAccelerator(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10976,7 +10976,7 @@ Routine `OleTranslateColorExt` in the OLE and structured storage library (`ole32
 - **Direct Callees:** `user32!GetSysColor`, `kernelbase!GetVersion`, `gdi32!GetPaletteEntriesStub`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `oleaut32!OleTranslateColor`
-- **Signature:** `std::int32_t CBNT_WINAPI OleTranslateColorExt(std::uint32_t iStart, HPALETTE hpal, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI OleTranslateColorExt(std::uint32_t iStart, HPALETTE hpal, std::uint32_t* comValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10985,7 +10985,7 @@ Routine `OleTranslateColorExt` in the OLE and structured storage library (`ole32
 | 2 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `OleTranslateColorExt` with COM/WinRT activation or marshaling output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::Ole32::InvokeOleTranslateColorExt(0U, HPALETTE{}, &outValueVal);
@@ -11005,7 +11005,7 @@ Closes the COM library on the apartment, releases any class factories, other COM
 - **Signature:** `void CBNT_WINAPI OleUninitialize()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `S_FALSE`, `ERROR_POSSIBLE_DEADLOCK`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_FAIL_FAST_EXCEPTION`, `STATUS_TIMEOUT`, `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeOleUninitialize(); !res.has_value()) { /* handle load error */ }
 ```
@@ -11049,8 +11049,8 @@ Retrieves the ProgID for a given CLSID. (Forwarded directly from `ole32!ProgIDFr
 | 0 | `clsid` | `const GUID*` | `in` | `8/4B` | The CLSID for which the ProgID is to be requested. |
 | 1 | `progID` | `void*` | `out` | `8/4B` | The address of a pointer variable that receives the ProgID string. The string that represents clsid includes enclosing braces. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `E_INVALIDARG`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeProgIDFromCLSID(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -11129,18 +11129,18 @@ Coerces a value stored as a PROPVARIANT structure to an equivalent value of a di
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `coml2!StgPropVariantChangeType`
-- **Signature:** `std::int32_t CBNT_WINAPI PropVariantChangeType(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uint16_t vt)`
+- **Signature:** `std::int32_t CBNT_WINAPI PropVariantChangeType(std::uintptr_t comSubject, std::uintptr_t comAttribute, std::uintptr_t comControl, std::uintptr_t comExtent, std::uint16_t vt)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for COM/WinRT activation or marshaling routine `PropVariantChangeType`. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for COM/WinRT activation or marshaling routine `PropVariantChangeType`. |
-| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for COM/WinRT activation or marshaling routine `PropVariantChangeType`. |
-| 3 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Tertiary`) recovered from cross-module export declaration for COM/WinRT activation or marshaling routine `PropVariantChangeType`. |
-| 4 | `vt` | `std::uint16_t` | `in` | `2/2B` | Type: VARTYPE Specifies the new type for the value. See the tables below for recognized type names. |
+| 0 | `comSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `PropVariantChangeType` when dispatching through `StgPropVariantChangeType`. |
+| 1 | `comAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `PropVariantChangeType` when dispatching through `StgPropVariantChangeType`. |
+| 2 | `comControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `PropVariantChangeType` when dispatching through `StgPropVariantChangeType`. |
+| 3 | `comExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `PropVariantChangeType` when dispatching through `StgPropVariantChangeType`. |
+| 4 | `vt` | `std::uint16_t` | `in` | `2/2B` | Specifies the new type for the value. See the tables below for recognized type names. |
 
-- **Returns:** Type: HRESULT Returns S_OK if successful, or a standard COM error value otherwise. If the requested coercion is not possible, an error is returned.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** Returns S_OK if successful, or a standard COM error value otherwise. If the requested coercion is not possible, an error is returned.
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokePropVariantChangeType(0ULL, 0ULL, 0ULL, 0ULL, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -11161,7 +11161,7 @@ The PropVariantClear function frees all elements that can be freed in a given PR
 | 0 | `pvar` | `void*` | `in` | `8/4B` | A pointer to an initialized PROPVARIANT structure for which any deallocatable elements are to be freed. On return, all zeroes are written to the PROPVARIANT structure. |
 
 - **Returns:** This function returns HRESULT.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokePropVariantClear(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -11184,7 +11184,7 @@ The PropVariantCopy function copies the contents of one PROPVARIANT structure to
 | 1 | `pvarSrc` | `const void*` | `in` | `8/4B` | Pointer to the PROPVARIANT structure to be copied. |
 
 - **Returns:** This function returns HRESULT.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `STG_E_INVALIDPARAMETER`, `STG_E_INSUFFICIENTMEMORY`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STG_E_INVALIDPARAMETER`, `STG_E_INSUFFICIENTMEMORY`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokePropVariantCopy(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -11254,7 +11254,7 @@ The ReadFmtUserTypeStg function returns the clipboard format and user type previ
 | 2 | `userType` | `wchar_t**` | `out` | `8/4B` | Address of LPWSTR pointer variable that receives a pointer to the null-terminated Unicode user-type string. |
 
 - **Returns:** This function supports the standard return values E_FAIL, E_INVALIDARG, and E_OUTOFMEMORY, in addition to the following: This function also returns any of the error values returned by the ISequentialStream::Read method.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeReadFmtUserTypeStg(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -11269,7 +11269,7 @@ Routine `ReadOleStg` in the OLE and structured storage library (`ole32.dll`) rea
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!StRead`, `ole32!ReadMonikerStm`, `ole32!SkipMonikerStm`
 - **Callers (4 across corpus):** `ole32!CDefLink::Load`, `ole32!CDefObject::Load`, `ole32!COleCache::Save`, `ole32!ReadRealClassStg`
-- **Signature:** `std::int32_t CBNT_WINAPI ReadOleStg(void* pv, std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3, void** pva, void** outPointer)`
+- **Signature:** `std::int32_t CBNT_WINAPI ReadOleStg(void* pv, std::uint32_t* oleValueOut, std::uint32_t* oleValueOutPrimary, std::uint32_t* oleValueOutSecondary, void** pva, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11281,7 +11281,7 @@ Routine `ReadOleStg` in the OLE and structured storage library (`ole32.dll`) rea
 | 5 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `STG_E_FILENOTFOUND`, `S_OK`, `OLE_E_CANT_BINDTOSOURCE`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STG_E_FILENOTFOUND`, `OLE_E_CANT_BINDTOSOURCE`
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -11333,7 +11333,7 @@ Routine `ReadStringStream` in the OLE and structured storage library (`ole32.dll
 | 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeReadStringStream(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -11348,7 +11348,7 @@ Routine `RegisterActiveObjectExt` in the OLE and structured storage library (`ol
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ole32!CreateActiveObjectMoniker`, `combase!InternalIsApartmentInitialized`, `combase!InternalIsProcessInitialized`, `ole32!CRunningObjectTable::Create`
 - **Callers (1 across corpus):** `oleaut32!RegisterActiveObject`
-- **Signature:** `std::int32_t CBNT_WINAPI RegisterActiveObjectExt(std::uintptr_t contextValue, const void* rclsid, std::uint32_t flags, std::uintptr_t contextValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI RegisterActiveObjectExt(std::uintptr_t registrySubject, const void* rclsid, std::uint32_t flags, std::uintptr_t registryExtent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11358,7 +11358,7 @@ Routine `RegisterActiveObjectExt` in the OLE and structured storage library (`ol
 | 3 | `registryExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` registry key or value argument consumed by `RegisterActiveObjectExt` when dispatching through `CreateActiveObjectMoniker`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `CO_E_NOTINITIALIZED`, `S_OK`
+- **Possible Error / Status Codes:** `CO_E_NOTINITIALIZED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeRegisterActiveObjectExt(0ULL, nullptr, 0U, 0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -11381,7 +11381,7 @@ Registers the specified window as one that can be the target of an OLE drag-and-
 | 1 | `pDropTarget` | `void*` | `in` | `8/4B` | Pointer to the IDropTarget interface on the object that is to be the target of a drag-and-drop operation in a specified window. This interface is used to communicate OLE drag-and-drop information for that window. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following. Note If you use CoInitialize or CoInitializeEx instead of OleInitialize to initialize COM, RegisterDragDrop will always return an E_OUTOFMEMORY error.
-- **Possible Error / Status Codes:** `S_OK`, `DRAGDROP_E_INVALIDHWND`, `DRAGDROP_E_ALREADYREGISTERED`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `DRAGDROP_E_INVALIDHWND`, `DRAGDROP_E_ALREADYREGISTERED`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeRegisterDragDrop(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -11404,7 +11404,7 @@ Frees the specified storage medium. In `ole32.dll`, it accepts 1 parameter(s) (`
 | 0 | `STGMEDIUM` | `void*` | `in` | `8/4B` | Pointer to the storage medium that is to be freed. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeReleaseStgMedium(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -11426,7 +11426,7 @@ Routine `RevokeActiveObjectExt` in the OLE and structured storage library (`ole3
 | 1 | `reserved` | `void*` | `in, opt` | `8/4B` | Reserved ABI parameter (`void*`); ignored by the retired stub. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `CO_E_NOTINITIALIZED`, `S_OK`
+- **Possible Error / Status Codes:** `CO_E_NOTINITIALIZED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeRevokeActiveObjectExt(0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -11448,7 +11448,7 @@ Revokes the registration of the specified application window as a potential targ
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Handle to a window previously registered as a target for an OLE drag-and-drop operation. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
-- **Possible Error / Status Codes:** `S_OK`, `DRAGDROP_E_NOTREGISTERED`, `DRAGDROP_E_INVALIDHWND`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `DRAGDROP_E_NOTREGISTERED`, `DRAGDROP_E_INVALIDHWND`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeRevokeDragDrop(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -11473,7 +11473,7 @@ Creates an agile reference for an object specified by the given interface. (Forw
 | 3 | `iAgileReference` | `void**` | `out` | `8/4B` | The agile reference for the object. Call the Resolve method to localize the object into the apartment in which Resolve is called. |
 
 - **Returns:** This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_NOINTERFACE`, `CO_E_NOT_SUPPORTED`, `E_UNEXPECTED`, `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_INFO_LENGTH_MISMATCH`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_NOINTERFACE`, `CO_E_NOT_SUPPORTED`, `E_UNEXPECTED`, `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_INFO_LENGTH_MISMATCH`
 ```cpp
 void* iAgileReferenceOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeRoGetAgileReference(0, nullptr, nullptr, &iAgileReferenceOut);
@@ -11488,7 +11488,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_200`
-- **Signature:** `void CBNT_WINAPI SNB_UserFree(std::uint32_t* rpcFlags, void* userObject)`
+- **Signature:** `void CBNT_WINAPI SNB_UserFree(std::uint32_t* oleFlags, void* snb)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11510,7 +11510,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_220`, `combase!SNB_UserFree64`
-- **Signature:** `void CBNT_WINAPI SNB_UserFree64(std::uint32_t* rpcFlags, void* userObject)`
+- **Signature:** `void CBNT_WINAPI SNB_UserFree64(std::uint32_t* oleFlags, void* snb)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11532,7 +11532,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_198`, `combase!SNB_UserMarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI SNB_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI SNB_UserMarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void* snb)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11556,7 +11556,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_218`, `combase!SNB_UserMarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI SNB_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI SNB_UserMarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void* snb)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11580,7 +11580,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_197`, `combase!SNB_UserSize`
-- **Signature:** `std::uint32_t CBNT_WINAPI SNB_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, void* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI SNB_UserSize(std::uint32_t* oleFlags, std::uint32_t wireSize, void* snb)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11604,7 +11604,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_217`, `combase!SNB_UserSize64`
-- **Signature:** `std::uint32_t CBNT_WINAPI SNB_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, void* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI SNB_UserSize64(std::uint32_t* oleFlags, std::uint32_t wireSize, void* snb)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11628,7 +11628,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_199`, `combase!SNB_UserUnmarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI SNB_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI SNB_UserUnmarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void* snb)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11652,7 +11652,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_219`, `combase!SNB_UserUnmarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI SNB_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI SNB_UserUnmarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void* snb)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11677,7 +11677,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_204`, `combase!STGMEDIUM_UserFree`
 - **Callers (1 across corpus):** `sti!STGMEDIUM_UserFree_0`
-- **Signature:** `void CBNT_WINAPI STGMEDIUM_UserFree(std::uint32_t* rpcFlags, void* userObject)`
+- **Signature:** `void CBNT_WINAPI STGMEDIUM_UserFree(std::uint32_t* oleFlags, void* stgmedium)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11700,7 +11700,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_224`, `combase!STGMEDIUM_UserFree64`
 - **Callers (1 across corpus):** `sti!STGMEDIUM_UserFree64_0`
-- **Signature:** `void CBNT_WINAPI STGMEDIUM_UserFree64(std::uint32_t* rpcFlags, void* userObject)`
+- **Signature:** `void CBNT_WINAPI STGMEDIUM_UserFree64(std::uint32_t* oleFlags, void* stgmedium)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11746,7 +11746,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_202`, `combase!STGMEDIUM_UserMarshal`
 - **Callers (1 across corpus):** `sti!STGMEDIUM_UserMarshal_0`
-- **Signature:** `std::uint8_t* CBNT_WINAPI STGMEDIUM_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI STGMEDIUM_UserMarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void* stgmedium)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11771,7 +11771,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_222`, `combase!STGMEDIUM_UserMarshal64`
 - **Callers (1 across corpus):** `sti!STGMEDIUM_UserMarshal64_0`
-- **Signature:** `std::uint8_t* CBNT_WINAPI STGMEDIUM_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI STGMEDIUM_UserMarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void* stgmedium)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11821,7 +11821,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_201`, `combase!STGMEDIUM_UserSize`
 - **Callers (1 across corpus):** `sti!STGMEDIUM_UserSize_0`
-- **Signature:** `std::uint32_t CBNT_WINAPI STGMEDIUM_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, void* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI STGMEDIUM_UserSize(std::uint32_t* oleFlags, std::uint32_t wireSize, void* stgmedium)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11846,7 +11846,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_221`, `combase!STGMEDIUM_UserSize64`
 - **Callers (1 across corpus):** `sti!STGMEDIUM_UserSize64_0`
-- **Signature:** `std::uint32_t CBNT_WINAPI STGMEDIUM_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, void* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI STGMEDIUM_UserSize64(std::uint32_t* oleFlags, std::uint32_t wireSize, void* stgmedium)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11896,7 +11896,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_203`, `combase!STGMEDIUM_UserUnmarshal`
 - **Callers (1 across corpus):** `sti!STGMEDIUM_UserUnmarshal_0`
-- **Signature:** `std::uint8_t* CBNT_WINAPI STGMEDIUM_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI STGMEDIUM_UserUnmarshal(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void* stgmedium)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11921,7 +11921,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!Ordinal_223`, `combase!STGMEDIUM_UserUnmarshal64`
 - **Callers (1 across corpus):** `sti!STGMEDIUM_UserUnmarshal64_0`
-- **Signature:** `std::uint8_t* CBNT_WINAPI STGMEDIUM_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI STGMEDIUM_UserUnmarshal64(std::uint32_t* oleFlags, std::uint8_t* wireBuffer, void* stgmedium)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11979,7 +11979,7 @@ The SetConvertStg function sets the convert bit in a storage object to indicate 
 | 1 | `fConvert` | `std::int32_t` | `in` | `4/4B` | If TRUE , sets the conversion bit for the object to indicate the object is to be converted when opened. If FALSE , clears the conversion bit. |
 
 - **Returns:** See the IStorage::CreateStream , IStorage::OpenStream , ISequentialStream::Read , and ISequentialStream::Write methods for possible storage and stream access errors.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeSetConvertStg(nullptr, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12001,7 +12001,7 @@ Routine `SetDocumentBitStg` in the OLE and structured storage library (`ole32.dl
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeSetDocumentBitStg(nullptr, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12024,7 +12024,7 @@ Sets the error information object for the current logical thread of execution. (
 | 1 | `perrinfo` | `void*` | `in, opt` | `8/4B` | An error object. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `DISP_E_EXCEPTION`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `DISP_E_EXCEPTION`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeSetErrorInfo(0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12057,7 +12057,7 @@ if (auto res = CbNt::Layers::Ole32::InvokeSetOleautModule(nullptr); !res.has_val
 Routine `SetWOWThunkGlobalPtr` in the OLE and structured storage library (`ole32.dll`) configures WoW64 thunk global ptr; is called by `ole32!CAntiMoniker::`vector deleting destructor'`, `ole32!CBaseMoniker::`vector deleting destructor'`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
-- **Callers (21 across corpus):** `ole32!CAntiMoniker::`vector deleting destructor'`, `ole32!CBaseMoniker::`vector deleting destructor'`, `ole32!CDefLink::`vector deleting destructor'`, `ole32!CFileMoniker::`vector deleting destructor'`, `ole32!CFrameFilter::`vector deleting destructor'`, `ole32!CItemMoniker::`vector deleting destructor'`
+- **Callers (21 across corpus):** `` ole32!CAntiMoniker::`vector deleting destructor' ``, `` ole32!CBaseMoniker::`vector deleting destructor' ``, `` ole32!CDefLink::`vector deleting destructor' ``, `` ole32!CFileMoniker::`vector deleting destructor' ``, `` ole32!CFrameFilter::`vector deleting destructor' ``, `` ole32!CItemMoniker::`vector deleting destructor' ``
 - **Signature:** `void CBNT_WINAPI SetWOWThunkGlobalPtr(void* objectContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -12107,7 +12107,7 @@ Routine `StdTypesRegisterServer` in the OLE and structured storage library (`ole
 - **Signature:** `std::int32_t CBNT_WINAPI StdTypesRegisterServer()`
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `ERROR_SUCCESS`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeStdTypesRegisterServer();
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12235,7 +12235,7 @@ The StgCreatePropSetStg function creates a property set storage object from a sp
 | 2 | `ppPropSetStg` | `void**` | `out` | `8/4B` | A pointer to IPropertySetStorage * pointer variable that receives the interface pointer to the property-set storage object. |
 
 - **Returns:** This function supports the standard return value E_INVALIDARG as well as the following:
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 void* ppPropSetStgOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeStgCreatePropSetStg(nullptr, 0U, &ppPropSetStgOut);
@@ -12362,7 +12362,7 @@ The StgIsStorageFile function indicates whether a particular disk file contains 
 | 0 | `pwcsName` | `const wchar_t*` | `in` | `8/4B` | Pointer to the null-terminated Unicode string name of the disk file to be examined. The pwcsName parameter is passed uninterpreted to the underlying file system. |
 
 - **Returns:** StgIsStorageFile function can also return any file system errors or system errors wrapped in an HRESULT . See Error Handling Strategies and Handling Unknown Errors
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeStgIsStorageFile(L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12508,14 +12508,14 @@ Routine `StgOpenStorageOnHandle` in the OLE and structured storage library (`ole
 
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `coml2!StgOpenStorageOnHandle`
-- **Signature:** `std::int32_t CBNT_WINAPI StgOpenStorageOnHandle(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, const void* riid, void** ppObjectOpen)`
+- **Signature:** `std::int32_t CBNT_WINAPI StgOpenStorageOnHandle(std::uintptr_t comSubject, std::uintptr_t comAttribute, std::uintptr_t comControl, std::uintptr_t comExtent, const void* riid, void** ppObjectOpen)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for COM/WinRT activation or marshaling routine `StgOpenStorageOnHandle`. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for COM/WinRT activation or marshaling routine `StgOpenStorageOnHandle`. |
-| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for COM/WinRT activation or marshaling routine `StgOpenStorageOnHandle`. |
-| 3 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Tertiary`) recovered from cross-module export declaration for COM/WinRT activation or marshaling routine `StgOpenStorageOnHandle`. |
+| 0 | `comSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `StgOpenStorageOnHandle` when dispatching through `StgOpenStorageOnHandle`. |
+| 1 | `comAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `StgOpenStorageOnHandle` when dispatching through `StgOpenStorageOnHandle`. |
+| 2 | `comControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `StgOpenStorageOnHandle` when dispatching through `StgOpenStorageOnHandle`. |
+| 3 | `comExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `StgOpenStorageOnHandle` when dispatching through `StgOpenStorageOnHandle`. |
 | 4 | `riid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying riid input data. |
 | 5 | `ppObjectOpen` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned object open. |
 
@@ -12620,7 +12620,7 @@ Converts a CLSID into a string of printable characters. Different CLSIDs always 
 | 1 | `outStr` | `void*` | `out` | `8/4B` | The address of a pointer variable that receives a pointer to the resulting string. The string that represents rclsid includes enclosing braces. |
 
 - **Returns:** This function can return the standard return values E_OUTOFMEMORY and S_OK.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_INVALIDARG`, `EINVAL`, `ERANGE`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`, `EINVAL`, `ERANGE`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeStringFromCLSID(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12666,7 +12666,7 @@ Converts an interface identifier into a string of printable characters. (Forward
 | 1 | `outStr` | `wchar_t**` | `out` | `8/4B` | The address of a pointer variable that receives a pointer to the resulting string. The string that represents rclsid includes enclosing braces. |
 
 - **Returns:** This function can return the standard return values E_OUTOFMEMORY and S_OK.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeStringFromIID(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12683,7 +12683,7 @@ Export `UpdateDCOMSettings` in `ole32.dll` updates DCOM settings; it resolves at
 - **Signature:** `void CBNT_WINAPI UpdateDCOMSettings()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeUpdateDCOMSettings(); !res.has_value()) { /* handle load error */ }
 ```
@@ -12729,7 +12729,7 @@ Routine `UtConvertDvtd16toDvtd32` in the OLE and structured storage library (`ol
 | 2 | `dst` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for dst. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_UNEXPECTED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Possible Error / Status Codes:** `E_UNEXPECTED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 std::int32_t outIntVal{};
 wchar_t dstBuf[64]{};
@@ -12756,7 +12756,7 @@ Routine `UtConvertDvtd32toDvtd16` in the OLE and structured storage library (`ol
 | 2 | `dst` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for dst. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_UNEXPECTED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `E_UNEXPECTED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 std::int32_t outIntVal{};
 char dstBuf[64]{};
@@ -12772,7 +12772,7 @@ Routine `UtGetDvtd16Info` in the OLE and structured storage library (`ole32.dll`
 
 - **Internal Behavior / Modes:** Executes 10 conditional branch(es) and 3 loop(s) across ~98 decompiled lines.
 - **Callers (2 across corpus):** `ole32!Convert10TargetDevice`, `ole32!UtReadOlePresStmHeader`
-- **Signature:** `std::int32_t CBNT_WINAPI UtGetDvtd16Info(std::uintptr_t contextValue, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI UtGetDvtd16Info(std::uintptr_t oleLength, std::uint32_t* oleValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12780,7 +12780,7 @@ Routine `UtGetDvtd16Info` in the OLE and structured storage library (`ole32.dll`
 | 1 | `oleValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `UtGetDvtd16Info` with OLE/COM output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::Ole32::InvokeUtGetDvtd16Info(0ULL, &outValueVal);
@@ -12796,7 +12796,7 @@ Routine `UtGetDvtd32Info` in the OLE and structured storage library (`ole32.dll`
 - **Internal Behavior / Modes:** Executes 10 conditional branch(es) and 0 loop(s) across ~94 decompiled lines.
 - **Direct Callees:** `ole32!safe_lstrlenW`
 - **Callers (2 across corpus):** `ole32!Convert20TargetDevice`, `ole32!UtWriteOlePresStmHeader`
-- **Signature:** `std::int32_t CBNT_WINAPI UtGetDvtd32Info(void* ptd, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI UtGetDvtd32Info(void* ptd, std::uint32_t* oleValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12804,7 +12804,7 @@ Routine `UtGetDvtd32Info` in the OLE and structured storage library (`ole32.dll`
 | 1 | `oleValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `UtGetDvtd32Info` with OLE/COM output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::Ole32::InvokeUtGetDvtd32Info(nullptr, &outValueVal);
@@ -12870,7 +12870,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 | 4 | `riid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing riid storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `STATUS_BUFFER_OVERFLOW`
+- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 std::uint32_t pFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeWdtpInterfacePointer_UserMarshal(&pFlagsVal, 0U, nullptr, nullptr, nullptr);
@@ -12885,7 +12885,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!WdtpInterfacePointer_UserMarshal64`; Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!WdtpInterfacePointer_UserMarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI WdtpInterfacePointer_UserMarshal64(void* uSER_MARSHAL_CB, std::uint32_t wireBuffer, std::uint8_t* userObject, void* iUnknown, const void* gUID)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI WdtpInterfacePointer_UserMarshal64(void* uSER_MARSHAL_CB, std::uint32_t wireBuffer, std::uint8_t* pContext, void* iUnknown, const void* gUID)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12896,7 +12896,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 | 4 | `gUID` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying g uid input data. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `STATUS_BUFFER_OVERFLOW`
+- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeWdtpInterfacePointer_UserMarshal64(nullptr, 0U, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -12910,7 +12910,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!WdtpInterfacePointer_UserSize`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!WdtpInterfacePointer_UserSize`
-- **Signature:** `std::uintptr_t CBNT_WINAPI WdtpInterfacePointer_UserSize(std::uintptr_t rpcFlags, std::uint8_t dwDestCtx, std::uint32_t userObject, void* pUnk, void* riid)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI WdtpInterfacePointer_UserSize(std::uintptr_t oleFlags, std::uint8_t dwDestCtx, std::uint32_t oleObject, void* pUnk, void* riid)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12935,7 +12935,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!WdtpInterfacePointer_UserSize64`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!WdtpInterfacePointer_UserSize64`
-- **Signature:** `std::uint32_t CBNT_WINAPI WdtpInterfacePointer_UserSize64(void* uSER_MARSHAL_CB, std::uint32_t wireSize, std::uint32_t userObject, void* iUnknown, const void* gUID)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WdtpInterfacePointer_UserSize64(void* uSER_MARSHAL_CB, std::uint32_t wireSize, std::uint32_t m_int, void* iUnknown, const void* gUID)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13067,7 +13067,7 @@ The WriteFmtUserTypeStg function writes a clipboard format and user type to the 
 | 2 | `userType` | `wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated Unicode string that specifies the object's current user type. |
 
 - **Returns:** This function returns HRESULT.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 wchar_t userTypeBuf[64]{};
 const auto res = CbNt::Layers::Ole32::InvokeWriteFmtUserTypeStg(nullptr, 0U, userTypeBuf);
@@ -13083,7 +13083,7 @@ Routine `WriteOleStg` in the OLE and structured storage library (`ole32.dll`) wr
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~18 decompiled lines.
 - **Direct Callees:** `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!WriteOleStgEx`
 - **Callers (3 across corpus):** `ole32!CDefObject::InitNew`, `ole32!CDefObject::Load`, `ole32!wCreateStgAroundNative`
-- **Signature:** `std::int32_t CBNT_WINAPI WriteOleStg(void* pstg, void* pOleObj, std::uintptr_t contextValue, void** pv)`
+- **Signature:** `std::int32_t CBNT_WINAPI WriteOleStg(void* pstg, void* pOleObj, std::uintptr_t reservedAbiField, void** pv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13120,7 +13120,7 @@ Routine `WriteStorageProperties` in the OLE and structured storage library (`ole
 | 3 | `userType` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for user type. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 wchar_t userTypeBuf[64]{};
 const auto res = CbNt::Layers::Ole32::InvokeWriteStorageProperties(nullptr, nullptr, 0U, userTypeBuf);
@@ -13144,7 +13144,7 @@ Routine `WriteStringStream` in the OLE and structured storage library (`ole32.dl
 | 1 | `src` | `const wchar_t*` | `in, opt` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying src. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeWriteStringStream(nullptr, L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }

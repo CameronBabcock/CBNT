@@ -431,8 +431,9 @@ int ChildUcrtExecvLive()
         return 91;
     }
     const char* argvChild[3] = { selfPath, "--child-exec=ucrt_noop", nullptr };
-    const auto r = Invoke_execv(selfPath, argvChild);
-    return (r.has_value() && r.value() != -1) ? 0 : 92;
+    CbNt::Testing::ChildOutcomeTracker childVerify;
+    childVerify.VerifyNe(Invoke_execv(selfPath, argvChild), -1, "_execv[live]");
+    return childVerify.ExitCode();
 }
 
 int ChildUcrtEnvCwdState()
@@ -458,16 +459,38 @@ int ChildUcrtEnvCwdState()
     if (Invoke_putenv("CBNT_VAR_A=Alpha1").value() != 0) return 11;
     if (Invoke_o_putenv("CBNT_VAR_A=Alpha2").value() != 0) return 12;
     if (Invoke_putenv_s("CBNT_VAR_A", "Alpha3").value() != 0) return 13;
-    if (Invoke_o_putenv_s("CBNT_VAR_A", "Alpha4").value() != 0) return 14;
-    const char* ga = Invokegetenv("CBNT_VAR_A").value();
-    if (ga == nullptr || std::strcmp(ga, "Alpha3") != 0) return 15;
-    const char* gao = Invoke_o_getenv("CBNT_VAR_A").value();
-    if (gao == nullptr || std::strcmp(gao, "Alpha4") != 0) return 16;
+    childVerify.VerifyEq(Invoke_o_putenv_s("CBNT_VAR_A", "Alpha4"), 0ULL, "_o__putenv_s");
+    {
+        const auto rGa = Invokegetenv("CBNT_VAR_A");
+        childVerify.VerifyNonNull(rGa, "getenv[CBNT_VAR_A]");
+        childVerify.VerifyCond(rGa.has_value() && *rGa != nullptr && std::strcmp(*rGa, "Alpha3") == 0, "getenv[Alpha3]");
+        childVerify.VerifyNull(Invokegetenv("CBNT_NO_SUCH_ENV_999"), "getenv[missing]");
+
+        const auto rGao = Invoke_o_getenv("CBNT_VAR_A");
+        childVerify.VerifyNonNull(rGao, "_o_getenv[CBNT_VAR_A]");
+        childVerify.VerifyCond(rGao.has_value() && *rGao != nullptr && std::strcmp(*rGao, "Alpha4") == 0, "_o_getenv[Alpha4]");
+        childVerify.VerifyNull(Invoke_o_getenv("CBNT_NO_SUCH_ENV_999"), "_o_getenv[missing]");
+    }
     {
         char buf[64]{};
-        std::size_t req = 0U;
-        if (Invokegetenv_s(&req, buf, sizeof(buf), "CBNT_VAR_A").value() != 0 || std::strcmp(buf, "Alpha3") != 0) return 17;
-        if (Invoke_o_getenv_s(&req, buf, sizeof(buf), "CBNT_VAR_A").value() != 0 || std::strcmp(buf, "Alpha4") != 0) return 18;
+        char tinyBuf[2]{};
+        std::size_t reqLen = 0U;
+        childVerify.VerifyEq(Invokegetenv_s(&reqLen, nullptr, 0U, "CBNT_VAR_A"), 0ULL, "getenv_s[size_query]");
+        childVerify.VerifyCond(reqLen == 7U, "getenv_s[req_len]");
+        childVerify.VerifyEq(Invokegetenv_s(&reqLen, buf, sizeof(buf), "CBNT_VAR_A"), 0ULL, "getenv_s[fill]");
+        childVerify.VerifyCond(reqLen == 7U && std::strcmp(buf, "Alpha3") == 0, "getenv_s[Alpha3]");
+        childVerify.VerifyEq(Invokegetenv_s(&reqLen, tinyBuf, sizeof(tinyBuf), "CBNT_VAR_A"), 34ULL /*ERANGE*/, "getenv_s[small]");
+        childVerify.VerifyEq(Invokegetenv_s(&reqLen, buf, sizeof(buf), "CBNT_NO_SUCH_ENV_999"), 0ULL, "getenv_s[missing]");
+        childVerify.VerifyCond(reqLen == 0U, "getenv_s[missing_zero]");
+
+        reqLen = 0U;
+        childVerify.VerifyEq(Invoke_o_getenv_s(&reqLen, nullptr, 0U, "CBNT_VAR_A"), 0ULL, "_o_getenv_s[size_query]");
+        childVerify.VerifyCond(reqLen == 7U, "_o_getenv_s[req_len]");
+        childVerify.VerifyEq(Invoke_o_getenv_s(&reqLen, buf, sizeof(buf), "CBNT_VAR_A"), 0ULL, "_o_getenv_s[fill]");
+        childVerify.VerifyCond(reqLen == 7U && std::strcmp(buf, "Alpha4") == 0, "_o_getenv_s[Alpha4]");
+        childVerify.VerifyEq(Invoke_o_getenv_s(&reqLen, tinyBuf, sizeof(tinyBuf), "CBNT_VAR_A"), 34ULL /*ERANGE*/, "_o_getenv_s[small]");
+        childVerify.VerifyEq(Invoke_o_getenv_s(&reqLen, buf, sizeof(buf), "CBNT_NO_SUCH_ENV_999"), 0ULL, "_o_getenv_s[missing]");
+        childVerify.VerifyCond(reqLen == 0U, "_o_getenv_s[missing_zero]");
     }
     {
         char* dup = nullptr;
@@ -482,15 +505,37 @@ int ChildUcrtEnvCwdState()
     if (Invoke_o_wputenv(L"CBNT_VAR_W=Wide2").value() != 0) return 22;
     if (Invoke_wputenv_s(L"CBNT_VAR_W", L"Wide3").value() != 0) return 23;
     if (Invoke_o_wputenv_s(L"CBNT_VAR_W", L"Wide4").value() != 0) return 24;
-    const wchar_t* gw = Invoke_wgetenv(L"CBNT_VAR_W").value();
-    if (gw == nullptr || std::wcscmp(gw, L"Wide3") != 0) return 25;
-    const wchar_t* gwo = Invoke_o_wgetenv(L"CBNT_VAR_W").value();
-    if (gwo == nullptr || std::wcscmp(gwo, L"Wide4") != 0) return 26;
+    {
+        const auto rGw = Invoke_wgetenv(L"CBNT_VAR_W");
+        childVerify.VerifyNonNull(rGw, "_wgetenv[CBNT_VAR_W]");
+        childVerify.VerifyCond(rGw.has_value() && *rGw != nullptr && std::wcscmp(*rGw, L"Wide3") == 0, "_wgetenv[Wide3]");
+        childVerify.VerifyNull(Invoke_wgetenv(L"CBNT_NO_SUCH_ENV_999"), "_wgetenv[missing]");
+
+        const auto rGwo = Invoke_o_wgetenv(L"CBNT_VAR_W");
+        childVerify.VerifyNonNull(rGwo, "_o__wgetenv[CBNT_VAR_W]");
+        childVerify.VerifyCond(rGwo.has_value() && *rGwo != nullptr && std::wcscmp(*rGwo, L"Wide4") == 0, "_o__wgetenv[Wide4]");
+        childVerify.VerifyNull(Invoke_o_wgetenv(L"CBNT_NO_SUCH_ENV_999"), "_o__wgetenv[missing]");
+    }
     {
         wchar_t buf[64]{};
-        std::size_t req = 0U;
-        if (Invoke_wgetenv_s(&req, buf, 64U, L"CBNT_VAR_W").value() != 0 || std::wcscmp(buf, L"Wide3") != 0) return 27;
-        if (Invoke_o_wgetenv_s(&req, buf, 64U, L"CBNT_VAR_W").value() != 0 || std::wcscmp(buf, L"Wide4") != 0) return 28;
+        wchar_t tinyBuf[2]{};
+        std::size_t reqLen = 0U;
+        childVerify.VerifyEq(Invoke_wgetenv_s(&reqLen, nullptr, 0U, L"CBNT_VAR_W"), 0ULL, "_wgetenv_s[size_query]");
+        childVerify.VerifyCond(reqLen == 6U, "_wgetenv_s[req_len]");
+        childVerify.VerifyEq(Invoke_wgetenv_s(&reqLen, buf, 64U, L"CBNT_VAR_W"), 0ULL, "_wgetenv_s[fill]");
+        childVerify.VerifyCond(reqLen == 6U && std::wcscmp(buf, L"Wide3") == 0, "_wgetenv_s[Wide3]");
+        childVerify.VerifyEq(Invoke_wgetenv_s(&reqLen, tinyBuf, 2U, L"CBNT_VAR_W"), 34ULL /*ERANGE*/, "_wgetenv_s[small]");
+        childVerify.VerifyEq(Invoke_wgetenv_s(&reqLen, buf, 64U, L"CBNT_NO_SUCH_ENV_999"), 0ULL, "_wgetenv_s[missing]");
+        childVerify.VerifyCond(reqLen == 0U, "_wgetenv_s[missing_zero]");
+
+        reqLen = 0U;
+        childVerify.VerifyEq(Invoke_o_wgetenv_s(&reqLen, nullptr, 0U, L"CBNT_VAR_W"), 0ULL, "_o__wgetenv_s[size_query]");
+        childVerify.VerifyCond(reqLen == 6U, "_o__wgetenv_s[req_len]");
+        childVerify.VerifyEq(Invoke_o_wgetenv_s(&reqLen, buf, 64U, L"CBNT_VAR_W"), 0ULL, "_o__wgetenv_s[fill]");
+        childVerify.VerifyCond(reqLen == 6U && std::wcscmp(buf, L"Wide4") == 0, "_o__wgetenv_s[Wide4]");
+        childVerify.VerifyEq(Invoke_o_wgetenv_s(&reqLen, tinyBuf, 2U, L"CBNT_VAR_W"), 34ULL /*ERANGE*/, "_o__wgetenv_s[small]");
+        childVerify.VerifyEq(Invoke_o_wgetenv_s(&reqLen, buf, 64U, L"CBNT_NO_SUCH_ENV_999"), 0ULL, "_o__wgetenv_s[missing]");
+        childVerify.VerifyCond(reqLen == 0U, "_o__wgetenv_s[missing_zero]");
     }
     {
         wchar_t* dup = nullptr;
@@ -506,23 +551,52 @@ int ChildUcrtEnvCwdState()
         ScopedTempFile sf(tmp, L"probe.txt", "ok");
         if (!sf.Valid()) return 31;
         if (Invoke_putenv_s("CBNT_SEARCH_DIR", dirA.c_str()).value() != 0) return 32;
-        if (Invoke_o_putenv_s("CBNT_SEARCH_DIR", dirA.c_str()).value() != 0) return 32;
+        childVerify.VerifyEq(Invoke_o_putenv_s("CBNT_SEARCH_DIR", dirA.c_str()), 0ULL, "_o__putenv_s[search_dir]");
         char foundA[MAX_PATH]{};
-        static_cast<void>(Invoke_searchenv("probe.txt", "CBNT_SEARCH_DIR", foundA));
-        if (foundA[0] == '\0') return 33;
+        childVerify.VerifyVoid(Invoke_searchenv("probe.txt", "CBNT_SEARCH_DIR", foundA), "_searchenv[found]");
+        childVerify.VerifyCond(foundA[0] != '\0', "_searchenv[nonempty]");
+        foundA[0] = 'X';
+        childVerify.VerifyVoid(Invoke_searchenv("__cbnt_no_such_999.xyz", "CBNT_SEARCH_DIR", foundA), "_searchenv[missing]");
+        childVerify.VerifyCond(foundA[0] == '\0', "_searchenv[empty]");
+
         foundA[0] = '\0';
-        static_cast<void>(Invoke_o_searchenv("probe.txt", "CBNT_SEARCH_DIR", foundA));
-        if (foundA[0] == '\0') return 34;
+        childVerify.VerifyVoid(Invoke_o_searchenv("probe.txt", "CBNT_SEARCH_DIR", foundA), "_o__searchenv[found]");
+        childVerify.VerifyCond(foundA[0] != '\0', "_o__searchenv[nonempty]");
+        foundA[0] = 'X';
+        childVerify.VerifyVoid(Invoke_o_searchenv("__cbnt_no_such_999.xyz", "CBNT_SEARCH_DIR", foundA), "_o__searchenv[missing]");
+        childVerify.VerifyCond(foundA[0] == '\0', "_o__searchenv[empty]");
+
         if (Invoke_searchenv_s("probe.txt", "CBNT_SEARCH_DIR", foundA, MAX_PATH).value() != 0) return 35;
-        if (Invoke_o_searchenv_s("probe.txt", "CBNT_SEARCH_DIR", foundA, MAX_PATH).value() != 0) return 36;
+
+        foundA[0] = '\0';
+        childVerify.VerifyEq(Invoke_o_searchenv_s("probe.txt", "CBNT_SEARCH_DIR", foundA, MAX_PATH), 0ULL, "_o__searchenv_s[found]");
+        childVerify.VerifyCond(foundA[0] != '\0', "_o__searchenv_s[nonempty]");
+        foundA[0] = 'X';
+        childVerify.VerifyEq(Invoke_o_searchenv_s("__cbnt_no_such_999.xyz", "CBNT_SEARCH_DIR", foundA, MAX_PATH), 2ULL /*ENOENT*/, "_o__searchenv_s[missing]");
+        childVerify.VerifyCond(foundA[0] == '\0', "_o__searchenv_s[empty]");
+
         wchar_t foundW[MAX_PATH]{};
-        static_cast<void>(Invoke_wsearchenv(L"probe.txt", L"CBNT_SEARCH_DIR", foundW));
-        if (foundW[0] == L'\0') return 37;
+        childVerify.VerifyVoid(Invoke_wsearchenv(L"probe.txt", L"CBNT_SEARCH_DIR", foundW), "_wsearchenv[found]");
+        childVerify.VerifyCond(foundW[0] != L'\0', "_wsearchenv[nonempty]");
+        foundW[0] = L'X';
+        childVerify.VerifyVoid(Invoke_wsearchenv(L"__cbnt_no_such_999.xyz", L"CBNT_SEARCH_DIR", foundW), "_wsearchenv[missing]");
+        childVerify.VerifyCond(foundW[0] == L'\0', "_wsearchenv[empty]");
+
         foundW[0] = L'\0';
-        static_cast<void>(Invoke_o_wsearchenv(L"probe.txt", L"CBNT_SEARCH_DIR", foundW));
-        if (foundW[0] == L'\0') return 38;
+        childVerify.VerifyVoid(Invoke_o_wsearchenv(L"probe.txt", L"CBNT_SEARCH_DIR", foundW), "_o__wsearchenv[found]");
+        childVerify.VerifyCond(foundW[0] != L'\0', "_o__wsearchenv[nonempty]");
+        foundW[0] = L'X';
+        childVerify.VerifyVoid(Invoke_o_wsearchenv(L"__cbnt_no_such_999.xyz", L"CBNT_SEARCH_DIR", foundW), "_o__wsearchenv[missing]");
+        childVerify.VerifyCond(foundW[0] == L'\0', "_o__wsearchenv[empty]");
+
         if (Invoke_wsearchenv_s(L"probe.txt", L"CBNT_SEARCH_DIR", foundW, MAX_PATH).value() != 0) return 39;
-        if (Invoke_o_wsearchenv_s(L"probe.txt", L"CBNT_SEARCH_DIR", foundW, MAX_PATH).value() != 0) return 40;
+
+        foundW[0] = L'\0';
+        childVerify.VerifyEq(Invoke_o_wsearchenv_s(L"probe.txt", L"CBNT_SEARCH_DIR", foundW, MAX_PATH), 0ULL, "_o__wsearchenv_s[found]");
+        childVerify.VerifyCond(foundW[0] != L'\0', "_o__wsearchenv_s[nonempty]");
+        foundW[0] = L'X';
+        childVerify.VerifyEq(Invoke_o_wsearchenv_s(L"__cbnt_no_such_999.xyz", L"CBNT_SEARCH_DIR", foundW, MAX_PATH), 2ULL /*ENOENT*/, "_o__wsearchenv_s[missing]");
+        childVerify.VerifyCond(foundW[0] == L'\0', "_o__wsearchenv_s[empty]");
     }
 
     // CWD & Drive: _getcwd/_wgetcwd/_getdcwd/_wgetdcwd/_chdir/_wchdir/_chdrive (+o)
@@ -532,14 +606,31 @@ int ChildUcrtEnvCwdState()
         if (Invoke_getcwd(origA, MAX_PATH).value() == nullptr) return 41;
         if (Invoke_o_getcwd(origA, MAX_PATH).value() == nullptr) return 42;
         if (Invoke_wgetcwd(origW, MAX_PATH).value() == nullptr) return 43;
-        if (Invoke_o_wgetcwd(origW, MAX_PATH).value() == nullptr) return 44;
+        wchar_t tinyW[2]{};
+        {
+            const auto rOWgetcwd = Invoke_o_wgetcwd(origW, MAX_PATH);
+            childVerify.VerifyNonNull(rOWgetcwd, "_o__wgetcwd[live]");
+            childVerify.VerifyCond(rOWgetcwd.has_value() && *rOWgetcwd == origW && origW[0] != L'\0', "_o__wgetcwd[nonempty]");
+            childVerify.VerifyNull(Invoke_o_wgetcwd(tinyW, 2), "_o__wgetcwd[small]");
+        }
         const int drv = Invoke_getdrive().value();
         char dA[MAX_PATH]{};
+        char tinyA[2]{};
         wchar_t dW[MAX_PATH]{};
         if (Invoke_getdcwd(drv, dA, MAX_PATH).value() == nullptr) return 45;
-        if (Invoke_o_getdcwd(drv, dA, MAX_PATH).value() == nullptr) return 46;
+        {
+            const auto rOGetdcwd = Invoke_o_getdcwd(drv, dA, MAX_PATH);
+            childVerify.VerifyNonNull(rOGetdcwd, "_o__getdcwd[live]");
+            childVerify.VerifyCond(rOGetdcwd.has_value() && *rOGetdcwd == dA && dA[0] != '\0', "_o__getdcwd[nonempty]");
+            childVerify.VerifyNull(Invoke_o_getdcwd(drv, tinyA, 2), "_o__getdcwd[small]");
+        }
         if (Invoke_wgetdcwd(drv, dW, MAX_PATH).value() == nullptr) return 47;
-        if (Invoke_o_wgetdcwd(drv, dW, MAX_PATH).value() == nullptr) return 48;
+        {
+            const auto rOWgetdcwd = Invoke_o_wgetdcwd(drv, dW, MAX_PATH);
+            childVerify.VerifyNonNull(rOWgetdcwd, "_o__wgetdcwd[live]");
+            childVerify.VerifyCond(rOWgetdcwd.has_value() && *rOWgetdcwd == dW && dW[0] != L'\0', "_o__wgetdcwd[nonempty]");
+            childVerify.VerifyNull(Invoke_o_wgetdcwd(drv, tinyW, 2), "_o__wgetdcwd[small]");
+        }
         if (Invoke_chdir(dirA.c_str()).value() != 0) return 49;
         if (Invoke_o_chdir(dirA.c_str()).value() != 0) return 50;
         if (Invoke_wchdir(dirW.c_str()).value() != 0) return 51;
@@ -592,8 +683,8 @@ int ChildUcrtEnvCwdState()
         childVerify.VerifyEq(Invoke_o_setmbcp(curCp), 0ULL, "Invoke_o_setmbcp");
         const int prevCtl = Invoke_configthreadlocale(0).value();
         childVerify.VerifyNe(Invoke_o_configthreadlocale(prevCtl), 0ULL, "Invoke_o_configthreadlocale");
-        static_cast<void>(Invoke_tzset());
-        static_cast<void>(Invoke_o_tzset());
+        childVerify.VerifyVoid(Invoke_tzset(), "_tzset");
+        childVerify.VerifyVoid(Invoke_o_tzset(), "_o__tzset");
         if (Invoke_crt_atexit(std::bit_cast<void*>(&ChildAtexitCb)).value() != 0) return 64;
         if (Invoke_o_crt_atexit(std::bit_cast<void*>(&ChildAtexitCb)).value() != 0) return 65;
         if (Invoke_crt_at_quick_exit(std::bit_cast<void*>(&ChildAtexitCb)).value() != 0) return 66;
@@ -639,7 +730,7 @@ int ChildUcrtEnvCwdState()
             if (p == nullptr) return 73;
             char line[64]{};
             childVerify.VerifyNe(Invokefgets(line, sizeof(line), p), 0ULL, "Invokefgets");
-            if (Invoke_o_pclose(p).value() != 0) return 74;
+            childVerify.VerifyEq(Invoke_o_pclose(p), 0ULL, "_o__pclose[narrow]");
             if (std::strstr(line, "OPOPEN_OK") == nullptr) return 75;
         }
         {
@@ -655,7 +746,7 @@ int ChildUcrtEnvCwdState()
             if (p == nullptr) return 79;
             char line[64]{};
             childVerify.VerifyNe(Invokefgets(line, sizeof(line), p), 0ULL, "Invokefgets");
-            if (Invoke_o_pclose(p).value() != 0) return 80;
+            childVerify.VerifyEq(Invoke_o_pclose(p), 0ULL, "_o__pclose[wide]");
             if (std::strstr(line, "OWPOPEN_OK") == nullptr) return 81;
         }
         // system / _wsystem (+o)
@@ -717,6 +808,7 @@ int ChildUcrtThreads()
 
 int ChildUcrtSpawnExec()
 {
+    CbNt::Testing::ChildOutcomeTracker childVerify;
     // Ensure a hidden drive-directory entry (=C:=C:\) exists in the isolated child's environment block;
     // Windows 11 ucrtbase!construct_environment_block<char> scans forward for '=' without stopping at '\0\0'
     // when invoked with custom envp under runners (Python env=, pwsh, CI) that strip cmd.exe =C: entries.
@@ -735,8 +827,8 @@ int ChildUcrtSpawnExec()
     const wchar_t* envW[2] = { L"CBNT_SPAWN=1", nullptr };
 
     // Synchronous _P_WAIT (= 0) across all narrow & wide _spawn* (+o)
-    if (Invoke_spawnv(_P_WAIT, selfA, argvA).value() != 0) return 11;
-    if (Invoke_o_spawnv(_P_WAIT, selfA, argvA).value() != 0) return 12;
+    childVerify.VerifyEq(Invoke_spawnv(_P_WAIT, selfA, argvA), 0ULL, "_spawnv[wait]");
+    childVerify.VerifyEq(Invoke_o_spawnv(_P_WAIT, selfA, argvA), 0ULL, "_o__spawnv[wait]");
     if (Invoke_spawnve(_P_WAIT, selfA, argvA, envA).value() != 0) return 13;
     if (Invoke_o_spawnve(_P_WAIT, selfA, argvA, envA).value() != 0) return 14;
     if (Invoke_spawnvp(_P_WAIT, selfA, argvA).value() != 0) return 15;
@@ -753,24 +845,28 @@ int ChildUcrtSpawnExec()
     if (Invoke_wspawnvpe(_P_WAIT, selfW, argvW, envW).value() != 0) return 25;
     if (Invoke_o_wspawnvpe(_P_WAIT, selfW, argvW, envW).value() != 0) return 26;
 
-    if (Invoke_spawnl(_P_WAIT, selfA, selfA, "--child-exec=ucrt_noop", static_cast<const char*>(nullptr)).value() != 0) return 27;
-    if (Invoke_spawnle(_P_WAIT, selfA, selfA, "--child-exec=ucrt_noop", static_cast<const char*>(nullptr), envA).value() != 0) return 28;
-    if (Invoke_spawnlp(_P_WAIT, selfA, selfA, "--child-exec=ucrt_noop", static_cast<const char*>(nullptr)).value() != 0) return 29;
-    if (Invoke_spawnlpe(_P_WAIT, selfA, selfA, "--child-exec=ucrt_noop", static_cast<const char*>(nullptr), envA).value() != 0) return 30;
-    if (Invoke_wspawnl(_P_WAIT, selfW, selfW, L"--child-exec=ucrt_noop", static_cast<const wchar_t*>(nullptr)).value() != 0) return 31;
-    if (Invoke_wspawnle(_P_WAIT, selfW, selfW, L"--child-exec=ucrt_noop", static_cast<const wchar_t*>(nullptr), envW).value() != 0) return 32;
-    if (Invoke_wspawnlp(_P_WAIT, selfW, selfW, L"--child-exec=ucrt_noop", static_cast<const wchar_t*>(nullptr)).value() != 0) return 33;
-    if (Invoke_wspawnlpe(_P_WAIT, selfW, selfW, L"--child-exec=ucrt_noop", static_cast<const wchar_t*>(nullptr), envW).value() != 0) return 34;
+    childVerify.VerifyEq(Invoke_spawnl(_P_WAIT, selfA, selfA, "--child-exec=ucrt_noop", static_cast<const char*>(nullptr)), 0ULL, "_spawnl[wait]");
+    childVerify.VerifyEq(Invoke_spawnle(_P_WAIT, selfA, selfA, "--child-exec=ucrt_noop", static_cast<const char*>(nullptr), envA), 0ULL, "_spawnle[wait]");
+    childVerify.VerifyEq(Invoke_spawnlp(_P_WAIT, selfA, selfA, "--child-exec=ucrt_noop", static_cast<const char*>(nullptr)), 0ULL, "_spawnlp[wait]");
+    childVerify.VerifyEq(Invoke_spawnlpe(_P_WAIT, selfA, selfA, "--child-exec=ucrt_noop", static_cast<const char*>(nullptr), envA), 0ULL, "_spawnlpe[wait]");
+    childVerify.VerifyEq(Invoke_wspawnl(_P_WAIT, selfW, selfW, L"--child-exec=ucrt_noop", static_cast<const wchar_t*>(nullptr)), 0ULL, "_wspawnl[wait]");
+    childVerify.VerifyEq(Invoke_wspawnle(_P_WAIT, selfW, selfW, L"--child-exec=ucrt_noop", static_cast<const wchar_t*>(nullptr), envW), 0ULL, "_wspawnle[wait]");
+    childVerify.VerifyEq(Invoke_wspawnlp(_P_WAIT, selfW, selfW, L"--child-exec=ucrt_noop", static_cast<const wchar_t*>(nullptr)), 0ULL, "_wspawnlp[wait]");
+    childVerify.VerifyEq(Invoke_wspawnlpe(_P_WAIT, selfW, selfW, L"--child-exec=ucrt_noop", static_cast<const wchar_t*>(nullptr), envW), 0ULL, "_wspawnlpe[wait]");
 
     // Async _P_NOWAIT (= 1) + _cwait / _o__cwait verifying exact child exit code 42
     {
         const char* argv42[3] = { selfA, "--child-exec=ucrt_exit_42", nullptr };
-        const std::intptr_t hp1 = Invoke_spawnv(_P_NOWAIT, selfA, argv42).value();
+        const auto hp1Res = Invoke_spawnv(_P_NOWAIT, selfA, argv42);
+        childVerify.VerifyNe(hp1Res, -1, "_spawnv[nowait]");
+        const std::intptr_t hp1 = hp1Res.value_or(-1);
         if (hp1 == -1) return 35;
         std::int32_t st1 = 0;
         if (Invoke_cwait(&st1, hp1, 0).value() == -1 || st1 != 42) return 36;
 
-        const std::intptr_t hp2 = Invoke_o_spawnv(_P_NOWAIT, selfA, argv42).value();
+        const auto hp2Res = Invoke_o_spawnv(_P_NOWAIT, selfA, argv42);
+        childVerify.VerifyNe(hp2Res, -1, "_o__spawnv[nowait]");
+        const std::intptr_t hp2 = hp2Res.value_or(-1);
         if (hp2 == -1) return 37;
         std::int32_t st2 = 0;
         if (Invoke_o_cwait(&st2, hp2, 0).value() == -1 || st2 != 42) return 38;
@@ -782,7 +878,7 @@ int ChildUcrtSpawnExec()
         const wchar_t* badW = L"Z:\\cbnt_nonexistent_exec_target_99999.exe";
         const char* ba[2] = { badA, nullptr };
         const wchar_t* bw[2] = { badW, nullptr };
-        if (Invoke_execv(badA, ba).value() != -1) return 40;
+        childVerify.VerifyEq(Invoke_execv(badA, ba), -1, "_execv[missing]");
         if (Invoke_o_execv(badA, ba).value() != -1) return 41;
         if (Invoke_execve(badA, ba, envA).value() != -1) return 42;
         if (Invoke_o_execve(badA, ba, envA).value() != -1) return 43;
@@ -798,16 +894,16 @@ int ChildUcrtSpawnExec()
         if (Invoke_o_wexecvp(badW, bw).value() != -1) return 53;
         if (Invoke_wexecvpe(badW, bw, envW).value() != -1) return 54;
         if (Invoke_o_wexecvpe(badW, bw, envW).value() != -1) return 55;
-        if (Invoke_execl(badA, badA, static_cast<const char*>(nullptr)).value() != -1) return 56;
-        if (Invoke_execle(badA, badA, static_cast<const char*>(nullptr), envA).value() != -1) return 57;
-        if (Invoke_execlp(badA, badA, static_cast<const char*>(nullptr)).value() != -1) return 58;
-        if (Invoke_execlpe(badA, badA, static_cast<const char*>(nullptr), envA).value() != -1) return 59;
-        if (Invoke_wexecl(badW, badW, static_cast<const wchar_t*>(nullptr)).value() != -1) return 60;
-        if (Invoke_wexecle(badW, badW, static_cast<const wchar_t*>(nullptr), envW).value() != -1) return 61;
-        if (Invoke_wexeclp(badW, badW, static_cast<const wchar_t*>(nullptr)).value() != -1) return 62;
-        if (Invoke_wexeclpe(badW, badW, static_cast<const wchar_t*>(nullptr), envW).value() != -1) return 63;
+        childVerify.VerifyEq(Invoke_execl(badA, badA, static_cast<const char*>(nullptr)), -1, "_execl[missing]");
+        childVerify.VerifyEq(Invoke_execle(badA, badA, static_cast<const char*>(nullptr), envA), -1, "_execle[missing]");
+        childVerify.VerifyEq(Invoke_execlp(badA, badA, static_cast<const char*>(nullptr)), -1, "_execlp[missing]");
+        childVerify.VerifyEq(Invoke_execlpe(badA, badA, static_cast<const char*>(nullptr), envA), -1, "_execlpe[missing]");
+        childVerify.VerifyEq(Invoke_wexecl(badW, badW, static_cast<const wchar_t*>(nullptr)), -1, "_wexecl[missing]");
+        childVerify.VerifyEq(Invoke_wexecle(badW, badW, static_cast<const wchar_t*>(nullptr), envW), -1, "_wexecle[missing]");
+        childVerify.VerifyEq(Invoke_wexeclp(badW, badW, static_cast<const wchar_t*>(nullptr)), -1, "_wexeclp[missing]");
+        childVerify.VerifyEq(Invoke_wexeclpe(badW, badW, static_cast<const wchar_t*>(nullptr), envW), -1, "_wexeclpe[missing]");
     }
-    return 0;
+    return childVerify.ExitCode();
 }
 
 const ChildSpecRegistrar kRegNoop("ucrt_noop", &ChildUcrtNoop);
@@ -963,8 +1059,27 @@ TEST(Func_UcrtBase_IoTimeAndChild, PureLeftoversDivFlagsLocaleAndRuntimeQueries)
         std::int32_t isWinRt = 0;
         CbNt::Testing::ExpectPtrNull(Invoke_GetPlatformExceptionInfo(&isWinRt), "Invoke_GetPlatformExceptionInfo");
 #if !defined(_M_IX86)
-        CbNt::Testing::ExpectValNe(Invoke_GetImageBase(), 0xFFFFFFFFFFFFFFFFULL, "Invoke_GetImageBase");
-        CbNt::Testing::ExpectValNe(Invoke_GetThrowImageBase(), 0xFFFFFFFFFFFFFFFFULL, "Invoke_GetThrowImageBase");
+        {
+            const auto origIb = Invoke_GetImageBase();
+            const auto origTb = Invoke_GetThrowImageBase();
+            ASSERT_TRUE(origIb.has_value()) << "Invoke_GetImageBase[orig]";
+            ASSERT_TRUE(origTb.has_value()) << "Invoke_GetThrowImageBase[orig]";
+            const std::size_t probeBase = static_cast<std::size_t>(std::bit_cast<std::uintptr_t>(::GetModuleHandleW(nullptr)));
+            ASSERT_NE(probeBase, std::size_t{ 0U });
+            ASSERT_EQ(probeBase & 0xFFFU, std::size_t{ 0U });
+            CbNt::Testing::ExpectVoidOk(Invoke_SetImageBase(probeBase), "Invoke_SetImageBase[probe]");
+            CbNt::Testing::ExpectVoidOk(Invoke_SetThrowImageBase(probeBase), "Invoke_SetThrowImageBase[probe]");
+            const auto ib = Invoke_GetImageBase();
+            const auto tb = Invoke_GetThrowImageBase();
+            ASSERT_TRUE(ib.has_value()) << "Invoke_GetImageBase[after_set]";
+            ASSERT_TRUE(tb.has_value()) << "Invoke_GetThrowImageBase[after_set]";
+            EXPECT_EQ(*ib, probeBase);
+            EXPECT_EQ(*tb, probeBase);
+            EXPECT_EQ(*ib & 0xFFFU, std::size_t{ 0U });
+            EXPECT_EQ(*tb & 0xFFFU, std::size_t{ 0U });
+            CbNt::Testing::ExpectVoidOk(Invoke_SetImageBase(*origIb), "Invoke_SetImageBase[restore]");
+            CbNt::Testing::ExpectVoidOk(Invoke_SetThrowImageBase(*origTb), "Invoke_SetThrowImageBase[restore]");
+        }
         EXPECT_GE(Invoke_get_FMA3_enable().value(), 0);
 #endif
         EXPECT_GE(Invoke_get_printf_count_output().value(), 0);
@@ -1229,11 +1344,9 @@ TEST(Func_UcrtBase_IoTimeAndChild, StdioStreamsCommonPrintfScanfAndTempFiles)
         {
             char** b1 = nullptr;
             char** b2 = nullptr;
-            int* b3 = nullptr;
-            void* b4 = nullptr;
-            EXPECT_EQ(Invoke_get_stream_buffer_pointers(fp, &b1, &b2, &b4).value(), 0);
-            EXPECT_EQ(Invoke_o_get_stream_buffer_pointers(fp, &b1, &b2, &b4).value(), 0);
-            static_cast<void>(b3);
+            std::int32_t* b3 = nullptr;
+            EXPECT_EQ(Invoke_get_stream_buffer_pointers(fp, &b1, &b2, &b3).value(), 0);
+            EXPECT_EQ(Invoke_o_get_stream_buffer_pointers(fp, &b1, &b2, &b3).value(), 0);
         }
         EXPECT_EQ(Invokefeof(fp).value(), 0);
         EXPECT_EQ(Invoke_o_feof(fp).value(), 0);

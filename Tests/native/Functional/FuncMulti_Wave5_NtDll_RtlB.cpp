@@ -221,7 +221,7 @@ inline void ExpectVoidAbiCallOrNotFound(
     }
 }
 
-inline void ExpectNtOkOrNotFound(
+inline void CheckNtOk(
     const std::expected<NtStatus, NativeError>& res,
     const char* const label)
 {
@@ -314,7 +314,7 @@ inline void ExpectValInOrNotFound(
 }
 
 template <typename T>
-inline void ExpectLowByteTrueOrNotFound(
+inline void CheckLowByteTrue(
     const std::expected<T, NativeError>& res,
     const char* const label)
 {
@@ -373,7 +373,7 @@ inline void ChildVerifyVoidOrNotFound(
     }
 }
 
-inline void ChildVerifyNtOkOrNotFound(
+inline void ChildCheckNtOk(
     ChildOutcomeTracker& tracker,
     const std::expected<NtStatus, NativeError>& res,
     const char* const label) noexcept
@@ -419,7 +419,7 @@ inline void ChildVerifyStatusZeroOrNegOrNotFound(
 }
 
 template <typename T>
-inline void ChildVerifyValInOrNotFound(
+inline void VerifyValInOrNotFound(
     ChildOutcomeTracker& tracker,
     const std::expected<T, NativeError>& res,
     const std::initializer_list<std::uint64_t> allowed,
@@ -491,7 +491,7 @@ public:
     {
         if (m_str.buffer != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlFreeUnicodeString(&m_str));
+            ExpectVoidOk(NT::InvokeRtlFreeUnicodeString(&m_str), "RtlFreeUnicodeString[dtor]");
             m_str = {};
         }
     }
@@ -569,7 +569,7 @@ public:
     {
         if (m_path != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlReleasePath(m_path));
+            ExpectVoidOk(NT::InvokeRtlReleasePath(m_path), "RtlReleasePath[dtor]");
             m_path = nullptr;
         }
     }
@@ -1235,15 +1235,15 @@ int ChildBootStatusPrivilegedWnfFeatureAndRxact()
             "RtlNotifyFeatureUsage[invalid_report]");
 
         // RtlNotifyFeatureToggleUsage (returns ULONG bitmask 0..7 or NTSTATUS)
-        ChildVerifyValInOrNotFound(
+        VerifyValInOrNotFound(
             tracker,
             NT::InvokeRtlNotifyFeatureToggleUsage(0U, 0ULL, 0U),
-            { 0ULL, 1ULL, 2ULL, 4ULL, 0xC000000DULL, 0xC0000022ULL, 0xC00000BBULL },
-            "RtlNotifyFeatureToggleUsage[zero]");
-        ChildVerifyValInOrNotFound(
+            { 0ULL, 1ULL, 2ULL, 4ULL },
+            "RtlNotifyFeatureToggleUsage[action_0]");
+        VerifyValInOrNotFound(
             tracker,
             NT::InvokeRtlNotifyFeatureToggleUsage(0U, 0ULL, 1U),
-            { 0ULL, 1ULL, 2ULL, 4ULL, 0xC000000DULL, 0xC0000022ULL, 0xC00000BBULL },
+            { 0ULL, 1ULL, 2ULL, 4ULL },
             "RtlNotifyFeatureToggleUsage[action_1]");
 
         // RtlRaiseCustomSystemEventTrigger (returns std::uint32_t NTSTATUS; negative on null / invalid)
@@ -1333,7 +1333,7 @@ int ChildGlobalHeapFlsImpersonatePointerMapCfgAndSeh()
         ::RevertToSelf();
 
         NtHandle impTok = nullptr;
-        ChildVerifyNtOkOrNotFound(
+        ChildCheckNtOk(
             tracker,
             NT::InvokeRtlImpersonateSelfEx(
                 static_cast<std::uint32_t>(SecurityImpersonation),
@@ -1370,7 +1370,7 @@ int ChildGlobalHeapFlsImpersonatePointerMapCfgAndSeh()
         {
             valOut = nullptr;
             const auto rHit = NT::InvokeRtlQueryPointerMapping(keyAddr, &valOut);
-            ChildVerifyNtOkOrNotFound(tracker, rHit, "RtlQueryPointerMapping[hit]");
+            ChildCheckNtOk(tracker, rHit, "RtlQueryPointerMapping[hit]");
             if (rHit.has_value() && *rHit >= 0)
             {
                 tracker.VerifyCond(valOut == &mapValObj, "RtlQueryPointerMapping[value_match]");
@@ -1391,14 +1391,14 @@ int ChildGlobalHeapFlsImpersonatePointerMapCfgAndSeh()
     {
         std::uint32_t ljFlag1 = 0U;
         std::uint32_t ljFlag2 = 0U;
-        ChildVerifyStatusZeroOrNegOrNotFound(
+        ChildCheckNtOk(
             tracker,
             NT::InvokeRtlGuardCheckLongJumpTarget(
                 std::bit_cast<const void*>(&AnchorCodeAddressFn),
                 0U /*IsFastFail=FALSE*/,
                 std::bit_cast<NtBoolean*>(&ljFlag1)),
             "RtlGuardCheckLongJumpTarget[code_addr]");
-        ChildVerifyStatusZeroOrNegOrNotFound(
+        ChildCheckNtOk(
             tracker,
             NT::InvokeRtlGuardCheckLongJumpTarget(
                 nullptr,
@@ -2113,7 +2113,7 @@ TEST(Func_Wave5_NtDll_RtlB, MemoryPrivateHeapsSListBitMapAndLookasideRoundTrips)
             EXPECT_EQ(buf[31], 32U);
 
             std::array<std::uint8_t, 64U> zeroBuf{};
-            ExpectLowByteTrueOrNotFound(
+            CheckLowByteTrue(
                 NT::InvokeRtlIsZeroMemory(zeroBuf.data(), zeroBuf.size()),
                 "RtlIsZeroMemory[all_zero]");
             zeroBuf[33] = 0x5AU;
@@ -2291,7 +2291,8 @@ TEST(Func_Wave5_NtDll_RtlB, MemoryPrivateHeapsSListBitMapAndLookasideRoundTrips)
                     std::bit_cast<ULongPtr>(mbl.Get()),
                     64U,
                     &mblBlk1);
-                ExpectVoidAbiCall(rAlloc1, "RtlAllocateMemoryBlockLookaside[1]");
+                ASSERT_TRUE(rAlloc1.has_value()) << "RtlAllocateMemoryBlockLookaside[1]";
+                { const std::int32_t st1 = Fix::Detail::ToSigned32(*rAlloc1); EXPECT_TRUE(st1 == 0 || st1 < 0) << "RtlAllocateMemoryBlockLookaside[1]"; }
                 if (mblBlk1 != nullptr)
                 {
                     ExpectNtOk(
@@ -2305,7 +2306,8 @@ TEST(Func_Wave5_NtDll_RtlB, MemoryPrivateHeapsSListBitMapAndLookasideRoundTrips)
                     std::bit_cast<ULongPtr>(mbl.Get()),
                     128U,
                     &mblBlk2);
-                ExpectVoidAbiCall(rAlloc2, "RtlAllocateMemoryBlockLookaside[2]");
+                ASSERT_TRUE(rAlloc2.has_value()) << "RtlAllocateMemoryBlockLookaside[2]";
+                { const std::int32_t st2 = Fix::Detail::ToSigned32(*rAlloc2); EXPECT_TRUE(st2 == 0 || st2 < 0) << "RtlAllocateMemoryBlockLookaside[2]"; }
                 if (mblBlk2 != nullptr)
                 {
                     ExpectNtOk(
@@ -2860,25 +2862,34 @@ TEST(Func_Wave5_NtDll_RtlB, SecuritySidAclSdAppContainerAndTokenQueries)
             EXPECT_GT(tinyQryLen, 4U);
 
             void* sdPtr = scopedSd.SelfRelativeSd();
-            ExpectLowByteBoolFlag(
+            ExpectLowByteFalse(
                 NT::InvokeRtlNormalizeSecurityDescriptor(
                     &sdPtr,
-                    scopedSd.SelfRelativeLength(),
+                    0U,
                     nullptr,
                     nullptr,
                     1U /*CheckOnly=TRUE*/),
-                "RtlNormalizeSecurityDescriptor[check_only]");
+                "RtlNormalizeSecurityDescriptor[zero_len]");
+
+            const auto rNormChk = NT::InvokeRtlNormalizeSecurityDescriptor(
+                &sdPtr,
+                scopedSd.SelfRelativeLength(),
+                nullptr,
+                nullptr,
+                1U /*CheckOnly=TRUE*/);
+            ASSERT_TRUE(rNormChk.has_value());
+            EXPECT_LE(static_cast<std::uint32_t>(*rNormChk & 0xFFU), 1U);
 
             void* normSd = nullptr;
             std::uint32_t normLen = 0U;
-            ExpectLowByteBoolFlag(
-                NT::InvokeRtlNormalizeSecurityDescriptor(
-                    &sdPtr,
-                    scopedSd.SelfRelativeLength(),
-                    &normSd,
-                    &normLen,
-                    0U /*CheckOnly=FALSE*/),
-                "RtlNormalizeSecurityDescriptor[materialize]");
+            const auto rNormMat = NT::InvokeRtlNormalizeSecurityDescriptor(
+                &sdPtr,
+                scopedSd.SelfRelativeLength(),
+                &normSd,
+                &normLen,
+                0U /*CheckOnly=FALSE*/);
+            ASSERT_TRUE(rNormMat.has_value());
+            EXPECT_LE(static_cast<std::uint32_t>(*rNormMat & 0xFFU), 1U);
             ScopedProcessHeapPtr normGuard;
             if (normSd != nullptr && normSd != sdPtr)
             {
@@ -3129,7 +3140,7 @@ TEST(Func_Wave5_NtDll_RtlB, ProcessContextXStateFlsEnvFunctionTablesAndDebugInfo
         {
             ScopedRtlActCtxStack actStk;
             const auto rAllocStk = NT::InvokeRtlAllocateActivationContextStack(actStk.Put());
-            ExpectVoidAbiCall(rAllocStk, "RtlAllocateActivationContextStack");
+            ExpectNtOk(rAllocStk, "RtlAllocateActivationContextStack");
             ASSERT_NE(actStk.Get(), nullptr);
             void* const rawActStk = actStk.Release();
             ExpectVoidOk(NT::InvokeRtlFreeActivationContextStack(rawActStk), "RtlFreeActivationContextStack[1]");
@@ -3223,7 +3234,7 @@ TEST(Func_Wave5_NtDll_RtlB, ProcessContextXStateFlsEnvFunctionTablesAndDebugInfo
             }
 
             std::uint32_t imgMachines = 0U;
-            ExpectNtOkOrNotFound(
+            CheckNtOk(
                 NT::InvokeRtlGetImageFileMachines(L"C:\\Windows\\System32\\ntdll.dll", &imgMachines),
                 "RtlGetImageFileMachines[ntdll]");
             if (imgMachines != 0U)
@@ -3448,8 +3459,8 @@ TEST(Func_Wave5_NtDll_RtlB, ProcessContextXStateFlsEnvFunctionTablesAndDebugInfo
             }
             else
             {
-                ExpectVoidAbiCallOrNotFound(rHij1, "RtlGetReturnAddressHijackTarget[1]");
-                ExpectVoidAbiCallOrNotFound(rHij2, "RtlGetReturnAddressHijackTarget[2]");
+                if (!rHij1.has_value()) { EXPECT_TRUE(Fix::Detail::IsExportNotFoundError(rHij1.error())) << "RtlGetReturnAddressHijackTarget[1]"; }
+                if (!rHij2.has_value()) { EXPECT_TRUE(Fix::Detail::IsExportNotFoundError(rHij2.error())) << "RtlGetReturnAddressHijackTarget[2]"; }
             }
 
             // RtlGetUnloadEventTrace & RtlGetUnloadEventTraceEx
@@ -3571,28 +3582,28 @@ TEST(Func_Wave5_NtDll_RtlB, ProcessContextXStateFlsEnvFunctionTablesAndDebugInfo
             {
                 ScopedRtlDebugBuffer dbgHeap1;
                 ASSERT_TRUE(dbgHeap1.Valid());
-                ExpectStatusZeroOrNeg(
+                ExpectNtOk(
                     NT::InvokeRtlQueryProcessHeapInformation(dbgHeap1.Get()),
                     "RtlQueryProcessHeapInformation[1]");
             }
             {
                 ScopedRtlDebugBuffer dbgHeap2;
                 ASSERT_TRUE(dbgHeap2.Valid());
-                ExpectStatusZeroOrNeg(
+                ExpectNtOk(
                     NT::InvokeRtlQueryProcessHeapInformation(dbgHeap2.Get()),
                     "RtlQueryProcessHeapInformation[2]");
             }
             {
                 ScopedRtlDebugBuffer dbgBt1;
                 ASSERT_TRUE(dbgBt1.Valid());
-                ExpectStatusZeroOrNeg(
+                ExpectNtOk(
                     NT::InvokeRtlQueryProcessBackTraceInformation(std::bit_cast<ULongPtr>(dbgBt1.Get())),
                     "RtlQueryProcessBackTraceInformation[1]");
             }
             {
                 ScopedRtlDebugBuffer dbgBt2;
                 ASSERT_TRUE(dbgBt2.Valid());
-                ExpectStatusZeroOrNeg(
+                ExpectNtOk(
                     NT::InvokeRtlQueryProcessBackTraceInformation(std::bit_cast<ULongPtr>(dbgBt2.Get())),
                     "RtlQueryProcessBackTraceInformation[2]");
             }
@@ -3620,8 +3631,9 @@ TEST(Func_Wave5_NtDll_RtlB, TimeRegistryPackageWnfFeatureSkuAndMiscQueries)
             LARGE_INTEGER qpc2{};
             const auto rIt1 = NT::InvokeRtlGetInterruptTimePrecise(&qpc1);
             const auto rIt2 = NT::InvokeRtlGetInterruptTimePrecise(&qpc2);
-            ExpectVoidAbiCall(rIt1, "RtlGetInterruptTimePrecise[1]");
-            ExpectVoidAbiCall(rIt2, "RtlGetInterruptTimePrecise[2]");
+            ASSERT_TRUE(rIt1.has_value()) << "RtlGetInterruptTimePrecise[1]";
+            ASSERT_TRUE(rIt2.has_value()) << "RtlGetInterruptTimePrecise[2]";
+            EXPECT_LT(static_cast<std::uint32_t>(*rIt2) - static_cast<std::uint32_t>(*rIt1), 600000000U) << "RtlGetInterruptTimePrecise";
             EXPECT_GT(qpc1.QuadPart, 0LL);
             EXPECT_GE(qpc2.QuadPart, qpc1.QuadPart);
 
@@ -3637,8 +3649,9 @@ TEST(Func_Wave5_NtDll_RtlB, TimeRegistryPackageWnfFeatureSkuAndMiscQueries)
 
             const auto rSt1 = NT::InvokeRtlGetSystemTimePrecise();
             const auto rSt2 = NT::InvokeRtlGetSystemTimePrecise();
-            ExpectVoidAbiCall(rSt1, "RtlGetSystemTimePrecise[1]");
-            ExpectVoidAbiCall(rSt2, "RtlGetSystemTimePrecise[2]");
+            ASSERT_TRUE(rSt1.has_value()) << "RtlGetSystemTimePrecise[1]";
+            ASSERT_TRUE(rSt2.has_value()) << "RtlGetSystemTimePrecise[2]";
+            EXPECT_LT(static_cast<std::uint32_t>(*rSt2) - static_cast<std::uint32_t>(*rSt1), 600000000U) << "RtlGetSystemTimePrecise";
 
             FILETIME ftNow{};
             ::GetSystemTimeAsFileTime(&ftNow);
@@ -3862,18 +3875,24 @@ TEST(Func_Wave5_NtDll_RtlB, TimeRegistryPackageWnfFeatureSkuAndMiscQueries)
             // and unconditionally zeroes *Section and *Address on entry.
             NtHandle emuSec = nullptr;
             void* emuAddr = nullptr;
-            ExpectVoidAbiCallOrNotFound(
-                NT::InvokeRtlOpenCrossProcessEmulatorWorkConnection(::GetCurrentProcess(), &emuSec, &emuAddr),
-                "RtlOpenCrossProcessEmulatorWorkConnection[self]");
+            const auto rEmuSelf = NT::InvokeRtlOpenCrossProcessEmulatorWorkConnection(::GetCurrentProcess(), &emuSec, &emuAddr);
+            if (rEmuSelf.has_value())
+            {
+                EXPECT_TRUE((emuAddr == nullptr) || (emuSec != nullptr));
+            }
+            else
+            {
+                EXPECT_EQ(rEmuSelf.error().code, NativeErrorCode::ExportNotFound);
+            }
             if (emuAddr != nullptr)
             {
-                ::CbNt::Testing::ExpectNtIn(NT::InvokeNtUnmapViewOfSection(::GetCurrentProcess(), emuAddr), { 0 }, "NtUnmapViewOfSection");
+                ::CbNt::Testing::ExpectNtOk(NT::InvokeNtUnmapViewOfSection(::GetCurrentProcess(), emuAddr), "NtUnmapViewOfSection");
                 emuAddr = nullptr;
             }
             ScopedNtHandle closeEmu1(emuSec);
             emuSec = nullptr;
 
-            ExpectVoidAbiCallOrNotFound(
+            ExpectNtErrOrNotFound(
                 NT::InvokeRtlOpenCrossProcessEmulatorWorkConnection(InvalidNtHandle(), &emuSec, &emuAddr),
                 "RtlOpenCrossProcessEmulatorWorkConnection[invalid]");
             EXPECT_EQ(emuSec, nullptr);
@@ -3928,8 +3947,8 @@ TEST(Func_Wave5_NtDll_RtlB, TimeRegistryPackageWnfFeatureSkuAndMiscQueries)
 
             // RtlIsEnclaveFeaturePresent indexes KUSER_SHARED_DATA->EnclaveFeatureMask[type >> 8] (4 DWORDs, no bounds check);
             // keep (enclaveType >> 8) < 4U so it never indexes past KUSER_SHARED_DATA.
-            ExpectLowByteBoolFlag(NT::InvokeRtlIsEnclaveFeaturePresent(0U), "RtlIsEnclaveFeaturePresent[feat_0]");
-            ExpectLowByteBoolFlag(NT::InvokeRtlIsEnclaveFeaturePresent(1U), "RtlIsEnclaveFeaturePresent[feat_1]");
+            ExpectLowByteFalse(NT::InvokeRtlIsEnclaveFeaturePresent(0U), "RtlIsEnclaveFeaturePresent[feat_0]");
+            ExpectLowByteFalse(NT::InvokeRtlIsEnclaveFeaturePresent(0x300U), "RtlIsEnclaveFeaturePresent[feat_reserved]");
 
             const auto rMs1 = NT::InvokeRtlIsMultiSessionSku();
             const auto rMs2 = NT::InvokeRtlIsMultiSessionSku();
@@ -3987,8 +4006,8 @@ TEST(Func_Wave5_NtDll_RtlB, TimeRegistryPackageWnfFeatureSkuAndMiscQueries)
 
             const auto rPcm1 = NT::InvokeRtlQueryProcessPlaceholderCompatibilityMode();
             const auto rPcm2 = NT::InvokeRtlQueryProcessPlaceholderCompatibilityMode();
-            ExpectVoidAbiCallOrNotFound(rPcm1, "RtlQueryProcessPlaceholderCompatibilityMode[1]");
-            ExpectVoidAbiCallOrNotFound(rPcm2, "RtlQueryProcessPlaceholderCompatibilityMode[2]");
+            if (!rPcm1.has_value()) { EXPECT_TRUE(Fix::Detail::IsExportNotFoundError(rPcm1.error())) << "RtlQueryProcessPlaceholderCompatibilityMode[1]"; }
+            if (!rPcm2.has_value()) { EXPECT_TRUE(Fix::Detail::IsExportNotFoundError(rPcm2.error())) << "RtlQueryProcessPlaceholderCompatibilityMode[2]"; }
             if (rPcm1.has_value() && rPcm2.has_value())
             {
                 const auto c1 = static_cast<std::int8_t>(static_cast<std::uint32_t>(*rPcm1) & 0xFFU);
@@ -4000,8 +4019,8 @@ TEST(Func_Wave5_NtDll_RtlB, TimeRegistryPackageWnfFeatureSkuAndMiscQueries)
 
             const auto rTcm1 = NT::InvokeRtlQueryThreadPlaceholderCompatibilityMode();
             const auto rTcm2 = NT::InvokeRtlQueryThreadPlaceholderCompatibilityMode();
-            ExpectVoidAbiCallOrNotFound(rTcm1, "RtlQueryThreadPlaceholderCompatibilityMode[1]");
-            ExpectVoidAbiCallOrNotFound(rTcm2, "RtlQueryThreadPlaceholderCompatibilityMode[2]");
+            if (!rTcm1.has_value()) { EXPECT_TRUE(Fix::Detail::IsExportNotFoundError(rTcm1.error())) << "RtlQueryThreadPlaceholderCompatibilityMode[1]"; }
+            if (!rTcm2.has_value()) { EXPECT_TRUE(Fix::Detail::IsExportNotFoundError(rTcm2.error())) << "RtlQueryThreadPlaceholderCompatibilityMode[2]"; }
             if (rTcm1.has_value() && rTcm2.has_value())
             {
                 const auto c1 = static_cast<std::int8_t>(static_cast<std::uint32_t>(*rTcm1) & 0xFFU);

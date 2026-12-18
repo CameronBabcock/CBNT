@@ -1060,7 +1060,7 @@ TEST(Func_InstrumentedLayerEnumDrift, ExtendedWin32EnumUpperBounds)
             return false;
         }, selfPath.data()).probedCount;
 
-    total += SweepWin32EnumUpperBound("WELL_KNOWN_SID_TYPE", "kernelbase!CreateWellKnownSid", 121U, 12U,
+    total += SweepWin32EnumUpperBound("WELL_KNOWN_SID_TYPE", "kernelbase!CreateWellKnownSid", 122U, 12U,
         [](std::uint32_t ic, void* buf, std::uint32_t sz, std::uint32_t* gle, void*) noexcept -> bool
         {
             ::SetLastError(0U);

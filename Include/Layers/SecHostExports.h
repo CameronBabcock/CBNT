@@ -4,7 +4,7 @@
 /// @file SecHostExports.h
 /// @brief Complete Build 10.0.26340.10032 C++23 export catalog & oracle-verified dynamic resolvers for sechost.dll.
 /// @note SCM / LSA / ETW / SDDL host layer (directly above ntdll.dll / RPC).
-///       Total exports: 246 | Typed wrappers: 246/246 (100.0%: 246 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 246 | Data: 0 | Untyped: 0 | Forwarded: 1 | Undocumented: 234 | Added in 26340: 0.
+///       Total exports: 246 | Typed wrappers: 246/246 (100.0%: 246 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 246 | Data: 0 | Untyped: 0 | Forwarded: 1 | Undocumented: 131 | Added in 26340: 0.
 
 #include "LayerCommon.h"
 
@@ -27,95 +27,95 @@ inline constexpr std::size_t kDataExportCount = 0U;
 inline constexpr std::size_t kRetiredForwarderCount = 0U;
 inline constexpr std::size_t kUntypedExportCount = 0U;
 inline constexpr std::size_t kForwardedCount = 1U;
-inline constexpr std::size_t kUndocumentedCount = 234U;
+inline constexpr std::size_t kUndocumentedCount = 131U;
 inline constexpr std::size_t kAddedIn26340Count = 0U;
 
 inline constexpr std::array<ExportDescriptor, 246U> kExports{{
     ExportDescriptor{ "", 1000U, ExportKind::OrdinalOnly, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::ManualOracleVerified, 16, false },
     ExportDescriptor{ "", 1001U, ExportKind::OrdinalOnly, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::DecompOracleVerified, 12, false },
     ExportDescriptor{ "", 1002U, ExportKind::OrdinalOnly, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::DecompOracleVerified, 20, false },
-    ExportDescriptor{ "AuditComputeEffectivePolicyBySid", 1005U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "AuditEnumerateCategories", 1006U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "EtwAndAudit", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "AuditEnumeratePerUserPolicy", 1007U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "AuditEnumerateSubCategories", 1008U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "EtwAndAudit", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "AuditComputeEffectivePolicyBySid", 1005U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "AuditEnumerateCategories", 1006U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "EtwAndAudit", AbiSource::CrossDllOracleVerified, 8, false },
+    ExportDescriptor{ "AuditEnumeratePerUserPolicy", 1007U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "AuditEnumerateSubCategories", 1008U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "EtwAndAudit", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "AuditFree", 1009U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "AuditLookupCategoryNameW", 1010U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "AuditLookupSubCategoryNameW", 1011U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "AuditQueryGlobalSaclW", 1012U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "AuditQueryPerUserPolicy", 1013U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "AuditQuerySecurity", 1014U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "AuditQuerySystemPolicy", 1015U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "AuditSetGlobalSaclW", 1016U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "AuditSetPerUserPolicy", 1017U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "AuditSetSecurity", 1018U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "AuditSetSystemPolicy", 1019U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "AuditLookupCategoryNameW", 1010U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "AuditLookupSubCategoryNameW", 1011U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "AuditQueryGlobalSaclW", 1012U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "AuditQueryPerUserPolicy", 1013U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "AuditQuerySecurity", 1014U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "AuditQuerySystemPolicy", 1015U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "AuditSetGlobalSaclW", 1016U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "AuditSetPerUserPolicy", 1017U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "AuditSetSecurity", 1018U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "AuditSetSystemPolicy", 1019U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "BuildSecurityDescriptorForSharingAccess", 1020U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "BuildSecurityDescriptorForSharingAccessEx", 1021U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 20, false },
     ExportDescriptor{ "CapabilityCheck", 1022U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "CapabilityCheckForSingleSessionSku", 1023U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "ChangeServiceConfig2A", 1024U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "ChangeServiceConfig2W", 1025U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "ChangeServiceConfigA", 1026U, ExportKind::Function, DocStatus::Undocumented, 26100U, 11, true, "", "Services", AbiSource::SdkOracleVerified, 44, false },
-    ExportDescriptor{ "ChangeServiceConfigW", 1027U, ExportKind::Function, DocStatus::Undocumented, 26100U, 11, true, "", "Services", AbiSource::SdkOracleVerified, 44, false },
+    ExportDescriptor{ "ChangeServiceConfig2A", 1024U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "ChangeServiceConfig2W", 1025U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "ChangeServiceConfigA", 1026U, ExportKind::Function, DocStatus::Documented, 26100U, 11, true, "", "Services", AbiSource::SdkOracleVerified, 44, false },
+    ExportDescriptor{ "ChangeServiceConfigW", 1027U, ExportKind::Function, DocStatus::Documented, 26100U, 11, true, "", "Services", AbiSource::SdkOracleVerified, 44, false },
     ExportDescriptor{ "CloseServiceHandle", 1028U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Services", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "CloseTrace", 1029U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "EtwAndAudit", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "ControlService", 1030U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "ControlServiceExA", 1031U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Services", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "ControlServiceExW", 1032U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Services", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "ControlService", 1030U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "ControlServiceExA", 1031U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Services", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "ControlServiceExW", 1032U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Services", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "ControlTraceA", 1033U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "ControlTraceW", 1034U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "ConvertSDToStringSDRootDomainW", 1035U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "ConvertSecurityDescriptorToStringSecurityDescriptorW", 1036U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "ConvertSecurityDescriptorToStringSecurityDescriptorW", 1036U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "ConvertSidToStringSidW", 1037U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "SecurityAndLsa", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "ConvertStringSDToSDDomainA", 1038U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 24, false },
     ExportDescriptor{ "ConvertStringSDToSDDomainW", 1039U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 24, false },
     ExportDescriptor{ "ConvertStringSDToSDRootDomainW", 1040U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "ConvertStringSecurityDescriptorToSecurityDescriptorW", 1041U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "ConvertStringSecurityDescriptorToSecurityDescriptorW", 1041U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "ConvertStringSidToSidW", 1042U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "SecurityAndLsa", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CreateIsolatedProcess", 1043U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 28, false },
     ExportDescriptor{ "CreateIsolationContainer", 1044U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "CreateServiceA", 1045U, ExportKind::Function, DocStatus::Undocumented, 26100U, 13, true, "", "Services", AbiSource::SdkOracleVerified, 52, false },
+    ExportDescriptor{ "CreateServiceA", 1045U, ExportKind::Function, DocStatus::Documented, 26100U, 13, true, "", "Services", AbiSource::SdkOracleVerified, 52, false },
     ExportDescriptor{ "CreateServiceEx", 1046U, ExportKind::Function, DocStatus::Undocumented, 26100U, 14, true, "", "Services", AbiSource::CrossDllOracleVerified, 56, false },
-    ExportDescriptor{ "CreateServiceW", 1047U, ExportKind::Function, DocStatus::Undocumented, 26100U, 13, true, "", "Services", AbiSource::SdkOracleVerified, 52, false },
+    ExportDescriptor{ "CreateServiceW", 1047U, ExportKind::Function, DocStatus::Documented, 26100U, 13, true, "", "Services", AbiSource::SdkOracleVerified, 52, false },
     ExportDescriptor{ "CredBackupCredentials", 1048U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "CredDeleteA", 1049U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CredDeleteW", 1050U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CredDeleteA", 1049U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CredDeleteW", 1050U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "CredEncryptAndMarshalBinaryBlob", 1051U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "CredEnumerateA", 1052U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "CredEnumerateW", 1053U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "CredFindBestCredentialA", 1054U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CredFindBestCredentialW", 1055U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CredFree", 1056U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CredGetSessionTypes", 1057U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CredGetTargetInfoA", 1058U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CredGetTargetInfoW", 1059U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CredIsMarshaledCredentialW", 1060U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CredIsProtectedA", 1061U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CredIsProtectedW", 1062U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CredMarshalCredentialA", 1063U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CredMarshalCredentialW", 1064U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CredEnumerateA", 1052U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "CredEnumerateW", 1053U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "CredFindBestCredentialA", 1054U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CredFindBestCredentialW", 1055U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CredFree", 1056U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CredGetSessionTypes", 1057U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CredGetTargetInfoA", 1058U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CredGetTargetInfoW", 1059U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CredIsMarshaledCredentialW", 1060U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CredIsProtectedA", 1061U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CredIsProtectedW", 1062U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CredMarshalCredentialA", 1063U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CredMarshalCredentialW", 1064U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "CredParseUserNameWithType", 1065U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "CredProfileLoaded", 1066U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 0, false },
     ExportDescriptor{ "CredProfileLoadedEx", 1067U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "LsaAndSecurity", AbiSource::ManualOracleVerified, 4, false },
     ExportDescriptor{ "CredProfileUnloaded", 1068U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 0, false },
-    ExportDescriptor{ "CredProtectA", 1069U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "CredProtectEx", 1070U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "CredProtectW", 1071U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "CredReadA", 1072U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CredProtectA", 1069U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "CredProtectEx", 1070U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "CredProtectW", 1071U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "CredReadA", 1072U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "CredReadByTokenHandle", 1073U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "CredReadDomainCredentialsA", 1074U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "CredReadDomainCredentialsW", 1075U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "CredReadW", 1076U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CredReadDomainCredentialsA", 1074U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "CredReadDomainCredentialsW", 1075U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "CredReadW", 1076U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "CredRestoreCredentials", 1077U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "CredUnmarshalCredentialA", 1078U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CredUnmarshalCredentialW", 1079U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CredUnprotectA", 1080U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "CredUnprotectEx", 1081U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "CredUnprotectW", 1082U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "CredWriteA", 1083U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CredWriteDomainCredentialsA", 1084U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CredWriteDomainCredentialsW", 1085U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CredWriteW", 1086U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CredUnmarshalCredentialA", 1078U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CredUnmarshalCredentialW", 1079U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CredUnprotectA", 1080U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "CredUnprotectEx", 1081U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "CredUnprotectW", 1082U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "CredWriteA", 1083U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CredWriteDomainCredentialsA", 1084U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CredWriteDomainCredentialsW", 1085U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CredWriteW", 1086U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CredpConvertCredential", 1087U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "CredpConvertOneCredentialSize", 1088U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "CredpConvertTargetInfo", 1089U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 16, false },
@@ -124,11 +124,11 @@ inline constexpr std::array<ExportDescriptor, 246U> kExports{{
     ExportDescriptor{ "CredpEncodeSecret", 1092U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 20, false },
     ExportDescriptor{ "DecodeAttributeName", 1093U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "DeleteIsolationContainer", 1094U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "DeleteService", 1095U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Services", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "DeleteService", 1095U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Services", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "EnableTraceEx2", 1096U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 44, false },
     ExportDescriptor{ "EncodeAttributeName", 1097U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "EnumDependentServicesW", 1098U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "Services", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "EnumServicesStatusExW", 1099U, ExportKind::Function, DocStatus::Undocumented, 26100U, 10, true, "", "Services", AbiSource::SdkOracleVerified, 40, false },
+    ExportDescriptor{ "EnumDependentServicesW", 1098U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "Services", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "EnumServicesStatusExW", 1099U, ExportKind::Function, DocStatus::Documented, 26100U, 10, true, "", "Services", AbiSource::SdkOracleVerified, 40, false },
     ExportDescriptor{ "EnumerateIdentityProviders", 1100U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "EnumerateTraceGuidsEx", 1101U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "EventAccessControl", 1102U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 20, false },
@@ -149,13 +149,13 @@ inline constexpr std::array<ExportDescriptor, 246U> kExports{{
     ExportDescriptor{ "GetOperatorIndexByToken", 1117U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::DecompOracleVerified, 4, false },
     ExportDescriptor{ "GetOperatorUnaryAtIndex", 1118U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::DecompOracleVerified, 4, false },
     ExportDescriptor{ "GetPrintableOperandValue", 1119U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 32, false },
-    ExportDescriptor{ "GetServiceDirectory", 1120U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Services", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "GetServiceDisplayNameW", 1121U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Services", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "GetServiceKeyNameW", 1122U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Services", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "GetServiceDirectory", 1120U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Services", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "GetServiceDisplayNameW", 1121U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Services", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "GetServiceKeyNameW", 1122U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Services", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "GetServiceProcessToken", 1123U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Services", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "GetServiceRegistryStateKey", 1124U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Services", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "GetSharedServiceDirectory", 1125U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Services", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "GetSharedServiceRegistryStateKey", 1126U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Services", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GetServiceRegistryStateKey", 1124U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Services", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GetSharedServiceDirectory", 1125U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Services", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "GetSharedServiceRegistryStateKey", 1126U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Services", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "I_QueryTagInformation", 1127U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "I_RegisterSvchostNotificationCallback", 1128U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "I_ScBroadcastServiceControlMessage", 1129U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Services", AbiSource::CrossDllOracleVerified, 16, false },
@@ -182,17 +182,17 @@ inline constexpr std::array<ExportDescriptor, 246U> kExports{{
     ExportDescriptor{ "LocalGetStringForRelativeAttribute", 1148U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 28, false },
     ExportDescriptor{ "LocalRpcBindingCreateWithSecurity", 1149U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 20, false },
     ExportDescriptor{ "LocalRpcBindingSetAuthInfoEx", 1150U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "LookupAccountNameLocalA", 1151U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "LookupAccountNameLocalW", 1152U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "LookupAccountSidLocalA", 1153U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "LookupAccountNameLocalA", 1151U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "LookupAccountNameLocalW", 1152U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "LookupAccountSidLocalA", 1153U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 24, false },
     ExportDescriptor{ "LookupAccountSidLocalW", 1154U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "SecurityAndLsa", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "LsaAddAccountRights", 1155U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "LsaAddAccountRights", 1155U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "LsaClose", 1156U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "SecurityAndLsa", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "LsaCreateSecret", 1157U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "LsaDelete", 1158U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "LsaEnumerateAccountRights", 1159U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "LsaEnumerateAccountsWithUserRight", 1160U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "LsaFreeMemory", 1161U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "LsaCreateSecret", 1157U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "LsaDelete", 1158U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "LsaEnumerateAccountRights", 1159U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "LsaEnumerateAccountsWithUserRight", 1160U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "LsaFreeMemory", 1161U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "LsaICLookupNames", 1162U, ExportKind::Function, DocStatus::Undocumented, 26100U, 10, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 40, false },
     ExportDescriptor{ "LsaICLookupNamesWithCreds", 1163U, ExportKind::Function, DocStatus::Undocumented, 26100U, 12, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 48, false },
     ExportDescriptor{ "LsaICLookupSids", 1164U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 36, false },
@@ -202,29 +202,29 @@ inline constexpr std::array<ExportDescriptor, 246U> kExports{{
     ExportDescriptor{ "LsaLookupFreeMemory", 1168U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "LsaLookupGetDomainInfo", 1169U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::ManualOracleVerified, 12, false },
     ExportDescriptor{ "LsaLookupManageSidNameMapping", 1170U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "LsaLookupNames2", 1171U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "LsaLookupNames2", 1171U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "LsaLookupOpenLocalPolicy", 1172U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "LsaLookupSids", 1173U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "LsaLookupSids2", 1174U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "LsaLookupSids", 1173U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "LsaLookupSids2", 1174U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "LsaLookupTranslateNames", 1175U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "LsaAndSecurity", AbiSource::ManualOracleVerified, 24, false },
     ExportDescriptor{ "LsaLookupTranslateSids", 1176U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "LsaAndSecurity", AbiSource::ManualOracleVerified, 20, false },
     ExportDescriptor{ "LsaLookupUserAccountType", 1177U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "LsaOpenPolicy", 1178U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "SecurityAndLsa", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "LsaOpenSecret", 1179U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "LsaQueryInformationPolicy", 1180U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "LsaQuerySecret", 1181U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "LsaRemoveAccountRights", 1182U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "LsaRetrievePrivateData", 1183U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "LsaSetInformationPolicy", 1184U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "LsaSetSecret", 1185U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "LsaOpenSecret", 1179U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "LsaQueryInformationPolicy", 1180U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "LsaQuerySecret", 1181U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "LsaRemoveAccountRights", 1182U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "LsaRetrievePrivateData", 1183U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "LsaSetInformationPolicy", 1184U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "LsaSetSecret", 1185U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "LsaStorePrivateData", 1186U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "NotifyServiceStatusChange", 1187U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Services", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "NotifyServiceStatusChangeA", 1188U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NotifyServiceStatusChangeW", 1189U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "OpenSCManagerA", 1190U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NotifyServiceStatusChangeA", 1188U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NotifyServiceStatusChangeW", 1189U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "OpenSCManagerA", 1190U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "OpenSCManagerW", 1191U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "OpenServiceA", 1192U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "OpenServiceW", 1193U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "OpenServiceA", 1192U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "OpenServiceW", 1193U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "OpenTraceFromBufferStream", 1194U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "OpenTraceFromFile", 1195U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "OpenTraceFromRealTimeLogger", 1196U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 12, false },
@@ -237,14 +237,14 @@ inline constexpr std::array<ExportDescriptor, 246U> kExports{{
     ExportDescriptor{ "QueryAllTracesA", 1203U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "QueryAllTracesW", 1204U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "QueryLocalUserServiceName", 1205U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Services", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "QueryServiceConfig2A", 1206U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Services", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "QueryServiceConfig2W", 1207U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Services", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "QueryServiceConfigA", 1208U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Services", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "QueryServiceConfigW", 1209U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Services", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "QueryServiceDynamicInformation", 1210U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "QueryServiceObjectSecurity", 1211U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Services", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "QueryServiceStatus", 1212U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Services", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "QueryServiceStatusEx", 1213U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Services", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "QueryServiceConfig2A", 1206U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Services", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "QueryServiceConfig2W", 1207U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Services", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "QueryServiceConfigA", 1208U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Services", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "QueryServiceConfigW", 1209U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Services", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "QueryServiceDynamicInformation", 1210U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "QueryServiceObjectSecurity", 1211U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Services", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "QueryServiceStatus", 1212U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Services", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "QueryServiceStatusEx", 1213U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Services", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "QueryTraceProcessingHandle", 1214U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "EtwAndAudit", AbiSource::CrossDllOracleVerified, 32, false },
     ExportDescriptor{ "QueryTransientObjectSecurityDescriptor", 1215U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "QueryUserServiceName", 1216U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Services", AbiSource::CrossDllOracleVerified, 20, false },
@@ -262,12 +262,12 @@ inline constexpr std::array<ExportDescriptor, 246U> kExports{{
     ExportDescriptor{ "SetLocalRpcServerInterfaceSecurity", 1228U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "LsaAndSecurity", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "SetLocalRpcServerProtseqSecurity", 1229U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "LsaAndSecurity", AbiSource::DecompOracleVerified, 0, false },
     ExportDescriptor{ "SetServiceObjectSecurity", 1230U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "SetServiceStatus", 1231U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Services", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SetServiceStatus", 1231U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Services", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "SetTraceCallback", 1232U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "StartServiceA", 1233U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "StartServiceCtrlDispatcherA", 1234U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Services", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "StartServiceCtrlDispatcherW", 1235U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Services", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "StartServiceW", 1236U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "StartServiceA", 1233U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "StartServiceCtrlDispatcherA", 1234U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Services", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "StartServiceCtrlDispatcherW", 1235U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Services", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "StartServiceW", 1236U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Services", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "StartTraceA", 1237U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "StartTraceW", 1238U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "StopTraceW", 1239U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 16, false },
@@ -276,7 +276,7 @@ inline constexpr std::array<ExportDescriptor, 246U> kExports{{
     ExportDescriptor{ "TraceQueryInformation", 1242U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "TraceSetInformation", 1243U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "EtwAndAudit", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "UnsubscribeServiceChangeNotifications", 1244U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Services", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "WaitServiceState", 1245U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Services", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "WaitServiceState", 1245U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Services", AbiSource::SdkOracleVerified, 16, false },
 }};
 
 /// @brief RSDS sechost.pdb EtwQueryRealtimeConsumer + SysWOW64 [ebp+8..+0Ch] 8B TRACEHANDLE (16B stdcall). (ord=1000 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=16B)
@@ -328,13 +328,13 @@ using TFnOrdinal_1002 = std::uint32_t(CBNT_WINAPI*)(void* context, std::uint8_t*
     return (*fn)(context, outputData, value, context2, context3);
 }
 /// @brief Dynamic wrapper for `AuditComputeEffectivePolicyBySid` (ord=1005 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnAuditComputeEffectivePolicyBySid = std::uint8_t(CBNT_WINAPI*)(void* pSid, const GUID* pSubCategoryGuids, std::uint32_t dwPolicyCount, void* ppAuditPolicy);
+using TFnAuditComputeEffectivePolicyBySid = std::uint8_t(CBNT_WINAPI*)(void* pSid, const GUID* pSubCategoryGuids, std::uint32_t dwPolicyCount, void** ppAuditPolicy);
 [[nodiscard]] inline std::expected<TFnAuditComputeEffectivePolicyBySid, LoadError> ResolveAuditComputeEffectivePolicyBySid() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnAuditComputeEffectivePolicyBySid>(s_cache, ModuleName, "AuditComputeEffectivePolicyBySid");
 }
-[[nodiscard]] inline std::expected<std::uint8_t, LoadError> InvokeAuditComputeEffectivePolicyBySid(void* pSid, const GUID* pSubCategoryGuids, std::uint32_t dwPolicyCount, void* ppAuditPolicy) noexcept
+[[nodiscard]] inline std::expected<std::uint8_t, LoadError> InvokeAuditComputeEffectivePolicyBySid(void* pSid, const GUID* pSubCategoryGuids, std::uint32_t dwPolicyCount, void** ppAuditPolicy) noexcept
 {
     const auto fn = ResolveAuditComputeEffectivePolicyBySid();
     if (!fn)
@@ -360,13 +360,13 @@ using TFnAuditEnumerateCategories = std::uint8_t(CBNT_WINAPI*)(GUID** ppAuditCat
     return (*fn)(ppAuditCategoriesArray, pdwCountReturned);
 }
 /// @brief Dynamic wrapper for `AuditEnumeratePerUserPolicy` (ord=1007 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnAuditEnumeratePerUserPolicy = std::uint8_t(CBNT_WINAPI*)(void* ppAuditSidArray);
+using TFnAuditEnumeratePerUserPolicy = std::uint8_t(CBNT_WINAPI*)(void** ppAuditSidArray);
 [[nodiscard]] inline std::expected<TFnAuditEnumeratePerUserPolicy, LoadError> ResolveAuditEnumeratePerUserPolicy() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnAuditEnumeratePerUserPolicy>(s_cache, ModuleName, "AuditEnumeratePerUserPolicy");
 }
-[[nodiscard]] inline std::expected<std::uint8_t, LoadError> InvokeAuditEnumeratePerUserPolicy(void* ppAuditSidArray) noexcept
+[[nodiscard]] inline std::expected<std::uint8_t, LoadError> InvokeAuditEnumeratePerUserPolicy(void** ppAuditSidArray) noexcept
 {
     const auto fn = ResolveAuditEnumeratePerUserPolicy();
     if (!fn)
@@ -457,13 +457,13 @@ using TFnAuditQueryGlobalSaclW = std::uint8_t(CBNT_WINAPI*)(const wchar_t* objec
     return (*fn)(objectTypeName, acl);
 }
 /// @brief Dynamic wrapper for `AuditQueryPerUserPolicy` (ord=1013 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnAuditQueryPerUserPolicy = std::uint8_t(CBNT_WINAPI*)(void* pSid, const GUID* pSubCategoryGuids, std::uint32_t dwPolicyCount, void* ppAuditPolicy);
+using TFnAuditQueryPerUserPolicy = std::uint8_t(CBNT_WINAPI*)(void* pSid, const GUID* pSubCategoryGuids, std::uint32_t dwPolicyCount, void** ppAuditPolicy);
 [[nodiscard]] inline std::expected<TFnAuditQueryPerUserPolicy, LoadError> ResolveAuditQueryPerUserPolicy() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnAuditQueryPerUserPolicy>(s_cache, ModuleName, "AuditQueryPerUserPolicy");
 }
-[[nodiscard]] inline std::expected<std::uint8_t, LoadError> InvokeAuditQueryPerUserPolicy(void* pSid, const GUID* pSubCategoryGuids, std::uint32_t dwPolicyCount, void* ppAuditPolicy) noexcept
+[[nodiscard]] inline std::expected<std::uint8_t, LoadError> InvokeAuditQueryPerUserPolicy(void* pSid, const GUID* pSubCategoryGuids, std::uint32_t dwPolicyCount, void** ppAuditPolicy) noexcept
 {
     const auto fn = ResolveAuditQueryPerUserPolicy();
     if (!fn)
@@ -489,13 +489,13 @@ using TFnAuditQuerySecurity = std::uint8_t(CBNT_WINAPI*)(std::uint32_t securityI
     return (*fn)(securityInformation, ppSecurityDescriptor);
 }
 /// @brief Dynamic wrapper for `AuditQuerySystemPolicy` (ord=1015 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnAuditQuerySystemPolicy = std::uint8_t(CBNT_WINAPI*)(const GUID* pSubCategoryGuids, std::uint32_t dwPolicyCount, void* ppAuditPolicy);
+using TFnAuditQuerySystemPolicy = std::uint8_t(CBNT_WINAPI*)(const GUID* pSubCategoryGuids, std::uint32_t dwPolicyCount, void** ppAuditPolicy);
 [[nodiscard]] inline std::expected<TFnAuditQuerySystemPolicy, LoadError> ResolveAuditQuerySystemPolicy() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnAuditQuerySystemPolicy>(s_cache, ModuleName, "AuditQuerySystemPolicy");
 }
-[[nodiscard]] inline std::expected<std::uint8_t, LoadError> InvokeAuditQuerySystemPolicy(const GUID* pSubCategoryGuids, std::uint32_t dwPolicyCount, void* ppAuditPolicy) noexcept
+[[nodiscard]] inline std::expected<std::uint8_t, LoadError> InvokeAuditQuerySystemPolicy(const GUID* pSubCategoryGuids, std::uint32_t dwPolicyCount, void** ppAuditPolicy) noexcept
 {
     const auto fn = ResolveAuditQuerySystemPolicy();
     if (!fn)
@@ -825,13 +825,13 @@ using TFnConvertSDToStringSDRootDomainW = std::uintptr_t(CBNT_WINAPI*)(void* sid
     return (*fn)(sid, securityDescriptor, contextValue, securityInformation, stringSecurityDescriptor, stringSecurityDescriptorLen);
 }
 /// @brief Dynamic wrapper for `ConvertSecurityDescriptorToStringSecurityDescriptorW` (ord=1036 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnConvertSecurityDescriptorToStringSecurityDescriptorW = std::int32_t(CBNT_WINAPI*)(void* securityDescriptor, std::uint32_t requestedStringSDRevision, std::uint32_t securityInformation, void* stringSecurityDescriptor, std::uint32_t* stringSecurityDescriptorLen);
+using TFnConvertSecurityDescriptorToStringSecurityDescriptorW = std::int32_t(CBNT_WINAPI*)(void* securityDescriptor, std::uint32_t requestedStringSDRevision, std::uint32_t securityInformation, wchar_t** stringSecurityDescriptor, std::uint32_t* stringSecurityDescriptorLen);
 [[nodiscard]] inline std::expected<TFnConvertSecurityDescriptorToStringSecurityDescriptorW, LoadError> ResolveConvertSecurityDescriptorToStringSecurityDescriptorW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnConvertSecurityDescriptorToStringSecurityDescriptorW>(s_cache, ModuleName, "ConvertSecurityDescriptorToStringSecurityDescriptorW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeConvertSecurityDescriptorToStringSecurityDescriptorW(void* securityDescriptor, std::uint32_t requestedStringSDRevision, std::uint32_t securityInformation, void* stringSecurityDescriptor, std::uint32_t* stringSecurityDescriptorLen) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeConvertSecurityDescriptorToStringSecurityDescriptorW(void* securityDescriptor, std::uint32_t requestedStringSDRevision, std::uint32_t securityInformation, wchar_t** stringSecurityDescriptor, std::uint32_t* stringSecurityDescriptorLen) noexcept
 {
     const auto fn = ResolveConvertSecurityDescriptorToStringSecurityDescriptorW();
     if (!fn)
@@ -841,13 +841,13 @@ using TFnConvertSecurityDescriptorToStringSecurityDescriptorW = std::int32_t(CBN
     return (*fn)(securityDescriptor, requestedStringSDRevision, securityInformation, stringSecurityDescriptor, stringSecurityDescriptorLen);
 }
 /// @brief Dynamic wrapper for `ConvertSidToStringSidW` (ord=1037 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnConvertSidToStringSidW = std::int32_t(CBNT_WINAPI*)(void* sid, void* stringSid);
+using TFnConvertSidToStringSidW = std::int32_t(CBNT_WINAPI*)(void* sid, wchar_t** stringSid);
 [[nodiscard]] inline std::expected<TFnConvertSidToStringSidW, LoadError> ResolveConvertSidToStringSidW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnConvertSidToStringSidW>(s_cache, ModuleName, "ConvertSidToStringSidW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeConvertSidToStringSidW(void* sid, void* stringSid) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeConvertSidToStringSidW(void* sid, wchar_t** stringSid) noexcept
 {
     const auto fn = ResolveConvertSidToStringSidW();
     if (!fn)
@@ -921,13 +921,13 @@ using TFnConvertStringSecurityDescriptorToSecurityDescriptorW = std::int32_t(CBN
     return (*fn)(stringSecurityDescriptor, stringSDRevision, securityDescriptor, securityDescriptorSize);
 }
 /// @brief Dynamic wrapper for `ConvertStringSidToSidW` (ord=1042 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnConvertStringSidToSidW = std::int32_t(CBNT_WINAPI*)(const wchar_t* stringSid, void* sid);
+using TFnConvertStringSidToSidW = std::int32_t(CBNT_WINAPI*)(const wchar_t* stringSid, void** sid);
 [[nodiscard]] inline std::expected<TFnConvertStringSidToSidW, LoadError> ResolveConvertStringSidToSidW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnConvertStringSidToSidW>(s_cache, ModuleName, "ConvertStringSidToSidW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeConvertStringSidToSidW(const wchar_t* stringSid, void* sid) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeConvertStringSidToSidW(const wchar_t* stringSid, void** sid) noexcept
 {
     const auto fn = ResolveConvertStringSidToSidW();
     if (!fn)
@@ -1081,13 +1081,13 @@ using TFnCredEncryptAndMarshalBinaryBlob = std::int32_t(CBNT_WINAPI*)(wchar_t* s
     return (*fn)(src, pszCredentials, context);
 }
 /// @brief Dynamic wrapper for `CredEnumerateA` (ord=1052 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B).
-using TFnCredEnumerateA = std::int32_t(CBNT_WINAPI*)(const char* filter, std::uint32_t flags, std::uint32_t* count, void** credential);
+using TFnCredEnumerateA = std::int32_t(CBNT_WINAPI*)(const char* filter, std::uint32_t flags, std::uint32_t* count, void*** credential);
 [[nodiscard]] inline std::expected<TFnCredEnumerateA, LoadError> ResolveCredEnumerateA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCredEnumerateA>(s_cache, ModuleName, "CredEnumerateA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCredEnumerateA(const char* filter, std::uint32_t flags, std::uint32_t* count, void** credential) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCredEnumerateA(const char* filter, std::uint32_t flags, std::uint32_t* count, void*** credential) noexcept
 {
     const auto fn = ResolveCredEnumerateA();
     if (!fn)
@@ -1097,13 +1097,13 @@ using TFnCredEnumerateA = std::int32_t(CBNT_WINAPI*)(const char* filter, std::ui
     return (*fn)(filter, flags, count, credential);
 }
 /// @brief Dynamic wrapper for `CredEnumerateW` (ord=1053 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B).
-using TFnCredEnumerateW = std::int32_t(CBNT_WINAPI*)(const wchar_t* filter, std::uint32_t flags, std::uint32_t* count, void** credential);
+using TFnCredEnumerateW = std::int32_t(CBNT_WINAPI*)(const wchar_t* filter, std::uint32_t flags, std::uint32_t* count, void*** credential);
 [[nodiscard]] inline std::expected<TFnCredEnumerateW, LoadError> ResolveCredEnumerateW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCredEnumerateW>(s_cache, ModuleName, "CredEnumerateW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCredEnumerateW(const wchar_t* filter, std::uint32_t flags, std::uint32_t* count, void** credential) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCredEnumerateW(const wchar_t* filter, std::uint32_t flags, std::uint32_t* count, void*** credential) noexcept
 {
     const auto fn = ResolveCredEnumerateW();
     if (!fn)
@@ -1113,13 +1113,13 @@ using TFnCredEnumerateW = std::int32_t(CBNT_WINAPI*)(const wchar_t* filter, std:
     return (*fn)(filter, flags, count, credential);
 }
 /// @brief Dynamic wrapper for `CredFindBestCredentialA` (ord=1054 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCredFindBestCredentialA = std::int32_t(CBNT_WINAPI*)(const char* targetName, std::uint32_t type, std::uint32_t flags, void* credential);
+using TFnCredFindBestCredentialA = std::int32_t(CBNT_WINAPI*)(const char* targetName, std::uint32_t type, std::uint32_t flags, void** credential);
 [[nodiscard]] inline std::expected<TFnCredFindBestCredentialA, LoadError> ResolveCredFindBestCredentialA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCredFindBestCredentialA>(s_cache, ModuleName, "CredFindBestCredentialA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCredFindBestCredentialA(const char* targetName, std::uint32_t type, std::uint32_t flags, void* credential) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCredFindBestCredentialA(const char* targetName, std::uint32_t type, std::uint32_t flags, void** credential) noexcept
 {
     const auto fn = ResolveCredFindBestCredentialA();
     if (!fn)
@@ -1129,13 +1129,13 @@ using TFnCredFindBestCredentialA = std::int32_t(CBNT_WINAPI*)(const char* target
     return (*fn)(targetName, type, flags, credential);
 }
 /// @brief Dynamic wrapper for `CredFindBestCredentialW` (ord=1055 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCredFindBestCredentialW = std::int32_t(CBNT_WINAPI*)(const wchar_t* targetName, std::uint32_t type, std::uint32_t flags, void* credential);
+using TFnCredFindBestCredentialW = std::int32_t(CBNT_WINAPI*)(const wchar_t* targetName, std::uint32_t type, std::uint32_t flags, void** credential);
 [[nodiscard]] inline std::expected<TFnCredFindBestCredentialW, LoadError> ResolveCredFindBestCredentialW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCredFindBestCredentialW>(s_cache, ModuleName, "CredFindBestCredentialW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCredFindBestCredentialW(const wchar_t* targetName, std::uint32_t type, std::uint32_t flags, void* credential) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCredFindBestCredentialW(const wchar_t* targetName, std::uint32_t type, std::uint32_t flags, void** credential) noexcept
 {
     const auto fn = ResolveCredFindBestCredentialW();
     if (!fn)
@@ -1178,13 +1178,13 @@ using TFnCredGetSessionTypes = std::int32_t(CBNT_WINAPI*)(std::uint32_t maximumP
     return (*fn)(maximumPersistCount, maximumPersist);
 }
 /// @brief Dynamic wrapper for `CredGetTargetInfoA` (ord=1058 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCredGetTargetInfoA = std::int32_t(CBNT_WINAPI*)(const char* targetName, std::uint32_t flags, void* targetInfo);
+using TFnCredGetTargetInfoA = std::int32_t(CBNT_WINAPI*)(const char* targetName, std::uint32_t flags, void** targetInfo);
 [[nodiscard]] inline std::expected<TFnCredGetTargetInfoA, LoadError> ResolveCredGetTargetInfoA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCredGetTargetInfoA>(s_cache, ModuleName, "CredGetTargetInfoA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCredGetTargetInfoA(const char* targetName, std::uint32_t flags, void* targetInfo) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCredGetTargetInfoA(const char* targetName, std::uint32_t flags, void** targetInfo) noexcept
 {
     const auto fn = ResolveCredGetTargetInfoA();
     if (!fn)
@@ -1194,13 +1194,13 @@ using TFnCredGetTargetInfoA = std::int32_t(CBNT_WINAPI*)(const char* targetName,
     return (*fn)(targetName, flags, targetInfo);
 }
 /// @brief Dynamic wrapper for `CredGetTargetInfoW` (ord=1059 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCredGetTargetInfoW = std::int32_t(CBNT_WINAPI*)(const wchar_t* targetName, std::uint32_t flags, void* targetInfo);
+using TFnCredGetTargetInfoW = std::int32_t(CBNT_WINAPI*)(const wchar_t* targetName, std::uint32_t flags, void** targetInfo);
 [[nodiscard]] inline std::expected<TFnCredGetTargetInfoW, LoadError> ResolveCredGetTargetInfoW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCredGetTargetInfoW>(s_cache, ModuleName, "CredGetTargetInfoW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCredGetTargetInfoW(const wchar_t* targetName, std::uint32_t flags, void* targetInfo) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCredGetTargetInfoW(const wchar_t* targetName, std::uint32_t flags, void** targetInfo) noexcept
 {
     const auto fn = ResolveCredGetTargetInfoW();
     if (!fn)
@@ -1402,13 +1402,13 @@ using TFnCredProtectW = std::int32_t(CBNT_WINAPI*)(std::int32_t fAsSelf, wchar_t
     return (*fn)(fAsSelf, pszCredentials, cchCredentials, pszProtectedCredentials, pcchMaxChars, protectionType);
 }
 /// @brief Dynamic wrapper for `CredReadA` (ord=1072 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCredReadA = std::int32_t(CBNT_WINAPI*)(const char* targetName, std::uint32_t type, std::uint32_t flags, void* credential);
+using TFnCredReadA = std::int32_t(CBNT_WINAPI*)(const char* targetName, std::uint32_t type, std::uint32_t flags, void** credential);
 [[nodiscard]] inline std::expected<TFnCredReadA, LoadError> ResolveCredReadA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCredReadA>(s_cache, ModuleName, "CredReadA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCredReadA(const char* targetName, std::uint32_t type, std::uint32_t flags, void* credential) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCredReadA(const char* targetName, std::uint32_t type, std::uint32_t flags, void** credential) noexcept
 {
     const auto fn = ResolveCredReadA();
     if (!fn)
@@ -1434,13 +1434,13 @@ using TFnCredReadByTokenHandle = std::int32_t(CBNT_WINAPI*)(std::uintptr_t conte
     return (*fn)(contextValue, sourceString, value, value2, credential);
 }
 /// @brief Dynamic wrapper for `CredReadDomainCredentialsA` (ord=1074 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B).
-using TFnCredReadDomainCredentialsA = std::int32_t(CBNT_WINAPI*)(const void* targetInfo, std::uint32_t flags, std::uint32_t* count, void** credential);
+using TFnCredReadDomainCredentialsA = std::int32_t(CBNT_WINAPI*)(const void* targetInfo, std::uint32_t flags, std::uint32_t* count, void*** credential);
 [[nodiscard]] inline std::expected<TFnCredReadDomainCredentialsA, LoadError> ResolveCredReadDomainCredentialsA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCredReadDomainCredentialsA>(s_cache, ModuleName, "CredReadDomainCredentialsA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCredReadDomainCredentialsA(const void* targetInfo, std::uint32_t flags, std::uint32_t* count, void** credential) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCredReadDomainCredentialsA(const void* targetInfo, std::uint32_t flags, std::uint32_t* count, void*** credential) noexcept
 {
     const auto fn = ResolveCredReadDomainCredentialsA();
     if (!fn)
@@ -1450,13 +1450,13 @@ using TFnCredReadDomainCredentialsA = std::int32_t(CBNT_WINAPI*)(const void* tar
     return (*fn)(targetInfo, flags, count, credential);
 }
 /// @brief Dynamic wrapper for `CredReadDomainCredentialsW` (ord=1075 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B).
-using TFnCredReadDomainCredentialsW = std::int32_t(CBNT_WINAPI*)(const void* targetInfo, std::uint32_t flags, std::uint32_t* count, void** credential);
+using TFnCredReadDomainCredentialsW = std::int32_t(CBNT_WINAPI*)(const void* targetInfo, std::uint32_t flags, std::uint32_t* count, void*** credential);
 [[nodiscard]] inline std::expected<TFnCredReadDomainCredentialsW, LoadError> ResolveCredReadDomainCredentialsW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCredReadDomainCredentialsW>(s_cache, ModuleName, "CredReadDomainCredentialsW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCredReadDomainCredentialsW(const void* targetInfo, std::uint32_t flags, std::uint32_t* count, void** credential) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCredReadDomainCredentialsW(const void* targetInfo, std::uint32_t flags, std::uint32_t* count, void*** credential) noexcept
 {
     const auto fn = ResolveCredReadDomainCredentialsW();
     if (!fn)
@@ -1466,13 +1466,13 @@ using TFnCredReadDomainCredentialsW = std::int32_t(CBNT_WINAPI*)(const void* tar
     return (*fn)(targetInfo, flags, count, credential);
 }
 /// @brief Dynamic wrapper for `CredReadW` (ord=1076 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCredReadW = std::int32_t(CBNT_WINAPI*)(const wchar_t* targetName, std::uint32_t type, std::uint32_t flags, void* credential);
+using TFnCredReadW = std::int32_t(CBNT_WINAPI*)(const wchar_t* targetName, std::uint32_t type, std::uint32_t flags, void** credential);
 [[nodiscard]] inline std::expected<TFnCredReadW, LoadError> ResolveCredReadW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCredReadW>(s_cache, ModuleName, "CredReadW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCredReadW(const wchar_t* targetName, std::uint32_t type, std::uint32_t flags, void* credential) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCredReadW(const wchar_t* targetName, std::uint32_t type, std::uint32_t flags, void** credential) noexcept
 {
     const auto fn = ResolveCredReadW();
     if (!fn)
@@ -2827,13 +2827,13 @@ using TFnLsaDelete = std::int32_t(CBNT_WINAPI*)(void* objectHandle);
     return (*fn)(objectHandle);
 }
 /// @brief Dynamic wrapper for `LsaEnumerateAccountRights` (ord=1159 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B).
-using TFnLsaEnumerateAccountRights = std::int32_t(CBNT_WINAPI*)(void* policyHandle, void* accountSid, void* userRights, std::uint32_t* countOfRights);
+using TFnLsaEnumerateAccountRights = std::int32_t(CBNT_WINAPI*)(void* policyHandle, void* accountSid, void** userRights, std::uint32_t* countOfRights);
 [[nodiscard]] inline std::expected<TFnLsaEnumerateAccountRights, LoadError> ResolveLsaEnumerateAccountRights() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnLsaEnumerateAccountRights>(s_cache, ModuleName, "LsaEnumerateAccountRights");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLsaEnumerateAccountRights(void* policyHandle, void* accountSid, void* userRights, std::uint32_t* countOfRights) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLsaEnumerateAccountRights(void* policyHandle, void* accountSid, void** userRights, std::uint32_t* countOfRights) noexcept
 {
     const auto fn = ResolveLsaEnumerateAccountRights();
     if (!fn)
@@ -3019,13 +3019,13 @@ using TFnLsaLookupManageSidNameMapping = std::int32_t(CBNT_WINAPI*)(std::uintptr
     return (*fn)(contextValue, contextValue2, context);
 }
 /// @brief Dynamic wrapper for `LsaLookupNames2` (ord=1171 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnLsaLookupNames2 = std::int32_t(CBNT_WINAPI*)(void* policyHandle, std::uint32_t flags, std::uint32_t count, void* names, void* referencedDomains, void* sids);
+using TFnLsaLookupNames2 = std::int32_t(CBNT_WINAPI*)(void* policyHandle, std::uint32_t flags, std::uint32_t count, void* names, void** referencedDomains, void** sids);
 [[nodiscard]] inline std::expected<TFnLsaLookupNames2, LoadError> ResolveLsaLookupNames2() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnLsaLookupNames2>(s_cache, ModuleName, "LsaLookupNames2");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLsaLookupNames2(void* policyHandle, std::uint32_t flags, std::uint32_t count, void* names, void* referencedDomains, void* sids) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLsaLookupNames2(void* policyHandle, std::uint32_t flags, std::uint32_t count, void* names, void** referencedDomains, void** sids) noexcept
 {
     const auto fn = ResolveLsaLookupNames2();
     if (!fn)
@@ -3051,13 +3051,13 @@ using TFnLsaLookupOpenLocalPolicy = std::int32_t(CBNT_WINAPI*)(void* objectAttri
     return (*fn)(objectAttributes, accessMask, policyHandle);
 }
 /// @brief Dynamic wrapper for `LsaLookupSids` (ord=1173 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnLsaLookupSids = std::int32_t(CBNT_WINAPI*)(void* policyHandle, std::uint32_t count, void* sids, void* referencedDomains, void* names);
+using TFnLsaLookupSids = std::int32_t(CBNT_WINAPI*)(void* policyHandle, std::uint32_t count, void** sids, void** referencedDomains, void** names);
 [[nodiscard]] inline std::expected<TFnLsaLookupSids, LoadError> ResolveLsaLookupSids() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnLsaLookupSids>(s_cache, ModuleName, "LsaLookupSids");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLsaLookupSids(void* policyHandle, std::uint32_t count, void* sids, void* referencedDomains, void* names) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLsaLookupSids(void* policyHandle, std::uint32_t count, void** sids, void** referencedDomains, void** names) noexcept
 {
     const auto fn = ResolveLsaLookupSids();
     if (!fn)
@@ -3067,13 +3067,13 @@ using TFnLsaLookupSids = std::int32_t(CBNT_WINAPI*)(void* policyHandle, std::uin
     return (*fn)(policyHandle, count, sids, referencedDomains, names);
 }
 /// @brief Dynamic wrapper for `LsaLookupSids2` (ord=1174 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnLsaLookupSids2 = std::int32_t(CBNT_WINAPI*)(void* policyHandle, std::uint32_t lookupOptions, std::uint32_t count, void* sids, void* referencedDomains, void* names);
+using TFnLsaLookupSids2 = std::int32_t(CBNT_WINAPI*)(void* policyHandle, std::uint32_t lookupOptions, std::uint32_t count, void** sids, void** referencedDomains, void** names);
 [[nodiscard]] inline std::expected<TFnLsaLookupSids2, LoadError> ResolveLsaLookupSids2() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnLsaLookupSids2>(s_cache, ModuleName, "LsaLookupSids2");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLsaLookupSids2(void* policyHandle, std::uint32_t lookupOptions, std::uint32_t count, void* sids, void* referencedDomains, void* names) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLsaLookupSids2(void* policyHandle, std::uint32_t lookupOptions, std::uint32_t count, void** sids, void** referencedDomains, void** names) noexcept
 {
     const auto fn = ResolveLsaLookupSids2();
     if (!fn)
@@ -3179,13 +3179,13 @@ using TFnLsaQueryInformationPolicy = std::int32_t(CBNT_WINAPI*)(void* policyHand
     return (*fn)(policyHandle, informationClass, buffer);
 }
 /// @brief Dynamic wrapper for `LsaQuerySecret` (ord=1181 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnLsaQuerySecret = std::int32_t(CBNT_WINAPI*)(void* secretHandle, void* currentValue, LARGE_INTEGER* currentValueSetTime, void* oldValue, LARGE_INTEGER* oldValueSetTime);
+using TFnLsaQuerySecret = std::int32_t(CBNT_WINAPI*)(void* secretHandle, void** currentValue, LARGE_INTEGER* currentValueSetTime, void** oldValue, LARGE_INTEGER* oldValueSetTime);
 [[nodiscard]] inline std::expected<TFnLsaQuerySecret, LoadError> ResolveLsaQuerySecret() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnLsaQuerySecret>(s_cache, ModuleName, "LsaQuerySecret");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLsaQuerySecret(void* secretHandle, void* currentValue, LARGE_INTEGER* currentValueSetTime, void* oldValue, LARGE_INTEGER* oldValueSetTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLsaQuerySecret(void* secretHandle, void** currentValue, LARGE_INTEGER* currentValueSetTime, void** oldValue, LARGE_INTEGER* oldValueSetTime) noexcept
 {
     const auto fn = ResolveLsaQuerySecret();
     if (!fn)
@@ -3211,13 +3211,13 @@ using TFnLsaRemoveAccountRights = std::int32_t(CBNT_WINAPI*)(void* policyHandle,
     return (*fn)(policyHandle, accountSid, allRights, userRights, countOfRights);
 }
 /// @brief Dynamic wrapper for `LsaRetrievePrivateData` (ord=1183 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnLsaRetrievePrivateData = std::int32_t(CBNT_WINAPI*)(void* policyHandle, void* keyName, void* privateData);
+using TFnLsaRetrievePrivateData = std::int32_t(CBNT_WINAPI*)(void* policyHandle, void* keyName, void** privateData);
 [[nodiscard]] inline std::expected<TFnLsaRetrievePrivateData, LoadError> ResolveLsaRetrievePrivateData() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnLsaRetrievePrivateData>(s_cache, ModuleName, "LsaRetrievePrivateData");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLsaRetrievePrivateData(void* policyHandle, void* keyName, void* privateData) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLsaRetrievePrivateData(void* policyHandle, void* keyName, void** privateData) noexcept
 {
     const auto fn = ResolveLsaRetrievePrivateData();
     if (!fn)
@@ -3531,13 +3531,13 @@ using TFnProcessTraceBufferIncrementReference = std::uint32_t(CBNT_WINAPI*)(std:
     return (*fn)(traceHandle, buffer);
 }
 /// @brief Dynamic wrapper for `QueryAllTracesA` (ord=1203 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnQueryAllTracesA = std::uint32_t(CBNT_WINAPI*)(void* propertyArray, std::uint32_t propertyArrayCount, std::uint32_t* loggerCount);
+using TFnQueryAllTracesA = std::uint32_t(CBNT_WINAPI*)(void** propertyArray, std::uint32_t propertyArrayCount, std::uint32_t* loggerCount);
 [[nodiscard]] inline std::expected<TFnQueryAllTracesA, LoadError> ResolveQueryAllTracesA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnQueryAllTracesA>(s_cache, ModuleName, "QueryAllTracesA");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeQueryAllTracesA(void* propertyArray, std::uint32_t propertyArrayCount, std::uint32_t* loggerCount) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeQueryAllTracesA(void** propertyArray, std::uint32_t propertyArrayCount, std::uint32_t* loggerCount) noexcept
 {
     const auto fn = ResolveQueryAllTracesA();
     if (!fn)
@@ -3547,13 +3547,13 @@ using TFnQueryAllTracesA = std::uint32_t(CBNT_WINAPI*)(void* propertyArray, std:
     return (*fn)(propertyArray, propertyArrayCount, loggerCount);
 }
 /// @brief Dynamic wrapper for `QueryAllTracesW` (ord=1204 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnQueryAllTracesW = std::uint32_t(CBNT_WINAPI*)(void* propertyArray, std::uint32_t propertyArrayCount, std::uint32_t* loggerCount);
+using TFnQueryAllTracesW = std::uint32_t(CBNT_WINAPI*)(void** propertyArray, std::uint32_t propertyArrayCount, std::uint32_t* loggerCount);
 [[nodiscard]] inline std::expected<TFnQueryAllTracesW, LoadError> ResolveQueryAllTracesW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnQueryAllTracesW>(s_cache, ModuleName, "QueryAllTracesW");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeQueryAllTracesW(void* propertyArray, std::uint32_t propertyArrayCount, std::uint32_t* loggerCount) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeQueryAllTracesW(void** propertyArray, std::uint32_t propertyArrayCount, std::uint32_t* loggerCount) noexcept
 {
     const auto fn = ResolveQueryAllTracesW();
     if (!fn)
@@ -4124,13 +4124,13 @@ using TFnStopTraceW = std::uint32_t(CBNT_WINAPI*)(std::uint64_t traceId, const w
     return (*fn)(traceId, instanceName, properties);
 }
 /// @brief Dynamic wrapper for `SubscribeServiceChangeNotifications` (ord=1240 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnSubscribeServiceChangeNotifications = std::uint32_t(CBNT_WINAPI*)(SC_HANDLE hService, std::uint32_t eEventType, void* pCallback, void* pCallbackContext, void* pSubscription);
+using TFnSubscribeServiceChangeNotifications = std::uint32_t(CBNT_WINAPI*)(SC_HANDLE hService, std::uint32_t eEventType, void* pCallback, void* pCallbackContext, void** pSubscription);
 [[nodiscard]] inline std::expected<TFnSubscribeServiceChangeNotifications, LoadError> ResolveSubscribeServiceChangeNotifications() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSubscribeServiceChangeNotifications>(s_cache, ModuleName, "SubscribeServiceChangeNotifications");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeSubscribeServiceChangeNotifications(SC_HANDLE hService, std::uint32_t eEventType, void* pCallback, void* pCallbackContext, void* pSubscription) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeSubscribeServiceChangeNotifications(SC_HANDLE hService, std::uint32_t eEventType, void* pCallback, void* pCallbackContext, void** pSubscription) noexcept
 {
     const auto fn = ResolveSubscribeServiceChangeNotifications();
     if (!fn)

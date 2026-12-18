@@ -1,6 +1,6 @@
 # CBNT Bottom-Up Function Reference Index (`10.0.26340.10032`)
 
-Every single one of the **`25,566`** classified hypercalls, VTL1 secure calls/syscalls, Ring 0 kernel exports, Tier 1 user/kernel syscalls, Tier 2 `ntdll.dll` exports & internal routines, and Tier 3 intermediate layer exports across **all 27 PE binaries** is documented bottom-up from hardware/kernel boundaries upward (`65,369` parameters documented, `8,891` cross-linked to official Microsoft Learn articles, **`0`** third-party headers).
+Every single one of the **`25,566`** classified hypercalls, VTL1 secure calls/syscalls, Ring 0 kernel exports, Tier 1 user/kernel syscalls, Tier 2 `ntdll.dll` exports & internal routines, and Tier 3 intermediate layer exports across **all 28 domains across 27 PE binaries** is documented bottom-up from hardware/kernel boundaries upward (`65,369` parameters documented, `8,891` cross-linked to official Microsoft Learn articles, **`0`** third-party headers).
 
 Each entry provides: plain-English end-goal summary, exact boundary transition path (e.g., direct `syscall` vs legacy `int 0x2e` via `KUSER_SHARED_DATA.SystemCall` at `0x7FFE0308`), internal modes/branches derived from Build `10.0.26340.10032` control flow, kernel object/privilege/lock notes, direct callees & syscall reach, corpus caller counts, per-parameter MSDN-style factual table (direction, type, x64/x86 ABI widths, nullability), return semantics, all direct + bottom-up propagated + live `RtlNtStatusToDosError`-mapped + documented error/status codes, and a C++23 CBNT usage example.
 
@@ -36,4 +36,4 @@ Use `python Tools/cbnt_doc.py <SymbolName>` (or `<dll>!<SymbolName>`) for instan
 | Tier 3 (Layer) | `dbghelp` | [`layers/dbghelp.md`](layers/dbghelp.md) | **268** | 1,111 | 197 | 0.60 MB |
 | Tier 3 (Layer) | `shlwapi` | [`layers/shlwapi.md`](layers/shlwapi.md) | **931** | 2,509 | 536 | 1.71 MB |
 | Tier 3 (Layer) | `shell32` | [`layers/shell32.md`](layers/shell32.md) | **843** | 2,081 | 294 | 1.41 MB |
-| **Total** | **27 domains** | — | **`25,566`** | **`65,369`** | **`8,891`** | **48.04 MB** |
+| **Total** | **28 domains** | — | **`25,566`** | **`65,369`** | **`8,891`** | **48.04 MB** |

@@ -14,6 +14,7 @@ namespace CbNt::Native
 /// @brief Exported ntdll routine `ExpInterlockedPopEntrySListEnd` (clean-room binary inference, ordinal 103, RVA 0x16A1D0).
 /// @return `ULongPtr`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=NoneB, callconv=NTAPI).
+/// @warning Non-C-ABI assembly entry point / marker: `Invoke*` is intentionally omitted; use `Resolve*()` or `Resolve*Address()`.
 using TFnExpInterlockedPopEntrySListEnd = ULongPtr(CBNT_NTAPI*)();
 /// @brief Dynamically resolves `ExpInterlockedPopEntrySListEnd` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnExpInterlockedPopEntrySListEnd, NativeError> ResolveExpInterlockedPopEntrySListEnd() noexcept
@@ -21,19 +22,16 @@ using TFnExpInterlockedPopEntrySListEnd = ULongPtr(CBNT_NTAPI*)();
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnExpInterlockedPopEntrySListEnd>(s_cache, ModuleNames::NtDll, "ExpInterlockedPopEntrySListEnd");
 }
-[[nodiscard]] inline std::expected<ULongPtr, NativeError> InvokeExpInterlockedPopEntrySListEnd() noexcept
+/// @brief Dynamically resolves raw address of non-C-ABI symbol `ExpInterlockedPopEntrySListEnd`.
+[[nodiscard]] inline std::expected<void*, NativeError> ResolveExpInterlockedPopEntrySListEndAddress() noexcept
 {
-    const auto fn = ResolveExpInterlockedPopEntrySListEnd();
-    if (!fn)
-    {
-        return std::unexpected{ fn.error() };
-    }
-    return (*fn)();
+    return ResolveDataExport<void*>(ModuleNames::NtDll, "ExpInterlockedPopEntrySListEnd");
 }
 
 /// @brief Exported ntdll routine `ExpInterlockedPopEntrySListFault` (clean-room binary inference, ordinal 104, RVA 0x16A1C7).
 /// @return `ULongPtr`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=NoneB, callconv=NTAPI).
+/// @warning Non-C-ABI assembly entry point / marker: `Invoke*` is intentionally omitted; use `Resolve*()` or `Resolve*Address()`.
 using TFnExpInterlockedPopEntrySListFault = ULongPtr(CBNT_NTAPI*)();
 /// @brief Dynamically resolves `ExpInterlockedPopEntrySListFault` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnExpInterlockedPopEntrySListFault, NativeError> ResolveExpInterlockedPopEntrySListFault() noexcept
@@ -41,19 +39,16 @@ using TFnExpInterlockedPopEntrySListFault = ULongPtr(CBNT_NTAPI*)();
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnExpInterlockedPopEntrySListFault>(s_cache, ModuleNames::NtDll, "ExpInterlockedPopEntrySListFault");
 }
-[[nodiscard]] inline std::expected<ULongPtr, NativeError> InvokeExpInterlockedPopEntrySListFault() noexcept
+/// @brief Dynamically resolves raw address of non-C-ABI symbol `ExpInterlockedPopEntrySListFault`.
+[[nodiscard]] inline std::expected<void*, NativeError> ResolveExpInterlockedPopEntrySListFaultAddress() noexcept
 {
-    const auto fn = ResolveExpInterlockedPopEntrySListFault();
-    if (!fn)
-    {
-        return std::unexpected{ fn.error() };
-    }
-    return (*fn)();
+    return ResolveDataExport<void*>(ModuleNames::NtDll, "ExpInterlockedPopEntrySListFault");
 }
 
 /// @brief Exported ntdll routine `ExpInterlockedPopEntrySListResume` (clean-room binary inference, ordinal 105, RVA 0x16A1B7).
 /// @return `ULongPtr`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=NoneB, callconv=NTAPI).
+/// @warning Non-C-ABI assembly entry point / marker: `Invoke*` is intentionally omitted; use `Resolve*()` or `Resolve*Address()`.
 using TFnExpInterlockedPopEntrySListResume = ULongPtr(CBNT_NTAPI*)();
 /// @brief Dynamically resolves `ExpInterlockedPopEntrySListResume` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnExpInterlockedPopEntrySListResume, NativeError> ResolveExpInterlockedPopEntrySListResume() noexcept
@@ -61,14 +56,10 @@ using TFnExpInterlockedPopEntrySListResume = ULongPtr(CBNT_NTAPI*)();
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnExpInterlockedPopEntrySListResume>(s_cache, ModuleNames::NtDll, "ExpInterlockedPopEntrySListResume");
 }
-[[nodiscard]] inline std::expected<ULongPtr, NativeError> InvokeExpInterlockedPopEntrySListResume() noexcept
+/// @brief Dynamically resolves raw address of non-C-ABI symbol `ExpInterlockedPopEntrySListResume`.
+[[nodiscard]] inline std::expected<void*, NativeError> ResolveExpInterlockedPopEntrySListResumeAddress() noexcept
 {
-    const auto fn = ResolveExpInterlockedPopEntrySListResume();
-    if (!fn)
-    {
-        return std::unexpected{ fn.error() };
-    }
-    return (*fn)();
+    return ResolveDataExport<void*>(ModuleNames::NtDll, "ExpInterlockedPopEntrySListResume");
 }
 
 /// @brief Data export `ntdll!KiUserInvertedFunctionTable` (ordinal 110, section `.mrdata`, RVA 0x1EC430).
@@ -87,7 +78,7 @@ using TFnExpInterlockedPopEntrySListResume = ULongPtr(CBNT_NTAPI*)();
 
 /// @brief Exported ntdll routine `MicrosoftTelemetryAssertTriggeredUM` (manual-audited, ordinal 199, RVA 0x105620).
 /// @param assertArgs [in] Source type `PVOID`.
-/// @return `std::uint32_t`.
+/// @return `void`.
 /// @note SysWOW64 ret 4 (1 pointer arg).
 /// @note Kernel path: `NtClose`, `NtDelayExecution`, `NtTraceControl`
 using TFnMicrosoftTelemetryAssertTriggeredUM = void(CBNT_NTAPI*)(void* assertArgs);

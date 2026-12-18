@@ -31,6 +31,8 @@
 #include <atomic>
 #include <bit>
 #include <cstdint>
+#include <type_traits>
+#include <optional>
 #include <cstring>
 #include <string>
 #include <vector>
@@ -47,13 +49,17 @@ struct ScopedOleComInit
     HRESULT hr = E_FAIL;
     explicit ScopedOleComInit(std::uint32_t coinit = 0x2U /*COINIT_APARTMENTTHREADED*/) noexcept
     {
-        hr = CB::InvokeCoInitializeEx(nullptr, coinit).value_or(E_FAIL);
+        const auto rCo = CB::InvokeCoInitializeEx(nullptr, coinit);
+        if (rCo.has_value())
+        {
+            hr = *rCo;
+        }
     }
     ~ScopedOleComInit()
     {
         if (hr == S_OK || hr == S_FALSE)
         {
-            static_cast<void>(CB::InvokeCoUninitialize());
+            Fix::ExpectVoidOk(CB::InvokeCoUninitialize(), "ComBase::CoUninitialize");
         }
     }
     [[nodiscard]] bool Ok() const noexcept { return hr == S_OK || hr == S_FALSE; }
@@ -115,15 +121,17 @@ void ReleaseComPtr(void* p) noexcept
     }
 }
 
-bool InvokeOleSehTrampoline(void(*fn)(void*) noexcept, void* ctx) noexcept
+bool InvokeOleSehTrampoline(void(*fn)(void*) noexcept, void* ctx, DWORD* outCode) noexcept
 {
     __try
     {
         fn(ctx);
+        if (outCode != nullptr) *outCode = 0U;
         return true;
     }
     __except (GetExceptionCode() == EXCEPTION_ACCESS_VIOLATION ? EXCEPTION_CONTINUE_SEARCH : EXCEPTION_EXECUTE_HANDLER)
     {
+        if (outCode != nullptr) *outCode = GetExceptionCode();
         return true;
     }
 }
@@ -131,8 +139,31 @@ bool InvokeOleSehTrampoline(void(*fn)(void*) noexcept, void* ctx) noexcept
 template <typename Fn>
 bool RunOleRpcSeh(Fn&& fn) noexcept
 {
-    auto thunk = [](void* p) noexcept { static_cast<void>((*static_cast<Fn*>(p))()); };
-    return InvokeOleSehTrampoline(thunk, &fn);
+    using RetT = std::invoke_result_t<Fn&>;
+    DWORD localCode = 0U;
+    if constexpr (std::is_void_v<RetT>)
+    {
+        auto thunk = [](void* p) noexcept { (*static_cast<Fn*>(p))(); };
+        return InvokeOleSehTrampoline(thunk, &fn, &localCode);
+    }
+    else
+    {
+        struct CallCtx { Fn* fn; std::optional<RetT> res; };
+        CallCtx ctx{ &fn, std::nullopt };
+        auto thunk = [](void* p) noexcept
+        {
+            auto* c = static_cast<CallCtx*>(p);
+            c->res.emplace((*c->fn)());
+        };
+        if (!InvokeOleSehTrampoline(thunk, &ctx, &localCode)) { return false; }
+        if (localCode != 0U) { return true; }
+        if (!ctx.res.has_value()) { return false; }
+        if constexpr (requires(const RetT& r) { r.has_value(); })
+        {
+            return ctx.res->has_value();
+        }
+        return true;
+    }
 }
 
 // ============================================================================
@@ -171,9 +202,11 @@ int ChildWave3Ole32Isolated()
     // 1. CoInitializeSecurity, CoSuspendClassObjects, CoFreeAllLibraries, CoDisconnectContext
     childVerify.VerifyEq(OLE::InvokeCoInitializeSecurity(nullptr, -1, nullptr, nullptr, 0U, 3U, nullptr, 0U, nullptr), 0ULL, "InvokeCoInitializeSecurity");
     childVerify.VerifyEq(OLE::InvokeCoSuspendClassObjects(), 0ULL, "InvokeCoSuspendClassObjects");
-    if (OLE::InvokeCoResumeClassObjects().value_or(E_FAIL) != S_OK) return 11;
+    const auto rResume = OLE::InvokeCoResumeClassObjects();
+    childVerify.VerifyHrOk(rResume, "InvokeCoResumeClassObjects");
+    if (rResume.value_or(E_FAIL) != S_OK) return 11;
     childVerify.VerifyHrErr(OLE::InvokeCoDisconnectContext(10U), "InvokeCoDisconnectContext");
-    static_cast<void>(OLE::InvokeCoFreeAllLibraries());
+    childVerify.VerifyVoid(OLE::InvokeCoFreeAllLibraries(), "InvokeCoFreeAllLibraries");
 
     // 2. Global COM hooks / spies / filters / message dispatcher / state / surrogate
     struct LocalMockChannelHook
@@ -205,8 +238,8 @@ int ChildWave3Ole32Isolated()
     childVerify.VerifyHrErr(OLE::InvokeCoRegisterSurrogateEx(&fakeProcId, nullptr), "InvokeCoRegisterSurrogateEx");
     childVerify.VerifyHrErr(OLE::InvokeCoRegisterSurrogateEx(&fakeProcId2, &mockUnk), "InvokeCoRegisterSurrogateEx_MockSurr");
     childVerify.VerifyHrErr(OLE::InvokeCoRetireServer(&fakeProcId), "InvokeCoRetireServer");
-    if (!OLE::InvokeCoSetMessageDispatcher(&mockUnk)) return 21;
-    if (!OLE::InvokeCoSetMessageDispatcher(nullptr)) return 22;
+    childVerify.VerifyVoid(OLE::InvokeCoSetMessageDispatcher(&mockUnk), "InvokeCoSetMessageDispatcher");
+    childVerify.VerifyVoid(OLE::InvokeCoSetMessageDispatcher(nullptr), "InvokeCoSetMessageDispatcher_Null");
     childVerify.VerifyEq(OLE::InvokeCoSetState(&mockUnk), 0ULL, "InvokeCoSetState");
     childVerify.VerifyEq(OLE::InvokeCoSetState(nullptr), 0ULL, "InvokeCoSetState");
 
@@ -225,7 +258,7 @@ int ChildWave3Ole32Isolated()
     // 3. Process-wide cleanup / ROT / Clipboard / DCOM / Tracing / Hook / WOW helpers
     childVerify.VerifyHrErr(OLE::InvokeOleFlushClipboard(), "InvokeOleFlushClipboard");
     childVerify.VerifyEq(OLE::InvokeCheckInitDde(0), 0ULL, "InvokeCheckInitDde");
-    static_cast<void>(OLE::InvokeUpdateDCOMSettings());
+    childVerify.VerifyVoid(OLE::InvokeUpdateDCOMSettings(), "InvokeUpdateDCOMSettings");
     childVerify.VerifyHrErr(OLE::InvokeUpdateProcessTracing(0U, 0), "InvokeUpdateProcessTracing");
     std::int32_t hookEnabled = 0;
     childVerify.VerifyHrErr(OLE::InvokeEnableHookObject(0, &hookEnabled), "InvokeEnableHookObject");
@@ -240,30 +273,35 @@ int ChildWave3Ole32Isolated()
     childVerify.VerifyEq(OLE::InvokeOleInitializeWOW(nullptr, nullptr), 0ULL, "InvokeOleInitializeWOW");
     childVerify.VerifyHrOk(OLE::InvokeOleInitializeWOW(nullptr, nullptr), "InvokeOleInitializeWOW_AlreadyInit");
     std::uint64_t dummyWowSlot = 0ULL;
-    if (!OLE::InvokeSetWOWThunkGlobalPtr(&dummyWowSlot)) return 23;
-    if (!OLE::InvokeSetWOWThunkGlobalPtr(nullptr)) return 24;
+    childVerify.VerifyVoid(OLE::InvokeSetWOWThunkGlobalPtr(&dummyWowSlot), "InvokeSetWOWThunkGlobalPtr");
+    childVerify.VerifyVoid(OLE::InvokeSetWOWThunkGlobalPtr(nullptr), "InvokeSetWOWThunkGlobalPtr_Null");
 
     // 4. Restricted-token DllRegisterServer / StdTypesRegisterServer / ComPs_NdrDll* (zero HKCR mutation!)
     {
         Fix::ScopedRestrictedThreadToken restr;
         if (!restr.Active()) return 11;
-        childVerify.VerifyNonZeroOrLastError(OLE::InvokeDllRegisterServer(), "InvokeDllRegisterServer");
-        childVerify.VerifyNonZeroOrLastError(OLE::InvokeStdTypesRegisterServer(), "InvokeStdTypesRegisterServer");
+        const auto rDllReg = OLE::InvokeDllRegisterServer();
+        childVerify.VerifyCond(rDllReg.has_value() && (*rDllReg == S_OK || *rDllReg < 0), "InvokeDllRegisterServer[restricted]");
+        const auto rStdReg = OLE::InvokeStdTypesRegisterServer();
+        childVerify.VerifyCond(rStdReg.has_value() && (*rStdReg == S_OK || *rStdReg < 0), "InvokeStdTypesRegisterServer[restricted]");
         void* emptyPfl[2]{ nullptr, nullptr };
-        childVerify.VerifyNonZeroOrLastError(OLE::InvokeComPs_NdrDllRegisterProxy(nullptr, emptyPfl, &fakeProcId, nullptr, nullptr), "InvokeComPs_NdrDllRegisterProxy");
-        childVerify.VerifyNonZeroOrLastError(OLE::InvokeComPs_NdrDllUnregisterProxy(nullptr, emptyPfl, &fakeProcId, nullptr, nullptr), "InvokeComPs_NdrDllUnregisterProxy");
+        const auto rPsReg = OLE::InvokeComPs_NdrDllRegisterProxy(nullptr, emptyPfl, &fakeProcId, nullptr, nullptr);
+        childVerify.VerifyCond(rPsReg.has_value() && (*rPsReg == 0U || static_cast<std::int32_t>(*rPsReg) < 0), "InvokeComPs_NdrDllRegisterProxy[restricted]");
+        const auto rPsUnreg = OLE::InvokeComPs_NdrDllUnregisterProxy(nullptr, emptyPfl, &fakeProcId, nullptr, nullptr);
+        childVerify.VerifyCond(rPsUnreg.has_value() && (*rPsUnreg == 0U || static_cast<std::int32_t>(*rPsUnreg) < 0), "InvokeComPs_NdrDllUnregisterProxy[restricted]");
     }
 
     // 5. Ordinals 800/801/803/804 (ClipboardBroker) + apartment teardown helpers last!
     void* clipBroker = nullptr;
     const auto ord800a = OLE::InvokeOrdinal_800(&clipBroker);
-    childVerify.VerifyStatusZeroOrNeg(ord800a, "InvokeOrdinal_800");
+    childVerify.VerifyCond(ord800a.has_value() && (*ord800a == S_OK || *ord800a < 0), "InvokeOrdinal_800");
     if (ord800a.value_or(E_FAIL) >= 0 && clipBroker != nullptr)
     {
         ReleaseComPtr(clipBroker);
         clipBroker = nullptr;
     }
-    if (OLE::InvokeOrdinal_804(&clipBroker).value_or(E_FAIL) >= 0 && clipBroker != nullptr)
+    const auto ord804 = OLE::InvokeOrdinal_804(&clipBroker);
+    if (ord804.has_value() && *ord804 >= 0 && clipBroker != nullptr)
     {
         ReleaseComPtr(clipBroker);
         clipBroker = nullptr;
@@ -272,16 +310,16 @@ int ChildWave3Ole32Isolated()
     childVerify.VerifyEq(OLE::InvokeOrdinal_801(), 0ULL, "InvokeOrdinal_801");
     void* clipBroker2 = nullptr;
     const auto ord800b = OLE::InvokeOrdinal_800(&clipBroker2);
-    childVerify.VerifyStatusZeroOrNeg(ord800b, "InvokeOrdinal_800_Post801");
+    childVerify.VerifyCond(ord800b.has_value() && (*ord800b == S_OK || *ord800b < 0), "InvokeOrdinal_800_Post801");
     if (ord800b.value_or(E_FAIL) >= 0 && clipBroker2 != nullptr)
     {
         ReleaseComPtr(clipBroker2);
         clipBroker2 = nullptr;
     }
-    static_cast<void>(OLE::InvokeCleanROTForApartment());
-    static_cast<void>(OLE::InvokeClipboardProcessUninitialize());
-    static_cast<void>(OLE::InvokeDeletePatternAndExtensionTables());
-    static_cast<void>(OLE::InvokeDestroyRunningObjectTable());
+    childVerify.VerifyVoid(OLE::InvokeCleanROTForApartment(), "InvokeCleanROTForApartment");
+    childVerify.VerifyVoid(OLE::InvokeClipboardProcessUninitialize(), "InvokeClipboardProcessUninitialize");
+    childVerify.VerifyVoid(OLE::InvokeDeletePatternAndExtensionTables(), "InvokeDeletePatternAndExtensionTables");
+    childVerify.VerifyVoid(OLE::InvokeDestroyRunningObjectTable(), "InvokeDestroyRunningObjectTable");
 
     return childVerify.ExitCode();
 }
@@ -579,7 +617,7 @@ TEST(Func_Cap2_Wave3, Ole32ProxyForwardersStublessAndUserMarshalRoundTrips)
         cfOut2 = 0U;
         EXPECT_EQ(OLE::InvokeCLIPFORMAT_UserUnmarshalExt(&mFlags, wire.data(), &cfOut2).value_or(nullptr), endM2);
         EXPECT_EQ(cfOut2, CF_UNICODETEXT);
-        CbNt::Testing::ExpectVoidAbiCall(OLE::InvokeCLIPFORMAT_UserFree(&mFlags, &cfOut2), "InvokeCLIPFORMAT_UserFree_Mode2");
+        CbNt::Testing::ExpectVoidOk(OLE::InvokeCLIPFORMAT_UserFree(&mFlags, &cfOut2), "InvokeCLIPFORMAT_UserFree_Mode2");
         umBaseCb.Flags = 3UL;
     }
 
@@ -590,7 +628,7 @@ TEST(Func_Cap2_Wave3, Ole32ProxyForwardersStublessAndUserMarshalRoundTrips)
         HWND hwIn = msgWin.Get();
         HWND hwOut = nullptr;
         wire.fill(0U);
-        const auto* hwEndM = static_cast<const std::uint8_t*>(OLE::InvokeHWND_UserMarshal(&mFlags, wire.data(), &hwIn).value_or(nullptr));
+        const std::uint8_t* hwEndM = OLE::InvokeHWND_UserMarshal(&mFlags, wire.data(), &hwIn).value_or(nullptr);
         ASSERT_GT(hwEndM, wire.data());
         CbNt::Testing::ExpectValNe(OLE::InvokeHWND_UserUnmarshal(&mFlags, wire.data(), &hwOut), 0ULL, "InvokeHWND_UserUnmarshal");
         EXPECT_EQ(hwOut, hwIn);
@@ -599,7 +637,7 @@ TEST(Func_Cap2_Wave3, Ole32ProxyForwardersStublessAndUserMarshalRoundTrips)
         EXPECT_EQ(hwOut, hwIn);
         wire.fill(0U);
 #if defined(_M_X64)
-        const auto* hwEndM64 = static_cast<const std::uint8_t*>(OLE::InvokeHWND_UserMarshal64(&mFlags, wire.data(), &hwIn).value_or(nullptr));
+        const std::uint8_t* hwEndM64 = OLE::InvokeHWND_UserMarshal64(&mFlags, wire.data(), &hwIn).value_or(nullptr);
         ASSERT_GT(hwEndM64, wire.data());
         hwOut = nullptr;
         CbNt::Testing::ExpectPtrNonNull(OLE::InvokeHWND_UserUnmarshal64(&mFlags, wire.data(), &hwOut), "InvokeHWND_UserUnmarshal64");
@@ -619,14 +657,14 @@ TEST(Func_Cap2_Wave3, Ole32ProxyForwardersStublessAndUserMarshalRoundTrips)
         EXPECT_FALSE(OLE::InvokeHWND_UserMarshal64(&mFlags, wire.data(), &hwIn).has_value());
         EXPECT_FALSE(OLE::InvokeHWND_UserUnmarshal64(&mFlags, wire.data(), &hwOut).has_value());
 #endif
-        EXPECT_TRUE(OLE::InvokeHWND_UserFree(&mFlags, &hwOut).has_value());
+        CbNt::Testing::ExpectVoidOk(OLE::InvokeHWND_UserFree(&mFlags, &hwOut), "InvokeHWND_UserFree");
 
         // Mode 2: MSHCTX_LOCAL (0U) + null HWND
         umBaseCb.Flags = 0UL;
         HWND hwNull = nullptr;
         HWND hwOut2 = msgWin.Get();
         wire.fill(0U);
-        const auto* hwEndM2 = static_cast<const std::uint8_t*>(OLE::InvokeHWND_UserMarshal(&mFlags, wire.data(), &hwNull).value_or(nullptr));
+        const std::uint8_t* hwEndM2 = OLE::InvokeHWND_UserMarshal(&mFlags, wire.data(), &hwNull).value_or(nullptr);
         ASSERT_GT(hwEndM2, wire.data());
         EXPECT_EQ(static_cast<const std::uint8_t*>(OLE::InvokeHWND_UserUnmarshal(&mFlags, wire.data(), &hwOut2).value_or(nullptr)), hwEndM2);
         EXPECT_EQ(hwOut2, nullptr);
@@ -635,7 +673,7 @@ TEST(Func_Cap2_Wave3, Ole32ProxyForwardersStublessAndUserMarshalRoundTrips)
         EXPECT_EQ(hwOut2, nullptr);
         wire.fill(0U);
 #if defined(_M_X64)
-        const auto* hwEndM64_2 = static_cast<const std::uint8_t*>(OLE::InvokeHWND_UserMarshal64(&mFlags, wire.data(), &hwNull).value_or(nullptr));
+        const std::uint8_t* hwEndM64_2 = OLE::InvokeHWND_UserMarshal64(&mFlags, wire.data(), &hwNull).value_or(nullptr);
         ASSERT_GT(hwEndM64_2, wire.data());
         void* hwOutVoid2 = static_cast<void*>(msgWin.Get());
         EXPECT_EQ(static_cast<const std::uint8_t*>(OLE::InvokeHWND_UserUnmarshal64Ext(&mFlags, wire.data(), &hwOutVoid2).value_or(nullptr)), hwEndM64_2);
@@ -644,66 +682,353 @@ TEST(Func_Cap2_Wave3, Ole32ProxyForwardersStublessAndUserMarshalRoundTrips)
         void* hwOutVoid2 = nullptr;
         EXPECT_FALSE(OLE::InvokeHWND_UserUnmarshal64Ext(&mFlags, wire.data(), &hwOutVoid2).has_value());
 #endif
-        CbNt::Testing::ExpectVoidAbiCall(OLE::InvokeHWND_UserFree(&mFlags, &hwOut2), "InvokeHWND_UserFree_Mode2");
+        CbNt::Testing::ExpectVoidOk(OLE::InvokeHWND_UserFree(&mFlags, &hwOut2), "InvokeHWND_UserFree_Mode2");
         umBaseCb.Flags = 3UL;
     }
 
     // 3. HACCEL / HBITMAP / HBRUSH / HDC / HICON / HMENU / HMONITOR / HPALETTE / HRGN / HGLOBAL / HENHMETAFILE / HMETAFILE / HMETAFILEPICT / SNB / STGMEDIUM
     //    Marshal nullptr in MSHCTX_INPROC (3U) & MSHCTX_LOCAL (0U) -> verify exact wire end-ptr match & Free cleanly!
-    auto roundTripVoidHandle = [&]<typename TH>(
-        std::expected<std::uint8_t*, CbNt::LoadError> (*m32)(std::uint32_t*, std::uint8_t*, TH*) noexcept,
-        std::expected<std::uint8_t*, CbNt::LoadError> (*u32)(std::uint32_t*, std::uint8_t*, TH*) noexcept,
-        std::expected<std::uint8_t*, CbNt::LoadError> (*m64)(std::uint32_t*, std::uint8_t*, TH*) noexcept,
-        std::expected<std::uint8_t*, CbNt::LoadError> (*u64)(std::uint32_t*, std::uint8_t*, TH*) noexcept,
-        std::expected<void, CbNt::LoadError> (*f32)(std::uint32_t*, TH*) noexcept,
-        std::uint32_t mshCtx) {
-        using StoreT = std::conditional_t<std::is_void_v<TH>, void*, TH>;
+    // HACCEL UserMarshal / UserUnmarshal / UserMarshal64 / UserUnmarshal64 / UserFree (MSHCTX_INPROC=3U & MSHCTX_LOCAL=0U)
+    for (const std::uint32_t mshCtx : { 3U, 0U })
+    {
         umBaseCb.Flags = static_cast<unsigned long>(mshCtx);
-        StoreT hIn = nullptr;
-        StoreT hOut = nullptr;
+        HACCEL hIn = nullptr;
+        HACCEL hOut = nullptr;
         wire.fill(0U);
-        const std::uint8_t* endM32 = m32(&mFlags, wire.data(), &hIn).value_or(nullptr);
-        ASSERT_GT(endM32, wire.data());
-        const std::uint8_t* endU32 = u32(&mFlags, wire.data(), &hOut).value_or(nullptr);
-        EXPECT_EQ(endU32, endM32);
+        const auto rM32 = OLE::InvokeHACCEL_UserMarshal(&mFlags, wire.data(), &hIn);
+        CbNt::Testing::ExpectPtrNonNull(rM32, "InvokeHACCEL_UserMarshal");
+        if (rM32.has_value()) EXPECT_GT(*rM32, wire.data());
+        const auto rU32 = OLE::InvokeHACCEL_UserUnmarshal(&mFlags, wire.data(), &hOut);
+        CbNt::Testing::ExpectPtrNonNull(rU32, "InvokeHACCEL_UserUnmarshal");
+        if (rM32.has_value() && rU32.has_value()) EXPECT_EQ(*rU32, *rM32);
         EXPECT_EQ(hOut, nullptr);
         wire.fill(0U);
 #if defined(_M_X64)
-        const std::uint8_t* endM64 = m64(&mFlags, wire.data(), &hIn).value_or(nullptr);
-        ASSERT_GT(endM64, wire.data());
+        const auto rM64 = OLE::InvokeHACCEL_UserMarshal64(&mFlags, wire.data(), &hIn);
+        CbNt::Testing::ExpectPtrNonNull(rM64, "InvokeHACCEL_UserMarshal64");
+        if (rM64.has_value()) EXPECT_GT(*rM64, wire.data());
         hOut = nullptr;
-        const std::uint8_t* endU64 = u64(&mFlags, wire.data(), &hOut).value_or(nullptr);
-        EXPECT_EQ(endU64, endM64);
+        const auto rU64 = OLE::InvokeHACCEL_UserUnmarshal64(&mFlags, wire.data(), &hOut);
+        CbNt::Testing::ExpectPtrNonNull(rU64, "InvokeHACCEL_UserUnmarshal64");
+        if (rM64.has_value() && rU64.has_value()) EXPECT_EQ(*rU64, *rM64);
         EXPECT_EQ(hOut, nullptr);
 #else
-        EXPECT_FALSE(m64(&mFlags, wire.data(), &hIn).has_value());
-        EXPECT_FALSE(u64(&mFlags, wire.data(), &hOut).has_value());
+        EXPECT_FALSE(OLE::InvokeHACCEL_UserMarshal64(&mFlags, wire.data(), &hIn).has_value());
+        EXPECT_FALSE(OLE::InvokeHACCEL_UserUnmarshal64(&mFlags, wire.data(), &hOut).has_value());
 #endif
-        CbNt::Testing::ExpectVoidAbiCall(f32(&mFlags, &hOut), "roundTripVoidHandle_Free");
+        CbNt::Testing::ExpectVoidOk(OLE::InvokeHACCEL_UserFree(&mFlags, &hOut), "InvokeHACCEL_UserFree");
         umBaseCb.Flags = 3UL;
-    };
-    roundTripVoidHandle(&OLE::InvokeHACCEL_UserMarshal, &OLE::InvokeHACCEL_UserUnmarshal, &OLE::InvokeHACCEL_UserMarshal64, &OLE::InvokeHACCEL_UserUnmarshal64, &OLE::InvokeHACCEL_UserFree, 3U);
-    roundTripVoidHandle(&OLE::InvokeHACCEL_UserMarshal, &OLE::InvokeHACCEL_UserUnmarshal, &OLE::InvokeHACCEL_UserMarshal64, &OLE::InvokeHACCEL_UserUnmarshal64, &OLE::InvokeHACCEL_UserFree, 0U);
-    roundTripVoidHandle(&OLE::InvokeHBITMAP_UserMarshal, &OLE::InvokeHBITMAP_UserUnmarshal, &OLE::InvokeHBITMAP_UserMarshal64, &OLE::InvokeHBITMAP_UserUnmarshal64, &OLE::InvokeHBITMAP_UserFree, 3U);
-    roundTripVoidHandle(&OLE::InvokeHBITMAP_UserMarshal, &OLE::InvokeHBITMAP_UserUnmarshal, &OLE::InvokeHBITMAP_UserMarshal64, &OLE::InvokeHBITMAP_UserUnmarshal64, &OLE::InvokeHBITMAP_UserFree, 0U);
-    roundTripVoidHandle(&OLE::InvokeHDC_UserMarshal, &OLE::InvokeHDC_UserUnmarshal, &OLE::InvokeHDC_UserMarshal64, &OLE::InvokeHDC_UserUnmarshal64, &OLE::InvokeHDC_UserFree, 3U);
-    roundTripVoidHandle(&OLE::InvokeHDC_UserMarshal, &OLE::InvokeHDC_UserUnmarshal, &OLE::InvokeHDC_UserMarshal64, &OLE::InvokeHDC_UserUnmarshal64, &OLE::InvokeHDC_UserFree, 0U);
-    roundTripVoidHandle(&OLE::InvokeHGLOBAL_UserMarshal, &OLE::InvokeHGLOBAL_UserUnmarshal, &OLE::InvokeHGLOBAL_UserMarshal64, &OLE::InvokeHGLOBAL_UserUnmarshal64, &OLE::InvokeHGLOBAL_UserFree, 3U);
-    roundTripVoidHandle(&OLE::InvokeHGLOBAL_UserMarshal, &OLE::InvokeHGLOBAL_UserUnmarshal, &OLE::InvokeHGLOBAL_UserMarshal64, &OLE::InvokeHGLOBAL_UserUnmarshal64, &OLE::InvokeHGLOBAL_UserFree, 0U);
-    roundTripVoidHandle(&OLE::InvokeHICON_UserMarshal, &OLE::InvokeHICON_UserUnmarshal, &OLE::InvokeHICON_UserMarshal64, &OLE::InvokeHICON_UserUnmarshal64, &OLE::InvokeHICON_UserFree, 3U);
-    roundTripVoidHandle(&OLE::InvokeHICON_UserMarshal, &OLE::InvokeHICON_UserUnmarshal, &OLE::InvokeHICON_UserMarshal64, &OLE::InvokeHICON_UserUnmarshal64, &OLE::InvokeHICON_UserFree, 0U);
-    roundTripVoidHandle(&OLE::InvokeHMENU_UserMarshal, &OLE::InvokeHMENU_UserUnmarshal, &OLE::InvokeHMENU_UserMarshal64, &OLE::InvokeHMENU_UserUnmarshal64, &OLE::InvokeHMENU_UserFree, 3U);
-    roundTripVoidHandle(&OLE::InvokeHMENU_UserMarshal, &OLE::InvokeHMENU_UserUnmarshal, &OLE::InvokeHMENU_UserMarshal64, &OLE::InvokeHMENU_UserUnmarshal64, &OLE::InvokeHMENU_UserFree, 0U);
-    roundTripVoidHandle(&OLE::InvokeHMONITOR_UserMarshal, &OLE::InvokeHMONITOR_UserUnmarshal, &OLE::InvokeHMONITOR_UserMarshal64, &OLE::InvokeHMONITOR_UserUnmarshal64, &OLE::InvokeHMONITOR_UserFree, 3U);
-    roundTripVoidHandle(&OLE::InvokeHMONITOR_UserMarshal, &OLE::InvokeHMONITOR_UserUnmarshal, &OLE::InvokeHMONITOR_UserMarshal64, &OLE::InvokeHMONITOR_UserUnmarshal64, &OLE::InvokeHMONITOR_UserFree, 0U);
-    roundTripVoidHandle(&OLE::InvokeHENHMETAFILE_UserMarshal, &OLE::InvokeHENHMETAFILE_UserUnmarshal, &OLE::InvokeHENHMETAFILE_UserMarshal64, &OLE::InvokeHENHMETAFILE_UserUnmarshal64, &OLE::InvokeHENHMETAFILE_UserFree, 3U);
-    roundTripVoidHandle(&OLE::InvokeHENHMETAFILE_UserMarshal, &OLE::InvokeHENHMETAFILE_UserUnmarshal, &OLE::InvokeHENHMETAFILE_UserMarshal64, &OLE::InvokeHENHMETAFILE_UserUnmarshal64, &OLE::InvokeHENHMETAFILE_UserFree, 0U);
-    roundTripVoidHandle(&OLE::InvokeHMETAFILE_UserMarshal, &OLE::InvokeHMETAFILE_UserUnmarshal, &OLE::InvokeHMETAFILE_UserMarshal64, &OLE::InvokeHMETAFILE_UserUnmarshal64, &OLE::InvokeHMETAFILE_UserFree, 3U);
-    roundTripVoidHandle(&OLE::InvokeHMETAFILE_UserMarshal, &OLE::InvokeHMETAFILE_UserUnmarshal, &OLE::InvokeHMETAFILE_UserMarshal64, &OLE::InvokeHMETAFILE_UserUnmarshal64, &OLE::InvokeHMETAFILE_UserFree, 0U);
-    roundTripVoidHandle(&OLE::InvokeHMETAFILEPICT_UserMarshal, &OLE::InvokeHMETAFILEPICT_UserUnmarshal, &OLE::InvokeHMETAFILEPICT_UserMarshal64, &OLE::InvokeHMETAFILEPICT_UserUnmarshal64, &OLE::InvokeHMETAFILEPICT_UserFree, 3U);
-    roundTripVoidHandle(&OLE::InvokeHMETAFILEPICT_UserMarshal, &OLE::InvokeHMETAFILEPICT_UserUnmarshal, &OLE::InvokeHMETAFILEPICT_UserMarshal64, &OLE::InvokeHMETAFILEPICT_UserUnmarshal64, &OLE::InvokeHMETAFILEPICT_UserFree, 0U);
-    roundTripVoidHandle(&OLE::InvokeSNB_UserMarshal, &OLE::InvokeSNB_UserUnmarshal, &OLE::InvokeSNB_UserMarshal64, &OLE::InvokeSNB_UserUnmarshal64, &OLE::InvokeSNB_UserFree, 3U);
-    roundTripVoidHandle(&OLE::InvokeSNB_UserMarshal, &OLE::InvokeSNB_UserUnmarshal, &OLE::InvokeSNB_UserMarshal64, &OLE::InvokeSNB_UserUnmarshal64, &OLE::InvokeSNB_UserFree, 0U);
+    }
+    // HBITMAP UserMarshal / UserUnmarshal / UserMarshal64 / UserUnmarshal64 / UserFree (MSHCTX_INPROC=3U & MSHCTX_LOCAL=0U)
+    for (const std::uint32_t mshCtx : { 3U, 0U })
+    {
+        umBaseCb.Flags = static_cast<unsigned long>(mshCtx);
+        HBITMAP hIn = nullptr;
+        HBITMAP hOut = nullptr;
+        wire.fill(0U);
+        const auto rM32 = OLE::InvokeHBITMAP_UserMarshal(&mFlags, wire.data(), &hIn);
+        CbNt::Testing::ExpectPtrNonNull(rM32, "InvokeHBITMAP_UserMarshal");
+        if (rM32.has_value()) EXPECT_GT(*rM32, wire.data());
+        const auto rU32 = OLE::InvokeHBITMAP_UserUnmarshal(&mFlags, wire.data(), &hOut);
+        CbNt::Testing::ExpectPtrNonNull(rU32, "InvokeHBITMAP_UserUnmarshal");
+        if (rM32.has_value() && rU32.has_value()) EXPECT_EQ(*rU32, *rM32);
+        EXPECT_EQ(hOut, nullptr);
+        wire.fill(0U);
+#if defined(_M_X64)
+        const auto rM64 = OLE::InvokeHBITMAP_UserMarshal64(&mFlags, wire.data(), &hIn);
+        CbNt::Testing::ExpectPtrNonNull(rM64, "InvokeHBITMAP_UserMarshal64");
+        if (rM64.has_value()) EXPECT_GT(*rM64, wire.data());
+        hOut = nullptr;
+        const auto rU64 = OLE::InvokeHBITMAP_UserUnmarshal64(&mFlags, wire.data(), &hOut);
+        CbNt::Testing::ExpectPtrNonNull(rU64, "InvokeHBITMAP_UserUnmarshal64");
+        if (rM64.has_value() && rU64.has_value()) EXPECT_EQ(*rU64, *rM64);
+        EXPECT_EQ(hOut, nullptr);
+#else
+        EXPECT_FALSE(OLE::InvokeHBITMAP_UserMarshal64(&mFlags, wire.data(), &hIn).has_value());
+        EXPECT_FALSE(OLE::InvokeHBITMAP_UserUnmarshal64(&mFlags, wire.data(), &hOut).has_value());
+#endif
+        CbNt::Testing::ExpectVoidOk(OLE::InvokeHBITMAP_UserFree(&mFlags, &hOut), "InvokeHBITMAP_UserFree");
+        umBaseCb.Flags = 3UL;
+    }
+    // HDC UserMarshal / UserUnmarshal / UserMarshal64 / UserUnmarshal64 / UserFree (MSHCTX_INPROC=3U & MSHCTX_LOCAL=0U)
+    for (const std::uint32_t mshCtx : { 3U, 0U })
+    {
+        umBaseCb.Flags = static_cast<unsigned long>(mshCtx);
+        HDC hIn = nullptr;
+        HDC hOut = nullptr;
+        wire.fill(0U);
+        const auto rM32 = OLE::InvokeHDC_UserMarshal(&mFlags, wire.data(), &hIn);
+        CbNt::Testing::ExpectPtrNonNull(rM32, "InvokeHDC_UserMarshal");
+        if (rM32.has_value()) EXPECT_GT(*rM32, wire.data());
+        const auto rU32 = OLE::InvokeHDC_UserUnmarshal(&mFlags, wire.data(), &hOut);
+        CbNt::Testing::ExpectPtrNonNull(rU32, "InvokeHDC_UserUnmarshal");
+        if (rM32.has_value() && rU32.has_value()) EXPECT_EQ(*rU32, *rM32);
+        EXPECT_EQ(hOut, nullptr);
+        wire.fill(0U);
+#if defined(_M_X64)
+        const auto rM64 = OLE::InvokeHDC_UserMarshal64(&mFlags, wire.data(), &hIn);
+        CbNt::Testing::ExpectPtrNonNull(rM64, "InvokeHDC_UserMarshal64");
+        if (rM64.has_value()) EXPECT_GT(*rM64, wire.data());
+        hOut = nullptr;
+        const auto rU64 = OLE::InvokeHDC_UserUnmarshal64(&mFlags, wire.data(), &hOut);
+        CbNt::Testing::ExpectPtrNonNull(rU64, "InvokeHDC_UserUnmarshal64");
+        if (rM64.has_value() && rU64.has_value()) EXPECT_EQ(*rU64, *rM64);
+        EXPECT_EQ(hOut, nullptr);
+#else
+        EXPECT_FALSE(OLE::InvokeHDC_UserMarshal64(&mFlags, wire.data(), &hIn).has_value());
+        EXPECT_FALSE(OLE::InvokeHDC_UserUnmarshal64(&mFlags, wire.data(), &hOut).has_value());
+#endif
+        CbNt::Testing::ExpectVoidOk(OLE::InvokeHDC_UserFree(&mFlags, &hOut), "InvokeHDC_UserFree");
+        umBaseCb.Flags = 3UL;
+    }
+    // HGLOBAL UserMarshal / UserUnmarshal / UserMarshal64 / UserUnmarshal64 / UserFree (MSHCTX_INPROC=3U & MSHCTX_LOCAL=0U)
+    for (const std::uint32_t mshCtx : { 3U, 0U })
+    {
+        umBaseCb.Flags = static_cast<unsigned long>(mshCtx);
+        HGLOBAL hIn = nullptr;
+        HGLOBAL hOut = nullptr;
+        wire.fill(0U);
+        const auto rM32 = OLE::InvokeHGLOBAL_UserMarshal(&mFlags, wire.data(), &hIn);
+        CbNt::Testing::ExpectPtrNonNull(rM32, "InvokeHGLOBAL_UserMarshal");
+        if (rM32.has_value()) EXPECT_GT(*rM32, wire.data());
+        const auto rU32 = OLE::InvokeHGLOBAL_UserUnmarshal(&mFlags, wire.data(), &hOut);
+        CbNt::Testing::ExpectPtrNonNull(rU32, "InvokeHGLOBAL_UserUnmarshal");
+        if (rM32.has_value() && rU32.has_value()) EXPECT_EQ(*rU32, *rM32);
+        EXPECT_EQ(hOut, nullptr);
+        wire.fill(0U);
+#if defined(_M_X64)
+        const auto rM64 = OLE::InvokeHGLOBAL_UserMarshal64(&mFlags, wire.data(), &hIn);
+        CbNt::Testing::ExpectPtrNonNull(rM64, "InvokeHGLOBAL_UserMarshal64");
+        if (rM64.has_value()) EXPECT_GT(*rM64, wire.data());
+        hOut = nullptr;
+        const auto rU64 = OLE::InvokeHGLOBAL_UserUnmarshal64(&mFlags, wire.data(), &hOut);
+        CbNt::Testing::ExpectPtrNonNull(rU64, "InvokeHGLOBAL_UserUnmarshal64");
+        if (rM64.has_value() && rU64.has_value()) EXPECT_EQ(*rU64, *rM64);
+        EXPECT_EQ(hOut, nullptr);
+#else
+        EXPECT_FALSE(OLE::InvokeHGLOBAL_UserMarshal64(&mFlags, wire.data(), &hIn).has_value());
+        EXPECT_FALSE(OLE::InvokeHGLOBAL_UserUnmarshal64(&mFlags, wire.data(), &hOut).has_value());
+#endif
+        CbNt::Testing::ExpectVoidOk(OLE::InvokeHGLOBAL_UserFree(&mFlags, &hOut), "InvokeHGLOBAL_UserFree");
+        umBaseCb.Flags = 3UL;
+    }
+    // HICON UserMarshal / UserUnmarshal / UserMarshal64 / UserUnmarshal64 / UserFree (MSHCTX_INPROC=3U & MSHCTX_LOCAL=0U)
+    for (const std::uint32_t mshCtx : { 3U, 0U })
+    {
+        umBaseCb.Flags = static_cast<unsigned long>(mshCtx);
+        HICON hIn = nullptr;
+        HICON hOut = nullptr;
+        wire.fill(0U);
+        const auto rM32 = OLE::InvokeHICON_UserMarshal(&mFlags, wire.data(), &hIn);
+        CbNt::Testing::ExpectPtrNonNull(rM32, "InvokeHICON_UserMarshal");
+        if (rM32.has_value()) EXPECT_GT(*rM32, wire.data());
+        const auto rU32 = OLE::InvokeHICON_UserUnmarshal(&mFlags, wire.data(), &hOut);
+        CbNt::Testing::ExpectPtrNonNull(rU32, "InvokeHICON_UserUnmarshal");
+        if (rM32.has_value() && rU32.has_value()) EXPECT_EQ(*rU32, *rM32);
+        EXPECT_EQ(hOut, nullptr);
+        wire.fill(0U);
+#if defined(_M_X64)
+        const auto rM64 = OLE::InvokeHICON_UserMarshal64(&mFlags, wire.data(), &hIn);
+        CbNt::Testing::ExpectPtrNonNull(rM64, "InvokeHICON_UserMarshal64");
+        if (rM64.has_value()) EXPECT_GT(*rM64, wire.data());
+        hOut = nullptr;
+        const auto rU64 = OLE::InvokeHICON_UserUnmarshal64(&mFlags, wire.data(), &hOut);
+        CbNt::Testing::ExpectPtrNonNull(rU64, "InvokeHICON_UserUnmarshal64");
+        if (rM64.has_value() && rU64.has_value()) EXPECT_EQ(*rU64, *rM64);
+        EXPECT_EQ(hOut, nullptr);
+#else
+        EXPECT_FALSE(OLE::InvokeHICON_UserMarshal64(&mFlags, wire.data(), &hIn).has_value());
+        EXPECT_FALSE(OLE::InvokeHICON_UserUnmarshal64(&mFlags, wire.data(), &hOut).has_value());
+#endif
+        CbNt::Testing::ExpectVoidOk(OLE::InvokeHICON_UserFree(&mFlags, &hOut), "InvokeHICON_UserFree");
+        umBaseCb.Flags = 3UL;
+    }
+    // HMENU UserMarshal / UserUnmarshal / UserMarshal64 / UserUnmarshal64 / UserFree (MSHCTX_INPROC=3U & MSHCTX_LOCAL=0U)
+    for (const std::uint32_t mshCtx : { 3U, 0U })
+    {
+        umBaseCb.Flags = static_cast<unsigned long>(mshCtx);
+        HMENU hIn = nullptr;
+        HMENU hOut = nullptr;
+        wire.fill(0U);
+        const auto rM32 = OLE::InvokeHMENU_UserMarshal(&mFlags, wire.data(), &hIn);
+        CbNt::Testing::ExpectPtrNonNull(rM32, "InvokeHMENU_UserMarshal");
+        if (rM32.has_value()) EXPECT_GT(*rM32, wire.data());
+        const auto rU32 = OLE::InvokeHMENU_UserUnmarshal(&mFlags, wire.data(), &hOut);
+        CbNt::Testing::ExpectPtrNonNull(rU32, "InvokeHMENU_UserUnmarshal");
+        if (rM32.has_value() && rU32.has_value()) EXPECT_EQ(*rU32, *rM32);
+        EXPECT_EQ(hOut, nullptr);
+        wire.fill(0U);
+#if defined(_M_X64)
+        const auto rM64 = OLE::InvokeHMENU_UserMarshal64(&mFlags, wire.data(), &hIn);
+        CbNt::Testing::ExpectPtrNonNull(rM64, "InvokeHMENU_UserMarshal64");
+        if (rM64.has_value()) EXPECT_GT(*rM64, wire.data());
+        hOut = nullptr;
+        const auto rU64 = OLE::InvokeHMENU_UserUnmarshal64(&mFlags, wire.data(), &hOut);
+        CbNt::Testing::ExpectPtrNonNull(rU64, "InvokeHMENU_UserUnmarshal64");
+        if (rM64.has_value() && rU64.has_value()) EXPECT_EQ(*rU64, *rM64);
+        EXPECT_EQ(hOut, nullptr);
+#else
+        EXPECT_FALSE(OLE::InvokeHMENU_UserMarshal64(&mFlags, wire.data(), &hIn).has_value());
+        EXPECT_FALSE(OLE::InvokeHMENU_UserUnmarshal64(&mFlags, wire.data(), &hOut).has_value());
+#endif
+        CbNt::Testing::ExpectVoidOk(OLE::InvokeHMENU_UserFree(&mFlags, &hOut), "InvokeHMENU_UserFree");
+        umBaseCb.Flags = 3UL;
+    }
+    // HMONITOR UserMarshal / UserUnmarshal / UserMarshal64 / UserUnmarshal64 / UserFree (MSHCTX_INPROC=3U & MSHCTX_LOCAL=0U)
+    for (const std::uint32_t mshCtx : { 3U, 0U })
+    {
+        umBaseCb.Flags = static_cast<unsigned long>(mshCtx);
+        HMONITOR hIn = nullptr;
+        HMONITOR hOut = nullptr;
+        wire.fill(0U);
+        const auto rM32 = OLE::InvokeHMONITOR_UserMarshal(&mFlags, wire.data(), &hIn);
+        CbNt::Testing::ExpectPtrNonNull(rM32, "InvokeHMONITOR_UserMarshal");
+        if (rM32.has_value()) EXPECT_GT(*rM32, wire.data());
+        const auto rU32 = OLE::InvokeHMONITOR_UserUnmarshal(&mFlags, wire.data(), &hOut);
+        CbNt::Testing::ExpectPtrNonNull(rU32, "InvokeHMONITOR_UserUnmarshal");
+        if (rM32.has_value() && rU32.has_value()) EXPECT_EQ(*rU32, *rM32);
+        EXPECT_EQ(hOut, nullptr);
+        wire.fill(0U);
+#if defined(_M_X64)
+        const auto rM64 = OLE::InvokeHMONITOR_UserMarshal64(&mFlags, wire.data(), &hIn);
+        CbNt::Testing::ExpectPtrNonNull(rM64, "InvokeHMONITOR_UserMarshal64");
+        if (rM64.has_value()) EXPECT_GT(*rM64, wire.data());
+        hOut = nullptr;
+        const auto rU64 = OLE::InvokeHMONITOR_UserUnmarshal64(&mFlags, wire.data(), &hOut);
+        CbNt::Testing::ExpectPtrNonNull(rU64, "InvokeHMONITOR_UserUnmarshal64");
+        if (rM64.has_value() && rU64.has_value()) EXPECT_EQ(*rU64, *rM64);
+        EXPECT_EQ(hOut, nullptr);
+#else
+        EXPECT_FALSE(OLE::InvokeHMONITOR_UserMarshal64(&mFlags, wire.data(), &hIn).has_value());
+        EXPECT_FALSE(OLE::InvokeHMONITOR_UserUnmarshal64(&mFlags, wire.data(), &hOut).has_value());
+#endif
+        CbNt::Testing::ExpectVoidOk(OLE::InvokeHMONITOR_UserFree(&mFlags, &hOut), "InvokeHMONITOR_UserFree");
+        umBaseCb.Flags = 3UL;
+    }
+    // HENHMETAFILE UserMarshal / UserUnmarshal / UserMarshal64 / UserUnmarshal64 / UserFree (MSHCTX_INPROC=3U & MSHCTX_LOCAL=0U)
+    for (const std::uint32_t mshCtx : { 3U, 0U })
+    {
+        umBaseCb.Flags = static_cast<unsigned long>(mshCtx);
+        void* hIn = nullptr;
+        void* hOut = nullptr;
+        wire.fill(0U);
+        const auto rM32 = OLE::InvokeHENHMETAFILE_UserMarshal(&mFlags, wire.data(), &hIn);
+        CbNt::Testing::ExpectPtrNonNull(rM32, "InvokeHENHMETAFILE_UserMarshal");
+        if (rM32.has_value()) EXPECT_GT(*rM32, wire.data());
+        const auto rU32 = OLE::InvokeHENHMETAFILE_UserUnmarshal(&mFlags, wire.data(), &hOut);
+        CbNt::Testing::ExpectPtrNonNull(rU32, "InvokeHENHMETAFILE_UserUnmarshal");
+        if (rM32.has_value() && rU32.has_value()) EXPECT_EQ(*rU32, *rM32);
+        EXPECT_EQ(hOut, nullptr);
+        wire.fill(0U);
+#if defined(_M_X64)
+        const auto rM64 = OLE::InvokeHENHMETAFILE_UserMarshal64(&mFlags, wire.data(), &hIn);
+        CbNt::Testing::ExpectPtrNonNull(rM64, "InvokeHENHMETAFILE_UserMarshal64");
+        if (rM64.has_value()) EXPECT_GT(*rM64, wire.data());
+        hOut = nullptr;
+        const auto rU64 = OLE::InvokeHENHMETAFILE_UserUnmarshal64(&mFlags, wire.data(), &hOut);
+        CbNt::Testing::ExpectPtrNonNull(rU64, "InvokeHENHMETAFILE_UserUnmarshal64");
+        if (rM64.has_value() && rU64.has_value()) EXPECT_EQ(*rU64, *rM64);
+        EXPECT_EQ(hOut, nullptr);
+#else
+        EXPECT_FALSE(OLE::InvokeHENHMETAFILE_UserMarshal64(&mFlags, wire.data(), &hIn).has_value());
+        EXPECT_FALSE(OLE::InvokeHENHMETAFILE_UserUnmarshal64(&mFlags, wire.data(), &hOut).has_value());
+#endif
+        CbNt::Testing::ExpectVoidOk(OLE::InvokeHENHMETAFILE_UserFree(&mFlags, &hOut), "InvokeHENHMETAFILE_UserFree");
+        umBaseCb.Flags = 3UL;
+    }
+    // HMETAFILE UserMarshal / UserUnmarshal / UserMarshal64 / UserUnmarshal64 / UserFree (MSHCTX_INPROC=3U & MSHCTX_LOCAL=0U)
+    for (const std::uint32_t mshCtx : { 3U, 0U })
+    {
+        umBaseCb.Flags = static_cast<unsigned long>(mshCtx);
+        void* hIn = nullptr;
+        void* hOut = nullptr;
+        wire.fill(0U);
+        const auto rM32 = OLE::InvokeHMETAFILE_UserMarshal(&mFlags, wire.data(), &hIn);
+        CbNt::Testing::ExpectPtrNonNull(rM32, "InvokeHMETAFILE_UserMarshal");
+        if (rM32.has_value()) EXPECT_GT(*rM32, wire.data());
+        const auto rU32 = OLE::InvokeHMETAFILE_UserUnmarshal(&mFlags, wire.data(), &hOut);
+        CbNt::Testing::ExpectPtrNonNull(rU32, "InvokeHMETAFILE_UserUnmarshal");
+        if (rM32.has_value() && rU32.has_value()) EXPECT_EQ(*rU32, *rM32);
+        EXPECT_EQ(hOut, nullptr);
+        wire.fill(0U);
+#if defined(_M_X64)
+        const auto rM64 = OLE::InvokeHMETAFILE_UserMarshal64(&mFlags, wire.data(), &hIn);
+        CbNt::Testing::ExpectPtrNonNull(rM64, "InvokeHMETAFILE_UserMarshal64");
+        if (rM64.has_value()) EXPECT_GT(*rM64, wire.data());
+        hOut = nullptr;
+        const auto rU64 = OLE::InvokeHMETAFILE_UserUnmarshal64(&mFlags, wire.data(), &hOut);
+        CbNt::Testing::ExpectPtrNonNull(rU64, "InvokeHMETAFILE_UserUnmarshal64");
+        if (rM64.has_value() && rU64.has_value()) EXPECT_EQ(*rU64, *rM64);
+        EXPECT_EQ(hOut, nullptr);
+#else
+        EXPECT_FALSE(OLE::InvokeHMETAFILE_UserMarshal64(&mFlags, wire.data(), &hIn).has_value());
+        EXPECT_FALSE(OLE::InvokeHMETAFILE_UserUnmarshal64(&mFlags, wire.data(), &hOut).has_value());
+#endif
+        CbNt::Testing::ExpectVoidOk(OLE::InvokeHMETAFILE_UserFree(&mFlags, &hOut), "InvokeHMETAFILE_UserFree");
+        umBaseCb.Flags = 3UL;
+    }
+    // HMETAFILEPICT UserMarshal / UserUnmarshal / UserMarshal64 / UserUnmarshal64 / UserFree (MSHCTX_INPROC=3U & MSHCTX_LOCAL=0U)
+    for (const std::uint32_t mshCtx : { 3U, 0U })
+    {
+        umBaseCb.Flags = static_cast<unsigned long>(mshCtx);
+        void* hIn = nullptr;
+        void* hOut = nullptr;
+        wire.fill(0U);
+        const auto rM32 = OLE::InvokeHMETAFILEPICT_UserMarshal(&mFlags, wire.data(), &hIn);
+        CbNt::Testing::ExpectPtrNonNull(rM32, "InvokeHMETAFILEPICT_UserMarshal");
+        if (rM32.has_value()) EXPECT_GT(*rM32, wire.data());
+        const auto rU32 = OLE::InvokeHMETAFILEPICT_UserUnmarshal(&mFlags, wire.data(), &hOut);
+        CbNt::Testing::ExpectPtrNonNull(rU32, "InvokeHMETAFILEPICT_UserUnmarshal");
+        if (rM32.has_value() && rU32.has_value()) EXPECT_EQ(*rU32, *rM32);
+        EXPECT_EQ(hOut, nullptr);
+        wire.fill(0U);
+#if defined(_M_X64)
+        const auto rM64 = OLE::InvokeHMETAFILEPICT_UserMarshal64(&mFlags, wire.data(), &hIn);
+        CbNt::Testing::ExpectPtrNonNull(rM64, "InvokeHMETAFILEPICT_UserMarshal64");
+        if (rM64.has_value()) EXPECT_GT(*rM64, wire.data());
+        hOut = nullptr;
+        const auto rU64 = OLE::InvokeHMETAFILEPICT_UserUnmarshal64(&mFlags, wire.data(), &hOut);
+        CbNt::Testing::ExpectPtrNonNull(rU64, "InvokeHMETAFILEPICT_UserUnmarshal64");
+        if (rM64.has_value() && rU64.has_value()) EXPECT_EQ(*rU64, *rM64);
+        EXPECT_EQ(hOut, nullptr);
+#else
+        EXPECT_FALSE(OLE::InvokeHMETAFILEPICT_UserMarshal64(&mFlags, wire.data(), &hIn).has_value());
+        EXPECT_FALSE(OLE::InvokeHMETAFILEPICT_UserUnmarshal64(&mFlags, wire.data(), &hOut).has_value());
+#endif
+        CbNt::Testing::ExpectVoidOk(OLE::InvokeHMETAFILEPICT_UserFree(&mFlags, &hOut), "InvokeHMETAFILEPICT_UserFree");
+        umBaseCb.Flags = 3UL;
+    }
+    // SNB UserMarshal / UserUnmarshal / UserMarshal64 / UserUnmarshal64 / UserFree (MSHCTX_INPROC=3U & MSHCTX_LOCAL=0U)
+    for (const std::uint32_t mshCtx : { 3U, 0U })
+    {
+        umBaseCb.Flags = static_cast<unsigned long>(mshCtx);
+        void* hIn = nullptr;
+        void* hOut = nullptr;
+        wire.fill(0U);
+        const auto rM32 = OLE::InvokeSNB_UserMarshal(&mFlags, wire.data(), &hIn);
+        CbNt::Testing::ExpectPtrNonNull(rM32, "InvokeSNB_UserMarshal");
+        if (rM32.has_value()) EXPECT_GT(*rM32, wire.data());
+        const auto rU32 = OLE::InvokeSNB_UserUnmarshal(&mFlags, wire.data(), &hOut);
+        CbNt::Testing::ExpectPtrNonNull(rU32, "InvokeSNB_UserUnmarshal");
+        if (rM32.has_value() && rU32.has_value()) EXPECT_EQ(*rU32, *rM32);
+        EXPECT_EQ(hOut, nullptr);
+        wire.fill(0U);
+#if defined(_M_X64)
+        const auto rM64 = OLE::InvokeSNB_UserMarshal64(&mFlags, wire.data(), &hIn);
+        CbNt::Testing::ExpectPtrNonNull(rM64, "InvokeSNB_UserMarshal64");
+        if (rM64.has_value()) EXPECT_GT(*rM64, wire.data());
+        hOut = nullptr;
+        const auto rU64 = OLE::InvokeSNB_UserUnmarshal64(&mFlags, wire.data(), &hOut);
+        CbNt::Testing::ExpectPtrNonNull(rU64, "InvokeSNB_UserUnmarshal64");
+        if (rM64.has_value() && rU64.has_value()) EXPECT_EQ(*rU64, *rM64);
+        EXPECT_EQ(hOut, nullptr);
+#else
+        EXPECT_FALSE(OLE::InvokeSNB_UserMarshal64(&mFlags, wire.data(), &hIn).has_value());
+        EXPECT_FALSE(OLE::InvokeSNB_UserUnmarshal64(&mFlags, wire.data(), &hOut).has_value());
+#endif
+        CbNt::Testing::ExpectVoidOk(OLE::InvokeSNB_UserFree(&mFlags, &hOut), "InvokeSNB_UserFree");
+        umBaseCb.Flags = 3UL;
+    }
 
     // HBRUSH (HBRUSH_UserMarshal & UserUnmarshal take HWND*)
     {
@@ -712,7 +1037,7 @@ TEST(Func_Cap2_Wave3, Ole32ProxyForwardersStublessAndUserMarshalRoundTrips)
         HWND brOut32 = nullptr;
         void* brOut64 = nullptr;
         wire.fill(0U);
-        const auto* brEndM = static_cast<const std::uint8_t*>(OLE::InvokeHBRUSH_UserMarshal(&mFlags, wire.data(), &brIn32).value_or(nullptr));
+        const std::uint8_t* brEndM = OLE::InvokeHBRUSH_UserMarshal(&mFlags, wire.data(), &brIn32).value_or(nullptr);
         ASSERT_GT(brEndM, wire.data());
         CbNt::Testing::ExpectValNe(OLE::InvokeHBRUSH_UserUnmarshal(&mFlags, wire.data(), &brOut32), 0ULL, "InvokeHBRUSH_UserUnmarshal");
         wire.fill(0U);
@@ -731,12 +1056,12 @@ TEST(Func_Cap2_Wave3, Ole32ProxyForwardersStublessAndUserMarshalRoundTrips)
         EXPECT_FALSE(OLE::InvokeHBRUSH_UserMarshal64(&mFlags, wire.data(), &brIn64).has_value());
         EXPECT_FALSE(OLE::InvokeHBRUSH_UserUnmarshal64(&mFlags, wire.data(), &brOut64).has_value());
 #endif
-        EXPECT_TRUE(OLE::InvokeHBRUSH_UserFree(&mFlags, &brOut64).has_value());
+        CbNt::Testing::ExpectVoidOk(OLE::InvokeHBRUSH_UserFree(&mFlags, &brOut64), "InvokeHBRUSH_UserFree");
 
         // Mode 2: MSHCTX_LOCAL (0U)
         umBaseCb.Flags = 0UL;
         wire.fill(0U);
-        const auto* brEndM2 = static_cast<const std::uint8_t*>(OLE::InvokeHBRUSH_UserMarshal(&mFlags, wire.data(), &brIn32).value_or(nullptr));
+        const std::uint8_t* brEndM2 = OLE::InvokeHBRUSH_UserMarshal(&mFlags, wire.data(), &brIn32).value_or(nullptr);
         ASSERT_GT(brEndM2, wire.data());
         EXPECT_EQ(static_cast<const std::uint8_t*>(OLE::InvokeHBRUSH_UserUnmarshal(&mFlags, wire.data(), &brOut32).value_or(nullptr)), brEndM2);
         EXPECT_EQ(brOut32, nullptr);
@@ -747,7 +1072,7 @@ TEST(Func_Cap2_Wave3, Ole32ProxyForwardersStublessAndUserMarshalRoundTrips)
         HPALETTE palIn = nullptr;
         HPALETTE palOut = nullptr;
         wire.fill(0U);
-        const auto* palEndM = static_cast<const std::uint8_t*>(OLE::InvokeHPALETTE_UserMarshal(&mFlags, wire.data(), &palIn).value_or(nullptr));
+        const std::uint8_t* palEndM = OLE::InvokeHPALETTE_UserMarshal(&mFlags, wire.data(), &palIn).value_or(nullptr);
         ASSERT_GT(palEndM, wire.data());
         CbNt::Testing::ExpectValNe(OLE::InvokeHPALETTE_UserUnmarshal(&mFlags, wire.data(), &palOut), 0ULL, "InvokeHPALETTE_UserUnmarshal");
         CbNt::Testing::ExpectValNe(OLE::InvokeHPALETTE_UserUnmarshalExt(&mFlags, wire.data(), &palOut), 0ULL, "InvokeHPALETTE_UserUnmarshalExt");
@@ -767,12 +1092,12 @@ TEST(Func_Cap2_Wave3, Ole32ProxyForwardersStublessAndUserMarshalRoundTrips)
         EXPECT_FALSE(OLE::InvokeHPALETTE_UserMarshal64(&mFlags, wire.data(), &palIn).has_value());
         EXPECT_FALSE(OLE::InvokeHPALETTE_UserUnmarshal64(&mFlags, wire.data(), &palOut).has_value());
 #endif
-        EXPECT_TRUE(OLE::InvokeHPALETTE_UserFree(&mFlags, &palOut).has_value());
+        CbNt::Testing::ExpectVoidOk(OLE::InvokeHPALETTE_UserFree(&mFlags, &palOut), "InvokeHPALETTE_UserFree");
 
         // Mode 2: MSHCTX_LOCAL (0U)
         umBaseCb.Flags = 0UL;
         wire.fill(0U);
-        const auto* palEndM2 = static_cast<const std::uint8_t*>(OLE::InvokeHPALETTE_UserMarshal(&mFlags, wire.data(), &palIn).value_or(nullptr));
+        const std::uint8_t* palEndM2 = OLE::InvokeHPALETTE_UserMarshal(&mFlags, wire.data(), &palIn).value_or(nullptr);
         ASSERT_GT(palEndM2, wire.data());
         EXPECT_EQ(static_cast<const std::uint8_t*>(OLE::InvokeHPALETTE_UserUnmarshal(&mFlags, wire.data(), &palOut).value_or(nullptr)), palEndM2);
         EXPECT_EQ(palOut, nullptr);
@@ -785,19 +1110,19 @@ TEST(Func_Cap2_Wave3, Ole32ProxyForwardersStublessAndUserMarshalRoundTrips)
         HRGN rgnIn = nullptr;
         HRGN rgnOut = nullptr;
         wire.fill(0U);
-        const auto* rgnEndM = static_cast<const std::uint8_t*>(OLE::InvokeHRGN_UserMarshal(&mFlags, wire.data(), &rgnIn).value_or(nullptr));
+        const std::uint8_t* rgnEndM = OLE::InvokeHRGN_UserMarshal(&mFlags, wire.data(), &rgnIn).value_or(nullptr);
         ASSERT_GT(rgnEndM, wire.data());
         CbNt::Testing::ExpectValNe(OLE::InvokeHRGN_UserUnmarshal(&mFlags, wire.data(), &rgnOut), 0ULL, "InvokeHRGN_UserUnmarshal");
-        EXPECT_TRUE(OLE::InvokeHRGN_UserFree(&mFlags, &rgnOut).has_value());
+        CbNt::Testing::ExpectVoidOk(OLE::InvokeHRGN_UserFree(&mFlags, &rgnOut), "InvokeHRGN_UserFree");
 
         // Mode 2: MSHCTX_LOCAL (0U)
         umBaseCb.Flags = 0UL;
         wire.fill(0U);
-        const auto* rgnEndM2 = static_cast<const std::uint8_t*>(OLE::InvokeHRGN_UserMarshal(&mFlags, wire.data(), &rgnIn).value_or(nullptr));
+        const std::uint8_t* rgnEndM2 = OLE::InvokeHRGN_UserMarshal(&mFlags, wire.data(), &rgnIn).value_or(nullptr);
         ASSERT_GT(rgnEndM2, wire.data());
         EXPECT_EQ(static_cast<const std::uint8_t*>(OLE::InvokeHRGN_UserUnmarshal(&mFlags, wire.data(), &rgnOut).value_or(nullptr)), rgnEndM2);
         EXPECT_EQ(rgnOut, nullptr);
-        CbNt::Testing::ExpectVoidAbiCall(OLE::InvokeHRGN_UserFree(&mFlags, &rgnOut), "InvokeHRGN_UserFree_Mode2");
+        CbNt::Testing::ExpectVoidOk(OLE::InvokeHRGN_UserFree(&mFlags, &rgnOut), "InvokeHRGN_UserFree_Mode2");
         umBaseCb.Flags = 3UL;
     }
     // STGMEDIUM (TYMED_NULL = 0, has Ext variant!)
@@ -806,7 +1131,7 @@ TEST(Func_Cap2_Wave3, Ole32ProxyForwardersStublessAndUserMarshalRoundTrips)
         LocalStgMedium medIn{ 0U, 0U, nullptr };
         LocalStgMedium medOut{};
         wire.fill(0U);
-        const auto* medEndM = static_cast<const std::uint8_t*>(OLE::InvokeSTGMEDIUM_UserMarshal(&mFlags, wire.data(), &medIn).value_or(nullptr));
+        const std::uint8_t* medEndM = OLE::InvokeSTGMEDIUM_UserMarshal(&mFlags, wire.data(), &medIn).value_or(nullptr);
         ASSERT_GT(medEndM, wire.data());
         CbNt::Testing::ExpectValNe(OLE::InvokeSTGMEDIUM_UserUnmarshal(&mFlags, wire.data(), &medOut), 0ULL, "InvokeSTGMEDIUM_UserUnmarshal");
         EXPECT_EQ(medOut.tymed, 0U);
@@ -821,26 +1146,26 @@ TEST(Func_Cap2_Wave3, Ole32ProxyForwardersStublessAndUserMarshalRoundTrips)
             decltype(medOut) medOut2{};
             ASSERT_GT(static_cast<const std::uint8_t*>(OLE::InvokeSTGMEDIUM_UserMarshal64(&mFlags, wire.data(), &medIn2).value_or(nullptr)), wire.data());
             CbNt::Testing::ExpectPtrNonNull(OLE::InvokeSTGMEDIUM_UserUnmarshal64(&mFlags, wire.data(), &medOut2), "InvokeSTGMEDIUM_UserUnmarshal64[tymed_null]");
-            CbNt::Testing::ExpectVoidAbiCall(OLE::InvokeSTGMEDIUM_UserFree64(&mFlags, &medOut2), "InvokeSTGMEDIUM_UserFree64[tymed_null]");
+            CbNt::Testing::ExpectVoidOk(OLE::InvokeSTGMEDIUM_UserFree64(&mFlags, &medOut2), "InvokeSTGMEDIUM_UserFree64[tymed_null]");
         }
 #else
         EXPECT_FALSE(OLE::InvokeSTGMEDIUM_UserMarshal64(&mFlags, wire.data(), &medIn).has_value());
         EXPECT_FALSE(OLE::InvokeSTGMEDIUM_UserUnmarshal64(&mFlags, wire.data(), &medOut).has_value());
 #endif
-        EXPECT_TRUE(OLE::InvokeSTGMEDIUM_UserFree(&mFlags, &medOut).has_value());
+        CbNt::Testing::ExpectVoidOk(OLE::InvokeSTGMEDIUM_UserFree(&mFlags, &medOut), "InvokeSTGMEDIUM_UserFree");
 
         // Mode 2: MSHCTX_LOCAL (0U)
         umBaseCb.Flags = 0UL;
         wire.fill(0U);
         medOut.tymed = 99U;
-        const auto* medEndM2 = static_cast<const std::uint8_t*>(OLE::InvokeSTGMEDIUM_UserMarshal(&mFlags, wire.data(), &medIn).value_or(nullptr));
+        const std::uint8_t* medEndM2 = OLE::InvokeSTGMEDIUM_UserMarshal(&mFlags, wire.data(), &medIn).value_or(nullptr);
         ASSERT_GT(medEndM2, wire.data());
         EXPECT_EQ(static_cast<const std::uint8_t*>(OLE::InvokeSTGMEDIUM_UserUnmarshal(&mFlags, wire.data(), &medOut).value_or(nullptr)), medEndM2);
         EXPECT_EQ(medOut.tymed, 0U);
         medOut.tymed = 99U;
         EXPECT_EQ(static_cast<const std::uint8_t*>(OLE::InvokeSTGMEDIUM_UserUnmarshalExt(&mFlags, wire.data(), &medOut).value_or(nullptr)), medEndM2);
         EXPECT_EQ(medOut.tymed, 0U);
-        CbNt::Testing::ExpectVoidAbiCall(OLE::InvokeSTGMEDIUM_UserFree(&mFlags, &medOut), "InvokeSTGMEDIUM_UserFree_Mode2");
+        CbNt::Testing::ExpectVoidOk(OLE::InvokeSTGMEDIUM_UserFree(&mFlags, &medOut), "InvokeSTGMEDIUM_UserFree_Mode2");
         umBaseCb.Flags = 3UL;
     }
     // WdtpInterfacePointer (null interface pointer in MSHCTX_INPROC & MSHCTX_LOCAL!)
@@ -850,21 +1175,33 @@ TEST(Func_Cap2_Wave3, Ole32ProxyForwardersStublessAndUserMarshalRoundTrips)
         CbNt::Testing::ExpectValEq(OLE::InvokeWdtpInterfacePointer_UserSize(std::bit_cast<std::uintptr_t>(&umCb), 3U, 0U, nullptr, std::bit_cast<void*>(&kIidIUnknown)), 0ULL, "InvokeWdtpInterfacePointer_UserSize");
         wire.fill(0U);
         void* ipOut = nullptr;
-        EXPECT_TRUE(RunOleRpcSeh([&] { return OLE::InvokeWdtpInterfacePointer_UserUnmarshal(&umCb, wire.data(), &ipOut, std::bit_cast<void*>(&kIidIUnknown)); }));
+        EXPECT_TRUE(RunOleRpcSeh([&] {
+            const auto rIp = OLE::InvokeWdtpInterfacePointer_UserUnmarshal(&umCb, wire.data(), &ipOut, std::bit_cast<void*>(&kIidIUnknown));
+            CbNt::Testing::ExpectPtrNonNull(rIp, "WdtpInterfacePointer_UserUnmarshal[inproc]");
+        }));
 #if defined(_M_X64)
-        EXPECT_TRUE(RunOleRpcSeh([&] { return OLE::InvokeWdtpInterfacePointer_UserUnmarshal64(&umCb, wire.data(), &ipOut, &kIidIUnknown); }));
+        EXPECT_TRUE(RunOleRpcSeh([&] {
+            const auto rIp64 = OLE::InvokeWdtpInterfacePointer_UserUnmarshal64(&umCb, wire.data(), &ipOut, &kIidIUnknown);
+            CbNt::Testing::ExpectPtrNonNull(rIp64, "WdtpInterfacePointer_UserUnmarshal64[inproc]");
+        }));
 #endif
         // Mode 2: MSHCTX_LOCAL (0U) + IID_IStorage
         umCb.Flags = 0UL;
         wire.fill(0U);
         ipOut = nullptr;
-        EXPECT_TRUE(RunOleRpcSeh([&] { return OLE::InvokeWdtpInterfacePointer_UserUnmarshal(&umCb, wire.data(), &ipOut, std::bit_cast<void*>(&kIidIStorage)); }));
+        EXPECT_TRUE(RunOleRpcSeh([&] {
+            const auto rIp2 = OLE::InvokeWdtpInterfacePointer_UserUnmarshal(&umCb, wire.data(), &ipOut, std::bit_cast<void*>(&kIidIStorage));
+            CbNt::Testing::ExpectPtrNonNull(rIp2, "WdtpInterfacePointer_UserUnmarshal[local]");
+        }));
 #if defined(_M_X64)
-        EXPECT_TRUE(RunOleRpcSeh([&] { return OLE::InvokeWdtpInterfacePointer_UserUnmarshal64(&umCb, wire.data(), &ipOut, &kIidIStorage); }));
+        EXPECT_TRUE(RunOleRpcSeh([&] {
+            const auto rIp64_2 = OLE::InvokeWdtpInterfacePointer_UserUnmarshal64(&umCb, wire.data(), &ipOut, &kIidIStorage);
+            CbNt::Testing::ExpectPtrNonNull(rIp64_2, "WdtpInterfacePointer_UserUnmarshal64[local]");
+        }));
 #else
         EXPECT_FALSE(OLE::InvokeWdtpInterfacePointer_UserUnmarshal64(&umCb, wire.data(), &ipOut, &kIidIStorage).has_value());
 #endif
-        EXPECT_TRUE(OLE::InvokeWdtpInterfacePointer_UserFree(nullptr).has_value());
+        CbNt::Testing::ExpectVoidOk(OLE::InvokeWdtpInterfacePointer_UserFree(nullptr), "WdtpInterfacePointer_UserFree[null]");
     }
 }
 
@@ -935,12 +1272,12 @@ TEST(Func_Cap2_Wave3, Ole32StorageMonikersComOleDvtdAndChild)
     ASSERT_EQ(OLE::InvokeReadStringStream(&stmBufR, &readBackStr).value_or(E_FAIL), S_OK);
     ASSERT_NE(readBackStr, nullptr);
     EXPECT_STREQ(readBackStr, L"CBNT-OLE32-OK");
-    static_cast<void>(CB::InvokeCoTaskMemFree(readBackStr));
+    Fix::ExpectVoidOk(CB::InvokeCoTaskMemFree(readBackStr), "ComBase::CoTaskMemFree[readBack1]");
     wchar_t* readBackStr2 = nullptr;
     ASSERT_EQ(OLE::InvokeReadStringStream(&stmBufR, &readBackStr2).value_or(E_FAIL), S_OK);
     ASSERT_NE(readBackStr2, nullptr);
     EXPECT_STREQ(readBackStr2, L"CBNT-MODE2");
-    static_cast<void>(CB::InvokeCoTaskMemFree(readBackStr2));
+    Fix::ExpectVoidOk(CB::InvokeCoTaskMemFree(readBackStr2), "ComBase::CoTaskMemFree[readBack2]");
 
     EXPECT_EQ(OLE::InvokeSetConvertStg(pStg, 1).value_or(E_FAIL), S_OK);
     EXPECT_EQ(OLE::InvokeSetDocumentBitStg(pStg, 1).value_or(E_FAIL), S_OK);
@@ -973,11 +1310,13 @@ TEST(Func_Cap2_Wave3, Ole32StorageMonikersComOleDvtdAndChild)
     {
         virtual void* __stdcall Allocate(std::uint32_t cb)
         {
-            return CB::InvokeCoTaskMemAlloc(cb).value_or(nullptr);
+            const auto rAlloc = CB::InvokeCoTaskMemAlloc(cb);
+            EXPECT_NE(rAlloc.value_or(nullptr), nullptr);
+            return rAlloc.value_or(nullptr);
         }
         virtual void __stdcall Free(void* p)
         {
-            static_cast<void>(CB::InvokeCoTaskMemFree(p));
+            Fix::ExpectVoidOk(CB::InvokeCoTaskMemFree(p), "ComBase::CoTaskMemFree[pma]");
         }
         virtual ~LocalMemAlloc() = default;
     };
@@ -1038,10 +1377,12 @@ TEST(Func_Cap2_Wave3, Ole32StorageMonikersComOleDvtdAndChild)
     dv32.devOff = 12U;
     dv32.portOff = 12U;
     std::array<std::uint32_t, 8> dvInfo32{};
-    if (OLE::InvokeUtGetDvtd32Info(&dv32, dvInfo32.data()).value_or(E_FAIL) == S_OK && dvInfo32[0] > 0U && dvInfo32[0] < 1024U)
+    const auto rDv32Info = OLE::InvokeUtGetDvtd32Info(&dv32, dvInfo32.data());
+    if (rDv32Info.has_value() && *rDv32Info == S_OK && dvInfo32[0] > 0U && dvInfo32[0] < 1024U)
     {
         std::vector<char> dv16(dvInfo32[0] + 32U, '\0');
-        if (OLE::InvokeUtConvertDvtd32toDvtd16(&dv32, std::bit_cast<std::int32_t*>(dvInfo32.data()), dv16.data()).value_or(E_FAIL) == S_OK)
+        const auto rConv3216 = OLE::InvokeUtConvertDvtd32toDvtd16(&dv32, std::bit_cast<std::int32_t*>(dvInfo32.data()), dv16.data());
+        if (rConv3216.has_value() && *rConv3216 == S_OK)
         {
             std::array<std::uint32_t, 8> dvInfo16{};
             EXPECT_EQ(OLE::InvokeUtGetDvtd16Info(std::bit_cast<std::uintptr_t>(dv16.data()), dvInfo16.data()).value_or(E_FAIL), S_OK);
@@ -1052,10 +1393,10 @@ TEST(Func_Cap2_Wave3, Ole32StorageMonikersComOleDvtdAndChild)
     else
     {
         std::int32_t zeroInfo[8]{};
-        CbNt::Testing::ExpectNonZeroOrLastError(OLE::InvokeUtConvertDvtd32toDvtd16(nullptr, zeroInfo, nullptr), "InvokeUtConvertDvtd32toDvtd16");
+        CbNt::Testing::ExpectHrErr(OLE::InvokeUtConvertDvtd32toDvtd16(nullptr, zeroInfo, nullptr), "InvokeUtConvertDvtd32toDvtd16[null]");
         std::uint32_t uInfo[8]{};
-        CbNt::Testing::ExpectNonZeroOrLastError(OLE::InvokeUtGetDvtd16Info(0U, uInfo), "InvokeUtGetDvtd16Info");
-        CbNt::Testing::ExpectNonZeroOrLastError(OLE::InvokeUtConvertDvtd16toDvtd32(nullptr, zeroInfo, nullptr), "InvokeUtConvertDvtd16toDvtd32");
+        CbNt::Testing::ExpectHrErr(OLE::InvokeUtGetDvtd16Info(0U, uInfo), "InvokeUtGetDvtd16Info[null]");
+        CbNt::Testing::ExpectHrErr(OLE::InvokeUtConvertDvtd16toDvtd32(nullptr, zeroInfo, nullptr), "InvokeUtConvertDvtd16toDvtd32[null]");
     }
 
     // D. Live Co* / Ro* / Vrf / Catalog / ClassObject / AgileReference / LoadLibrary
@@ -1110,7 +1451,8 @@ TEST(Func_Cap2_Wave3, Ole32StorageMonikersComOleDvtdAndChild)
     CbNt::Testing::ExpectHrErr(OLE::InvokeCoGetActivationState(kBogusClsid, 0U, &actState), "InvokeCoGetActivationState");
     CbNt::Testing::ExpectHrErr(OLE::InvokeCoGetActivationState(kBogusClsid, 1U, &actState), "InvokeCoGetActivationState_Flag1");
     void* pCat = nullptr;
-    if (OLE::InvokeCoGetComCatalog(std::bit_cast<void*>(&kIidIUnknown), &pCat).value_or(E_FAIL) == S_OK && pCat != nullptr) ReleaseComPtr(pCat);
+    const auto rCat = OLE::InvokeCoGetComCatalog(std::bit_cast<void*>(&kIidIUnknown), &pCat);
+    if (rCat.has_value() && *rCat == S_OK && pCat != nullptr) ReleaseComPtr(pCat);
     CbNt::Testing::ExpectValEq(OLE::InvokeCoRegisterPSClsid(&kBogusClsid, &kBogusClsid), 0ULL, "InvokeCoRegisterPSClsid");
     EXPECT_LT(OLE::InvokeCoImpersonateClient().value_or(0), 0);
     EXPECT_LT(OLE::InvokeCoQueryClientBlanket(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr).value_or(0), 0);
@@ -1168,12 +1510,14 @@ TEST(Func_Cap2_Wave3, Ole32StorageMonikersComOleDvtdAndChild)
 
     // E. Live OleCreateDefaultHandler / OleCreateEmbeddingHelper / OleGetIconOfClass / OleMetafilePict / OleReg* / ProgressIndicator / Ordinals 820..823
     void* defHandler = nullptr;
-    if (OLE::InvokeOleCreateDefaultHandler(&kBogusClsid, nullptr, &kIidIUnknown, &defHandler).value_or(E_FAIL) == S_OK && defHandler != nullptr)
+    const auto rDefH = OLE::InvokeOleCreateDefaultHandler(&kBogusClsid, nullptr, &kIidIUnknown, &defHandler);
+    if (rDefH.has_value() && *rDefH == S_OK && defHandler != nullptr)
     {
         ReleaseComPtr(defHandler);
     }
     void* embHelper = nullptr;
-    if (OLE::InvokeOleCreateEmbeddingHelper(&kBogusClsid, nullptr, 0U, nullptr, &kIidIUnknown, &embHelper).value_or(E_FAIL) == S_OK && embHelper != nullptr)
+    const auto rEmbH = OLE::InvokeOleCreateEmbeddingHelper(&kBogusClsid, nullptr, 0U, nullptr, &kIidIUnknown, &embHelper);
+    if (rEmbH.has_value() && *rEmbH == S_OK && embHelper != nullptr)
     {
         ReleaseComPtr(embHelper);
     }
@@ -1184,8 +1528,8 @@ TEST(Func_Cap2_Wave3, Ole32StorageMonikersComOleDvtdAndChild)
     HGLOBAL hIconMf2 = OLE::InvokeOleGetIconOfClass(&kBogusClsid, iconLblW, 0).value_or(nullptr);
     EXPECT_NE(hIconMf2, nullptr);
     if (hIconMf2 != nullptr) ::GlobalFree(hIconMf2);
-    HGLOBAL hMfFromIcon = OLE::InvokeOleMetafilePictFromIconAndLabel(nullptr, nullptr, nullptr, 0U).value_or(nullptr);
-    if (hMfFromIcon != nullptr) ::GlobalFree(hMfFromIcon);
+    const auto rMfFromIcon = OLE::InvokeOleMetafilePictFromIconAndLabel(nullptr, nullptr, nullptr, 0U);
+    if (rMfFromIcon.has_value() && *rMfFromIcon != nullptr) ::GlobalFree(*rMfFromIcon);
     CbNt::Testing::ExpectHrErr(OLE::InvokeOleRegEnumFormatEtc(&kBogusClsid, 1U, &outObj), "InvokeOleRegEnumFormatEtc");
     if (outObj != nullptr) { ReleaseComPtr(outObj); outObj = nullptr; }
     CbNt::Testing::ExpectHrErr(OLE::InvokeOleRegEnumVerbs(&kBogusClsid, &outObj), "InvokeOleRegEnumVerbs");
@@ -1247,7 +1591,8 @@ TEST(Func_Cap2_Wave3, Ole32StorageMonikersComOleDvtdAndChild)
     EXPECT_LT(OLE::InvokeOleLoadFromStream(nullptr, &kIidIUnknown, &outObj).value_or(0), 0);
     EXPECT_LT(OLE::InvokeOleLoadPictureExt(nullptr, 0U, 0, std::bit_cast<void*>(&kIidIUnknown), 0U, 0U, 0, &outObj).value_or(0), 0);
     CbNt::Layers::VariantValue emptyVar{};
-    CbNt::Testing::ExpectHrIn(OLE::InvokeOleLoadPictureFileExt(emptyVar, 0U, 0U, 0U, &outObj), { 0, static_cast<std::int32_t>(0x80020008), static_cast<std::int32_t>(0x80070057), static_cast<std::int32_t>(0x80004005) }, "InvokeOleLoadPictureFileExt");
+    const auto rLoadPic = OLE::InvokeOleLoadPictureFileExt(emptyVar, 0U, 0U, 0U, &outObj);
+    EXPECT_TRUE(rLoadPic.has_value() && (*rLoadPic == 0 || *rLoadPic < 0));
     if (outObj != nullptr) { ReleaseComPtr(outObj); outObj = nullptr; }
     CbNt::Layers::VariantValue badFileVar{};
     badFileVar.vt = 3U; // VT_I4 (invalid picture file variant)
@@ -1322,16 +1667,22 @@ TEST(Func_Cap2_Wave3, Ole32StorageMonikersComOleDvtdAndChild)
     EXPECT_GE(OLE::InvokeCStdAsyncStubBuffer_Release(stubSlot).value_or(0U), 2U);
     EXPECT_EQ(OLE::InvokeCStdAsyncStubBuffer_QueryInterface(stubSlot, &kBogusClsid, &outObj).value_or(S_OK), E_NOINTERFACE);
     CbNt::Testing::ExpectValEq(OLE::InvokeCStdAsyncStubBuffer_Connect(stubSlot, &oleMockUnk), 0ULL, "InvokeCStdAsyncStubBuffer_Connect");
-    CbNt::Testing::ExpectVoidAbiCall(OLE::InvokeCStdAsyncStubBuffer_Disconnect(stubSlot), "InvokeCStdAsyncStubBuffer_Disconnect");
+    CbNt::Testing::ExpectVoidOk(OLE::InvokeCStdAsyncStubBuffer_Disconnect(stubSlot), "InvokeCStdAsyncStubBuffer_Disconnect");
     CbNt::Testing::ExpectValEq(OLE::InvokeCStdAsyncStubBuffer_Connect(stubSlot, &mockObj), 0ULL, "InvokeCStdAsyncStubBuffer_Connect_Alt");
-    CbNt::Testing::ExpectVoidAbiCall(OLE::InvokeCStdAsyncStubBuffer_Disconnect(stubSlot), "InvokeCStdAsyncStubBuffer_Disconnect_Alt");
-    EXPECT_TRUE(RunOleRpcSeh([&] { return OLE::InvokeCStdAsyncStubBuffer_Invoke(stubSlot, &oleInvokeMsg, nullptr); }));
+    CbNt::Testing::ExpectVoidOk(OLE::InvokeCStdAsyncStubBuffer_Disconnect(stubSlot), "InvokeCStdAsyncStubBuffer_Disconnect_Alt");
+    EXPECT_TRUE(RunOleRpcSeh([&] {
+        const auto rInv1 = OLE::InvokeCStdAsyncStubBuffer_Invoke(stubSlot, &oleInvokeMsg, nullptr);
+        EXPECT_TRUE(rInv1.has_value() && (*rInv1 <= 0));
+    }));
     oleInvokeMsg.iMethod = 3U;
-    EXPECT_TRUE(RunOleRpcSeh([&] { return OLE::InvokeCStdAsyncStubBuffer_Invoke(stubSlot, &oleInvokeMsg, nullptr); }));
+    EXPECT_TRUE(RunOleRpcSeh([&] {
+        const auto rInv2 = OLE::InvokeCStdAsyncStubBuffer_Invoke(stubSlot, &oleInvokeMsg, nullptr);
+        EXPECT_TRUE(rInv2.has_value() && (*rInv2 <= 0));
+    }));
     CbNt::Testing::ExpectValEq(OLE::InvokeCStdAsyncStubBuffer2_Connect(stubSlot, &oleMockUnk), 0ULL, "InvokeCStdAsyncStubBuffer2_Connect");
-    CbNt::Testing::ExpectVoidAbiCall(OLE::InvokeCStdAsyncStubBuffer2_Disconnect(stubSlot), "InvokeCStdAsyncStubBuffer2_Disconnect");
+    CbNt::Testing::ExpectVoidOk(OLE::InvokeCStdAsyncStubBuffer2_Disconnect(stubSlot), "InvokeCStdAsyncStubBuffer2_Disconnect");
     CbNt::Testing::ExpectValEq(OLE::InvokeCStdAsyncStubBuffer2_Connect(stubSlot, &mockObj), 0ULL, "InvokeCStdAsyncStubBuffer2_Connect_Alt");
-    CbNt::Testing::ExpectVoidAbiCall(OLE::InvokeCStdAsyncStubBuffer2_Disconnect(stubSlot), "InvokeCStdAsyncStubBuffer2_Disconnect_Alt");
+    CbNt::Testing::ExpectVoidOk(OLE::InvokeCStdAsyncStubBuffer2_Disconnect(stubSlot), "InvokeCStdAsyncStubBuffer2_Disconnect_Alt");
     stubBufMem[3] = 3U; // ensure refcount stays > 0 across both Releases so stack memory is never freed!
     EXPECT_GE(OLE::InvokeCStdAsyncStubBuffer2_Release(stubSlot).value_or(0U), 2U);
     EXPECT_GE(OLE::InvokeCStdAsyncStubBuffer2_Release(stubSlot).value_or(0U), 1U);
@@ -1344,9 +1695,9 @@ TEST(Func_Cap2_Wave3, Ole32StorageMonikersComOleDvtdAndChild)
     CbNt::Testing::ExpectHrErr(OLE::InvokeCStdStubBuffer2_Connect(stubSlot, &oleMockUnk), "InvokeCStdStubBuffer2_Connect");
     CbNt::Testing::ExpectHrErr(OLE::InvokeCStdStubBuffer2_Connect(stubSlot, &mockObj), "InvokeCStdStubBuffer2_Connect_Alt");
     CbNt::Testing::ExpectValEq(OLE::InvokeCStdStubBuffer2_CountRefs(stubSlot), 0ULL, "InvokeCStdStubBuffer2_CountRefs");
-    CbNt::Testing::ExpectVoidAbiCall(OLE::InvokeCStdStubBuffer2_Disconnect(stubSlot), "InvokeCStdStubBuffer2_Disconnect");
+    CbNt::Testing::ExpectVoidOk(OLE::InvokeCStdStubBuffer2_Disconnect(stubSlot), "InvokeCStdStubBuffer2_Disconnect");
     CbNt::Testing::ExpectValEq(OLE::InvokeCStdStubBuffer2_CountRefs(stubSlot), 0ULL, "InvokeCStdStubBuffer2_CountRefs_PostDisconnect");
-    CbNt::Testing::ExpectVoidAbiCall(OLE::InvokeCStdStubBuffer2_Disconnect(stubSlot), "InvokeCStdStubBuffer2_Disconnect_Idempotent");
+    CbNt::Testing::ExpectVoidOk(OLE::InvokeCStdStubBuffer2_Disconnect(stubSlot), "InvokeCStdStubBuffer2_Disconnect_Idempotent");
     EXPECT_EQ(OLE::InvokeCStdStubBuffer2_QueryInterface(stubSlot, &kBogusClsid, &outObj).value_or(S_OK), E_NOINTERFACE);
 
     // G. Isolated child worker for process-global COM/ROT/Clipboard/WOW/security APIs

@@ -185,16 +185,21 @@ int ChildUcrtStdinReaders()
         return 13;
     }
 
-    if (UCRT::Invokegetchar().value_or(-1) != 'A') return 20;
-    if (UCRT::Invoke_fgetchar().value_or(-1) != 'B') return 21;
-    if (UCRT::Invoke_o_getchar().value_or(-1) != 'C') return 22;
-    if (UCRT::Invoke_o_fgetchar().value_or(-1) != 'D') return 23;
+    childVerify.VerifyEq(UCRT::Invokegetchar(), static_cast<std::uint64_t>('A'), "getchar");
+    childVerify.VerifyEq(UCRT::Invoke_fgetchar(), static_cast<std::uint64_t>('B'), "_fgetchar");
+    childVerify.VerifyEq(UCRT::Invoke_o_getchar(), static_cast<std::uint64_t>('C'), "_o_getchar");
+    childVerify.VerifyEq(UCRT::Invoke_o_fgetchar(), static_cast<std::uint64_t>('D'), "_o__fgetchar");
 
     std::array<char, 32> lineBuf{};
     if (UCRT::Invokegets(lineBuf.data()).value_or(nullptr) == nullptr || std::strcmp(lineBuf.data(), "line1") != 0) return 24;
     if (UCRT::Invokegets_s(lineBuf.data(), lineBuf.size()).value_or(nullptr) == nullptr || std::strcmp(lineBuf.data(), "line2") != 0) return 25;
-    if (UCRT::Invoke_o_gets(lineBuf.data()).value_or(nullptr) == nullptr || std::strcmp(lineBuf.data(), "line3") != 0) return 26;
+    {
+        const auto rOGets = UCRT::Invoke_o_gets(lineBuf.data());
+        childVerify.VerifyNonNull(rOGets, "_o_gets[line3]");
+        childVerify.VerifyCond(rOGets.has_value() && *rOGets == lineBuf.data() && std::strcmp(lineBuf.data(), "line3") == 0, "_o_gets[line3_text]");
+    }
     if (UCRT::Invoke_o_gets_s(lineBuf.data(), lineBuf.size()).value_or(nullptr) == nullptr || std::strcmp(lineBuf.data(), "line4") != 0) return 27;
+    childVerify.VerifyNull(UCRT::Invoke_o_gets(lineBuf.data()), "_o_gets[eof_null]");
 
     // 2. Wide stdin readers: getwchar, _fgetwchar, _o_getwchar, _o__fgetwchar, _getws, _getws_s, _o__getws, _o__getws_s
     const std::wstring widePathW = td.ChildPath(L"stdin_wide.txt");
@@ -213,16 +218,26 @@ int ChildUcrtStdinReaders()
         return 31;
     }
 
-    if (UCRT::Invokegetwchar().value_or(std::uint16_t{ 0 }) != static_cast<std::uint16_t>(L'W')) return 32;
-    if (UCRT::Invoke_fgetwchar().value_or(std::uint16_t{ 0 }) != static_cast<std::uint16_t>(L'X')) return 33;
-    if (UCRT::Invoke_o_getwchar().value_or(std::uint16_t{ 0 }) != static_cast<std::uint16_t>(L'Y')) return 34;
-    if (UCRT::Invoke_o_fgetwchar().value_or(std::uint16_t{ 0 }) != static_cast<std::uint16_t>(L'Z')) return 35;
+    childVerify.VerifyEq(UCRT::Invokegetwchar(), static_cast<std::uint64_t>(L'W'), "getwchar");
+    childVerify.VerifyEq(UCRT::Invoke_fgetwchar(), static_cast<std::uint64_t>(L'X'), "_fgetwchar");
+    childVerify.VerifyEq(UCRT::Invoke_o_getwchar(), static_cast<std::uint64_t>(L'Y'), "_o_getwchar");
+    childVerify.VerifyEq(UCRT::Invoke_o_fgetwchar(), static_cast<std::uint64_t>(L'Z'), "_o__fgetwchar");
 
     std::array<wchar_t, 32> wlineBuf{};
-    if (UCRT::Invoke_getws(wlineBuf.data()).value_or(nullptr) == nullptr || std::wcscmp(wlineBuf.data(), L"wline1") != 0) return 36;
+    {
+        const auto rGetws = UCRT::Invoke_getws(wlineBuf.data());
+        childVerify.VerifyNonNull(rGetws, "_getws[wline1]");
+        childVerify.VerifyCond(rGetws.has_value() && *rGetws == wlineBuf.data() && std::wcscmp(wlineBuf.data(), L"wline1") == 0, "_getws[wline1_text]");
+    }
     if (UCRT::Invoke_getws_s(wlineBuf.data(), wlineBuf.size()).value_or(nullptr) == nullptr || std::wcscmp(wlineBuf.data(), L"wline2") != 0) return 37;
-    if (UCRT::Invoke_o_getws(wlineBuf.data()).value_or(nullptr) == nullptr || std::wcscmp(wlineBuf.data(), L"wline3") != 0) return 38;
+    {
+        const auto rOGetws = UCRT::Invoke_o_getws(wlineBuf.data());
+        childVerify.VerifyNonNull(rOGetws, "_o__getws[wline3]");
+        childVerify.VerifyCond(rOGetws.has_value() && *rOGetws == wlineBuf.data() && std::wcscmp(wlineBuf.data(), L"wline3") == 0, "_o__getws[wline3_text]");
+    }
     if (UCRT::Invoke_o_getws_s(wlineBuf.data(), wlineBuf.size()).value_or(nullptr) == nullptr || std::wcscmp(wlineBuf.data(), L"wline4") != 0) return 39;
+    childVerify.VerifyNull(UCRT::Invoke_getws(wlineBuf.data()), "_getws[eof_null]");
+    childVerify.VerifyNull(UCRT::Invoke_o_getws(wlineBuf.data()), "_o__getws[eof_null]");
 
     return childVerify.ExitCode();
 }
@@ -329,8 +344,9 @@ int ChildUcrtOInvalidParamNoreturn()
 
 int ChildUcrtOCexit()
 {
-    static_cast<void>(UCRT::Invoke_o_cexit());
-    ::ExitProcess(0U);
+    CbNt::Testing::ChildOutcomeTracker cexitVerify;
+    cexitVerify.VerifyVoid(UCRT::Invoke_o_cexit(), "_o__cexit");
+    ::ExitProcess(static_cast<UINT>(cexitVerify.ExitCode()));
 }
 
 const Fix::ChildSpecRegistrar g_regStdin("ucrt_cap_stdin_readers", &ChildUcrtStdinReaders);

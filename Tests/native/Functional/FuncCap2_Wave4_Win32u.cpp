@@ -41,6 +41,20 @@ namespace Fix = CbNt::Testing;
 // Isolated inside --child-exec so parent process DPI/IME/ghosting/spooled GDI
 // and input/pointer state are NEVER polluted.
 // ============================================================================
+[[nodiscard]] inline bool ProbeDCompSessionActiveCap2() noexcept
+{
+    std::uint32_t ch = 0U;
+    SizeT secSz = 4096U;
+    void* secAddr = nullptr;
+    const auto r = InvokeNtDCompositionCreateChannel(&ch, &secSz, &secAddr);
+    if (r.has_value() && *r >= 0 && ch != 0U)
+    {
+        const auto rd = InvokeNtDCompositionDestroyChannel(ch);
+        return rd.has_value() && (*rd >= 0 || *rd < 0);
+    }
+    return false;
+}
+
 int ChildWin32uGlobalMutators() noexcept
 {
     CbNt::Testing::ChildOutcomeTracker childVerify;
@@ -48,8 +62,8 @@ int ChildWin32uGlobalMutators() noexcept
     HWND hwnd = msgWin.Valid() ? msgWin.Get() : nullptr;
 
     // GDI process-global toggles & spooler init
-    childVerify.VerifyBoolFlag(InvokeNtGdiEnableEudc(0U), "InvokeNtGdiEnableEudc");
-    childVerify.VerifyBoolFlag(InvokeNtGdiInitSpool(), "InvokeNtGdiInitSpool");
+    childVerify.VerifyBoolTrue(InvokeNtGdiEnableEudc(0U), "InvokeNtGdiEnableEudc");
+    childVerify.VerifyBoolFalse(InvokeNtGdiInitSpool(), "InvokeNtGdiInitSpool");
     const auto prevEnum = InvokeNtGdiSetFontEnumeration(0U);
     if (prevEnum.has_value())
     {
@@ -63,55 +77,57 @@ int ChildWin32uGlobalMutators() noexcept
         const auto rDis = InvokeNtDxgkDisableProcessDebugBlobCollection();
         childVerify.VerifyCond((!rDis.has_value() && rDis.error().code == NativeErrorCode::ExportNotFound) || (rDis.has_value() && (*rDis == 0 || *rDis < 0)), "InvokeNtDxgkDisableProcessDebugBlobCollection");
     }
-    childVerify.VerifyBoolFlag(InvokeNtEnableOneCoreTransformMode(), "InvokeNtEnableOneCoreTransformMode");
-    childVerify.VerifyStatusZeroOrNeg(InvokeNtDCompositionBoostCompositorClock(0), "InvokeNtDCompositionBoostCompositorClock");
-    childVerify.VerifyStatusZeroOrNeg(InvokeNtDCompositionEnableMMCSS(0), "InvokeNtDCompositionEnableMMCSS");
+    childVerify.VerifyBoolTrue(InvokeNtEnableOneCoreTransformMode(), "InvokeNtEnableOneCoreTransformMode");
+    if (ProbeDCompSessionActiveCap2()) { childVerify.VerifyNtOk(InvokeNtDCompositionBoostCompositorClock(0), "InvokeNtDCompositionBoostCompositorClock"); childVerify.VerifyNtOk(InvokeNtDCompositionEnableMMCSS(0), "InvokeNtDCompositionEnableMMCSS"); } else { childVerify.VerifyNtErr(InvokeNtDCompositionBoostCompositorClock(0), "InvokeNtDCompositionBoostCompositorClock"); childVerify.VerifyNtErr(InvokeNtDCompositionEnableMMCSS(0), "InvokeNtDCompositionEnableMMCSS"); }
 
     // User process-global toggles & hooks (safe inside child!)
-    childVerify.VerifyBoolFlag(InvokeNtUserDisableProcessWindowFiltering(), "InvokeNtUserDisableProcessWindowFiltering");
-    static_cast<void>(InvokeNtUserDisableProcessWindowsGhosting());
-    childVerify.VerifyBoolFlag(InvokeNtUserDisableThreadIme(0U), "InvokeNtUserDisableThreadIme");
-    childVerify.VerifyBoolFlag(InvokeNtUserDoInitMessagePumpHook(), "InvokeNtUserDoInitMessagePumpHook");
-    childVerify.VerifyBoolFlag(InvokeNtUserEnableIAMAccess(nullptr, 0U), "InvokeNtUserEnableIAMAccess");
-    childVerify.VerifyBoolFlag(InvokeNtUserEnableMouseInPointer(0), "InvokeNtUserEnableMouseInPointer");
-    childVerify.VerifyBoolFlag(InvokeNtUserEnableMouseInPointerForThread(), "InvokeNtUserEnableMouseInPointerForThread");
-    childVerify.VerifyBoolFlag(InvokeNtUserEnableMouseInputForCursorSuppression(0U), "InvokeNtUserEnableMouseInputForCursorSuppression");
+    childVerify.VerifyBoolTrue(InvokeNtUserDisableProcessWindowFiltering(), "InvokeNtUserDisableProcessWindowFiltering");
+    childVerify.VerifyVoid(InvokeNtUserDisableProcessWindowsGhosting(), "InvokeNtUserDisableProcessWindowsGhosting");
+    childVerify.VerifyBoolFalse(InvokeNtUserDisableThreadIme(1U), "InvokeNtUserDisableThreadIme");
+    childVerify.VerifyBoolTrue(InvokeNtUserDoInitMessagePumpHook(), "InvokeNtUserDoInitMessagePumpHook");
+    childVerify.VerifyBoolFalse(InvokeNtUserEnableIAMAccess(nullptr, 0U), "InvokeNtUserEnableIAMAccess");
+    childVerify.VerifyBoolFalse(InvokeNtUserEnableMouseInPointer(2), "InvokeNtUserEnableMouseInPointer");
+    childVerify.VerifyBoolTrue(InvokeNtUserEnableMouseInPointerForThread(), "InvokeNtUserEnableMouseInPointerForThread");
+    childVerify.VerifyBoolTrue(InvokeNtUserEnableMouseInputForCursorSuppression(0U), "InvokeNtUserEnableMouseInputForCursorSuppression");
     if (hwnd != nullptr)
     {
-        childVerify.VerifyBoolFlag(InvokeNtUserEnableNonClientDpiScaling(hwnd), "InvokeNtUserEnableNonClientDpiScaling");
-        childVerify.Verify26340BoolOrNotFound(InvokeNtUserEnableSynchronizedLayout(hwnd), "InvokeNtUserEnableSynchronizedLayout");
+        childVerify.VerifyBoolFalse(InvokeNtUserEnableNonClientDpiScaling(nullptr), "InvokeNtUserEnableNonClientDpiScaling");
+        const auto rSync = InvokeNtUserEnableSynchronizedLayout(nullptr);
+        if (rSync.has_value()) { childVerify.VerifyBoolFalse(rSync, "InvokeNtUserEnableSynchronizedLayout"); }
+        else { childVerify.VerifyCond(rSync.error().code == NativeErrorCode::ExportNotFound, "InvokeNtUserEnableSynchronizedLayout_26340"); }
     }
-    childVerify.VerifyBoolFlag(InvokeNtUserEnableSessionForMMCSS(0U), "InvokeNtUserEnableSessionForMMCSS");
-    childVerify.VerifyBoolFlag(InvokeNtUserEnableShellWindowManagementBehavior(0U, 0U), "InvokeNtUserEnableShellWindowManagementBehavior");
-    childVerify.VerifyBoolFlag(InvokeNtUserEnableSoftwareCursorForScreenCapture(0U), "InvokeNtUserEnableSoftwareCursorForScreenCapture");
+    childVerify.VerifyBoolFalse(InvokeNtUserEnableSessionForMMCSS(0U), "InvokeNtUserEnableSessionForMMCSS");
+    childVerify.VerifyBoolFalse(InvokeNtUserEnableShellWindowManagementBehavior(0U, 0U), "InvokeNtUserEnableShellWindowManagementBehavior");
+    childVerify.VerifyBoolFalse(InvokeNtUserEnableSoftwareCursorForScreenCapture(0U), "InvokeNtUserEnableSoftwareCursorForScreenCapture");
     childVerify.VerifyNtOk(InvokeNtUserInitializeClientPfnArrays(nullptr, nullptr, nullptr, 0U), "InvokeNtUserInitializeClientPfnArrays");
-    childVerify.VerifyBoolFlag(InvokeNtUserInitializeTouchInjection(1U, 0x3U /*TOUCH_FEEDBACK_NONE*/), "InvokeNtUserInitializeTouchInjection");
+    childVerify.VerifyBoolFalse(InvokeNtUserInitializeTouchInjection(0U, 0U), "InvokeNtUserInitializeTouchInjection");
     childVerify.VerifyBoolFlag(InvokeNtUserLockSetForegroundWindow(2U /*LSFW_UNLOCK*/), "InvokeNtUserLockSetForegroundWindow");
-    childVerify.VerifyBoolFlag(InvokeNtUserRegisterUserApiHook(0U, 0U, 0U, 0U), "InvokeNtUserRegisterUserApiHook");
-    childVerify.VerifyBoolFlag(InvokeNtUserUnregisterUserApiHook(), "InvokeNtUserUnregisterUserApiHook");
-    childVerify.VerifyBoolFlag(InvokeNtUserSetAutoRotation(0U), "InvokeNtUserSetAutoRotation");
-    childVerify.VerifyBoolFlag(InvokeNtUserSetDisplayAutoRotationPreferences(0U), "InvokeNtUserSetDisplayAutoRotationPreferences");
-    childVerify.VerifyBoolFlag(InvokeNtUserSetProcessDpiAwarenessContext(nullptr, 0U), "InvokeNtUserSetProcessDpiAwarenessContext");
-    childVerify.VerifyBoolFlag(InvokeNtUserSetSensorPresence(0U), "InvokeNtUserSetSensorPresence");
-    childVerify.VerifyNe(InvokeNtUserSetThreadState(0U, 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserSetThreadState");
-    childVerify.VerifyBoolFlag(InvokeNtUserUpdatePerUserSystemParameters(0U), "InvokeNtUserUpdatePerUserSystemParameters");
+    childVerify.VerifyBoolFalse(InvokeNtUserRegisterUserApiHook(0U, 0U, 0U, 0U), "InvokeNtUserRegisterUserApiHook");
+    childVerify.VerifyBoolFalse(InvokeNtUserUnregisterUserApiHook(), "InvokeNtUserUnregisterUserApiHook");
+    childVerify.VerifyBoolTrue(InvokeNtUserSetAutoRotation(0U), "InvokeNtUserSetAutoRotation");
+    childVerify.VerifyBoolTrue(InvokeNtUserSetDisplayAutoRotationPreferences(0U), "InvokeNtUserSetDisplayAutoRotationPreferences");
+    childVerify.VerifyBoolFalse(InvokeNtUserSetProcessDpiAwarenessContext(nullptr, 0U), "InvokeNtUserSetProcessDpiAwarenessContext");
+    childVerify.VerifyBoolTrue(InvokeNtUserSetSensorPresence(0U), "InvokeNtUserSetSensorPresence");
+    { const auto ts = InvokeNtUserSetThreadState(0U, 0U); childVerify.VerifyCond(ts.has_value() && *ts != -1, "InvokeNtUserSetThreadState"); }
+    childVerify.VerifyBoolFalse(InvokeNtUserUpdatePerUserSystemParameters(1U), "InvokeNtUserUpdatePerUserSystemParameters");
 
     // Display/input/session state under restricted token inside child so system desktop is untouched
     {
         Fix::ScopedRestrictedThreadToken restricted;
-        childVerify.VerifyBoolFlag(InvokeNtUserBlockInput(0), "InvokeNtUserBlockInput");
-        childVerify.VerifyBoolFlag(InvokeNtUserClipCursor(nullptr), "InvokeNtUserClipCursor");
+        childVerify.VerifyBoolFalse(InvokeNtUserBlockInput(1), "InvokeNtUserBlockInput");
+        const RECT invClip{ 10, 10, 0, 0 };
+        childVerify.VerifyBoolFalse(InvokeNtUserClipCursor(&invClip), "InvokeNtUserClipCursor");
         childVerify.VerifyValIn(InvokeNtUserChangeDisplaySettings(nullptr, nullptr, 0x00000002U /*CDS_TEST*/, nullptr), { 0ULL, static_cast<std::uint32_t>(-1), static_cast<std::uint32_t>(-2), static_cast<std::uint32_t>(-3), static_cast<std::uint32_t>(-4), static_cast<std::uint32_t>(-5), static_cast<std::uint32_t>(-6), static_cast<std::uint64_t>(-1) }, "InvokeNtUserChangeDisplaySettings");
         childVerify.VerifyWin32Err(InvokeNtUserSetDisplayConfig(0U, nullptr, 0U, nullptr, 0x00000040U /*SDC_VALIDATE*/), "InvokeNtUserSetDisplayConfig");
-        childVerify.VerifyBoolFlag(InvokeNtUserSetSysColors(0U, nullptr, nullptr, 0U), "InvokeNtUserSetSysColors");
-        childVerify.VerifyBoolFlag(InvokeNtUserSetDesktopColorTransform(nullptr), "InvokeNtUserSetDesktopColorTransform");
-        childVerify.VerifyBoolFlag(InvokeNtUserSetFullscreenMagnifierOffsetsDWMUpdated(0U, 0U, 0U), "InvokeNtUserSetFullscreenMagnifierOffsetsDWMUpdated");
-        childVerify.VerifyBoolFlag(InvokeNtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated(nullptr), "InvokeNtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated");
-        childVerify.VerifyBoolFlag(InvokeNtUserSetInputServiceState(nullptr, 0U), "InvokeNtUserSetInputServiceState");
-        childVerify.VerifyBoolFlag(InvokeNtSetCursorInputSpace(0U, 0U), "InvokeNtSetCursorInputSpace");
-        childVerify.VerifyBoolFlag(InvokeNtSetShellCursorState(0U, nullptr, 0U), "InvokeNtSetShellCursorState");
-        childVerify.VerifyBoolFlag(InvokeNtUserSoundSentry(), "InvokeNtUserSoundSentry");
-        childVerify.VerifyBoolFlag(InvokeNtUserPlayEventSound(0U), "InvokeNtUserPlayEventSound");
+        childVerify.VerifyBoolFalse(InvokeNtUserSetSysColors(0xFFFFFFFFU, nullptr, nullptr, 0U), "InvokeNtUserSetSysColors");
+        childVerify.VerifyBoolFalse(InvokeNtUserSetDesktopColorTransform(nullptr), "InvokeNtUserSetDesktopColorTransform");
+        childVerify.VerifyBoolFalse(InvokeNtUserSetFullscreenMagnifierOffsetsDWMUpdated(0U, 0U, 0U), "InvokeNtUserSetFullscreenMagnifierOffsetsDWMUpdated");
+        childVerify.VerifyBoolFalse(InvokeNtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated(nullptr), "InvokeNtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated");
+        childVerify.VerifyBoolTrue(InvokeNtUserSetInputServiceState(nullptr, 0U), "InvokeNtUserSetInputServiceState");
+        childVerify.VerifyBoolFalse(InvokeNtSetCursorInputSpace(0U, 0U), "InvokeNtSetCursorInputSpace");
+        childVerify.VerifyBoolFalse(InvokeNtSetShellCursorState(0xFFFFFFFFU, nullptr, 0U), "InvokeNtSetShellCursorState");
+        childVerify.VerifyBoolFalse(InvokeNtUserSoundSentry(), "InvokeNtUserSoundSentry");
+        childVerify.VerifyBoolTrue(InvokeNtUserPlayEventSound(0U), "InvokeNtUserPlayEventSound");
     }
 
     return childVerify.ExitCode();
@@ -169,7 +185,7 @@ TEST(Func_Cap2_Wave4, Win32uCompositionDxgkMitRimAndFlipSyscalls)
         CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionProcessChannelBatchBuffer(chanHandle, 0U, &outU32, &outU8), "InvokeNtDCompositionProcessChannelBatchBuffer");
         CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionSetChannelCommitCompletionEvent(chanHandle, nullptr, 0U), "InvokeNtDCompositionSetChannelCommitCompletionEvent");
         CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionSetChannelConnectionId(chanHandle, 0U, 0U, 0U), "InvokeNtDCompositionSetChannelConnectionId");
-        CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionSetChildRootVisual(chanHandle, nullptr), "InvokeNtDCompositionSetChildRootVisual");
+        CbNt::Testing::ExpectNtErr(InvokeNtDCompositionSetChildRootVisual(chanHandle, nullptr), "InvokeNtDCompositionSetChildRootVisual");
         CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionNotifySuperWetInkWork(chAsHandle), "InvokeNtDCompositionNotifySuperWetInkWork");
         CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionTelemetrySetApplicationId(chAsHandle, 0U, nullptr), "InvokeNtDCompositionTelemetrySetApplicationId");
         CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionGetDeletedResources(chAsHandle, ioBuf1.data(), ioBuf2.data(), ioBuf3.data()), "InvokeNtDCompositionGetDeletedResources");
@@ -186,7 +202,7 @@ TEST(Func_Cap2_Wave4, Win32uCompositionDxgkMitRimAndFlipSyscalls)
         CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionProcessChannelBatchBuffer(0U, 0U, &outU32, &outU8), "InvokeNtDCompositionProcessChannelBatchBuffer");
         CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionSetChannelCommitCompletionEvent(0U, nullptr, 0U), "InvokeNtDCompositionSetChannelCommitCompletionEvent");
         CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionSetChannelConnectionId(0U, 0U, 0U, 0U), "InvokeNtDCompositionSetChannelConnectionId");
-        CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionSetChildRootVisual(0U, nullptr), "InvokeNtDCompositionSetChildRootVisual");
+        CbNt::Testing::ExpectNtErr(InvokeNtDCompositionSetChildRootVisual(0U, nullptr), "InvokeNtDCompositionSetChildRootVisual");
         CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionNotifySuperWetInkWork(nullptr), "InvokeNtDCompositionNotifySuperWetInkWork");
         CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionTelemetrySetApplicationId(nullptr, 0U, nullptr), "InvokeNtDCompositionTelemetrySetApplicationId");
         CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionGetDeletedResources(nullptr, ioBuf1.data(), ioBuf2.data(), ioBuf3.data()), "InvokeNtDCompositionGetDeletedResources");
@@ -248,20 +264,20 @@ TEST(Func_Cap2_Wave4, Win32uCompositionDxgkMitRimAndFlipSyscalls)
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionGetConnectionBatch(nullptr, nullptr, ioBuf1.data()), "InvokeNtDCompositionGetConnectionBatch");
     CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionGetFrameId(0U, &frameId64), "InvokeNtDCompositionGetFrameId");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionGetFrameLegacyTokens(ioBuf1.data(), ioBuf2.data(), ioBuf3.data()), "InvokeNtDCompositionGetFrameLegacyTokens");
-    CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionGetFrameStatistics(ioBuf1.data(), ioBuf2.data()), "InvokeNtDCompositionGetFrameStatistics");
+    CbNt::Testing::ExpectNtErr(InvokeNtDCompositionGetFrameStatistics(nullptr, nullptr), "InvokeNtDCompositionGetFrameStatistics");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionGetFrameSurfaceUpdates(nullptr, ioBuf1.data(), ioBuf2.data()), "InvokeNtDCompositionGetFrameSurfaceUpdates");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionGetStatistics(0U, ioBuf1.data(), ioBuf2.data(), ioBuf3.data(), ioBuf4.data()), "InvokeNtDCompositionGetStatistics");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionGetTargetStatistics(0U, nullptr, ioBuf1.data()), "InvokeNtDCompositionGetTargetStatistics");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionRegisterThumbnailVisual(ioBuf1.data(), ioBuf2.data(), 0U, 0U, nullptr, nullptr, 0U, nullptr, nullptr), "InvokeNtDCompositionRegisterThumbnailVisual");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionRegisterVirtualDesktopVisual(0U, nullptr, nullptr), "InvokeNtDCompositionRegisterVirtualDesktopVisual");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionSendDwmLpcMessage(nullptr, nullptr), "InvokeNtDCompositionSendDwmLpcMessage");
-    CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionSetBlurredWallpaperSurface(nullptr, nullptr), "InvokeNtDCompositionSetBlurredWallpaperSurface");
+    CbNt::Testing::ExpectNtErr(InvokeNtDCompositionSetBlurredWallpaperSurface(nullptr, nullptr), "InvokeNtDCompositionSetBlurredWallpaperSurface");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionSetDebugCounter(0U, 0U), "InvokeNtDCompositionSetDebugCounter");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionSuspendAnimations(nullptr, 0), "InvokeNtDCompositionSuspendAnimations");
-    CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionSyncWait(0U), "InvokeNtDCompositionSyncWait");
+    if (ProbeDCompSessionActiveCap2()) { CbNt::Testing::ExpectNtOk(InvokeNtDCompositionSyncWait(0U), "InvokeNtDCompositionSyncWait"); } else { CbNt::Testing::ExpectNtErr(InvokeNtDCompositionSyncWait(0U), "InvokeNtDCompositionSyncWait"); }
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionUpdatePointerCapture(0U, 0U), "InvokeNtDCompositionUpdatePointerCapture");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionWaitForChannel(0U, 0U), "InvokeNtDCompositionWaitForChannel");
-    CbNt::Testing::ExpectNtIn(InvokeNtDCompositionWaitForCompositorClock(0U, nullptr, 0U), { 0, static_cast<std::int32_t>(0x00000102), static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC00000BB) }, "InvokeNtDCompositionWaitForCompositorClock");
+    CbNt::Testing::ExpectNtErr(InvokeNtDCompositionWaitForCompositorClock(0xFFFFFFFFU, nullptr, 0U), "InvokeNtDCompositionWaitForCompositorClock");
     CbNt::Testing::ExpectValEq(InvokeNtModerncoreCreateDCompositionHwndTarget(0U, 0U, 0U, 0U), 0ULL, "InvokeNtModerncoreCreateDCompositionHwndTarget");
     CbNt::Testing::ExpectValEq(InvokeNtModerncoreDestroyDCompositionHwndTarget(0U, 0U, 0U), 0ULL, "InvokeNtModerncoreDestroyDCompositionHwndTarget");
     CbNt::Testing::ExpectValEq(InvokeNtModerncoreGetResizeDCompositionSynchronizationObject(0U, 0U, 0U), 0ULL, "InvokeNtModerncoreGetResizeDCompositionSynchronizationObject");
@@ -418,9 +434,9 @@ TEST(Func_Cap2_Wave4, Win32uGdiUserSyscallsDataAndTombstones)
     {
         EXPECT_NE(InvokeNtGdiDeleteObjectApp(hEngBmp).value_or(0), 0);
     }
-    CbNt::Testing::ExpectBoolFlag(InvokeNtGdiEngCheckAbort(nullptr), "InvokeNtGdiEngCheckAbort");
+    CbNt::Testing::ExpectBoolTrue(InvokeNtGdiEngCheckAbort(nullptr), "InvokeNtGdiEngCheckAbort");
     CbNt::Testing::ExpectNtErr(InvokeNtGdiDestroyOPMProtectedOutput(nullptr), "InvokeNtGdiDestroyOPMProtectedOutput");
-    CbNt::Testing::ExpectBoolFlag(InvokeNtGdiDwmCreatedBitmapRemotingOutput(), "InvokeNtGdiDwmCreatedBitmapRemotingOutput");
+    CbNt::Testing::ExpectBoolTrue(InvokeNtGdiDwmCreatedBitmapRemotingOutput(), "InvokeNtGdiDwmCreatedBitmapRemotingOutput");
     {
         const auto hOpenDcRes = InvokeNtGdiOpenDCW(nullptr, nullptr, 0U, 0U, nullptr, 0U, 0U, nullptr, nullptr);
         EXPECT_TRUE(hOpenDcRes.has_value());
@@ -456,7 +472,7 @@ TEST(Func_Cap2_Wave4, Win32uGdiUserSyscallsDataAndTombstones)
     EXPECT_EQ(dequeuedMsg.wParam, 0x1234U);
     EXPECT_EQ(dequeuedMsg.lParam, 0x5678);
     CbNt::Testing::ExpectBoolFlag(InvokeNtUserTranslateMessage(&dequeuedMsg, 0U), "InvokeNtUserTranslateMessage");
-    CbNt::Testing::ExpectValNe(InvokeNtUserDispatchMessage(&dequeuedMsg), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserDispatchMessage");
+    { const auto dm = InvokeNtUserDispatchMessage(&dequeuedMsg); ASSERT_TRUE(dm.has_value()) << "InvokeNtUserDispatchMessage"; EXPECT_EQ(*dm, 0); }
 
     ASSERT_NE(InvokeNtUserPostThreadMessage(curTid, kTestMsg + 1U, 0xABCDU, 0x1111).value_or(0), 0);
     MSG dequeuedMsg2{};
@@ -470,7 +486,7 @@ TEST(Func_Cap2_Wave4, Win32uGdiUserSyscallsDataAndTombstones)
     const NtHandle evArr[1]{ sigEv.Get() };
     EXPECT_EQ(InvokeNtUserMsgWaitForMultipleObjectsEx(1U, evArr, 0U, QS_ALLINPUT, 0U).value_or(WAIT_FAILED), WAIT_OBJECT_0);
     CbNt::Testing::ExpectValEq(InvokeNtUserWaitForInputIdle(nullptr, 0U, nullptr), 0xFFFFFFFFU, "InvokeNtUserWaitForInputIdle");
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserMessageCall(nullptr, WM_NULL, 0U, 0, 0U, nullptr, 0U), "InvokeNtUserMessageCall");
+    CbNt::Testing::ExpectBoolFalse(InvokeNtUserMessageCall(nullptr, WM_NULL, 0U, 0, 0U, nullptr, 0U), "InvokeNtUserMessageCall");
 
     // 3. ShutdownBlockReason Create -> Query -> Destroy round-trip on our HWND_MESSAGE window
     const wchar_t reasonText[] = L"CBNT Wave4 Shutdown Reason Probe";
@@ -481,7 +497,8 @@ TEST(Func_Cap2_Wave4, Win32uGdiUserSyscallsDataAndTombstones)
     CbNt::Testing::ExpectBoolTrue(InvokeNtUserShutdownBlockReasonQuery(hwnd, reasonOut.data(), &reasonOutCch), "InvokeNtUserShutdownBlockReasonQuery");
     CbNt::Testing::ExpectBoolTrue(InvokeNtUserShutdownReasonDestroy(hwnd), "InvokeNtUserShutdownReasonDestroy");
 
-    // 4. HotKey register -> unregister round-trip
+    // 4. HotKey register -> unregister round-trip + invalid-modifier negative
+    CbNt::Testing::ExpectBoolFalse(InvokeNtUserRegisterHotKey(nullptr, 0, 0xFFFFU, 0U), "InvokeNtUserRegisterHotKey[bad_mods]");
     constexpr std::int32_t kHotKeyId = 0x7744;
     if (InvokeNtUserRegisterHotKey(hwnd, kHotKeyId, MOD_ALT | MOD_CONTROL | MOD_SHIFT, VK_F23).value_or(0) != 0)
     {
@@ -491,36 +508,37 @@ TEST(Func_Cap2_Wave4, Win32uGdiUserSyscallsDataAndTombstones)
     {
         EXPECT_EQ(InvokeNtUserUnregisterHotKey(hwnd, kHotKeyId).value_or(1), 0);
     }
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserShellRegisterHotKey(nullptr, 0, 0U, 0U, nullptr), "InvokeNtUserShellRegisterHotKey");
+    CbNt::Testing::ExpectBoolFalse(InvokeNtUserShellRegisterHotKey(nullptr, 0, 0U, 0U, nullptr), "InvokeNtUserShellRegisterHotKey");
 
     // 5. Window focus / active / capture / cursor / keyboard-state / redraw / WinEvent / hooks (non-destructive!)
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserAllowSetForegroundWindow(::GetCurrentProcessId()), "InvokeNtUserAllowSetForegroundWindow");
-    CbNt::Testing::ExpectValNe(InvokeNtUserSetActiveWindow(hwnd), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserSetActiveWindow");
-    CbNt::Testing::ExpectValNe(InvokeNtUserSetFocus(hwnd), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserSetFocus");
+    CbNt::Testing::ExpectBoolFalse(InvokeNtUserAllowSetForegroundWindow(0xFFFFFFFEU), "InvokeNtUserAllowSetForegroundWindow[bad_pid]");
+    { const auto aw = InvokeNtUserSetActiveWindow(hwnd); ASSERT_TRUE(aw.has_value()) << "InvokeNtUserSetActiveWindow"; EXPECT_TRUE(*aw == nullptr || ::IsWindow(*aw) != FALSE); }
+    { const auto fw = InvokeNtUserSetFocus(hwnd); ASSERT_TRUE(fw.has_value()) << "InvokeNtUserSetFocus"; EXPECT_TRUE(*fw == nullptr || ::IsWindow(*fw) != FALSE); }
     CbNt::Testing::ExpectBoolFlag(InvokeNtUserSetForegroundWindow(hwnd), "InvokeNtUserSetForegroundWindow");
     CbNt::Testing::ExpectBoolFlag(InvokeNtUserSetForegroundWindowForApplication(hwnd), "InvokeNtUserSetForegroundWindowForApplication");
-    CbNt::Testing::ExpectValNe(InvokeNtUserSetCapture(hwnd), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserSetCapture");
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserReleaseCapture(), "InvokeNtUserReleaseCapture");
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserDestroyCaret(), "InvokeNtUserDestroyCaret");
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserRedrawFrameAndHook(hwnd), "InvokeNtUserRedrawFrameAndHook");
+    { const auto cw = InvokeNtUserSetCapture(hwnd); ASSERT_TRUE(cw.has_value()) << "InvokeNtUserSetCapture"; EXPECT_TRUE(*cw == nullptr || ::IsWindow(*cw) != FALSE); }
+    CbNt::Testing::ExpectBoolTrue(InvokeNtUserReleaseCapture(), "InvokeNtUserReleaseCapture");
+    if (::CreateCaret(hwnd, nullptr, 1, 1) != 0) { CbNt::Testing::ExpectBoolTrue(InvokeNtUserDestroyCaret(), "InvokeNtUserDestroyCaret[live]"); }
+    CbNt::Testing::ExpectBoolFalse(InvokeNtUserDestroyCaret(), "InvokeNtUserDestroyCaret[none]");
+    CbNt::Testing::ExpectBoolFalse(InvokeNtUserRedrawFrameAndHook(nullptr), "InvokeNtUserRedrawFrameAndHook[null]");
     EXPECT_TRUE(InvokeNtUserNotifyWinEvent(EVENT_OBJECT_NAMECHANGE, hwnd, OBJID_WINDOW, CHILDID_SELF).has_value());
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserResetDblClk(), "InvokeNtUserResetDblClk");
+    CbNt::Testing::ExpectBoolTrue(InvokeNtUserResetDblClk(), "InvokeNtUserResetDblClk");
 
     // Preserve exact cursor pos, show count, swap button, and keyboard state!
     POINT curPt{ 0, 0 };
     if (::GetCursorPos(&curPt) != 0)
     {
-        CbNt::Testing::ExpectBoolFlag(InvokeNtUserSetCursorPos(curPt.x, curPt.y), "InvokeNtUserSetCursorPos");
+        CbNt::Testing::ExpectBoolTrue(InvokeNtUserSetCursorPos(curPt.x, curPt.y), "InvokeNtUserSetCursorPos");
     }
     else
     {
-        CbNt::Testing::ExpectBoolFlag(InvokeNtUserSetCursorPos(0, 0), "InvokeNtUserSetCursorPos");
+        CbNt::Testing::ExpectBoolFalse(InvokeNtUserSetCursorPos(0, 0), "InvokeNtUserSetCursorPos");
     }
     CbNt::Testing::ExpectValNe(InvokeNtUserShowCursor(1), 0x7FFFFFFFULL, "InvokeNtUserShowCursor");
     CbNt::Testing::ExpectValNe(InvokeNtUserShowCursor(0), 0x7FFFFFFFULL, "InvokeNtUserShowCursor");
-    CbNt::Testing::ExpectValNe(InvokeNtUserSetCursor(nullptr), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserSetCursor");
+    { const auto hc = InvokeNtUserSetCursor(nullptr); ASSERT_TRUE(hc.has_value()) << "InvokeNtUserSetCursor"; EXPECT_NE(std::bit_cast<std::uintptr_t>(*hc), static_cast<std::uintptr_t>(-1)); }
     const int curSwap = ::GetSystemMetrics(SM_SWAPBUTTON);
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserSwapMouseButton(curSwap), "InvokeNtUserSwapMouseButton");
+    if (curSwap == 0) { CbNt::Testing::ExpectBoolFalse(InvokeNtUserSwapMouseButton(0), "InvokeNtUserSwapMouseButton"); } else { CbNt::Testing::ExpectBoolTrue(InvokeNtUserSwapMouseButton(curSwap), "InvokeNtUserSwapMouseButton"); }
     std::array<std::uint8_t, 256> kbdState{};
     if (::GetKeyboardState(kbdState.data()) != 0)
     {
@@ -580,40 +598,40 @@ TEST(Func_Cap2_Wave4, Win32uGdiUserSyscallsDataAndTombstones)
     // Window / Class / DComp HwndTarget / LayoutSync / Input / Injection / Privileged DWM-CSRSS syscalls
     void* dcompTargetOut = nullptr;
     CbNt::Testing::ExpectBoolFlag(InvokeNtUserCreateDCompositionHwndTarget(hwnd, 0U, &dcompTargetOut), "InvokeNtUserCreateDCompositionHwndTarget");
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserDestroyDCompositionHwndTarget(hwnd, 0U), "InvokeNtUserDestroyDCompositionHwndTarget");
+    CbNt::Testing::ExpectBoolFalse(InvokeNtUserDestroyDCompositionHwndTarget(nullptr, 0U), "InvokeNtUserDestroyDCompositionHwndTarget");
     void* layoutSyncOut = nullptr;
     {
         const auto lsRes = InvokeNtUserCreateLayoutSyncForHwnd(hwnd, &layoutSyncOut);
         EXPECT_TRUE(lsRes.has_value() || lsRes.error().code == NativeErrorCode::ExportNotFound);
     }
-    EXPECT_EQ(InvokeNtUserCreateWindowEx(0U, nullptr, nullptr, nullptr, 0U, nullptr, 0, 0U, 0U, nullptr, nullptr, nullptr, nullptr, 0U, 0U, 0U, 0U).value_or(hwnd), nullptr);
+    EXPECT_EQ(InvokeNtUserCreateWindowEx(0U, nullptr, nullptr, nullptr, 0U, 0, 0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0U, nullptr, 0U, nullptr).value_or(hwnd), nullptr);
     EXPECT_EQ(InvokeNtUserRegisterClassExWOW(nullptr, nullptr, nullptr, nullptr, 0U, 0U, nullptr).value_or(1U), 0U);
     EXPECT_EQ(InvokeNtUserUnregisterClass(0U, nullptr, nullptr).value_or(1), 0);
     CbNt::Testing::ExpectValIn(InvokeNtUserAssociateInputContext(hwnd, nullptr, 0U), { 0ULL, 1ULL, 2ULL }, "InvokeNtUserAssociateInputContext");
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserDestroyActivationObject(nullptr), "InvokeNtUserDestroyActivationObject");
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserDestroyPalmRejectionDelayZone(0U), "InvokeNtUserDestroyPalmRejectionDelayZone");
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserFrostCrashedWindow(nullptr, nullptr), "InvokeNtUserFrostCrashedWindow");
+    CbNt::Testing::ExpectBoolFalse(InvokeNtUserDestroyActivationObject(nullptr), "InvokeNtUserDestroyActivationObject");
+    CbNt::Testing::ExpectBoolFalse(InvokeNtUserDestroyPalmRejectionDelayZone(0U), "InvokeNtUserDestroyPalmRejectionDelayZone");
+    CbNt::Testing::ExpectBoolFalse(InvokeNtUserFrostCrashedWindow(nullptr, nullptr), "InvokeNtUserFrostCrashedWindow");
     void* hwndBmpOut = nullptr;
-    CbNt::Testing::ExpectValNe(InvokeNtUserGetDCompositionHwndBitmap(nullptr, &hwndBmpOut), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserGetDCompositionHwndBitmap");
-    CbNt::Testing::ExpectValNe(InvokeNtUserGetSendMessageReceiver(0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserGetSendMessageReceiver");
+    { const auto hb = InvokeNtUserGetDCompositionHwndBitmap(nullptr, &hwndBmpOut); ASSERT_TRUE(hb.has_value()) << "InvokeNtUserGetDCompositionHwndBitmap"; EXPECT_TRUE(*hb == nullptr || CbNt::Testing::Detail::ToSigned32(*hb) < 0); }
+    { const auto sr = InvokeNtUserGetSendMessageReceiver(0U); ASSERT_TRUE(sr.has_value()) << "InvokeNtUserGetSendMessageReceiver"; EXPECT_EQ(*sr, 0ULL); }
     CbNt::Testing::ExpectBoolFlag(InvokeNtUserImpersonateDdeClientWindow(nullptr, nullptr), "InvokeNtUserImpersonateDdeClientWindow");
-    CbNt::Testing::ExpectValNe(InvokeNtUserLoadKeyboardLayoutEx(0U, 0U, 0U, nullptr, nullptr, nullptr, 0U, 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserLoadKeyboardLayoutEx");
+    { const auto kl = InvokeNtUserLoadKeyboardLayoutEx(0U, 0U, 0U, nullptr, nullptr, nullptr, 0U, 0U); ASSERT_TRUE(kl.has_value()) << "InvokeNtUserLoadKeyboardLayoutEx"; EXPECT_EQ(*kl, 0ULL); }
     CbNt::Testing::ExpectBoolFlag(InvokeNtUserRegisterErrorReportingDialog(nullptr, 0U), "InvokeNtUserRegisterErrorReportingDialog");
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserRegisterRawInputDevices(nullptr, 0U, 0U), "InvokeNtUserRegisterRawInputDevices");
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserRemoveInjectionDevice(nullptr), "InvokeNtUserRemoveInjectionDevice");
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserRemoveQueueCompletion(), "InvokeNtUserRemoveQueueCompletion");
+    CbNt::Testing::ExpectBoolFalse(InvokeNtUserRegisterRawInputDevices(nullptr, 0U, 0U), "InvokeNtUserRegisterRawInputDevices");
+    CbNt::Testing::ExpectBoolFalse(InvokeNtUserRemoveInjectionDevice(nullptr), "InvokeNtUserRemoveInjectionDevice");
+    CbNt::Testing::ExpectBoolFalse(InvokeNtUserRemoveQueueCompletion(), "InvokeNtUserRemoveQueueCompletion");
     EXPECT_EQ(InvokeNtUserSendInput(0U, nullptr, sizeof(INPUT)).value_or(1U), 0U);
     CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtUserSendInteractiveControlHapticsReport(0U, 0U, 0U), "InvokeNtUserSendInteractiveControlHapticsReport");
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserSetActiveProcessForMonitor(0U, nullptr), "InvokeNtUserSetActiveProcessForMonitor");
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserSetAdditionalPowerThrottlingProcess(nullptr, 0U, nullptr), "InvokeNtUserSetAdditionalPowerThrottlingProcess");
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserSetCursorIconData(nullptr, 0U, 0U, nullptr), "InvokeNtUserSetCursorIconData");
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserSetCursorIconDataEx(nullptr, 0U, 0U, nullptr, 0U), "InvokeNtUserSetCursorIconDataEx");
+    CbNt::Testing::ExpectBoolFalse(InvokeNtUserSetActiveProcessForMonitor(0U, nullptr), "InvokeNtUserSetActiveProcessForMonitor");
+    CbNt::Testing::ExpectBoolFalse(InvokeNtUserSetAdditionalPowerThrottlingProcess(nullptr, 0U, nullptr), "InvokeNtUserSetAdditionalPowerThrottlingProcess");
+    CbNt::Testing::ExpectBoolFalse(InvokeNtUserSetCursorIconData(nullptr, 0U, 0U, nullptr), "InvokeNtUserSetCursorIconData");
+    CbNt::Testing::ExpectBoolFalse(InvokeNtUserSetCursorIconDataEx(nullptr, 0U, 0U, nullptr, 0U), "InvokeNtUserSetCursorIconDataEx");
     CbNt::Testing::ExpectBoolFlag(InvokeNtUserSetImeHotKey(0U, 0U, 0U, nullptr, 0U), "InvokeNtUserSetImeHotKey");
     CbNt::Testing::ExpectBoolFlag(InvokeNtUserSetImeInfoEx(nullptr), "InvokeNtUserSetImeInfoEx");
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserSetManipulationInputTarget(0U, nullptr, 0U, nullptr, nullptr, 0), "InvokeNtUserSetManipulationInputTarget");
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserSetSystemTimer(nullptr, 0U, 0U), "InvokeNtUserSetSystemTimer");
+    CbNt::Testing::ExpectBoolFalse(InvokeNtUserSetManipulationInputTarget(0U, nullptr, 0U, nullptr, nullptr, 0), "InvokeNtUserSetManipulationInputTarget");
+    CbNt::Testing::ExpectBoolFalse(InvokeNtUserSetSystemTimer(nullptr, 0U, 0U), "InvokeNtUserSetSystemTimer");
     EXPECT_EQ(InvokeNtUserTrackPopupMenuEx(nullptr, 0U, 0, 0, nullptr, nullptr).value_or(1), 0);
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserUpdateWindowInputSinkHints(nullptr, nullptr), "InvokeNtUserUpdateWindowInputSinkHints");
+    CbNt::Testing::ExpectBoolFalse(InvokeNtUserUpdateWindowInputSinkHints(nullptr, nullptr), "InvokeNtUserUpdateWindowInputSinkHints");
     CbNt::Testing::ExpectBoolFlag(InvokeNtUserUserHandleGrantAccess(nullptr, nullptr, 0), "InvokeNtUserUserHandleGrantAccess");
 
     // Injection & CSRSS/DWM-only privileged syscalls (run under restricted token!)
@@ -621,8 +639,8 @@ TEST(Func_Cap2_Wave4, Win32uGdiUserSyscallsDataAndTombstones)
         Fix::ScopedRestrictedThreadToken restricted;
         std::uint64_t injOut = 0ULL;
         void* hidOut = nullptr;
-        CbNt::Testing::ExpectBoolFlag(InvokeNtUserCreateSystemThreads(), "InvokeNtUserCreateSystemThreads");
-        CbNt::Testing::ExpectValNe(InvokeNtUserDwmGetRemoteSessionOcclusionEvent(), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserDwmGetRemoteSessionOcclusionEvent");
+        CbNt::Testing::ExpectBoolTrue(InvokeNtUserCreateSystemThreads(), "InvokeNtUserCreateSystemThreads");
+        { const auto ev = InvokeNtUserDwmGetRemoteSessionOcclusionEvent(); ASSERT_TRUE(ev.has_value()) << "InvokeNtUserDwmGetRemoteSessionOcclusionEvent"; EXPECT_EQ(*ev & 3ULL, 0ULL); }
         const auto rDwmTid = InvokeNtUserDwmGetThreadDesktopID(0U);
         if (rDwmTid.has_value())
         {
@@ -633,27 +651,27 @@ TEST(Func_Cap2_Wave4, Win32uGdiUserSyscallsDataAndTombstones)
         {
             EXPECT_EQ(rDwmTid.error().code, NativeErrorCode::ExportNotFound);
         }
-        CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtUserDwmKernelShutdown(), "InvokeNtUserDwmKernelShutdown");
-        CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtUserDwmKernelStartup(), "InvokeNtUserDwmKernelStartup");
-        CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtUserDwmLockScreenUpdates(0U), "InvokeNtUserDwmLockScreenUpdates");
+        CbNt::Testing::ExpectBoolFalse(InvokeNtUserDwmKernelShutdown(), "InvokeNtUserDwmKernelShutdown");
+        CbNt::Testing::ExpectBoolFalse(InvokeNtUserDwmKernelStartup(), "InvokeNtUserDwmKernelStartup");
+        CbNt::Testing::ExpectBoolFalse(InvokeNtUserDwmLockScreenUpdates(0U), "InvokeNtUserDwmLockScreenUpdates");
         CbNt::Testing::ExpectNtErr(InvokeNtUserHardErrorControl(0U, 0U, nullptr), "InvokeNtUserHardErrorControl");
-        CbNt::Testing::ExpectBoolFlag(InvokeNtUserInitializeGenericHidInjection(0U, &hidOut), "InvokeNtUserInitializeGenericHidInjection");
-        CbNt::Testing::ExpectBoolFlag(InvokeNtUserInitializeInputDeviceInjection(0U, 0U, nullptr, 0U, 0U, 0U, &injOut), "InvokeNtUserInitializeInputDeviceInjection");
-        CbNt::Testing::ExpectBoolFlag(InvokeNtUserInjectDeviceInput(nullptr, nullptr, 0U), "InvokeNtUserInjectDeviceInput");
-        CbNt::Testing::ExpectBoolFlag(InvokeNtUserInjectGenericHidInput(nullptr, nullptr, 0U), "InvokeNtUserInjectGenericHidInput");
-        CbNt::Testing::ExpectBoolFlag(InvokeNtUserInjectGesture(nullptr, 0U, 0U, nullptr, nullptr), "InvokeNtUserInjectGesture");
-        CbNt::Testing::ExpectBoolFlag(InvokeNtUserInjectKeyboardInput(nullptr, 0U), "InvokeNtUserInjectKeyboardInput");
-        CbNt::Testing::ExpectBoolFlag(InvokeNtUserInjectMouseInput(nullptr, 0U), "InvokeNtUserInjectMouseInput");
-        CbNt::Testing::ExpectBoolFlag(InvokeNtUserInjectPointerInput(nullptr, nullptr, 0U), "InvokeNtUserInjectPointerInput");
-        CbNt::Testing::ExpectBoolFlag(InvokeNtUserInjectTouchInput(0U, nullptr), "InvokeNtUserInjectTouchInput");
-        CbNt::Testing::ExpectBoolFlag(InvokeNtUserInjectTouchpadAction(nullptr, 0U), "InvokeNtUserInjectTouchpadAction");
-        CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtUserNotifyProcessCreate(0U, 0U, 0U, 0U), "InvokeNtUserNotifyProcessCreate");
+        CbNt::Testing::ExpectBoolFalse(InvokeNtUserInitializeGenericHidInjection(0U, &hidOut), "InvokeNtUserInitializeGenericHidInjection");
+        CbNt::Testing::ExpectBoolFalse(InvokeNtUserInitializeInputDeviceInjection(0U, 0U, nullptr, 0U, 0U, 0U, &injOut), "InvokeNtUserInitializeInputDeviceInjection");
+        CbNt::Testing::ExpectBoolFalse(InvokeNtUserInjectDeviceInput(nullptr, nullptr, 0U), "InvokeNtUserInjectDeviceInput");
+        CbNt::Testing::ExpectBoolFalse(InvokeNtUserInjectGenericHidInput(nullptr, nullptr, 0U), "InvokeNtUserInjectGenericHidInput");
+        CbNt::Testing::ExpectBoolFalse(InvokeNtUserInjectGesture(nullptr, 0U, 0U, nullptr, nullptr), "InvokeNtUserInjectGesture");
+        CbNt::Testing::ExpectBoolFalse(InvokeNtUserInjectKeyboardInput(nullptr, 0U), "InvokeNtUserInjectKeyboardInput");
+        CbNt::Testing::ExpectBoolFalse(InvokeNtUserInjectMouseInput(nullptr, 0U), "InvokeNtUserInjectMouseInput");
+        CbNt::Testing::ExpectBoolFalse(InvokeNtUserInjectPointerInput(nullptr, nullptr, 0U), "InvokeNtUserInjectPointerInput");
+        CbNt::Testing::ExpectBoolFalse(InvokeNtUserInjectTouchInput(0U, nullptr), "InvokeNtUserInjectTouchInput");
+        CbNt::Testing::ExpectBoolFalse(InvokeNtUserInjectTouchpadAction(nullptr, 0U), "InvokeNtUserInjectTouchpadAction");
+        CbNt::Testing::ExpectNtErr(InvokeNtUserNotifyProcessCreate(0U, 0U, 0U, 1U), "InvokeNtUserNotifyProcessCreate");
         CbNt::Testing::ExpectBoolFlag(InvokeNtUserRegisterLogonProcess(0U, nullptr), "InvokeNtUserRegisterLogonProcess");
         CbNt::Testing::ExpectBoolFlag(InvokeNtUserRegisterServicesProcess(0U), "InvokeNtUserRegisterServicesProcess");
-        CbNt::Testing::ExpectBoolFlag(InvokeNtUserReleaseDwmHitTestWaiters(), "InvokeNtUserReleaseDwmHitTestWaiters");
+        CbNt::Testing::ExpectBoolTrue(InvokeNtUserReleaseDwmHitTestWaiters(), "InvokeNtUserReleaseDwmHitTestWaiters");
         CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtUserSignalRedirectionStartComplete(), "InvokeNtUserSignalRedirectionStartComplete");
         CbNt::Testing::ExpectBoolFlag(InvokeNtUserUnregisterSessionPort(), "InvokeNtUserUnregisterSessionPort");
-        CbNt::Testing::ExpectBoolFlag(InvokeNtUserUserPowerCalloutWorker(), "InvokeNtUserUserPowerCalloutWorker");
+        CbNt::Testing::ExpectBoolTrue(InvokeNtUserUserPowerCalloutWorker(), "InvokeNtUserUserPowerCalloutWorker");
     }
 
     // Explicit allowlist (3 session-halting NtUser* syscalls: lock/logoff/shutdown)

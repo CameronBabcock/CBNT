@@ -41,7 +41,7 @@ inline constexpr std::size_t kTotalDataExports = 17U;
 inline constexpr std::size_t kTotalRetiredForwarders = 264U;
 inline constexpr std::size_t kTotalUntypedExports = 0U;
 inline constexpr std::size_t kTotalForwardedExports = 791U;
-inline constexpr std::size_t kTotalUndocumentedExports = 13360U;
+inline constexpr std::size_t kTotalUndocumentedExports = 7296U;
 inline constexpr std::size_t kTotalAddedIn26340 = 44U;
 
 inline constexpr std::array<LayerModuleDescriptor, 20U> kAllLayerModules{{

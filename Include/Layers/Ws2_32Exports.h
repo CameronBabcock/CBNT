@@ -4,7 +4,7 @@
 /// @file Ws2_32Exports.h
 /// @brief Complete Build 10.0.26340.10032 C++23 export catalog & oracle-verified dynamic resolvers for ws2_32.dll.
 /// @note Winsock 2 networking API (above mswsock.dll + ntdll.dll).
-///       Total exports: 196 | Typed wrappers: 196/196 (100.0%: 196 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 184 | Data: 0 | Untyped: 0 | Forwarded: 1 | Undocumented: 172 | Added in 26340: 0.
+///       Total exports: 196 | Typed wrappers: 196/196 (100.0%: 196 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 184 | Data: 0 | Untyped: 0 | Forwarded: 1 | Undocumented: 103 | Added in 26340: 0.
 
 #include "LayerCommon.h"
 
@@ -27,113 +27,113 @@ inline constexpr std::size_t kDataExportCount = 0U;
 inline constexpr std::size_t kRetiredForwarderCount = 0U;
 inline constexpr std::size_t kUntypedExportCount = 0U;
 inline constexpr std::size_t kForwardedCount = 1U;
-inline constexpr std::size_t kUndocumentedCount = 172U;
+inline constexpr std::size_t kUndocumentedCount = 103U;
 inline constexpr std::size_t kAddedIn26340Count = 0U;
 
 inline constexpr std::array<ExportDescriptor, 196U> kExports{{
     ExportDescriptor{ "FreeAddrInfoEx", 24U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "NameResolution", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "FreeAddrInfoExW", 25U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "NameResolution", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "FreeAddrInfoW", 26U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "NameResolution", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "FreeAddrInfoExW", 25U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "NameResolution", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "FreeAddrInfoW", 26U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "NameResolution", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "GetAddrInfoExA", 27U, ExportKind::Function, DocStatus::Undocumented, 26100U, 10, true, "", "NameResolution", AbiSource::SdkOracleVerified, 40, false },
-    ExportDescriptor{ "GetAddrInfoExCancel", 28U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "NameResolution", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GetAddrInfoExOverlappedResult", 29U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "NameResolution", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "GetAddrInfoExW", 30U, ExportKind::Function, DocStatus::Undocumented, 26100U, 10, true, "", "NameResolution", AbiSource::SdkOracleVerified, 40, false },
-    ExportDescriptor{ "GetAddrInfoW", 31U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "NameResolution", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "GetHostNameW", 32U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "GetNameInfoW", 33U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "NameResolution", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "InetNtopW", 34U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "NameResolution", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "InetPtonW", 35U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "NameResolution", AbiSource::CrossDllOracleVerified, 12, false },
+    ExportDescriptor{ "GetAddrInfoExCancel", 28U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "NameResolution", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetAddrInfoExOverlappedResult", 29U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "NameResolution", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "GetAddrInfoExW", 30U, ExportKind::Function, DocStatus::Documented, 26100U, 10, true, "", "NameResolution", AbiSource::SdkOracleVerified, 40, false },
+    ExportDescriptor{ "GetAddrInfoW", 31U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "NameResolution", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "GetHostNameW", 32U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "GetNameInfoW", 33U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "NameResolution", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "InetNtopW", 34U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "NameResolution", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "InetPtonW", 35U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "NameResolution", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "ProcessSocketNotifications", 36U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 7, true, "mswsock.ProcessSocketNotifications", "GeneralExports", AbiSource::SdkHeaderNoWow, -1, false },
     ExportDescriptor{ "SetAddrInfoExA", 37U, ExportKind::Function, DocStatus::Undocumented, 26100U, 12, true, "", "NameResolution", AbiSource::SdkOracleVerified, 48, false },
-    ExportDescriptor{ "SetAddrInfoExW", 38U, ExportKind::Function, DocStatus::Undocumented, 26100U, 12, true, "", "NameResolution", AbiSource::SdkOracleVerified, 48, false },
+    ExportDescriptor{ "SetAddrInfoExW", 38U, ExportKind::Function, DocStatus::Documented, 26100U, 12, true, "", "NameResolution", AbiSource::SdkOracleVerified, 48, false },
     ExportDescriptor{ "WEP", 500U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::DecompOracleVerified, 0, false },
     ExportDescriptor{ "WPUCompleteOverlappedRequest", 39U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "WPUGetProviderPathEx", 40U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "WSAAccept", 41U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "WSAAccept", 41U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 20, false },
     ExportDescriptor{ "WSAAddressToStringA", 42U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "WSAAddressToStringW", 43U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "WSAAdvertiseProvider", 44U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Winsock", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "WSAAsyncGetHostByAddr", 102U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "Winsock", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "WSAAsyncGetHostByName", 103U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Winsock", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "WSAAsyncGetProtoByName", 105U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Winsock", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "WSAAsyncGetProtoByNumber", 104U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Winsock", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "WSAAsyncGetServByName", 107U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "Winsock", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "WSAAsyncGetServByPort", 106U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "Winsock", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "WSAAsyncSelect", 101U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Winsock", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "WSACancelAsyncRequest", 108U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Winsock", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "WSACancelBlockingCall", 113U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "Winsock", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "WSAAddressToStringW", 43U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "WSAAdvertiseProvider", 44U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Winsock", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "WSAAsyncGetHostByAddr", 102U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "Winsock", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "WSAAsyncGetHostByName", 103U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Winsock", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "WSAAsyncGetProtoByName", 105U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Winsock", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "WSAAsyncGetProtoByNumber", 104U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Winsock", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "WSAAsyncGetServByName", 107U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "Winsock", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "WSAAsyncGetServByPort", 106U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "Winsock", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "WSAAsyncSelect", 101U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Winsock", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "WSACancelAsyncRequest", 108U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Winsock", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "WSACancelBlockingCall", 113U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "Winsock", AbiSource::SdkOracleVerified, 0, false },
     ExportDescriptor{ "WSACleanup", 116U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "LifecycleAndAddress", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "WSACloseEvent", 45U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Winsock", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "WSAConnect", 46U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "Winsock", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "WSAConnectByList", 47U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 32, false },
+    ExportDescriptor{ "WSACloseEvent", 45U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Winsock", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "WSAConnect", 46U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "Winsock", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "WSAConnectByList", 47U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 32, false },
     ExportDescriptor{ "WSAConnectByNameA", 48U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 36, false },
-    ExportDescriptor{ "WSAConnectByNameW", 49U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 36, false },
-    ExportDescriptor{ "WSACreateEvent", 50U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "Winsock", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "WSAConnectByNameW", 49U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 36, false },
+    ExportDescriptor{ "WSACreateEvent", 50U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "Winsock", AbiSource::SdkOracleVerified, 0, false },
     ExportDescriptor{ "WSADuplicateSocketA", 58U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "WSADuplicateSocketW", 59U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "WSADuplicateSocketW", 59U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "WSAEnumNameSpaceProvidersA", 60U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "WSAEnumNameSpaceProvidersExA", 61U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "WSAEnumNameSpaceProvidersExW", 62U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "WSAEnumNameSpaceProvidersW", 63U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "WSAEnumNetworkEvents", 64U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "WSAEnumNameSpaceProvidersExW", 62U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 8, false },
+    ExportDescriptor{ "WSAEnumNameSpaceProvidersW", 63U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 8, false },
+    ExportDescriptor{ "WSAEnumNetworkEvents", 64U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "WSAEnumProtocolsA", 65U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "WSAEnumProtocolsW", 66U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "WSAEventSelect", 67U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "WSAEnumProtocolsW", 66U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 12, false },
+    ExportDescriptor{ "WSAEventSelect", 67U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "WSAGetLastError", 111U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "Winsock", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "WSAGetOverlappedResult", 68U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Winsock", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "WSAGetOverlappedResult", 68U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Winsock", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "WSAGetQOSByName", 69U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "WSAGetServiceClassInfoA", 70U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "WSAGetServiceClassInfoW", 71U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "WSAGetServiceClassInfoW", 71U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "WSAGetServiceClassNameByClassIdA", 72U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "WSAGetServiceClassNameByClassIdW", 73U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "WSAHtonl", 74U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "WSAHtons", 75U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "WSAGetServiceClassNameByClassIdW", 73U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 12, false },
+    ExportDescriptor{ "WSAHtonl", 74U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "WSAHtons", 75U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "WSAInstallServiceClassA", 76U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Winsock", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "WSAInstallServiceClassW", 77U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Winsock", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "WSAIoctl", 78U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "Winsock", AbiSource::SdkOracleVerified, 36, false },
-    ExportDescriptor{ "WSAIsBlocking", 114U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "Winsock", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "WSAJoinLeaf", 79U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "Winsock", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "WSAInstallServiceClassW", 77U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Winsock", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "WSAIoctl", 78U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "Winsock", AbiSource::SdkOracleVerified, 36, false },
+    ExportDescriptor{ "WSAIsBlocking", 114U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "Winsock", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "WSAJoinLeaf", 79U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "Winsock", AbiSource::SdkOracleVerified, 32, false },
     ExportDescriptor{ "WSALookupServiceBeginA", 80U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "NameResolution", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "WSALookupServiceBeginW", 81U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "NameResolution", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "WSALookupServiceEnd", 82U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "NameResolution", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "WSALookupServiceBeginW", 81U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "NameResolution", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "WSALookupServiceEnd", 82U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "NameResolution", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "WSALookupServiceNextA", 83U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "NameResolution", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "WSALookupServiceNextW", 84U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "NameResolution", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "WSANSPIoctl", 85U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "Winsock", AbiSource::SdkOracleVerified, 32, false },
-    ExportDescriptor{ "WSANtohl", 86U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "WSANtohs", 87U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "WSAPoll", 88U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "WSAProviderCompleteAsyncCall", 89U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Winsock", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "WSAProviderConfigChange", 90U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "WSALookupServiceNextW", 84U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "NameResolution", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "WSANSPIoctl", 85U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "Winsock", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "WSANtohl", 86U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "WSANtohs", 87U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "WSAPoll", 88U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "WSAProviderCompleteAsyncCall", 89U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Winsock", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "WSAProviderConfigChange", 90U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "WSARecv", 91U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "Winsock", AbiSource::SdkOracleVerified, 28, false },
     ExportDescriptor{ "WSARecvDisconnect", 92U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Winsock", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "WSARecvFrom", 93U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 36, false },
-    ExportDescriptor{ "WSARemoveServiceClass", 94U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Winsock", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "WSAResetEvent", 95U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Winsock", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "WSARemoveServiceClass", 94U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Winsock", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "WSAResetEvent", 95U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Winsock", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "WSASend", 96U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "Winsock", AbiSource::SdkOracleVerified, 28, false },
     ExportDescriptor{ "WSASendDisconnect", 97U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Winsock", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "WSASendMsg", 98U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "Winsock", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "WSASendTo", 99U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "Winsock", AbiSource::SdkOracleVerified, 36, false },
-    ExportDescriptor{ "WSASetBlockingHook", 109U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Winsock", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "WSASetEvent", 100U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Winsock", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "WSASetBlockingHook", 109U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Winsock", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "WSASetEvent", 100U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Winsock", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "WSASetLastError", 112U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Winsock", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "WSASetServiceA", 117U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "WSASetServiceW", 118U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "WSASetServiceW", 118U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "WSASocketA", 119U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "Winsock", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "WSASocketW", 120U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "Winsock", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "WSASocketW", 120U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "Winsock", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "WSAStartup", 115U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "LifecycleAndAddress", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "WSAStringToAddressA", 121U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "WSAStringToAddressW", 122U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "WSAUnadvertiseProvider", 123U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Winsock", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "WSAUnhookBlockingHook", 110U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "Winsock", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "WSAWaitForMultipleEvents", 124U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Winsock", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "WSAStringToAddressW", 122U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "WSAUnadvertiseProvider", 123U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Winsock", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "WSAUnhookBlockingHook", 110U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "Winsock", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "WSAWaitForMultipleEvents", 124U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Winsock", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "WSApSetPostRoutine", 125U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "WSCDeinstallProvider", 126U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "WSCDeinstallProvider32", 127U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkHeaderNoWow, -1, false },
     ExportDescriptor{ "WSCDeinstallProviderEx", 128U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "WSCEnableNSProvider", 129U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "WSCEnableNSProvider32", 130U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkHeaderNoWow, -1, false },
-    ExportDescriptor{ "WSCEnumNameSpaceProviders32", 131U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::ManualOracleVerified, -1, false },
-    ExportDescriptor{ "WSCEnumNameSpaceProvidersEx32", 132U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::ManualOracleVerified, -1, false },
+    ExportDescriptor{ "WSCEnumNameSpaceProviders32", 131U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::ManualOracleVerified, -1, false },
+    ExportDescriptor{ "WSCEnumNameSpaceProvidersEx32", 132U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::ManualOracleVerified, -1, false },
     ExportDescriptor{ "WSCEnumProtocols", 133U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "WSCEnumProtocols32", 134U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::ManualOracleVerified, -1, false },
     ExportDescriptor{ "WSCEnumProtocolsEx", 135U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 20, false },
@@ -198,10 +198,10 @@ inline constexpr std::array<ExportDescriptor, 196U> kExports{{
     ExportDescriptor{ "connect", 4U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "freeaddrinfo", 191U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "LifecycleAndAddress", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "getaddrinfo", 192U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "LifecycleAndAddress", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "gethostbyaddr", 51U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "NameResolution", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "gethostbyname", 52U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "NameResolution", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "gethostbyaddr", 51U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "NameResolution", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "gethostbyname", 52U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "NameResolution", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "gethostname", 57U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "LifecycleAndAddress", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "getnameinfo", 193U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "NameResolution", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "getnameinfo", 193U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "NameResolution", AbiSource::SdkOracleVerified, 28, false },
     ExportDescriptor{ "getpeername", 5U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "getprotobyname", 53U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "NameResolution", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "getprotobynumber", 54U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "NameResolution", AbiSource::SdkOracleVerified, 4, false },
@@ -211,8 +211,8 @@ inline constexpr std::array<ExportDescriptor, 196U> kExports{{
     ExportDescriptor{ "getsockopt", 7U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Winsock", AbiSource::CrossDllOracleVerified, 20, false },
     ExportDescriptor{ "htonl", 8U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "LifecycleAndAddress", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "htons", 9U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "LifecycleAndAddress", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "inet_addr", 11U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "NameResolution", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "inet_ntoa", 12U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "NameResolution", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "inet_addr", 11U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "NameResolution", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "inet_ntoa", 12U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "NameResolution", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "inet_ntop", 194U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "LifecycleAndAddress", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "inet_pton", 195U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "LifecycleAndAddress", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "ioctlsocket", 10U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Winsock", AbiSource::SdkOracleVerified, 12, false },
@@ -281,13 +281,13 @@ using TFnFreeAddrInfoW = void(CBNT_WINAPI*)(void* pAddrInfo);
     return {};
 }
 /// @brief Dynamic wrapper for `GetAddrInfoExA` (ord=27 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=40B).
-using TFnGetAddrInfoExA = std::int32_t(CBNT_WINAPI*)(const char* pName, const char* pServiceName, std::uint32_t dwNameSpace, GUID* nspId, const void* hints, void* ppResult, void* timeout, OVERLAPPED* overlapped, void* completionRoutine, HANDLE* nameHandle);
+using TFnGetAddrInfoExA = std::int32_t(CBNT_WINAPI*)(const char* pName, const char* pServiceName, std::uint32_t dwNameSpace, GUID* nspId, const void* hints, void** ppResult, void* timeout, OVERLAPPED* overlapped, void* completionRoutine, HANDLE* nameHandle);
 [[nodiscard]] inline std::expected<TFnGetAddrInfoExA, LoadError> ResolveGetAddrInfoExA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetAddrInfoExA>(s_cache, ModuleName, "GetAddrInfoExA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetAddrInfoExA(const char* pName, const char* pServiceName, std::uint32_t dwNameSpace, GUID* nspId, const void* hints, void* ppResult, void* timeout, OVERLAPPED* overlapped, void* completionRoutine, HANDLE* nameHandle) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetAddrInfoExA(const char* pName, const char* pServiceName, std::uint32_t dwNameSpace, GUID* nspId, const void* hints, void** ppResult, void* timeout, OVERLAPPED* overlapped, void* completionRoutine, HANDLE* nameHandle) noexcept
 {
     const auto fn = ResolveGetAddrInfoExA();
     if (!fn)
@@ -329,13 +329,13 @@ using TFnGetAddrInfoExOverlappedResult = std::int32_t(CBNT_WINAPI*)(OVERLAPPED* 
     return (*fn)(overlapped);
 }
 /// @brief Dynamic wrapper for `GetAddrInfoExW` (ord=30 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=40B).
-using TFnGetAddrInfoExW = std::int32_t(CBNT_WINAPI*)(const wchar_t* pName, const wchar_t* pServiceName, std::uint32_t dwNameSpace, GUID* nspId, const void* hints, void* ppResult, void* timeout, OVERLAPPED* overlapped, void* completionRoutine, HANDLE* handle);
+using TFnGetAddrInfoExW = std::int32_t(CBNT_WINAPI*)(const wchar_t* pName, const wchar_t* pServiceName, std::uint32_t dwNameSpace, GUID* nspId, const void* hints, void** ppResult, void* timeout, OVERLAPPED* overlapped, void* completionRoutine, HANDLE* handle);
 [[nodiscard]] inline std::expected<TFnGetAddrInfoExW, LoadError> ResolveGetAddrInfoExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetAddrInfoExW>(s_cache, ModuleName, "GetAddrInfoExW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetAddrInfoExW(const wchar_t* pName, const wchar_t* pServiceName, std::uint32_t dwNameSpace, GUID* nspId, const void* hints, void* ppResult, void* timeout, OVERLAPPED* overlapped, void* completionRoutine, HANDLE* handle) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetAddrInfoExW(const wchar_t* pName, const wchar_t* pServiceName, std::uint32_t dwNameSpace, GUID* nspId, const void* hints, void** ppResult, void* timeout, OVERLAPPED* overlapped, void* completionRoutine, HANDLE* handle) noexcept
 {
     const auto fn = ResolveGetAddrInfoExW();
     if (!fn)
@@ -345,13 +345,13 @@ using TFnGetAddrInfoExW = std::int32_t(CBNT_WINAPI*)(const wchar_t* pName, const
     return (*fn)(pName, pServiceName, dwNameSpace, nspId, hints, ppResult, timeout, overlapped, completionRoutine, handle);
 }
 /// @brief Dynamic wrapper for `GetAddrInfoW` (ord=31 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetAddrInfoW = std::int32_t(CBNT_WINAPI*)(const wchar_t* pNodeName, const wchar_t* pServiceName, const void* pHints, void* ppResult);
+using TFnGetAddrInfoW = std::int32_t(CBNT_WINAPI*)(const wchar_t* pNodeName, const wchar_t* pServiceName, const void* pHints, void** ppResult);
 [[nodiscard]] inline std::expected<TFnGetAddrInfoW, LoadError> ResolveGetAddrInfoW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetAddrInfoW>(s_cache, ModuleName, "GetAddrInfoW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetAddrInfoW(const wchar_t* pNodeName, const wchar_t* pServiceName, const void* pHints, void* ppResult) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetAddrInfoW(const wchar_t* pNodeName, const wchar_t* pServiceName, const void* pHints, void** ppResult) noexcept
 {
     const auto fn = ResolveGetAddrInfoW();
     if (!fn)
@@ -1738,13 +1738,13 @@ using TFnWSAUnhookBlockingHook = std::int32_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `WSAWaitForMultipleEvents` (ord=124 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnWSAWaitForMultipleEvents = std::uint32_t(CBNT_WINAPI*)(std::uint32_t cEvents, const void* events, std::int32_t fWaitAll, std::uint32_t dwTimeout, std::int32_t fAlertable);
+using TFnWSAWaitForMultipleEvents = std::uint32_t(CBNT_WINAPI*)(std::uint32_t cEvents, const HANDLE* events, std::int32_t fWaitAll, std::uint32_t dwTimeout, std::int32_t fAlertable);
 [[nodiscard]] inline std::expected<TFnWSAWaitForMultipleEvents, LoadError> ResolveWSAWaitForMultipleEvents() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSAWaitForMultipleEvents>(s_cache, ModuleName, "WSAWaitForMultipleEvents");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeWSAWaitForMultipleEvents(std::uint32_t cEvents, const void* events, std::int32_t fWaitAll, std::uint32_t dwTimeout, std::int32_t fAlertable) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeWSAWaitForMultipleEvents(std::uint32_t cEvents, const HANDLE* events, std::int32_t fWaitAll, std::uint32_t dwTimeout, std::int32_t fAlertable) noexcept
 {
     const auto fn = ResolveWSAWaitForMultipleEvents();
     if (!fn)
@@ -2891,13 +2891,13 @@ using TFnfreeaddrinfo = void(CBNT_WINAPI*)(void* pAddrInfo);
     return {};
 }
 /// @brief Dynamic wrapper for `getaddrinfo` (ord=192 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFngetaddrinfo = std::int32_t(CBNT_WINAPI*)(const char* pNodeName, const char* pServiceName, const void* pHints, void* ppResult);
+using TFngetaddrinfo = std::int32_t(CBNT_WINAPI*)(const char* pNodeName, const char* pServiceName, const void* pHints, void** ppResult);
 [[nodiscard]] inline std::expected<TFngetaddrinfo, LoadError> Resolvegetaddrinfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFngetaddrinfo>(s_cache, ModuleName, "getaddrinfo");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokegetaddrinfo(const char* pNodeName, const char* pServiceName, const void* pHints, void* ppResult) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokegetaddrinfo(const char* pNodeName, const char* pServiceName, const void* pHints, void** ppResult) noexcept
 {
     const auto fn = Resolvegetaddrinfo();
     if (!fn)

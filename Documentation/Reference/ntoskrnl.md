@@ -1770,7 +1770,7 @@ The CmCallbackGetKeyObjectID routine retrieves the unique identifier and object 
 | 3 | `ObjectName` | `kernel_arg` | `out, opt` | `8/4B` | A pointer to a location that receives a pointer to a UNICODE_STRING structure. This structure contains the object name of the registry key object that *Object* specifies. |
 
 - **Returns:** CmCallbackGetKeyObjectID returns STATUS_SUCCESS if the operation succeeds. Possible error return values include the following status code. | Return code | Description | |---|---| | STATUS_INVALID_PARAMETER | The *Cookie* or *Object* parameter is invalid. |
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("CmCallbackGetKeyObjectID");
 ```
@@ -1793,7 +1793,7 @@ The CmCallbackGetKeyObjectIDEx routine retrieves the unique identifier and objec
 | 4 | `Flags` | `kernel_arg` | `in` | `8/4B` | Reserved. Set to zero. |
 
 - **Returns:** CmCallbackGetKeyObjectIDEx returns STATUS_SUCCESS if the operation succeeds. Possible error return values include the following status code: | Return code | Description | |---|---| | STATUS_INVALID_PARAMETER | The *Cookie*, *Object*, or *Flags* parameter is invalid. |
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("CmCallbackGetKeyObjectIDEx");
 ```
@@ -1886,7 +1886,7 @@ The CmRegisterCallback routine is obsolete for Windows Vista and later operating
 | 2 | `Cookie` | `kernel_arg` | `out` | `8/4B` | A pointer to a LARGE_INTEGER variable that receives the value that identifies the callback routine. When you unregister the callback routine, pass this value as the Cookie parameter to CmUnRegisterCallback . |
 
 - **Returns:** CmRegisterCallback returns STATUS_SUCCESS if the operation succeeds or the appropriate NTSTATUS error code if it fails.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("CmRegisterCallback");
 ```
@@ -1911,7 +1911,7 @@ The CmRegisterCallbackEx routine registers a RegistryCallback routine.
 | 5 | `Reserved` | `kernel_arg` | `in` | `8/4B` | This parameter is reserved for future use. |
 
 - **Returns:** CmRegisterCallbackEx returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following NTSTATUS values:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_PARAMETER_6`, `STATUS_SUCCESS`, `STATUS_FLT_INSTANCE_ALTITUDE_COLLISION`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_PARAMETER_6`, `STATUS_FLT_INSTANCE_ALTITUDE_COLLISION`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("CmRegisterCallbackEx");
 ```
@@ -1952,7 +1952,7 @@ The CmSetCallbackObjectContext routine associates new context information with a
 | 3 | `OldContext` | `kernel_arg` | `out, opt` | `8/4B` | A pointer to a location that receives a pointer to context information that the driver previously associated with the specified object and cookie. This parameter is optional and can be NULL. |
 
 - **Returns:** CmSetCallbackObjectContext returns STATUS_SUCCESS or another appropriate NTSTATUS-typed value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER_1`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER_1`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("CmSetCallbackObjectContext");
 ```
@@ -1973,7 +1973,7 @@ The CmUnRegisterCallback routine unregisters a RegistryCallback routine that a C
 | 0 | `Cookie` | `kernel_arg` | `in` | `8/4B` | A LARGE_INTEGER value that identifies the callback routine to unregister. CmRegisterCallback provided this value when you registered the callback routine. |
 
 - **Returns:** CmUnRegisterCallback returns STATUS_SUCCESS if it succeeds or the appropriate NTSTATUS error code if it fails. If the *Cookie* parameter does not match any registered callback routines, CmUnRegisterCallback returns STATUS_INVALID_PARAMETER.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("CmUnRegisterCallback");
 ```
@@ -2190,7 +2190,7 @@ The DbgPrint routine sends a message to the kernel debugger when the conditions 
 | 1 | `operationInfo` | `kernel_arg` | `in` | `8/4B` | Specifies arguments for the format string, as in printf. |
 
 - **Returns:** If successful, DbgPrint returns the NTSTATUS code STATUS_SUCCESS; otherwise it returns the appropriate error code.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("DbgPrint");
 ```
@@ -2213,7 +2213,7 @@ The DbgPrintEx routine sends a string to the kernel debugger if the conditions y
 | 3 | `optionFlags` | `kernel_arg` | `in` | `8/4B` | Specifies arguments for the format string, as in printf . |
 
 - **Returns:** If successful, DbgPrintEx returns the NTSTATUS code STATUS_SUCCESS; otherwise, it returns the appropriate error code.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("DbgPrintEx");
 ```
@@ -2722,7 +2722,7 @@ The EtwActivityIdControl function creates, queries, and sets the current activit
 | 1 | `ActivityId` | `kernel_arg` | `inout` | `8/4B` | The identifier that indicates the activity associated with the event. The *ActivityId* parameter provides a way to group related events and is used in end-to-end tracing. |
 
 - **Returns:** EtwActivityIdControl returns STATUS_SUCCESS or an appropriate NTSTATUS value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("EtwActivityIdControl");
 ```
@@ -2803,7 +2803,7 @@ The EtwRegister function registers the event provider and must be called before 
 | 3 | `RegHandle` | `kernel_arg` | `out` | `8/4B` | A pointer to a variable that receives the provider registration handle if the function call is successful. |
 
 - **Returns:** The EtwRegister function returns a status code from the following list:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("EtwRegister");
 ```
@@ -2857,8 +2857,8 @@ Configures an ETW event provider. In `ntoskrnl.exe`, it accepts 4 parameter(s) (
 | 2 | `EventInformation` | `kernel_arg` | `in` | `8/4B` | Pointer to a buffer that contains data to be used when configuring the event provider. The format of the data in this buffer depends on the value specified in the _InformationClass_ parameter. This value may be NULL if _InformationLength_ is zero. |
 | 3 | `InformationLength` | `kernel_arg` | `in` | `8/4B` | The size (in bytes) of the data in the _EventInformation_ buffer. |
 
-- **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the following error codes.
-- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_DEVICE_REQUEST`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_DEVICE_REQUEST`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("EtwSetInformation");
 ```
@@ -2896,7 +2896,7 @@ The EtwUnregister function unregisters the event provider and must be called bef
 | 0 | `RegHandle` | `kernel_arg` | `in` | `8/4B` | A pointer to the provider registration handle, which is returned by the EtwRegister function if the event provider registration is successful. |
 
 - **Returns:** The EtwUnregister function returns a status code of STATUS_SUCCESS if the event provider was successfully unregistered with ETW.
-- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("EtwUnregister");
 ```
@@ -2920,7 +2920,7 @@ The EtwWrite function is a tracing function for publishing events in your kernel
 | 4 | `UserData` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to the array of EVENT_DATA_DESCRIPTOR structures. |
 
 - **Returns:** If the event was successfully published, EtwWrite returns STATUS_SUCCESS. If the pointer to the event provider registration handle is invalid, EtwWrite returns STATUS_INVALID_HANDLE.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("EtwWrite");
 ```
@@ -2963,7 +2963,7 @@ The EtwWriteEx function is a tracing function for publishing events that support
 | 7 | `UserData` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to the array of EVENT_DATA_DESCRIPTOR structures. Set this parameter to NULL if UserDataCount is zero. The data must be in the order specified in the manifest. |
 
 - **Returns:** Returns ERROR_SUCCESS if successful or one of the following values on error.
-- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `ERROR_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("EtwWriteEx");
 ```
@@ -3002,7 +3002,7 @@ The EventWriteString function is a tracing function that you can use when no sop
 | 4 | `String` | `kernel_arg` | `in` | `8/4B` | A null-terminated string (WCHAR). |
 
 - **Returns:** The function returns STATUS_SUCCESS if the event is published successfully.
-- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("EtwWriteString");
 ```
@@ -3027,7 +3027,7 @@ The EtwWriteTransfer function marks an event that links two activities together;
 | 5 | `UserData` | `kernel_arg` | `in, opt` | `8/4B` | The pointer to the first element in an array of EVENT_DATA_DESCRIPTOR structures. |
 
 - **Returns:** EtwWriteTransfer returns STATUS_SUCCESS if the event was successfully published.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("EtwWriteTransfer");
 ```
@@ -3996,7 +3996,7 @@ The ExCreateCallback routine either creates a new callback object or opens an ex
 | 3 | `AllowMultipleCallbacks` | `kernel_arg` | `in` | `8/4B` | Whether a newly created callback object should allow multiple registered callback routines. Set to TRUE to allow multiple registered callback routines. Otherwise, set to FALSE . This parameter is ignored when Create is FALSE or when opening an existing object. |
 
 - **Returns:** ExCreateCallback returns STATUS_SUCCESS if a callback object was opened or created. Otherwise, it returns an NTSTATUS error code to indicate the nature of the failure.
-- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ExCreateCallback");
 ```
@@ -4137,7 +4137,7 @@ The ExDeleteResourceLite routine deletes a given resource from the system's reso
 | 0 | `Resource` | `kernel_arg` | `inout` | `8/4B` | A pointer to the caller-supplied storage for the initialized resource variable to be deleted. |
 
 - **Returns:** ExDeleteResourceLite returns STATUS_SUCCESS if the resource was deleted.
-- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ExDeleteResourceLite");
 ```
@@ -4693,7 +4693,7 @@ The ExGetFirmwareEnvironmentVariable routine gets the value of the specified sys
 | 4 | `Attributes` | `kernel_arg` | `out, opt` | `8/4B` | A pointer to a location to which the routine writes the attributes of the specified environment variable. This parameter is optional and can be set to NULL if the caller does not need the attributes. For more information, see Remarks. |
 
 - **Returns:** ExGetFirmwareEnvironmentVariable returns STATUS_SUCCESS if it is successful. Possible return values include the following error status codes.
-- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_VARIABLE_NOT_FOUND`, `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_VARIABLE_NOT_FOUND`, `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ExGetFirmwareEnvironmentVariable");
 ```
@@ -4911,7 +4911,7 @@ The ExInitializeLookasideListEx routine initializes a lookaside list.
 | 7 | `Depth` | `kernel_arg` | `in` | `8/4B` | Controls the maximum number of items the Lookaside may store. It is recommended that you pass 0 for this parameter, but it can validly take any value between EX_MAXIMUM_LOOKASIDE_DEPTH_BASE and EX_MAXIMUM_LOOKASIDE_DEPTH_LIMIT inclusive. |
 
 - **Returns:** ExInitializeLookasideListEx returns STATUS_SUCCESS if the call is successful. Possible return values include the following error code: | Return code | Description | |--|--| | STATUS_INVALID_PARAMETER_4 | The *PoolType* parameter value is not valid.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER_5`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER_5`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ExInitializeLookasideListEx");
 ```
@@ -5001,7 +5001,7 @@ The ExInitializeResourceLite routine initializes a resource variable.
 | 0 | `Resource` | `kernel_arg` | `out` | `8/4B` | A pointer to the caller-supplied storage, which must be at least , for the resource variable being initialized. The storage must be 4-byte aligned on 32-bit platforms, and 8-byte aligned on 64-bit platforms. |
 
 - **Returns:** ExInitializeResourceLite returns STATUS_SUCCESS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ExInitializeResourceLite");
 ```
@@ -5791,7 +5791,7 @@ The ExRegisterCallback routine registers a given callback routine with a given c
 | 2 | `CallbackContext` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a caller-defined structure of data items to be passed as the context parameter of the callback routine each time it is called. Typically the context is part of the caller's device object extension. |
 
 - **Returns:** ExRegisterCallback returns a pointer to a callback registration handle that should be treated as opaque and reserved for system use. This pointer is NULL if ExRegisterCallback completes with an error.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ExRegisterCallback");
 ```
@@ -5842,7 +5842,7 @@ The ExReinitializeResourceLite routine reinitializes an existing resource variab
 | 0 | `Resource` | `kernel_arg` | `inout` | `8/4B` | A pointer to the caller-supplied resource variable to be reinitialized. |
 
 - **Returns:** ExReinitializeResourceLite returns STATUS_SUCCESS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ExReinitializeResourceLite");
 ```
@@ -6447,7 +6447,7 @@ The ExSetFirmwareEnvironmentVariable routine sets the value of the specified sys
 | 4 | `Attributes` | `kernel_arg` | `in` | `8/4B` | The attributes to assign to the specified environment variable. The VARIABLE_ATTRIBUTE_NON_VOLATILE attribute bit must be set or this call will fail. |
 
 - **Returns:** ExSetFirmwareEnvironmentVariable returns STATUS_SUCCESS if it is successful. Possible return values include the following error status codes.
-- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ExSetFirmwareEnvironmentVariable");
 ```
@@ -7580,7 +7580,7 @@ The FsRtlAllocateExtraCreateParameter routine allocates memory for an extra crea
 | 5 | `EcpContext` | `kernel_arg` | `out` | `8/4B` | Receives a pointer to the allocated ECP context structure. If the routine failed to allocate sufficient pool, the value pointed to by *EcpContext* will be NULL and FsRtlAllocateExtraCreateParameter will return status code STATUS_INSUFFICIENT_RESOURCES. |
 
 - **Returns:** FltAllocateExtraCreateParameter returns a status code such as one of the following: |Return code|Description| |----|----| |STATUS_INSUFFICIENT_RESOURCES|FsRtlAllocateExtraCreateParameter was unable to allocate sufficient memory for an ECP structure.
-- **Possible Error / Status Codes:** `STATUS_INTEGER_OVERFLOW`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INTEGER_OVERFLOW`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlAllocateExtraCreateParameter");
 ```
@@ -7605,7 +7605,7 @@ The FsRtlAllocateExtraCreateParameterFromLookasideList routine allocates memory 
 | 5 | `EcpContext` | `kernel_arg` | `out` | `8/4B` | Pointer to a location that receives a pointer to the allocated ECP context structure. |
 
 - **Returns:** The FsRtlAllocateExtraCreateParameterFromLookasideList routine can return one of the following values: |Return code|Description| |---|---| |STATUS_INSUFFICIENT_RESOURCES|The FsRtlAllocateExtraCreateParameterFromLookasideList routine was unable to allocate sufficient memory for an ECP context...
-- **Possible Error / Status Codes:** `STATUS_INTEGER_OVERFLOW`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INTEGER_OVERFLOW`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlAllocateExtraCreateParameterFromLookasideList");
 ```
@@ -7626,7 +7626,7 @@ The FsRtlAllocateExtraCreateParameterList routine allocates paged pool memory fo
 | 1 | `EcpList` | `kernel_arg` | `out` | `8/4B` | Receives a pointer to an initialized ECP list structure. If FsRtlAllocateExtraCreateParameterList failed to allocate sufficient pool, *EcpList will be NULL and FsRtlAllocateExtraCreateParameterList will return status code STATUS_INSUFFICIENT_RESOURCES. |
 
 - **Returns:** FsRtlAllocateExtraCreateParameterList can return one of the following values: | Return code | Description | | ----------- | ----------- | | STATUS_INSUFFICIENT_RESOURCES | FsRtlAllocateExtraCreateParameterList was unable to allocate sufficient memory for an ECP list structure.
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlAllocateExtraCreateParameterList");
 ```
@@ -7825,7 +7825,7 @@ The FsRtlCancellableWaitForMultipleObjects routine executes a cancelable wait op
 | 5 | `Irp` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to the original IRP that corresponds to the I/O operation that was issued by the user and that can be canceled by the user. |
 
 - **Returns:** FsRtlCancellableWaitForMultipleObjects can return one of the following values: | Return code | Description | | ----------- | ----------- | | STATUS_SUCCESS | The caller specified WaitAll for the WaitType parameter and all dispatcher objects in the ObjectArray array have been set to the signaled...
-- **Possible Error / Status Codes:** `STATUS_ALERTED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_CANCELLED`, `STATUS_TIMEOUT`, `STATUS_SUCCESS`, `STATUS_WAIT_0`, `STATUS_WAIT_63`, `STATUS_ABANDONED_WAIT_0`, `STATUS_ABANDONED_WAIT_63`, `STATUS_MUTANT_LIMIT_EXCEEDED`
+- **Possible Error / Status Codes:** `STATUS_ALERTED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_CANCELLED`, `STATUS_TIMEOUT`, `STATUS_WAIT_0`, `STATUS_WAIT_63`, `STATUS_ABANDONED_WAIT_0`, `STATUS_ABANDONED_WAIT_63`, `STATUS_MUTANT_LIMIT_EXCEEDED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlCancellableWaitForMultipleObjects");
 ```
@@ -7848,7 +7848,7 @@ The FsRtlCancellableWaitForSingleObject routine executes a cancelable wait opera
 | 2 | `Irp` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to the original IRP that corresponds to the I/O operation that was issued by the user and that can be canceled by the user. |
 
 - **Returns:** FsRtlCancellableWaitForSingleObject can return one of the following values: | Return code | Description | | ----------- | ----------- | | STATUS_SUCCESS | The dispatcher object that is specified by the Object parameter satisfied the wait.
-- **Possible Error / Status Codes:** `STATUS_ALERTED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_CANCELLED`, `STATUS_TIMEOUT`, `STATUS_SUCCESS`, `STATUS_ABANDONED_WAIT_0`, `STATUS_MUTANT_LIMIT_EXCEEDED`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `STATUS_ALERTED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_CANCELLED`, `STATUS_TIMEOUT`, `STATUS_ABANDONED_WAIT_0`, `STATUS_MUTANT_LIMIT_EXCEEDED`, `STATUS_PENDING`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlCancellableWaitForSingleObject");
 ```
@@ -7870,7 +7870,7 @@ The FsRtlChangeBackingFileObject routine replaces the current file object with a
 | 3 | `Flags` | `kernel_arg` | `in` | `8/4B` | [in] Reserved for future use. |
 
 - **Returns:** The FsRtlChangeBackingFileObject routine returns STATUS_SUCCESS if the operation succeeds.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER_3`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlChangeBackingFileObject");
 ```
@@ -8074,7 +8074,7 @@ The FsRtlCreateSectionForDataScan routine creates a section object. Use this rou
 | 9 | `Flags` | `kernel_arg` | `in` | `8/4B` | This parameter is reserved for future use. |
 
 - **Returns:** FsRtlCreateSectionForDataScan returns STATUS_SUCCESS or an appropriate NTSTATUS value, such as one of the following:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_8`, `STATUS_INVALID_PARAMETER_9`, `STATUS_INVALID_FILE_FOR_SECTION`, `STATUS_FILE_LOCK_CONFLICT`, `STATUS_END_OF_FILE`, `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_8`, `STATUS_INVALID_PARAMETER_9`, `STATUS_INVALID_FILE_FOR_SECTION`, `STATUS_FILE_LOCK_CONFLICT`, `STATUS_END_OF_FILE`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlCreateSectionForDataScan");
 ```
@@ -8437,7 +8437,7 @@ The FsRtlFindExtraCreateParameter routine searches a given ECP list for an ECP c
 | 3 | `EcpContextSize` | `kernel_arg` | `out, opt` | `8/4B` | Optional parameter that receives the size, in bytes, of the found ECP context structure. If the ECP context structure is not found, EcpContextSize is set to zero. |
 
 - **Returns:** FsRtlFindExtraCreateParameter returns one of the following NTSTATUS values:
-- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlFindExtraCreateParameter");
 ```
@@ -8590,7 +8590,7 @@ The FsRtlGetEcpListFromIrp routine returns a pointer to an extra create paramete
 | 1 | `EcpList` | `kernel_arg` | `out` | `8/4B` | Receives a pointer to the ECP context structure list that is associated with the IRP. |
 
 - **Returns:** FsRtlGetEcpListFromIrp returns STATUS_SUCCESS or an appropriate error status representing the final completion status of the operation. Possible error status codes include the following:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlGetEcpListFromIrp");
 ```
@@ -8691,7 +8691,7 @@ The FsRtlGetNextExtraCreateParameter routine returns a pointer to the next (or f
 | 4 | `NextEcpContextSize` | `kernel_arg` | `out, opt` | `8/4B` | Optional parameter that receives the size, in bytes, of the returned ECP context structure. |
 
 - **Returns:** FsRtlGetNextExtraCreateParameter returns one of the following NTSTATUS values:
-- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlGetNextExtraCreateParameter");
 ```
@@ -8760,7 +8760,7 @@ The FsRtlGetSectorSizeInformation routine retrieves the physical and logical sec
 | 1 | `SectorSizeInfo` | `kernel_arg` | `out` | `8/4B` | A pointer to a caller supplied FILE_FS_SECTOR_SIZE_INFORMATION structure. |
 
 - **Returns:** FsRtlGetSectorSizeInformation returns STATUS_SUCCESS if the sector size information is returned in SectorSizeInfo . Otherwise, another appropriate NTSTATUS value is returned such as the following.
-- **Possible Error / Status Codes:** `STATUS_BAD_DEVICE_TYPE`, `STATUS_PENDING`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_BAD_DEVICE_TYPE`, `STATUS_PENDING`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlGetSectorSizeInformation");
 ```
@@ -8781,7 +8781,7 @@ The FsRtlGetSupportedFeatures routine returns the supported features of a volume
 | 1 | `SupportedFeatures` | `kernel_arg` | `out` | `8/4B` | A pointer to a caller-supplied ULONG value. On return, this value contains the supported feature flags for the attached volume. |
 
 - **Returns:** FsRtlGetSupportedFeatures returns STATUS_SUCCESS if the supported features for the volume attached to *DeviceObject* are returned successfully.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_FLT_VOLUME_NOT_FOUND`, `STATUS_FLT_INTERNAL_ERROR`
+- **Possible Error / Status Codes:** `STATUS_FLT_VOLUME_NOT_FOUND`, `STATUS_FLT_INTERNAL_ERROR`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlGetSupportedFeatures");
 ```
@@ -9036,7 +9036,7 @@ The FsRtlInitializeExtraCreateParameterList routine initializes an extra create 
 | 0 | `EcpList` | `kernel_arg` | `inout` | `8/4B` | Pointer to the ECP_LIST structure to initialize. |
 
 - **Returns:** FsRtlInitializeExtraCreateParameterList returns STATUS_SUCCESS if it successfully initialized the given ECP_LIST structure, and returns an error if it did not.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlInitializeExtraCreateParameterList");
 ```
@@ -9130,7 +9130,7 @@ The FsRtlInsertExtraCreateParameter routine inserts an extra create parameter (E
 | 1 | `EcpContext` | `kernel_arg` | `inout` | `8/4B` | Pointer to the ECP context structure to be added to the ECP list, pointed to by the EcpList parameter. |
 
 - **Returns:** FsRtlInsertExtraCreateParameter returns one of the following NTSTATUS values:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlInsertExtraCreateParameter");
 ```
@@ -9150,7 +9150,7 @@ The FsRtlInsertPerFileContext routine associates a FSRTL_PER_FILE_CONTEXT object
 | 1 | `Ptr` | `kernel_arg` | `in` | `8/4B` | A pointer to the driver-specific context structure. |
 
 - **Returns:** The FsRtlInsertPerFileContext routine returns STATUS_SUCCESS, or an appropriate error code, such as:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlInsertPerFileContext");
 ```
@@ -9188,7 +9188,7 @@ For a "legacy" file system filter driver, the FsRtlInsertPerFileObjectContext fu
 | 1 | `Ptr` | `kernel_arg` | `in` | `8/4B` | A pointer to a caller-allocated and initialized FSRTL_PER_FILEOBJECT_CONTEXT structure to be associated with FileObject . |
 
 - **Returns:** FsRtlInsertPerFileObjectContext returns an appropriate NTSTATUS value, such as one of the following:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_UNSUCCESSFUL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlInsertPerFileObjectContext");
 ```
@@ -9209,7 +9209,7 @@ The FsRtlInsertPerStreamContext routine associates a file system filter driver's
 | 1 | `Ptr` | `kernel_arg` | `in` | `8/4B` | Pointer to a FSRTL_PER_STREAM_CONTEXT structure that the filter driver has allocated and initialized. To initialize this structure, use the FsRtlInitPerStreamContext macro. |
 
 - **Returns:** FsRtlInsertPerStreamContext returns one of the following NTSTATUS values:
-- **Possible Error / Status Codes:** `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_DEVICE_REQUEST`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlInsertPerStreamContext");
 ```
@@ -9498,7 +9498,7 @@ The FsRtlIssueDeviceIoControl routine sends a synchronous device I/O control req
 | 7 | `IosbInformation` | `kernel_arg` | `in` | `8/4B` | A pointer to a ULONG status value to receive the information field value set in the I/O status block at completion of the request. |
 
 - **Returns:** FsRtlIssueDeviceIoControl returns STATUS_SUCCESS or another NTSTATUS value returned in the status block from the I/O operation.
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlIssueDeviceIoControl");
 ```
@@ -9870,7 +9870,7 @@ The FsRtlMupGetProviderIdFromName routine gets the provider identifier of a netw
 | 1 | `pProviderId` | `kernel_arg` | `out` | `8/4B` | A pointer to a ULONG32-typed variable that receives the provider identifier of the network redirector. |
 
 - **Returns:** The FsRtlMupGetProviderIdFromName routine returns one of the following NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlMupGetProviderIdFromName");
 ```
@@ -9892,7 +9892,7 @@ The FsRtlMupGetProviderInfoFromFileObject routine gets information about a netwo
 | 3 | `pBufferSize` | `kernel_arg` | `inout` | `8/4B` | A pointer to a ULONG-typed variable that contains the size, in bytes, of the buffer that is pointed to by the pBuffer parameter. If the routine succeeds, this variable receives the size, in bytes, of data that is returned in the buffer. |
 
 - **Returns:** The FsRtlMupGetProviderInfoFromFileObject routine returns one of the following NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_BUFFER_OVERFLOW`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlMupGetProviderInfoFromFileObject");
 ```
@@ -10518,7 +10518,7 @@ The current valid data length (VDL) for a cached file is retrieved with the FsRt
 | 1 | `Vdl` | `kernel_arg` | `out` | `8/4B` | A pointer to a caller supplied value which receives the VDL. |
 
 - **Returns:** FsRtlQueryCachedVdl returns STATUS_SUCCESS if the cached VDL is obtained successfully for the FileObject specified. Otherwise, another appropriate NTSTATUS value is returned.
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlQueryCachedVdl");
 ```
@@ -10563,7 +10563,7 @@ The routine FsRtlQueryKernelEaFile is used to build an explicit QueryEA request 
 | 8 | `LengthReturned` | `kernel_arg` | `out, opt` | `8/4B` | Specifies the amount of valid data that is returned in the ReturnedEaData buffer. |
 
 - **Returns:** The routine FsRtlQueryKernelEaFile returns one of the status codes:
-- **Possible Error / Status Codes:** `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_EAS_NOT_SUPPORTED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_EAS_NOT_SUPPORTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlQueryKernelEaFile");
 ```
@@ -10599,7 +10599,7 @@ File system filter drivers and file systems call the FsRtlRegisterFileSystemFilt
 | 1 | `Callbacks` | `kernel_arg` | `in, opt` | `8/4B` | Pointer to a FS_FILTER_CALLBACKS structure that contains the entry points of caller-supplied notification callback routines. All of the callback entry points are optional and can be set to NULL. |
 
 - **Returns:** The FsRtlRegisterFileSystemFilterCallbacks routine can return one of the following status values: | Return code | Description | | ----------- | ----------- | | STATUS_SUCCESS | The callback routines were successfully registered.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`, `STATUS_FSFILTER_OP_COMPLETED_SUCCESSFULLY`, `STATUS_FILE_LOCKED_WITH_ONLY_READERS`, `STATUS_FILE_LOCKED_WITH_WRITERS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_FSFILTER_OP_COMPLETED_SUCCESSFULLY`, `STATUS_FILE_LOCKED_WITH_ONLY_READERS`, `STATUS_FILE_LOCKED_WITH_WRITERS`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlRegisterFileSystemFilterCallbacks");
 ```
@@ -10776,7 +10776,7 @@ The FsRtlRemoveDotsFromPath routine removes unnecessary occurrences of '.' and '
 | 2 | `NewLength` | `kernel_arg` | `out` | `8/4B` | A pointer to the new length of the buffer, after processing. |
 
 - **Returns:** The FsRtlRemoveDotsFromPath routine returns either STATUS_SUCCESS value for success or STATUS_IO_REPARSE_DATA_INVALID if the operation could not be completed.
-- **Possible Error / Status Codes:** `STATUS_IO_REPARSE_DATA_INVALID`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_IO_REPARSE_DATA_INVALID`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlRemoveDotsFromPath");
 ```
@@ -10798,7 +10798,7 @@ The FsRtlRemoveExtraCreateParameter routine searches an ECP list for an ECP cont
 | 3 | `EcpContextSize` | `kernel_arg` | `out, opt` | `8/4B` | Optional parameter that receives the size of the detached ECP context structure. If this parameter is present when the routine is called, the parameter will receive the size, in bytes, of the detached ECP context structure. |
 
 - **Returns:** FsRtlRemoveExtraCreateParameter returns an NTSTATUS code such as one of the following: | Return code | Description | | ----------- | ----------- | | STATUS_SUCCESS | The given ECP context structure was successfully detached from the given ECP list.
-- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlRemoveExtraCreateParameter");
 ```
@@ -10991,7 +10991,7 @@ The FsRtlSetEcpListIntoIrp routine attaches an extra create parameter (ECP) cont
 | 1 | `EcpList` | `kernel_arg` | `in` | `8/4B` | Pointer to an ECP list that contains one or more ECP context structures. These structures will be attached to the IRP to which the Irp parameter points. |
 
 - **Returns:** FsRtlSetEcpListIntoIrp returns one of the following NTSTATUS values:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_1`, `STATUS_INVALID_PARAMETER_2`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_3`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_1`, `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_PARAMETER_3`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlSetEcpListIntoIrp");
 ```
@@ -11014,7 +11014,7 @@ The routine FsRtlQueryKernelEaFile is used to set, modify and/or delete extended
 | 2 | `Length` | `kernel_arg` | `in` | `8/4B` | Specifies the length of the EA buffer. |
 
 - **Returns:** The routine FsRtlSetKernelEaFile receives the status of the operation and returns one of the status codes:
-- **Possible Error / Status Codes:** `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_EA_LIST_INCONSISTENT`, `STATUS_EAS_NOT_SUPPORTED`, `STATUS_INTERMIXED_KERNEL_EA_OPERATION`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_EA_LIST_INCONSISTENT`, `STATUS_EAS_NOT_SUPPORTED`, `STATUS_INTERMIXED_KERNEL_EA_OPERATION`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlSetKernelEaFile");
 ```
@@ -11295,7 +11295,7 @@ The FsRtlValidateReparsePointBuffer routine verifies that the specified reparse 
 | 1 | `ReparseBuffer` | `kernel_arg` | `in` | `8/4B` | The reparse point buffer to be validated. |
 
 - **Returns:** The FsRtlValidateReparsePointBuffer returns one of the following NTSTATUS values:
-- **Possible Error / Status Codes:** `STATUS_IO_REPARSE_DATA_INVALID`, `STATUS_IO_REPARSE_TAG_INVALID`, `STATUS_INTEGER_OVERFLOW`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_IO_REPARSE_DATA_INVALID`, `STATUS_IO_REPARSE_TAG_INVALID`, `STATUS_INTEGER_OVERFLOW`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("FsRtlValidateReparsePointBuffer");
 ```
@@ -11438,8 +11438,8 @@ The HalAllocateHardwareCounters routine allocates a set of hardware performance 
 | 2 | `ResourceList` | `kernel_arg` | `in` | `8/4B` | A pointer to a PHYSICAL_COUNTER_RESOURCE_LIST containing the resources required by the consumer. If this parameter is NULL, then the consumer is requesting exclusive ownership of the performance monitoring unit. |
 | 3 | `CounterSetHandle` | `kernel_arg` | `out` | `8/4B` | A pointer to a location into which the routine writes a handle to the allocated counter resources. |
 
-- **Returns:** HalAllocateHardwareCounters returns STATUS_SUCCESS if the call was successful. Possible error return values include the following status codes.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`
+- **Returns:** HalAllocateHardwareCounters returns STATUS_SUCCESS if the call was successful. See the documented error/status codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("HalAllocateHardwareCounters");
 ```
@@ -11710,7 +11710,7 @@ The HalFreeHardwareCounters routine frees a set of hardware performance counter 
 | 0 | `CounterSetHandle` | `kernel_arg` | `in` | `8/4B` | A handle to the allocated counter resources. The caller acquired this handle in a previous call to HalAllocateHardwareCounters. |
 
 - **Returns:** HalFreeHardwareCounters returns STATUS_SUCCESS if the call was successful. Possible error return values include the following: | Return code | Description | |--|--| | STATUS_INVALID_PARAMETER | Parameter *CounterSetHandle* is not a valid counter resources handle. |
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("HalFreeHardwareCounters");
 ```
@@ -13444,7 +13444,7 @@ const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName
 
 **Kind:** `KernelExport` | **Ordinal:** `824` | **RVA:** `0x592040` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-ioallocateadapterchannel)
 
-Deprecated. Do not call this function. Use PALLOCATE_ADAPTER_CHANNEL.
+Kernel routine `IoAllocateAdapterChannel` in `ntoskrnl.exe` implements I/O allocate adapter channel; invokes `ntoskrnl!_guard_dispatch_icall_no_overrides` and returns NTSTATUS.
 
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntoskrnl!_guard_dispatch_icall_no_overrides`
@@ -13504,7 +13504,7 @@ The IoAllocateDriverObjectExtension routine allocates a per-driver context area,
 | 3 | `DriverObjectExtension` | `kernel_arg` | `out` | `8/4B` | Pointer to, on completion, the allocated context area. |
 
 - **Returns:** IoAllocateDriverObjectExtension returns one of the following NTSTATUS codes:
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_OBJECT_NAME_COLLISION`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoAllocateDriverObjectExtension");
 ```
@@ -13755,7 +13755,7 @@ The IoAttachDeviceToDeviceStackSafe routine attaches the caller's device object 
 | 2 | `AttachedToDeviceObject` | `kernel_arg` | `out` | `8/4B` | On input, this parameter specifies the address of SourceDevice->DeviceExtension->AttachedToDeviceObject , which must contain a NULL pointer. On output, this parameter receives a pointer to the device object to which the SourceDevice was attached. |
 
 - **Returns:** IoAttachDeviceToDeviceStackSafe returns STATUS_SUCCESS if SourceDevice is successfully attached above the TargetDevice ; otherwise it returns STATUS_NO_SUCH_DEVICE.
-- **Possible Error / Status Codes:** `STATUS_NO_SUCH_DEVICE`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NO_SUCH_DEVICE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoAttachDeviceToDeviceStackSafe");
 ```
@@ -13915,7 +13915,7 @@ The IoCancelFileOpen routine can be used by a file system filter driver to close
 | 1 | `FileObject` | `kernel_arg` | `in` | `8/4B` | Pointer to the file object for the file to be closed. |
 
 - **Returns:** Ring 0 kernel routine return value (`NTSTATUS` / pointer / `BOOLEAN` / `void` per WDK DDI).
-- **Possible Error / Status Codes:** `STATUS_PENDING`, `STATUS_SUCCESS`, `STATUS_REPARSE`, `STATUS_UNSUCCESSFUL`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_PENDING`, `STATUS_REPARSE`, `STATUS_UNSUCCESSFUL`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoCancelFileOpen");
 ```
@@ -13971,7 +13971,7 @@ The IoCheckDesiredAccess routine determines whether the requested access rights 
 | 1 | `GrantedAccess` | `kernel_arg` | `in` | `8/4B` | Mask value that specifies the access currently granted to the file. |
 
 - **Returns:** IoCheckDesiredAccess returns STATUS_SUCCESS if *DesiredAccess* is allowed given the current *GrantedAccess*; otherwise, it returns STATUS_ACCESS_DENIED.
-- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoCheckDesiredAccess");
 ```
@@ -13992,7 +13992,7 @@ The IoCheckEaBufferValidity routine checks whether the specified extended attrib
 | 2 | `ErrorOffset` | `kernel_arg` | `out` | `8/4B` | Pointer to a variable that receives the offset of the offending entry in the EA buffer if an error is found. This variable is only valid if an error occurs. |
 
 - **Returns:** IoCheckEaBufferValidity returns STATUS_SUCCESS if the EA buffer is valid; otherwise it returns STATUS_EA_LIST_INCONSISTENT.
-- **Possible Error / Status Codes:** `STATUS_EA_LIST_INCONSISTENT`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_EA_LIST_INCONSISTENT`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoCheckEaBufferValidity");
 ```
@@ -14044,7 +14044,7 @@ The IoCheckFunctionAccess routine checks the parameters and access for a functio
 | 5 | `extraContext` | `kernel_arg` | `in, opt` | `8/4B` | Optional second argument that depends on the major function. This parameter points to one of the FS_INFORMATION_CLASS enum values. This parameter must be supplied if *MajorFunction* indicates a query or set file information function is being performed. |
 
 - **Returns:** IoCheckFunctionAccess returns STATUS_SUCCESS if the caller has access to the file; otherwise, it returns STATUS_ACCESS_DENIED.
-- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_DEVICE_REQUEST`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoCheckFunctionAccess");
 ```
@@ -14068,7 +14068,7 @@ The IoCheckLinkShareAccess routine is called by file system drivers (FSDs) or ot
 | 5 | `IoShareAccessFlags` | `kernel_arg` | `in` | `8/4B` | A bitmask of these flags: IO_SHARE_ACCESS_NO_WRITE_PERMISSION (0x80000000) specifies that the user has no write permission for the file. |
 
 - **Returns:** The IoCheckLinkShareAccess routine returns STATUS_SUCCESS if the requester's access to the file object is compatible with the way in which it is currently open. If the request is denied because of a sharing violation, then STATUS_SHARING_VIOLATION is returned.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SHARING_VIOLATION`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SHARING_VIOLATION`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoCheckLinkShareAccess");
 ```
@@ -14087,8 +14087,8 @@ The IoCheckQuerySetFileInformation routine checks the validity of the parameters
 | 1 | `Length` | `kernel_arg` | `in` | `8/4B` | Size, in bytes, of the buffer required for the specified file information operation. |
 | 2 | `SetOperation` | `kernel_arg` | `in` | `8/4B` | Boolean value that specifies the operation type. If *SetOperation* is TRUE, the operation is a set file operation; if FALSE, it is a query file operation. |
 
-- **Returns:** IoCheckQuerySetFileInformation returns STATUS_SUCCESS if the parameters are valid; otherwise, it returns one of the following error codes.
-- **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_SUCCESS`
+- **Returns:** IoCheckQuerySetFileInformation returns STATUS_SUCCESS if the parameters are valid; otherwise, it returns one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoCheckQuerySetFileInformation");
 ```
@@ -14107,8 +14107,8 @@ The IoCheckQuerySetVolumeInformation routine checks the validity of the paramete
 | 1 | `Length` | `kernel_arg` | `in` | `8/4B` | Size, in bytes, of the buffer required for the specified information operation. |
 | 2 | `SetOperation` | `kernel_arg` | `in` | `8/4B` | Boolean value that specifies the operation type. If *SetOperation* is TRUE, the operation is a set volume operation; if FALSE, it is a query volume operation. |
 
-- **Returns:** IoCheckQuerySetVolumeInformation returns STATUS_SUCCESS if the parameters are valid; otherwise, it returns one of the following error codes.
-- **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_SUCCESS`
+- **Returns:** IoCheckQuerySetVolumeInformation returns STATUS_SUCCESS if the parameters are valid; otherwise, it returns one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoCheckQuerySetVolumeInformation");
 ```
@@ -14130,7 +14130,7 @@ The IoCheckQuotaBufferValidity routine checks whether the specified quota buffer
 | 2 | `ErrorOffset` | `kernel_arg` | `out` | `8/4B` | A variable to receive the offset of the offending entry in the quota buffer if an error is found. This variable is only valid if an error occurs. |
 
 - **Returns:** IoCheckQuotaBufferValidity returns STATUS_SUCCESS if the quota buffer is valid. Otherwise, it returns STATUS_DATATYPE_MISALIGNMENT if the quota buffer is not ULONG-aligned.
-- **Possible Error / Status Codes:** `STATUS_EA_LIST_INCONSISTENT`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_QUOTA_LIST_INCONSISTENT`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_EA_LIST_INCONSISTENT`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_QUOTA_LIST_INCONSISTENT`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoCheckQuotaBufferValidity");
 ```
@@ -14170,7 +14170,7 @@ The IoCheckShareAccess routine is called by file system drivers (FSDs) or other 
 | 4 | `Update` | `kernel_arg` | `in` | `8/4B` | Specifies whether to update the share-access status for FileObject . A Boolean value of TRUE means this routine will update the share access information for the file object if the open request is permitted. |
 
 - **Returns:** IoCheckShareAccess returns STATUS_SUCCESS if the requester's access to the file object is compatible with the way in which it is currently open. If the request is denied because of a sharing violation, then STATUS_SHARING_VIOLATION is returned.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_SHARING_VIOLATION`
+- **Possible Error / Status Codes:** `STATUS_SHARING_VIOLATION`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoCheckShareAccess");
 ```
@@ -14194,7 +14194,7 @@ The IoCheckShareAccessEx routine is called by file system drivers (FSDs) or othe
 | 5 | `WritePermission` | `kernel_arg` | `in` | `8/4B` | Specifies whether the share access has write permission. This value is TRUE if the share has write permission; otherwise, FALSE. |
 
 - **Returns:** The IoCheckShareAccessEx routine returns STATUS_SUCCESS if the requester's access to the file object is compatible with the way in which it is currently open. If the request is denied because of a sharing violation, then STATUS_SHARING_VIOLATION is returned.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_SHARING_VIOLATION`
+- **Possible Error / Status Codes:** `STATUS_SHARING_VIOLATION`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoCheckShareAccessEx");
 ```
@@ -14353,7 +14353,7 @@ The IoConnectInterrupt routine registers a device driver's InterruptService rout
 | 10 | `FloatingSave` | `kernel_arg` | `in` | `8/4B` | Specifies whether to save the floating-point stack when the driver's device interrupts. |
 
 - **Returns:** IoConnectInterrupt can return one of the following NTSTATUS values: STATUS_SUCCESS STATUS_INVALID_PARAMETER: No processors were specified. STATUS_INSUFFICIENT_RESOURCES: There was not enough nonpaged pool.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoConnectInterrupt");
 ```
@@ -14467,7 +14467,7 @@ The IoCreateDevice routine creates a device object for use by a driver.
 | 6 | `DeviceObject` | `kernel_arg` | `out` | `8/4B` | Pointer to a variable that receives a pointer to the newly created DEVICE_OBJECT structure. The DEVICE_OBJECT structure is allocated from nonpaged pool. The device extension of the device object is zeroed. |
 
 - **Returns:** IoCreateDevice returns STATUS_SUCCESS on success, or the appropriate NTSTATUS error code on failure. A partial list of the failure codes returned by this function includes: STATUS_INSUFFICIENT_RESOURCES STATUS_OBJECT_NAME_COLLISION
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoCreateDevice");
 ```
@@ -14502,7 +14502,7 @@ The IoCreateDisk routine initializes a raw disk by creating a new partition tabl
 | 1 | `Disk` | `kernel_arg` | `in, opt` | `8/4B` | Pointer to a CREATE_DISK structure that specifies the type and parameters for the partition table. If Disk is NULL , the routine deletes the partition table on the disk. |
 
 - **Returns:** Returns STATUS_SUCCESS on success, or the appropriate error code on failure.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoCreateDisk");
 ```
@@ -14567,7 +14567,7 @@ The IoCreateFile routine either causes a new file or directory to be created, or
 | 13 | `Options` | `kernel_arg` | `in` | `8/4B` | Specifies options to be used during the creation of the create request. See the *Options* parameter of IoCreateFileEx for the list of possible options. |
 
 - **Returns:** IoCreateFile either returns STATUS_SUCCESS or an appropriate error status. NTSTATUS value. See the Return Value section of IoCreateFileEx for a list of possible return codes.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoCreateFile");
 ```
@@ -14601,7 +14601,7 @@ The IoCreateFileEx routine either causes a new file or directory to be created, 
 | 14 | `DriverContext` | `kernel_arg` | `in, opt` | `8/4B` | An optional pointer to an IO_DRIVER_CREATE_CONTEXT structure that was previously initialized by the IoInitializeDriverCreateContext routine. |
 
 - **Returns:** IoCreateFileEx either returns STATUS_SUCCESS or an appropriate NTSTATUS value such as one of the following.
-- **Possible Error / Status Codes:** `STATUS_IMPLEMENTATION_LIMIT`, `STATUS_SUCCESS`, `STATUS_INVALID_DEVICE_OBJECT_PARAMETER`, `STATUS_MOUNT_POINT_NOT_RESOLVED`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_STOPPED_ON_SYMLINK`, `STATUS_FILE_LOCK_CONFLICT`
+- **Possible Error / Status Codes:** `STATUS_IMPLEMENTATION_LIMIT`, `STATUS_INVALID_DEVICE_OBJECT_PARAMETER`, `STATUS_MOUNT_POINT_NOT_RESOLVED`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_STOPPED_ON_SYMLINK`, `STATUS_FILE_LOCK_CONFLICT`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoCreateFileEx");
 ```
@@ -14635,7 +14635,7 @@ The IoCreateFileSpecifyDeviceObjectHint routine is used by file system filter dr
 | 14 | `DeviceObject` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to the device object to which the create request is to be sent. The device object must be a filter or file system device object in the file system driver stack for the volume on which the file or directory resides. |
 
 - **Returns:** IoCreateFileSpecifyDeviceObjectHint returns STATUS_SUCCESS or an appropriate NTSTATUS value such as one of the following: | Return code | Description | |---|---| | STATUS_INVALID_DEVICE_OBJECT_PARAMETER | The specified *DeviceObject* is not attached to the file system driver stack for the volume...
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_DEVICE_OBJECT_PARAMETER`, `STATUS_MOUNT_POINT_NOT_RESOLVED`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_FILE_LOCK_CONFLICT`
+- **Possible Error / Status Codes:** `STATUS_INVALID_DEVICE_OBJECT_PARAMETER`, `STATUS_MOUNT_POINT_NOT_RESOLVED`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_FILE_LOCK_CONFLICT`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoCreateFileSpecifyDeviceObjectHint");
 ```
@@ -14765,7 +14765,7 @@ The IoCreateSymbolicLink routine sets up a symbolic link between a device object
 | 1 | `DeviceName` | `kernel_arg` | `in` | `8/4B` | Pointer to a buffered Unicode string that is the name of the driver-created device object. |
 
 - **Returns:** IoCreateSymbolicLink returns STATUS_SUCCESS if the symbolic link object was created.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoCreateSymbolicLink");
 ```
@@ -14829,7 +14829,7 @@ The IoCreateSystemThread routine creates a system thread that executes in kernel
 | 7 | `StartContext` | `kernel_arg` | `in, opt` | `8/4B` | A context pointer that is passed as the *StartContext* parameter to the ThreadStart routine when the created thread starts to run. |
 
 - **Returns:** IoCreateSystemThread returns STATUS_SUCCESS if the new thread was successfully created.
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoCreateSystemThread");
 ```
@@ -14874,7 +14874,7 @@ The IoCsqInitialize routine initializes the driver's cancel-safe IRP queue dispa
 | 6 | `CsqCompleteCanceledIrp` | `kernel_arg` | `in` | `8/4B` | Pointer to the driver-defined CsqCompleteCanceledIrp function for the driver's cancel-safe IRP queue. |
 
 - **Returns:** This routine returns STATUS_SUCCESS on success, or the appropriate NTSTATUS error code on failure.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoCsqInitialize");
 ```
@@ -14898,7 +14898,7 @@ The IoCsqInitializeEx routine initializes the dispatch table for a cancel-safe I
 | 6 | `CsqCompleteCanceledIrp` | `kernel_arg` | `in` | `8/4B` | Pointer to the driver-defined CsqCompleteCanceledIrp function for the driver's cancel-safe IRP queue. |
 
 - **Returns:** IoCsqInitializeEx returns STATUS_SUCCESS on success, or the appropriate error code on failure.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoCsqInitializeEx");
 ```
@@ -14943,7 +14943,7 @@ The IoCsqInsertIrpEx routine inserts an IRP into the driver's cancel-safe IRP qu
 | 3 | `InsertContext` | `kernel_arg` | `in, opt` | `8/4B` | Pointer to a driver-defined context value. This parameter is passed to the driver's CsqInsertIrpEx routine, if it has one. Otherwise, this parameter is ignored. |
 
 - **Returns:** If the Csq parameter was initialized with IoCsqInitialize , IoCsqInsertIrpEx always returns STATUS_SUCCESS. If Csq was initialized with IoCsqInitializeEx , IoCsqInsertIrpEx returns the value that was returned by the driver's CsqInsertIrpEx routine.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoCsqInsertIrpEx");
 ```
@@ -15005,7 +15005,7 @@ The IoDecrementKeepAliveCount routine decrements a reference count associated wi
 | 1 | `Process` | `kernel_arg` | `inout` | `8/4B` | The process associated with the device. |
 
 - **Returns:** This routine returns STATUS_SUCCESS on success, or the appropriate NTSTATUS error code on failure. NTSTATUS error codes are defined in Ntstatus.h.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoDecrementKeepAliveCount");
 ```
@@ -15081,7 +15081,7 @@ The IoDeleteSymbolicLink routine removes a symbolic link from the system.
 | 0 | `SymbolicLinkName` | `kernel_arg` | `in` | `8/4B` | Pointer to a buffered Unicode string that is the user-visible name for the symbolic link. |
 
 - **Returns:** IoDeleteSymbolicLink returns STATUS_SUCCESS if the symbolic link object is deleted.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoDeleteSymbolicLink");
 ```
@@ -15265,7 +15265,7 @@ The IoEnumerateDeviceObjectList routine enumerates a driver's device object list
 | 3 | `ActualNumberDeviceObjects` | `kernel_arg` | `out` | `8/4B` | Actual number of device objects found in the driver object's device object list. Note that if the array at DeviceObjectList is too small, the number of device object pointers that are copied into the array will be less than ActualNumberDeviceObjects. |
 
 - **Returns:** IoEnumerateDeviceObjectList returns an NTSTATUS code such as one of the following values: | Return code | Description | | ----------- | ----------- | | STATUS_SUCCESS | The call to IoEnumerateDeviceObjectList completed successfully.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoEnumerateDeviceObjectList");
 ```
@@ -15302,7 +15302,7 @@ The IoEnumerateRegisteredFiltersList routine enumerates the file system filter d
 | 2 | `ActualNumberDriverObjects` | `kernel_arg` | `out` | `8/4B` | Actual number of driver objects found. Note that if the array at *DriverObjectList* is too small, the number of driver object pointers that are copied into the array will be less than *ActualNumberDriverObjects*. |
 
 - **Returns:** IoEnumerateRegisteredFiltersList can return one of the following: | Return code | Description | | ----------- | ----------- | | STATUS_SUCCESS | The call to IoEnumerateRegisteredFiltersList was successful.
-- **Possible Error / Status Codes:** `STATUS_RETRY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_RETRY`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoEnumerateRegisteredFiltersList");
 ```
@@ -15589,7 +15589,7 @@ The IoGetActivityIdIrp routine retrieves the current activity ID associated with
 | 1 | `Guid` | `kernel_arg` | `out` | `8/4B` | A pointer to a location to store the retrieved GUID. |
 
 - **Returns:** IoGetActivityIdIrp returns STATUS_SUCCESS if the call is successful. Possible error return values include the following. | Return code | Description | |--|--| | STATUS_NOT_FOUND | No activity ID is associated with the request. |
-- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoGetActivityIdIrp");
 ```
@@ -15717,8 +15717,8 @@ The IoGetBootDiskInformation routine returns information describing the boot and
 | 0 | `BootDiskInformation` | `kernel_arg` | `inout` | `8/4B` | Pointer to a caller-allocated buffer that the routine uses to return information about the boot and system disks. The routine fills this buffer in with either a BOOTDISK_INFORMATION or a BOOTDISK_INFORMATION_EX structure. |
 | 1 | `Size` | `kernel_arg` | `in` | `8/4B` | Specifies the size, in bytes, of the buffer specified by BootDiskInformation . Should be either sizeof ( BOOTDISK_INFORMATION ) or sizeof ( BOOTDISK_INFORMATION_EX ). |
 
-- **Returns:** IoGetBootDiskInformation returns one of the following status values:
-- **Possible Error / Status Codes:** `STATUS_TOO_LATE`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Returns:** IoGetBootDiskInformation returns one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_TOO_LATE`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoGetBootDiskInformation");
 ```
@@ -15770,7 +15770,7 @@ The IoGetContainerInformation routine provides information about the current sta
 | 3 | `BufferLength` | `kernel_arg` | `in` | `8/4B` | The size, in bytes, of the buffer pointed to by Buffer . For InformationClass = IoSessionStateInformation, BufferLength must be at least sizeof ( IO_SESSION_STATE_INFORMATION ). |
 
 - **Returns:** IoGetContainerInformation returns STATUS_SUCCESS if the call is successful. Possible error return values include the following:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_1`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER_2`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_1`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER_2`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoGetContainerInformation");
 ```
@@ -15843,7 +15843,7 @@ Returns a handle to a directory on disk, in which drivers can store files. The f
 | 4 | `DeviceDirectoryHandle` | `kernel_arg` | `inout` | `8/4B` | A pointer to a variable that receives a HANDLE to the requested device directory. The caller must not pass NULL. |
 
 - **Returns:** Returns an appropriate NTSTATUS value. Possible values include: | Error code | Description | | --- | --- | | STATUS_SUCCESS | The call successfully opened a handle to the requested device directory.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`, `STATUS_OBJECT_PATH_NOT_FOUND`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`, `STATUS_OBJECT_PATH_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoGetDeviceDirectory");
 ```
@@ -15866,7 +15866,7 @@ The IoGetDeviceInterfaceAlias routine returns the alias device interface of the 
 | 2 | `AliasSymbolicLinkName` | `kernel_arg` | `out` | `8/4B` | Specifies a pointer to a NULL Unicode string. On successful return, AliasSymbolicLinkName . Buffer points to a string containing the name of the alias. The caller must free the Unicode string with RtlFreeUnicodeString when it is no longer needed. |
 
 - **Returns:** IoGetDeviceInterfaceAlias returns STATUS_SUCCESS if the call was successful. Possible error return values are described following.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER_1`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_SUCCESS`, `STATUS_OBJECT_PATH_NOT_FOUND`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER_1`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_OBJECT_PATH_NOT_FOUND`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoGetDeviceInterfaceAlias");
 ```
@@ -15891,8 +15891,8 @@ The IoGetDeviceInterfacePropertyData routine retrieves the current value of a de
 | 6 | `RequiredSize` | `kernel_arg` | `out` | `8/4B` | A pointer to a ULONG variable into which IoGetDeviceInterfacePropertyData writes the required size of the property data. |
 | 7 | `Type` | `kernel_arg` | `out` | `8/4B` | A pointer to a DEVPROPTYPE) variable. If IoGetDeviceInterfacePropertyData successfully retrieves the property data, the routine writes the property type value to this variable. This value indicates the type of property data that is in the *Data* buffer. |
 
-- **Returns:** IoGetDeviceInterfacePropertyData returns STATUS_SUCCESS if it is successful. Possible error return values include the following status codes.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_UNSUCCESSFUL`, `STATUS_NOT_IMPLEMENTED`
+- **Returns:** IoGetDeviceInterfacePropertyData returns STATUS_SUCCESS if it is successful. See the documented error/status codes listed below.
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_UNSUCCESSFUL`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoGetDeviceInterfacePropertyData");
 ```
@@ -15915,7 +15915,7 @@ The IoGetDeviceInterfaces routine returns a list of device interface instances o
 | 3 | `SymbolicLinkList` | `kernel_arg` | `out` | `8/4B` | A pointer to a wide character pointer to which the routine, if successful, writes the base address of a buffer that contains a list of Unicode strings. |
 
 - **Returns:** IoGetDeviceInterfaces returns STATUS_SUCCESS if the call was successful. Possible error return values include the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_DEVICE_REQUEST`
+- **Possible Error / Status Codes:** `STATUS_INVALID_DEVICE_REQUEST`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoGetDeviceInterfaces");
 ```
@@ -15936,7 +15936,7 @@ The IoGetDeviceNumaNode routine gets the node number of a device. In `ntoskrnl.e
 | 1 | `NodeNumber` | `kernel_arg` | `out` | `8/4B` | A pointer to a location into which the routine writes the node number, if the node number is known. |
 
 - **Returns:** IoGetDeviceNumaNode returns STATUS_SUCCESS if the call is successful. Possible error return values include the following:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoGetDeviceNumaNode");
 ```
@@ -15960,7 +15960,7 @@ The IoGetDeviceObjectPointer routine returns a pointer to the top object in the 
 | 3 | `DeviceObject` | `kernel_arg` | `out` | `8/4B` | Pointer to the device object that represents the named logical, virtual, or physical device if the call is successful. |
 
 - **Returns:** IoGetDeviceObjectPointer returns STATUS_SUCCESS if it is successful. Possible error return values include the following status codes: STATUS_OBJECT_TYPE_MISMATCH STATUS_INVALID_PARAMETER STATUS_PRIVILEGE_NOT_HELD STATUS_INSUFFICIENT_RESOURCES STATUS_OBJECT_NAME_INVALID
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_OBJECT_NAME_INVALID`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_OBJECT_NAME_INVALID`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoGetDeviceObjectPointer");
 ```
@@ -15985,7 +15985,7 @@ The IoGetDeviceProperty routine retrieves information about a device such as con
 | 4 | `ResultLength` | `kernel_arg` | `out` | `8/4B` | Pointer to a ULONG to receive the size of the property information returned at *PropertyBuffer*. If IoGetDeviceProperty returns STATUS_BUFFER_TOO_SMALL, it sets this parameter to the required buffer length. |
 
 - **Returns:** IoGetDeviceProperty returns STATUS_SUCCESS if the call was successful. Possible error return values include the following.
-- **Possible Error / Status Codes:** `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_NO_SUCH_DEVICE`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_NO_SUCH_DEVICE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoGetDeviceProperty");
 ```
@@ -16011,8 +16011,8 @@ The IoGetDevicePropertyData routine retrieves the current setting for a device p
 | 6 | `RequiredSize` | `kernel_arg` | `out` | `8/4B` | A pointer to a ULONG to receive the size of the property information that is returned at Data . If IoGetDevicePropertyData returns STATUS_BUFFER_TOO_SMALL, the caller can use this value to allocate a buffer of the correct size. |
 | 7 | `Type` | `kernel_arg` | `out` | `8/4B` | A pointer to a DEVPROPTYPE value. If IoGetDevicePropertyData completes successfully, the routine uses Type to supply the type of data that is returned in the Data buffer. |
 
-- **Returns:** IoGetDevicePropertyData returns an NTSTATUS value. This routine might return one of the following values:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_OBJECT_NAME_NOT_FOUND`
+- **Returns:** IoGetDevicePropertyData returns an NTSTATUS value. This routine might return one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_OBJECT_NAME_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoGetDevicePropertyData");
 ```
@@ -16050,8 +16050,8 @@ The IoGetDiskDeviceObject routine retrieves a pointer to the disk device object 
 | 0 | `FileSystemDeviceObject` | `kernel_arg` | `in` | `8/4B` | A pointer to the file system device object. |
 | 1 | `DiskDeviceObject` | `kernel_arg` | `out` | `8/4B` | A pointer to a variable that receives the address of the device object for the disk device object. |
 
-- **Returns:** IoGetDiskDeviceObject returns one of the following status values:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_VOLUME_DISMOUNTED`, `STATUS_SUCCESS`
+- **Returns:** IoGetDiskDeviceObject returns one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_VOLUME_DISMOUNTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoGetDiskDeviceObject");
 ```
@@ -16096,7 +16096,7 @@ Returns a handle to a directory on disk from which the driver can read and write
 | 3 | `DriverDirectoryHandle` | `kernel_arg` | `inout` | `8/4B` | A pointer to a variable that receives a HANDLE to the requested driver directory. The caller must not pass NULL. |
 
 - **Returns:** Returns an appropriate NTSTATUS value. Possible values include: | Error code | Description | | ------------------------ | -------------------------------------------------------------------------------------------------- | | STATUS_SUCCESS | The call successfully opened a handle to the requested...
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoGetDriverDirectory");
 ```
@@ -16486,7 +16486,7 @@ The IoGetRequestorSessionId routine returns the session ID for the process that 
 | 1 | `pSessionId` | `kernel_arg` | `out` | `8/4B` | A pointer to a caller-allocated variable that receives the session ID for the process that requested the I/O operation. If the call fails (STATUS_UNSUCCESSFUL), this parameter is set to -1. |
 
 - **Returns:** IoGetRequestorSessionId returns STATUS_SUCCESS if the session ID is successfully returned, and returns STATUS_UNSUCCESSFUL otherwise. STATUS_UNSUCCESSFUL is an error NTSTATUS value.
-- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoGetRequestorSessionId");
 ```
@@ -16637,7 +16637,7 @@ The IoIncrementKeepAliveCount routine increments a reference count associated wi
 | 1 | `Process` | `kernel_arg` | `inout` | `8/4B` | The process associated with the device. |
 
 - **Returns:** This routine returns STATUS_SUCCESS on success, or the appropriate NTSTATUS error code on failure. NTSTATUS error codes are defined in Ntstatus.h.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoIncrementKeepAliveCount");
 ```
@@ -16725,7 +16725,7 @@ The IoInitializeTimer routine sets up a driver-supplied IoTimer routine associat
 | 2 | `Context` | `kernel_arg` | `in, opt` | `8/4B` | Pointer to the driver-determined context with which its *IoTimer* routine will be called. |
 
 - **Returns:** IoInitializeTimer returns STATUS_SUCCESS if the *IoTimer* routine is set up.
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoInitializeTimer");
 ```
@@ -17085,7 +17085,7 @@ The IoOpenDeviceInterfaceRegistryKey routine returns a handle to a registry key 
 | 2 | `DeviceInterfaceRegKey` | `kernel_arg` | `out` | `8/4B` | Pointer to a returned handle to the requested registry key if the call is successful. |
 
 - **Returns:** IoOpenDeviceInterfaceRegistryKey returns STATUS_SUCCESS if the call was successful. Possible error return values include the following.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_OBJECT_PATH_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_OBJECT_PATH_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoOpenDeviceInterfaceRegistryKey");
 ```
@@ -17109,7 +17109,7 @@ The IoOpenDeviceRegistryKey routine returns a handle to a registry state locatio
 | 3 | `DeviceRegKey` | `kernel_arg` | `out` | `8/4B` | Pointer to a caller-allocated buffer that, on successful return, contains a handle to the requested registry state location. |
 
 - **Returns:** IoOpenDeviceRegistryKey returns STATUS_SUCCESS if the call was successful. Possible error return values include the following: | Return code | Description | |---|---| | STATUS_INVALID_PARAMETER | Possibly indicates that the caller specified an illegal set of *DevInstKeyType* flags or provided a...
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoOpenDeviceRegistryKey");
 ```
@@ -17133,7 +17133,7 @@ The IoOpenDriverRegistryKey routine returns a handle to a driver-specific regist
 | 4 | `DriverRegKey` | `kernel_arg` | `out` | `8/4B` | A pointer to the HANDLE variable that, on successful return, contains a handle to the requested registry key. |
 
 - **Returns:** IoOpenDriverRegistryKey returns STATUS_SUCCESS if the call successfully opened a handle to the requested registry key.
-- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_REGISTRY_CORRUPT`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_REGISTRY_CORRUPT`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoOpenDriverRegistryKey");
 ```
@@ -17178,7 +17178,7 @@ The IoPropagateActivityIdToThread routine associates the activity ID from an IRP
 | 2 | `OriginalId` | `kernel_arg` | `in` | `8/4B` | Upon successfully returning from the call, holds the ID that was previously set on the thread. The driver must call IoClearActivityIdThread with this pointer when tracing is completed within the same thread context. |
 
 - **Returns:** IoPropagateActivityIdToThread returns STATUS_SUCCESS if the call is successful. Possible error return values include the following. | Return code | Description | |--|--| | STATUS_NOT_FOUND | The IRP does not have an ID associated with it. |
-- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoPropagateActivityIdToThread");
 ```
@@ -17245,7 +17245,7 @@ The IoQueryFileDosDeviceName routine retrieves an MS-DOS device name for a file.
 | 1 | `ObjectNameInformation` | `kernel_arg` | `out` | `8/4B` | A returned pointer to a newly allocated OBJECT_NAME_INFORMATION structure. This structure is filled in on successful return with the MS-DOS device name information. |
 
 - **Returns:** IoQueryFileDosDeviceName returns STATUS_SUCCESS or an error NTSTATUS value, such as STATUS_INSUFFICIENT_RESOURCES.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoQueryFileDosDeviceName");
 ```
@@ -17289,7 +17289,7 @@ The IoQueryFullDriverPath routine retrieves the full path name of the binary fil
 | 1 | `FullPath` | `kernel_arg` | `out` | `8/4B` | A pointer to a caller-allocated UNICODE_STRING structure. On successful return, this structure contains the path name. |
 
 - **Returns:** IoQueryFullDriverPath returns STATUS_SUCCESS if the call successfully fetches the path name.
-- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoQueryFullDriverPath");
 ```
@@ -17542,7 +17542,7 @@ The IoReadDiskSignature routine reads the disk signature information for the par
 | 2 | `Signature` | `kernel_arg` | `out` | `8/4B` | Pointer to a DISK_SIGNATURE structure the routine uses to return the disk signature information. |
 
 - **Returns:** The routine returns STATUS_SUCCESS on success, or the appropriate error code on failure. The routine returns STATUS_DISK_CORRUPT_ERROR if it detects that the disk partition table is corrupted.
-- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_SUCCESS`, `STATUS_DISK_CORRUPT_ERROR`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_DISK_CORRUPT_ERROR`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoReadDiskSignature");
 ```
@@ -17579,7 +17579,7 @@ The IoReadPartitionTable routine is obsolete and is provided only to support exi
 | 3 | `PartitionBuffer` | `kernel_arg` | `out` | `8/4B` | Pointer to an uninitialized address. If successful, IoReadPartitionTable allocates the memory for this buffer from nonpaged pool and returns the drive layout information in it. |
 
 - **Returns:** This routine returns a value of STATUS_SUCCESS if at least one sector table was read. Otherwise, it returns an error status and sets the pointer at PartitionBuffer to NULL .
-- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoReadPartitionTable");
 ```
@@ -17599,7 +17599,7 @@ The IoReadPartitionTableEx routine reads a list of partitions on a disk having a
 | 1 | `DriveLayout` | `kernel_arg` | `in` | `8/4B` | Pointer to an uninitialized address. If successful, IoReadPartitionTableEx allocates the memory for this buffer from nonpaged pool and returns the drive layout information in it. |
 
 - **Returns:** This routine returns a value of STATUS_SUCCESS if at least one sector table was read. Otherwise, it returns an error status value and sets the pointer at PartitionBuffer to NULL .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoReadPartitionTableEx");
 ```
@@ -17669,7 +17669,7 @@ The IoRegisterBootDriverReinitialization routine is called by a boot driver to r
 | 2 | `Context` | `kernel_arg` | `in, opt` | `8/4B` | Optional context pointer to be passed to the driver's reinitialization routine. |
 
 - **Returns:** Ring 0 kernel routine return value (`NTSTATUS` / pointer / `BOOLEAN` / `void` per WDK DDI).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoRegisterBootDriverReinitialization");
 ```
@@ -17693,7 +17693,7 @@ The IoRegisterContainerNotification routine registers a kernel-mode driver to re
 | 4 | `CallbackRegistration` | `kernel_arg` | `out` | `8/4B` | A pointer to a location into which this routine writes the address of a container notification registration object. |
 
 - **Returns:** IoRegisterContainerNotification returns STATUS_SUCCESS if the call is successful.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_1`, `STATUS_INVALID_PARAMETER_4`, `STATUS_ALREADY_COMMITTED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER_3`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_1`, `STATUS_INVALID_PARAMETER_4`, `STATUS_ALREADY_COMMITTED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER_3`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoRegisterContainerNotification");
 ```
@@ -17716,7 +17716,7 @@ The IoRegisterDeviceInterface routine registers a device interface class, if it 
 | 3 | `SymbolicLinkName` | `kernel_arg` | `out` | `8/4B` | A pointer to a Unicode string structure allocated by the caller. If this routine is successful, it initializes the Unicode string and allocates the string buffer containing the kernel-mode path to the symbolic link for an instance of the specified device... |
 
 - **Returns:** IoRegisterDeviceInterface returns STATUS_SUCCESS if the call was successful. Possible error return values include the following.
-- **Possible Error / Status Codes:** `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoRegisterDeviceInterface");
 ```
@@ -17753,7 +17753,7 @@ The IoRegisterDriverReinitialization routine is called by a driver during its in
 | 2 | `Context` | `kernel_arg` | `in, opt` | `8/4B` | Pointer to the context to be passed to the driver's Reinitialize routine. |
 
 - **Returns:** Ring 0 kernel routine return value (`NTSTATUS` / pointer / `BOOLEAN` / `void` per WDK DDI).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoRegisterDriverReinitialization");
 ```
@@ -17794,7 +17794,7 @@ The IoRegisterFsRegistrationChange routine registers a file system filter driver
 | 1 | `DriverNotificationRoutine` | `kernel_arg` | `in` | `8/4B` | A pointer to the PDRIVER_FS_NOTIFICATION routine, which the file system calls when it registers or unregisters itself. |
 
 - **Returns:** IoRegisterFsRegistrationChange returns an NTSTATUS value such as one of the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_DEVICE_ALREADY_ATTACHED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_DEVICE_ALREADY_ATTACHED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoRegisterFsRegistrationChange");
 ```
@@ -17817,7 +17817,7 @@ The IoRegisterFsRegistrationChangeMountAware routine registers a file system fil
 | 2 | `SynchronizeWithMounts` | `kernel_arg` | `in` | `8/4B` | If set to TRUE , this routine ensures no mount operations are in progress when making notification callbacks. If set to FALSE , the routine does not attempt to avoid conflicts with mount operations. |
 
 - **Returns:** Returns one of the following NTSTATUS values:
-- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_RETRY`, `STATUS_DEVICE_ALREADY_ATTACHED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_RETRY`, `STATUS_DEVICE_ALREADY_ATTACHED`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoRegisterFsRegistrationChangeMountAware");
 ```
@@ -17852,7 +17852,7 @@ The IoRegisterLastChanceShutdownNotification routine registers a driver to recei
 | 0 | `DeviceObject` | `kernel_arg` | `in` | `8/4B` | Pointer to the device object of the device for which the driver requests shutdown notification. The system passes this pointer to the driver's DispatchShutdown routine. |
 
 - **Returns:** IoRegisterLastChanceShutdownNotification returns STATUS_SUCCESS on success, or the appropriate NTSTATUS error code on failure.
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoRegisterLastChanceShutdownNotification");
 ```
@@ -17879,7 +17879,7 @@ The IoRegisterPlugPlayNotification routine registers a Plug and Play (PnP) notif
 | 6 | `NotificationEntry` | `kernel_arg` | `out` | `8/4B` | A pointer to an opaque value returned by this call that identifies the registration. Pass this value to the IoUnregisterPlugPlayNotificationEx routine to remove the registration. |
 
 - **Returns:** IoRegisterPlugPlayNotification returns STATUS_SUCCESS or an appropriate error status.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_1`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_1`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoRegisterPlugPlayNotification");
 ```
@@ -17915,7 +17915,7 @@ The IoRegisterShutdownNotification routine registers the driver to receive an IR
 | 0 | `DeviceObject` | `kernel_arg` | `in` | `8/4B` | Pointer to the device object of the device for which the driver requests shutdown notification. The system passes this pointer to the driver's DispatchShutdown routine. |
 
 - **Returns:** IoRegisterShutdownNotification returns STATUS_SUCCESS on success, or the appropriate NTSTATUS error code on failure.
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoRegisterShutdownNotification");
 ```
@@ -18086,7 +18086,7 @@ The IoReplaceFileObjectName routine replaces the name of a file object.
 | 2 | `FileNameLength` | `kernel_arg` | `in` | `8/4B` | Length, in bytes, of the new name for the file object. |
 
 - **Returns:** Returns STATUS_SUCCESS or one of the following NTSTATUS values otherwise: | Return code | Description | | ----------- | ----------- | | STATUS_INVALID_PARAMETER | The provided file object doesn't have a name to replace.
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoReplaceFileObjectName");
 ```
@@ -18131,7 +18131,7 @@ The IoReportDetectedDevice routine reports a non-PnP device to the PnP manager.
 | 7 | `DeviceObject` | `kernel_arg` | `inout` | `8/4B` | Optionally points to a PDO for the detected device. NULL if the caller does not have a PDO for the device, which is typically the case. |
 
 - **Returns:** IoReportDetectedDevice returns STATUS_SUCCESS on success, or the appropriate error code on failure.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_8`, `STATUS_NO_SUCH_DEVICE`, `STATUS_UNSUCCESSFUL`, `STATUS_SYSTEM_HIVE_TOO_LARGE`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PARAMETER_1`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_8`, `STATUS_NO_SUCH_DEVICE`, `STATUS_UNSUCCESSFUL`, `STATUS_SYSTEM_HIVE_TOO_LARGE`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PARAMETER_1`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoReportDetectedDevice");
 ```
@@ -18210,7 +18210,7 @@ The IoReportResourceForDetection routine claims hardware resources in the config
 | 6 | `ConflictDetected` | `kernel_arg` | `out` | `8/4B` | Pointer to a caller-supplied Boolean value that is set to TRUE on return if the resources are not available. |
 
 - **Returns:** IoReportResourceForDetection returns STATUS_SUCCESS if the resources are claimed.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_CONFLICTING_ADDRESSES`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoReportResourceForDetection");
 ```
@@ -18245,7 +18245,7 @@ The IoReportRootDevice routine reports a device that cannot be detected by a PnP
 | 0 | `DriverObject` | `kernel_arg` | `in` | `8/4B` | Pointer to the driver object of the driver that detected the device. |
 
 - **Returns:** IoReportRootDevice returns STATUS_SUCCESS on success, or the appropriate error code on failure.
-- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_INVALID`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_INVALID`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoReportRootDevice");
 ```
@@ -18267,7 +18267,7 @@ The IoReportTargetDeviceChange routine notifies the PnP manager that a custom ev
 | 1 | `NotificationStructure` | `kernel_arg` | `in` | `8/4B` | Pointer to a caller-supplied TARGET_DEVICE_CUSTOM_NOTIFICATION structure describing the custom event. |
 
 - **Returns:** IoReportTargetDeviceChange returns STATUS_SUCCESS or an appropriate error status. Possible error status values include the following.
-- **Possible Error / Status Codes:** `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoReportTargetDeviceChange");
 ```
@@ -18467,7 +18467,7 @@ The IoSetActivityIdIrp routine associates an activity ID with an IRP.
 | 1 | `Guid` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to the GUID that represents the ID to store in the IRP. If NULL, IoSetActivityIdIrp attempts to retrieve the activity ID from the current thread if it was the thread that originally issued the request. |
 
 - **Returns:** IoSetActivityIdIrp returns STATUS_SUCCESS if the call is successful. Possible error return values include the following.
-- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoSetActivityIdIrp");
 ```
@@ -18527,7 +18527,7 @@ The IoSetCompletionRoutineEx routine registers an IoCompletion routine, which is
 | 6 | `InvokeOnCancel` | `kernel_arg` | `in` | `8/4B` | Specifies whether the completion routine is called if a driver or the kernel has called IoCancelIrp to cancel the IRP. |
 
 - **Returns:** This routine returns STATUS_SUCCESS on success, or STATUS_INSUFFICIENT_RESOURCES if insufficient memory is available for the operation.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoSetCompletionRoutineEx");
 ```
@@ -18567,7 +18567,7 @@ The IoSetDeviceInterfacePropertyData routine modifies the current value of a dev
 | 6 | `Data` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to the device interface property data. Set this parameter to NULL to delete the specified property. |
 
 - **Returns:** IoSetDeviceInterfacePropertyData returns STATUS_SUCCESS if the call was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_UNSUCCESSFUL`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoSetDeviceInterfacePropertyData");
 ```
@@ -18589,7 +18589,7 @@ The IoSetDeviceInterfaceState routine enables or disables an instance of a previ
 | 1 | `Enable` | `kernel_arg` | `in` | `8/4B` | TRUE indicates that the device interface is being enabled. FALSE indicates that the device interface is being disabled. |
 
 - **Returns:** IoSetDeviceInterfaceState returns STATUS_SUCCESS if the call was successful. This routine returns an informational status of STATUS_OBJECT_NAME_EXISTS if the caller requested to enable a device interface that was already enabled. Possible error return values are described following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_OBJECT_NAME_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_OBJECT_NAME_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoSetDeviceInterfaceState");
 ```
@@ -18615,7 +18615,7 @@ The IoSetDevicePropertyData routine modifies the current setting for a device pr
 | 6 | `Data` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to the device property data. Set this parameter to NULL to delete the specified property. |
 
 - **Returns:** IoSetDevicePropertyData returns STATUS_SUCCESS if the call was successful, or the appropriate NTSTATUS code on failure.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoSetDevicePropertyData");
 ```
@@ -18653,7 +18653,7 @@ The IoSetFileObjectIgnoreSharing routine sets a file object to ignore file shari
 | 0 | `FileObject` | `kernel_arg` | `in` | `8/4B` | Pointer to a file object for the file. |
 
 - **Returns:** IoSetFileObjectIgnoreSharing returns STATUS_SUCCESS or an appropriate NTSTATUS code such as one of the following: | Return code | Description | |--|--| | STATUS_NOT_FOUND | The option information for *FileObject* was not found.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_FOUND`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoSetFileObjectIgnoreSharing");
 ```
@@ -18672,7 +18672,7 @@ The IoSetFileOrigin routine specifies whether a given file object is for a remot
 | 1 | `Remote` | `kernel_arg` | `in` | `8/4B` | Set to TRUE to set the FO_REMOTE_ORIGIN flag on the file object, FALSE to clear it. |
 
 - **Returns:** If the FO_REMOTE_ORIGIN flag on the file object is not already set (or cleared) as specified by the Remote parameter, IoSetFileOrigin sets or clears the flag as appropriate and returns STATUS_SUCCESS.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_MIX`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_MIX`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoSetFileOrigin");
 ```
@@ -18860,7 +18860,7 @@ The IoSetIoPriorityHint routine sets the priority hint value for an IRP.
 | 1 | `PriorityHint` | `kernel_arg` | `in` | `8/4B` | Specifies the IO_PRIORITY_HINT value that indicates the new priority hint. |
 
 - **Returns:** IoSetIoPriorityHint returns STATUS_SUCCESS if the operation succeeds and the appropriate NTSTATUS value if the operation fails.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoSetIoPriorityHint");
 ```
@@ -18949,7 +18949,7 @@ The IoSetMasterIrpStatus routine conditionally replaces the Status value in an I
 | 1 | `Status` | `kernel_arg` | `in` | `8/4B` | An NTSTATUS value to compare to the Status member of the I/O status block in the master IRP. |
 
 - **Returns:** Ring 0 kernel routine return value (`NTSTATUS` / pointer / `BOOLEAN` / `void` per WDK DDI).
-- **Possible Error / Status Codes:** `STATUS_VERIFY_REQUIRED`, `STATUS_FT_READ_FROM_COPY`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_VERIFY_REQUIRED`, `STATUS_FT_READ_FROM_COPY`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoSetMasterIrpStatus");
 ```
@@ -18972,7 +18972,7 @@ The IoSetPartitionInformation routine is obsolete and is provided only to suppor
 | 3 | `PartitionType` | `kernel_arg` | `in` | `8/4B` | Specifies the type for the partition. For a list of some of the key partition types see PARTITION_INFORMATION . |
 
 - **Returns:** If IoSetPartitionInformation returns STATUS_SUCCESS, the disk driver updates its notion of the partition type for this partition in its device extension.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoSetPartitionInformation");
 ```
@@ -18993,7 +18993,7 @@ For the disk represented by DeviceObject , the IoSetPartitionInformationEx routi
 | 2 | `PartitionInfo` | `kernel_arg` | `in` | `8/4B` | A structure whose PartitionType member specifies the type for the partition. For the currently defined PartitionType values PARTITION_INFORMATION . |
 
 - **Returns:** If IoSetPartitionInformationEx returns STATUS_SUCCESS, the disk driver updates its notion of the partition type for this partition in its device extension.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoSetPartitionInformationEx");
 ```
@@ -19094,7 +19094,7 @@ The IoSetSystemPartition routine sets the boot partition for the system.
 | 0 | `VolumeNameString` | `kernel_arg` | `in` | `8/4B` | Pointer to a Unicode string that specifies the MS-DOS name of the system partition. |
 
 - **Returns:** STATUS_SUCCESS if the boot partition can be set, or an error code on failure.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoSetSystemPartition");
 ```
@@ -19567,7 +19567,7 @@ This routine is obsolete in Windows 7 and later versions of Windows. The IoUnreg
 | 0 | `NotificationEntry` | `kernel_arg` | `in` | `8/4B` | Pointer to an opaque value representing the registration to be removed. The value was returned by a previous call to IoRegisterPlugPlayNotification. |
 
 - **Returns:** IoUnregisterPlugPlayNotification always returns STATUS_SUCCESS if *NotificationEntry* is valid.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoUnregisterPlugPlayNotification");
 ```
@@ -19587,7 +19587,7 @@ The IoUnregisterPlugPlayNotificationEx routine cancels the registration of a dri
 | 0 | `NotificationEntry` | `kernel_arg` | `in` | `8/4B` | A pointer to an opaque value that represents the registration to cancel. The caller previously obtained this value by calling the IoRegisterPlugPlayNotification routine. |
 
 - **Returns:** IoUnregisterPlugPlayNotificationEx returns STATUS_SUCCESS if the *NotificationEntry* parameter is valid.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoUnregisterPlugPlayNotificationEx");
 ```
@@ -19726,7 +19726,7 @@ The IoVerifyPartitionTable routine checks the validity of the partition table fo
 | 1 | `FixErrors` | `kernel_arg` | `in` | `8/4B` | Specifies if the routine should correct any correctable errors in the partition table. |
 
 - **Returns:** The routine returns STATUS_SUCCESS if the partition table is error-free. If the caller specifies FALSE for the FixErrors parameter and the partition table has errors, the routine returns STATUS_DISK_CORRUPT_ERROR.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_DISK_CORRUPT_ERROR`
+- **Possible Error / Status Codes:** `STATUS_DISK_CORRUPT_ERROR`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoVerifyPartitionTable");
 ```
@@ -19747,7 +19747,7 @@ IoVerifyVolume sends a volume verify request to the specified removable-media de
 | 1 | `AllowRawMount` | `kernel_arg` | `in` | `8/4B` | A value of TRUE indicates that this verify request is being issued on behalf of a DASD (direct-access storage device) open request, which indicates that a raw mount should be performed if the verify request fails. |
 
 - **Returns:** IoVerifyVolume returns the NTSTATUS code from the verify operation, which might be one of the following values: | Return code | Description | | ----------- | ----------- | | STATUS_SUCCESS | IoVerifyVolume determined that the volume has not changed or was not previously mounted.
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_WRONG_VOLUME`, `STATUS_SUCCESS`, `STATUS_UNSUCCESSFUL`, `STATUS_VERIFY_REQUIRED`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_WRONG_VOLUME`, `STATUS_UNSUCCESSFUL`, `STATUS_VERIFY_REQUIRED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoVerifyVolume");
 ```
@@ -19800,8 +19800,8 @@ The IoVolumeDeviceToDosName routine returns the MS-DOS path for a specified devi
 | 0 | `VolumeDeviceObject` | `kernel_arg` | `in` | `8/4B` | A pointer to a device object that represents a volume device object created by a storage class driver. |
 | 1 | `DosName` | `kernel_arg` | `out` | `8/4B` | A pointer to a caller-allocated UNICODE_STRING structure. If the call is successful, IoVolumeDeviceToDosName sets the values of the Length, MaximumLength, and Buffer members of this structure. |
 
-- **Returns:** IoVolumeDeviceToDosName returns STATUS_SUCCESS if the call is successful. Possible error return values include the following status codes.
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Returns:** IoVolumeDeviceToDosName returns STATUS_SUCCESS if the call is successful. See the documented error/status codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoVolumeDeviceToDosName");
 ```
@@ -19857,7 +19857,7 @@ The IoWMIAllocateInstanceIds routine allocates one or more instance IDs that are
 | 2 | `FirstInstanceId` | `kernel_arg` | `out` | `8/4B` | Pointer to the first instance identifier that the driver should use. |
 
 - **Returns:** IoWMIAllocateInstanceIds returns a status code from the following list:
-- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoWMIAllocateInstanceIds");
 ```
@@ -19879,7 +19879,7 @@ The IoWMIDeviceObjectToInstanceName routine determines the instance name for the
 | 2 | `InstanceName` | `kernel_arg` | `out` | `8/4B` | Pointer to the UNICODE_STRING structure that the routine uses to return the instance name. The caller frees the returned buffer within UNICODE_STRING . |
 
 - **Returns:** The routine returns an NTSTATUS code. Possible return values include:
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`, `STATUS_WMI_INSTANCE_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_WMI_INSTANCE_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoWMIDeviceObjectToInstanceName");
 ```
@@ -19923,7 +19923,7 @@ The IoWMIExecuteMethod routine runs a WMI class method on the specified WMI data
 | 5 | `InOutBuffer` | `kernel_arg` | `inout` | `8/4B` | Pointer to the buffer where the caller passes the WMI method's input data, and receives the WMI method's output data. |
 
 - **Returns:** The routine returns an NTSTATUS code. Possible return values include:
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_WMI_GUID_NOT_FOUND`, `STATUS_WMI_INSTANCE_NOT_FOUND`, `STATUS_WMI_ITEMID_NOT_FOUND`, `STATUS_WMI_GUID_DISCONNECTED`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_WMI_GUID_NOT_FOUND`, `STATUS_WMI_INSTANCE_NOT_FOUND`, `STATUS_WMI_ITEMID_NOT_FOUND`, `STATUS_WMI_GUID_DISCONNECTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoWMIExecuteMethod");
 ```
@@ -19944,7 +19944,7 @@ The IoWMIHandleToInstanceName routine determines the instance name for the WMI c
 | 2 | `InstanceName` | `kernel_arg` | `out` | `8/4B` | Pointer to the UNICODE_STRING structure that the routine uses to return the instance name. The caller frees the returned buffer within UNICODE_STRING . |
 
 - **Returns:** The routine returns an NTSTATUS code. Possible return values include:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_WMI_INSTANCE_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_WMI_INSTANCE_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoWMIHandleToInstanceName");
 ```
@@ -19965,7 +19965,7 @@ The IoWMIOpenBlock routine opens the WMI data block object for the specified WMI
 | 2 | `DataBlockObject` | `kernel_arg` | `out` | `8/4B` | Pointer to a memory location where the routine returns a pointer to the data block object. |
 
 - **Returns:** Returns STATUS_SUCCESS on success, or the appropriate NTSTATUS error code on failure.
-- **Possible Error / Status Codes:** `STATUS_DEVICE_SUPPORT_IN_PROGRESS`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_DEVICE_SUPPORT_IN_PROGRESS`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoWMIOpenBlock");
 ```
@@ -19986,7 +19986,7 @@ The IoWMIQueryAllData routine returns all WMI data blocks that implement a given
 | 2 | `OutBuffer` | `kernel_arg` | `out, opt` | `8/4B` | Pointer to the buffer where the routine returns the WMI data. The routine returns a sequence of variable-sized WNODE_ALL_DATA structures, one for each set of returned data blocks. |
 
 - **Returns:** The routine returns an NTSTATUS code. Possible return values include:
-- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_WMI_GUID_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_WMI_GUID_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoWMIQueryAllData");
 ```
@@ -20008,7 +20008,7 @@ The IoWMIQueryAllDataMultiple routine returns all WMI data blocks that implement
 | 3 | `OutBuffer` | `kernel_arg` | `out, opt` | `8/4B` | Pointer to the buffer where the routine returns the WMI data. The routine returns a sequence of variable-sized WNODE_ALL_DATA structures, one for each set of returned data blocks. |
 
 - **Returns:** The routine returns an NTSTATUS code. Possible return values include:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoWMIQueryAllDataMultiple");
 ```
@@ -20030,7 +20030,7 @@ The IoWMIQuerySingleInstance routine returns the specified instance of a WMI dat
 | 3 | `OutBuffer` | `kernel_arg` | `out, opt` | `8/4B` | Pointer to the buffer where the routine returns the WMI data. The routine returns a variable-sized WNODE_SINGLE_INSTANCE structure. OutBuffer must point to a buffer allocated from nonpaged pool. |
 
 - **Returns:** The routine returns an NTSTATUS code. Possible return values include:
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_WMI_GUID_NOT_FOUND`, `STATUS_WMI_INSTANCE_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_WMI_GUID_NOT_FOUND`, `STATUS_WMI_INSTANCE_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoWMIQuerySingleInstance");
 ```
@@ -20053,7 +20053,7 @@ The IoWMIQuerySingleInstanceMultiple routine returns all WMI data block instance
 | 4 | `OutBuffer` | `kernel_arg` | `out, opt` | `8/4B` | Pointer to the buffer where the routine returns the WMI data. The routine returns a sequence of variable-sized WNODE_SINGLE_INSTANCE structures, one for each data block instance. |
 
 - **Returns:** The routine returns an NTSTATUS code. Possible return values include:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoWMIQuerySingleInstanceMultiple");
 ```
@@ -20075,7 +20075,7 @@ The IoWMIRegistrationControl routine registers or unregisters the caller as a WM
 | 1 | `Action` | `kernel_arg` | `in` | `8/4B` | The action that WMI should take. The requested action is indicated by one of the following values. |
 
 - **Returns:** IoWMIRegistrationControl returns a status code from the following list:
-- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoWMIRegistrationControl");
 ```
@@ -20097,7 +20097,7 @@ The IoWMISetNotificationCallback routine registers a notification callback for a
 | 2 | `Context` | `kernel_arg` | `in, opt` | `8/4B` | Specifies the value that WMI passes to the callback routine when the event occurs. |
 
 - **Returns:** This routine returns STATUS_SUCCESS on success, and the appropriate NTSTATUS error code on failure.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoWMISetNotificationCallback");
 ```
@@ -20120,7 +20120,7 @@ The IoWMISetSingleInstance routine sets the values for properties across the dat
 | 4 | `ValueBuffer` | `kernel_arg` | `in` | `8/4B` | Pointer to the buffer that contains the new values for the properties within the data block. |
 
 - **Returns:** The routine returns an NTSTATUS code. Possible return values include:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_WMI_GUID_NOT_FOUND`, `STATUS_WMI_INSTANCE_NOT_FOUND`, `STATUS_WMI_READ_ONLY`, `STATUS_WMI_SET_FAILURE`
+- **Possible Error / Status Codes:** `STATUS_WMI_GUID_NOT_FOUND`, `STATUS_WMI_INSTANCE_NOT_FOUND`, `STATUS_WMI_READ_ONLY`, `STATUS_WMI_SET_FAILURE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoWMISetSingleInstance");
 ```
@@ -20144,7 +20144,7 @@ The IoWMISetSingleItem routine sets a single property in the data block instance
 | 5 | `ValueBuffer` | `kernel_arg` | `in` | `8/4B` | Pointer to the buffer that contains the new value for the property specified by the DataItemId parameter. |
 
 - **Returns:** The routine returns an NTSTATUS code. Possible return values include:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_WMI_GUID_NOT_FOUND`, `STATUS_WMI_INSTANCE_NOT_FOUND`, `STATUS_WMI_ITEMID_NOT_FOUND`, `STATUS_WMI_READ_ONLY`, `STATUS_WMI_SET_FAILURE`
+- **Possible Error / Status Codes:** `STATUS_WMI_GUID_NOT_FOUND`, `STATUS_WMI_INSTANCE_NOT_FOUND`, `STATUS_WMI_ITEMID_NOT_FOUND`, `STATUS_WMI_READ_ONLY`, `STATUS_WMI_SET_FAILURE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoWMISetSingleItem");
 ```
@@ -20166,7 +20166,7 @@ The IoWMISuggestInstanceName routine is used to request that WMI suggest a base 
 | 3 | `SuggestedInstanceName` | `kernel_arg` | `out` | `8/4B` | A pointer to a buffer which upon successful completion will contain a UNICODE_STRING which contains the suggested instance name. The caller is responsible for freeing this buffer when it is no longer needed. |
 
 - **Returns:** IoWMISuggestInstanceName returns a status code from the following list:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_MIX`, `STATUS_UNSUCCESSFUL`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_MIX`, `STATUS_UNSUCCESSFUL`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoWMISuggestInstanceName");
 ```
@@ -20187,7 +20187,7 @@ The IoWMIWriteEvent routine delivers a given event to the user-mode WMI componen
 | 0 | `WnodeEventItem` | `kernel_arg` | `inout` | `8/4B` | Pointer to a WNODE_EVENT_ITEM structure to be delivered to the user-mode WMI components that requested notification of the event. |
 
 - **Returns:** IoWMIWriteEvent returns a status code from the following list:
-- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoWMIWriteEvent");
 ```
@@ -20285,7 +20285,7 @@ The IoWritePartitionTable routine is obsolete and is provided only to support ex
 | 4 | `PartitionBuffer` | `kernel_arg` | `in` | `8/4B` | Pointer to the drive layout buffer that contains the partition list entries. For more detailed information see DRIVE_LAYOUT_INFORMATION. |
 
 - **Returns:** IoWritePartitionTablo returns a status code of STATUS_SUCCESS if all writes were completed without error.
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`, `STATUS_DEVICE_NOT_READY`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_DEVICE_NOT_READY`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoWritePartitionTable");
 ```
@@ -20305,7 +20305,7 @@ The IoWritePartitionTableEx routine writes partition tables from the entries in 
 | 1 | `DriveLayout` | `kernel_arg` | `in` | `8/4B` | Pointer to the drive layout buffer that contains the partition list entries. For more detailed information see DRIVE_LAYOUT_INFORMATION_EX. |
 
 - **Returns:** IoWritePartitionTableEx returns a status code of STATUS_SUCCESS if all writes were completed without error.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_DEVICE_NOT_READY`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_DEVICE_NOT_READY`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("IoWritePartitionTableEx");
 ```
@@ -20486,7 +20486,7 @@ The KdChangeOption routine accesses and changes state in the kernel that is rela
 | 5 | `OutBufferNeeded` | `kernel_arg` | `out, opt` | `8/4B` | Kernel DDI parameter `OutBufferNeeded`. |
 
 - **Returns:** KdChangeOption returns STATUS_SUCCESS if it successfully carried out the requested operation. Otherwise, the return value can be one of the following error status codes: STATUS_ACCESS_DENIED STATUS_INVALID_INFO_CLASS STATUS_INVALID_PARAMETER STATUS_DEBUGGER_INACTIVE
-- **Possible Error / Status Codes:** `STATUS_DEBUGGER_INACTIVE`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_DEBUGGER_INACTIVE`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("KdChangeOption");
 ```
@@ -20559,7 +20559,7 @@ The KdDisableDebugger routine disables the kernel debugger. In `ntoskrnl.exe`, i
 - **Callers (4 across corpus):** `ntoskrnl!KeCheckedKernelInitialize`, `ntoskrnl!KiFilterFiberContext`, `ntoskrnl!NtSystemDebugControl`, `ntoskrnl!sub_140C7BCCD`
 
 - **Returns:** KdDisableDebugger returns STATUS_SUCCESS if the kernel debugger was successfully disabled. Otherwise, the return value can be one of the following error status codes: STATUS_ACCESS_DENIED STATUS_DEBUGGER_INACTIVE
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_DEBUGGER_INACTIVE`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_DEBUGGER_INACTIVE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("KdDisableDebugger");
 ```
@@ -20575,7 +20575,7 @@ The KdEnableDebugger routine re-enables the kernel debugger after a call to the 
 - **Callers (5 across corpus):** `ntoskrnl!KdpStub`, `ntoskrnl!KeCheckedKernelInitialize`, `ntoskrnl!KiFilterFiberContext`, `ntoskrnl!NtSystemDebugControl`, `ntoskrnl!sub_140C7C940`
 
 - **Returns:** KdEnableDebugger returns STATUS_SUCCESS if the kernel debugger was successfully re-enabled. Otherwise, the return value can be one of the following error status codes: STATUS_ACCESS_DENIED STATUS_DEBUGGER_INACTIVE
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_DEBUGGER_INACTIVE`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_DEBUGGER_INACTIVE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("KdEnableDebugger");
 ```
@@ -21068,7 +21068,7 @@ Adds a triage dump data block to a triage dump data block array. In `ntoskrnl.ex
 | 2 | `Size` | `kernel_arg` | `in` | `8/4B` | The size of the data block, in bytes. |
 
 - **Returns:** Returns STATUS_SUCCESS if the data block was successfully added. Otherwise returns an appropriate NTSTATUS value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("KeAddTriageDumpDataBlock");
 ```
@@ -21462,7 +21462,7 @@ The KeConvertAuxiliaryCounterToPerformanceCounter routine converts the specified
 | 2 | `ConversionError` | `kernel_arg` | `out, opt` | `8/4B` | A pointer to a variable that contains the estimated conversion error in units of nanosecond. |
 
 - **Returns:** KeConvertAuxiliaryCounterToPerformanceCounter can return one of the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("KeConvertAuxiliaryCounterToPerformanceCounter");
 ```
@@ -21483,7 +21483,7 @@ The KeConvertPerformanceCounterToAuxiliaryCounter routine converts the specified
 | 2 | `ConversionError` | `kernel_arg` | `out, opt` | `8/4B` | A pointer to a variable that contains the estimated conversion error in units of nanosecond. |
 
 - **Returns:** KeConvertPerformanceCounterToAuxiliaryCounter can return one of the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("KeConvertPerformanceCounterToAuxiliaryCounter");
 ```
@@ -21564,7 +21564,7 @@ The KeDelayExecutionThread routine puts the current thread into an alertable or 
 | 2 | `Interval` | `kernel_arg` | `in` | `8/4B` | Specifies the absolute or relative time, in units of 100 nanoseconds, for which the wait is to occur. |
 
 - **Returns:** KeDelayExecutionThread returns one of the following values that describes how the delay was completed: Note that the NT_SUCCESS macro recognizes all of these status values as "success" values.
-- **Possible Error / Status Codes:** `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_KERNEL_APC`, `STATUS_TIMEOUT`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_KERNEL_APC`, `STATUS_TIMEOUT`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("KeDelayExecutionThread");
 ```
@@ -21583,7 +21583,7 @@ The KeDeregisterBoundCallback routine deregisters a user-mode bound exception ca
 | 0 | `Handle` | `kernel_arg` | `in` | `8/4B` | Specifies the value returned by KeRegisterBoundCallback when the callback was registered. |
 
 - **Returns:** The KeDeregisterBoundCallback routine returns STATUS_SUCCESS if the callback is successfully removed. It returns STATUS_INVALID_HANDLE if no callback matching the provided Handle value is found.
-- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("KeDeregisterBoundCallback");
 ```
@@ -21642,7 +21642,7 @@ The KeDeregisterNmiCallback routine deregisters a nonmaskable interrupt (NMI) ca
 | 0 | `Handle` | `kernel_arg` | `in` | `8/4B` | Specifies the value returned by KeRegisterNmiCallback when the NMI callback was registered. |
 
 - **Returns:** The KeDeregisterNmiCallback routine returns STATUS_SUCCESS if the callback is successfully removed. It returns STATUS_INVALID_HANDLE if no callback matching the provided Handle value is found.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("KeDeregisterNmiCallback");
 ```
@@ -22201,7 +22201,7 @@ The KeGetProcessorNumberFromIndex routine converts a systemwide processor index 
 | 1 | `ProcNumber` | `kernel_arg` | `out` | `8/4B` | A pointer to a caller-allocated PROCESSOR_NUMBER structure into which the routine writes the group number and group-relative processor number of the processor that is identified by ProcIndex . |
 
 - **Returns:** KeGetProcessorNumberFromIndex returns STATUS_SUCCESS if the call is successful. Possible error return values include the following:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("KeGetProcessorNumberFromIndex");
 ```
@@ -22315,7 +22315,7 @@ The KeInitializeCrashDumpHeader routine supplies the header information the syst
 | 4 | `BufferNeeded` | `kernel_arg` | `out, opt` | `8/4B` | Optionally, a pointer to a variable that receives the size necessary to hold the complete header information. |
 
 - **Returns:** KeInitializeCrashDumpHeader returns STATUS_SUCCESS on success, or the appropriate NTSTATUS error code on failure.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_1`, `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_1`, `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_PARAMETER_4`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("KeInitializeCrashDumpHeader");
 ```
@@ -23333,7 +23333,7 @@ The KeQueryAuxiliaryCounterFrequency routine returns frequency of the auxiliary 
 | 0 | `AuxiliaryCounterFrequency` | `kernel_arg` | `out, opt` | `8/4B` | A pointer to a variable to which KeQueryAuxiliaryCounterFrequency writes the auxiliary counter frequency, in ticks per second. This parameter can be NULL. |
 
 - **Returns:** KeQueryAuxiliaryCounterFrequency can return one of the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("KeQueryAuxiliaryCounterFrequency");
 ```
@@ -23351,8 +23351,8 @@ The KeQueryDpcWatchdogInformation routine returns the deferred procedure call (D
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WatchdogInformation` | `kernel_arg` | `out` | `8/4B` | A pointer to a caller-supplied KDPC_WATCHDOG_INFORMATION structure. The routine writes the current DPC watchdog timer values to this structure. |
 
-- **Returns:** KeQueryDpcWatchdogInformation returns an NTSTATUS value. Possible return values include the following status codes.
-- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_SUCCESS`
+- **Returns:** KeQueryDpcWatchdogInformation returns an NTSTATUS value. See the documented error/status codes listed below.
+- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("KeQueryDpcWatchdogInformation");
 ```
@@ -23421,7 +23421,7 @@ The KeQueryHardwareCounterConfiguration routine queries the operating system for
 | 2 | `Count` | `kernel_arg` | `out` | `8/4B` | A pointer to a location into which the routine writes the number of array elements that it has written to the buffer that is pointed to by the *CounterArray* parameter. |
 
 - **Returns:** KeQueryHardwareCounterConfiguration returns STATUS_SUCCESS if the call is successful.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("KeQueryHardwareCounterConfiguration");
 ```
@@ -23523,7 +23523,7 @@ The KeQueryLogicalProcessorRelationship routine gets information about the relat
 | 3 | `Length` | `kernel_arg` | `inout` | `8/4B` | A pointer to a location that contains the size, in bytes, of the buffer that is pointed to by *Information*. |
 
 - **Returns:** KeQueryLogicalProcessorRelationship returns STATUS_SUCCESS if the call is successful.
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_UNSUCCESSFUL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("KeQueryLogicalProcessorRelationship");
 ```
@@ -24738,7 +24738,7 @@ The KeRestoreFloatingPointState routine restores the nonvolatile floating-point 
 | 0 | `FloatSave` | `kernel_arg` | `in` | `8/4B` | A pointer to the KFLOATING_SAVE structure that was passed in the preceding call to KeSaveFloatingPointState . |
 
 - **Returns:** KeRestoreFloatingPointState returns STATUS_SUCCESS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("KeRestoreFloatingPointState");
 ```
@@ -24832,7 +24832,7 @@ The KeSaveExtendedProcessorState routine saves extended processor state informat
 | 1 | `XStateSave` | `kernel_arg` | `out` | `8/4B` | A pointer to a caller-allocated buffer into which the routine writes an XSTATE_SAVE structure. |
 
 - **Returns:** KeSaveExtendedProcessorState returns STATUS_SUCCESS if the call is successful. Possible error return values include the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("KeSaveExtendedProcessorState");
 ```
@@ -24851,7 +24851,7 @@ The KeSaveFloatingPointState routine saves the nonvolatile floating-point contex
 | 0 | `FloatSave` | `kernel_arg` | `out` | `8/4B` | Pointer to a caller-allocated resident buffer, which must be at least sizeof ( KFLOATING_SAVE ). |
 
 - **Returns:** KeSaveFloatingPointState returns STATUS_SUCCESS if it saved the current thread's floating-point context and set up a fresh floating-point context for the caller. Otherwise, it returns one of the following error status codes.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ILLEGAL_FLOAT_CONTEXT`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_ILLEGAL_FLOAT_CONTEXT`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("KeSaveFloatingPointState");
 ```
@@ -25019,7 +25019,7 @@ The KeSetHardwareCounterConfiguration routine specifies a list of hardware count
 | 1 | `Count` | `kernel_arg` | `in` | `8/4B` | Specifies the number of elements in the array that is pointed to by the *CounterArray* parameter. |
 
 - **Returns:** KeSetHardwareCounterConfiguration returns STATUS_SUCCESS if the call is successful.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_WMI_ALREADY_ENABLED`, `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_WMI_ALREADY_ENABLED`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("KeSetHardwareCounterConfiguration");
 ```
@@ -25259,7 +25259,7 @@ The KeSetTargetProcessorDpcEx routine specifies the processor that a DPC routine
 | 1 | `ProcNumber` | `kernel_arg` | `in` | `8/4B` | A pointer to a caller-allocated PROCESSOR_NUMBER structure that identifies the target processor on which the DPC will be queued and executed. This structure specifies a group and a processor within this group. |
 
 - **Returns:** KeSetTargetProcessorDpcEx returns STATUS_SUCCESS if the call is successful. Otherwise, it returns the following:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("KeSetTargetProcessorDpcEx");
 ```
@@ -25859,7 +25859,7 @@ The KeWaitForMultipleObjects routine puts the current thread into an alertable o
 | 7 | `WaitBlockArray` | `kernel_arg` | `out, opt` | `8/4B` | A pointer to a caller-allocated KWAIT_BLOCK array. If *Count* <= THREAD_WAIT_OBJECTS, then *WaitBlockArray* can be NULL. |
 
 - **Returns:** KeWaitForMultipleObjects can return one of the following: | Return code | Description | |--|--| | STATUS_SUCCESS | The caller specified WaitAll for the _WaitType_ parameter and all dispatcher objects in the _Object_ array have been set to the signaled state.
-- **Possible Error / Status Codes:** `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_MUTANT_LIMIT_EXCEEDED`, `STATUS_KERNEL_APC`, `STATUS_SUCCESS`, `STATUS_TIMEOUT`, `STATUS_WAIT_0`, `STATUS_WAIT_63`, `STATUS_ABANDONED_WAIT_0`, `STATUS_ABANDONED_WAIT_63`
+- **Possible Error / Status Codes:** `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_MUTANT_LIMIT_EXCEEDED`, `STATUS_KERNEL_APC`, `STATUS_TIMEOUT`, `STATUS_WAIT_0`, `STATUS_WAIT_63`, `STATUS_ABANDONED_WAIT_0`, `STATUS_ABANDONED_WAIT_63`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("KeWaitForMultipleObjects");
 ```
@@ -25901,7 +25901,7 @@ The KeWaitForSingleObject routine puts the current thread into a wait state unti
 | 4 | `Timeout` | `kernel_arg` | `in, opt` | `8/4B` | Pointer to a time-out value that specifies the absolute or relative time, in 100-nanosecond units, at which the wait is to be completed. |
 
 - **Returns:** KeWaitForSingleObject can return one of the following. The NT_SUCCESS macro recognizes all of these status values as "success" values.
-- **Possible Error / Status Codes:** `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_MUTANT_LIMIT_EXCEEDED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_MUTANT_LIMIT_EXCEEDED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("KeWaitForSingleObject");
 ```
@@ -26330,7 +26330,7 @@ The LsaCallAuthenticationPackage function is used by a logon application to comm
 | 6 | `ProtocolStatus` | `kernel_arg` | `out` | `8/4B` | If the function succeeds, this parameter receives an NTSTATUS code that indicates the completion status of the authentication package. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS. Check the ProtocolStatus parameter to obtain the status returned by the authentication package.
-- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_SUCCESS`, `STATUS_QUOTA_EXCEEDED`, `STATUS_NO_SUCH_PACKAGE`, `STATUS_PKINIT_FAILURE`, `STATUS_PKINIT_CLIENT_FAILURE`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_QUOTA_EXCEEDED`, `STATUS_NO_SUCH_PACKAGE`, `STATUS_PKINIT_FAILURE`, `STATUS_PKINIT_CLIENT_FAILURE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("LsaCallAuthenticationPackage");
 ```
@@ -26349,7 +26349,7 @@ The LsaDeregisterLogonProcess function deletes the caller's logon application co
 | 0 | `LsaHandle` | `kernel_arg` | `in` | `8/4B` | Handle obtained from a LsaRegisterLogonProcess or LsaConnectUntrusted call. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS. If the function fails, the return value is an NTSTATUS code. For more information, see LSA Policy Function Return Values . The LsaNtStatusToWinError function converts an NTSTATUS code to a Windows error code.
-- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("LsaDeregisterLogonProcess");
 ```
@@ -26368,7 +26368,7 @@ The LsaFreeReturnBuffer function frees the memory used by a buffer previously al
 | 0 | `Buffer` | `kernel_arg` | `in` | `8/4B` | Pointer to the buffer to be freed. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS. If the function fails, the return value is an NTSTATUS code. For more information, see LSA Policy Function Return Values . The LsaNtStatusToWinError function converts an NTSTATUS code to a Windows error code.
-- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("LsaFreeReturnBuffer");
 ```
@@ -26399,8 +26399,8 @@ The LsaLogonUser function authenticates a security principal's logon data by usi
 | 12 | `Quotas` | `kernel_arg` | `out` | `8/4B` | When a primary token is returned, this parameter receives a QUOTA_LIMITS structure that contains the process quota limits assigned to the newly logged on user's initial process. |
 | 13 | `SubStatus` | `kernel_arg` | `out` | `8/4B` | If the logon failed due to account restrictions, this parameter receives information about why the logon failed. |
 
-- **Returns:** If the function succeeds, the function returns STATUS_SUCCESS. If the function fails, it returns an NTSTATUS code, which can be one of the following values.
-- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_SUCCESS`, `STATUS_QUOTA_EXCEEDED`, `STATUS_ACCOUNT_RESTRICTION`, `STATUS_BAD_VALIDATION_CLASS`, `STATUS_LOGON_FAILURE`, `STATUS_NO_LOGON_SERVERS`, `STATUS_NO_SUCH_PACKAGE`, `STATUS_PKINIT_FAILURE`, `STATUS_PKINIT_CLIENT_FAILURE`
+- **Returns:** If the function succeeds, the function returns STATUS_SUCCESS. If the function fails, it returns an NTSTATUS code, which can be one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_QUOTA_EXCEEDED`, `STATUS_ACCOUNT_RESTRICTION`, `STATUS_BAD_VALIDATION_CLASS`, `STATUS_LOGON_FAILURE`, `STATUS_NO_LOGON_SERVERS`, `STATUS_NO_SUCH_PACKAGE`, `STATUS_PKINIT_FAILURE`, `STATUS_PKINIT_CLIENT_FAILURE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("LsaLogonUser");
 ```
@@ -26421,7 +26421,7 @@ The LsaLookupAuthenticationPackage function obtains the unique identifier of an 
 | 2 | `AuthenticationPackage` | `kernel_arg` | `out` | `8/4B` | Pointer to a ULONG that receives the authentication package identifier. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS. If the function fails, the return value is an NTSTATUS code.
-- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_SUCCESS`, `STATUS_NO_SUCH_PACKAGE`, `STATUS_NAME_TOO_LONG`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_NO_SUCH_PACKAGE`, `STATUS_NAME_TOO_LONG`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("LsaLookupAuthenticationPackage");
 ```
@@ -26442,7 +26442,7 @@ The LsaRegisterLogonProcess function establishes a connection to the LSA server 
 | 2 | `SecurityMode` | `kernel_arg` | `out` | `8/4B` | The value returned is not meaningful and should be ignored. |
 
 - **Returns:** If the function succeeds, the return value is STATUS_SUCCESS. If the function fails, the return value is an NTSTATUS code.
-- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_SUCCESS`, `STATUS_PORT_CONNECTION_REFUSED`, `STATUS_NAME_TOO_LONG`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_PORT_CONNECTION_REFUSED`, `STATUS_NAME_TOO_LONG`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("LsaRegisterLogonProcess");
 ```
@@ -26535,7 +26535,7 @@ The MmAdvanceMdl routine advances the beginning of an MDL's virtual memory range
 | 1 | `NumberOfBytes` | `kernel_arg` | `in` | `8/4B` | Specifies the number of bytes to advance the beginning of the MDL. |
 
 - **Returns:** MmAdvanceMdl returns an NTSTATUS code. The possible return values include:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("MmAdvanceMdl");
 ```
@@ -26708,8 +26708,8 @@ The MmAllocateMdlForIoSpace routine allocates an MDL and initializes this MDL to
 | 1 | `NumberOfEntries` | `kernel_arg` | `in` | `8/4B` | The number of elements in the MM_PHYSICAL_ADDRESS_LIST array pointed to by *PhysicalAddressList*. |
 | 2 | `NewMdl` | `kernel_arg` | `out` | `8/4B` | A pointer to a location to which the routine writes a pointer to the newly allocated MDL. |
 
-- **Returns:** MmAllocateMdlForIoSpace returns STATUS_SUCCESS if it is successful. Possible error return values include the following status codes.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_1`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Returns:** MmAllocateMdlForIoSpace returns STATUS_SUCCESS if it is successful. See the documented error/status codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_1`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("MmAllocateMdlForIoSpace");
 ```
@@ -26974,7 +26974,7 @@ The MmCopyMemory routine copies the specified range of virtual or physical memor
 | 4 | `NumberOfBytesTransferred` | `kernel_arg` | `out` | `8/4B` | A pointer to a location to which the routine writes the number of bytes successfully copied from the *SourceAddress* location to the buffer at *TargetAddress*. |
 
 - **Returns:** MmCopyMemory returns STATUS_SUCCESS if the entire range has been copied successfully. Otherwise, an error status is returned and the caller must inspect the output value pointed to by the *NumberOfBytesTransferred* parameter to determine how many bytes were actually copied.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PARAMETER_3`, `STATUS_CANT_WAIT`, `STATUS_INVALID_PARAMETER_1`, `STATUS_PAGE_FAULT_DEMAND_ZERO`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PARAMETER_3`, `STATUS_CANT_WAIT`, `STATUS_INVALID_PARAMETER_1`, `STATUS_PAGE_FAULT_DEMAND_ZERO`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("MmCopyMemory");
 ```
@@ -27870,7 +27870,7 @@ This function maps physical pages described by a memory descriptor list (MDL) in
 | 3 | `DriverContext` | `kernel_arg` | `in` | `8/4B` | A pointer to a driver-defined context. The driver's callback function can store any status information in the driver context and then examine the value, when the callback is invoked. |
 
 - **Returns:** If the callback function pointed to by DriverRoutine was invoked, this function returns STATUS_SUCCESS. The function returns an appropriate NTSTATUS value if the MDL could not be mapped or the callback function could not be invoked.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("MmMapMdl");
 ```
@@ -28138,7 +28138,7 @@ The MmPrefetchPages routine reads groups of pages from secondary storage in the 
 | 1 | `ReadLists` | `kernel_arg` | `in` | `8/4B` | A pointer to an array of read-lists to be prefetched. |
 
 - **Returns:** MmPrefetchPages returns STATUS_SUCCESS or an appropriate error status representing the final completion status of the operation.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER_1`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER_1`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("MmPrefetchPages");
 ```
@@ -28237,7 +28237,7 @@ The MmProtectDriverSection read-only protects a section of a loaded driver by us
 | 2 | `Flags` | `kernel_arg` | `in` | `8/4B` | Specify the flags which controls the operation: MM_PROTECT_DRIVER_SECTION_ALLOW_UNLOAD – Used to specify that the driver can still be unloaded after the section has been protected. |
 
 - **Returns:** MmProtectDriverSection returns a NTSTATUS value which indicates the result of the operation:
-- **Possible Error / Status Codes:** `STATUS_INVALID_DEVICE_STATE`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_ADDRESS`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_ALREADY_COMMITTED`, `STATUS_ACCESS_VIOLATION`, `STATUS_NOT_SUPPORTED`, `STATUS_SHARING_VIOLATION`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_DEVICE_STATE`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_ADDRESS`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_ALREADY_COMMITTED`, `STATUS_ACCESS_VIOLATION`, `STATUS_NOT_SUPPORTED`, `STATUS_SHARING_VIOLATION`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("MmProtectDriverSection");
 ```
@@ -28258,7 +28258,7 @@ The MmProtectMdlSystemAddress routine sets the protection type for a memory addr
 | 1 | `NewProtect` | `kernel_arg` | `in` | `8/4B` | Specifies the new protection setting for the memory pages. Drivers should specify one of the following values: PAGE_NOACCESS The underlying memory pages cannot be read or written. |
 
 - **Returns:** MmProtectMdlSystemAddress returns an NTSTATUS code. The possible return values include:
-- **Possible Error / Status Codes:** `STATUS_NOT_MAPPED_VIEW`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NOT_MAPPED_VIEW`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PAGE_PROTECTION`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("MmProtectMdlSystemAddress");
 ```
@@ -28905,7 +28905,7 @@ The ZwAllocateLocallyUniqueId routine allocates a locally unique identifier (LUI
 | 0 | `Luid` | `kernel_arg` | `in` | `8/4B` | Pointer to a caller-allocated buffer to receive a copy of the source LUID structure. The buffer must be at least sizeof(*LUID*). |
 
 - **Returns:** ZwAllocateLocallyUniqueId returns STATUS_SUCCESS if the operation succeeds or the appropriate NTSTATUS value if the operation fails. If the output parameter cannot be written to, the routine returns STATUS_ACCESS_VIOLATION.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_VIOLATION`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_VIOLATION`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtAllocateLocallyUniqueId");
 ```
@@ -28947,7 +28947,7 @@ The NtAllocateVirtualMemory routine reserves, commits, or both, a region of page
 | 5 | `Protect` | `kernel_arg` | `in` | `8/4B` | A bitmask containing page protection flags that specify the protection desired for the committed region of pages. |
 
 - **Returns:** NtAllocateVirtualMemory returns either STATUS_SUCCESS or an error status code. Possible error status codes include the following: STATUS_ACCESS_DENIED STATUS_ALREADY_COMMITTED STATUS_COMMITMENT_LIMIT STATUS_CONFLICTING_ADDRESSES STATUS_INSUFFICIENT_RESOURCES STATUS_INVALID_HANDLE...
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_ALREADY_COMMITTED`, `STATUS_COMMITMENT_LIMIT`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_NO_MEMORY`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_ALREADY_COMMITTED`, `STATUS_COMMITMENT_LIMIT`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_NO_MEMORY`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtAllocateVirtualMemory");
 ```
@@ -29010,7 +29010,7 @@ The NtClose routine closes an object handle. In `ntoskrnl.exe`, it accepts 1 par
 | 0 | `Handle` | `kernel_arg` | `in` | `8/4B` | Handle to an object of any type. |
 
 - **Returns:** NtClose returns STATUS_SUCCESS on success, or the appropriate NTSTATUS error code such as the following.
-- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_HANDLE_NOT_CLOSABLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtClose");
 ```
@@ -29030,7 +29030,7 @@ The ZwCommitComplete routine notifies KTM that the calling resource manager has 
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** ZwCommitComplete returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_NOT_REQUESTED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_NOT_REQUESTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtCommitComplete");
 ```
@@ -29050,7 +29050,7 @@ The ZwCommitEnlistment routine initiates the commit operation for a specified en
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** ZwCommitEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_ENLISTMENT_NOT_SUPERIOR`, `STATUS_TRANSACTION_RESPONSE_NOT_ENLISTED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_TRANSACTION_NOT_ACTIVE`, `STATUS_TRANSACTION_ALREADY_ABORTED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_ENLISTMENT_NOT_SUPERIOR`, `STATUS_TRANSACTION_RESPONSE_NOT_ENLISTED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_TRANSACTION_NOT_ACTIVE`, `STATUS_TRANSACTION_ALREADY_ABORTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtCommitEnlistment");
 ```
@@ -29070,7 +29070,7 @@ The ZwCommitTransaction routine initiates a commit operation for a specified tra
 | 1 | `Wait` | `kernel_arg` | `in` | `8/4B` | A Boolean value that the caller sets to TRUE for synchronous operation or FALSE for asynchronous operation. If this parameter is TRUE , the call returns after the commit operation is complete. |
 
 - **Returns:** ZwCommitTransaction returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_SUPERIOR_EXISTS`, `STATUS_TRANSACTION_ALREADY_ABORTED`, `STATUS_TRANSACTION_ALREADY_COMMITTED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_SUPERIOR_EXISTS`, `STATUS_TRANSACTION_ALREADY_ABORTED`, `STATUS_TRANSACTION_ALREADY_COMMITTED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_PENDING`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtCommitTransaction");
 ```
@@ -29162,7 +29162,7 @@ The ZwCreateEnlistment routine creates a new enlistment object for a transaction
 | 7 | `EnlistmentKey` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to caller-defined information that uniquely identifies the enlistment. The resource manager receives this pointer when it calls ZwGetNotificationResourceManager or when KTM calls the ResourceManagerNotification callback routine. |
 
 - **Returns:** ZwCreateEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_TRANSACTIONMANAGER_NOT_ONLINE`, `STATUS_TRANSACTION_NOT_ACTIVE`, `STATUS_TRANSACTION_SUPERIOR_EXISTS`, `STATUS_TM_VOLATILE`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_TRANSACTIONMANAGER_NOT_ONLINE`, `STATUS_TRANSACTION_NOT_ACTIVE`, `STATUS_TRANSACTION_SUPERIOR_EXISTS`, `STATUS_TM_VOLATILE`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtCreateEnlistment");
 ```
@@ -29188,7 +29188,7 @@ The ZwCreateEvent routine creates an event object, sets the initial state of the
 | 4 | `InitialState` | `kernel_arg` | `in` | `8/4B` | The initial state of the event object. Set to TRUE to initialize the event object to the Signaled state. Set to FALSE to initialize the event object to the not-Signaled state. |
 
 - **Returns:** ZwCreateEvent returns STATUS_SUCCESS or an appropriate error status. Possible error status codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_INSUFFICIENT_RESOURCES | Resources required by this function could not be allocated.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INVALID_PARAMETER_4`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtCreateEvent");
 ```
@@ -29218,7 +29218,7 @@ The NtCreateFile routine creates a new file or opens an existing file.
 | 10 | `EaLength` | `kernel_arg` | `in` | `8/4B` | For device and intermediate drivers, this parameter must be zero. |
 
 - **Returns:** NtCreateFile returns STATUS_SUCCESS on success or an appropriate NTSTATUS error code on failure.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_FILE_LOCK_CONFLICT`
+- **Possible Error / Status Codes:** `STATUS_FILE_LOCK_CONFLICT`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtCreateFile");
 ```
@@ -29243,7 +29243,7 @@ The ZwCreateResourceManager routine creates a resource manager object .
 | 6 | `Description` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a caller-supplied UNICODE_STRING structure that contains a NULL-terminated string. |
 
 - **Returns:** ZwCreateResourceManager returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_OBJECT_EXPIRED`, `STATUS_INVALID_PARAMETER`, `STATUS_TM_VOLATILE`, `STATUS_OBJECT_NAME_COLLISION`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_OBJECT_EXPIRED`, `STATUS_INVALID_PARAMETER`, `STATUS_TM_VOLATILE`, `STATUS_OBJECT_NAME_COLLISION`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtCreateResourceManager");
 ```
@@ -29269,7 +29269,7 @@ The NtCreateSection routine creates a section object. In `ntoskrnl.exe`, it acce
 | 6 | `FileHandle` | `kernel_arg` | `in, opt` | `8/4B` | Optionally specifies a handle for an open file object. If the value of FileHandle is NULL, the section is backed by the paging file. Otherwise, the section is backed by the specified file. |
 
 - **Returns:** NtCreateSection returns STATUS_SUCCESS on success, or the appropriate NTSTATUS error code on failure.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_FILE_LOCK_CONFLICT`, `STATUS_INVALID_FILE_FOR_SECTION`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_MAPPED_FILE_SIZE_ZERO`, `STATUS_SECTION_TOO_BIG`
+- **Possible Error / Status Codes:** `STATUS_FILE_LOCK_CONFLICT`, `STATUS_INVALID_FILE_FOR_SECTION`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_MAPPED_FILE_SIZE_ZERO`, `STATUS_SECTION_TOO_BIG`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtCreateSection");
 ```
@@ -29297,7 +29297,7 @@ The ZwCreateTransaction routine creates a transaction object . In `ntoskrnl.exe`
 | 9 | `Description` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a caller-supplied UNICODE_STRING structure that contains a NULL-terminated string. |
 
 - **Returns:** ZwCreateTransaction returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_ACL`, `STATUS_INVALID_SID`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_ACL`, `STATUS_INVALID_SID`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtCreateTransaction");
 ```
@@ -29321,7 +29321,7 @@ The ZwCreateTransactionManager routine creates a new transaction manager object.
 | 5 | `CommitStrength` | `kernel_arg` | `in, opt` | `8/4B` | Reserved for future use. This parameter must be zero. |
 
 - **Returns:** ZwCreateTransactionManager returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_LOG_CORRUPTION_DETECTED`, `STATUS_INVALID_ACL`, `STATUS_INVALID_SID`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_LOG_CORRUPTION_DETECTED`, `STATUS_INVALID_ACL`, `STATUS_INVALID_SID`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtCreateTransactionManager");
 ```
@@ -29358,7 +29358,7 @@ The ZwDeleteFile routine deletes the specified file. In `ntoskrnl.exe`, it accep
 | 0 | `ObjectAttributes` | `kernel_arg` | `in` | `8/4B` | A pointer to an OBJECT_ATTRIBUTES structure that contains the attributes supplied by the caller to be used for the file object. |
 
 - **Returns:** ZwDeleteFile returns STATUS_SUCCESS or an appropriate error status representing the final completion status of the operation.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_OBJECT_PATH_NOT_FOUND`, `STATUS_OBJECT_PATH_SYNTAX_BAD`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_OBJECT_PATH_NOT_FOUND`, `STATUS_OBJECT_PATH_SYNTAX_BAD`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtDeleteFile");
 ```
@@ -29387,7 +29387,7 @@ The ZwDeviceIoControlFile routine sends a control code directly to a specified d
 | 9 | `OutputBufferLength` | `kernel_arg` | `in` | `8/4B` | Size, in bytes, of the buffer at OutputBuffer. If OutputBuffer is NULL, set OutputBufferLength to zero. |
 
 - **Returns:** ZwDeviceIoControlFile returns STATUS_SUCCESS if the underlying driver(s) successfully carried out the requested operation. Otherwise, the return value can be an error status code propagated from an underlying driver. Possible error status codes include the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtDeviceIoControlFile");
 ```
@@ -29414,7 +29414,7 @@ The ZwDuplicateObject routine creates a handle that is a duplicate of the specif
 | 6 | `Options` | `kernel_arg` | `in` | `8/4B` | A set of flags to control the behavior of the duplication operation. Set this parameter to zero or to the bitwise OR of one or more of the following flags. |
 
 - **Returns:** ZwDuplicateObject returns STATUS_SUCCESS if the call is successful. Otherwise, it returns an appropriate error status code.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtDuplicateObject");
 ```
@@ -29441,7 +29441,7 @@ The NtDuplicateToken function creates a handle to a new access token that duplic
 | 5 | `NewTokenHandle` | `kernel_arg` | `out` | `8/4B` | A pointer to a caller-allocated variable, of type HANDLE, that receives a handle to the new token. This parameter is required and cannot be NULL. |
 
 - **Returns:** NtDuplicateToken returns STATUS_SUCCESS if the call is successful. Possible error return codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_ACCESS_VIOLATION | A memory access violation occurred.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_SUCCESS`, `STATUS_ACCESS_VIOLATION`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_ACCESS_VIOLATION`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtDuplicateToken");
 ```
@@ -29481,7 +29481,7 @@ The ZwEnumerateTransactionObject routine enumerates the KTM objects on a compute
 | 4 | `ReturnLength` | `kernel_arg` | `out` | `8/4B` | A pointer to a caller-allocated location that receives the number of bytes that ZwEnumerateTransactionObject returns in the *ObjectCursor* buffer, including the length of the KTMOBJECT_CURSOR structure and the length of all returned GUIDs. |
 
 - **Returns:** ZwEnumerateTransactionObject returns STATUS_SUCCESS if the operation succeeds but the routine has not enumerated all the objects.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NO_MORE_ENTRIES`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_NO_MORE_ENTRIES`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtEnumerateTransactionObject");
 ```
@@ -29520,7 +29520,7 @@ The NtFreeVirtualMemory routine releases, decommits, or both releases and decomm
 | 3 | `FreeType` | `kernel_arg` | `in` | `8/4B` | A bitmask containing flags that describe the type of free operation that NtFreeVirtualMemory will perform for the specified region of pages. |
 
 - **Returns:** NtFreeVirtualMemory returns either STATUS_SUCCESS or an error status code. Possible error status codes include the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtFreeVirtualMemory");
 ```
@@ -29564,7 +29564,7 @@ The NtFsControlFile routine sends a control code directly to a specified file sy
 | 9 | `OutputBufferLength` | `kernel_arg` | `in` | `8/4B` | Size, in bytes, of the buffer at OutputBuffer. This value is ignored if OutputBuffer is NULL. |
 
 - **Returns:** NtFsControlFile returns STATUS_SUCCESS if the control operation was successfully queued to the I/O system.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtFsControlFile");
 ```
@@ -29604,7 +29604,7 @@ The ZwGetNotificationResourceManager routine retrieves the next transaction noti
 | 6 | `AsynchronousContext` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a ULONG value. This pointer must be NULL . |
 
 - **Returns:** ZwGetNotificationResourceManager returns STATUS_SUCCESS if the operation succeeds and a notification is available. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_TIMEOUT`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_TIMEOUT`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtGetNotificationResourceManager");
 ```
@@ -29663,7 +29663,7 @@ The NtLockFile routine requests a byte-range lock for the specified file.
 | 9 | `ExclusiveLock` | `kernel_arg` | `in` | `8/4B` | If TRUE, byte-range lock is exclusive; otherwise, shared lock. |
 
 - **Returns:** The NtLockFile routine returns STATUS_SUCCESS or an appropriate error NTSTATUS value.
-- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`, `STATUS_LOCK_NOT_GRANTED`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_LOCK_NOT_GRANTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtLockFile");
 ```
@@ -29711,7 +29711,7 @@ The ZwMapViewOfSection routine maps a view of a section into the virtual address
 | 9 | `Win32Protect` | `kernel_arg` | `in` | `8/4B` | Specifies the page protection to be applied to the mapped view. For section objects created with the SEC_IMAGE attribute, the Win32Protect parameter has no effect, and can be set to any valid value such as PAGE_READONLY. |
 
 - **Returns:** ZwMapViewOfSection returns an NTSTATUS value. Possible return values include the following: | Return code | Description | |---|---| | STATUS_SUCCESS | The routine successfully performed the requested operation.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_SECTION_PROTECTION`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_SECTION_PROTECTION`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtMapViewOfSection");
 ```
@@ -29768,7 +29768,7 @@ The ZwOpenEnlistment routine obtains a handle to an existing enlistment object .
 | 4 | `ObjectAttributes` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to an OBJECT_ATTRIBUTES structure that specifies the object's attributes. |
 
 - **Returns:** ZwOpenEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_ENLISTMENT_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_ENLISTMENT_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtOpenEnlistment");
 ```
@@ -29793,7 +29793,7 @@ The NtOpenFile routine opens an existing file, directory, device, or volume.
 | 5 | `OpenOptions` | `kernel_arg` | `in` | `8/4B` | Specifies the options to apply when opening the file. For more information, see the CreateOptions parameter of NtCreateFile. |
 
 - **Returns:** NtOpenFile returns STATUS_SUCCESS or the appropriate NTSTATUS error code. In the latter case, the caller can find more information about the cause of the failure by checking the IoStatusBlock parameter.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtOpenFile");
 ```
@@ -29816,7 +29816,7 @@ The ZwOpenProcess routine opens a handle to a process object and sets the access
 | 3 | `ClientId` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a client ID that identifies the thread whose process is to be opened. This parameter must be a non-NULL pointer to a valid client ID. For more information, see the following Remarks section. |
 
 - **Returns:** ZwOpenProcess returns STATUS_SUCCESS if the call is successful. Possible return values include the following error status codes: | Return code | Description | |---|---| | STATUS_INVALID_PARAMETER_MIX | The caller either supplied an object name or failed to supply a client ID.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_MIX`, `STATUS_INVALID_CID`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_MIX`, `STATUS_INVALID_CID`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtOpenProcess");
 ```
@@ -29838,7 +29838,7 @@ The NtOpenProcessToken routine opens the access token associated with a process,
 | 2 | `TokenHandle` | `kernel_arg` | `out` | `8/4B` | Pointer to a caller-allocated variable that receives a handle to the newly opened access token. |
 
 - **Returns:** NtOpenProcessToken returns STATUS_SUCCESS or an appropriate error status. Possible error status codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_ACCESS_DENIED | *ProcessHandle* did not have PROCESS_QUERY_INFORMATION access.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtOpenProcessToken");
 ```
@@ -29862,7 +29862,7 @@ The NtOpenProcessTokenEx routine opens the access token associated with a proces
 | 3 | `TokenHandle` | `kernel_arg` | `out` | `8/4B` | Pointer to a caller-allocated variable that receives a handle to the newly opened access token. |
 
 - **Returns:** NtOpenProcessTokenEx returns STATUS_SUCCESS or an appropriate error status. Possible error status codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_ACCESS_DENIED | *ProcessHandle* did not have PROCESS_QUERY_INFORMATION access.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtOpenProcessTokenEx");
 ```
@@ -29885,7 +29885,7 @@ The ZwOpenResourceManager routine returns a handle to an existing resource manag
 | 4 | `ObjectAttributes` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to an OBJECT_ATTRIBUTES structure that specifies the object's attributes. |
 
 - **Returns:** ZwOpenResourceManager returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_RESOURCEMANAGER_NOT_FOUND`, `STATUS_TRANSACTIONMANAGER_NOT_ONLINE`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_RESOURCEMANAGER_NOT_FOUND`, `STATUS_TRANSACTIONMANAGER_NOT_ONLINE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtOpenResourceManager");
 ```
@@ -29943,7 +29943,7 @@ The NtOpenThreadTokenEx routine opens the access token associated with a thread.
 | 4 | `TokenHandle` | `kernel_arg` | `out` | `8/4B` | Pointer to a caller-allocated variable that receives a handle to the newly opened access token. |
 
 - **Returns:** NtOpenThreadTokenEx returns STATUS_SUCCESS or an appropriate error status. Possible error status codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_ACCESS_DENIED | ThreadHandle did not have THREAD_QUERY_INFORMATION access.
-- **Possible Error / Status Codes:** `STATUS_NO_TOKEN`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_UNSUCCESSFUL`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_NO_TOKEN`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_UNSUCCESSFUL`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtOpenThreadTokenEx");
 ```
@@ -29966,7 +29966,7 @@ The ZwOpenTransaction routine obtains a handle to an existing transaction object
 | 4 | `TmHandle` | `kernel_arg` | `in, opt` | `8/4B` | A handle to a transaction manager object . If this parameter is not NULL , KTM searches only for transaction objects that belong to the specified transaction manager object. If this parameter is NULL , KTM searches all transaction objects. |
 
 - **Returns:** ZwCreateTransaction returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_NOT_FOUND`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_NOT_FOUND`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtOpenTransaction");
 ```
@@ -29990,7 +29990,7 @@ The ZwOpenTransactionManager routine obtains a handle to an existing transaction
 | 5 | `OpenOptions` | `kernel_arg` | `in, opt` | `8/4B` | This parameter is not used and must be zero. |
 
 - **Returns:** ZwOpenTransactionManager returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_LOG_CORRUPTION_DETECTED`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_LOG_CORRUPTION_DETECTED`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtOpenTransactionManager");
 ```
@@ -30010,7 +30010,7 @@ The ZwPrePrepareComplete routine notifies KTM that the calling resource manager 
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** ZwPrePrepareComplete returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_NOT_REQUESTED`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_NOT_REQUESTED`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtPrePrepareComplete");
 ```
@@ -30030,7 +30030,7 @@ The ZwPrePrepareEnlistment routine initiates the pre-prepare operation for a spe
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** ZwPrePrepareEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ENLISTMENT_NOT_SUPERIOR`, `STATUS_TRANSACTION_RESPONSE_NOT_ENLISTED`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`
+- **Possible Error / Status Codes:** `STATUS_ENLISTMENT_NOT_SUPERIOR`, `STATUS_TRANSACTION_RESPONSE_NOT_ENLISTED`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtPrePrepareEnlistment");
 ```
@@ -30050,7 +30050,7 @@ The ZwPrepareComplete routine notifies KTM that the calling resource manager has
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** ZwPrepareComplete returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_NOT_REQUESTED`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_NOT_REQUESTED`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtPrepareComplete");
 ```
@@ -30070,7 +30070,7 @@ The ZwPrepareEnlistment routine initiates the prepare operation for a specified 
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** ZwPrepareEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ENLISTMENT_NOT_SUPERIOR`, `STATUS_TRANSACTION_RESPONSE_NOT_ENLISTED`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`
+- **Possible Error / Status Codes:** `STATUS_ENLISTMENT_NOT_SUPERIOR`, `STATUS_TRANSACTION_RESPONSE_NOT_ENLISTED`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtPrepareEnlistment");
 ```
@@ -30130,7 +30130,7 @@ The NtQueryDirectoryFile routine returns various kinds of information about file
 | 10 | `RestartScan` | `kernel_arg` | `in` | `8/4B` | Set to TRUE if the scan is to start at the first entry in the directory. Set to FALSE if resuming the scan from a previous call. |
 
 - **Returns:** The NtQueryDirectoryFileroutine returns STATUS_SUCCESS or an appropriate error status.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtQueryDirectoryFile");
 ```
@@ -30176,7 +30176,7 @@ ZwQueryEaFile routine returns the extended attributes (EAs) associated with the 
 | 8 | `RestartScan` | `kernel_arg` | `in` | `8/4B` | Set to TRUE if ZwQueryEaFile should begin the scan at the first entry in the file's EA list. If this parameter is set to FALSE, the routine resumes the scan from a previous call to ZwQueryEaFile. |
 
 - **Returns:** ZwQueryEaFile returns STATUS_SUCCESS or an appropriate NTSTATUS value such as the following: | Return value | Description | | ------------ | ----------- | | STATUS_EAS_NOT_SUPPORTED | The file system doesn't support EAs.
-- **Possible Error / Status Codes:** `STATUS_EA_LIST_INCONSISTENT`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`, `STATUS_EAS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_EA_LIST_INCONSISTENT`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_EAS_NOT_SUPPORTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtQueryEaFile");
 ```
@@ -30232,7 +30232,7 @@ NtQueryInformationByName returns the requested information about a file specifie
 | 4 | `FileInformationClass` | `kernel_arg` | `in` | `8/4B` | A FILE_INFORMATION_CLASS value that identifies the type of file information to return in the buffer that *FileInformation* points to. |
 
 - **Returns:** NtQueryInformationByName returns STATUS_SUCCESS upon successful completion; otherwise it returns an error code, such as one of the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtQueryInformationByName");
 ```
@@ -30255,7 +30255,7 @@ The ZwQueryInformationEnlistment routine retrieves information about a specified
 | 4 | `ReturnLength` | `kernel_arg` | `out, opt` | `8/4B` | A pointer to a caller-allocated variable that receives the length, in bytes, of the information that KTM writes to the EnlistmentInformation buffer. This parameter is optional and can be NULL . |
 
 - **Returns:** ZwQueryInformationEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtQueryInformationEnlistment");
 ```
@@ -30281,7 +30281,7 @@ The NtQueryInformationFile routine returns various kinds of information about a 
 | 4 | `FileInformationClass` | `kernel_arg` | `in` | `8/4B` | Specifies the type of information to be returned about the file, in the buffer that *FileInformation* points to. |
 
 - **Returns:** NtQueryInformationFile returns STATUS_SUCCESS or an appropriate NTSTATUS error code.
-- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_USER_APC`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtQueryInformationFile");
 ```
@@ -30329,7 +30329,7 @@ The ZwQueryInformationResourceManager routine retrieves information about a spec
 | 4 | `ReturnLength` | `kernel_arg` | `out, opt` | `8/4B` | A pointer to a caller-allocated variable that receives the length, in bytes, of the information that KTM writes to the ResourceManagerInformation buffer. This parameter is optional and can be NULL . |
 
 - **Returns:** ZwQueryInformationResourceManager returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_BUFFER_OVERFLOW`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_BUFFER_OVERFLOW`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtQueryInformationResourceManager");
 ```
@@ -30379,7 +30379,7 @@ The NtQueryInformationToken routine retrieves a specified type of information ab
 | 4 | `ReturnLength` | `kernel_arg` | `out` | `8/4B` | Pointer to a caller-allocated variable that receives the actual length, in bytes, of the information returned in the TokenInformation buffer. |
 
 - **Returns:** NtQueryInformationToken returns STATUS_SUCCESS or an appropriate error status. Possible error status codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_ACCESS_DENIED | TokenHandle did not have the required access.
-- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_ACCESS_VIOLATION`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_ACCESS_VIOLATION`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtQueryInformationToken");
 ```
@@ -30402,7 +30402,7 @@ The ZwQueryInformationTransaction routine retrieves information about a specifie
 | 4 | `ReturnLength` | `kernel_arg` | `out, opt` | `8/4B` | A pointer to a caller-allocated variable that receives the length, in bytes, of the information that KTM writes to the TransactionInformation buffer. This parameter is optional and can be NULL . |
 
 - **Returns:** ZwQueryInformationTransaction returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_OVERFLOW`
+- **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtQueryInformationTransaction");
 ```
@@ -30425,7 +30425,7 @@ The ZwQueryInformationTransactionManager routine retrieves information about a s
 | 4 | `ReturnLength` | `kernel_arg` | `out, opt` | `8/4B` | A pointer to a caller-allocated variable that receives the length, in bytes, of the information that KTM writes to the TransactionManagerInformation buffer. This parameter is optional and can be NULL . |
 
 - **Returns:** ZwQueryInformationTransactionManager returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtQueryInformationTransactionManager");
 ```
@@ -30455,7 +30455,7 @@ The NtQueryQuotaInformationFile routine retrieves quota entries associated with 
 | 8 | `RestartScan` | `kernel_arg` | `in` | `8/4B` | A Boolean value that indicates whether the scan of the quota information is to be restarted from the beginning. |
 
 - **Returns:** The NtQueryQuotaInformationFile routine returns STATUS_SUCCESS if at least one FILE_QUOTA_INFORMATION structure is returned in the Buffer parameter or an appropriate NTSTATUS value such as one of the following: | Return code | Description | | ----------- | ----------- | |...
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SID`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_QUOTA_LIST_INCONSISTENT`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SID`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_QUOTA_LIST_INCONSISTENT`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtQueryQuotaInformationFile");
 ```
@@ -30497,7 +30497,7 @@ The NtQuerySecurityObject routine retrieves a copy of an object's security descr
 | 4 | `LengthNeeded` | `kernel_arg` | `out` | `8/4B` | Pointer to a caller-allocated variable that receives the number of bytes required to store the copied security descriptor. |
 
 - **Returns:** NtQuerySecurityObject returns STATUS_SUCCESS or an appropriate error status. Possible error status codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_ACCESS_DENIED | Handle did not have the required access.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtQuerySecurityObject");
 ```
@@ -30562,7 +30562,7 @@ The NtQueryVolumeInformationFile routine retrieves information about the volume 
 | 4 | `FsInformationClass` | `kernel_arg` | `in` | `8/4B` | Type of information to be returned about the volume. Set this member to one of the following FS_INFORMATION_CLASS enumeration values. |
 
 - **Returns:** NtQueryVolumeInformationFile returns STATUS_SUCCESS or an appropriate error status.
-- **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtQueryVolumeInformationFile");
 ```
@@ -30591,7 +30591,7 @@ The NtReadFile routine reads data from an open file. In `ntoskrnl.exe`, it accep
 | 8 | `Key` | `kernel_arg` | `in, opt` | `8/4B` | Device and intermediate drivers should set this pointer to NULL. |
 
 - **Returns:** NtReadFile returns either STATUS_SUCCESS or the appropriate NTSTATUS error code.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `STATUS_PENDING`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtReadFile");
 ```
@@ -30628,7 +30628,7 @@ The ZwReadOnlyEnlistment routine sets a specified enlistment to be read-only.
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** ZwReadOnlyEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_NOT_REQUESTED`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_NOT_REQUESTED`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtReadOnlyEnlistment");
 ```
@@ -30648,7 +30648,7 @@ The ZwRecoverEnlistment routine initiates a recovery operation for the transacti
 | 1 | `EnlistmentKey` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to the enlistment key value that the resource manager previously specified as the EnlistmentKey parameter to ZwCreateEnlistment . |
 
 - **Returns:** ZwRecoverEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_PENDING`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_PENDING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtRecoverEnlistment");
 ```
@@ -30667,7 +30667,7 @@ The ZwRecoverResourceManager routine tries to recover the transaction that is as
 | 0 | `ResourceManagerHandle` | `kernel_arg` | `in` | `8/4B` | A handle to a resource manager object that was obtained by a previous call to ZwCreateResourceManager or ZwOpenResourceManager . The handle must have RESOURCEMANAGER_RECOVER access to the object. |
 
 - **Returns:** ZwRecoverResourceManager returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTIONMANAGER_NOT_ONLINE`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTIONMANAGER_NOT_ONLINE`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtRecoverResourceManager");
 ```
@@ -30686,7 +30686,7 @@ The ZwRecoverTransactionManager routine reconstructs the state of the transactio
 | 0 | `TransactionManagerHandle` | `kernel_arg` | `in` | `8/4B` | A handle to a transaction manager object that was obtained by a previous call to ZwCreateTransactionManager or ZwOpenTransactionManager . The handle must have TRANSACTIONMANAGER_RECOVER access to the object. |
 
 - **Returns:** ZwRecoverTransactionManager returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TM_VOLATILE`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TM_VOLATILE`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtRecoverTransactionManager");
 ```
@@ -30740,7 +30740,7 @@ The ZwRollbackComplete routine notifies KTM that the calling resource manager ha
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** ZwRollbackComplete returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_NOT_REQUESTED`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_NOT_REQUESTED`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtRollbackComplete");
 ```
@@ -30760,7 +30760,7 @@ The ZwRollbackEnlistment routine rolls back the transaction that is associated w
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** ZwRollbackEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtRollbackEnlistment");
 ```
@@ -30780,7 +30780,7 @@ The ZwRollbackTransaction routine initiates a rollback operation for a specified
 | 1 | `Wait` | `kernel_arg` | `in` | `8/4B` | A Boolean value that the caller sets to TRUE for synchronous operation or FALSE for asynchronous operation. If this parameter is set to TRUE , the call does not return until the rollback operation is complete. |
 
 - **Returns:** ZwRollbackTransaction returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_ALREADY_COMMITTED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_ALREADY_COMMITTED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_PENDING`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtRollbackTransaction");
 ```
@@ -30821,7 +30821,7 @@ ZwSetEaFile replaces the extended attributes (EAs) associated with a file with t
 | 3 | `Length` | `kernel_arg` | `in` | `8/4B` | Length, in bytes, of the buffer that the Buffer parameter points to. |
 
 - **Returns:** ZwSetEaFile returns STATUS_SUCCESS or an appropriate NTSTATUS value such as the following: | Return value | Description | | ------------ | ----------- | | STATUS_EA_LIST_INCONSISTENT | The EA list that Buffer points to isn't formatted correctly.
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`, `STATUS_EA_LIST_INCONSISTENT`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_EA_LIST_INCONSISTENT`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtSetEaFile");
 ```
@@ -30843,7 +30843,7 @@ The ZwSetEvent routine sets an event object to a Signaled state and attempts to 
 | 1 | `PreviousState` | `kernel_arg` | `out, opt` | `8/4B` | An optional pointer to a variable where the previous state of the event object is stored on output. |
 
 - **Returns:** ZwSetEvent returns STATUS_SUCCESS or an appropriate error status. Possible error status codes include the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtSetEvent");
 ```
@@ -30865,7 +30865,7 @@ The ZwSetInformationEnlistment routine sets information for a specified enlistme
 | 3 | `EnlistmentInformationLength` | `kernel_arg` | `in` | `8/4B` | The length, in bytes, of the buffer that the EnlistmentInformation parameter points to. |
 
 - **Returns:** ZwSetInformationEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtSetInformationEnlistment");
 ```
@@ -30892,7 +30892,7 @@ The NtSetInformationFile routine changes various kinds of information about a fi
 | 4 | `FileInformationClass` | `kernel_arg` | `in` | `8/4B` | The type of information, supplied in the buffer pointed to by FileInformation, to set for the file. |
 
 - **Returns:** NtSetInformationFile returns STATUS_SUCCESS or an appropriate error status.
-- **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PORT_ALREADY_SET`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_ACCESS_DENIED`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PORT_ALREADY_SET`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_ACCESS_DENIED`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_USER_APC`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtSetInformationFile");
 ```
@@ -30958,7 +30958,7 @@ The NtSetInformationThread routine sets the priority of a thread. In `ntoskrnl.e
 | 3 | `ThreadInformationLength` | `kernel_arg` | `in` | `8/4B` | The size, in bytes, of ThreadInformation. |
 
 - **Returns:** NtSetInformationThread returns STATUS_SUCCESS on success, or the appropriate NTSTATUS error code on failure. Possible error codes include STATUS_INFO_LENGTH_MISMATCH or STATUS_INVALID_PARAMETER.
-- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_UNSUCCESSFUL`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_SESSION`, `STATUS_THREAD_ALREADY_IN_SESSION`, `STATUS_THREAD_NOT_IN_SESSION`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_ACCESS_DENIED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_UNSUCCESSFUL`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_SESSION`, `STATUS_THREAD_ALREADY_IN_SESSION`, `STATUS_THREAD_NOT_IN_SESSION`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtSetInformationThread");
 ```
@@ -30984,7 +30984,7 @@ The NtSetInformationToken routine modifies information in a specified token. The
 | 3 | `TokenInformationLength` | `kernel_arg` | `in` | `8/4B` | Size, in bytes, of the structure passed in the TokenInformation buffer. Must be greater than or equal to the minimum value given in the following table. |
 
 - **Returns:** NtSetInformationToken returns STATUS_SUCCESS or an appropriate error status. Possible error status codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_ACCESS_DENIED | TokenHandle did not have the required access.
-- **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_TOKEN_ALREADY_IN_USE`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_APPCONTAINER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_LABEL`, `STATUS_ACCESS_DENIED`, `STATUS_SUCCESS`, `STATUS_ALLOTTED_SPACE_EXCEEDED`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_OWNER`, `STATUS_INVALID_PRIMARY_GROUP`, `STATUS_INVALID_SID`, `STATUS_OBJECT_TYPE_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_TOKEN_ALREADY_IN_USE`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_APPCONTAINER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_LABEL`, `STATUS_ACCESS_DENIED`, `STATUS_ALLOTTED_SPACE_EXCEEDED`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_OWNER`, `STATUS_INVALID_PRIMARY_GROUP`, `STATUS_INVALID_SID`, `STATUS_OBJECT_TYPE_MISMATCH`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtSetInformationToken");
 ```
@@ -31006,7 +31006,7 @@ The ZwSetInformationTransaction routine sets information for a specified transac
 | 3 | `TransactionInformationLength` | `kernel_arg` | `in` | `8/4B` | The length, in bytes, of the buffer that the TransactionInformation parameter points to. |
 
 - **Returns:** ZwSetInformationTransaction returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtSetInformationTransaction");
 ```
@@ -31033,7 +31033,7 @@ The ZwSetInformationVirtualMemory routine performs an operation on a specified l
 | 5 | `VmInformationLength` | `kernel_arg` | `in` | `8/4B` | The size of the buffer pointed to by VmInformation . If VmInformationClass is VmPrefetchInformation , this must be sizeof (ULONG) . |
 
 - **Returns:** ZwSetInformationVirtualMemory returns STATUS_SUCCESS on success, or the appropriate NTSTATUS error code on failure.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_6`, `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER_1`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_6`, `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER_1`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtSetInformationVirtualMemory");
 ```
@@ -31056,7 +31056,7 @@ The NtSetQuotaInformationFile routine changes quota entries for the volume assoc
 | 3 | `Length` | `kernel_arg` | `in` | `8/4B` | The length in bytes of the buffer. |
 
 - **Returns:** The NtSetQuotaInformationFile routine returns STATUS_SUCCESS or an appropriate NTSTATUS value such as one of the following: | Return code | Description | | ----------- | ----------- | | STATUS_INSUFFICIENT_RESOURCES | There were insufficient resources to complete the operation.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_MEDIA_WRITE_PROTECTED`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_MEDIA_WRITE_PROTECTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtSetQuotaInformationFile");
 ```
@@ -31079,7 +31079,7 @@ The NtSetSecurityObject routine sets an object's security state. In `ntoskrnl.ex
 | 2 | `SecurityDescriptor` | `kernel_arg` | `in` | `8/4B` | Pointer to the security descriptor to be set for the object. |
 
 - **Returns:** NtSetSecurityObject returns STATUS_SUCCESS or an appropriate error status. Possible error status codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_ACCESS_DENIED | The caller did not have the required access.
-- **Possible Error / Status Codes:** `STATUS_ACCESS_VIOLATION`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_ACL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_SID`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_UNKNOWN_REVISION`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_VIOLATION`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_ACL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_SID`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_UNKNOWN_REVISION`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtSetSecurityObject");
 ```
@@ -31105,7 +31105,7 @@ The ZwSetVolumeInformationFile routine modifies information about the volume ass
 | 4 | `FsInformationClass` | `kernel_arg` | `in` | `8/4B` | Type of volume information to be set. One of the following: |
 
 - **Returns:** ZwSetVolumeInformationFile returns STATUS_SUCCESS or an appropriate NTSTATUS value such as one of the following:
-- **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtSetVolumeInformationFile");
 ```
@@ -31197,7 +31197,7 @@ The NtUnlockFile routine unlocks a byte-range lock in a file. In `ntoskrnl.exe`,
 | 4 | `Key` | `kernel_arg` | `in` | `8/4B` | The caller-assigned value used to describe groups of related locks. This value should be set to zero. |
 
 - **Returns:** The NtUnlockFile routine returns STATUS_SUCCESS on success or an appropriate NTSTATUS value. Possible NTSTATUS values include: | Return code | Description | | ----------- | ----------- | | STATUS_RANGE_NOT_LOCKED | The byte range specified is not locked. |
-- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`, `STATUS_RANGE_NOT_LOCKED`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_RANGE_NOT_LOCKED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtUnlockFile");
 ```
@@ -31221,7 +31221,7 @@ const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName
 
 **Kind:** `KernelExport` | **Ordinal:** `1781` | **RVA:** `0x85CD30` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntwaitforsingleobject)
 
-Deprecated. Waits until the specified object attains a state of signaled . NtWaitForSingleObject is superseded by WaitForSingleObject .
+Waits until the specified object attains a state of signaled . NtWaitForSingleObject is superseded by WaitForSingleObject .
 
 - **Internal Behavior / Modes:** Branches on `KTHREAD.PreviousMode` (`UserMode` vs `KernelMode` validation/probing); Acquires synchronization primitive(s): `NtWaitForSingleObject`.
 - **Synchronization / Locks:** `NtWaitForSingleObject`, `Event / Wait`
@@ -31235,7 +31235,7 @@ Deprecated. Waits until the specified object attains a state of signaled . NtWai
 | 2 | `Timeout` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to an absolute or relative time over which the wait is to occur. Can be null. |
 
 - **Returns:** The wait completion status. The various NTSTATUS values are defined in NTSTATUS.H, which is distributed with the Windows DDK.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_TIMEOUT`, `STATUS_ALERTED`, `STATUS_USER_APC`
+- **Possible Error / Status Codes:** `STATUS_TIMEOUT`, `STATUS_ALERTED`, `STATUS_USER_APC`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtWaitForSingleObject");
 ```
@@ -31265,7 +31265,7 @@ The ZwWriteFile routine writes data to an open file. In `ntoskrnl.exe`, it accep
 | 8 | `Key` | `kernel_arg` | `in, opt` | `8/4B` | Device and intermediate drivers should set this pointer to NULL. |
 
 - **Returns:** NtWriteFile returns STATUS_SUCCESS on success or the appropriate NTSTATUS error code on failure.
-- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_ACCESS_DENIED`, `STATUS_HANDLE_REVOKED`, `STATUS_FILE_HANDLE_REVOKED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_ACCESS_DENIED`, `STATUS_HANDLE_REVOKED`, `STATUS_FILE_HANDLE_REVOKED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("NtWriteFile");
 ```
@@ -31353,7 +31353,7 @@ The ObCloseHandle routine closes an object handle. In `ntoskrnl.exe`, it accepts
 | 1 | `PreviousMode` | `kernel_arg` | `in` | `8/4B` | Specifies the previous processor mode of the thread that opened the handle. To close a kernel handle set this parameter to KernelMode. To close a *user handle*, set this parameter to UserMode. For more information about these two handle types, see Remarks. |
 
 - **Returns:** ObCloseHandle returns STATUS_SUCCESS if the call is successful. Possible error return values include the following NTSTATUS codes.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ObCloseHandle");
 ```
@@ -31568,7 +31568,7 @@ The ObGetObjectSecurity routine gets the security descriptor for a given object.
 | 2 | `MemoryAllocated` | `kernel_arg` | `out` | `8/4B` | Pointer to a caller-supplied variable that this routine sets to TRUE if it allocated a buffer to contain the security descriptor. |
 
 - **Returns:** ObGetObjectSecurity either returns STATUS_SUCCESS or an error status, such as STATUS_INSUFFICIENT_RESOURCES if it could not allocate enough memory to return the requested information.
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ObGetObjectSecurity");
 ```
@@ -31740,7 +31740,7 @@ The ObOpenObjectByPointer function opens an object referenced by a pointer and r
 | 6 | `Handle` | `kernel_arg` | `out` | `8/4B` | Pointer to a caller-allocated variable that receives a handle to the object. |
 
 - **Returns:** ObOpenObjectByPointer returns STATUS_SUCCESS or an appropriate NTSTATUS value such as one of the following: | Return code | Description | | ----------- | ----------- | | STATUS_ACCESS_DENIED | The caller did not have the required access to open a handle for the object.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ObOpenObjectByPointer");
 ```
@@ -31793,7 +31793,7 @@ The ObQueryNameString routine supplies the name, if there is one, of a given obj
 | 3 | `ReturnLength` | `kernel_arg` | `out` | `8/4B` | A pointer to a caller-allocated variable that receives the size, in bytes, of the returned object name information. |
 
 - **Returns:** ObQueryNameString returns STATUS_SUCCESS or an NTSTATUS value such as the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ObQueryNameString");
 ```
@@ -31840,7 +31840,7 @@ The ObReferenceObjectByHandle routine provides access validation on the object h
 | 5 | `HandleInformation` | `kernel_arg` | `out, opt` | `8/4B` | Drivers set this to NULL. |
 
 - **Returns:** ObReferenceObjectByHandle returns STATUS_SUCCESS if the call is successful. Possible return values include the following error codes: |Return code|Description| |----|----| |STATUS_OBJECT_TYPE_MISMATCH|The *ObjectType* parameter specifies the wrong object type for the object that is identified by...
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ObReferenceObjectByHandle");
 ```
@@ -31867,7 +31867,7 @@ The ObReferenceObjectByHandleWithTag routine increments the reference count of t
 | 6 | `HandleInformation` | `kernel_arg` | `out, opt` | `8/4B` | Drivers set this parameter to NULL. |
 
 - **Returns:** ObReferenceObjectByHandleWithTag returns STATUS_SUCCESS if the call is successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ObReferenceObjectByHandleWithTag");
 ```
@@ -31907,7 +31907,7 @@ The ObReferenceObjectByPointer routine increments the pointer reference count fo
 | 3 | `AccessMode` | `kernel_arg` | `in` | `8/4B` | Indicates the access mode to use for the access check. It must be either UserMode or KernelMode. Lower-level drivers should specify KernelMode. |
 
 - **Returns:** ObReferenceObjectByPointer returns STATUS_SUCCESS when the routine has successfully incremented the reference count of the target object's body.
-- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ObReferenceObjectByPointer");
 ```
@@ -31932,7 +31932,7 @@ The ObReferenceObjectByPointerWithTag routine increments the reference count of 
 | 4 | `Tag` | `kernel_arg` | `in` | `8/4B` | Specifies a four-byte, custom tag value. For more information, see the following Remarks section. |
 
 - **Returns:** ObReferenceObjectByPointerWithTag returns STATUS_SUCCESS if the call is successful.
-- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ObReferenceObjectByPointerWithTag");
 ```
@@ -32004,8 +32004,8 @@ The ObRegisterCallbacks routine registers a list of callback routines for thread
 | 0 | `CallbackRegistration` | `kernel_arg` | `in` | `8/4B` | A pointer to an OB_CALLBACK_REGISTRATION structure that specifies the list of callback routines and other registration information. |
 | 1 | `RegistrationHandle` | `kernel_arg` | `out` | `8/4B` | A pointer to a variable that receives a value that identifies the set of registered callback routines. The caller passes this value to the ObUnRegisterCallbacks routine to unregister the set of callbacks. |
 
-- **Returns:** ObRegisterCallbacks returns an NTSTATUS value. This routine might return one of the following values:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_ACCESS_DENIED`, `STATUS_SUCCESS`, `STATUS_FLT_INSTANCE_ALTITUDE_COLLISION`
+- **Returns:** ObRegisterCallbacks returns an NTSTATUS value. This routine might return one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_ACCESS_DENIED`, `STATUS_FLT_INSTANCE_ALTITUDE_COLLISION`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ObRegisterCallbacks");
 ```
@@ -32819,7 +32819,7 @@ The PcwAddInstance function adds the specified instance of the counterset to the
 | 4 | `Data` | `kernel_arg` | `in` | `8/4B` | An array of descriptors for the provider data blocks that contain the counter values of this instance. |
 
 - **Returns:** PcwAddInstance returns one of the following values: | Return code | Description | |---|---| | STATUS_SUCCESS | The instance was successfully added to the buffer.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_BUFFER_SIZE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_BUFFER_SIZE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PcwAddInstance");
 ```
@@ -32861,7 +32861,7 @@ The PcwCreateInstance function creates a new counterset instance. Most developer
 | 4 | `Data` | `kernel_arg` | `in` | `8/4B` | An array of descriptors for the provider data blocks that contain the counter values of this instance. |
 
 - **Returns:** PcwCreateInstance returns one of the following values: | Return code | Description | |---|---| | STATUS_SUCCESS | The instance was successfully created.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INTEGER_OVERFLOW`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INTEGER_OVERFLOW`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PcwCreateInstance");
 ```
@@ -32882,7 +32882,7 @@ The PcwRegister function creates a new counterset registration. Most developers 
 | 1 | `Info` | `kernel_arg` | `in` | `8/4B` | A pointer to a PCW_REGISTRATION_INFORMATION structure that contains the details about the counterset being registered. |
 
 - **Returns:** PcwRegister returns one of the following values: | Return code | Description | |---|---| | STATUS_SUCCESS | The counterset is successfully registered.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_2`
+- **Possible Error / Status Codes:** `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_2`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PcwRegister");
 ```
@@ -32998,7 +32998,7 @@ The PoCallDriver routine passes a power IRP to the next-lower driver in the devi
 | 1 | `Irp` | `kernel_arg` | `inout` | `8/4B` | A pointer to an IRP. |
 
 - **Returns:** PoCallDriver returns STATUS_SUCCESS to indicate success. It returns STATUS_PENDING if it has queued the IRP.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `STATUS_PENDING`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PoCallDriver");
 ```
@@ -33033,7 +33033,7 @@ The PoClearPowerRequest routine decrements the count for the specified power req
 | 1 | `Type` | `kernel_arg` | `in` | `8/4B` | The type of the power request. Set this parameter to the following POWER_REQUEST_TYPE enumeration value: PowerRequestSystemRequired |
 
 - **Returns:** PoClearPowerRequest returns STATUS_SUCCESS if the call is successful. If the call fails, possible error return codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_NOT_SUPPORTED | The parameter Type is set to an unsupported value. |
-- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PoClearPowerRequest");
 ```
@@ -33083,7 +33083,7 @@ The PoCreatePowerRequest routine creates a power request object. In `ntoskrnl.ex
 | 2 | `Context` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a COUNTED_REASON_CONTEXT structure that describes why the caller is creating the power request object. This parameter is optional and can be set to NULL. |
 
 - **Returns:** PoCreatePowerRequest returns STATUS_SUCCESS if the call is successful. If the call fails, possible error return codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_INVALID_PARAMETER | The DeviceObject parameter is NULL.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PoCreatePowerRequest");
 ```
@@ -33498,7 +33498,7 @@ The PoFxPowerControl routine sends a power control request to the power manageme
 | 6 | `BytesReturned` | `kernel_arg` | `out, opt` | `8/4B` | A pointer to a location into which the routine writes the number of bytes of data that were written to the buffer that is pointed to by OutBuffer . |
 
 - **Returns:** PoFxPowerControl returns STATUS_SUCCESS if the requested operation succeeds. Possible error return values include the following status code.
-- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PoFxPowerControl");
 ```
@@ -33517,8 +33517,8 @@ The PoFxPowerOnCrashdumpDevice routine requests that a crash-dump device be turn
 | 0 | `Handle` | `kernel_arg` | `in` | `8/4B` | A handle that represents the registration of the crash-dump device with the Windows power management framework (PoFx). The device driver previously received this handle from the PoFxRegisterDevice routine. |
 | 1 | `Context` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a device-specific context. This pointer is passed as an input parameter to the PowerOnDumpDeviceCallback callback routine that is implemented by the platform extension plug-in (PEP) for the device. |
 
-- **Returns:** PoFxPowerOnCrashdumpDevice returns STATUS_SUCCESS if the routine succeeds in turning on power to the device. Possible error return values include the following status codes.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`, `STATUS_SUCCESS`
+- **Returns:** PoFxPowerOnCrashdumpDevice returns STATUS_SUCCESS if the routine succeeds in turning on power to the device. See the documented error/status codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PoFxPowerOnCrashdumpDevice");
 ```
@@ -33555,8 +33555,8 @@ The PoFxQueryCurrentComponentPerfState routine retrieves the active performance 
 | 3 | `SetIndex` | `kernel_arg` | `in` | `8/4B` | The index that identifies the performance state set whose performance is being queried. |
 | 4 | `CurrentPerf` | `kernel_arg` | `in` | `8/4B` | A pointer to variable in which the current performance state for the specified performance state set is returned. For more information about the value that is returned, see Remarks. |
 
-- **Returns:** PoFxQueryCurrentComponentPerfState returns STATUS_SUCCESS if the requested operation succeeds. Possible error return values include the following status codes.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Returns:** PoFxQueryCurrentComponentPerfState returns STATUS_SUCCESS if the requested operation succeeds. See the documented error/status codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PoFxQueryCurrentComponentPerfState");
 ```
@@ -33580,7 +33580,7 @@ The PoFxRegisterComponentPerfStates routine registers a device component for per
 | 5 | `OutputStateInfo` | `kernel_arg` | `out` | `8/4B` | If the driver requires performance state information from the PEP, after a successful registration this parameter contains a pointer to a PO_FX_COMPONENT_PERF_INFO structure that provides performance state information defined by the PEP. |
 
 - **Returns:** PoFxRegisterComponentPerfStates returns STATUS_SUCCESS if PoFx accepts the device's registration of performance states.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PoFxRegisterComponentPerfStates");
 ```
@@ -33601,8 +33601,8 @@ The PoFxRegisterCoreDevice routine registers a new core system resource with the
 | 1 | `Device` | `kernel_arg` | `in` | `8/4B` | A pointer to a PO_FX_CORE_DEVICE structure that describes the power characteristics of the core system resource. |
 | 2 | `Handle` | `kernel_arg` | `out` | `8/4B` | A pointer to a location to which the routine writes a POHANDLE value. This handle represents the registration of the core system resource with PoFx. |
 
-- **Returns:** PoFxRegisterCoreDevice returns STATUS_SUCCESS if the call successfully registers the PEP. Possible error return values include the following status codes.
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Returns:** PoFxRegisterCoreDevice returns STATUS_SUCCESS if the call successfully registers the PEP. See the documented error/status codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PoFxRegisterCoreDevice");
 ```
@@ -33620,8 +33620,8 @@ The PoFxRegisterCrashdumpDevice routine registers a crash-dump device.
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Handle` | `kernel_arg` | `in` | `8/4B` | A handle that represents the registration of the crash-dump device with the Windows power management framework (PoFx). The device driver previously received this handle from the PoFxRegisterDevice routine. |
 
-- **Returns:** PoFxRegisterCrashdumpDevice returns STATUS_SUCCESS if the routine successfully registers the crash-dump device. Possible error return values include the following status codes.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_SUCCESS`, `STATUS_UNSUCCESSFUL`
+- **Returns:** PoFxRegisterCrashdumpDevice returns STATUS_SUCCESS if the routine successfully registers the crash-dump device. See the documented error/status codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PoFxRegisterCrashdumpDevice");
 ```
@@ -33642,8 +33642,8 @@ The PoFxRegisterDevice routine registers a device with the power management fram
 | 1 | `Device` | `kernel_arg` | `in` | `8/4B` | A pointer to a caller-allocated PO_FX_DEVICE structure that contains the registration information for the device. |
 | 2 | `Handle` | `kernel_arg` | `out` | `8/4B` | A pointer to a location into which the routine writes a handle that represents the registration of the device with PoFx. |
 
-- **Returns:** PoFxRegisterDevice returns STATUS_SUCCESS if the routine successfully registers the device. Possible error return values include the following status codes.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_DEVICE_NOT_READY`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Returns:** PoFxRegisterDevice returns STATUS_SUCCESS if the routine successfully registers the device. See the documented error/status codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_NOT_READY`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PoFxRegisterDevice");
 ```
@@ -33677,8 +33677,8 @@ The PoFxRegisterPlugin routine registers a platform extension plug-in (PEP) with
 | 0 | `PepInformation` | `kernel_arg` | `in` | `8/4B` | A pointer to a PEP_INFORMATION structure. |
 | 1 | `KernelInformation` | `kernel_arg` | `inout` | `8/4B` | A pointer to a PEP_KERNEL_INFORMATION_STRUCT_V3 structure. |
 
-- **Returns:** PoFxRegisterPlugin returns STATUS_SUCCESS if the call successfully registers the PEP. Possible error return values include the following status codes.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PEP_INFO_VERSION`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Returns:** PoFxRegisterPlugin returns STATUS_SUCCESS if the call successfully registers the PEP. See the documented error/status codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PEP_INFO_VERSION`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PoFxRegisterPlugin");
 ```
@@ -33698,8 +33698,8 @@ The PoFxRegisterPluginEx routine registers a platform extension plug-in (PEP) wi
 | 1 | `Flags` | `kernel_arg` | `in` | `8/4B` | A set of flag bits for configuring the PEP interface. Set this member to zero or to the following value. |
 | 2 | `KernelInformation` | `kernel_arg` | `inout` | `8/4B` | A pointer to a PEP_KERNEL_INFORMATION structure. |
 
-- **Returns:** PoFxRegisterPluginEx returns STATUS_SUCCESS if the call successfully registers the PEP. Possible error return values include the following status codes.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PEP_INFO_VERSION`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Returns:** PoFxRegisterPluginEx returns STATUS_SUCCESS if the call successfully registers the PEP. See the documented error/status codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PEP_INFO_VERSION`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PoFxRegisterPluginEx");
 ```
@@ -33871,7 +33871,7 @@ This routine is called to notify the power manager of the device's target device
 | 1 | `TargetState` | `kernel_arg` | `in` | `8/4B` | Specifies the target DRIPS device power state. Possible values are defined in the DEVICE_POWER_STATE enumeration. |
 
 - **Returns:** Returns STATUS_SUCCESS if the target state was accepted.
-- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_UNSUCCESSFUL`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_UNSUCCESSFUL`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PoFxSetTargetDripsDevicePowerState");
 ```
@@ -34199,7 +34199,7 @@ The PoRegisterPowerSettingCallback routine registers a power-setting callback ro
 | 4 | `Handle` | `kernel_arg` | `out` | `8/4B` | A handle that the power manager uses to represent the callback routine. A driver must subsequently supply this handle in a call to PoUnregisterPowerSettingCallback to unregister the callback routine. |
 
 - **Returns:** PoRegisterPowerSettingCallback returns one of the following: | Return code | Description | | ----------- | ----------- | | STATUS_SUCCESS | The routine registered the callback routine.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PoRegisterPowerSettingCallback");
 ```
@@ -34372,7 +34372,7 @@ The PoSetPowerRequest routine increments the count for the specified power reque
 | 1 | `Type` | `kernel_arg` | `in` | `8/4B` | The type of power request. Set this parameter to the following POWER_REQUEST_TYPE enumeration value: PowerRequestSystemRequired |
 
 - **Returns:** PoSetPowerRequest returns STATUS_SUCCESS if the call is successful. If the call fails, possible error return codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_NOT_SUPPORTED | The Type parameter is set to an unsupported value. |
-- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PoSetPowerRequest");
 ```
@@ -34597,7 +34597,7 @@ The PoUnregisterPowerSettingCallback routine unregisters a power-setting callbac
 | 0 | `Handle` | `kernel_arg` | `inout` | `8/4B` | A handle to a callback routine that a driver registered by calling PoRegisterPowerSettingCallback . |
 
 - **Returns:** PoUnregisterPowerSettingCallback returns one of the following:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PoUnregisterPowerSettingCallback");
 ```
@@ -34777,7 +34777,7 @@ This routine allocates a slot that can be used to insert, retrieve, and delete a
 | 1 | `ReturnedContextSlot` | `kernel_arg` | `out` | `8/4B` | A pointer to a caller-allocated variable that receives the newly allocated slot index. This parameter is required and it cannot be NULL. |
 
 - **Returns:** The following NT status codes are returned. | Return code | Description | |--|--| | STATUS_INSUFFICIENT_RESOURCES | There are no more slots available in the system. This is an error code. | | STATUS_SUCCESS | The operation completed successfully. |
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsAllocSiloContextSlot");
 ```
@@ -34972,7 +34972,7 @@ This routine creates an object that will be inserted in a Silo. In `ntoskrnl.exe
 | 4 | `ReturnedSiloContext` | `kernel_arg` | `out` | `8/4B` | A pointer to a caller-allocated variable that receives the address of the newly created object. |
 
 - **Returns:** The following NT status codes are returned. | Return code | Description | |--|--| | STATUS_INSUFFICIENT_RESOURCES | The routine encountered a pool allocation failure.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsCreateSiloContext");
 ```
@@ -34998,7 +34998,7 @@ The PsCreateSystemThread routine creates a system thread that executes in kernel
 | 6 | `StartContext` | `kernel_arg` | `in, opt` | `8/4B` | Supplies a single argument that is passed to the thread when it begins execution. |
 
 - **Returns:** PsCreateSystemThread returns STATUS_SUCCESS if the thread was created.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsCreateSystemThread");
 ```
@@ -35192,7 +35192,7 @@ This routine frees the specified slot and makes it available in the system. It u
 | 0 | `ContextSlot` | `kernel_arg` | `in` | `8/4B` | A slot allocated by the PsAllocSiloContextSlot routine. Setting this parameter to a slot that is still in use causes the system to execute bug check. |
 
 - **Returns:** The following NT status codes are returned: | Return code | Description | |---|---| | STATUS_INVALID_PARAMETER | The slot is not allocated in the system. This is an error code. | | STATUS_SUCCESS | The operation completed successfully. |
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsFreeSiloContextSlot");
 ```
@@ -35573,7 +35573,7 @@ This routine returns the effective ServerSilo for the job. The returned pointer 
 | 1 | `ServerSilo` | `kernel_arg` | `out` | `8/4B` | A pointer that receives the server silo for the job. |
 
 - **Returns:** The following NT status codes are returned. | Return code | Description | |---|---| | STATUS_INVALID_PARAMETER | The *Job* parameter is NULL. | | STATUS_SUCCESS | A PESILO is returned successfully. |
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsGetJobServerSilo");
 ```
@@ -35608,7 +35608,7 @@ This routine returns the first job in the hierarchy that is a Silo. The returned
 | 1 | `Silo` | `kernel_arg` | `out` | `8/4B` | A pointer that receives the silo for the job. |
 
 - **Returns:** The following NT status codes are returned: | Return code | Description | |---|---| | STATUS_INVALID_PARAMETER | The *Job* parameter is NULL. | | STATUS_JOB_NO_CONTAINER | No silo is present. | | STATUS_SUCCESS | A PESILO is returned successfully. |
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_JOB_NO_CONTAINER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_JOB_NO_CONTAINER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsGetJobSilo");
 ```
@@ -35663,7 +35663,7 @@ This routine retrieves an object that was inserted in the Silo without increment
 | 2 | `ReturnedSiloContext` | `kernel_arg` | `out` | `8/4B` | A pointer to a caller-allocated variable that receives the address of the existing object. This parameter is required and it cannot be NULL . |
 
 - **Returns:** The following NT status codes are returned.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_FOUND`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsGetPermanentSiloContext");
 ```
@@ -36132,7 +36132,7 @@ This routine retrieves the silo context from the specified silo and slot.
 | 2 | `ReturnedSiloContext` | `kernel_arg` | `out` | `8/4B` | Receives a referenced pointer to the silo context. On failure, the value received will be NULL . |
 
 - **Returns:** The following NT status codes are returned.
-- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsGetSiloContext");
 ```
@@ -36413,7 +36413,7 @@ The PsImpersonateClient routine causes a server thread to impersonate a client.
 | 4 | `ImpersonationLevel` | `kernel_arg` | `in` | `8/4B` | A SECURITY_IMPERSONATION_LEVEL value that specifies the impersonation level at which the server is to access the token. |
 
 - **Returns:** PsImpersonateClient returns STATUS_SUCCESS or an appropriate NTSTATUS value, such as the following:
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_ACCESS_DENIED`, `STATUS_NO_MEMORY`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsImpersonateClient");
 ```
@@ -36448,7 +36448,7 @@ This routine inserts an object in an empty slot in a Silo. In `ntoskrnl.exe`, it
 | 2 | `SiloContext` | `kernel_arg` | `in` | `8/4B` | The object to be inserted, created by the PsCreateSiloContext routine. The object must be created using the same silo as specified in the Silo parameter. This parameter is required and it cannot be NULL . |
 
 - **Returns:** The following NT status codes are returned.
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsInsertPermanentSiloContext");
 ```
@@ -36470,7 +36470,7 @@ Learn how this routine inserts an object in an empty slot in a Silo.
 | 2 | `SiloContext` | `kernel_arg` | `in` | `8/4B` | A pointer to the object created by the PsCreateSiloContext routine. The object must be created using the same silo pointer as the one specified in this routine. This parameter is required and it cannot be NULL . |
 
 - **Returns:** The following NT status codes are returned.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsInsertSiloContext");
 ```
@@ -36823,7 +36823,7 @@ The PsLookupProcessByProcessId routine accepts the process ID of a process and r
 | 1 | `Process` | `kernel_arg` | `out` | `8/4B` | Returns a referenced pointer to the EPROCESS structure of process specified by ProcessId . |
 
 - **Returns:** PsLookupProcessByProcessId returns STATUS_SUCCESS on success or an appropriate NTSTATUS value, such as:
-- **Possible Error / Status Codes:** `STATUS_INVALID_CID`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_CID`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsLookupProcessByProcessId");
 ```
@@ -36863,7 +36863,7 @@ The PsLookupThreadByThreadId routine accepts the thread ID of a thread and retur
 | 1 | `Thread` | `kernel_arg` | `out` | `8/4B` | Returns a referenced pointer to the ETHREAD structure of thread specified by the ThreadId . |
 
 - **Returns:** PsLookupThreadByThreadId returns STATUS_SUCCESS on success or an appropriate NTSTATUS value, such as:
-- **Possible Error / Status Codes:** `STATUS_INVALID_CID`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_CID`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsLookupThreadByThreadId");
 ```
@@ -36884,7 +36884,7 @@ This routine makes the slot in a silo instance read-only, allowing the object in
 | 1 | `ContextSlot` | `kernel_arg` | `in` | `8/4B` | The slot to make read-only. The slot must be previously allocated by the PsAllocSiloContextSlot routine. |
 
 - **Returns:** The following NT status codes are returned.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`, `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsMakeSiloContextPermanent");
 ```
@@ -37231,7 +37231,7 @@ This routine registers a server silo monitor that can receive notifications abou
 | 1 | `ReturnedMonitor` | `kernel_arg` | `out` | `8/4B` | Receives a pointer to the monitor. This pointer is used to make further monitor-related calls. |
 
 - **Returns:** The following NT status codes are returned: | Return code | Description | |---|---| | STATUS_INVALID_PARAMETER | The version specified in ntddk.h does not match SILO_MONITOR_REGISTRATION_VERSION, the component name is not specified, or the terminate callback is not supplied.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEDGE_NOT_HELD`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEDGE_NOT_HELD`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsRegisterSiloMonitor");
 ```
@@ -37329,7 +37329,7 @@ The PsRemoveCreateThreadNotifyRoutine routine removes a callback routine that wa
 | 0 | `NotifyRoutine` | `kernel_arg` | `in` | `8/4B` | Pointer to the callback routine that the driver has previously registered through PsSetCreateThreadNotifyRoutine . |
 
 - **Returns:** PsRemoveCreateThreadNotifyRoutine returns STATUS_SUCCESS if it successfully removes the callback routine, or STATUS_PROCEDURE_NOT_FOUND if the value of NotifyRoutine does not match any registered callback routine.
-- **Possible Error / Status Codes:** `STATUS_PROCEDURE_NOT_FOUND`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_PROCEDURE_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsRemoveCreateThreadNotifyRoutine");
 ```
@@ -37349,7 +37349,7 @@ The PsRemoveLoadImageNotifyRoutine routine removes a callback routine that was r
 | 0 | `NotifyRoutine` | `kernel_arg` | `in` | `8/4B` | Pointer to the callback routine that the driver has previously registered through PsSetLoadImageNotifyRoutine . |
 
 - **Returns:** PsRemoveLoadImageNotifyRoutine returns STATUS_SUCCESS if it successfully removes the callback routine, or STATUS_PROCEDURE_NOT_FOUND if the value of NotifyRoutine does not match any registered callback routine.
-- **Possible Error / Status Codes:** `STATUS_PROCEDURE_NOT_FOUND`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_PROCEDURE_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsRemoveLoadImageNotifyRoutine");
 ```
@@ -37371,7 +37371,7 @@ This routine removes an object that was inserted in the Silo. In `ntoskrnl.exe`,
 | 2 | `RemovedSiloContext` | `kernel_arg` | `out, opt` | `8/4B` | A pointer to a caller-allocated variable that receives the address of the removed object. This parameter is optional and can be NULL . |
 
 - **Returns:** The following NT status codes are returned.
-- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`, `STATUS_NOT_SUPPORTED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsRemoveSiloContext");
 ```
@@ -37393,7 +37393,7 @@ This routine inserts an object in a Silo. In `ntoskrnl.exe`, it accepts 4 parame
 | 3 | `OldSiloContext` | `kernel_arg` | `out, opt` | `8/4B` | A pointer to a caller-allocated variable that receives the address of the existing object. This parameter is optional and can be NULL . The address that the parameter receives can be NULL . |
 
 - **Returns:** The following NT status codes are returned.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsReplaceSiloContext");
 ```
@@ -37562,7 +37562,7 @@ The PsSetCreateProcessNotifyRoutine routine adds a driver-supplied callback rout
 | 1 | `Remove` | `kernel_arg` | `in` | `8/4B` | Indicates whether the routine specified by NotifyRoutine should be added to or removed from the system's list of notification routines. If FALSE , the specified routine is added to the list. If TRUE , the specified routine is removed from the list. |
 
 - **Returns:** PsSetCreateProcessNotifyRoutine can return one of the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsSetCreateProcessNotifyRoutine");
 ```
@@ -37582,7 +37582,7 @@ The PsSetCreateProcessNotifyRoutineEx routine registers or removes a callback ro
 | 1 | `Remove` | `kernel_arg` | `in` | `8/4B` | A Boolean value that specifies whether PsSetCreateProcessNotifyRoutineEx will add or remove a specified routine from the list of callback routines. |
 
 - **Returns:** PsSetCreateProcessNotifyRoutineEx returns one of the following NTSTATUS values:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsSetCreateProcessNotifyRoutineEx");
 ```
@@ -37603,7 +37603,7 @@ The PsSetCreateProcessNotifyRoutineEx2 routine registers or removes a callback r
 | 2 | `Remove` | `kernel_arg` | `in` | `8/4B` | A Boolean value that specifies whether PsSetCreateProcessNotifyRoutineEx2 will add or remove a specified routine from the list of callback routines. |
 
 - **Returns:** PsSetCreateProcessNotifyRoutineEx2 returns one of the following NTSTATUS values:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsSetCreateProcessNotifyRoutineEx2");
 ```
@@ -37623,7 +37623,7 @@ The PsSetCreateThreadNotifyRoutine routine registers a driver-supplied callback 
 | 0 | `NotifyRoutine` | `kernel_arg` | `in` | `8/4B` | A pointer to the driver's implementation of PCREATE_THREAD_NOTIFY_ROUTINE routine. |
 
 - **Returns:** PsSetCreateThreadNotifyRoutine either returns STATUS_SUCCESS or it returns STATUS_INSUFFICIENT_RESOURCES if it failed the callback registration.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsSetCreateThreadNotifyRoutine");
 ```
@@ -37643,7 +37643,7 @@ The PsSetCreateThreadNotifyRoutineEx routine registers a driver-supplied callbac
 | 1 | `NotifyInformation` | `kernel_arg` | `in` | `8/4B` | Provides the address of the notification information for the specified type of thread notification. |
 
 - **Returns:** PsSetCreateThreadNotifyRoutineEx either returns STATUS_SUCCESS or it returns STATUS_INSUFFICIENT_RESOURCES if it failed the callback registration.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsSetCreateThreadNotifyRoutineEx");
 ```
@@ -37709,7 +37709,7 @@ The PsSetLoadImageNotifyRoutine routine registers a driver-supplied callback tha
 | 0 | `NotifyRoutine` | `kernel_arg` | `in` | `8/4B` | A pointer to the caller-implemented PLOAD_IMAGE_NOTIFY_ROUTINE callback routine for load-image notifications. |
 
 - **Returns:** PsSetLoadImageNotifyRoutine either returns STATUS_SUCCESS or it returns STATUS_INSUFFICIENT_RESOURCES if it failed the callback registration.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsSetLoadImageNotifyRoutine");
 ```
@@ -37731,7 +37731,7 @@ The PsSetLoadImageNotifyRoutineEx routine registers a driver-supplied callback t
 | 1 | `Flags` | `kernel_arg` | `in` | `8/4B` | Supplies a bitmask of flags that control the callback function. Here are the possible values: PS_IMAGE_NOTIFY_CONFLICTING_ARCHITECTURE indicates that the callback routine should be invoked for all potentially executable images, including images that have a... |
 
 - **Returns:** Ring 0 kernel routine return value (`NTSTATUS` / pointer / `BOOLEAN` / `void` per WDK DDI).
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsSetLoadImageNotifyRoutineEx");
 ```
@@ -37955,7 +37955,7 @@ This routine tries to start the server silo monitor. In `ntoskrnl.exe`, it accep
 | 0 | `Monitor` | `kernel_arg` | `in` | `8/4B` | A pointer to the silo monitor. |
 
 - **Returns:** The following NT status codes are returned.
-- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_REQUEST_ABORTED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_REQUEST_ABORTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("PsStartSiloMonitor");
 ```
@@ -38287,7 +38287,7 @@ The RtlAbsoluteToSelfRelativeSD routine creates a new security descriptor in sel
 | 2 | `BufferLength` | `kernel_arg` | `inout` | `8/4B` | Pointer to a caller-allocated variable that specifies the size, in bytes, of the buffer pointed to by the SelfRelativeSecurityDescriptor parameter. |
 
 - **Returns:** RtlAbsoluteToSelfRelativeSD returns STATUS_SUCCESS or an appropriate NTSTATUS value such as one of the following:
-- **Possible Error / Status Codes:** `STATUS_BAD_DESCRIPTOR_FORMAT`, `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_BAD_DESCRIPTOR_FORMAT`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlAbsoluteToSelfRelativeSD");
 ```
@@ -38309,8 +38309,8 @@ The RtlAddAccessAllowedAce routine adds an access-allowed access control entry (
 | 2 | `AccessMask` | `kernel_arg` | `in` | `8/4B` | Bitmask of one or more ACCESS_MASK flags specifying the access rights to be granted to the specified SID. For more information, see the description of the DesiredAccess parameter of ZwCreateFile . |
 | 3 | `Sid` | `kernel_arg` | `in` | `8/4B` | Pointer to the SID structure representing a user, group, or logon account that is being granted access. |
 
-- **Returns:** RtlAddAccessAllowedAce can return one of the following values:
-- **Possible Error / Status Codes:** `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_INVALID_ACL`, `STATUS_ALLOTTED_SPACE_EXCEEDED`, `STATUS_SUCCESS`
+- **Returns:** RtlAddAccessAllowedAce can return one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_INVALID_ACL`, `STATUS_ALLOTTED_SPACE_EXCEEDED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlAddAccessAllowedAce");
 ```
@@ -38334,7 +38334,7 @@ The RtlAddAccessAllowedAceEx routine adds an access-allowed access control entry
 | 4 | `Sid` | `kernel_arg` | `in` | `8/4B` | A pointer to the SID structure that represents a user, group, or logon account that is being granted access. |
 
 - **Returns:** RtlAddAccessAllowedAceEx can return one of the following values: | Return code | Description | | ----------- | ----------- | | STATUS_SUCCESS | The ACE was successfully added.
-- **Possible Error / Status Codes:** `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_ACL`, `STATUS_ALLOTTED_SPACE_EXCEEDED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_SID`, `STATUS_REVISION_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_ACL`, `STATUS_ALLOTTED_SPACE_EXCEEDED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlAddAccessAllowedAceEx");
 ```
@@ -38421,7 +38421,7 @@ The RtlAddAce routine adds one or more access control entries (ACEs) to a specif
 | 4 | `AceListLength` | `kernel_arg` | `in` | `8/4B` | Size, in bytes, of the input buffer pointed to by the AceList parameter. |
 
 - **Returns:** RtlAddAce returns STATUS_SUCCESS or an appropriate NTSTATUS value such as one of the following: | Return code | Description | | ----------- | ----------- | | STATUS_BUFFER_TOO_SMALL | The new ACEs do not fit into the ACL.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlAddAce");
 ```
@@ -38658,7 +38658,7 @@ RtlAnsiStringToUnicodeString converts the given ANSI source string into a Unicod
 | 2 | `AllocateDestinationString` | `kernel_arg` | `in` | `8/4B` | Specifies if this routine should allocate the buffer space for the destination string. If it does, the caller must deallocate the buffer by calling RtlFreeUnicodeString. |
 
 - **Returns:** If the conversion succeeds, RtlAnsiStringToUnicodeString returns STATUS_SUCCESS. On failure, the routine does not allocate any memory.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlAnsiStringToUnicodeString");
 ```
@@ -38694,7 +38694,7 @@ The RtlAppendStringToString routine concatenates two counted strings. It copies 
 | 1 | `Source` | `kernel_arg` | `in` | `8/4B` | A pointer to a counted string to be appended to the string at Destination . |
 
 - **Returns:** The RtlAppendStringToString routine returns STATUS_SUCCESS if it appended the string at Source to the string at Destination . RtlAppendStringToString returns STATUS_BUFFER_TOO_SMALL if the MaximumLength of the Destination string is too small to allow the source string to be appended.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlAppendStringToString");
 ```
@@ -38715,7 +38715,7 @@ The RtlAppendUnicodeStringToString routine concatenates two Unicode strings.
 | 1 | `Source` | `kernel_arg` | `in` | `8/4B` | Pointer to the buffered string to be concatenated. |
 
 - **Returns:** RtlAppendUnicodeStringToString can return one of the following:
-- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlAppendUnicodeStringToString");
 ```
@@ -38736,7 +38736,7 @@ The RtlAppendUnicodeToString routine concatenates the supplied Unicode string to
 | 1 | `Source` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to the null-terminated string to append to the Destination string. |
 
 - **Returns:** RtlAppendUnicodeToString can return one of the following:
-- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlAppendUnicodeToString");
 ```
@@ -38995,7 +38995,7 @@ The RtlCharToInteger routine converts a single-byte character string to an integ
 | 2 | `Value` | `kernel_arg` | `out` | `8/4B` | Pointer to a location to which the converted value is returned. |
 
 - **Returns:** RtlCharToInteger returns STATUS_SUCCESS if the given character string is converted. Otherwise, it can return STATUS_INVALID_PARAMETER.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlCharToInteger");
 ```
@@ -39031,7 +39031,7 @@ The RtlCheckRegistryKey routine checks for the existence of a given named key in
 | 1 | `Path` | `kernel_arg` | `in` | `8/4B` | Specifies the registry path according to the RelativeTo value. If RTL_REGISTRY_HANDLE is set, Path is a handle to be used directly. |
 
 - **Returns:** If the given named key exists in the registry along the given relative path, RtlCheckRegistryKey returns STATUS_SUCCESS.
-- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlCheckRegistryKey");
 ```
@@ -39245,8 +39245,8 @@ The RtlCmEncodeMemIoResource routine updates a CM_PARTIAL_RESOURCE_DESCRIPTOR st
 | 2 | `Length` | `kernel_arg` | `in` | `8/4B` | The length, in bytes, of the range of allocated addresses. |
 | 3 | `Start` | `kernel_arg` | `in` | `8/4B` | The starting address of the range of memory or I/O port addresses. |
 
-- **Returns:** RtlCmEncodeMemIoResource returns an NTSTATUS value. This routine might return one of the following values:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`, `STATUS_SUCCESS`
+- **Returns:** RtlCmEncodeMemIoResource returns an NTSTATUS value. This routine might return one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlCmEncodeMemIoResource");
 ```
@@ -39420,7 +39420,7 @@ The RtlCompressBuffer function compresses a buffer and can be used by a file sys
 | 7 | `WorkSpace` | `kernel_arg` | `in` | `8/4B` | A pointer to a caller-allocated work space buffer used by the RtlCompressBuffer function during compression. Use the RtlGetCompressionWorkSpaceSize function to determine the correct work space buffer size. |
 
 - **Returns:** RtlCompressBuffer returns an appropriate error status value, such as one of the following.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUPPORTED_COMPRESSION`, `STATUS_SUCCESS`, `STATUS_BUFFER_ALL_ZEROS`, `STATUS_NOT_SUPPORTED`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUPPORTED_COMPRESSION`, `STATUS_BUFFER_ALL_ZEROS`, `STATUS_NOT_SUPPORTED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlCompressBuffer");
 ```
@@ -39542,8 +39542,8 @@ The RtlConvertSidToUnicodeString routine generates a printable Unicode string re
 | 1 | `Sid` | `kernel_arg` | `in` | `8/4B` | A pointer to the SID structure that is to be converted to Unicode (the SID structure is unaffected). |
 | 2 | `AllocateDestinationString` | `kernel_arg` | `in` | `8/4B` | A Boolean flag that indicates whether this routine will allocate the UnicodeString buffer. If TRUE , only the UnicodeString->Buffer member is allocated and the rest of the UnicodeString structure must be allocated by the caller. |
 
-- **Returns:** The RtlConvertSidToUnicodeString routine can return one of the following values:
-- **Possible Error / Status Codes:** `STATUS_INVALID_SID`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
+- **Returns:** The RtlConvertSidToUnicodeString routine can return one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_SID`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlConvertSidToUnicodeString");
 ```
@@ -39720,7 +39720,7 @@ The RtlCopySid routine copies the value of a security identifier (SID) to a buff
 | 2 | `SourceSid` | `kernel_arg` | `in` | `8/4B` | Pointer to the source SID structure to be copied. |
 
 - **Returns:** RtlCopySid returns STATUS_SUCCESS if the SID was successfully copied. Otherwise, it returns an NTSTATUS value such as one of the following:
-- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlCopySid");
 ```
@@ -39828,8 +39828,8 @@ The RtlCreateAcl routine creates and initializes an access control list (ACL).
 | 1 | `AclLength` | `kernel_arg` | `in` | `8/4B` | Length, in bytes, of the buffer pointed to by the Acl parameter. This value must be large enough to contain the ACL header and all of the access-control entries (ACE) to be stored in the ACL. |
 | 2 | `AclRevision` | `kernel_arg` | `in` | `8/4B` | ACL revision level of the ACE to be added. Windows version requirements are the following: |
 
-- **Returns:** RtlCreateAcl can return one of the following status values:
-- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Returns:** RtlCreateAcl can return one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlCreateAcl");
 ```
@@ -39936,7 +39936,7 @@ The RtlCreateRegistryKey routine adds a key object in the registry along a given
 | 1 | `Path` | `kernel_arg` | `in` | `8/4B` | Specifies the registry path according to the RelativeTo value. |
 
 - **Returns:** RtlCreateRegistryKey returns STATUS_SUCCESS if the key is created.
-- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlCreateRegistryKey");
 ```
@@ -39956,7 +39956,7 @@ The RtlCreateSecurityDescriptor routine initializes a new absolute-format securi
 | 1 | `Revision` | `kernel_arg` | `in` | `8/4B` | Specifies the revision level to assign to the security descriptor. Set this parameter to SECURITY_DESCRIPTOR_REVISION. |
 
 - **Returns:** RtlCreateSecurityDescriptor can return one of the following.
-- **Possible Error / Status Codes:** `STATUS_UNKNOWN_REVISION`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_UNKNOWN_REVISION`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlCreateSecurityDescriptor");
 ```
@@ -39976,7 +39976,7 @@ The RtlCreateSystemVolumeInformationFolder routine verifies the existence of the
 | 0 | `VolumeRootPath` | `kernel_arg` | `in` | `8/4B` | A pointer to a path to the root of the volume. |
 
 - **Returns:** The RtlCreateSystemVolumeInformationFolder routine returns STATUS_SUCCESS or an appropriate error status representing the final completion status of the operation. Possible error status codes include the following:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlCreateSystemVolumeInformationFolder");
 ```
@@ -40094,7 +40094,7 @@ The RtlDecompressBuffer function decompresses an entire compressed buffer.
 | 5 | `FinalUncompressedSize` | `kernel_arg` | `out` | `8/4B` | A pointer to a caller-allocated variable that receives the size, in bytes, of the decompressed data stored in UncompressedBuffer. This parameter is required and cannot be NULL. |
 
 - **Returns:** RtlDecompressBuffer returns an appropriate error status value, such as one of the following.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUPPORTED_COMPRESSION`, `STATUS_SUCCESS`, `STATUS_BAD_COMPRESSION_BUFFER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUPPORTED_COMPRESSION`, `STATUS_BAD_COMPRESSION_BUFFER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlDecompressBuffer");
 ```
@@ -40120,7 +40120,7 @@ The RtlDecompressBufferEx function decompresses an entire compressed buffer.
 | 6 | `WorkSpace` | `kernel_arg` | `in` | `8/4B` | A pointer to a caller-allocated work space buffer used by the RtlDecompressBufferEx function during decompression. Use the RtlGetCompressionWorkSpaceSize function to determine the correct work space buffer size. |
 
 - **Returns:** RtlDecompressBufferEx returns an appropriate error status value, such as one of the following.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUPPORTED_COMPRESSION`, `STATUS_SUCCESS`, `STATUS_BAD_COMPRESSION_BUFFER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUPPORTED_COMPRESSION`, `STATUS_BAD_COMPRESSION_BUFFER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlDecompressBufferEx");
 ```
@@ -40146,7 +40146,7 @@ The RtlDecompressBufferEx2 function decompresses an entire compressed buffer, us
 | 7 | `WorkSpace` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a caller-allocated work space buffer used by the RtlDecompressBufferEx2 function during decompression. Use the RtlGetCompressionWorkSpaceSize function to determine the correct work space buffer size. |
 
 - **Returns:** RtlDecompressBufferEx2 returns an appropriate error status value, such as one of the following.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUPPORTED_COMPRESSION`, `STATUS_SUCCESS`, `STATUS_BAD_COMPRESSION_BUFFER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUPPORTED_COMPRESSION`, `STATUS_BAD_COMPRESSION_BUFFER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlDecompressBufferEx2");
 ```
@@ -40197,7 +40197,7 @@ The RtlDecompressFragment function is used to decompress part of a compressed bu
 | 7 | `WorkSpace` | `kernel_arg` | `in` | `8/4B` | A pointer to a caller-allocated work space buffer used by the RtlDecompressFragment function during decompression. Use the RtlGetCompressionWorkSpaceSize function to determine the correct work space buffer size. |
 
 - **Returns:** RtlDecompressFragmentreturns an appropriate NTSTATUS code, such as one of the following: | Return code | Description | | ----------- | ----------- | | STATUS_SUCCESS | The CompressedBuffer buffer was successfully decompressed into UncompressedFragment.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUPPORTED_COMPRESSION`, `STATUS_SUCCESS`, `STATUS_BAD_COMPRESSION_BUFFER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUPPORTED_COMPRESSION`, `STATUS_BAD_COMPRESSION_BUFFER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlDecompressFragment");
 ```
@@ -40224,7 +40224,7 @@ The RtlDecompressFragmentEx function is used to decompress part of a compressed 
 | 8 | `WorkSpace` | `kernel_arg` | `in` | `8/4B` | A pointer to a caller-allocated work space buffer used by the RtlDecompressFragmentEx function during decompression. Use the RtlGetCompressionWorkSpaceSize function to determine the correct work space buffer size. |
 
 - **Returns:** RtlDecompressFragmentEx returns an appropriate NTSTATUS code, such as one of the following: | Return code | Description | | ----------- | ----------- | | STATUS_SUCCESS | The CompressedBuffer buffer was successfully decompressed into UncompressedFragment.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUPPORTED_COMPRESSION`, `STATUS_SUCCESS`, `STATUS_BAD_COMPRESSION_BUFFER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUPPORTED_COMPRESSION`, `STATUS_BAD_COMPRESSION_BUFFER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlDecompressFragmentEx");
 ```
@@ -40265,7 +40265,7 @@ The RtlDeleteAce routine deletes an access control entry (ACE) from a specified 
 | 1 | `AceIndex` | `kernel_arg` | `in` | `8/4B` | Specifies the ACE to delete. A value of zero corresponds to the first ACE in the ACL, 1 to the second ACE, and so on. |
 
 - **Returns:** RtlDeleteAce returns STATUS_SUCCESS or an appropriate NTSTATUS value such as one of the following: | Return code | Description | | ----------- | ----------- | | STATUS_INVALID_PARAMETER | One of the parameter values was invalid.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlDeleteAce");
 ```
@@ -40429,7 +40429,7 @@ The RtlDeleteRegistryValue routine removes the specified entry name and the asso
 | 2 | `ValueName` | `kernel_arg` | `in` | `8/4B` | Pointer to the value name to be removed from the registry. |
 
 - **Returns:** RtlDeleteRegistryValue returns STATUS_SUCCESS if the value entry was deleted. Note that if RelativeTo is set to RTL_REGISTRY_HANDLE, the following occurs: On Windows 98/Me and Windows NT 4.0, the routine closes the specified handle before returning.
-- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlDeleteRegistryValue");
 ```
@@ -40561,7 +40561,7 @@ The RtlDowncaseUnicodeString routine converts the specified Unicode source strin
 | 2 | `AllocateDestinationString` | `kernel_arg` | `in` | `8/4B` | Set to TRUE if RtlDowncaseUnicodeString should allocate the buffer space for the DestinationString , FALSE otherwise. If this parameter is TRUE , the caller is responsible for freeing the buffer when it is no longer needed by calling RtlFreeUnicodeString . |
 
 - **Returns:** If the operation succeeds, RtlDowncaseUnicodeString returns STATUS_SUCCESS. Otherwise, no storage was allocated and no conversion was done.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlDowncaseUnicodeString");
 ```
@@ -40580,7 +40580,7 @@ The routine RtlDrainNonVolatileFlush waits for the flushes initiated by RtlFlush
 | 0 | `NvToken` | `kernel_arg` | `in` | `8/4B` | A pointer to an opaque structure that has information about various properties of the non-volatile memory region which RtlGetNonVolatileToken had returned. |
 
 - **Returns:** The routine RtlDrainNonVolatileFlush returns one of the following:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlDrainNonVolatileFlush");
 ```
@@ -40931,8 +40931,8 @@ The RtlEthernetStringToAddress function converts a string representation of an E
 | 1 | `Terminator` | `kernel_arg` | `out` | `8/4B` | A parameter that receives a pointer to the character that terminated the converted string. This can be used by the caller to extract more information from the string. |
 | 2 | `Addr` | `kernel_arg` | `out` | `8/4B` | A pointer where the binary representation of the Ethernet MAC address is to be stored. |
 
-- **Returns:** If the function succeeds, the return value is STATUS_SUCCESS . If the function fails, the return value is one of the following error codes.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Returns:** If the function succeeds, the return value is STATUS_SUCCESS . If the function fails, the return value is one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlEthernetStringToAddressA");
 ```
@@ -40952,8 +40952,8 @@ The RtlEthernetStringToAddress function converts a string representation of an E
 | 1 | `Terminator` | `kernel_arg` | `out` | `8/4B` | A parameter that receives a pointer to the character that terminated the converted string. This can be used by the caller to extract more information from the string. |
 | 2 | `Addr` | `kernel_arg` | `out` | `8/4B` | A pointer where the binary representation of the Ethernet MAC address is to be stored. |
 
-- **Returns:** If the function succeeds, the return value is STATUS_SUCCESS . If the function fails, the return value is one of the following error codes.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Returns:** If the function succeeds, the return value is STATUS_SUCCESS . If the function fails, the return value is one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlEthernetStringToAddressW");
 ```
@@ -40987,7 +40987,7 @@ This routine extends the supplied correlation vector. For a correlation vector o
 | 0 | `CorrelationVector` | `kernel_arg` | `inout` | `8/4B` | A pointer to a CORRELATION_VECTOR structure that represents the correlation vector to be extended. |
 
 - **Returns:** Returns an NTSTATUS value that indicates the success of failure of the operation.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlExtendCorrelationVector");
 ```
@@ -41084,7 +41084,7 @@ The routine RtlFillNonVolatileMemory fills the non-volatile destination buffer w
 | 4 | `Flags` | `kernel_arg` | `in` | `8/4B` | A value of type ULONG containing one or more of the following flags: \| Flags \| Meaning \| \|---\|---\| \| FILL_NV_MEMORY_FLAG_FLUSH \| Set the provided value, then flush the destination range. |
 
 - **Returns:** The routine returns one of the status codes:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlFillNonVolatileMemory");
 ```
@@ -41599,7 +41599,7 @@ The routine RtlFlushNonVolatileMemory optimally flushes the given non-volatile m
 | 3 | `Flags` | `kernel_arg` | `in` | `8/4B` | One of the following flags can be specified: |
 
 - **Returns:** The routine RtlFreeNonVolatileToken returns one of the status codes:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlFlushNonVolatileMemory");
 ```
@@ -41621,7 +41621,7 @@ The routine RtlFlushNonVolatileMemoryRanges optimally flushes the given non-vola
 | 3 | `Flags` | `kernel_arg` | `in` | `8/4B` | For flags specified, refer RtlFlushNonVolatileMemory as this routine also honors the flags apart from passing it to RtlFlushNonVolatileMemory . |
 
 - **Returns:** The routine RtlFlushNonVolatileMemoryRanges returns one of the following:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlFlushNonVolatileMemoryRanges");
 ```
@@ -41712,7 +41712,7 @@ The routine RtlFreeNonVolatileToken is a cleanup function for the opaque NvToken
 | 0 | `NvToken` | `kernel_arg` | `in` | `8/4B` | A pointer to an opaque structure that has information about various properties of the non-volatile memory region which RtlGetNonVolatileToken had returned. |
 
 - **Returns:** The routine RtlFreeNonVolatileToken returns one of the status codes:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlFreeNonVolatileToken");
 ```
@@ -41808,7 +41808,7 @@ The RtlGUIDFromString routine converts the given Unicode string to a GUID in bin
 | 1 | `Guid` | `kernel_arg` | `out` | `8/4B` | Pointer to a caller-supplied variable in which the GUID is returned. |
 
 - **Returns:** If the conversion succeeds, RtlGUIDFromString returns STATUS_SUCCESS. Otherwise, no conversion was done.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlGUIDFromString");
 ```
@@ -41830,7 +41830,7 @@ The RtlGenerate8dot3Name routine generates a short (8.3) name for the specified 
 | 3 | `Name8dot3` | `kernel_arg` | `inout` | `8/4B` | Pointer to a caller-allocated buffer to receive the generated short file name. The size of this buffer must be at least 24 bytes (12 Unicode characters). |
 
 - **Returns:** This routine returns STATUS_SUCCESS if a short name is successfully generated. It returns STATUS_FILE_SYSTEM_LIMITATION if the system can't generate a unique short name for a given file. It returns this error after 1 million retry attempts for a single given long name.
-- **Possible Error / Status Codes:** `STATUS_FILE_SYSTEM_LIMITATION`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_FILE_SYSTEM_LIMITATION`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlGenerate8dot3Name");
 ```
@@ -41867,7 +41867,7 @@ The RtlGetAce routine obtains a pointer to an access control entry (ACE) in an a
 | 2 | `Ace` | `kernel_arg` | `out` | `8/4B` | Pointer to a caller-allocated variable to receive the address of the ACE within the ACL. |
 
 - **Returns:** RtlGetAce returns STATUS_SUCCESS or an error status code such as STATUS_INVALID_PARAMETER.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlGetAce");
 ```
@@ -41983,7 +41983,7 @@ The RtlGetCompressionWorkSpaceSize function is used to determine the correct siz
 | 2 | `CompressFragmentWorkSpaceSize` | `kernel_arg` | `out` | `8/4B` | A pointer to a caller-allocated buffer receiving the size, in bytes, required to decompress a compressed buffer to a fragment. |
 
 - **Returns:** RtlGetCompressionWorkSpaceSizereturns an appropriate error status, such as one of the following: | Return code | Description | | ----------- | ----------- | | STATUS_SUCCESS | The required buffer sizes, in bytes, were successfully returned.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUPPORTED_COMPRESSION`, `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUPPORTED_COMPRESSION`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlGetCompressionWorkSpaceSize");
 ```
@@ -42052,7 +42052,7 @@ The RtlGetDaclSecurityDescriptor routine returns a pointer to the discretionary 
 | 3 | `DaclDefaulted` | `kernel_arg` | `out` | `8/4B` | Pointer to a Boolean variable that receives the value of the SE_DACL_DEFAULTED flag in the security descriptor's SECURITY_DESCRIPTOR_CONTROL structure. |
 
 - **Returns:** RtlGetDaclSecurityDescriptor returns STATUS_SUCCESS or an appropriate NTSTATUS value such as the following:
-- **Possible Error / Status Codes:** `STATUS_UNKNOWN_REVISION`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_UNKNOWN_REVISION`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlGetDaclSecurityDescriptor");
 ```
@@ -42193,7 +42193,7 @@ The RtlGetGroupSecurityDescriptor routine returns the primary group information 
 | 2 | `GroupDefaulted` | `kernel_arg` | `out` | `8/4B` | Pointer to a Boolean variable that receives the value of the SE_GROUP_DEFAULTED flag in the security descriptor's SECURITY_DESCRIPTOR_CONTROL structure. This value is valid only if *Group receives a non- NULL value. |
 
 - **Returns:** RtlGetGroupSecurityDescriptor returns STATUS_SUCCESS or an appropriate NTSTATUS value such as the following:
-- **Possible Error / Status Codes:** `STATUS_UNKNOWN_REVISION`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_UNKNOWN_REVISION`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlGetGroupSecurityDescriptor");
 ```
@@ -42289,7 +42289,7 @@ The routine, RtlGetNonVolatileToken , gets various properties about a non-volati
 | 2 | `NvToken` | `kernel_arg` | `out` | `8/4B` | A pointer to an opaque structure that tracks information about the given non-volatile memory region which RtlGetNonVolatileToken had returned. |
 
 - **Returns:** The routine RtlGetNonVolatileToken returns one of the status codes:
-- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlGetNonVolatileToken");
 ```
@@ -42359,7 +42359,7 @@ The RtlGetOwnerSecurityDescriptor routine returns the owner information for a gi
 | 2 | `OwnerDefaulted` | `kernel_arg` | `out` | `8/4B` | Pointer to a Boolean variable that receives TRUE if the owner information is derived from a default mechanism, rather than by the original provider of the security descriptor explicitly, FALSE otherwise. Valid only if Owner receives a non- NULL value. |
 
 - **Returns:** RtlGetOwnerSecurityDescriptor returns STATUS_SUCCESS or an appropriate NTSTATUS value such as one of the following:
-- **Possible Error / Status Codes:** `STATUS_UNKNOWN_REVISION`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_UNKNOWN_REVISION`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlGetOwnerSecurityDescriptor");
 ```
@@ -42423,7 +42423,7 @@ The RtlGetSaclSecurityDescriptor routine returns a pointer to the system ACL (SA
 | 3 | `SaclDefaulted` | `kernel_arg` | `out` | `8/4B` | Pointer to a Boolean variable that receives the value of the SE_SACL_DEFAULTED flag in the security descriptor's SECURITY_DESCRIPTOR_CONTROL structure if a SACL exists for the security descriptor. |
 
 - **Returns:** RtlGetSaclSecurityDescriptor returns STATUS_SUCCESS or an appropriate NTSTATUS value such as the following:
-- **Possible Error / Status Codes:** `STATUS_UNKNOWN_REVISION`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_UNKNOWN_REVISION`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlGetSaclSecurityDescriptor");
 ```
@@ -42569,7 +42569,7 @@ The RtlGetVersion routine returns version information about the currently runnin
 | 0 | `lpVersionInformation` | `kernel_arg` | `out` | `8/4B` | Pointer to either a RTL_OSVERSIONINFOW structure or a RTL_OSVERSIONINFOEXW structure that contains the version information about the currently running operating system. |
 
 - **Returns:** RtlGetVersion returns STATUS_SUCCESS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlGetVersion");
 ```
@@ -42592,7 +42592,7 @@ The RtlHashUnicodeString routine creates a hash value from a given Unicode strin
 | 3 | `HashValue` | `kernel_arg` | `out` | `8/4B` | A pointer to a ULONG variable that receives the hash value. |
 
 - **Returns:** RtlHashUnicodeString returns STATUS_SUCCESS on success, or the appropriate NTSTATUS value on failure. The routine returns a STATUS_INVALID_PARAMETER value if the Unicode string is NULL , HashValue is NULL , or the caller specifies an undefined value for HashAlgorithm .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlHashUnicodeString");
 ```
@@ -42702,7 +42702,7 @@ Increments the specified correlation vector. For a correlation vector of the for
 | 0 | `CorrelationVector` | `kernel_arg` | `inout` | `8/4B` | A pointer to a CORRELATION_VECTOR structure that represents the correlation vector to be incremented. |
 
 - **Returns:** Returns an NTSTATUS value that indicates the success of failure of the operation.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlIncrementCorrelationVector");
 ```
@@ -42815,7 +42815,7 @@ The RtlInitStringEx routine initializes a counted string of 8-bit characters.
 | 1 | `SourceString` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a null-terminated character string. This string is used to initialize the counted string pointed to by DestinationString . |
 
 - **Returns:** Returns STATUS_NAME_TOO_LONG if the SourceString is too long. Otherwise, this routine returns STATUS_SUCCESS.
-- **Possible Error / Status Codes:** `STATUS_NAME_TOO_LONG`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NAME_TOO_LONG`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlInitStringEx");
 ```
@@ -42871,7 +42871,7 @@ RtlInitUTF8StringEx initializes a counted string of UTF-8 characters.
 | 1 | `SourceString` | `kernel_arg` | `in` | `8/4B` | Pointer to a null-terminated character string. *SourceString* is used to initialize the counted string that *DestinationString* points to. |
 
 - **Returns:** RtlInitUTF8StringEx returns STATUS_NAME_TOO_LONG if the *SourceString* is too long. Otherwise, this routine returns STATUS_SUCCESS.
-- **Possible Error / Status Codes:** `STATUS_NAME_TOO_LONG`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NAME_TOO_LONG`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlInitUTF8StringEx");
 ```
@@ -42979,7 +42979,7 @@ Initializes the specified correlation vector with the supplied GUID.
 | 2 | `Guid` | `kernel_arg` | `in` | `8/4B` | The GUID to initialize the correlation vector. The first 22 bytes of the correlation vector are a base64 representation of the GUID. This value must not be NULL. |
 
 - **Returns:** Returns an NTSTATUS value that indicates the success of failure of the operation.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlInitializeCorrelationVector");
 ```
@@ -43076,7 +43076,7 @@ The RtlInitializeSid routine initializes a security identifier (SID) structure.
 | 2 | `SubAuthorityCount` | `kernel_arg` | `in` | `8/4B` | Number of subauthorities to set in the SID. Subauthority values must be set separately, as described in the following Remarks section. |
 
 - **Returns:** RtlInitializeSid returns one of the following:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlInitializeSid");
 ```
@@ -43099,7 +43099,7 @@ The RtlInitializeSidEx routine initializes a pre-allocated security identifier (
 | 3 | `optionFlags` | `kernel_arg` | `in` | `8/4B` | The values to set each sub-authority. The caller must specify the SubAuthorityCount argument. |
 
 - **Returns:** RtlInitializeSid returns one of the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlInitializeSidEx");
 ```
@@ -43261,7 +43261,7 @@ The RtlInt64ToUnicodeString routine converts a specified unsigned 64-bit integer
 | 2 | `String` | `kernel_arg` | `inout` | `8/4B` | Pointer to the UNICODE_STRING structure that receives the string representation of Value . The buffer specified by the Buffer of String must be large enough to hold the result. |
 
 - **Returns:** RtlInt64ToUnicodeString returns an NTSTATUS value. Possible return values include :
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlInt64ToUnicodeString");
 ```
@@ -43315,7 +43315,7 @@ The RtlIntegerToUnicodeString routine converts an unsigned integer value to a nu
 | 2 | `String` | `kernel_arg` | `inout` | `8/4B` | Pointer to a UNICODE_STRING structure that receives the string representation of Value . The buffer specified by the Buffer of String must be large enough to hold the result. |
 
 - **Returns:** RtlIntegerToUnicodeString returns an NTSTATUS value. Possible return values include:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlIntegerToUnicodeString");
 ```
@@ -43492,8 +43492,8 @@ The RtlIoEncodeMemIoResource routine updates an IO_RESOURCE_DESCRIPTOR structure
 | 4 | `MinimumAddress` | `kernel_arg` | `in` | `8/4B` | The minimum address that can be assigned to the device. |
 | 5 | `MaximumAddress` | `kernel_arg` | `in` | `8/4B` | The maximum address that can be assigned to the device. |
 
-- **Returns:** RtlIoEncodeMemIoResource returns an NTSTATUS value. This routine might return one of the following values:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`, `STATUS_SUCCESS`
+- **Returns:** RtlIoEncodeMemIoResource returns an NTSTATUS value. This routine might return one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlIoEncodeMemIoResource");
 ```
@@ -43549,8 +43549,8 @@ The RtlIpv4AddressToStringEx function converts an IPv4 address and port number t
 | 2 | `AddressString` | `kernel_arg` | `out` | `8/4B` | A pointer to the buffer to receive the NULL -terminated string representation of the IPv4 address and port. This buffer should be large enough to hold at least INET_ADDRSTRLEN characters. The INET_ADDRSTRLEN value is defined in the Ws2ipdef.h header file. |
 | 3 | `AddressStringLength` | `kernel_arg` | `inout` | `8/4B` | On input, the number of characters that fit in the buffer pointed to by the AddressString parameter, including the NULL terminator. |
 
-- **Returns:** If the function succeeds, the return value is STATUS_SUCCESS . If the function fails, the return value is one of the following error codes.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `ERROR_INVALID_PARAMETER`
+- **Returns:** If the function succeeds, the return value is STATUS_SUCCESS . If the function fails, the return value is one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `ERROR_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlIpv4AddressToStringExW");
 ```
@@ -43593,8 +43593,8 @@ The RtlIpv4StringToAddress function converts a string representation of an IPv4 
 | 2 | `Terminator` | `kernel_arg` | `out` | `8/4B` | A parameter that receives a pointer to the character that terminated the converted string. This can be used by the caller to extract more information from the string. |
 | 3 | `Addr` | `kernel_arg` | `out` | `8/4B` | A pointer where the binary representation of the IPv4 address is to be stored. |
 
-- **Returns:** If the function succeeds, the return value is STATUS_SUCCESS . If the function fails, the return value is one of the following error codes.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Returns:** If the function succeeds, the return value is STATUS_SUCCESS . If the function fails, the return value is one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlIpv4StringToAddressA");
 ```
@@ -43630,8 +43630,8 @@ The RtlIpv4StringToAddressEx function converts a string representation of an IPv
 | 2 | `Address` | `kernel_arg` | `out` | `8/4B` | A pointer where the binary representation of the IPv4 address is to be stored. The IPv4 address is stored in network byte order. |
 | 3 | `Port` | `kernel_arg` | `out` | `8/4B` | A pointer where the binary representation of the port number is to be stored. The port number is returned in network byte order. If no port was specified in the string pointed to by the AddressString parameter, then the Port parameter is set to zero. |
 
-- **Returns:** If the function succeeds, the return value is STATUS_SUCCESS . If the function fails, the return value is one of the following error codes.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Returns:** If the function succeeds, the return value is STATUS_SUCCESS . If the function fails, the return value is one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlIpv4StringToAddressExW");
 ```
@@ -43653,8 +43653,8 @@ The RtlIpv4StringToAddress function converts a string representation of an IPv4 
 | 2 | `Terminator` | `kernel_arg` | `out` | `8/4B` | A parameter that receives a pointer to the character that terminated the converted string. This can be used by the caller to extract more information from the string. |
 | 3 | `Addr` | `kernel_arg` | `out` | `8/4B` | A pointer where the binary representation of the IPv4 address is to be stored. |
 
-- **Returns:** If the function succeeds, the return value is STATUS_SUCCESS . If the function fails, the return value is one of the following error codes.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Returns:** If the function succeeds, the return value is STATUS_SUCCESS . If the function fails, the return value is one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlIpv4StringToAddressW");
 ```
@@ -43712,8 +43712,8 @@ The RtlIpv6AddressToStringEx function converts an IPv6 address, scope ID, and po
 | 3 | `AddressString` | `kernel_arg` | `out` | `8/4B` | A pointer to the buffer to receive the NULL -terminated string representation of the IP address, scope ID, and port. |
 | 4 | `AddressStringLength` | `kernel_arg` | `inout` | `8/4B` | On input, the number of characters that fit in the buffer pointed to by the AddressString parameter, including the NULL terminator. |
 
-- **Returns:** If the function succeeds, the return value is STATUS_SUCCESS . If the function fails, the return value is one of the following error codes.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `ERROR_INVALID_PARAMETER`
+- **Returns:** If the function succeeds, the return value is STATUS_SUCCESS . If the function fails, the return value is one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `ERROR_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlIpv6AddressToStringExW");
 ```
@@ -43755,8 +43755,8 @@ The RtlIpv6StringToAddress function converts a string representation of an IPv6 
 | 1 | `Terminator` | `kernel_arg` | `out` | `8/4B` | A parameter that receives a pointer to the character that terminated the converted string. This can be used by the caller to extract more information from the string. |
 | 2 | `Addr` | `kernel_arg` | `out` | `8/4B` | A pointer where the binary representation of the IPv6 address is to be stored. |
 
-- **Returns:** If the function succeeds, the return value is STATUS_SUCCESS . If the function fails, the return value is one of the following error codes.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Returns:** If the function succeeds, the return value is STATUS_SUCCESS . If the function fails, the return value is one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlIpv6StringToAddressA");
 ```
@@ -43792,8 +43792,8 @@ The RtlIpv6StringToAddressEx function converts a string representation of an IPv
 | 2 | `ScopeId` | `kernel_arg` | `out` | `8/4B` | A pointer to where scope ID of the IPv6 address is stored. If AddressString parameter does not contain the string representation of a scope ID, then zero is returned in this parameter. |
 | 3 | `Port` | `kernel_arg` | `out` | `8/4B` | A pointer where the port number is stored. The port number is in network byte order format. If AddressString parameter does not contain the string representation of a port number, then zero is returned in this parameter. |
 
-- **Returns:** If the function succeeds, the return value is STATUS_SUCCESS . If the function fails, the return value is one of the following error codes.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Returns:** If the function succeeds, the return value is STATUS_SUCCESS . If the function fails, the return value is one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlIpv6StringToAddressExW");
 ```
@@ -43814,8 +43814,8 @@ The RtlIpv6StringToAddress function converts a string representation of an IPv6 
 | 1 | `Terminator` | `kernel_arg` | `out` | `8/4B` | A parameter that receives a pointer to the character that terminated the converted string. This can be used by the caller to extract more information from the string. |
 | 2 | `Addr` | `kernel_arg` | `out` | `8/4B` | A pointer where the binary representation of the IPv6 address is to be stored. |
 
-- **Returns:** If the function succeeds, the return value is STATUS_SUCCESS . If the function fails, the return value is one of the following error codes.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Returns:** If the function succeeds, the return value is STATUS_SUCCESS . If the function fails, the return value is one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlIpv6StringToAddressW");
 ```
@@ -44058,7 +44058,7 @@ The RtlIsPartialPlaceholderFileHandle routine determines if a file is a known ty
 | 1 | `IsPartialPlaceholder` | `kernel_arg` | `out` | `8/4B` | IsPartialPlaceholder is a pointer to a boolean which is TRUE if the file or directory is a placeholder. It returns FALSE if either the file or directory is not a placeholder or is a full placeholder; undefined on failure. |
 
 - **Returns:** Returns STATUS_SUCCESS if IsPartialPlaceholder is valid and not undefined.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlIsPartialPlaceholderFileHandle");
 ```
@@ -44078,7 +44078,7 @@ The RtlIsPartialPlaceholderFileInfo routine determines if a file is a known type
 | 2 | `IsPartialPlaceholder` | `kernel_arg` | `out` | `8/4B` | IsPartialPlaceholder is a pointer to a boolean which returns TRUE if the file or directory is a placeholder. It returns FALSE if either the file or directory is not a placeholder or is a full placeholder. Returns undefined on failure. |
 
 - **Returns:** Returns STATUS_SUCCESS if IsPartialPlaceholder is valid and not undefined.
-- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlIsPartialPlaceholderFileInfo");
 ```
@@ -44338,7 +44338,7 @@ const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName
 | 1 | `SystemTime` | `kernel_arg` | `out` | `8/4B` | A pointer to a LARGE_INTEGER structure that receives the returned system time. |
 
 - **Returns:** If the function succeeds, it returns STATUS_SUCCESS. If it fails, it will return the appropriate status code.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlLocalTimeToSystemTime");
 ```
@@ -44661,7 +44661,7 @@ The RtlMultiByteToUnicodeN routine translates the specified source string into a
 | 4 | `BytesInMultiByteString` | `kernel_arg` | `in` | `8/4B` | Size, in bytes, of the string at MultiByteString . |
 
 - **Returns:** RtlMultiByteToUnicodeN returns STATUS_SUCCESS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlMultiByteToUnicodeN");
 ```
@@ -44683,7 +44683,7 @@ The RtlMultiByteToUnicodeSize routine determines the number of bytes that are re
 | 2 | `BytesInMultiByteString` | `kernel_arg` | `in` | `8/4B` | Length, in bytes, of the source string. |
 
 - **Returns:** RtlMultiByteToUnicodeSize returns STATUS_SUCCESS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlMultiByteToUnicodeSize");
 ```
@@ -44986,7 +44986,7 @@ The RtlOemStringToCountedUnicodeString routine translates the specified source s
 | 2 | `AllocateDestinationString` | `kernel_arg` | `in` | `8/4B` | Set to TRUE if RtlOemStringToCountedUnicodeString should allocate the buffer space for the DestinationString , FALSE otherwise. |
 
 - **Returns:** If the operation succeeds, RtlOemStringToCountedUnicodeString returns STATUS_SUCCESS. Otherwise, no storage was allocated and no conversion was done.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlOemStringToCountedUnicodeString");
 ```
@@ -45028,7 +45028,7 @@ The RtlOemStringToUnicodeString routine translates a given source string into a 
 | 2 | `AllocateDestinationString` | `kernel_arg` | `in` | `8/4B` | Set to TRUE if RtlOemStringToUnicodeString should allocate the buffer space for the DestinationString , FALSE otherwise. If this parameter is TRUE , the caller is responsible for freeing the buffer when it is no longer needed by calling RtlFreeUnicodeString . |
 
 - **Returns:** RtlOemStringToUnicodeString returns STATUS_SUCCESS if it returns a translated string at DestinationString . Otherwise, no storage was allocated and no conversion was done.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlOemStringToUnicodeString");
 ```
@@ -45052,7 +45052,7 @@ The RtlOemToUnicodeN routine translates the specified source string into a Unico
 | 4 | `BytesInOemString` | `kernel_arg` | `in` | `8/4B` | Length, in bytes, of the string at OemString . |
 
 - **Returns:** RtlOemToUnicodeN returns STATUS_SUCCESS if the full string at OemString was successfully translated and returned at UnicodeString .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_OVERFLOW`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlOemToUnicodeN");
 ```
@@ -45463,7 +45463,7 @@ RtlQueryPackageIdentity returns the associated full package name. It can optiona
 | 5 | `Packaged` | `kernel_arg` | `out, opt` | `8/4B` | Pointer to a value that receives a BOOLEAN flag indicating whether the application is packaged. *Packaged* is optional and can be NULL. |
 
 - **Returns:** RtlQueryPackageIdentity returns STATUS_SUCCESS upon successful completion; otherwise it returns a code such as one of the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlQueryPackageIdentity");
 ```
@@ -45489,7 +45489,7 @@ RtlQueryPackageIdentityEx returns the associated full package name. It can optio
 | 6 | `Flags` | `kernel_arg` | `out` | `8/4B` | Pointer to a value that receives a bitmask of values for the package attribute. |
 
 - **Returns:** RtlQueryPackageIdentityEx returns STATUS_SUCCESS upon successful completion; otherwise it returns a code such as one of the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlQueryPackageIdentityEx");
 ```
@@ -45517,7 +45517,7 @@ RtlQueryProcessPlaceholderCompatibilityMode returns the placeholder compatibilit
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
-- **Returns:** This function returns the process's placeholder compatibility mode (PHCM_xxx), or a negative value on error (PCHM_ERROR_xxx). Contains one of the following values:
+- **Returns:** This function returns the process's placeholder compatibility mode (PHCM_xxx), or a negative value on error (PCHM_ERROR_xxx). Contains one of the documented status/error codes listed below.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlQueryProcessPlaceholderCompatibilityMode");
@@ -45559,7 +45559,7 @@ Retrieves a value entry for a registry key by using, a primary handle; if not fo
 | 6 | `ResultLength` | `kernel_arg` | `out` | `8/4B` | A pointer to a variable that receives the value data size, in bytes. If the return value is STATUS_SUCCESS, indicates the number of bytes written to the _ValueData_ buffer. |
 
 - **Returns:** Returns STATUS_SUCCESS on success, or the appropriate error code on failure.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlQueryRegistryValueWithFallback");
 ```
@@ -45582,7 +45582,7 @@ The RtlQueryRegistryValues routine allows the caller to query several values fro
 | 4 | `Environment` | `kernel_arg` | `in, opt` | `8/4B` | Pointer to the environment used when expanding variable values in REG_EXPAND_SZ registry values, or a NULL pointer (optional). |
 
 - **Returns:** RtlQueryRegistryValues returns an NTSTATUS code. The possible return values include: | Return code | Description | |---|---| | STATUS_SUCCESS | The entire query table was processed successfully.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_OBJECT_TYPE_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_OBJECT_TYPE_MISMATCH`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlQueryRegistryValues");
 ```
@@ -45611,7 +45611,7 @@ RtlQueryThreadPlaceholderCompatibilityMode returns the placeholder compatibility
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
-- **Returns:** Returns the thread's placeholder compatibility mode. If there was an error it returns a negative value. It can be one of the following values:
+- **Returns:** Returns the thread's placeholder compatibility mode. If there was an error it returns a negative value. It can be one of the documented status/error codes listed below.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlQueryThreadPlaceholderCompatibilityMode");
@@ -45662,7 +45662,7 @@ Allows NT services and kernel-mode and user-mode drivers to raise a custom trigg
 | 0 | `TriggerConfig` | `kernel_arg` | `in` | `8/4B` | A pointer to a _CUSTOM_SYSTEM_EVENT_TRIGGER_CONFIG structure that contains the trigger identifier. Call CUSTOM_SYSTEM_EVENT_TRIGGER_INIT to initialize the structure before calling the function. |
 
 - **Returns:** This function returns STATUS_SUCCESS if the custom trigger was raised. Otherwise, an appropriate NTSTATUS Value is returned.
-- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`, `STATUS_INSTANCE_NOT_AVAILABLE`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`, `STATUS_INSTANCE_NOT_AVAILABLE`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlRaiseCustomSystemEventTrigger");
 ```
@@ -46044,7 +46044,7 @@ The RtlRunOnceBeginInitialize routine begins a one-time initialization.
 | 2 | `Context` | `kernel_arg` | `out` | `8/4B` | Specifies a pointer to a PVOID variable that receives the initialized data. The value of Context* is valid only when the routine returns STATUS_SUCCESS. |
 
 - **Returns:** RtlRunOnceBeginInitialize returns one of the following NTSTATUS values:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_PENDING`, `STATUS_UNSUCCESSFUL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_PENDING`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlRunOnceBeginInitialize");
 ```
@@ -46067,7 +46067,7 @@ The RtlRunOnceComplete routine completes the one-time initialization began by Rt
 | 2 | `Context` | `kernel_arg` | `in, opt` | `8/4B` | Specifies the initialized data. |
 
 - **Returns:** RtlRunOnceComplete returns one of the following NTSTATUS values:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_PARAMETER_3`, `STATUS_UNSUCCESSFUL`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_OWNER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_PARAMETER_3`, `STATUS_UNSUCCESSFUL`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_OWNER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlRunOnceComplete");
 ```
@@ -46091,7 +46091,7 @@ The RtlRunOnceExecuteOnce performs a one-time initialization. In `ntoskrnl.exe`,
 | 3 | `Context` | `kernel_arg` | `out` | `8/4B` | A pointer to a PVOID variable that receives the initialized data. |
 
 - **Returns:** RtlRunOnceExecuteOnce returns STATUS_SUCCESS if the operation succeeds, or the appropriate NTSTATUS error code if the operation fails.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlRunOnceExecuteOnce");
 ```
@@ -46177,7 +46177,7 @@ The RtlSelfRelativeToAbsoluteSD routine creates a new security descriptor in abs
 | 10 | `PrimaryGroupSize` | `kernel_arg` | `inout` | `8/4B` | Pointer to a caller-allocated variable that specifies the size, in bytes, of the buffer pointed to by the PrimaryGroup parameter. |
 
 - **Returns:** RtlSelfRelativeToAbsoluteSD returns STATUS_SUCCESS or an appropriate NTSTATUS value such as one of the following:
-- **Possible Error / Status Codes:** `STATUS_BAD_DESCRIPTOR_FORMAT`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_BAD_DESCRIPTOR_FORMAT`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlSelfRelativeToAbsoluteSD");
 ```
@@ -46366,8 +46366,8 @@ The RtlSetDaclSecurityDescriptor routine sets the DACL information of an absolut
 | 2 | `Dacl` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to the DACL for the security descriptor. If this parameter is NULL , the DACL pointer in the security descriptor is set to NULL . |
 | 3 | `DaclDefaulted` | `kernel_arg` | `in, opt` | `8/4B` | Whether the DACL was supplied by some default mechanism, or was explicitly specified by the caller. |
 
-- **Returns:** RtlSetDaclSecurityDescriptor can return one of the following status values.
-- **Possible Error / Status Codes:** `STATUS_UNKNOWN_REVISION`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_SUCCESS`
+- **Returns:** RtlSetDaclSecurityDescriptor can return one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_UNKNOWN_REVISION`, `STATUS_INVALID_SECURITY_DESCR`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlSetDaclSecurityDescriptor");
 ```
@@ -46403,7 +46403,7 @@ The RtlSetGroupSecurityDescriptor routine sets the primary group information of 
 | 2 | `GroupDefaulted` | `kernel_arg` | `in, opt` | `8/4B` | Set this Boolean variable to TRUE if the primary group information is derived from a default mechanism. |
 
 - **Returns:** RtlSetGroupSecurityDescriptor returns STATUS_SUCCESS if the primary group was successfully set or reset. Otherwise, it returns an appropriate NTSTATUS value such as one of the following:
-- **Possible Error / Status Codes:** `STATUS_UNKNOWN_REVISION`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_UNKNOWN_REVISION`, `STATUS_INVALID_SECURITY_DESCR`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlSetGroupSecurityDescriptor");
 ```
@@ -46423,8 +46423,8 @@ The RtlSetOwnerSecurityDescriptor routine sets the owner information of an absol
 | 1 | `Owner` | `kernel_arg` | `in, opt` | `8/4B` | Pointer to a security identifier ( SID ) structure for the security descriptor's new primary owner. |
 | 2 | `OwnerDefaulted` | `kernel_arg` | `in, opt` | `8/4B` | Set to TRUE if the owner information is derived from a default mechanism. If this value is TRUE , it is default information. |
 
-- **Returns:** RtlSetOwnerSecurityDescriptor can return one of the following status codes:
-- **Possible Error / Status Codes:** `STATUS_UNKNOWN_REVISION`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_SUCCESS`
+- **Returns:** RtlSetOwnerSecurityDescriptor can return one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_UNKNOWN_REVISION`, `STATUS_INVALID_SECURITY_DESCR`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlSetOwnerSecurityDescriptor");
 ```
@@ -46456,7 +46456,7 @@ RtlSetProcessPlaceholderCompatibilityMode sets the placeholder compatibility mod
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Mode` | `kernel_arg` | `in` | `8/4B` | The placeholder compatibility mode to set. |
 
-- **Returns:** This function returns the process's previous placeholder compatibility mode (PHCM_xxx), or a negative value on error (PCHM_ERROR_xxx). It can be one of the following values:
+- **Returns:** This function returns the process's previous placeholder compatibility mode (PHCM_xxx), or a negative value on error (PCHM_ERROR_xxx). It can be one of the documented status/error codes listed below.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlSetProcessPlaceholderCompatibilityMode");
@@ -46538,7 +46538,7 @@ RtlSetThreadPlaceholderCompatibilityMode sets the placeholder compatibility mode
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Mode` | `kernel_arg` | `in` | `8/4B` | Specifies the placeholder compatibility mode to set. |
 
-- **Returns:** Returns the thread's previous placeholder compatibility mode. If there was an error it returns a negative value. It can be one of the following values:
+- **Returns:** Returns the thread's previous placeholder compatibility mode. If there was an error it returns a negative value. It can be one of the documented status/error codes listed below.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlSetThreadPlaceholderCompatibilityMode");
@@ -46670,7 +46670,7 @@ The RtlStringFromGUID routine converts a given GUID from binary format into a Un
 | 1 | `GuidString` | `kernel_arg` | `out` | `8/4B` | Pointer to a caller-supplied variable in which a pointer to the converted GUID string is returned. |
 
 - **Returns:** If the conversion succeeds, RtlStringFromGUID returns STATUS_SUCCESS. Otherwise, no storage was allocated, nor was the conversion performed.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlStringFromGUID");
 ```
@@ -47080,7 +47080,7 @@ The RtlUTF8StringToUnicodeString routine converts the specified UTF-8 string to 
 | 2 | `AllocateDestinationString` | `kernel_arg` | `in` | `8/4B` | Boolean value. When set TRUE, RtlUTF8StringToUnicodeString allocates the buffer space for the destination string. |
 
 - **Returns:** This function returns STATUS_SUCCESS when the conversion is successful. Possible error or warning codes include: | Code | Description | | ------------------------- | ----------- | | STATUS_INVALID_PARAMETER*X* | Error: One of the parameter values is invalid.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlUTF8StringToUnicodeString");
 ```
@@ -47104,7 +47104,7 @@ The RtlUTF8ToUnicodeN routine converts a UTF-8 string to a Unicode string.
 | 4 | `UTF8StringByteCount` | `kernel_arg` | `in` | `8/4B` | Specifies the number of bytes in the UTF-8 source string that the UTF8StringSource parameter points to. |
 
 - **Returns:** RtlUTF8ToUnicodeN returns STATUS_SUCCESS if the call is successful and all UTF-8 character codes in the input string were converted to the corresponding Unicode character codes in the output string.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlUTF8ToUnicodeN");
 ```
@@ -47161,7 +47161,7 @@ The RtlUnicodeStringToAnsiString routine converts a given Unicode string into an
 | 2 | `AllocateDestinationString` | `kernel_arg` | `in` | `8/4B` | TRUE if this routine is to allocate the buffer space for the DestinationString . If it does, the buffer must be deallocated by calling RtlFreeAnsiString . |
 
 - **Returns:** If the conversion succeeds, RtlUnicodeStringToAnsiString returns STATUS_SUCCESS. Otherwise, no storage was allocated, and no conversion was done.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlUnicodeStringToAnsiString");
 ```
@@ -47183,7 +47183,7 @@ The RtlUnicodeStringToCountedOemString routine translates the specified Unicode 
 | 2 | `AllocateDestinationString` | `kernel_arg` | `in` | `8/4B` | Set to TRUE if RtlUnicodeStringToCountedOemString should allocate the buffer space for the DestinationString , FALSE otherwise. |
 
 - **Returns:** RtlUnicodeStringToCountedOemString returns STATUS_SUCCESS if the string at DestinationString is translated. Otherwise, no storage was allocated, and no conversion was performed. This routine returns STATUS_UNMAPPABLE_CHARACTER if it cannot translate a character in the given SourceString .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNMAPPABLE_CHARACTER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNMAPPABLE_CHARACTER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlUnicodeStringToCountedOemString");
 ```
@@ -47220,7 +47220,7 @@ The RtlUnicodeStringToInteger routine converts a Unicode string representation o
 | 2 | `Value` | `kernel_arg` | `out` | `8/4B` | A pointer to a ULONG variable to which RtlUnicodeStringToInteger writes the integer value that results from conversion of the Unicode string. |
 
 - **Returns:** If the conversion is successful, the RtlUnicodeStringToInteger routine returns STATUS_SUCCESS and sets Value* to the integer value represented by the number in the Unicode string.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlUnicodeStringToInteger");
 ```
@@ -47262,7 +47262,7 @@ The RtlUnicodeStringToOemString routine translates a given Unicode source string
 | 2 | `AllocateDestinationString` | `kernel_arg` | `in` | `8/4B` | Set to TRUE if RtlUnicodeStringToOemString should allocate the buffer space for the DestinationString , FALSE otherwise. If this parameter is TRUE , the caller is responsible for freeing the buffer when it is no longer needed by calling RtlFreeOemString . |
 
 - **Returns:** RtlUnicodeStringToOemString returns STATUS_SUCCESS if the string at DestinationString is translated. Otherwise, no storage was allocated, and no conversion was performed.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlUnicodeStringToOemString");
 ```
@@ -47283,7 +47283,7 @@ RtlUnicodeStringToUTF8String converts the specified Unicode string into a UTF-8 
 | 2 | `AllocateDestinationString` | `kernel_arg` | `in` | `8/4B` | Boolean value. When set TRUE, RtlUnicodeStringToUTF8String allocates the buffer space for the destination string. |
 
 - **Returns:** This function returns STATUS_SUCCESS when the conversion is successful. Possible error or warning codes include: | Code | Description | | --------------------------- | ----------- | | STATUS_INVALID_PARAMETER*X* | Error: One of the parameter values is invalid.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlUnicodeStringToUTF8String");
 ```
@@ -47332,7 +47332,7 @@ The RtlUnicodeToMultiByteN routine translates the specified Unicode string into 
 | 4 | `BytesInUnicodeString` | `kernel_arg` | `in` | `8/4B` | Size, in bytes, of the string at UnicodeString . |
 
 - **Returns:** RtlUnicodeToMultiByteN returns STATUS_SUCCESS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlUnicodeToMultiByteN");
 ```
@@ -47354,7 +47354,7 @@ The RtlUnicodeToMultiByteSize routine determines the number of bytes that are re
 | 2 | `BytesInUnicodeString` | `kernel_arg` | `in` | `8/4B` | Length, in bytes, of the source string. |
 
 - **Returns:** RtlUnicodeToMultiByteSize returns STATUS_SUCCESS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlUnicodeToMultiByteSize");
 ```
@@ -47378,7 +47378,7 @@ The RtlUnicodeToOemN routine translates a given Unicode string to an OEM string,
 | 4 | `BytesInUnicodeString` | `kernel_arg` | `in` | `8/4B` | Size, in bytes, of the string at UnicodeString . |
 
 - **Returns:** RtlUnicodeToOemN returns STATUS_SUCCESS if the full string at UnicodeString was translated and returned at OemString .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_OVERFLOW`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlUnicodeToOemN");
 ```
@@ -47402,7 +47402,7 @@ The RtlUnicodeToUTF8N routine converts a Unicode string to a UTF-8 string.
 | 4 | `UnicodeStringByteCount` | `kernel_arg` | `in` | `8/4B` | Specifies the number of bytes in the Unicode source string that the UnicodeStringSource parameter points to. |
 
 - **Returns:** RtlUnicodeToUTF8N returns STATUS_SUCCESS if the call is successful and all Unicode character codes in the input string were converted to the corresponding UTF-8 character codes in the output string.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlUnicodeToUTF8N");
 ```
@@ -47552,7 +47552,7 @@ The RtlUpcaseUnicodeString routine converts a copy of the source string to upper
 | 2 | `AllocateDestinationString` | `kernel_arg` | `in` | `8/4B` | Specifies if RtlUpcaseUnicodeString is to allocate the buffer space for the DestinationString . If it does, the buffer must be deallocated by calling RtlFreeUnicodeString . |
 
 - **Returns:** If the operation succeeds, RtlUpcaseUnicodeString returns STATUS_SUCCESS. Otherwise, no storage was allocated, and no conversion was done.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlUpcaseUnicodeString");
 ```
@@ -47590,7 +47590,7 @@ The RtlUpcaseUnicodeStringToCountedOemString routine translates a given Unicode 
 | 2 | `AllocateDestinationString` | `kernel_arg` | `in` | `8/4B` | Set to TRUE if RtlUpcaseUnicodeStringToCountedOemString should allocate the buffer space for the DestinationString, FALSE otherwise. |
 
 - **Returns:** RtlUpcaseUnicodeStringToCountedOemString returns STATUS_SUCCESS if it returns a translated string at DestinationString. Otherwise, no storage was allocated, nor was any conversion performed. It returns STATUS_UNMAPPABLE_CHARACTER if it cannot translate a character in the given SourceString.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNMAPPABLE_CHARACTER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNMAPPABLE_CHARACTER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlUpcaseUnicodeStringToCountedOemString");
 ```
@@ -47612,7 +47612,7 @@ The RtlUpcaseUnicodeStringToOemString routine translates a given Unicode source 
 | 2 | `AllocateDestinationString` | `kernel_arg` | `in` | `8/4B` | Set to TRUE if RtlUpcaseUnicodeStringToOemString should allocate the buffer space for the DestinationString , FALSE otherwise. |
 
 - **Returns:** RtlUpcaseUnicodeStringToOemString returns STATUS_SUCCESS if the string at DestinationString is translated. Otherwise, no storage was allocated, nor was any conversion performed.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNMAPPABLE_CHARACTER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNMAPPABLE_CHARACTER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlUpcaseUnicodeStringToOemString");
 ```
@@ -47660,7 +47660,7 @@ The RtlUpcaseUnicodeToMultiByteN routine translates the specified Unicode string
 | 4 | `BytesInUnicodeString` | `kernel_arg` | `in` | `8/4B` | Size, in bytes, of the string at UnicodeString . |
 
 - **Returns:** RtlUpcaseUnicodeToMultiByteN returns STATUS_SUCCESS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlUpcaseUnicodeToMultiByteN");
 ```
@@ -47684,7 +47684,7 @@ The RtlUpcaseUnicodeToOemN routine translates a given Unicode string into an upp
 | 4 | `BytesInUnicodeString` | `kernel_arg` | `in` | `8/4B` | Size, in bytes, of the string at UnicodeString . |
 
 - **Returns:** RtlUnicodeToOemN returns STATUS_SUCCESS if the full string at UnicodeString was successfully translated, converted to uppercase, and returned at OemString . Otherwise, it can return STATUS_BUFFER_OVERFLOW if the destination string must be truncated to fit the given MaxBytesInOemString .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_OVERFLOW`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlUpcaseUnicodeToOemN");
 ```
@@ -47821,7 +47821,7 @@ Validates the specified correlation vector to check whether it conforms to the C
 | 0 | `Vector` | `kernel_arg` | `in` | `8/4B` | A pointer to a CORRELATION_VECTOR structure that represents the correlation vector to be validated. |
 
 - **Returns:** Returns an NTSTATUS value that indicates the success of failure of the operation.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlValidateCorrelationVector");
 ```
@@ -47858,7 +47858,7 @@ The RtlVerifyVersionInfo routine compares a specified set of operating system ve
 | 2 | `ConditionMask` | `kernel_arg` | `in` | `8/4B` | Specifies how to compare each VersionInfo member. To set the value of *ConditionMask*, a caller should use the VER_SET_CONDITION macro: The value of *ConditionMask* is created in the following way: Initialize the value of *ConditionMask* to zero. |
 
 - **Returns:** RtlVerifyVersionInfo returns one of the following status values: | Return code | Description | |---|---| | STATUS_SUCCESS | The specified version matches the currently running version of the operating system.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_REVISION_MISMATCH`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_REVISION_MISMATCH`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlVerifyVersionInfo");
 ```
@@ -47923,7 +47923,7 @@ The RtlVolumeDeviceToDosName routine is obsolete for Windows XP and later versio
 | 1 | `DosName` | `kernel_arg` | `out` | `8/4B` | Pointer to a Unicode string containing the MS-DOS path of the volume device object specified by VolumeDeviceObject . |
 
 - **Returns:** RtlVolumeDeviceToDosName returns STATUS_SUCCESS or an appropriate error status.
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlVolumeDeviceToDosName");
 ```
@@ -47976,7 +47976,7 @@ The routine RtlWriteNonVolatileMemory copies the contents of a source buffer to 
 | 4 | `Flags` | `kernel_arg` | `in` | `8/4B` | Reserved for future use. |
 
 - **Returns:** The routine RtlWriteNonVolatileMemory returns one of the following:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlWriteNonVolatileMemory");
 ```
@@ -48001,7 +48001,7 @@ The RtlWriteRegistryValue routine writes caller-supplied data into the registry 
 | 5 | `ValueLength` | `kernel_arg` | `in` | `8/4B` | Specifies the number of bytes of ValueData to be written into the registry. |
 
 - **Returns:** RtlWriteRegistryValue returns the status of the operation, either STATUS_SUCCESS or an error status.
-- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("RtlWriteRegistryValue");
 ```
@@ -48276,7 +48276,7 @@ The SeAppendPrivileges routine appends additional privileges to the privilege se
 | 1 | `Privileges` | `kernel_arg` | `in` | `8/4B` | Pointer to a caller-allocated PRIVILEGE_SET structure containing the privileges to be added. |
 
 - **Returns:** Ring 0 kernel routine return value (`NTSTATUS` / pointer / `BOOLEAN` / `void` per WDK DDI).
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("SeAppendPrivileges");
 ```
@@ -48302,7 +48302,7 @@ The SeAssignSecurity routine builds a self-relative security descriptor for a ne
 | 6 | `PoolType` | `kernel_arg` | `in` | `8/4B` | This parameter is unused. The buffer to hold the new security descriptor is always allocated from paged pool. |
 
 - **Returns:** SeAssignSecurity can return one of the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_OWNER`, `STATUS_PRIVILEGE_NOT_HELD`
+- **Possible Error / Status Codes:** `STATUS_INVALID_OWNER`, `STATUS_PRIVILEGE_NOT_HELD`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("SeAssignSecurity");
 ```
@@ -48328,8 +48328,8 @@ The SeAssignSecurityEx routine builds a self-relative security descriptor for a 
 | 7 | `GenericMapping` | `kernel_arg` | `in` | `8/4B` | Pointer to an array of access mask values that specify the mapping between each generic rights to object-specific rights. |
 | 8 | `PoolType` | `kernel_arg` | `in` | `8/4B` | This parameter is unused. The buffer to hold the new security descriptor is always allocated from paged pool. |
 
-- **Returns:** SeAssignSecurityEx returns one of the following values:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_OWNER`, `STATUS_PRIVILEGE_NOT_HELD`
+- **Returns:** SeAssignSecurityEx returns one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_OWNER`, `STATUS_PRIVILEGE_NOT_HELD`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("SeAssignSecurityEx");
 ```
@@ -48811,7 +48811,7 @@ The SeCreateClientSecurity routine initializes a security client context structu
 | 3 | `ClientContext` | `kernel_arg` | `out` | `8/4B` | Pointer to a caller-allocated SECURITY_CLIENT_CONTEXT structure to be initialized. |
 
 - **Returns:** | Return code | Description | | ----------- | ----------- | | STATUS_SUCCESS | The security client context was successfully initialized.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BAD_IMPERSONATION_LEVEL`
+- **Possible Error / Status Codes:** `STATUS_BAD_IMPERSONATION_LEVEL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("SeCreateClientSecurity");
 ```
@@ -48849,7 +48849,7 @@ The SeCreateClientSecurityFromSubjectContext routine retrieves the access token 
 | 3 | `ClientContext` | `kernel_arg` | `out` | `8/4B` | Pointer to a caller-allocated SECURITY_CLIENT_CONTEXT structure to be initialized. |
 
 - **Returns:** SeCreateClientSecurityFromSubjectContext returns STATUS_SUCCESS when it successfully initializes the security client context.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BAD_IMPERSONATION_LEVEL`
+- **Possible Error / Status Codes:** `STATUS_BAD_IMPERSONATION_LEVEL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("SeCreateClientSecurityFromSubjectContext");
 ```
@@ -48884,7 +48884,7 @@ The SeDeassignSecurity routine deallocates the memory associated with a security
 | 0 | `SecurityDescriptor` | `kernel_arg` | `inout` | `8/4B` | Pointer to the buffered SECURITY_DESCRIPTOR being released. |
 
 - **Returns:** If the deallocation succeeds, SeDeassignSecurity returns STATUS_SUCCESS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("SeDeassignSecurity");
 ```
@@ -48977,7 +48977,7 @@ The SeEtwWriteKMCveEvent function is a tracing function for publishing events wh
 | 1 | `AdditionalDetails` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a string giving additional details that the event producer may want to provide to the consumer of this event. |
 
 - **Returns:** SeEtwWriteKMCveEvent returns one of the following values: | Return code | Description | |---|---| | STATUS_SUCCESS | The driver was successfully published | | ERROR_INVALID_PARAMETER | Invalid pointer to CVE-ID passed.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `ERROR_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `ERROR_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("SeEtwWriteKMCveEvent");
 ```
@@ -49032,7 +49032,7 @@ The SeFilterToken routine creates a new access token that is a restricted versio
 | 5 | `FilteredToken` | `kernel_arg` | `out` | `8/4B` | Pointer to a caller-allocated variable that receives the address of the new restricted token. The new token is the same type, primary or impersonation, as the existing token. |
 
 - **Returns:** If one or more of the parameter values were invalid, SeFilterToken returns STATUS_INVALID_PARAMETER. (This value is returned if the target token is not an impersonation token.) Otherwise, SeFilterToken returns STATUS_SUCCESS.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("SeFilterToken");
 ```
@@ -49153,7 +49153,7 @@ The SeImpersonateClientEx routine causes a thread to impersonate a user.
 | 1 | `ServerThread` | `kernel_arg` | `in, opt` | `8/4B` | Pointer to the thread that is to impersonate the user. If not specified, the calling thread is used. |
 
 - **Returns:** SeImpersonateClientEx returns an appropriate NTSTATUS value, such as the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_NO_MEMORY`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("SeImpersonateClientEx");
 ```
@@ -49223,7 +49223,7 @@ The SeMarkLogonSessionForTerminationNotification routine marks a logon session s
 | 0 | `LogonId` | `kernel_arg` | `in` | `8/4B` | Pointer to the logon ID of the logon session. |
 
 - **Returns:** Ring 0 kernel routine return value (`NTSTATUS` / pointer / `BOOLEAN` / `void` per WDK DDI).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("SeMarkLogonSessionForTerminationNotification");
 ```
@@ -49414,7 +49414,7 @@ The SeQueryAuthenticationIdToken routine retrieves the authentication ID of an a
 | 1 | `AuthenticationId` | `kernel_arg` | `out` | `8/4B` | Authentication ID of the access token. (An Authentication ID is the locally unique identifier, or LUID , that is assigned to the logon session that the access token represents. There can be many tokens representing a single logon session.) |
 
 - **Returns:** Ring 0 kernel routine return value (`NTSTATUS` / pointer / `BOOLEAN` / `void` per WDK DDI).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("SeQueryAuthenticationIdToken");
 ```
@@ -49437,7 +49437,7 @@ The SeQueryInformationToken routine retrieves a specified type of information ab
 | 2 | `TokenInformation` | `kernel_arg` | `out` | `8/4B` | If STATUS_SUCCESS is returned, TokenInformation receives a pointer to a location that contains the address of a buffer that holds the requested information. |
 
 - **Returns:** Ring 0 kernel routine return value (`NTSTATUS` / pointer / `BOOLEAN` / `void` per WDK DDI).
-- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("SeQueryInformationToken");
 ```
@@ -49522,7 +49522,7 @@ The SeQuerySecurityDescriptorInfo routine retrieves a copy of an object's securi
 | 3 | `ObjectsSecurityDescriptor` | `kernel_arg` | `inout` | `8/4B` | Pointer to a pointer to an object's security descriptor. The security descriptor must be in self-relative format. |
 
 - **Returns:** Ring 0 kernel routine return value (`NTSTATUS` / pointer / `BOOLEAN` / `void` per WDK DDI).
-- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("SeQuerySecurityDescriptorInfo");
 ```
@@ -49613,7 +49613,7 @@ The SeRegisterLogonSessionTerminatedRoutine routine registers a callback routine
 | 0 | `CallbackRoutine` | `kernel_arg` | `in` | `8/4B` | Address of routine to call when a logon session terminates. |
 
 - **Returns:** SeRegisterLogonSessionTerminatedRoutine can return one of the following:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("SeRegisterLogonSessionTerminatedRoutine");
 ```
@@ -49802,7 +49802,7 @@ The SeSetSecurityDescriptorInfo routine sets an object's security descriptor.
 | 5 | `GenericMapping` | `kernel_arg` | `in` | `8/4B` | Pointer to a GENERIC_MAPPING structure that specifies the mapping of generic to specific and standard access types for the object being accessed. |
 
 - **Returns:** | Return code | Description | | ----------- | ----------- | | STATUS_SUCCESS | The object's security descriptor was successfully modified.
-- **Possible Error / Status Codes:** `STATUS_NO_SECURITY_ON_OBJECT`, `STATUS_SUCCESS`, `STATUS_BAD_DESCRIPTOR_FORMAT`
+- **Possible Error / Status Codes:** `STATUS_NO_SECURITY_ON_OBJECT`, `STATUS_BAD_DESCRIPTOR_FORMAT`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("SeSetSecurityDescriptorInfo");
 ```
@@ -49827,7 +49827,7 @@ The SeSetSecurityDescriptorInfoEx routine modifies an object's security descript
 | 6 | `GenericMapping` | `kernel_arg` | `in` | `8/4B` | Pointer to a GENERIC_MAPPING structure that specifies the mapping of generic to specific and standard access types for the object being accessed. |
 
 - **Returns:** | Return code | Description | | ----------- | ----------- | | STATUS_SUCCESS | The object's security descriptor was successfully modified.
-- **Possible Error / Status Codes:** `STATUS_NO_SECURITY_ON_OBJECT`, `STATUS_SUCCESS`, `STATUS_BAD_DESCRIPTOR_FORMAT`
+- **Possible Error / Status Codes:** `STATUS_NO_SECURITY_ON_OBJECT`, `STATUS_BAD_DESCRIPTOR_FORMAT`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("SeSetSecurityDescriptorInfoEx");
 ```
@@ -50110,7 +50110,7 @@ The SeUnregisterLogonSessionTerminatedRoutine routine unregisters a callback rou
 | 0 | `CallbackRoutine` | `kernel_arg` | `in` | `8/4B` | Address of routine that was originally passed in to SeRegisterLogonSessionTerminatedRoutine . |
 
 - **Returns:** SeUnregisterLogonSessionTerminatedRoutine can return one of the following:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`, `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("SeUnregisterLogonSessionTerminatedRoutine");
 ```
@@ -50284,7 +50284,7 @@ The TmCommitComplete routine notifies KTM that the calling resource manager has 
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** TmCommitComplete returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_TRANSACTION_NOT_REQUESTED`
+- **Possible Error / Status Codes:** `STATUS_TRANSACTION_NOT_REQUESTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("TmCommitComplete");
 ```
@@ -50303,7 +50303,7 @@ The TmCommitEnlistment routine initiates the commit operation for a specified en
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** TmCommitEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ENLISTMENT_NOT_SUPERIOR`, `STATUS_TRANSACTION_RESPONSE_NOT_ENLISTED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_TRANSACTION_NOT_ACTIVE`, `STATUS_TRANSACTION_ALREADY_ABORTED`
+- **Possible Error / Status Codes:** `STATUS_ENLISTMENT_NOT_SUPERIOR`, `STATUS_TRANSACTION_RESPONSE_NOT_ENLISTED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_TRANSACTION_NOT_ACTIVE`, `STATUS_TRANSACTION_ALREADY_ABORTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("TmCommitEnlistment");
 ```
@@ -50322,7 +50322,7 @@ The TmCommitTransaction routine initiates a commit operation for a specified tra
 | 1 | `Wait` | `kernel_arg` | `in` | `8/4B` | A Boolean value that the caller sets to TRUE for synchronous operation or FALSE for asynchronous operation. If this parameter is TRUE , the call returns after the commit operation is complete. |
 
 - **Returns:** TmCommitTransaction returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_TRANSACTION_SUPERIOR_EXISTS`, `STATUS_TRANSACTION_ALREADY_ABORTED`, `STATUS_TRANSACTION_ALREADY_COMMITTED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `STATUS_TRANSACTION_SUPERIOR_EXISTS`, `STATUS_TRANSACTION_ALREADY_ABORTED`, `STATUS_TRANSACTION_ALREADY_COMMITTED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_PENDING`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("TmCommitTransaction");
 ```
@@ -50348,7 +50348,7 @@ The TmCreateEnlistment routine creates a new enlistment object for a transaction
 | 8 | `EnlistmentKey` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to caller-defined information that uniquely identifies the enlistment. The resource manager receives this pointer when it calls ZwGetNotificationResourceManager or when KTM calls the ResourceManagerNotification callback routine. |
 
 - **Returns:** TmCreateEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_TRANSACTIONMANAGER_NOT_ONLINE`, `STATUS_TRANSACTION_NOT_ACTIVE`, `STATUS_TRANSACTION_SUPERIOR_EXISTS`, `STATUS_TM_VOLATILE`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_TRANSACTIONMANAGER_NOT_ONLINE`, `STATUS_TRANSACTION_NOT_ACTIVE`, `STATUS_TRANSACTION_SUPERIOR_EXISTS`, `STATUS_TM_VOLATILE`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("TmCreateEnlistment");
 ```
@@ -50381,7 +50381,7 @@ The TmDereferenceEnlistmentKey routine decrements the reference count for the ke
 | 1 | `LastReference` | `kernel_arg` | `out, opt` | `8/4B` | A pointer to a BOOLEAN-typed variable. This variable receives TRUE if the reference count is zero after TmDereferenceEnlistmentKey decrements it. Otherwise, the variable receives FALSE . |
 
 - **Returns:** TmDereferenceEnlistmentKey returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("TmDereferenceEnlistmentKey");
 ```
@@ -50401,7 +50401,7 @@ The TmEnableCallbacks routine enables a callback routine that receives transacti
 | 2 | `RMKey` | `kernel_arg` | `in, opt` | `8/4B` | A caller-defined context value that uniquely identifies the resource manager. The caller's ResourceManagerNotification routine receives this value as input. |
 
 - **Returns:** TmEnableCallbacks returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return the following value: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("TmEnableCallbacks");
 ```
@@ -50511,7 +50511,7 @@ The TmInitializeTransactionManager routine initializes a transaction manager obj
 | 3 | `CreateOptions` | `kernel_arg` | `in, opt` | `8/4B` | Optional object creation flags. The following table contains the available flags. |
 
 - **Returns:** The TmInitializeTransactionManager routine returns STATUS_SUCCESS if the operation succeeds.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("TmInitializeTransactionManager");
 ```
@@ -50562,7 +50562,7 @@ The TmPrePrepareComplete routine notifies KTM that the calling resource manager 
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** TmPrePrepareComplete returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_TRANSACTION_NOT_REQUESTED`
+- **Possible Error / Status Codes:** `STATUS_TRANSACTION_NOT_REQUESTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("TmPrePrepareComplete");
 ```
@@ -50581,7 +50581,7 @@ The TmPrePrepareEnlistment routine initiates the pre-prepare operation for a spe
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** TmPrePrepareEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ENLISTMENT_NOT_SUPERIOR`, `STATUS_TRANSACTION_RESPONSE_NOT_ENLISTED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_ENLISTMENT_NOT_SUPERIOR`, `STATUS_TRANSACTION_RESPONSE_NOT_ENLISTED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("TmPrePrepareEnlistment");
 ```
@@ -50600,7 +50600,7 @@ The TmPrepareComplete routine notifies KTM that the calling resource manager has
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** TmPrepareComplete returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_TRANSACTION_NOT_REQUESTED`
+- **Possible Error / Status Codes:** `STATUS_TRANSACTION_NOT_REQUESTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("TmPrepareComplete");
 ```
@@ -50619,7 +50619,7 @@ The TmPrepareEnlistment routine initiates the prepare operation for a specified 
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** TmPrepareEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ENLISTMENT_NOT_SUPERIOR`, `STATUS_TRANSACTION_RESPONSE_NOT_ENLISTED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_ENLISTMENT_NOT_SUPERIOR`, `STATUS_TRANSACTION_RESPONSE_NOT_ENLISTED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("TmPrepareEnlistment");
 ```
@@ -50666,7 +50666,7 @@ The TmReadOnlyEnlistment routine sets a specified enlistment to be read-only.
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** TmReadOnlyEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_TRANSACTION_NOT_REQUESTED`
+- **Possible Error / Status Codes:** `STATUS_TRANSACTION_NOT_REQUESTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("TmReadOnlyEnlistment");
 ```
@@ -50685,7 +50685,7 @@ The TmRecoverEnlistment routine initiates a recovery operation for the transacti
 | 1 | `EnlistmentKey` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to the enlistment key value that the resource manager previously specified as the EnlistmentKey parameter to ZwCreateEnlistment or TmCreateEnlistment . |
 
 - **Returns:** TmRecoverEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_PENDING`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("TmRecoverEnlistment");
 ```
@@ -50703,7 +50703,7 @@ The TmRecoverResourceManager routine tries to recover the transaction that is as
 | 0 | `ResourceManager` | `kernel_arg` | `in` | `8/4B` | A pointer to a resource manager object. To obtain this pointer, your component must call ObReferenceObjectByHandle and supply the object handle that a previous call to ZwCreateResourceManager or ZwOpenResourceManager provided. |
 
 - **Returns:** TmRecoverResourceManager returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return the following value: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_TRANSACTIONMANAGER_NOT_ONLINE`
+- **Possible Error / Status Codes:** `STATUS_TRANSACTIONMANAGER_NOT_ONLINE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("TmRecoverResourceManager");
 ```
@@ -50722,7 +50722,7 @@ The TmRecoverTransactionManager routine reconstructs the state of the transactio
 | 1 | `TargetVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . For more information about this parameter, see the following Remarks section. For Windows Vista, this parameter must be NULL . |
 
 - **Returns:** TmRecoverTransactionManager returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`, `STATUS_TM_VOLATILE`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_TM_VOLATILE`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("TmRecoverTransactionManager");
 ```
@@ -50741,7 +50741,7 @@ The TmReferenceEnlistmentKey routine increments the reference count for the key 
 | 1 | `Key` | `kernel_arg` | `out` | `8/4B` | A pointer to a variable that receives the enlistment object's enlistment key. The caller assigns an enlistment key when it calls ZwCreateEnlistment or TmCreateEnlistment . |
 
 - **Returns:** TmReferenceEnlistmentKey returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("TmReferenceEnlistmentKey");
 ```
@@ -50779,7 +50779,7 @@ The TmRequestOutcomeEnlistment routine asks KTM to try to provide an immediate o
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** TmRequestOutcomeEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return the following value: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`
+- **Possible Error / Status Codes:** `STATUS_TRANSACTION_REQUEST_NOT_VALID`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("TmRequestOutcomeEnlistment");
 ```
@@ -50812,7 +50812,7 @@ The TmRollbackComplete routine notifies KTM that the calling resource manager ha
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** TmRollbackComplete returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return the following value: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_TRANSACTION_NOT_REQUESTED`
+- **Possible Error / Status Codes:** `STATUS_TRANSACTION_NOT_REQUESTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("TmRollbackComplete");
 ```
@@ -50831,7 +50831,7 @@ The TmRollbackEnlistment routine rolls back a specified enlistment. In `ntoskrnl
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** TmRollbackEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return the following value: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`
+- **Possible Error / Status Codes:** `STATUS_TRANSACTION_REQUEST_NOT_VALID`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("TmRollbackEnlistment");
 ```
@@ -50850,7 +50850,7 @@ The TmRollbackTransaction routine initiates a rollback operation for a specified
 | 1 | `Wait` | `kernel_arg` | `in` | `8/4B` | A Boolean value that the caller sets to TRUE for synchronous operation or FALSE for asynchronous operation. If this parameter is set to TRUE , the call does not return until the rollback operation is complete. |
 
 - **Returns:** TmRollbackTransaction returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_TRANSACTION_ALREADY_COMMITTED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `STATUS_TRANSACTION_ALREADY_COMMITTED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_PENDING`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("TmRollbackTransaction");
 ```
@@ -50883,7 +50883,7 @@ The TmSinglePhaseReject routine informs KTM that the calling resource manager wi
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** TmSinglePhaseReject returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return the following value: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_TRANSACTION_NOT_REQUESTED`
+- **Possible Error / Status Codes:** `STATUS_TRANSACTION_NOT_REQUESTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("TmSinglePhaseReject");
 ```
@@ -51321,7 +51321,7 @@ A device driver calls WheaAddErrorSourceDeviceDriver to add an error source.
 | 2 | `NumberPreallocatedErrorReports` | `kernel_arg` | `in` | `8/4B` | A value of type ULONG that specifies the number of records to preallocate. See Remarks for more information. |
 
 - **Returns:** This function method returns STATUS_SUCCESS if the error source is added. Otherwise it can return one of the following: STATUS_INVALID_PARAMETER: The configuration is missing initialize and/or uninitialize callback pointers.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER_2`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER_2`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("WheaAddErrorSourceDeviceDriver");
 ```
@@ -51947,7 +51947,7 @@ To remove a previously added error source, a device driver calls WheaRemoveError
 | 0 | `ErrorSourceId` | `kernel_arg` | `in` | `8/4B` | The error source ID WHEA provided when it called the *_WHEA_ERROR_SOURCE_INITIALIZE_DEVICE_DRIVER* callback. |
 
 - **Returns:** This function returns STATUS_SUCCESS or an error code. STATUS_RESOURCE_IN_USE is returned if error handles are still in use.
-- **Possible Error / Status Codes:** `STATUS_DLL_MIGHT_BE_INCOMPATIBLE`, `STATUS_RESOURCE_IN_USE`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_DLL_MIGHT_BE_INCOMPATIBLE`, `STATUS_RESOURCE_IN_USE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("WheaRemoveErrorSourceDeviceDriver");
 ```
@@ -52007,7 +52007,7 @@ To report a hardware error, the driver calls the WheaReportHwErrorDeviceDriver f
 | 6 | `DeviceFriendlyName` | `kernel_arg` | `in, opt` | `8/4B` | An optional string up to 20 bytes in length (including NULL terminator) that describes the device associated with the error condition. |
 
 - **Returns:** This function method returns STATUS_SUCCESS or an appropriate error code.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("WheaReportHwErrorDeviceDriver");
 ```
@@ -52163,7 +52163,7 @@ The WmiQueryTraceInformation routine returns information about a WMI event trace
 | 4 | `Buffer` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to the query-specific input information that a caller supplies. If caller-supplied information is not required, the caller should set Buffer to NULL . |
 
 - **Returns:** Ring 0 kernel routine return value (`NTSTATUS` / pointer / `BOOLEAN` / `void` per WDK DDI).
-- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER_MIX`, `STATUS_NOT_FOUND`, `STATUS_INVALID_PARAMETER_5`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER_2`, `STATUS_WMI_INSTANCE_NOT_FOUND`, `STATUS_DEVICE_NOT_READY`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_MORE_ENTRIES`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER_MIX`, `STATUS_NOT_FOUND`, `STATUS_INVALID_PARAMETER_5`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER_2`, `STATUS_WMI_INSTANCE_NOT_FOUND`, `STATUS_DEVICE_NOT_READY`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_MORE_ENTRIES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("WmiQueryTraceInformation");
 ```
@@ -52185,8 +52185,8 @@ The WmiTraceMessage routine adds a message to the output log of a WPP software t
 | 3 | `MessageNumber` | `kernel_arg` | `in` | `8/4B` | Identifies the message subtype. The meaning of subtypes is specific to the software trace class and the provider. |
 | 4 | `callbackContext` | `kernel_arg` | `in` | `8/4B` | Provides a required list of message parameters that specify a set of message parts. |
 
-- **Returns:** WmiTraceMessage returns one of the following values:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_NO_MEMORY`
+- **Returns:** WmiTraceMessage returns one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_NO_MEMORY`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("WmiTraceMessage");
 ```
@@ -52208,8 +52208,8 @@ The WmiTraceMessageVa routine adds a message to the output log of a WPP software
 | 3 | `MessageNumber` | `kernel_arg` | `in` | `8/4B` | Identifies the message subtype. The meaning of subtypes is specific to the software trace class and the provider. |
 | 4 | `MessageArgList` | `kernel_arg` | `in` | `8/4B` | Provides a required list of message parameters that specify a set of message parts. |
 
-- **Returns:** WmiTraceMessageVa returns one of the following values:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_NO_MEMORY`
+- **Returns:** WmiTraceMessageVa returns one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_NO_MEMORY`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("WmiTraceMessageVa");
 ```
@@ -52321,7 +52321,7 @@ The ZwAllocateLocallyUniqueId routine allocates a locally unique identifier (LUI
 | 0 | `Luid` | `kernel_arg` | `in` | `8/4B` | Pointer to a caller-allocated buffer to receive a copy of the source LUID structure. The buffer must be at least sizeof(*LUID*). |
 
 - **Returns:** ZwAllocateLocallyUniqueId returns STATUS_SUCCESS if the operation succeeds or the appropriate NTSTATUS value if the operation fails. If the output parameter cannot be written to, the routine returns STATUS_ACCESS_VIOLATION.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_VIOLATION`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_VIOLATION`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwAllocateLocallyUniqueId");
 ```
@@ -52361,7 +52361,7 @@ The ZwAllocateVirtualMemory routine reserves, commits, or both, a region of page
 | 5 | `Protect` | `kernel_arg` | `in` | `8/4B` | A bitmask containing page protection flags that specify the protection desired for the committed region of pages. |
 
 - **Returns:** ZwAllocateVirtualMemory returns either STATUS_SUCCESS or an error status code. Possible error status codes include the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwAllocateVirtualMemory");
 ```
@@ -52819,7 +52819,7 @@ The ZwClose routine closes an object handle. In `ntoskrnl.exe`, it accepts 1 par
 | 0 | `Handle` | `kernel_arg` | `in` | `8/4B` | Handle to an object of any type. |
 
 - **Returns:** ZwClose returns STATUS_SUCCESS on success, or the appropriate NTSTATUS error code on failure. In particular, it returns STATUS_INVALID_HANDLE if *Handle* is not a valid handle, or STATUS_HANDLE_NOT_CLOSABLE if the calling thread does not have permission to close the handle.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwClose");
 ```
@@ -52855,7 +52855,7 @@ The ZwCommitComplete routine notifies KTM that the calling resource manager has 
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** ZwCommitComplete returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_NOT_REQUESTED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_NOT_REQUESTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwCommitComplete");
 ```
@@ -52876,7 +52876,7 @@ The ZwCommitEnlistment routine initiates the commit operation for a specified en
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** ZwCommitEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_ENLISTMENT_NOT_SUPERIOR`, `STATUS_TRANSACTION_RESPONSE_NOT_ENLISTED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_TRANSACTION_NOT_ACTIVE`, `STATUS_TRANSACTION_ALREADY_ABORTED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_ENLISTMENT_NOT_SUPERIOR`, `STATUS_TRANSACTION_RESPONSE_NOT_ENLISTED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_TRANSACTION_NOT_ACTIVE`, `STATUS_TRANSACTION_ALREADY_ABORTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwCommitEnlistment");
 ```
@@ -52911,7 +52911,7 @@ The ZwCommitTransaction routine initiates a commit operation for a specified tra
 | 1 | `Wait` | `kernel_arg` | `in` | `8/4B` | A Boolean value that the caller sets to TRUE for synchronous operation or FALSE for asynchronous operation. If this parameter is TRUE , the call returns after the commit operation is complete. |
 
 - **Returns:** ZwCommitTransaction returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_SUPERIOR_EXISTS`, `STATUS_TRANSACTION_ALREADY_ABORTED`, `STATUS_TRANSACTION_ALREADY_COMMITTED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_SUPERIOR_EXISTS`, `STATUS_TRANSACTION_ALREADY_ABORTED`, `STATUS_TRANSACTION_ALREADY_COMMITTED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_PENDING`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwCommitTransaction");
 ```
@@ -53021,7 +53021,7 @@ The ZwCreateEnlistment routine creates a new enlistment object for a transaction
 | 7 | `EnlistmentKey` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to caller-defined information that uniquely identifies the enlistment. The resource manager receives this pointer when it calls ZwGetNotificationResourceManager or when KTM calls the ResourceManagerNotification callback routine. |
 
 - **Returns:** ZwCreateEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_TRANSACTIONMANAGER_NOT_ONLINE`, `STATUS_TRANSACTION_NOT_ACTIVE`, `STATUS_TRANSACTION_SUPERIOR_EXISTS`, `STATUS_TM_VOLATILE`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_TRANSACTIONMANAGER_NOT_ONLINE`, `STATUS_TRANSACTION_NOT_ACTIVE`, `STATUS_TRANSACTION_SUPERIOR_EXISTS`, `STATUS_TM_VOLATILE`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwCreateEnlistment");
 ```
@@ -53045,7 +53045,7 @@ The ZwCreateEvent routine creates an event object, sets the initial state of the
 | 4 | `InitialState` | `kernel_arg` | `in` | `8/4B` | The initial state of the event object. Set to TRUE to initialize the event object to the Signaled state. Set to FALSE to initialize the event object to the not-Signaled state. |
 
 - **Returns:** ZwCreateEvent returns STATUS_SUCCESS or an appropriate error status. Possible error status codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_INSUFFICIENT_RESOURCES | Resources required by this function could not be allocated.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_4`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_PRIVILEGE_NOT_HELD`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_4`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_PRIVILEGE_NOT_HELD`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwCreateEvent");
 ```
@@ -53075,7 +53075,7 @@ The ZwCreateFile routine creates a new file or opens an existing file.
 | 10 | `EaLength` | `kernel_arg` | `in` | `8/4B` | For device and intermediate drivers, this parameter must be zero. |
 
 - **Returns:** ZwCreateFile returns STATUS_SUCCESS on success or an appropriate NTSTATUS error code on failure.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_FILE_LOCK_CONFLICT`
+- **Possible Error / Status Codes:** `STATUS_FILE_LOCK_CONFLICT`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwCreateFile");
 ```
@@ -53132,7 +53132,7 @@ The ZwCreateKey routine creates a new registry key or opens an existing one.
 | 6 | `Disposition` | `kernel_arg` | `out, opt` | `8/4B` | Pointer to a variable that receives a value indicating whether a new key was created or an existing one opened. |
 
 - **Returns:** ZwCreateKey returns STATUS_SUCCESS on success, or the appropriate NTSTATUS error code on failure.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwCreateKey");
 ```
@@ -53159,7 +53159,7 @@ The ZwCreateKeyTransacted routine creates a new registry key or opens an existin
 | 7 | `Disposition` | `kernel_arg` | `out, opt` | `8/4B` | A pointer to a location into which the routine writes one of the following values to indicate whether the call created a new key or opened an existing one. You can set Disposition = NULL if this information is not needed. |
 
 - **Returns:** ZwCreateKeyTransacted returns STATUS_SUCCESS if the call successfully creates or opens the key. Possible error return values include the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwCreateKeyTransacted");
 ```
@@ -53246,7 +53246,7 @@ The ZwCreateResourceManager routine creates a resource manager object .
 | 6 | `Description` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a caller-supplied UNICODE_STRING structure that contains a NULL-terminated string. |
 
 - **Returns:** ZwCreateResourceManager returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_OBJECT_EXPIRED`, `STATUS_INVALID_PARAMETER`, `STATUS_TM_VOLATILE`, `STATUS_OBJECT_NAME_COLLISION`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_OBJECT_EXPIRED`, `STATUS_INVALID_PARAMETER`, `STATUS_TM_VOLATILE`, `STATUS_OBJECT_NAME_COLLISION`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwCreateResourceManager");
 ```
@@ -53272,7 +53272,7 @@ The ZwCreateSection routine creates a section object. In `ntoskrnl.exe`, it acce
 | 6 | `FileHandle` | `kernel_arg` | `in, opt` | `8/4B` | Optionally specifies a handle for an open file object. If the value of *FileHandle* is NULL, the section is backed by the paging file. Otherwise, the section is backed by the specified file. |
 
 - **Returns:** ZwCreateSection returns STATUS_SUCCESS on success, or the appropriate NTSTATUS error code on failure.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_FILE_LOCK_CONFLICT`, `STATUS_INVALID_FILE_FOR_SECTION`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_MAPPED_FILE_SIZE_ZERO`, `STATUS_SECTION_TOO_BIG`
+- **Possible Error / Status Codes:** `STATUS_FILE_LOCK_CONFLICT`, `STATUS_INVALID_FILE_FOR_SECTION`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_MAPPED_FILE_SIZE_ZERO`, `STATUS_SECTION_TOO_BIG`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwCreateSection");
 ```
@@ -53300,7 +53300,7 @@ NtCreateSectionEx creates a section object and opens a handle to the object with
 | 8 | `ExtendedParameterCount` | `kernel_arg` | `in` | `8/4B` | The size of the array that ExtendedParameters points to. |
 
 - **Returns:** NtCreateSectionEx returns STATUS_SUCCESS on success, or the appropriate NTSTATUS error code on failure.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_FILE_LOCK_CONFLICT`, `STATUS_INVALID_FILE_FOR_SECTION`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_MAPPED_FILE_SIZE_ZERO`, `STATUS_SECTION_TOO_BIG`
+- **Possible Error / Status Codes:** `STATUS_FILE_LOCK_CONFLICT`, `STATUS_INVALID_FILE_FOR_SECTION`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_MAPPED_FILE_SIZE_ZERO`, `STATUS_SECTION_TOO_BIG`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwCreateSectionEx");
 ```
@@ -53376,7 +53376,7 @@ The ZwCreateTransaction routine creates a transaction object . In `ntoskrnl.exe`
 | 9 | `Description` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a caller-supplied UNICODE_STRING structure that contains a NULL-terminated string. |
 
 - **Returns:** ZwCreateTransaction returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_ACL`, `STATUS_INVALID_SID`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_ACL`, `STATUS_INVALID_SID`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwCreateTransaction");
 ```
@@ -53401,7 +53401,7 @@ The ZwCreateTransactionManager routine creates a new transaction manager object.
 | 5 | `CommitStrength` | `kernel_arg` | `in, opt` | `8/4B` | Reserved for future use. This parameter must be zero. |
 
 - **Returns:** ZwCreateTransactionManager returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_LOG_CORRUPTION_DETECTED`, `STATUS_INVALID_ACL`, `STATUS_INVALID_SID`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_LOG_CORRUPTION_DETECTED`, `STATUS_INVALID_ACL`, `STATUS_INVALID_SID`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwCreateTransactionManager");
 ```
@@ -53483,7 +53483,7 @@ The ZwDeleteFile routine deletes the specified file. In `ntoskrnl.exe`, it accep
 | 0 | `ObjectAttributes` | `kernel_arg` | `in` | `8/4B` | A pointer to an OBJECT_ATTRIBUTES structure that contains the attributes supplied by the caller to be used for the file object. |
 
 - **Returns:** ZwDeleteFile returns STATUS_SUCCESS or an appropriate error status representing the final completion status of the operation.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_OBJECT_PATH_NOT_FOUND`, `STATUS_OBJECT_PATH_SYNTAX_BAD`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_OBJECT_PATH_NOT_FOUND`, `STATUS_OBJECT_PATH_SYNTAX_BAD`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwDeleteFile");
 ```
@@ -53503,7 +53503,7 @@ The ZwDeleteKey routine deletes an open key from the registry. In `ntoskrnl.exe`
 | 0 | `KeyHandle` | `kernel_arg` | `in` | `8/4B` | Handle to the registry key to be deleted. The handle is created by a successful call to ZwCreateKey or ZwOpenKey. |
 
 - **Returns:** ZwDeleteKey returns an NTSTATUS value. Possible return values include: STATUS_SUCCESS STATUS_ACCESS_DENIED STATUS_INVALID_HANDLE STATUS_CANNOT_DELETE (see Remarks)
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_CANNOT_DELETE`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_CANNOT_DELETE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwDeleteKey");
 ```
@@ -53524,7 +53524,7 @@ The ZwDeleteValueKey routine deletes a value entry matching a name from an open 
 | 1 | `ValueName` | `kernel_arg` | `in` | `8/4B` | Pointer to a UNICODE_STRING structure that contains the name of the value entry to delete. This parameter can be an empty string if the value entry has no name. |
 
 - **Returns:** ZwDeleteValueKey returns STATUS_SUCCESS or an appropriate error status representing the final completion status of the operation.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_NAME_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_NAME_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwDeleteValueKey");
 ```
@@ -53584,7 +53584,7 @@ The ZwDeviceIoControlFile routine sends a control code directly to a specified d
 | 9 | `OutputBufferLength` | `kernel_arg` | `in` | `8/4B` | Size, in bytes, of the buffer at *OutputBuffer*. If *OutputBuffer* is NULL, set *OutputBufferLength* to zero. |
 
 - **Returns:** ZwDeviceIoControlFile returns STATUS_SUCCESS if the underlying driver(s) successfully carried out the requested operation. Otherwise, the return value can be an error status code propagated from an underlying driver. Possible error status codes include the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwDeviceIoControlFile");
 ```
@@ -53626,7 +53626,7 @@ The ZwDuplicateObject routine creates a handle that is a duplicate of the specif
 | 6 | `Options` | `kernel_arg` | `in` | `8/4B` | A set of flags to control the behavior of the duplication operation. Set this parameter to zero or to the bitwise OR of one or more of the following flags. |
 
 - **Returns:** ZwDuplicateObject returns STATUS_SUCCESS if the call is successful. Otherwise, it returns an appropriate error status code.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwDuplicateObject");
 ```
@@ -53651,7 +53651,7 @@ The ZwDuplicateToken function creates a handle to a new access token that duplic
 | 5 | `NewTokenHandle` | `kernel_arg` | `out` | `8/4B` | A pointer to a caller-allocated variable, of type HANDLE, that receives a handle to the new token. This parameter is required and cannot be NULL. |
 
 - **Returns:** ZwDuplicateToken returns STATUS_SUCCESS if the call is successful. Possible error return codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_ACCESS_VIOLATION | A memory access violation occurred.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_VIOLATION`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_VIOLATION`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwDuplicateToken");
 ```
@@ -53708,7 +53708,7 @@ The ZwEnumerateKey routine returns information about a subkey of an open registr
 | 5 | `ResultLength` | `kernel_arg` | `out` | `8/4B` | Pointer to a variable that receives the size, in bytes, of the registry-key information. |
 
 - **Returns:** ZwEnumerateKey returns STATUS_SUCCESS on success, or the appropriate NTSTATUS error code on failure.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_OVERFLOW`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MORE_ENTRIES`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MORE_ENTRIES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwEnumerateKey");
 ```
@@ -53731,7 +53731,7 @@ The ZwEnumerateTransactionObject routine enumerates the KTM objects on a compute
 | 4 | `ReturnLength` | `kernel_arg` | `out` | `8/4B` | A pointer to a caller-allocated location that receives the number of bytes that ZwEnumerateTransactionObject returns in the *ObjectCursor* buffer, including the length of the KTMOBJECT_CURSOR structure and the length of all returned GUIDs. |
 
 - **Returns:** ZwEnumerateTransactionObject returns STATUS_SUCCESS if the operation succeeds but the routine has not enumerated all the objects.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NO_MORE_ENTRIES`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_NO_MORE_ENTRIES`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwEnumerateTransactionObject");
 ```
@@ -53756,7 +53756,7 @@ The ZwEnumerateValueKey routine gets information about the value entries of an o
 | 5 | `ResultLength` | `kernel_arg` | `out` | `8/4B` | Pointer to a variable that receives the size, in bytes, of the value information. |
 
 - **Returns:** ZwEnumerateValueKey returns STATUS_SUCCESS on success, or the appropriate error code on failure.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_OVERFLOW`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MORE_ENTRIES`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MORE_ENTRIES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwEnumerateValueKey");
 ```
@@ -53777,7 +53777,7 @@ The ZwFlushBuffersFile routine is called by a file system filter driver to send 
 | 1 | `IoStatusBlock` | `kernel_arg` | `out` | `8/4B` | Address of the caller's I/O status block. This parameter is required and cannot be NULL . |
 
 - **Returns:** ZwFlushBuffersFile returns STATUS_SUCCESS or an appropriate NTSTATUS value, such as one of the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_MEDIA_WRITE_PROTECTED`, `STATUS_VOLUME_DISMOUNTED`
+- **Possible Error / Status Codes:** `STATUS_MEDIA_WRITE_PROTECTED`, `STATUS_VOLUME_DISMOUNTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwFlushBuffersFile");
 ```
@@ -53801,7 +53801,7 @@ The ZwFlushBuffersFileEx routine is called by a file system filter driver to sen
 | 4 | `IoStatusBlock` | `kernel_arg` | `out` | `8/4B` | Address of the caller's I/O status block. This parameter is required and cannot be NULL . |
 
 - **Returns:** ZwFlushBuffersFileEx returns STATUS_SUCCESS or an appropriate NTSTATUS value, such as one of the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_MEDIA_WRITE_PROTECTED`, `STATUS_VOLUME_DISMOUNTED`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_MEDIA_WRITE_PROTECTED`, `STATUS_VOLUME_DISMOUNTED`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwFlushBuffersFileEx");
 ```
@@ -53837,7 +53837,7 @@ The ZwFlushKey routine forces a registry key to be committed to disk.
 | 0 | `KeyHandle` | `kernel_arg` | `in` | `8/4B` | Handle to the registry key to be flushed to disk. This handle is created by a successful call to ZwCreateKey or ZwOpenKey. |
 
 - **Returns:** ZwFlushKey returns STATUS_SUCCESS if the key information was transferred to disk, or the appropriate error code on failure.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwFlushKey");
 ```
@@ -53860,7 +53860,7 @@ The ZwFlushVirtualMemory routine flushes a range of virtual addresses within the
 | 3 | `IoStatus` | `kernel_arg` | `out` | `8/4B` | A pointer to an IO_STATUS_BLOCK structure. This structure is where the value of the I/O status for the last attempted I/O operation is stored on output. |
 
 - **Returns:** ZwFlushVirtualMemory returns either STATUS_SUCCESS or an error status code. Possible error status codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_ACCESS_DENIED | The specified ProcessHandle parameter was not a valid process handle.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_HANDLE`, `STATUS_NOT_MAPPED_VIEW`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_FILE_LOCK_CONFLICT`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_HANDLE`, `STATUS_NOT_MAPPED_VIEW`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_FILE_LOCK_CONFLICT`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwFlushVirtualMemory");
 ```
@@ -53883,7 +53883,7 @@ The ZwFreeVirtualMemory routine releases, decommits, or both, a region of pages 
 | 3 | `FreeType` | `kernel_arg` | `in` | `8/4B` | A bitmask that contains flags that describe the type of free operation that ZwFreeVirtualMemory will perform for the specified region of pages. |
 
 - **Returns:** ZwFreeVirtualMemory returns either STATUS_SUCCESS or an error status code. Possible error status codes include the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwFreeVirtualMemory");
 ```
@@ -53912,7 +53912,7 @@ The ZwFsControlFile routine sends a control code directly to a specified file sy
 | 9 | `OutputBufferLength` | `kernel_arg` | `in` | `8/4B` | Size, in bytes, of the buffer at OutputBuffer . This value is ignored if OutputBuffer is NULL . |
 
 - **Returns:** ZwFsControlFile returns STATUS_SUCCESS or an appropriate NTSTATUS value such as one of the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwFsControlFile");
 ```
@@ -53983,7 +53983,7 @@ The ZwGetNotificationResourceManager routine retrieves the next transaction noti
 | 6 | `AsynchronousContext` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a ULONG value. This pointer must be NULL . |
 
 - **Returns:** ZwGetNotificationResourceManager returns STATUS_SUCCESS if the operation succeeds and a notification is available. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_TIMEOUT`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_TIMEOUT`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwGetNotificationResourceManager");
 ```
@@ -54064,7 +54064,7 @@ The ZwLoadDriver routine loads a driver into the system. In `ntoskrnl.exe`, it a
 | 0 | `DriverServiceName` | `kernel_arg` | `in` | `8/4B` | Pointer to a counted Unicode string that specifies a path to the driver's registry key, \Registry\Machine\System\CurrentControlSet\Services\\ , where is the name of the driver. |
 
 - **Returns:** ZwLoadDriver returns STATUS_SUCCESS or an appropriate error NTSTATUS value.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwLoadDriver");
 ```
@@ -54124,7 +54124,7 @@ The ZwLockFile routine requests a byte-range lock for the specified file.
 | 9 | `ExclusiveLock` | `kernel_arg` | `in` | `8/4B` | If TRUE, byte-range lock is exclusive; otherwise, shared lock. |
 
 - **Returns:** The ZwLockFile routine returns STATUS_SUCCESS or an appropriate error NTSTATUS value such as one of the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_LOCK_NOT_GRANTED`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_LOCK_NOT_GRANTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwLockFile");
 ```
@@ -54176,7 +54176,7 @@ The ZwMakeTemporaryObject routine changes the attributes of an object to make it
 | 0 | `Handle` | `kernel_arg` | `in` | `8/4B` | Handle to an object of any type. |
 
 - **Returns:** ZwMakeTemporaryObject returns STATUS_SUCCESS on success, or the appropriate NTSTATUS error code on failure.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwMakeTemporaryObject");
 ```
@@ -54236,7 +54236,7 @@ The ZwMapViewOfSection routine maps a view of a section into the virtual address
 | 9 | `Win32Protect` | `kernel_arg` | `in` | `8/4B` | Specifies the page protection to be applied to the mapped view. For section objects created with the SEC_IMAGE attribute, the Win32Protect parameter has no effect, and can be set to any valid value such as PAGE_READONLY. |
 
 - **Returns:** ZwMapViewOfSection returns an NTSTATUS value. Possible return values include the following: | Return code | Description | |---|---| | STATUS_SUCCESS | The routine successfully performed the requested operation.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_SECTION_PROTECTION`
+- **Possible Error / Status Codes:** `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_SECTION_PROTECTION`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwMapViewOfSection");
 ```
@@ -54342,7 +54342,7 @@ The ZwNotifyChangeKey routine allows a driver to request notification when a reg
 | 9 | `Asynchronous` | `kernel_arg` | `in` | `8/4B` | If FALSE, the routine does not return until the specified event occurs. If TRUE, the routine returns immediately. |
 
 - **Returns:** The ZwNotifyChangeKey routine returns STATUS_SUCCESS on success, or the appropriate NTSTATUS value otherwise. If the caller specifies TRUE for the Asynchronous parameter, and the event has not yet occurred, the routine returns STATUS_PENDING.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `STATUS_PENDING`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwNotifyChangeKey");
 ```
@@ -54394,7 +54394,7 @@ The ZwOpenDirectoryObject routine opens an existing directory object.
 | 2 | `ObjectAttributes` | `kernel_arg` | `in` | `8/4B` | Specified attributes for the directory object supplied by the caller. This parameter is initialized by calling the InitializeObjectAttributes macro. |
 
 - **Returns:** ZwOpenDirectoryObject returns STATUS_SUCCESS or an appropriate error status. The most common error status codes include the following: The ZwOpenDirectoryObject routine throws an exception if the DirectoryHandle parameter is an illegal pointer.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_OBJECT_PATH_NOT_FOUND`, `STATUS_OBJECT_PATH_SYNTAX_BAD`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_OBJECT_PATH_NOT_FOUND`, `STATUS_OBJECT_PATH_SYNTAX_BAD`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwOpenDirectoryObject");
 ```
@@ -54418,7 +54418,7 @@ The ZwOpenEnlistment routine obtains a handle to an existing enlistment object .
 | 4 | `ObjectAttributes` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to an OBJECT_ATTRIBUTES structure that specifies the object's attributes. |
 
 - **Returns:** ZwOpenEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_ENLISTMENT_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_ENLISTMENT_NOT_FOUND`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwOpenEnlistment");
 ```
@@ -54440,7 +54440,7 @@ The ZwOpenEvent routine opens a handle to an existing named event object with th
 | 2 | `ObjectAttributes` | `kernel_arg` | `in` | `8/4B` | A pointer to the object attributes structure that the caller supplied to be used for the specified object. |
 
 - **Returns:** ZwOpenEvent returns STATUS_SUCCESS or an appropriate error status. This routine might return one of the following error status codes: | Return code | Description | |---|---| | STATUS_INSUFFICIENT_RESOURCES | Resources that this function requires could not be allocated.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_PRIVILEGE_NOT_HELD`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_PRIVILEGE_NOT_HELD`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwOpenEvent");
 ```
@@ -54465,7 +54465,7 @@ The ZwOpenFile routine opens an existing file, directory, device, or volume.
 | 5 | `OpenOptions` | `kernel_arg` | `in` | `8/4B` | Specifies the options to apply when opening the file. For more information, see the *CreateOptions* parameter of ZwCreateFile. |
 
 - **Returns:** ZwOpenFile returns STATUS_SUCCESS or the appropriate NTSTATUS error code. In the latter case, the caller can find more information about the cause of the failure by checking the *IoStatusBlock* parameter.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwOpenFile");
 ```
@@ -54503,7 +54503,7 @@ The ZwOpenKey routine opens an existing registry key. In `ntoskrnl.exe`, it acce
 | 2 | `ObjectAttributes` | `kernel_arg` | `in` | `8/4B` | Pointer to an OBJECT_ATTRIBUTES structure that specifies the object name and other attributes. |
 
 - **Returns:** ZwOpenKey returns STATUS_SUCCESS if the given key was opened. Otherwise, it can return an error status, including the following: STATUS_INVALID_HANDLE STATUS_ACCESS_DENIED
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwOpenKey");
 ```
@@ -54526,7 +54526,7 @@ The ZwOpenKeyEx routine opens an existing registry key. In `ntoskrnl.exe`, it ac
 | 3 | `OpenOptions` | `kernel_arg` | `in` | `8/4B` | Specifies the options to apply when opening the key. Set this parameter to zero or to the bitwise OR of one or more of the following REG_OPTION_ XXX flag bits: |
 
 - **Returns:** ZwOpenKeyEx returns STATUS_SUCCESS if the call succeeds in opening the key. Possible error return values include the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwOpenKeyEx");
 ```
@@ -54549,7 +54549,7 @@ The ZwOpenKeyTransacted routine opens an existing registry key and associates th
 | 3 | `TransactionHandle` | `kernel_arg` | `in` | `8/4B` | A handle to a transaction object . To obtain this handle, you can call the ZwCreateTransaction routine. |
 
 - **Returns:** ZwOpenKeyTransacted returns STATUS_SUCCESS if the call successfully opens the key. Possible error return values include the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwOpenKeyTransacted");
 ```
@@ -54573,7 +54573,7 @@ The ZwOpenKeyTransactedEx routine opens an existing registry key and associates 
 | 4 | `TransactionHandle` | `kernel_arg` | `in` | `8/4B` | A handle to a transaction object . To obtain this handle, you can call the ZwCreateTransaction routine. |
 
 - **Returns:** ZwOpenKeyTransactedEx returns STATUS_SUCCESS if the call successfully opens the key. Possible error return values include the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_4`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_4`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwOpenKeyTransactedEx");
 ```
@@ -54612,7 +54612,7 @@ The ZwOpenProcess routine opens a handle to a process object and sets the access
 | 3 | `ClientId` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a client ID that identifies the thread whose process is to be opened. This parameter must be a non-NULL pointer to a valid client ID. For more information, see the following Remarks section. |
 
 - **Returns:** ZwOpenProcess returns STATUS_SUCCESS if the call is successful. Possible return values include the following error status codes.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_MIX`, `STATUS_INVALID_CID`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_MIX`, `STATUS_INVALID_CID`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwOpenProcess");
 ```
@@ -54634,7 +54634,7 @@ The NtOpenProcessToken routine opens the access token associated with a process,
 | 2 | `TokenHandle` | `kernel_arg` | `out` | `8/4B` | Pointer to a caller-allocated variable that receives a handle to the newly opened access token. |
 
 - **Returns:** NtOpenProcessToken returns STATUS_SUCCESS or an appropriate error status. Possible error status codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_ACCESS_DENIED | *ProcessHandle* did not have PROCESS_QUERY_INFORMATION access.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwOpenProcessToken");
 ```
@@ -54657,7 +54657,7 @@ The ZwOpenProcessTokenEx routine opens the access token associated with a proces
 | 3 | `TokenHandle` | `kernel_arg` | `out` | `8/4B` | Pointer to a caller-allocated variable that receives a handle to the newly opened access token. |
 
 - **Returns:** ZwOpenProcessTokenEx returns STATUS_SUCCESS or an appropriate error status. Possible error status codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_ACCESS_DENIED | ProcessHandle did not have PROCESS_QUERY_INFORMATION access.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwOpenProcessTokenEx");
 ```
@@ -54696,7 +54696,7 @@ The ZwOpenResourceManager routine returns a handle to an existing resource manag
 | 4 | `ObjectAttributes` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to an OBJECT_ATTRIBUTES structure that specifies the object's attributes. |
 
 - **Returns:** ZwOpenResourceManager returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_RESOURCEMANAGER_NOT_FOUND`, `STATUS_TRANSACTIONMANAGER_NOT_ONLINE`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_RESOURCEMANAGER_NOT_FOUND`, `STATUS_TRANSACTIONMANAGER_NOT_ONLINE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwOpenResourceManager");
 ```
@@ -54718,7 +54718,7 @@ The ZwOpenSection routine opens a handle for an existing section object.
 | 2 | `ObjectAttributes` | `kernel_arg` | `in` | `8/4B` | Pointer to an OBJECT_ATTRIBUTES structure that specifies the object name and other attributes. |
 
 - **Returns:** ZwOpenSection returns STATUS_SUCCESS on success, or the appropriate error code on failure. Possible return values include:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwOpenSection");
 ```
@@ -54755,7 +54755,7 @@ The ZwOpenSymbolicLinkObject routine opens an existing symbolic link.
 | 2 | `ObjectAttributes` | `kernel_arg` | `in` | `8/4B` | Pointer to an OBJECT_ATTRIBUTES structure that specifies the object name and other attributes. |
 
 - **Returns:** ZwOpenSymbolicLinkObject returns STATUS_SUCCESS on success or the appropriate error status.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwOpenSymbolicLinkObject");
 ```
@@ -54811,7 +54811,7 @@ The ZwOpenThreadTokenEx routine opens the access token associated with a thread.
 | 4 | `TokenHandle` | `kernel_arg` | `out` | `8/4B` | Pointer to a caller-allocated variable that receives a handle to the newly opened access token. |
 
 - **Returns:** ZwOpenThreadTokenEx returns STATUS_SUCCESS or an appropriate error status. Possible error status codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_ACCESS_DENIED | ThreadHandle did not have THREAD_QUERY_INFORMATION access.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_TOKEN`, `STATUS_OBJECT_TYPE_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_TOKEN`, `STATUS_OBJECT_TYPE_MISMATCH`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwOpenThreadTokenEx");
 ```
@@ -54851,7 +54851,7 @@ The ZwOpenTransaction routine obtains a handle to an existing transaction object
 | 4 | `TmHandle` | `kernel_arg` | `in, opt` | `8/4B` | A handle to a transaction manager object . If this parameter is not NULL , KTM searches only for transaction objects that belong to the specified transaction manager object. If this parameter is NULL , KTM searches all transaction objects. |
 
 - **Returns:** ZwCreateTransaction returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_NOT_FOUND`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_NOT_FOUND`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwOpenTransaction");
 ```
@@ -54876,7 +54876,7 @@ The ZwOpenTransactionManager routine obtains a handle to an existing transaction
 | 5 | `OpenOptions` | `kernel_arg` | `in, opt` | `8/4B` | This parameter is not used and must be zero. |
 
 - **Returns:** ZwOpenTransactionManager returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_LOG_CORRUPTION_DETECTED`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_LOG_CORRUPTION_DETECTED`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwOpenTransactionManager");
 ```
@@ -54900,7 +54900,7 @@ The ZwPowerInformation routine sets or retrieves system power information.
 | 4 | `OutputBufferLength` | `kernel_arg` | `in` | `8/4B` | Size, in bytes, of the output buffer. Depending on the information level requested, the buffer may be variably sized. PlatformInformation , the only currently supported value, requires a buffer that is the size of a POWER_PLATFORM_INFORMATION structure. |
 
 - **Returns:** Returns STATUS_SUCCESS if the call is successful. If the call fails, possible error codes include the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwPowerInformation");
 ```
@@ -54920,7 +54920,7 @@ The ZwPrePrepareComplete routine notifies KTM that the calling resource manager 
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** ZwPrePrepareComplete returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_NOT_REQUESTED`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_NOT_REQUESTED`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwPrePrepareComplete");
 ```
@@ -54941,7 +54941,7 @@ The ZwPrePrepareEnlistment routine initiates the pre-prepare operation for a spe
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** ZwPrePrepareEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ENLISTMENT_NOT_SUPERIOR`, `STATUS_TRANSACTION_RESPONSE_NOT_ENLISTED`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`
+- **Possible Error / Status Codes:** `STATUS_ENLISTMENT_NOT_SUPERIOR`, `STATUS_TRANSACTION_RESPONSE_NOT_ENLISTED`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwPrePrepareEnlistment");
 ```
@@ -54962,7 +54962,7 @@ The ZwPrepareComplete routine notifies KTM that the calling resource manager has
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** ZwPrepareComplete returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_NOT_REQUESTED`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_NOT_REQUESTED`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwPrepareComplete");
 ```
@@ -54983,7 +54983,7 @@ The ZwPrepareEnlistment routine initiates the prepare operation for a specified 
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** ZwPrepareEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ENLISTMENT_NOT_SUPERIOR`, `STATUS_TRANSACTION_RESPONSE_NOT_ENLISTED`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`
+- **Possible Error / Status Codes:** `STATUS_ENLISTMENT_NOT_SUPERIOR`, `STATUS_TRANSACTION_RESPONSE_NOT_ENLISTED`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwPrepareEnlistment");
 ```
@@ -55139,7 +55139,7 @@ The ZwQueryDirectoryFile routine returns various information about files in the 
 | 10 | `RestartScan` | `kernel_arg` | `in` | `8/4B` | Set to TRUE if the scan is to start at the first entry in the directory. Set to FALSE if resuming the scan from a previous call. |
 
 - **Returns:** The ZwQueryDirectoryFile routine returns STATUS_SUCCESS or an appropriate error status.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwQueryDirectoryFile");
 ```
@@ -55215,7 +55215,7 @@ ZwQueryEaFile routine returns the extended attributes (EAs) associated with the 
 | 8 | `RestartScan` | `kernel_arg` | `in` | `8/4B` | Set to TRUE if ZwQueryEaFile should begin the scan at the first entry in the file's EA list. If this parameter is set to FALSE, the routine resumes the scan from a previous call to ZwQueryEaFile. |
 
 - **Returns:** ZwQueryEaFile returns STATUS_SUCCESS or an appropriate NTSTATUS value such as the following: | Return value | Description | | ------------ | ----------- | | STATUS_EAS_NOT_SUPPORTED | The file system doesn't support EAs.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_EAS_NOT_SUPPORTED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_EA_LIST_INCONSISTENT`
+- **Possible Error / Status Codes:** `STATUS_EAS_NOT_SUPPORTED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_EA_LIST_INCONSISTENT`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwQueryEaFile");
 ```
@@ -55236,7 +55236,7 @@ The ZwQueryFullAttributesFile routine supplies network open information for the 
 | 1 | `FileInformation` | `kernel_arg` | `out` | `8/4B` | A pointer to a FILE_NETWORK_OPEN_INFORMATION structure that receives the returned file attributes information. |
 
 - **Returns:** ZwQueryFullAttributesFile returns STATUS_SUCCESS on success, or the appropriate error status.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwQueryFullAttributesFile");
 ```
@@ -55260,7 +55260,7 @@ ZwQueryInformationByName returns the requested information about a file specifie
 | 4 | `FileInformationClass` | `kernel_arg` | `in` | `8/4B` | A FILE_INFORMATION_CLASS value that identifies the type of file information to return in the buffer that *FileInformation* points to. |
 
 - **Returns:** ZwQueryInformationByName returns STATUS_SUCCESS upon successful completion; otherwise it returns an error code, such as one of the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwQueryInformationByName");
 ```
@@ -55299,7 +55299,7 @@ The ZwQueryInformationEnlistment routine retrieves information about a specified
 | 4 | `ReturnLength` | `kernel_arg` | `out, opt` | `8/4B` | A pointer to a caller-allocated variable that receives the length, in bytes, of the information that KTM writes to the EnlistmentInformation buffer. This parameter is optional and can be NULL . |
 
 - **Returns:** ZwQueryInformationEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwQueryInformationEnlistment");
 ```
@@ -55323,7 +55323,7 @@ The ZwQueryInformationFile routine returns various kinds of information about a 
 | 4 | `FileInformationClass` | `kernel_arg` | `in` | `8/4B` | Specifies the type of information to be returned about the file, in the buffer that FileInformation points to. |
 
 - **Returns:** ZwQueryInformationFile returns STATUS_SUCCESS or an appropriate NTSTATUS error code.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwQueryInformationFile");
 ```
@@ -55387,7 +55387,7 @@ The ZwQueryInformationResourceManager routine retrieves information about a spec
 | 4 | `ReturnLength` | `kernel_arg` | `out, opt` | `8/4B` | A pointer to a caller-allocated variable that receives the length, in bytes, of the information that KTM writes to the ResourceManagerInformation buffer. This parameter is optional and can be NULL . |
 
 - **Returns:** ZwQueryInformationResourceManager returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_BUFFER_OVERFLOW`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_BUFFER_OVERFLOW`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwQueryInformationResourceManager");
 ```
@@ -55435,7 +55435,7 @@ The ZwQueryInformationToken routine retrieves a specified type of information ab
 | 4 | `ReturnLength` | `kernel_arg` | `out` | `8/4B` | Pointer to a caller-allocated variable that receives the actual length, in bytes, of the information returned in the TokenInformation buffer. |
 
 - **Returns:** ZwQueryInformationToken returns STATUS_SUCCESS or an appropriate error status. Possible error status codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_ACCESS_DENIED | TokenHandle did not have the required access.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`, `STATUS_OBJECT_TYPE_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`, `STATUS_OBJECT_TYPE_MISMATCH`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwQueryInformationToken");
 ```
@@ -55459,7 +55459,7 @@ The ZwQueryInformationTransaction routine retrieves information about a specifie
 | 4 | `ReturnLength` | `kernel_arg` | `out, opt` | `8/4B` | A pointer to a caller-allocated variable that receives the length, in bytes, of the information that KTM writes to the TransactionInformation buffer. This parameter is optional and can be NULL . |
 
 - **Returns:** ZwQueryInformationTransaction returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_OVERFLOW`
+- **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwQueryInformationTransaction");
 ```
@@ -55483,7 +55483,7 @@ The ZwQueryInformationTransactionManager routine retrieves information about a s
 | 4 | `ReturnLength` | `kernel_arg` | `out, opt` | `8/4B` | A pointer to a caller-allocated variable that receives the length, in bytes, of the information that KTM writes to the TransactionManagerInformation buffer. This parameter is optional and can be NULL . |
 
 - **Returns:** ZwQueryInformationTransactionManager returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwQueryInformationTransactionManager");
 ```
@@ -55538,7 +55538,7 @@ The ZwQueryKey routine provides information about the class of a registry key, a
 | 4 | `ResultLength` | `kernel_arg` | `out` | `8/4B` | Pointer to a variable that receives the size, in bytes, of the requested key information. |
 
 - **Returns:** ZwQueryKey returns STATUS_SUCCESS on success, or the appropriate error code on failure.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_OVERFLOW`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwQueryKey");
 ```
@@ -55578,7 +55578,7 @@ The ZwQueryObject routine provides information about a supplied object.
 | 4 | `ReturnLength` | `kernel_arg` | `out, opt` | `8/4B` | A pointer to a variable that receives the size, in bytes, of the requested key information. |
 
 - **Returns:** ZwQueryObject returns STATUS_SUCCESS or an appropriate error status. Possible error status codes include the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_INFO_LENGTH_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_INFO_LENGTH_MISMATCH`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwQueryObject");
 ```
@@ -55605,7 +55605,7 @@ The ZwQueryQuotaInformationFile routine retrieves quota entries associated with 
 | 8 | `RestartScan` | `kernel_arg` | `in` | `8/4B` | A Boolean value that indicates whether the scan of the quota information is to be restarted from the beginning. |
 
 - **Returns:** The ZwQueryQuotaInformationFile routine returns STATUS_SUCCESS if at least one FILE_QUOTA_INFORMATION structure is returned in the Buffer parameter or an appropriate NTSTATUS value such as one of the following: | Return code | Description | | ----------- | ----------- | |...
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_INVALID_SID`, `STATUS_QUOTA_LIST_INCONSISTENT`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_INVALID_SID`, `STATUS_QUOTA_LIST_INCONSISTENT`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwQueryQuotaInformationFile");
 ```
@@ -55660,7 +55660,7 @@ The ZwQuerySecurityObject routine retrieves a copy of an object's security descr
 | 4 | `LengthNeeded` | `kernel_arg` | `out` | `8/4B` | Pointer to a caller-allocated variable that receives the number of bytes required to store the copied security descriptor. |
 
 - **Returns:** ZwQuerySecurityObject returns STATUS_SUCCESS or an appropriate error status. Possible error status codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_ACCESS_DENIED | Handle did not have the required access.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwQuerySecurityObject");
 ```
@@ -55697,7 +55697,7 @@ The ZwQuerySymbolicLinkObject routine returns a Unicode string that contains the
 | 2 | `ReturnedLength` | `kernel_arg` | `out, opt` | `8/4B` | contains the maximum number of bytes to copy into the Unicode string at *LinkTarget*. On output, the unsigned long integer contains the length of the Unicode string naming the target of the symbolic link. |
 
 - **Returns:** ZwQuerySymbolicLinkObject returns either STATUS_SUCCESS to indicate the routine completed without error or STATUS_BUFFER_TOO_SMALL if the Unicode string provided at *LinkTarget* is too small to hold the returned string.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwQuerySymbolicLinkObject");
 ```
@@ -55792,7 +55792,7 @@ The ZwQueryValueKey routine returns a value entry for a registry key.
 | 5 | `ResultLength` | `kernel_arg` | `out` | `8/4B` | Pointer to a variable that receives the size, in bytes, of the key information. If the ZwQueryValueKey routine returns STATUS_SUCCESS, callers can use the value of this variable to determine the amount of data returned. |
 
 - **Returns:** ZwQueryValueKey returns STATUS_SUCCESS on success, or the appropriate error code on failure.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_BUFFER_OVERFLOW`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_BUFFER_OVERFLOW`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwQueryValueKey");
 ```
@@ -55817,7 +55817,7 @@ The ZwQueryVirtualMemory routine determines the state, protection, and type of a
 | 5 | `ReturnLength` | `kernel_arg` | `out, opt` | `8/4B` | An optional pointer which, if specified, receives the number of bytes placed in the memory information buffer. |
 
 - **Returns:** Returns STATUS_SUCCESS if the call is successful. If the call fails, possible error codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_INVALID_PARAMETER | The specified base address is outside the range of accessible addresses.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_INFO_CLASS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_INFO_CLASS`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwQueryVirtualMemory");
 ```
@@ -55841,7 +55841,7 @@ The ZwQueryVolumeInformationFile routine retrieves information about the volume 
 | 4 | `FsInformationClass` | `kernel_arg` | `in` | `8/4B` | Type of information to be returned about the volume. Set this member to one of the following FS_INFORMATION_CLASS enumeration values. |
 
 - **Returns:** ZwQueryVolumeInformationFile returns STATUS_SUCCESS or an appropriate error status.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwQueryVolumeInformationFile");
 ```
@@ -55901,7 +55901,7 @@ The ZwReadFile routine reads data from an open file. In `ntoskrnl.exe`, it accep
 | 8 | `Key` | `kernel_arg` | `in, opt` | `8/4B` | Device and intermediate drivers should set this pointer to NULL. |
 
 - **Returns:** ZwReadFile returns either STATUS_SUCCESS or the appropriate NTSTATUS error code.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `STATUS_PENDING`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwReadFile");
 ```
@@ -55921,7 +55921,7 @@ The ZwReadOnlyEnlistment routine sets a specified enlistment to be read-only.
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** ZwReadOnlyEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_NOT_REQUESTED`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_NOT_REQUESTED`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwReadOnlyEnlistment");
 ```
@@ -55942,7 +55942,7 @@ The ZwRecoverEnlistment routine initiates a recovery operation for the transacti
 | 1 | `EnlistmentKey` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to the enlistment key value that the resource manager previously specified as the EnlistmentKey parameter to ZwCreateEnlistment . |
 
 - **Returns:** ZwRecoverEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_PENDING`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_PENDING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwRecoverEnlistment");
 ```
@@ -55962,7 +55962,7 @@ The ZwRecoverResourceManager routine tries to recover the transaction that is as
 | 0 | `ResourceManagerHandle` | `kernel_arg` | `in` | `8/4B` | A handle to a resource manager object that was obtained by a previous call to ZwCreateResourceManager or ZwOpenResourceManager . The handle must have RESOURCEMANAGER_RECOVER access to the object. |
 
 - **Returns:** ZwRecoverResourceManager returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTIONMANAGER_NOT_ONLINE`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTIONMANAGER_NOT_ONLINE`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwRecoverResourceManager");
 ```
@@ -55982,7 +55982,7 @@ The ZwRecoverTransactionManager routine reconstructs the state of the transactio
 | 0 | `TransactionManagerHandle` | `kernel_arg` | `in` | `8/4B` | A handle to a transaction manager object that was obtained by a previous call to ZwCreateTransactionManager or ZwOpenTransactionManager . The handle must have TRANSACTIONMANAGER_RECOVER access to the object. |
 
 - **Returns:** ZwRecoverTransactionManager returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TM_VOLATILE`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TM_VOLATILE`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwRecoverTransactionManager");
 ```
@@ -56037,7 +56037,7 @@ const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName
 
 **Kind:** `KernelExport` | **Ordinal:** `3133` | **RVA:** `0x6BA5A0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntrenamekey)
 
-[This function may be changed or removed from Windows without further notice. ] Changes the name of the specified registry key.
+Kernel routine `ZwRenameKey` in `ntoskrnl.exe` implements rename key; invokes `ntoskrnl!KiServiceInternal` and returns NTSTATUS.
 
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntoskrnl!KiServiceInternal`
@@ -56179,7 +56179,7 @@ The ZwRollbackComplete routine notifies KTM that the calling resource manager ha
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** ZwRollbackComplete returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_NOT_REQUESTED`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_NOT_REQUESTED`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwRollbackComplete");
 ```
@@ -56200,7 +56200,7 @@ The ZwRollbackEnlistment routine rolls back the transaction that is associated w
 | 1 | `TmVirtualClock` | `kernel_arg` | `in, opt` | `8/4B` | A pointer to a virtual clock value . This parameter is optional and can be NULL . |
 
 - **Returns:** ZwRollbackEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwRollbackEnlistment");
 ```
@@ -56235,7 +56235,7 @@ The ZwRollbackTransaction routine initiates a rollback operation for a specified
 | 1 | `Wait` | `kernel_arg` | `in` | `8/4B` | A Boolean value that the caller sets to TRUE for synchronous operation or FALSE for asynchronous operation. If this parameter is set to TRUE , the call does not return until the rollback operation is complete. |
 
 - **Returns:** ZwRollbackTransaction returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_ALREADY_COMMITTED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TRANSACTION_ALREADY_COMMITTED`, `STATUS_TRANSACTION_REQUEST_NOT_VALID`, `STATUS_PENDING`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwRollbackTransaction");
 ```
@@ -56397,7 +56397,7 @@ ZwSetEaFile replaces the extended attributes (EAs) associated with a file with t
 | 3 | `Length` | `kernel_arg` | `in` | `8/4B` | Length, in bytes, of the buffer that the Buffer parameter points to. |
 
 - **Returns:** ZwSetEaFile returns STATUS_SUCCESS or an appropriate NTSTATUS value such as the following: | Return value | Description | | ------------ | ----------- | | STATUS_EA_LIST_INCONSISTENT | The EA list that Buffer points to isn't formatted correctly.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_EA_LIST_INCONSISTENT`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_EA_LIST_INCONSISTENT`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwSetEaFile");
 ```
@@ -56419,7 +56419,7 @@ The ZwSetEvent routine sets an event object to a Signaled state and attempts to 
 | 1 | `PreviousState` | `kernel_arg` | `out, opt` | `8/4B` | An optional pointer to a variable where the previous state of the event object is stored on output. |
 
 - **Returns:** ZwSetEvent returns STATUS_SUCCESS or an appropriate error status. Possible error status codes include the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwSetEvent");
 ```
@@ -56457,7 +56457,7 @@ The ZwSetInformationEnlistment routine sets information for a specified enlistme
 | 3 | `EnlistmentInformationLength` | `kernel_arg` | `in` | `8/4B` | The length, in bytes, of the buffer that the EnlistmentInformation parameter points to. |
 
 - **Returns:** ZwSetInformationEnlistment returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwSetInformationEnlistment");
 ```
@@ -56481,7 +56481,7 @@ The ZwSetInformationFile routine changes various kinds of information about a fi
 | 4 | `FileInformationClass` | `kernel_arg` | `in` | `8/4B` | The type of information, supplied in the buffer pointed to by *FileInformation*, to set for the file. |
 
 - **Returns:** ZwSetInformationFile returns STATUS_SUCCESS or an appropriate error status.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwSetInformationFile");
 ```
@@ -56506,7 +56506,7 @@ const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName
 
 **Kind:** `KernelExport` | **Ordinal:** `3160` | **RVA:** `0x6BAAC0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntsetinformationkey)
 
-[This function may be changed or removed from Windows without further notice.] Sets information for the specified registry key.
+Kernel routine `ZwSetInformationKey` in `ntoskrnl.exe` configures information key; invokes `ntoskrnl!KiServiceInternal` and returns NTSTATUS.
 
 - **Internal Behavior / Modes:** Straight-line execution (~17 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntoskrnl!KiServiceInternal`
@@ -56597,7 +56597,7 @@ The ZwSetInformationThread routine sets the priority of a thread. In `ntoskrnl.e
 | 3 | `ThreadInformationLength` | `kernel_arg` | `in` | `8/4B` | The size, in bytes, of ThreadInformation. |
 
 - **Returns:** ZwSetInformationThread returns STATUS_SUCCESS on success, or the appropriate NTSTATUS error code on failure. Possible error codes include STATUS_INFO_LENGTH_MISMATCH or STATUS_INVALID_PARAMETER.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwSetInformationThread");
 ```
@@ -56619,7 +56619,7 @@ The ZwSetInformationToken routine modifies information in a specified token. The
 | 3 | `TokenInformationLength` | `kernel_arg` | `in` | `8/4B` | Size, in bytes, of the structure passed in the TokenInformation buffer. Must be greater than or equal to the minimum value given in the following table. |
 
 - **Returns:** ZwSetInformationToken returns STATUS_SUCCESS or an appropriate error status. Possible error status codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_ACCESS_DENIED | TokenHandle did not have the required access.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_ALLOTTED_SPACE_EXCEEDED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_OWNER`, `STATUS_INVALID_PRIMARY_GROUP`, `STATUS_INVALID_SID`, `STATUS_OBJECT_TYPE_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_ALLOTTED_SPACE_EXCEEDED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_OWNER`, `STATUS_INVALID_PRIMARY_GROUP`, `STATUS_INVALID_SID`, `STATUS_OBJECT_TYPE_MISMATCH`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwSetInformationToken");
 ```
@@ -56642,7 +56642,7 @@ The ZwSetInformationTransaction routine sets information for a specified transac
 | 3 | `TransactionInformationLength` | `kernel_arg` | `in` | `8/4B` | The length, in bytes, of the buffer that the TransactionInformation parameter points to. |
 
 - **Returns:** ZwSetInformationTransaction returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: The routine might return other NTSTATUS values .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwSetInformationTransaction");
 ```
@@ -56667,7 +56667,7 @@ The ZwSetInformationVirtualMemory routine performs an operation on a specified l
 | 5 | `VmInformationLength` | `kernel_arg` | `in` | `8/4B` | The size of the buffer pointed to by VmInformation . If VmInformationClass is VmPrefetchInformation , this must be sizeof (ULONG) . |
 
 - **Returns:** ZwSetInformationVirtualMemory returns STATUS_SUCCESS on success, or the appropriate NTSTATUS error code on failure.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwSetInformationVirtualMemory");
 ```
@@ -56734,7 +56734,7 @@ The ZwSetQuotaInformationFile routine changes quota entries for the volume assoc
 | 3 | `Length` | `kernel_arg` | `in` | `8/4B` | The length in bytes of the buffer. |
 
 - **Returns:** The ZwSetQuotaInformationFile routine returns STATUS_SUCCESS or an appropriate NTSTATUS value such as one of the following: | Return code | Description | | ----------- | ----------- | | STATUS_INSUFFICIENT_RESOURCES | There were insufficient resources to complete the operation.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_MEDIA_WRITE_PROTECTED`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_MEDIA_WRITE_PROTECTED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwSetQuotaInformationFile");
 ```
@@ -56756,7 +56756,7 @@ The ZwSetSecurityObject routine sets an object's security state. In `ntoskrnl.ex
 | 2 | `SecurityDescriptor` | `kernel_arg` | `in` | `8/4B` | Pointer to the security descriptor to be set for the object. |
 
 - **Returns:** ZwSetSecurityObject returns STATUS_SUCCESS or an appropriate error status. Possible error status codes include the following: | Return code | Description | | ----------- | ----------- | | STATUS_ACCESS_DENIED | Handle does not have the required access rights.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_ACCESS_VIOLATION`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_ACL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_INVALID_SID`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_UNKNOWN_REVISION`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_ACCESS_VIOLATION`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_ACL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_INVALID_SID`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_UNKNOWN_REVISION`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwSetSecurityObject");
 ```
@@ -56876,7 +56876,7 @@ The ZwSetValueKey routine creates or replaces a registry key's value entry.
 | 5 | `DataSize` | `kernel_arg` | `in` | `8/4B` | Specifies the size, in bytes, of the *Data* buffer. If *Type* is REG_*XXX*_SZ, this value must include space for any terminating zeros. |
 
 - **Returns:** ZwSetValueKey returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine might return one of the following values: | Return code | Description | |---|---| | STATUS_ACCESS_DENIED | The caller does not have appropriate access to the registry value.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwSetValueKey");
 ```
@@ -56900,7 +56900,7 @@ The ZwSetVolumeInformationFile routine modifies information about the volume ass
 | 4 | `FsInformationClass` | `kernel_arg` | `in` | `8/4B` | Type of volume information to be set. One of the following: |
 
 - **Returns:** ZwSetVolumeInformationFile returns STATUS_SUCCESS or an appropriate NTSTATUS value such as one of the following:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_INFO_CLASS`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_INFO_CLASS`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwSetVolumeInformationFile");
 ```
@@ -56997,7 +56997,7 @@ The ZwTerminateProcess routine terminates a process and all of its threads.
 | 1 | `ExitStatus` | `kernel_arg` | `in` | `8/4B` | An NTSTATUS value that the operating system uses as the final status for the process and each of its threads. |
 
 - **Returns:** ZwTerminateProcess returns STATUS_SUCCESS if the operation succeeds. Additional return values include: | Return code | Description | |---|---| | STATUS_OBJECT_TYPE_MISMATCH | The specified handle is not a process handle.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwTerminateProcess");
 ```
@@ -57064,7 +57064,7 @@ The ZwUnloadDriver routine unloads a driver from the system. Use this routine wi
 | 0 | `DriverServiceName` | `kernel_arg` | `in` | `8/4B` | Pointer to a counted Unicode string that specifies a path to the driver's registry key, \Registry\Machine\System\CurrentControlSet\Services\ , where *DriverName* is the name of the driver. |
 
 - **Returns:** ZwUnloadDriver returns STATUS_SUCCESS or an error NTSTATUS value such as STATUS_INVALID_DEVICE_REQUEST. If the driver specified in *DriverServiceName* has no *DriverUnload* callback routine set in its DRIVER_OBJECT structure, ZwUnloadDriver returns STATUS_INVALID_DEVICE_REQUEST.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_DEVICE_REQUEST`
+- **Possible Error / Status Codes:** `STATUS_INVALID_DEVICE_REQUEST`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwUnloadDriver");
 ```
@@ -57135,7 +57135,7 @@ The ZwUnlockFile routine unlocks a byte-range lock in a file. In `ntoskrnl.exe`,
 | 4 | `Key` | `kernel_arg` | `in` | `8/4B` | The caller-assigned value used to describe groups of related locks. This value should be set to zero. |
 
 - **Returns:** The ZwUnlockFile routine returns STATUS_SUCCESS on success or an appropriate NTSTATUS value. Possible NTSTATUS values include: | Return code | Description | | ----------- | ----------- | | STATUS_RANGE_NOT_LOCKED | The byte range specified is not locked. |
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_RANGE_NOT_LOCKED`
+- **Possible Error / Status Codes:** `STATUS_RANGE_NOT_LOCKED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwUnlockFile");
 ```
@@ -57172,7 +57172,7 @@ The ZwUnmapViewOfSection routine unmaps a view of a section from the virtual add
 | 1 | `BaseAddress` | `kernel_arg` | `in, opt` | `8/4B` | Pointer to the base virtual address of the view to unmap. This value can be any virtual address within the view. |
 
 - **Returns:** ZwUnmapViewOfSection returns an NTSTATUS value. Possible return values include: | Return code | Description | |---|---| | STATUS_SUCCESS | The routine successfully performed the requested operation.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwUnmapViewOfSection");
 ```
@@ -57228,7 +57228,7 @@ The ZwWaitForSingleObject routine waits until the specified object attains a sta
 | 2 | `Timeout` | `kernel_arg` | `in, opt` | `8/4B` | An optional pointer to a time-out value that specifies the absolute or relative time at which the wait is to be completed. |
 
 - **Returns:** ZwWaitForSingleObject can return one of the following possible status codes: | Return code | Description | | ----------- | ----------- | | STATUS_ACCESS_DENIED | The caller didn't have the required privileges to the event specified by the Handle parameter.
-- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_ALERTED`, `STATUS_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_TIMEOUT`, `STATUS_USER_APC`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_ALERTED`, `STATUS_INVALID_HANDLE`, `STATUS_TIMEOUT`, `STATUS_USER_APC`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwWaitForSingleObject");
 ```
@@ -57256,7 +57256,7 @@ The ZwWriteFile routine writes data to an open file. In `ntoskrnl.exe`, it accep
 | 8 | `Key` | `kernel_arg` | `in, opt` | `8/4B` | Device and intermediate drivers should set this pointer to NULL. |
 
 - **Returns:** ZwWriteFile returns STATUS_SUCCESS on success or the appropriate NTSTATUS error code on failure.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("ZwWriteFile");
 ```
@@ -59828,7 +59828,7 @@ The vDbgPrintEx routine sends a string to the kernel debugger if certain conditi
 | 3 | `arglist` | `kernel_arg` | `in` | `8/4B` | An argument list for the format string. The vDbgPrintEx routine uses this list in the same way that vprintf does. |
 
 - **Returns:** vDbgPrintEx returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine returns the appropriate error code.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("vDbgPrintEx");
 ```
@@ -59851,7 +59851,7 @@ The vDbgPrintExWithPrefix routine sends a string to the kernel debugger if certa
 | 4 | `arglist` | `kernel_arg` | `in` | `8/4B` | An argument list for the format string. The vDbgPrintExWithPrefix routine uses this list in the same way that vprintf does. |
 
 - **Returns:** vDbgPrintExWithPrefix returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine returns the appropriate error code.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto* ke = CbNt::Native::Builds::Win11_26340_10032::FindKernelExportByName("vDbgPrintExWithPrefix");
 ```

@@ -190,13 +190,13 @@ using TFnBCryptCreateContext = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable,
     return (*fn)(dwTable, pszContext, pConfig);
 }
 /// @brief Dynamic wrapper for `BCryptCreateHash` (ord=7 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnBCryptCreateHash = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void* phHash, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags);
+using TFnBCryptCreateHash = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void** phHash, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnBCryptCreateHash, LoadError> ResolveBCryptCreateHash() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptCreateHash>(s_cache, ModuleName, "BCryptCreateHash");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptCreateHash(void* hAlgorithm, void* phHash, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptCreateHash(void* hAlgorithm, void** phHash, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveBCryptCreateHash();
     if (!fn)
@@ -206,13 +206,13 @@ using TFnBCryptCreateHash = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void* p
     return (*fn)(hAlgorithm, phHash, pbHashObject, cbHashObject, pbSecret, cbSecret, dwFlags);
 }
 /// @brief Dynamic wrapper for `BCryptCreateMultiHash` (ord=8 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnBCryptCreateMultiHash = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void* phHash, std::uint32_t nHashes, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags);
+using TFnBCryptCreateMultiHash = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void** phHash, std::uint32_t nHashes, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnBCryptCreateMultiHash, LoadError> ResolveBCryptCreateMultiHash() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptCreateMultiHash>(s_cache, ModuleName, "BCryptCreateMultiHash");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptCreateMultiHash(void* hAlgorithm, void* phHash, std::uint32_t nHashes, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptCreateMultiHash(void* hAlgorithm, void** phHash, std::uint32_t nHashes, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveBCryptCreateMultiHash();
     if (!fn)
@@ -366,13 +366,13 @@ using TFnBCryptDestroySecret = std::int32_t(CBNT_WINAPI*)(void* hSecret);
     return (*fn)(hSecret);
 }
 /// @brief Dynamic wrapper for `BCryptDuplicateHash` (ord=18 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnBCryptDuplicateHash = std::int32_t(CBNT_WINAPI*)(void* hHash, void* phNewHash, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint32_t dwFlags);
+using TFnBCryptDuplicateHash = std::int32_t(CBNT_WINAPI*)(void* hHash, void** phNewHash, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnBCryptDuplicateHash, LoadError> ResolveBCryptDuplicateHash() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptDuplicateHash>(s_cache, ModuleName, "BCryptDuplicateHash");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptDuplicateHash(void* hHash, void* phNewHash, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptDuplicateHash(void* hHash, void** phNewHash, std::uint8_t* pbHashObject, std::uint32_t cbHashObject, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveBCryptDuplicateHash();
     if (!fn)
@@ -382,13 +382,13 @@ using TFnBCryptDuplicateHash = std::int32_t(CBNT_WINAPI*)(void* hHash, void* phN
     return (*fn)(hHash, phNewHash, pbHashObject, cbHashObject, dwFlags);
 }
 /// @brief Dynamic wrapper for `BCryptDuplicateKey` (ord=19 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnBCryptDuplicateKey = std::int32_t(CBNT_WINAPI*)(void* hKey, void* phNewKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint32_t dwFlags);
+using TFnBCryptDuplicateKey = std::int32_t(CBNT_WINAPI*)(void* hKey, void** phNewKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnBCryptDuplicateKey, LoadError> ResolveBCryptDuplicateKey() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptDuplicateKey>(s_cache, ModuleName, "BCryptDuplicateKey");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptDuplicateKey(void* hKey, void* phNewKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptDuplicateKey(void* hKey, void** phNewKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveBCryptDuplicateKey();
     if (!fn)
@@ -446,13 +446,13 @@ using TFnBCryptEnumAlgorithms = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwAlgOp
     return (*fn)(dwAlgOperations, pAlgCount, ppAlgList, dwFlags);
 }
 /// @brief Dynamic wrapper for `BCryptEnumContextFunctionProviders` (ord=23 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=24B).
-using TFnBCryptEnumContextFunctionProviders = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, std::uint32_t* pcbBuffer, void* ppBuffer);
+using TFnBCryptEnumContextFunctionProviders = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, std::uint32_t* pcbBuffer, void** ppBuffer);
 [[nodiscard]] inline std::expected<TFnBCryptEnumContextFunctionProviders, LoadError> ResolveBCryptEnumContextFunctionProviders() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptEnumContextFunctionProviders>(s_cache, ModuleName, "BCryptEnumContextFunctionProviders");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptEnumContextFunctionProviders(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, std::uint32_t* pcbBuffer, void* ppBuffer) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptEnumContextFunctionProviders(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, std::uint32_t* pcbBuffer, void** ppBuffer) noexcept
 {
     const auto fn = ResolveBCryptEnumContextFunctionProviders();
     if (!fn)
@@ -462,13 +462,13 @@ using TFnBCryptEnumContextFunctionProviders = std::int32_t(CBNT_WINAPI*)(std::ui
     return (*fn)(dwTable, pszContext, dwInterface, pszFunction, pcbBuffer, ppBuffer);
 }
 /// @brief Dynamic wrapper for `BCryptEnumContextFunctions` (ord=24 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=20B).
-using TFnBCryptEnumContextFunctions = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, std::uint32_t* pcbBuffer, void* ppBuffer);
+using TFnBCryptEnumContextFunctions = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, std::uint32_t* pcbBuffer, void** ppBuffer);
 [[nodiscard]] inline std::expected<TFnBCryptEnumContextFunctions, LoadError> ResolveBCryptEnumContextFunctions() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptEnumContextFunctions>(s_cache, ModuleName, "BCryptEnumContextFunctions");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptEnumContextFunctions(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, std::uint32_t* pcbBuffer, void* ppBuffer) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptEnumContextFunctions(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, std::uint32_t* pcbBuffer, void** ppBuffer) noexcept
 {
     const auto fn = ResolveBCryptEnumContextFunctions();
     if (!fn)
@@ -478,13 +478,13 @@ using TFnBCryptEnumContextFunctions = std::int32_t(CBNT_WINAPI*)(std::uint32_t d
     return (*fn)(dwTable, pszContext, dwInterface, pcbBuffer, ppBuffer);
 }
 /// @brief Dynamic wrapper for `BCryptEnumContexts` (ord=25 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=12B).
-using TFnBCryptEnumContexts = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, std::uint32_t* pcbBuffer, void* ppBuffer);
+using TFnBCryptEnumContexts = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, std::uint32_t* pcbBuffer, void** ppBuffer);
 [[nodiscard]] inline std::expected<TFnBCryptEnumContexts, LoadError> ResolveBCryptEnumContexts() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptEnumContexts>(s_cache, ModuleName, "BCryptEnumContexts");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptEnumContexts(std::uint32_t dwTable, std::uint32_t* pcbBuffer, void* ppBuffer) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptEnumContexts(std::uint32_t dwTable, std::uint32_t* pcbBuffer, void** ppBuffer) noexcept
 {
     const auto fn = ResolveBCryptEnumContexts();
     if (!fn)
@@ -510,13 +510,13 @@ using TFnBCryptEnumProviders = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszAlgI
     return (*fn)(pszAlgId, pImplCount, ppImplList, dwFlags);
 }
 /// @brief Dynamic wrapper for `BCryptEnumRegisteredProviders` (ord=27 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B).
-using TFnBCryptEnumRegisteredProviders = std::int32_t(CBNT_WINAPI*)(std::uint32_t* pcbBuffer, void* ppBuffer);
+using TFnBCryptEnumRegisteredProviders = std::int32_t(CBNT_WINAPI*)(std::uint32_t* pcbBuffer, void** ppBuffer);
 [[nodiscard]] inline std::expected<TFnBCryptEnumRegisteredProviders, LoadError> ResolveBCryptEnumRegisteredProviders() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptEnumRegisteredProviders>(s_cache, ModuleName, "BCryptEnumRegisteredProviders");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptEnumRegisteredProviders(std::uint32_t* pcbBuffer, void* ppBuffer) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptEnumRegisteredProviders(std::uint32_t* pcbBuffer, void** ppBuffer) noexcept
 {
     const auto fn = ResolveBCryptEnumRegisteredProviders();
     if (!fn)
@@ -607,13 +607,13 @@ using TFnBCryptGenRandom = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, std::uin
     return (*fn)(hAlgorithm, pbBuffer, cbBuffer, dwFlags);
 }
 /// @brief Dynamic wrapper for `BCryptGenerateKeyPair` (ord=33 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnBCryptGenerateKeyPair = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void* phKey, std::uint32_t dwLength, std::uint32_t dwFlags);
+using TFnBCryptGenerateKeyPair = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void** phKey, std::uint32_t dwLength, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnBCryptGenerateKeyPair, LoadError> ResolveBCryptGenerateKeyPair() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptGenerateKeyPair>(s_cache, ModuleName, "BCryptGenerateKeyPair");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptGenerateKeyPair(void* hAlgorithm, void* phKey, std::uint32_t dwLength, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptGenerateKeyPair(void* hAlgorithm, void** phKey, std::uint32_t dwLength, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveBCryptGenerateKeyPair();
     if (!fn)
@@ -623,13 +623,13 @@ using TFnBCryptGenerateKeyPair = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, vo
     return (*fn)(hAlgorithm, phKey, dwLength, dwFlags);
 }
 /// @brief Dynamic wrapper for `BCryptGenerateSymmetricKey` (ord=34 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnBCryptGenerateSymmetricKey = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void* phKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags);
+using TFnBCryptGenerateSymmetricKey = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void** phKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnBCryptGenerateSymmetricKey, LoadError> ResolveBCryptGenerateSymmetricKey() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptGenerateSymmetricKey>(s_cache, ModuleName, "BCryptGenerateSymmetricKey");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptGenerateSymmetricKey(void* hAlgorithm, void* phKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptGenerateSymmetricKey(void* hAlgorithm, void** phKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint8_t* pbSecret, std::uint32_t cbSecret, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveBCryptGenerateSymmetricKey();
     if (!fn)
@@ -703,13 +703,13 @@ using TFnBCryptHashData = std::int32_t(CBNT_WINAPI*)(void* hHash, std::uint8_t* 
     return (*fn)(hHash, pbInput, cbInput, dwFlags);
 }
 /// @brief Dynamic wrapper for `BCryptImportKey` (ord=39 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=36B).
-using TFnBCryptImportKey = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void* hImportKey, const wchar_t* pszBlobType, void* phKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint8_t* pbInput, std::uint32_t cbInput, std::uint32_t dwFlags);
+using TFnBCryptImportKey = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void* hImportKey, const wchar_t* pszBlobType, void** phKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint8_t* pbInput, std::uint32_t cbInput, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnBCryptImportKey, LoadError> ResolveBCryptImportKey() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptImportKey>(s_cache, ModuleName, "BCryptImportKey");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptImportKey(void* hAlgorithm, void* hImportKey, const wchar_t* pszBlobType, void* phKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint8_t* pbInput, std::uint32_t cbInput, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptImportKey(void* hAlgorithm, void* hImportKey, const wchar_t* pszBlobType, void** phKey, std::uint8_t* pbKeyObject, std::uint32_t cbKeyObject, std::uint8_t* pbInput, std::uint32_t cbInput, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveBCryptImportKey();
     if (!fn)
@@ -719,13 +719,13 @@ using TFnBCryptImportKey = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void* hI
     return (*fn)(hAlgorithm, hImportKey, pszBlobType, phKey, pbKeyObject, cbKeyObject, pbInput, cbInput, dwFlags);
 }
 /// @brief Dynamic wrapper for `BCryptImportKeyPair` (ord=40 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnBCryptImportKeyPair = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void* hImportKey, const wchar_t* pszBlobType, void* phKey, std::uint8_t* pbInput, std::uint32_t cbInput, std::uint32_t dwFlags);
+using TFnBCryptImportKeyPair = std::int32_t(CBNT_WINAPI*)(void* hAlgorithm, void* hImportKey, const wchar_t* pszBlobType, void** phKey, std::uint8_t* pbInput, std::uint32_t cbInput, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnBCryptImportKeyPair, LoadError> ResolveBCryptImportKeyPair() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptImportKeyPair>(s_cache, ModuleName, "BCryptImportKeyPair");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptImportKeyPair(void* hAlgorithm, void* hImportKey, const wchar_t* pszBlobType, void* phKey, std::uint8_t* pbInput, std::uint32_t cbInput, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptImportKeyPair(void* hAlgorithm, void* hImportKey, const wchar_t* pszBlobType, void** phKey, std::uint8_t* pbInput, std::uint32_t cbInput, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveBCryptImportKeyPair();
     if (!fn)
@@ -751,13 +751,13 @@ using TFnBCryptKeyDerivation = std::int32_t(CBNT_WINAPI*)(void* hKey, void* pPar
     return (*fn)(hKey, pParameterList, pbDerivedKey, cbDerivedKey, pcbResult, dwFlags);
 }
 /// @brief Dynamic wrapper for `BCryptOpenAlgorithmProvider` (ord=42 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnBCryptOpenAlgorithmProvider = std::int32_t(CBNT_WINAPI*)(void* phAlgorithm, const wchar_t* pszAlgId, const wchar_t* pszImplementation, std::uint32_t dwFlags);
+using TFnBCryptOpenAlgorithmProvider = std::int32_t(CBNT_WINAPI*)(void** phAlgorithm, const wchar_t* pszAlgId, const wchar_t* pszImplementation, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnBCryptOpenAlgorithmProvider, LoadError> ResolveBCryptOpenAlgorithmProvider() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptOpenAlgorithmProvider>(s_cache, ModuleName, "BCryptOpenAlgorithmProvider");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptOpenAlgorithmProvider(void* phAlgorithm, const wchar_t* pszAlgId, const wchar_t* pszImplementation, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptOpenAlgorithmProvider(void** phAlgorithm, const wchar_t* pszAlgId, const wchar_t* pszImplementation, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveBCryptOpenAlgorithmProvider();
     if (!fn)
@@ -783,13 +783,13 @@ using TFnBCryptProcessMultiOperations = std::int32_t(CBNT_WINAPI*)(void* hObject
     return (*fn)(hObject, operationType, pOperations, cbOperations, dwFlags);
 }
 /// @brief Dynamic wrapper for `BCryptQueryContextConfiguration` (ord=44 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=16B).
-using TFnBCryptQueryContextConfiguration = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t* pcbBuffer, void* ppBuffer);
+using TFnBCryptQueryContextConfiguration = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t* pcbBuffer, void** ppBuffer);
 [[nodiscard]] inline std::expected<TFnBCryptQueryContextConfiguration, LoadError> ResolveBCryptQueryContextConfiguration() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptQueryContextConfiguration>(s_cache, ModuleName, "BCryptQueryContextConfiguration");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptQueryContextConfiguration(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t* pcbBuffer, void* ppBuffer) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptQueryContextConfiguration(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t* pcbBuffer, void** ppBuffer) noexcept
 {
     const auto fn = ResolveBCryptQueryContextConfiguration();
     if (!fn)
@@ -799,13 +799,13 @@ using TFnBCryptQueryContextConfiguration = std::int32_t(CBNT_WINAPI*)(std::uint3
     return (*fn)(dwTable, pszContext, pcbBuffer, ppBuffer);
 }
 /// @brief Dynamic wrapper for `BCryptQueryContextFunctionConfiguration` (ord=45 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=24B).
-using TFnBCryptQueryContextFunctionConfiguration = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, std::uint32_t* pcbBuffer, void* ppBuffer);
+using TFnBCryptQueryContextFunctionConfiguration = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, std::uint32_t* pcbBuffer, void** ppBuffer);
 [[nodiscard]] inline std::expected<TFnBCryptQueryContextFunctionConfiguration, LoadError> ResolveBCryptQueryContextFunctionConfiguration() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptQueryContextFunctionConfiguration>(s_cache, ModuleName, "BCryptQueryContextFunctionConfiguration");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptQueryContextFunctionConfiguration(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, std::uint32_t* pcbBuffer, void* ppBuffer) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptQueryContextFunctionConfiguration(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, std::uint32_t* pcbBuffer, void** ppBuffer) noexcept
 {
     const auto fn = ResolveBCryptQueryContextFunctionConfiguration();
     if (!fn)
@@ -815,13 +815,13 @@ using TFnBCryptQueryContextFunctionConfiguration = std::int32_t(CBNT_WINAPI*)(st
     return (*fn)(dwTable, pszContext, dwInterface, pszFunction, pcbBuffer, ppBuffer);
 }
 /// @brief Dynamic wrapper for `BCryptQueryContextFunctionProperty` (ord=46 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=28B).
-using TFnBCryptQueryContextFunctionProperty = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, const wchar_t* pszProperty, std::uint32_t* pcbValue, void* ppbValue);
+using TFnBCryptQueryContextFunctionProperty = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, const wchar_t* pszProperty, std::uint32_t* pcbValue, std::uint8_t** ppbValue);
 [[nodiscard]] inline std::expected<TFnBCryptQueryContextFunctionProperty, LoadError> ResolveBCryptQueryContextFunctionProperty() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptQueryContextFunctionProperty>(s_cache, ModuleName, "BCryptQueryContextFunctionProperty");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptQueryContextFunctionProperty(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, const wchar_t* pszProperty, std::uint32_t* pcbValue, void* ppbValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptQueryContextFunctionProperty(std::uint32_t dwTable, const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, const wchar_t* pszProperty, std::uint32_t* pcbValue, std::uint8_t** ppbValue) noexcept
 {
     const auto fn = ResolveBCryptQueryContextFunctionProperty();
     if (!fn)
@@ -831,13 +831,13 @@ using TFnBCryptQueryContextFunctionProperty = std::int32_t(CBNT_WINAPI*)(std::ui
     return (*fn)(dwTable, pszContext, dwInterface, pszFunction, pszProperty, pcbValue, ppbValue);
 }
 /// @brief Dynamic wrapper for `BCryptQueryProviderRegistration` (ord=47 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=20B).
-using TFnBCryptQueryProviderRegistration = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszProvider, std::uint32_t dwMode, std::uint32_t dwInterface, std::uint32_t* pcbBuffer, void* ppBuffer);
+using TFnBCryptQueryProviderRegistration = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszProvider, std::uint32_t dwMode, std::uint32_t dwInterface, std::uint32_t* pcbBuffer, void** ppBuffer);
 [[nodiscard]] inline std::expected<TFnBCryptQueryProviderRegistration, LoadError> ResolveBCryptQueryProviderRegistration() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptQueryProviderRegistration>(s_cache, ModuleName, "BCryptQueryProviderRegistration");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptQueryProviderRegistration(const wchar_t* pszProvider, std::uint32_t dwMode, std::uint32_t dwInterface, std::uint32_t* pcbBuffer, void* ppBuffer) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptQueryProviderRegistration(const wchar_t* pszProvider, std::uint32_t dwMode, std::uint32_t dwInterface, std::uint32_t* pcbBuffer, void** ppBuffer) noexcept
 {
     const auto fn = ResolveBCryptQueryProviderRegistration();
     if (!fn)
@@ -847,13 +847,13 @@ using TFnBCryptQueryProviderRegistration = std::int32_t(CBNT_WINAPI*)(const wcha
     return (*fn)(pszProvider, dwMode, dwInterface, pcbBuffer, ppBuffer);
 }
 /// @brief Dynamic wrapper for `BCryptRegisterConfigChangeNotify` (ord=48 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnBCryptRegisterConfigChangeNotify = std::int32_t(CBNT_WINAPI*)(void* pEvent);
+using TFnBCryptRegisterConfigChangeNotify = std::int32_t(CBNT_WINAPI*)(HANDLE* pEvent);
 [[nodiscard]] inline std::expected<TFnBCryptRegisterConfigChangeNotify, LoadError> ResolveBCryptRegisterConfigChangeNotify() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptRegisterConfigChangeNotify>(s_cache, ModuleName, "BCryptRegisterConfigChangeNotify");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptRegisterConfigChangeNotify(void* pEvent) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptRegisterConfigChangeNotify(HANDLE* pEvent) noexcept
 {
     const auto fn = ResolveBCryptRegisterConfigChangeNotify();
     if (!fn)
@@ -911,13 +911,13 @@ using TFnBCryptRemoveContextFunctionProvider = std::int32_t(CBNT_WINAPI*)(std::i
     return (*fn)(value, inputWords, value2, outputWords, outputWords2);
 }
 /// @brief Dynamic wrapper for `BCryptResolveProviders` (ord=52 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=32B).
-using TFnBCryptResolveProviders = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, const wchar_t* pszProvider, std::uint32_t dwMode, std::uint32_t dwFlags, std::uint32_t* pcbBuffer, void* ppBuffer);
+using TFnBCryptResolveProviders = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, const wchar_t* pszProvider, std::uint32_t dwMode, std::uint32_t dwFlags, std::uint32_t* pcbBuffer, void** ppBuffer);
 [[nodiscard]] inline std::expected<TFnBCryptResolveProviders, LoadError> ResolveBCryptResolveProviders() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptResolveProviders>(s_cache, ModuleName, "BCryptResolveProviders");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptResolveProviders(const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, const wchar_t* pszProvider, std::uint32_t dwMode, std::uint32_t dwFlags, std::uint32_t* pcbBuffer, void* ppBuffer) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptResolveProviders(const wchar_t* pszContext, std::uint32_t dwInterface, const wchar_t* pszFunction, const wchar_t* pszProvider, std::uint32_t dwMode, std::uint32_t dwFlags, std::uint32_t* pcbBuffer, void** ppBuffer) noexcept
 {
     const auto fn = ResolveBCryptResolveProviders();
     if (!fn)
@@ -927,13 +927,13 @@ using TFnBCryptResolveProviders = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszC
     return (*fn)(pszContext, dwInterface, pszFunction, pszProvider, dwMode, dwFlags, pcbBuffer, ppBuffer);
 }
 /// @brief Dynamic wrapper for `BCryptSecretAgreement` (ord=53 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnBCryptSecretAgreement = std::int32_t(CBNT_WINAPI*)(void* hPrivKey, void* hPubKey, void* phAgreedSecret, std::uint32_t dwFlags);
+using TFnBCryptSecretAgreement = std::int32_t(CBNT_WINAPI*)(void* hPrivKey, void* hPubKey, void** phAgreedSecret, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnBCryptSecretAgreement, LoadError> ResolveBCryptSecretAgreement() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBCryptSecretAgreement>(s_cache, ModuleName, "BCryptSecretAgreement");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptSecretAgreement(void* hPrivKey, void* hPubKey, void* phAgreedSecret, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBCryptSecretAgreement(void* hPrivKey, void* hPubKey, void** phAgreedSecret, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveBCryptSecretAgreement();
     if (!fn)

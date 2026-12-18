@@ -75,7 +75,7 @@ Performs `dbghelp` `sym get line from addr ex w64` operation in `dbghelp.dll` (e
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!SymGetLineFromInlineContextExW`
 - **Callers (1 across corpus):** `dbgeng!Breakpoint::GetSourceLineEx`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1103(void* objectContext, std::uint64_t value64, void* context, std::uint32_t* outValue, void* context2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1103(void* objectContext, std::uint64_t value64, void* context, std::uint32_t* dbgValueOut, void* context2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -116,7 +116,7 @@ Performs `dbghelp` `sym get line from name ex w64` operation in `dbghelp.dll` (e
 | 6 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_MOD_NOT_FOUND`, `ERROR_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_MOD_NOT_FOUND`, `ERROR_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::int32_t outIntVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1104(nullptr, nullptr, nullptr, 0U, nullptr, &outIntVal, nullptr);
@@ -177,7 +177,7 @@ Performs `dbghelp` `sym get line from addr ex64` operation in `dbghelp.dll` (exp
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!SymGetLineFromInlineContextExW`, `dbghelp!AnsiBuffer`, `dbghelp!wcs2ansi`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1107(void* objectContext, std::uint64_t value64, void* context, std::uint32_t* outValue, void* context2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1107(void* objectContext, std::uint64_t value64, void* context, std::uint32_t* dbgValueOut, void* context2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -281,7 +281,7 @@ Performs `dbghelp` `sym get line from inline context ex` operation in `dbghelp.d
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!SymGetLineFromInlineContextExW`, `dbghelp!AnsiBuffer`, `dbghelp!wcs2ansi`
 - **Callers (1 across corpus):** `dbghelp!SymGetLineFromInlineContext`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1115(void* objectContext, std::uint64_t value64, std::uint32_t flags, void* context, std::uint64_t value642, std::uint32_t* outValue, void* context2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1115(void* objectContext, std::uint64_t value64, std::uint32_t flags, void* context, std::uint64_t value642, std::uint32_t* dbgValueOut, void* context2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -311,7 +311,7 @@ Performs `dbghelp` `sym get line from inline context ex w` operation in `dbghelp
 - **Direct Callees:** `ucrtbase!memset`, `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForPC`, `dbghelp!LoadSymbols`, `dbghelp!srcline2sciw`, `ntdll!RtlSetLastWin32Error`, `dbghelp!FindLineInSource`, `dbghelp!GetModuleForDLLBase`, `dbghelp!ValidateInlineFrame`, `dbghelp!diaGetLineFromAddr`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (7 across corpus):** `dbgeng!GetLineFromAddr`, `dbghelp!SymGetLineFromAddrEx64`, `dbghelp!SymGetLineFromAddrExW64`, `dbghelp!SymGetLineFromInlineContextEx`, `dbghelp!SymGetLineFromAddr64`, `dbghelp!SymGetLineFromAddrW64`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1116(void* objectContext, std::uint64_t value64, std::uint32_t flags, void* context, std::uint64_t value642, std::uint32_t* outValue, void* context2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1116(void* objectContext, std::uint64_t value64, std::uint32_t flags, void* context, std::uint64_t value642, std::uint32_t* dbgValueOut, void* context2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -324,7 +324,7 @@ Performs `dbghelp` `sym get line from inline context ex w` operation in `dbghelp
 | 6 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_ADDRESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_ADDRESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1116(nullptr, 0ULL, 0U, nullptr, 0ULL, &outValueVal, nullptr);
@@ -353,7 +353,7 @@ Performs `dbghelp` `sym enum source files ex` operation in `dbghelp.dll` (export
 | 5 | `userContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing user context storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1117(nullptr, 0ULL, "", nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -381,7 +381,7 @@ Performs `dbghelp` `sym enum source files ex w` operation in `dbghelp.dll` (expo
 | 5 | `userContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing user context storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1118(nullptr, 0ULL, L"", nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -407,7 +407,7 @@ Performs `dbghelp` `sym find next matching inline frame` operation in `dbghelp.d
 | 3 | `outHasMore` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out has more on output. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::int32_t outHasMoreVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1119(nullptr, 0ULL, 0U, &outHasMoreVal);
@@ -435,7 +435,7 @@ Performs `dbghelp` `sym enum symbols for xfg hash w` operation in `dbghelp.dll` 
 | 4 | `userContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing user context storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1120(nullptr, 0ULL, 0ULL, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -507,7 +507,7 @@ Enumerates all occurrences of the specified file in the specified directory tree
 | 5 | `data` | `void*` | `in, opt` | `8/4B` | The user-defined data or NULL . This value is passed to the callback function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char outputPathBufferBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeEnumDirTree(nullptr, "", "", outputPathBufferBuf, nullptr, nullptr);
@@ -561,7 +561,7 @@ Enumerates the loaded modules for the specified process. In `dbghelp.dll`, it ac
 | 2 | `userContext` | `void*` | `in, opt` | `8/4B` | Optional user-defined data. This value is passed to the callback function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeEnumerateLoadedModules(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -586,7 +586,7 @@ Enumerates the loaded modules for the specified process. In `dbghelp.dll`, it ac
 | 2 | `userContext` | `void*` | `in, opt` | `8/4B` | Optional user-defined data. This value is passed to the callback function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeEnumerateLoadedModules64(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -611,7 +611,7 @@ Enumerates the loaded modules for the specified process. In `dbghelp.dll`, it ac
 | 2 | `userContext` | `void*` | `in, opt` | `8/4B` | Optional user-defined data. This value is passed to the callback function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeEnumerateLoadedModulesEx(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -636,7 +636,7 @@ Enumerates the loaded modules for the specified process. In `dbghelp.dll`, it ac
 | 2 | `userContext` | `void*` | `in, opt` | `8/4B` | Optional user-defined data. This value is passed to the callback function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeEnumerateLoadedModulesExW(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -661,7 +661,7 @@ Enumerates the loaded modules for the specified process. In `dbghelp.dll`, it ac
 | 2 | `userContext` | `void*` | `in, opt` | `8/4B` | Optional user-defined data. This value is passed to the callback function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeEnumerateLoadedModulesW64(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -781,7 +781,7 @@ Locates an executable file. To specify a callback function, use the FindExecutab
 | 2 | `imageFilePath` | `char*` | `out` | `8/4B` | A pointer to a buffer that receives the full path of the executable file. This buffer must be at least MAX_PATH+1 characters. |
 
 - **Returns:** If the function succeeds, the return value is an open handle to the executable file. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char imageFilePathBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeFindExecutableImage("", "", imageFilePathBuf);
@@ -809,7 +809,7 @@ Locates the specified executable file. In `dbghelp.dll`, it accepts 5 parameter(
 | 4 | `callerData` | `void*` | `in, opt` | `8/4B` | Optional user-defined data for the callback function. This parameter can be NULL . |
 
 - **Returns:** If the function succeeds, the return value is an open handle to the executable file. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char imageFilePathBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeFindExecutableImageEx("", "", imageFilePathBuf, nullptr, nullptr);
@@ -936,7 +936,7 @@ Retrieves the time stamp of a loaded image. In `dbghelp.dll`, it accepts 1 param
 | 0 | `module` | `HMODULE` | `in` | `8/4B` | The base address of an image that is mapped into memory by a call to the MapViewOfFile function. |
 
 - **Returns:** If the function succeeds, the return value is the time stamp from the image. If the function fails, the return value is zero. To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeGetTimestampForLoadedLibrary(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -962,7 +962,7 @@ Obtains access to image-specific data. This function has been superseded by the 
 | 3 | `size` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the size of the data for the directory entry, in bytes. |
 
 - **Returns:** If the function succeeds, the return value is a pointer to the directory entry's data. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t sizeVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeImageDirectoryEntryToData(nullptr, 0U, 0U, &sizeVal);
@@ -990,7 +990,7 @@ Locates a directory entry within the image header and returns the address of the
 | 4 | `foundHeader` | `IMAGE_SECTION_HEADER**` | `out, opt` | `8/4B` | A pointer to an IMAGE_SECTION_HEADER structure that receives the data. If the section header does not exist, this parameter is NULL . |
 
 - **Returns:** If the function succeeds, the return value is a pointer to the data for the directory entry.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t sizeVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeImageDirectoryEntryToDataEx(nullptr, 0U, 0U, &sizeVal, nullptr);
@@ -1014,7 +1014,7 @@ Locates the IMAGE_NT_HEADERS structure in a PE image and returns a pointer to th
 | 0 | `base` | `void*` | `in` | `8/4B` | The base address of an image that is mapped into memory by a call to the MapViewOfFile function. |
 
 - **Returns:** If the function succeeds, the return value is a pointer to an IMAGE_NT_HEADERS structure. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeImageNtHeader(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1039,7 +1039,7 @@ Locates a relative virtual address (RVA) across the image header of a file that 
 | 2 | `rva` | `std::uint32_t` | `in` | `4/4B` | The relative virtual address to be located. |
 
 - **Returns:** If the function succeeds, the return value is a pointer to an IMAGE_SECTION_HEADER structure. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeImageRvaToSection(nullptr, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1065,7 +1065,7 @@ Locates a relative virtual address (RVA) within the image header of a file that 
 | 3 | `lastRvaSection` | `IMAGE_SECTION_HEADER**` | `in, opt` | `8/4B` | A pointer to an IMAGE_SECTION_HEADER structure that specifies the last RVA section. This is an optional parameter. When specified, it points to a variable that contains the last section value used for the specified image to translate an RVA to a VA. |
 
 - **Returns:** If the function succeeds, the return value is the virtual address in the mapped file. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeImageRvaToVa(nullptr, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1126,7 +1126,7 @@ Creates all the directories in the specified path, beginning with the root.
 | 0 | `dirPath` | `const char*` | `in` | `8/4B` | A valid path name. If the final component of the path is a directory, not a file name, the string must end with a backslash (\\) character. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MOD_NOT_FOUND`, `ERROR_ALREADY_EXISTS`, `ERROR_PATH_NOT_FOUND`, `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MOD_NOT_FOUND`, `ERROR_ALREADY_EXISTS`, `ERROR_PATH_NOT_FOUND`, `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeMakeSureDirectoryPathExists("");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1180,7 +1180,7 @@ Writes user-mode minidump information to the specified file. (Forwarded directly
 | 6 | `callbackParam` | `void*` | `in` | `8/4B` | A pointer to a MINIDUMP_CALLBACK_INFORMATION structure that specifies a callback routine which is to receive extended minidump information. If the value of this parameter is NULL , no callbacks are performed. |
 
 - **Returns:** If the function succeeds, the return value is TRUE ; otherwise, the return value is FALSE . To retrieve extended error information, call GetLastError . Note that the last error will be an HRESULT value. If the operation is canceled, the last error code is HRESULT_FROM_WIN32(ERROR_CANCELLED) .
-- **Possible Error / Status Codes:** `ERROR_CANCELLED`, `E_OUTOFMEMORY`, `S_OK`
+- **Possible Error / Status Codes:** `ERROR_CANCELLED`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeMiniDumpWriteDump(nullptr, 0U, nullptr, 0U, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1209,7 +1209,7 @@ Routine `RangeMapAddPeImageSections` in the DbgHelp symbol, PE image, and minidu
 | 6 | `mappingFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling mapping flags behavior. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeRangeMapAddPeImageSections(nullptr, L"", nullptr, 0U, 0ULL, 0ULL, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1228,7 +1228,7 @@ Routine `RangeMapCreate` in the DbgHelp symbol, PE image, and minidump library (
 - **Signature:** `void* CBNT_WINAPI RangeMapCreate()`
 
 - **Returns:** `void*`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeRangeMapCreate();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1241,7 +1241,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 Routine `RangeMapFree` in the DbgHelp symbol, PE image, and minidump library (`dbghelp.dll`) implements range map free; invokes `dbghelp!DbsSplayTreeRangeMap::`scalar deleting destructor'`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `dbghelp!DbsSplayTreeRangeMap::`scalar deleting destructor'`
+- **Direct Callees:** `` dbghelp!DbsSplayTreeRangeMap::`scalar deleting destructor' ``
 - **Callers (3 across corpus):** `dbghelp!AlterImageMappingForARM64X`, `wer!tlx::unique_any<tlx::handle_traits<...> >::~unique_a`, `wer!WerpMapImageIntoCache`
 - **Signature:** `void CBNT_WINAPI RangeMapFree(void* rmapHandle)`
 
@@ -1277,7 +1277,7 @@ Routine `RangeMapRead` in the DbgHelp symbol, PE image, and minidump library (`d
 | 5 | `doneBytes` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing done bytes storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t doneBytesVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeRangeMapRead(nullptr, 0ULL, nullptr, 0U, 0U, &doneBytesVal);
@@ -1301,7 +1301,7 @@ Routine `RangeMapRemove` in the DbgHelp symbol, PE image, and minidump library (
 | 1 | `userTag` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying user tag. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeRangeMapRemove(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1328,7 +1328,7 @@ Routine `RangeMapWrite` in the DbgHelp symbol, PE image, and minidump library (`
 | 5 | `doneBytes` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing done bytes storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t doneBytesVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeRangeMapWrite(nullptr, 0ULL, nullptr, 0U, 0U, &doneBytesVal);
@@ -1342,7 +1342,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 Routine `RemoveInvalidModuleList` in the DbgHelp symbol, PE image, and minidump library (`dbghelp.dll`) removes invalid module list; is called by `dbgeng!TargetInfo::Reload`, `dbghelp!std::_Work_stealing_team<std::_Sort_work_item_impl<.`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
-- **Callers (7 across corpus):** `dbgeng!TargetInfo::Reload`, `dbghelp!std::_Work_stealing_team<std::_Sort_work_item_impl<.`, `dbghelp!std::vector<std::_Work_stealing_deque<std::_Sort_wor`, `dbghelp!`dynamic atexit destructor for 'TypeMergingLock''`, `imagehlp!RemoveInvalidModuleList`
+- **Callers (7 across corpus):** `dbgeng!TargetInfo::Reload`, `dbghelp!std::_Work_stealing_team<std::_Sort_work_item_impl<.`, `dbghelp!std::vector<std::_Work_stealing_deque<std::_Sort_wor`, `` dbghelp!`dynamic atexit destructor for 'TypeMergingLock'' ``, `imagehlp!RemoveInvalidModuleList`
 - **Signature:** `void CBNT_WINAPI RemoveInvalidModuleList(HANDLE hProcess)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -1374,7 +1374,7 @@ Routine `ReportSymbolLoadSummary` in the DbgHelp symbol, PE image, and minidump 
 | 2 | `pSymbolData` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing symbol data storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeReportSymbolLoadSummary(nullptr, L"", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1399,7 +1399,7 @@ Searches a directory tree for a specified file. In `dbghelp.dll`, it accepts 3 p
 | 2 | `outputPathBuffer` | `char*` | `out` | `8/4B` | A pointer to a buffer that receives the full path to the file that is found. This string is not modified if the return value is FALSE . |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char outputPathBufferBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSearchTreeForFile("", "", outputPathBufferBuf);
@@ -1437,7 +1437,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 Routine `SetCheckUserInterruptShared` in the DbgHelp symbol, PE image, and minidump library (`dbghelp.dll`) configures check user interrupt shared; is called by `dbgeng!TargetInfo::Reload`, `dbghelp!std::_Work_stealing_team<std::_Sort_work_item_impl<.`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
-- **Callers (7 across corpus):** `dbgeng!TargetInfo::Reload`, `dbghelp!std::_Work_stealing_team<std::_Sort_work_item_impl<.`, `dbghelp!std::vector<std::_Work_stealing_deque<std::_Sort_wor`, `dbghelp!`dynamic atexit destructor for 'TypeMergingLock''`, `imagehlp!RemoveInvalidModuleList`
+- **Callers (7 across corpus):** `dbgeng!TargetInfo::Reload`, `dbghelp!std::_Work_stealing_team<std::_Sort_work_item_impl<.`, `dbghelp!std::vector<std::_Work_stealing_deque<std::_Sort_wor`, `` dbghelp!`dynamic atexit destructor for 'TypeMergingLock'' ``, `imagehlp!RemoveInvalidModuleList`
 - **Signature:** `void CBNT_WINAPI SetCheckUserInterruptShared(void* startAddress)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -1495,7 +1495,7 @@ Obtains a stack trace. In `dbghelp.dll`, it accepts 9 parameter(s) (`machineType
 | 8 | `translateAddress` | `void*` | `in, opt` | `8/4B` | A callback routine that provides address translation for 16-bit addresses. For more information, see TranslateAddressProc64 . Most callers of StackWalk64 can safely pass NULL for this parameter. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . Note that StackWalk64 generally does not set the last error code.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `S_OK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeStackWalk(0U, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1528,7 +1528,7 @@ Obtains a stack trace. In `dbghelp.dll`, it accepts 11 parameter(s) (`machineTyp
 | 10 | `flags` | `std::uint32_t` | `in` | `4/4B` | A combination of zero or more flags. SYM_STKWALK_DEFAULT (0) SYM_STKWALK_FORCE_FRAMEPTR (1) |
 
 - **Returns:** If the function succeeds, the return value is TRUE. If the function fails, the return value is FALSE. Note that StackWalk2 generally does not set the last error code.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `S_OK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeStackWalk2(0U, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1559,7 +1559,7 @@ Obtains a stack trace. In `dbghelp.dll`, it accepts 9 parameter(s) (`machineType
 | 8 | `translateAddress` | `void*` | `in, opt` | `8/4B` | A callback routine that provides address translation for 16-bit addresses. For more information, see TranslateAddressProc64 . Most callers of StackWalk64 can safely pass NULL for this parameter. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . Note that StackWalk64 generally does not set the last error code.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `S_OK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeStackWalk64(0U, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1591,7 +1591,7 @@ Obtains a stack trace. In `dbghelp.dll`, it accepts 10 parameter(s) (`machineTyp
 | 9 | `flags` | `std::uint32_t` | `in` | `4/4B` | A combination of zero or more flags. SYM_STKWALK_DEFAULT (0) SYM_STKWALK_FORCE_FRAMEPTR (1) |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . Note that StackWalkEx generally does not set the last error code.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `S_OK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeStackWalkEx(0U, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1618,7 +1618,7 @@ Adds the stream to the specified module for use by the Source Server .
 | 4 | `size` | `std::size_t` | `in` | `8/4B` | Size, in bytes, of the Buffer buffer. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `INVALID_HANDLE_VALUE`, `NO_ERROR`, `ERROR_SUCCESS`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_IO_PENDING`, `ERROR_ALERTED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_INVALID_INFO_CLASS`, `STATUS_FILE_HANDLE_REVOKED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `INVALID_HANDLE_VALUE`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_IO_PENDING`, `ERROR_ALERTED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_INVALID_INFO_CLASS`, `STATUS_FILE_HANDLE_REVOKED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymAddSourceStream(nullptr, 0ULL, "", nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1645,7 +1645,7 @@ Adds the stream to the specified module for use by the Source Server .
 | 4 | `size` | `std::size_t` | `in` | `8/4B` | Size, in bytes, of the Buffer buffer. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `INVALID_HANDLE_VALUE`, `NO_ERROR`, `ERROR_SUCCESS`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_IO_PENDING`, `ERROR_ALERTED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_INVALID_INFO_CLASS`, `STATUS_FILE_HANDLE_REVOKED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `INVALID_HANDLE_VALUE`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_IO_PENDING`, `ERROR_ALERTED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_INVALID_INFO_CLASS`, `STATUS_FILE_HANDLE_REVOKED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymAddSourceStreamA(nullptr, 0ULL, "", nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1672,7 +1672,7 @@ Adds the stream to the specified module for use by the Source Server .
 | 4 | `size` | `std::size_t` | `in` | `8/4B` | Size, in bytes, of the Buffer buffer. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `INVALID_HANDLE_VALUE`, `NO_ERROR`, `ERROR_SUCCESS`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_IO_PENDING`, `ERROR_ALERTED`, `ERROR_USER_APC`, `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_INVALID_INFO_CLASS`, `STATUS_FILE_HANDLE_REVOKED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `INVALID_HANDLE_VALUE`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_IO_PENDING`, `ERROR_ALERTED`, `ERROR_USER_APC`, `ERROR_INVALID_HANDLE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_INVALID_INFO_CLASS`, `STATUS_FILE_HANDLE_REVOKED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymAddSourceStreamW(nullptr, 0ULL, L"", nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1700,7 +1700,7 @@ Adds a virtual symbol to the specified module. In `dbghelp.dll`, it accepts 6 pa
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | This parameter is unused. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymAddSymbol(nullptr, 0ULL, "", 0ULL, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1728,7 +1728,7 @@ Adds a virtual symbol to the specified module. In `dbghelp.dll`, it accepts 6 pa
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | This parameter is unused. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymAddSymbolW(nullptr, 0ULL, L"", 0ULL, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1797,7 +1797,7 @@ Deallocates all resources associated with the process handle. In `dbghelp.dll`, 
 | 0 | `hProcess` | `HANDLE` | `in` | `8/4B` | A handle to the process that was originally passed to the SymInitialize function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymCleanup(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1850,7 +1850,7 @@ Deletes a virtual symbol from the specified module. In `dbghelp.dll`, it accepts
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | This parameter is unused. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymDeleteSymbol(nullptr, 0ULL, "", 0ULL, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1877,7 +1877,7 @@ Deletes a virtual symbol from the specified module. In `dbghelp.dll`, it accepts
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | This parameter is unused. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymDeleteSymbolW(nullptr, 0ULL, L"", 0ULL, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1953,7 +1953,7 @@ Enumerates each process that has called the SymInitialize function. In `dbghelp.
 | 1 | `userContext` | `void*` | `in` | `8/4B` | A user-defined value that is passed to the callback function, or NULL . This parameter is typically used by an application to pass a pointer to a data structure that provides context for the callback function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumProcesses(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1977,7 +1977,7 @@ Enumerates all individual entries in a module's source server data, if available
 | 2 | `callback` | `void*` | `in` | `8/4B` | A SymEnumSourceFileTokensProc callback function that receives the symbol information. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumSourceFileTokens(nullptr, 0ULL, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2214,7 +2214,7 @@ Enumerates the symbols for the specified address. In `dbghelp.dll`, it accepts 4
 | 3 | `userContext` | `void*` | `in, opt` | `8/4B` | Optional user-defined data. This value is passed to the callback function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumSymbolsForAddr(nullptr, 0ULL, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2240,7 +2240,7 @@ Enumerates the symbols for the specified address. In `dbghelp.dll`, it accepts 4
 | 3 | `userContext` | `void*` | `in, opt` | `8/4B` | Optional user-defined data. This value is passed to the callback function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumSymbolsForAddrW(nullptr, 0ULL, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2565,7 +2565,7 @@ Locates a .dbg file in the process search path. In `dbghelp.dll`, it accepts 5 p
 | 4 | `callerData` | `void*` | `in, opt` | `8/4B` | A user-defined value or NULL . This value is simply passed to the callback function. This parameter is typically used by an application to pass a pointer to a data structure that provides some context for the callback function. |
 
 - **Returns:** If the function succeeds, the return value is an open handle to the .dbg file. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char debugFilePathBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymFindDebugInfoFile(nullptr, "", debugFilePathBuf, nullptr, nullptr);
@@ -2592,7 +2592,7 @@ Locates a .dbg file in the process search path. In `dbghelp.dll`, it accepts 5 p
 | 4 | `callerData` | `void*` | `in, opt` | `8/4B` | A user-defined value or NULL . This value is simply passed to the callback function. This parameter is typically used by an application to pass a pointer to a data structure that provides some context for the callback function. |
 
 - **Returns:** If the function succeeds, the return value is an open handle to the .dbg file. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t debugFilePathBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymFindDebugInfoFileW(nullptr, L"", debugFilePathBuf, nullptr, nullptr);
@@ -2619,7 +2619,7 @@ Locates an executable file in the process search path. In `dbghelp.dll`, it acce
 | 4 | `callerData` | `void*` | `in` | `8/4B` | A user-defined value or NULL . This value is simply passed to the callback function. This parameter is typically used by an application to pass a pointer to a data structure that provides some context for the callback function. |
 
 - **Returns:** If the function succeeds, the return value is an open handle to the executable file. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char imageFilePathBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymFindExecutableImage(nullptr, "", imageFilePathBuf, nullptr, nullptr);
@@ -2646,7 +2646,7 @@ Locates an executable file in the process search path. In `dbghelp.dll`, it acce
 | 4 | `callerData` | `void*` | `in` | `8/4B` | A user-defined value or NULL . This value is simply passed to the callback function. This parameter is typically used by an application to pass a pointer to a data structure that provides some context for the callback function. |
 
 - **Returns:** If the function succeeds, the return value is an open handle to the executable file. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t imageFilePathBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymFindExecutableImageW(nullptr, L"", imageFilePathBuf, nullptr, nullptr);
@@ -2733,7 +2733,7 @@ Routine `SymFreeDiaString` in the DbgHelp symbol, PE image, and minidump library
 | 0 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::InvokeSymFreeDiaString(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -2758,7 +2758,7 @@ Retrieves symbol information for the specified address. In `dbghelp.dll`, it acc
 | 3 | `symbol` | `void*` | `inout` | `8/4B` | A pointer to a SYMBOL_INFO structure that provides information about the symbol. The symbol name is variable in length; therefore this buffer must be large enough to hold the name stored at the end of the SYMBOL_INFO structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint64_t displacementVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymFromAddr(nullptr, 0ULL, &displacementVal, nullptr);
@@ -2785,7 +2785,7 @@ Retrieves symbol information for the specified address. In `dbghelp.dll`, it acc
 | 3 | `symbol` | `void*` | `inout` | `8/4B` | A pointer to a SYMBOL_INFO structure that provides information about the symbol. The symbol name is variable in length; therefore this buffer must be large enough to hold the name stored at the end of the SYMBOL_INFO structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint64_t displacementVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymFromAddrW(nullptr, 0ULL, &displacementVal, nullptr);
@@ -2811,7 +2811,7 @@ Retrieves symbol information for the specified index. In `dbghelp.dll`, it accep
 | 3 | `symbol` | `void*` | `inout` | `8/4B` | A pointer to a SYMBOL_INFO structure that provides information about the symbol. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymFromIndex(nullptr, 0ULL, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2837,7 +2837,7 @@ Retrieves symbol information for the specified index. In `dbghelp.dll`, it accep
 | 3 | `symbol` | `void*` | `inout` | `8/4B` | A pointer to a SYMBOL_INFO structure that provides information about the symbol. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymFromIndexW(nullptr, 0ULL, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2864,7 +2864,7 @@ Retrieves symbol information for the specified address and inline context.
 | 4 | `symbol` | `void*` | `inout` | `8/4B` | A pointer to a SYMBOL_INFO structure that provides information about the symbol. The symbol name is variable in length; therefore this buffer must be large enough to hold the name stored at the end of the SYMBOL_INFO structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint64_t displacementVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymFromInlineContext(nullptr, 0ULL, 0U, &displacementVal, nullptr);
@@ -2892,7 +2892,7 @@ Retrieves symbol information for the specified address and inline context.
 | 4 | `symbol` | `void*` | `inout` | `8/4B` | A pointer to a SYMBOL_INFO structure that provides information about the symbol. The symbol name is variable in length; therefore this buffer must be large enough to hold the name stored at the end of the SYMBOL_INFO structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint64_t displacementVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymFromInlineContextW(nullptr, 0ULL, 0U, &displacementVal, nullptr);
@@ -2918,7 +2918,7 @@ Retrieves symbol information for the specified name. In `dbghelp.dll`, it accept
 | 2 | `symbol` | `void*` | `inout` | `8/4B` | A pointer to a SYMBOL_INFO structure that provides information about the symbol. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymFromName(nullptr, "", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2967,7 +2967,7 @@ Retrieves symbol information for the specified managed code token. In `dbghelp.d
 | 3 | `symbol` | `void*` | `inout` | `8/4B` | A pointer to a SYMBOL_INFO structure that provides information about the symbol. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_ADDRESS`, `ERROR_MOD_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_ADDRESS`, `ERROR_MOD_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymFromToken(nullptr, 0ULL, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2993,7 +2993,7 @@ Retrieves symbol information for the specified managed code token. In `dbghelp.d
 | 3 | `symbol` | `void*` | `inout` | `8/4B` | A pointer to a SYMBOL_INFO structure that provides information about the symbol. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_ADDRESS`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_ADDRESS`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymFromTokenW(nullptr, 0ULL, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3017,7 +3017,7 @@ Retrieves the function table entry for the specified address. In `dbghelp.dll`, 
 | 1 | `addrBase` | `std::uint32_t` | `in` | `4/4B` | The base address for which function table information is required. |
 
 - **Returns:** If the function succeeds, the return value is a pointer to the function table entry. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_ADDRESS`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_ADDRESS`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymFunctionTableAccess(nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3041,7 +3041,7 @@ Retrieves the function table entry for the specified address. In `dbghelp.dll`, 
 | 1 | `addrBase` | `std::uint64_t` | `in` | `8/8B` | The base address for which function table information is required. |
 
 - **Returns:** If the function succeeds, the return value is a pointer to the function table entry. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_ADDRESS`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_ADDRESS`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymFunctionTableAccess64(nullptr, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3067,7 +3067,7 @@ Finds a function table entry or frame pointer omission (FPO) record for an addre
 | 3 | `getModuleBaseRoutine` | `void*` | `in, opt` | `8/4B` | Pointer to a get module base callback function. |
 
 - **Returns:** `void*`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_ADDRESS`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_ADDRESS`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymFunctionTableAccess64AccessRoutines(nullptr, 0ULL, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3092,7 +3092,7 @@ Routine `SymGetDiaSession` in the DbgHelp symbol, PE image, and minidump library
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetDiaSession(nullptr, 0ULL, &outPointerOut);
@@ -3118,7 +3118,7 @@ Routine `SymGetDiaSource` in the DbgHelp symbol, PE image, and minidump library 
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetDiaSource(nullptr, 0ULL, &outPointerOut);
@@ -3167,7 +3167,7 @@ Locates line information for the specified module and file name. In `dbghelp.dll
 | 4 | `bufferLines` | `std::uint32_t` | `in` | `4/4B` | The size of the Buffer array, in elements. |
 
 - **Returns:** If the function succeeds, the return value is the highest line number found. This value is zero if no line information was found. If the function fails, the return value is LINE_ERROR. To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint64_t bufferVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetFileLineOffsets64(nullptr, "", "", &bufferVal, 0U);
@@ -3193,7 +3193,7 @@ Retrieves the home directory used by Dbghelp. In `dbghelp.dll`, it accepts 3 par
 | 2 | `size` | `std::size_t` | `in` | `8/4B` | The size of the output buffer, in characters. |
 
 - **Returns:** If the function succeeds, the return value is a pointer to the dir parameter. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char dirBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetHomeDirectory(0U, dirBuf, 0ULL);
@@ -3219,7 +3219,7 @@ Retrieves the home directory used by Dbghelp. In `dbghelp.dll`, it accepts 3 par
 | 2 | `size` | `std::size_t` | `in` | `8/4B` | The size of the output buffer, in characters. |
 
 - **Returns:** If the function succeeds, the return value is a pointer to the dir parameter. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t dirBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetHomeDirectoryW(0U, dirBuf, 0ULL);
@@ -3312,7 +3312,7 @@ Locates the source line for the specified address. In `dbghelp.dll`, it accepts 
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dbghelp!SymGetLineFromInlineContextExW`
-- **Callers (1 across corpus):** `windiag!`anonymous namespace'::sym_module_state::pid_state::`
+- **Callers (1 across corpus):** `` windiag!`anonymous namespace'::sym_module_state::pid_state:: ``
 - **Signature:** `std::int32_t CBNT_WINAPI SymGetLineFromAddrW64(HANDLE hProcess, std::uint64_t dwAddr, std::uint32_t* pdwDisplacement, void* line)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -3701,7 +3701,7 @@ Retrieves the base address of the module that contains the specified address.
 | 1 | `dwAddr` | `std::uint32_t` | `in` | `4/4B` | The virtual address that is contained in one of the modules loaded by the SymLoadModule64 function. |
 
 - **Returns:** If the function succeeds, the return value is a nonzero virtual address. The value is the base address of the module containing the address specified by the dwAddr parameter. If the function fails, the return value is zero. To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetModuleBase(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -3725,7 +3725,7 @@ Retrieves the base address of the module that contains the specified address.
 | 1 | `qwAddr` | `std::uint64_t` | `in` | `8/8B` | The virtual address that is contained in one of the modules loaded by the SymLoadModule64 function. |
 
 - **Returns:** If the function succeeds, the return value is a nonzero virtual address. The value is the base address of the module containing the address specified by the dwAddr parameter. If the function fails, the return value is zero. To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetModuleBase64(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -3750,7 +3750,7 @@ Retrieves the module information of the specified module. In `dbghelp.dll`, it a
 | 2 | `moduleInfo` | `void*` | `out` | `8/4B` | A pointer to an IMAGEHLP_MODULE64 structure. The SizeOfStruct member must be set to the size of the IMAGEHLP_MODULE64 structure. An invalid value will result in an error. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `EINVAL`, `ERANGE`, `STRUNCATE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `EINVAL`, `ERANGE`, `STRUNCATE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetModuleInfo(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3775,7 +3775,7 @@ Retrieves the module information of the specified module. In `dbghelp.dll`, it a
 | 2 | `moduleInfo` | `void*` | `out` | `8/4B` | A pointer to an IMAGEHLP_MODULE64 structure. The SizeOfStruct member must be set to the size of the IMAGEHLP_MODULE64 structure. An invalid value will result in an error. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `EINVAL`, `ERANGE`, `STRUNCATE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `EINVAL`, `ERANGE`, `STRUNCATE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetModuleInfo64(nullptr, 0ULL, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3800,7 +3800,7 @@ Retrieves the module information of the specified module. In `dbghelp.dll`, it a
 | 2 | `moduleInfo` | `void*` | `out` | `8/4B` | A pointer to an IMAGEHLP_MODULE64 structure. The SizeOfStruct member must be set to the size of the IMAGEHLP_MODULE64 structure. An invalid value will result in an error. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `EINVAL`, `ERANGE`, `STRUNCATE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `EINVAL`, `ERANGE`, `STRUNCATE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetModuleInfoW(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3825,7 +3825,7 @@ Retrieves the module information of the specified module. In `dbghelp.dll`, it a
 | 2 | `moduleInfo` | `void*` | `out` | `8/4B` | A pointer to an IMAGEHLP_MODULEW64 structure. The SizeOfStruct member must be set to the size of the IMAGEHLP_MODULEW64 structure. An invalid value will result in an error. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `EINVAL`, `ERANGE`, `STRUNCATE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `EINVAL`, `ERANGE`, `STRUNCATE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetModuleInfoW64(nullptr, 0ULL, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3850,7 +3850,7 @@ Routine `SymGetOmapBlockBase` in the DbgHelp symbol, PE image, and minidump libr
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint64_t outQwordVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetOmapBlockBase(nullptr, 0ULL, &outQwordVal);
@@ -3878,7 +3878,7 @@ Retrieves the omap tables within a loaded module. In `dbghelp.dll`, it accepts 6
 | 5 | `cOmapFrom` | `std::uint64_t*` | `out` | `8/4B` | The number of entries in the OmapFrom array. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails (the omap is not found), the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint64_t cOmapToVal{};
 std::uint64_t cOmapFromVal{};
@@ -3943,7 +3943,7 @@ Retrieves the scope for the specified index. In `dbghelp.dll`, it accepts 4 para
 | 3 | `symbol` | `void*` | `inout` | `8/4B` | A pointer to a SYMBOL_INFO structure. The Scope member contains the scope. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_MOD_NOT_FOUND`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_MOD_NOT_FOUND`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetScope(nullptr, 0ULL, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3969,7 +3969,7 @@ Retrieves the scope for the specified index. In `dbghelp.dll`, it accepts 4 para
 | 3 | `symbol` | `void*` | `inout` | `8/4B` | A pointer to a SYMBOL_INFO structure. The Scope member contains the scope. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_MOD_NOT_FOUND`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_MOD_NOT_FOUND`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetScopeW(nullptr, 0ULL, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3994,7 +3994,7 @@ Retrieves the symbol search path for the specified process. In `dbghelp.dll`, it
 | 2 | `searchPathLength` | `std::uint32_t` | `in` | `4/4B` | The size of the SearchPath buffer, in characters. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char searchPathBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSearchPath(nullptr, searchPathBuf, 0U);
@@ -4020,7 +4020,7 @@ Retrieves the symbol search path for the specified process. In `dbghelp.dll`, it
 | 2 | `searchPathLength` | `std::uint32_t` | `in` | `4/4B` | The size of the SearchPath buffer, in characters. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t searchPathBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSearchPathW(nullptr, searchPathBuf, 0U);
@@ -4048,7 +4048,7 @@ Retrieves the specified source file from the source server. In `dbghelp.dll`, it
 | 5 | `size` | `std::uint32_t` | `in` | `4/4B` | The size of the FilePath buffer, in characters. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char filePathBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSourceFile(nullptr, 0ULL, "", "", filePathBuf, 0U);
@@ -4077,7 +4077,7 @@ Retrieves the specified source file checksum from the source server.
 | 6 | `pActualBytesWritten` | `std::uint32_t*` | `out` | `8/4B` | Pointer to the actual bytes written in the buffer. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pCheckSumTypeVal{};
 std::uint32_t pActualBytesWrittenVal{};
@@ -4108,7 +4108,7 @@ Retrieves the specified source file checksum from the source server.
 | 6 | `pActualBytesWritten` | `std::uint32_t*` | `out` | `8/4B` | Pointer to the actual bytes written in the buffer. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pCheckSumTypeVal{};
 std::uint32_t pActualBytesWrittenVal{};
@@ -4136,7 +4136,7 @@ Retrieves the source file associated with the specified token from the source se
 | 4 | `size` | `std::uint32_t` | `in` | `4/4B` | The size of the FilePath buffer, in characters. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char filePathBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSourceFileFromToken(nullptr, nullptr, "", filePathBuf, 0U);
@@ -4165,7 +4165,7 @@ Routine `SymGetSourceFileFromTokenByTokenName` in the DbgHelp symbol, PE image, 
 | 5 | `size` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of size. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char filePathBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSourceFileFromTokenByTokenName(nullptr, nullptr, "", "", filePathBuf, 0U);
@@ -4194,7 +4194,7 @@ Routine `SymGetSourceFileFromTokenByTokenNameW` in the DbgHelp symbol, PE image,
 | 5 | `size` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of size. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t filePathBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSourceFileFromTokenByTokenNameW(nullptr, nullptr, L"", L"", filePathBuf, 0U);
@@ -4222,7 +4222,7 @@ Retrieves the source file associated with the specified token from the source se
 | 4 | `size` | `std::uint32_t` | `in` | `4/4B` | The size of the FilePath buffer, in characters. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t filePathBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSourceFileFromTokenW(nullptr, nullptr, L"", filePathBuf, 0U);
@@ -4249,7 +4249,7 @@ Retrieves token for the specified source file from the source server.
 | 4 | `size` | `std::uint32_t*` | `out` | `8/4B` | The size of the Token buffer, in bytes. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 void* tokenOut = nullptr;
 std::uint32_t sizeVal{};
@@ -4280,7 +4280,7 @@ Routine `SymGetSourceFileTokenByTokenName` in the DbgHelp symbol, PE image, and 
 | 6 | `size` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing size storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 void* tokenOut = nullptr;
 std::uint32_t sizeVal{};
@@ -4311,7 +4311,7 @@ Routine `SymGetSourceFileTokenByTokenNameW` in the DbgHelp symbol, PE image, and
 | 6 | `size` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing size storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 void* tokenOut = nullptr;
 std::uint32_t sizeVal{};
@@ -4340,7 +4340,7 @@ Retrieves token for the specified source file from the source server.
 | 4 | `size` | `std::uint32_t*` | `out` | `8/4B` | The size of the Token buffer, in bytes. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 void* tokenOut = nullptr;
 std::uint32_t sizeVal{};
@@ -4369,7 +4369,7 @@ Retrieves the specified source file from the source server. In `dbghelp.dll`, it
 | 5 | `size` | `std::uint32_t` | `in` | `4/4B` | The size of the FilePath buffer, in characters. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t filePathBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSourceFileW(nullptr, 0ULL, L"", L"", filePathBuf, 0U);
@@ -4397,7 +4397,7 @@ Retrieves the value associated with the specified variable name from the Source 
 | 5 | `size` | `std::uint32_t` | `in` | `4/4B` | The size of the Value buffer, in characters. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char valueBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSourceVarFromToken(nullptr, nullptr, "", "", valueBuf, 0U);
@@ -4426,7 +4426,7 @@ Retrieves the value associated with the specified variable name from the Source 
 | 5 | `size` | `std::uint32_t` | `in` | `4/4B` | The size of the Value buffer, in characters. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t valueBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSourceVarFromTokenW(nullptr, nullptr, L"", L"", valueBuf, 0U);
@@ -4649,7 +4649,7 @@ Locates a symbol file in the specified symbol path. In `dbghelp.dll`, it accepts
 | 7 | `cDbgFile` | `std::size_t` | `in` | `8/4B` | The size of the DbgFile buffer, in characters. |
 
 - **Returns:** If the server locates a valid symbol file, it returns TRUE ; otherwise, it returns FALSE and GetLastError returns a value that indicates why the symbol file was not returned.
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `INVALID_HANDLE_VALUE`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `INVALID_HANDLE_VALUE`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char symbolFileBuf[64]{};
 char dbgFileBuf[64]{};
@@ -4681,7 +4681,7 @@ Locates a symbol file in the specified symbol path. In `dbghelp.dll`, it accepts
 | 7 | `cDbgFile` | `std::size_t` | `in` | `8/4B` | The size of the DbgFile buffer, in characters. |
 
 - **Returns:** If the server locates a valid symbol file, it returns TRUE ; otherwise, it returns FALSE and GetLastError returns a value that indicates why the symbol file was not returned.
-- **Possible Error / Status Codes:** `INVALID_HANDLE_VALUE`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `INVALID_HANDLE_VALUE`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t symbolFileBuf[64]{};
 wchar_t dbgFileBuf[64]{};
@@ -4709,7 +4709,7 @@ Retrieves a type index for the specified type name. In `dbghelp.dll`, it accepts
 | 3 | `symbol` | `void*` | `inout` | `8/4B` | A pointer to a SYMBOL_INFO structure. The TypeIndex member contains the type index. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetTypeFromName(nullptr, 0ULL, "", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4735,7 +4735,7 @@ Retrieves a type index for the specified type name. In `dbghelp.dll`, it accepts
 | 3 | `symbol` | `void*` | `inout` | `8/4B` | A pointer to a SYMBOL_INFO structure. The TypeIndex member contains the type index. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetTypeFromNameW(nullptr, 0ULL, L"", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4762,7 +4762,7 @@ Retrieves type information for the specified type index. For larger queries, use
 | 4 | `pInfo` | `void*` | `out` | `8/4B` | The data. The format of the data depends on the value of the GetType parameter. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `S_OK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetTypeInfo(nullptr, 0ULL, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4787,7 +4787,7 @@ Retrieves multiple pieces of type information. In `dbghelp.dll`, it accepts 3 pa
 | 2 | `params` | `void*` | `inout` | `8/4B` | A pointer to an IMAGEHLP_GET_TYPE_INFO_PARAMS structure that specifies input and output information for the query. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `S_OK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetTypeInfoEx(nullptr, 0ULL, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4813,7 +4813,7 @@ Routine `SymGetUnwindInfo` in the DbgHelp symbol, PE image, and minidump library
 | 3 | `size` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing size storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `S_OK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t sizeVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetUnwindInfo(nullptr, 0ULL, nullptr, &sizeVal);
@@ -4839,7 +4839,7 @@ Initializes the symbol handler for a process. In `dbghelp.dll`, it accepts 3 par
 | 2 | `fInvadeProcess` | `std::int32_t` | `in` | `4/4B` | If this value is TRUE , enumerates the loaded modules for the process and effectively calls the SymLoadModule64 function for each module. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `RPC_S_OK`, `RPC_S_UUID_LOCAL_ONLY`, `RPC_S_UUID_NO_ADDRESS`, `ERROR_OUTOFMEMORY`, `ERROR_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_UNSUCCESSFUL`, `STATUS_VARIABLE_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_INFO_CLASS`, `STATUS_DATATYPE_MISALIGNMENT`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `RPC_S_UUID_LOCAL_ONLY`, `RPC_S_UUID_NO_ADDRESS`, `ERROR_OUTOFMEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_UNSUCCESSFUL`, `STATUS_VARIABLE_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_INFO_CLASS`, `STATUS_DATATYPE_MISALIGNMENT`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymInitialize(nullptr, "", 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4864,7 +4864,7 @@ Initializes the symbol handler for a process. In `dbghelp.dll`, it accepts 3 par
 | 2 | `fInvadeProcess` | `std::int32_t` | `in` | `4/4B` | If this value is TRUE , enumerates the loaded modules for the process and effectively calls the SymLoadModule64 function for each module. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `RPC_S_OK`, `RPC_S_UUID_LOCAL_ONLY`, `RPC_S_UUID_NO_ADDRESS`, `ERROR_OUTOFMEMORY`, `ERROR_SUCCESS`, `ERROR_ENVVAR_NOT_FOUND`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_GEN_FAILURE`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_UNSUCCESSFUL`, `STATUS_VARIABLE_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_INFO_CLASS`, `STATUS_DATATYPE_MISALIGNMENT`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `RPC_S_UUID_LOCAL_ONLY`, `RPC_S_UUID_NO_ADDRESS`, `ERROR_OUTOFMEMORY`, `ERROR_ENVVAR_NOT_FOUND`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_GEN_FAILURE`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_UNSUCCESSFUL`, `STATUS_VARIABLE_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_INFO_CLASS`, `STATUS_DATATYPE_MISALIGNMENT`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymInitializeW(nullptr, L"", 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4892,7 +4892,7 @@ Loads the symbol table. This function has been superseded by the SymLoadModuleEx
 | 5 | `sizeOfDll` | `std::uint32_t` | `in` | `4/4B` | The size of the module, in bytes. If the value is zero, the library obtains the size from the symbol file. |
 
 - **Returns:** If the function succeeds, the return value is the base address of the loaded module. If the function fails, the return value is zero. To retrieve extended error information, call GetLastError . If the module is already loaded, the return value is zero and GetLastError returns ERROR_SUCCESS .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymLoadModule(nullptr, nullptr, "", "", 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -4920,7 +4920,7 @@ Loads the symbol table. This function has been superseded by the SymLoadModuleEx
 | 5 | `sizeOfDll` | `std::uint32_t` | `in` | `4/4B` | The size of the module, in bytes. If the value is zero, the library obtains the size from the symbol file. |
 
 - **Returns:** If the function succeeds, the return value is the base address of the loaded module. If the function fails, the return value is zero. To retrieve extended error information, call GetLastError . If the module is already loaded, the return value is zero and GetLastError returns ERROR_SUCCESS .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymLoadModule64(nullptr, nullptr, "", "", 0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -4950,7 +4950,7 @@ Loads the symbol table for the specified module. In `dbghelp.dll`, it accepts 8 
 | 7 | `flags` | `std::uint32_t` | `in` | `4/4B` | This parameter can be zero or one or more of the following values. If this parameter is zero, the function loads the modules and the symbols for the module. |
 
 - **Returns:** If the function succeeds, the return value is the base address of the loaded module. If the function fails, the return value is zero. To retrieve extended error information, call GetLastError . If the module is already loaded, the return value is zero and GetLastError returns ERROR_SUCCESS.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymLoadModuleEx(nullptr, nullptr, "", "", 0ULL, 0U, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -4980,7 +4980,7 @@ Loads the symbol table for the specified module. In `dbghelp.dll`, it accepts 8 
 | 7 | `flags` | `std::uint32_t` | `in` | `4/4B` | This parameter can be zero or one or more of the following values. If this parameter is zero, the function loads the modules and the symbols for the module. |
 
 - **Returns:** If the function succeeds, the return value is the base address of the loaded module. If the function fails, the return value is zero. To retrieve extended error information, call GetLastError . If the module is already loaded, the return value is zero and GetLastError returns ERROR_SUCCESS.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymLoadModuleExW(nullptr, nullptr, L"", L"", 0ULL, 0U, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -5006,7 +5006,7 @@ Compares a string to a file name and path. In `dbghelp.dll`, it accepts 4 parame
 | 3 | `matchStop` | `char**` | `out, opt` | `8/4B` | A pointer to a string buffer that receives a pointer to the location in Match where matching stopped. For a complete match, this value may be one character before Match . This value may be NULL . |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymMatchFileName("", "", nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5057,7 +5057,7 @@ Compares the specified string to the specified wildcard expression. In `dbghelp.
 | 2 | `fCase` | `std::int32_t` | `in` | `4/4B` | A variable that indicates whether or not the comparison is to be case sensitive. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymMatchString("", "", 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5082,7 +5082,7 @@ Compares the specified string to the specified wildcard expression. In `dbghelp.
 | 2 | `fCase` | `std::int32_t` | `in` | `4/4B` | A variable that indicates whether or not the comparison is to be case sensitive. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymMatchStringA("", "", 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5107,7 +5107,7 @@ Compares the specified string to the specified wildcard expression. In `dbghelp.
 | 2 | `fCase` | `std::int32_t` | `in` | `4/4B` | A variable that indicates whether or not the comparison is to be case sensitive. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymMatchStringW(L"", L"", 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5249,7 +5249,7 @@ Refreshes the module list for the process. In `dbghelp.dll`, it accepts 1 parame
 | 0 | `hProcess` | `HANDLE` | `in` | `8/4B` | A handle to a process. This handle must have been previously passed to the SymInitialize function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymRefreshModuleList(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5274,7 +5274,7 @@ Registers a callback function for use by the symbol handler. In `dbghelp.dll`, i
 | 2 | `userContext` | `void*` | `in` | `8/4B` | A user-defined value or NULL . This value is simply passed to the callback function. Normally, this parameter is used by an application to pass a pointer to a data structure that lets the callback function establish some context. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymRegisterCallback(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5299,7 +5299,7 @@ Registers a callback function for use by the symbol handler. In `dbghelp.dll`, i
 | 2 | `userContext` | `std::uint64_t` | `in` | `8/8B` | A user-defined value or NULL . This value is simply passed to the callback function. Normally, this parameter is used by an application to pass a pointer to a data structure that lets the callback function establish some context. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymRegisterCallback64(nullptr, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5324,7 +5324,7 @@ Registers a callback function for use by the symbol handler. In `dbghelp.dll`, i
 | 2 | `userContext` | `std::uint64_t` | `in` | `8/8B` | A user-defined value or NULL . This value is simply passed to the callback function. Normally, this parameter is used by an application to pass a pointer to a data structure that lets the callback function establish some context. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymRegisterCallbackW64(nullptr, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5349,7 +5349,7 @@ Registers a callback function for use by the stack walking procedure on Alpha co
 | 2 | `userContext` | `void*` | `in` | `8/4B` | A user-defined value or NULL . This value is simply passed to the callback function. Normally, this parameter is used by an application to pass a pointer to a data structure that lets the callback function establish some context. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymRegisterFunctionEntryCallback(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5374,7 +5374,7 @@ Registers a callback function for use by the stack walking procedure on Alpha co
 | 2 | `userContext` | `std::uint64_t` | `in` | `8/8B` | A user-defined value or NULL . This value is simply passed to the callback function. Normally, this parameter is used by an application to pass a pointer to a data structure that lets the callback function establish some context. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymRegisterFunctionEntryCallback64(nullptr, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5398,7 +5398,7 @@ Routine `SymRegisterGetSourcePathPartCallback` in the DbgHelp symbol, PE image, 
 | 1 | `callback2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback2 storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_PROC_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_DLL_NOT_FOUND`, `STATUS_DLL_INIT_FAILED`, `STATUS_PROCEDURE_NOT_FOUND`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::InvokeSymRegisterGetSourcePathPartCallback(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -5503,7 +5503,7 @@ Sets context information used by the SymEnumSymbols function. This function only
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | This parameter is ignored. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSetContext(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5528,7 +5528,7 @@ Routine `SymSetDiaSession` in the DbgHelp symbol, PE image, and minidump library
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `S_OK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSetDiaSession(nullptr, 0ULL, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5664,7 +5664,7 @@ Sets the local scope to the symbol that matches the specified address.
 | 1 | `address` | `std::uint64_t` | `in` | `8/8B` | The address. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSetScopeFromAddr(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5689,7 +5689,7 @@ Sets the local scope to the symbol that matches the specified index.
 | 2 | `index` | `std::uint32_t` | `in` | `4/4B` | The unique value for the symbol. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSetScopeFromIndex(nullptr, 0ULL, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5714,7 +5714,7 @@ Sets the local scope to the symbol that matches the specified address and inline
 | 2 | `inlineContext` | `std::uint32_t` | `in` | `4/4B` | The inline context. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSetScopeFromInlineContext(nullptr, 0ULL, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5738,7 +5738,7 @@ Sets the search path for the specified process. In `dbghelp.dll`, it accepts 2 p
 | 1 | `searchPath` | `const char*` | `in, opt` | `8/4B` | The symbol search path. The string can contain multiple paths separated by semicolons. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_GEN_FAILURE`, `ERROR_ENVVAR_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_BAD_LENGTH`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_GEN_FAILURE`, `ERROR_ENVVAR_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_BAD_LENGTH`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSetSearchPath(nullptr, "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5762,7 +5762,7 @@ Sets the search path for the specified process. In `dbghelp.dll`, it accepts 2 p
 | 1 | `searchPath` | `const wchar_t*` | `in, opt` | `8/4B` | The symbol search path. The string can contain multiple paths separated by semicolons. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_GEN_FAILURE`, `ERROR_ENVVAR_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_BAD_LENGTH`, `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_GEN_FAILURE`, `ERROR_ENVVAR_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_BAD_LENGTH`, `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSetSearchPathW(nullptr, L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5811,7 +5811,7 @@ Generates the name for a file that describes the relationship between two differ
 | 4 | `file2` | `const char*` | `in` | `8/4B` | The path of the second version of the symbol or image file. |
 
 - **Returns:** If the function succeeds, the return value is the resulting file name. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSrvDeltaName(nullptr, "", "", "", "");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5838,7 +5838,7 @@ Generates the name for a file that describes the relationship between two differ
 | 4 | `file2` | `const wchar_t*` | `in` | `8/4B` | The path of the second version of the symbol or image file. |
 
 - **Returns:** If the function succeeds, the return value is the resulting file name. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSrvDeltaNameW(nullptr, L"", L"", L"", L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5863,7 +5863,7 @@ Retrieves the index information for the specified .pdb, .dbg, or image file.
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved for future use. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSrvGetFileIndexInfo("", nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5878,7 +5878,7 @@ Retrieves the index information for the specified .pdb, .dbg, or image file.
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `ucrtbase!memset`, `ucrtbase!_o__wsplitpath_s`, `ucrtbase!_o__errno`, `ucrtbase!_o_wcscat_s`, `dbghelp!extmatch`, `dbghelp!diaGetPdbIndexInfo`, `dbghelp!ReadImageIndexInfo`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Callers (3 across corpus):** `dbghelp!SymSrvGetFileIndexInfo`, `windiag!<lambda_7981014a4b33dae1449f67909520e4bc>::<lambda_i`, `windiag!`anonymous namespace'::sym_pdb_info`
+- **Callers (3 across corpus):** `dbghelp!SymSrvGetFileIndexInfo`, `windiag!<lambda_7981014a4b33dae1449f67909520e4bc>::<lambda_i`, `` windiag!`anonymous namespace'::sym_pdb_info ``
 - **Signature:** `std::int32_t CBNT_WINAPI SymSrvGetFileIndexInfoW(const wchar_t* file, void* info, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -5888,7 +5888,7 @@ Retrieves the index information for the specified .pdb, .dbg, or image file.
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved for future use. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSrvGetFileIndexInfoW(L"", nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5916,7 +5916,7 @@ Retrieves the index string for the specified .pdb, .dbg, or image file.
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved for future use. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char indexBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSrvGetFileIndexString(nullptr, "", "", indexBuf, 0ULL, 0U);
@@ -5946,7 +5946,7 @@ Retrieves the index string for the specified .pdb, .dbg, or image file.
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved for future use. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t indexBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSrvGetFileIndexStringW(nullptr, L"", L"", indexBuf, 0ULL, 0U);
@@ -5974,7 +5974,7 @@ Retrieves the indexes for the specified .pdb, .dbg, or image file that would be 
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved for future use. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t val1Val{};
 std::uint32_t val2Val{};
@@ -6003,7 +6003,7 @@ Retrieves the indexes for the specified .pdb, .dbg, or image file that would be 
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved for future use. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t val1Val{};
 std::uint32_t val2Val{};
@@ -6030,7 +6030,7 @@ Retrieves the specified file from the supplement for a symbol store.
 | 3 | `file` | `const char*` | `in` | `8/4B` | The name of the file. |
 
 - **Returns:** If the function succeeds, the return value is the fully qualified path for the supplemental file. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSrvGetSupplement(nullptr, "", "", "");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6056,7 +6056,7 @@ Retrieves the specified file from the supplement for a symbol store.
 | 3 | `file` | `const wchar_t*` | `in` | `8/4B` | The name of the file. |
 
 - **Returns:** If the function succeeds, the return value is the fully qualified path for the supplemental file. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSrvGetSupplementW(nullptr, L"", L"", L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6079,7 +6079,7 @@ Determines whether the specified path points to a symbol store. In `dbghelp.dll`
 | 1 | `path` | `const char*` | `in` | `8/4B` | The path to a symbol store. The path can specify the default symbol store (for example, SRV*), point to an HTTP or HTTPS symbol server, or specify a UNC, absolute, or relative path to the store. |
 
 - **Returns:** If the path specifies a symbol store, the function returns TRUE . Otherwise, it returns FALSE . To get extended error information, call the GetLastError function.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSrvIsStore(nullptr, "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6103,7 +6103,7 @@ Determines whether the specified path points to a symbol store. In `dbghelp.dll`
 | 1 | `path` | `const wchar_t*` | `in` | `8/4B` | The path to a symbol store. The path can specify the default symbol store (for example, SRV*), point to an HTTP or HTTPS symbol server, or specify a UNC, absolute, or relative path to the store. |
 
 - **Returns:** If the path specifies a symbol store, the function returns TRUE . Otherwise, it returns FALSE . To get extended error information, call the GetLastError function.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSrvIsStoreW(nullptr, L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6128,7 +6128,7 @@ Stores a file in the specified symbol store. In `dbghelp.dll`, it accepts 4 para
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | The flags that control the function. This parameter can be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value is a pointer to a null-terminated string that specifies the full-qualified path to the stored file. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSrvStoreFile(nullptr, "", "", 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6154,7 +6154,7 @@ Stores a file in the specified symbol store. In `dbghelp.dll`, it accepts 4 para
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | The flags that control the function. This parameter can be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value is a pointer to a null-terminated string that specifies the full-qualified path to the stored file. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSrvStoreFileW(nullptr, L"", L"", 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6180,7 +6180,7 @@ Stores a file in the specified supplement to a symbol store. The file is typical
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | If this parameter is SYMSTOREOPT_COMPRESS , the file is compressed in the symbol store. Currently, there are no other supported values. |
 
 - **Returns:** If the function succeeds, the return value is the fully qualified path for the supplemental file. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSrvStoreSupplement(nullptr, "", "", "", 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6207,7 +6207,7 @@ Stores a file in the specified supplement to a symbol store. The file is typical
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | If this parameter is SYMSTOREOPT_COMPRESS , the file is compressed in the symbol store. Currently, there are no other supported values. |
 
 - **Returns:** If the function succeeds, the return value is the fully qualified path for the supplemental file. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSrvStoreSupplementW(nullptr, L"", L"", L"", 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6232,7 +6232,7 @@ Undecorates a decorated C++ symbol name. Applications can also use the UnDecorat
 | 2 | `unDecNameLength` | `std::uint32_t` | `in` | `4/4B` | The size of the UnDecName buffer, in characters. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char unDecNameBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymUnDName(nullptr, unDecNameBuf, 0U);
@@ -6258,7 +6258,7 @@ Undecorates a decorated C++ symbol name. Applications can also use the UnDecorat
 | 2 | `unDecNameLength` | `std::uint32_t` | `in` | `4/4B` | The size of the UnDecName buffer, in characters. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char unDecNameBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymUnDName64(nullptr, unDecNameBuf, 0U);
@@ -6283,7 +6283,7 @@ Unloads the symbol table. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess
 | 1 | `baseOfDll` | `std::uint32_t` | `in` | `4/4B` | The base address of the module that is to be unloaded. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymUnloadModule(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6307,7 +6307,7 @@ Unloads the symbol table. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess
 | 1 | `baseOfDll` | `std::uint64_t` | `in` | `8/8B` | The base address of the module that is to be unloaded. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymUnloadModule64(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6333,7 +6333,7 @@ Undecorates the specified decorated C++ symbol name. In `dbghelp.dll`, it accept
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | The options for how the decorated name is undecorated. This parameter can be zero or more of the following values. |
 
 - **Returns:** If the function succeeds, the return value is the number of characters in the UnDecoratedName buffer, not including the NULL terminator.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char outputStringBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeUnDecorateSymbolName("", outputStringBuf, 0U, 0U);
@@ -6360,7 +6360,7 @@ Undecorates the specified decorated C++ symbol name. In `dbghelp.dll`, it accept
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | The options for how the decorated name is undecorated. This parameter can be zero or more of the following values. |
 
 - **Returns:** If the function succeeds, the return value is the number of characters in the UnDecoratedName buffer, not including the NULL terminator.
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t outputStringBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeUnDecorateSymbolNameW(L"", outputStringBuf, 0U, 0U);
@@ -6405,7 +6405,7 @@ Routine `_EFN_DumpImage` in the DbgHelp symbol, PE image, and minidump library (
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::Invoke_EFN_DumpImage(0ULL, 0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -6430,7 +6430,7 @@ Routine `block` in the DbgHelp symbol, PE image, and minidump library (`dbghelp.
 | 4 | `args` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying args. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::Invokeblock(nullptr, nullptr, 0ULL, 0U, ""); !res.has_value()) { /* handle load error */ }
 ```
@@ -6455,7 +6455,7 @@ Routine `chksym` in the DbgHelp symbol, PE image, and minidump library (`dbghelp
 | 4 | `args` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying args. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::Invokechksym(nullptr, nullptr, 0ULL, 0U, ""); !res.has_value()) { /* handle load error */ }
 ```
@@ -6470,7 +6470,7 @@ Routine `dbghelp` in the DbgHelp symbol, PE image, and minidump library (`dbghel
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `dbghelp!dbhfnModSymInfo`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `dbgeng!OutputVersionInformation`
-- **Signature:** `std::int32_t CBNT_WINAPI dbghelp(std::uintptr_t contextValue, void* context)`
+- **Signature:** `std::int32_t CBNT_WINAPI dbghelp(std::uintptr_t reservedAbiField, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6478,7 +6478,7 @@ Routine `dbghelp` in the DbgHelp symbol, PE image, and minidump library (`dbghel
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::Invokedbghelp(0ULL, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6552,7 +6552,7 @@ Routine `homedir` in the DbgHelp symbol, PE image, and minidump library (`dbghel
 | 4 | `args` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying args. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::Invokehomedir(nullptr, nullptr, 0ULL, 0U, ""); !res.has_value()) { /* handle load error */ }
 ```
@@ -6600,7 +6600,7 @@ Routine `itoldyouso` in the DbgHelp symbol, PE image, and minidump library (`dbg
 | 4 | `args` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying args. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::Invokeitoldyouso(nullptr, nullptr, 0ULL, 0U, ""); !res.has_value()) { /* handle load error */ }
 ```
@@ -6625,7 +6625,7 @@ Routine `lmi` in the DbgHelp symbol, PE image, and minidump library (`dbghelp.dl
 | 4 | `args` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying args. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `EINVAL`, `ERANGE`, `STRUNCATE`, `ENOENT`, `EACCES`, `EEXIST`, `ENOTEMPTY`, `ENOMEM`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::Invokelmi(nullptr, nullptr, 0ULL, 0U, ""); !res.has_value()) { /* handle load error */ }
 ```
@@ -6650,7 +6650,7 @@ Routine `lminfo` in the DbgHelp symbol, PE image, and minidump library (`dbghelp
 | 4 | `args` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying args. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::Invokelminfo(nullptr, nullptr, 0ULL, 0U, ""); !res.has_value()) { /* handle load error */ }
 ```
@@ -6675,7 +6675,7 @@ Routine `lmsourcesinfo` in the DbgHelp symbol, PE image, and minidump library (`
 | 4 | `args` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying args. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `EINVAL`, `ERANGE`, `STRUNCATE`, `ENOENT`, `EACCES`, `EEXIST`, `ENOTEMPTY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::Invokelmsourcesinfo(nullptr, nullptr, 0ULL, 0U, ""); !res.has_value()) { /* handle load error */ }
 ```
@@ -6700,7 +6700,7 @@ Routine `omap` in the DbgHelp symbol, PE image, and minidump library (`dbghelp.d
 | 4 | `args` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying args. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::Invokeomap(nullptr, nullptr, 0ULL, 0U, ""); !res.has_value()) { /* handle load error */ }
 ```
@@ -6725,7 +6725,7 @@ Routine `optdbgdump` in the DbgHelp symbol, PE image, and minidump library (`dbg
 | 4 | `args` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying args. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::Invokeoptdbgdump(nullptr, nullptr, 0ULL, 0U, ""); !res.has_value()) { /* handle load error */ }
 ```
@@ -6750,7 +6750,7 @@ Routine `optdbgdumpaddr` in the DbgHelp symbol, PE image, and minidump library (
 | 4 | `args` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying args. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::Invokeoptdbgdumpaddr(nullptr, nullptr, 0ULL, 0U, ""); !res.has_value()) { /* handle load error */ }
 ```
@@ -6775,7 +6775,7 @@ Routine `srcfiles` in the DbgHelp symbol, PE image, and minidump library (`dbghe
 | 4 | `args` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying args. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::Invokesrcfiles(nullptr, nullptr, 0ULL, 0U, ""); !res.has_value()) { /* handle load error */ }
 ```

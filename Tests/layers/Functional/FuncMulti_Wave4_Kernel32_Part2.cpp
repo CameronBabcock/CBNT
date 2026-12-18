@@ -557,16 +557,19 @@ void CALLBACK TpReleaseWhenReturnsCb(PTP_CALLBACK_INSTANCE instance, PVOID ctx, 
         if (w == WAIT_OBJECT_0)
         {
             st->mutexAcquired.store(true, std::memory_order_release);
-            static_cast<void>(K32::InvokeReleaseMutexWhenCallbackReturns(instance, st->mutexHandle));
+            CbNt::Testing::ChildOutcomeTracker tpV;
+            tpV.VerifyVoid(K32::InvokeReleaseMutexWhenCallbackReturns(instance, st->mutexHandle), "ReleaseMutexWhenCallbackReturns");
         }
     }
     if (st->semHandle != nullptr)
     {
-        static_cast<void>(K32::InvokeReleaseSemaphoreWhenCallbackReturns(instance, st->semHandle, 1U));
+        CbNt::Testing::ChildOutcomeTracker tpV;
+        tpV.VerifyVoid(K32::InvokeReleaseSemaphoreWhenCallbackReturns(instance, st->semHandle, 1U), "ReleaseSemaphoreWhenCallbackReturns");
     }
     if (st->evtHandle != nullptr)
     {
-        static_cast<void>(K32::InvokeSetEventWhenCallbackReturns(instance, st->evtHandle));
+        CbNt::Testing::ChildOutcomeTracker tpV;
+        tpV.VerifyVoid(K32::InvokeSetEventWhenCallbackReturns(instance, st->evtHandle), "SetEventWhenCallbackReturns");
     }
 }
 
@@ -671,7 +674,9 @@ constexpr DWORD kCustomRtlRaiseCode = 0xE000C847U;
 
 bool CallRtlRaiseRaw(EXCEPTION_RECORD* rec) noexcept
 {
+    CbNt::Testing::ChildOutcomeTracker excV;
     const auto r = K32::InvokeRtlRaiseException(rec);
+    excV.VerifyVoid(r, "RtlRaiseException");
     return r.has_value();
 }
 
@@ -700,7 +705,9 @@ bool InvokeRtlRaiseExceptionWithSeh(bool* outResolved) noexcept
 
 bool CallRaiseInvalid16BitRaw(std::uint16_t* words) noexcept
 {
+    CbNt::Testing::ChildOutcomeTracker excV;
     const auto r = K32::InvokeRaiseInvalid16BitExeError(words);
+    excV.VerifyVoid(r, "RaiseInvalid16BitExeError");
     return r.has_value();
 }
 
@@ -1134,7 +1141,9 @@ int ChildW4K32P2ConsoleState()
 
         const auto rOrigCp = K32::InvokeGetConsoleCP();
         const auto rOrigOutCp = K32::InvokeGetConsoleOutputCP();
+        ::SetLastError(0U);
         v.VerifyNonZeroOrLastError(K32::InvokeSetConsoleCP(65001U), "SetConsoleCP[utf8]");
+        ::SetLastError(0U);
         v.VerifyNonZeroOrLastError(K32::InvokeSetConsoleOutputCP(65001U), "SetConsoleOutputCP[utf8]");
         if (rOrigCp.has_value() && *rOrigCp != 0U)
         {
@@ -1166,13 +1175,16 @@ int ChildW4K32P2ConsoleState()
         {
             sbi.srWindow.Right += 1;
             sbi.srWindow.Bottom += 1;
+            ::SetLastError(0U);
             v.VerifyNonZeroOrLastError(
                 K32::InvokeSetConsoleScreenBufferInfoEx(target, &sbi),
                 "SetConsoleScreenBufferInfoEx[live]");
+            ::SetLastError(0U);
             v.VerifyNonZeroOrLastError(
                 K32::InvokeSetConsoleScreenBufferSize(target, sbi.dwSize),
                 "SetConsoleScreenBufferSize[live]");
             SMALL_RECT winRect{ 0, 0, 10, 5 };
+            ::SetLastError(0U);
             v.VerifyNonZeroOrLastError(
                 K32::InvokeSetConsoleWindowInfo(target, TRUE, &winRect),
                 "SetConsoleWindowInfo[live]");
@@ -1180,17 +1192,22 @@ int ChildW4K32P2ConsoleState()
         else
         {
             SMALL_RECT winRect{ 0, 0, 10, 5 };
+            ::SetLastError(0U);
             v.VerifyNonZeroOrLastError(K32::InvokeSetConsoleScreenBufferInfoEx(target, &sbi), "SetConsoleScreenBufferInfoEx[fallback]");
+            ::SetLastError(0U);
             v.VerifyNonZeroOrLastError(K32::InvokeSetConsoleScreenBufferSize(target, COORD{ 80, 25 }), "SetConsoleScreenBufferSize[fallback]");
+            ::SetLastError(0U);
             v.VerifyNonZeroOrLastError(K32::InvokeSetConsoleWindowInfo(target, TRUE, &winRect), "SetConsoleWindowInfo[fallback]");
         }
 
         CONSOLE_HISTORY_INFO hi{};
         hi.cbSize = sizeof(hi);
         ::CbNt::Testing::ExpectBoolTrue(K32::InvokeGetConsoleHistoryInfo(&hi), "GetConsoleHistoryInfo");
+        ::SetLastError(0U);
         v.VerifyNonZeroOrLastError(K32::InvokeSetConsoleHistoryInfo(&hi), "SetConsoleHistoryInfo[live]");
 
         COORD newDims{};
+        ::SetLastError(0U);
         v.VerifyNonZeroOrLastError(
             K32::InvokeSetConsoleDisplayMode(target, CONSOLE_WINDOWED_MODE, &newDims),
             "SetConsoleDisplayMode[windowed]");
@@ -1198,6 +1215,7 @@ int ChildW4K32P2ConsoleState()
         CONSOLE_FONT_INFOEX cfi{};
         cfi.cbSize = sizeof(cfi);
         ::CbNt::Testing::ExpectBoolTrue(K32::InvokeGetCurrentConsoleFontEx(target, FALSE, &cfi), "GetCurrentConsoleFontEx");
+        ::SetLastError(0U);
         v.VerifyNonZeroOrLastError(
             K32::InvokeSetCurrentConsoleFontEx(target, FALSE, &cfi),
             "SetCurrentConsoleFontEx[live]");
@@ -1215,17 +1233,22 @@ int ChildW4K32P2ConsoleState()
         cfi.cbSize = sizeof(cfi);
 
         v.VerifyBoolFalse(K32::InvokeSetConsoleActiveScreenBuffer(INVALID_HANDLE_VALUE), "SetConsoleActiveScreenBuffer[invalid]");
+        ::SetLastError(0U);
         v.VerifyNonZeroOrLastError(K32::InvokeSetConsoleCP(65001U), "SetConsoleCP[no_con]");
+        ::SetLastError(0U);
         v.VerifyNonZeroOrLastError(K32::InvokeSetConsoleOutputCP(65001U), "SetConsoleOutputCP[no_con]");
         v.VerifyBoolFalse(K32::InvokeSetConsoleCursorInfo(INVALID_HANDLE_VALUE, &cci), "SetConsoleCursorInfo[invalid]");
         v.VerifyBoolFalse(K32::InvokeSetConsoleCursorPosition(INVALID_HANDLE_VALUE, COORD{ 0, 0 }), "SetConsoleCursorPosition[invalid]");
         v.VerifyBoolFalse(K32::InvokeSetConsoleTextAttribute(INVALID_HANDLE_VALUE, 0x07U), "SetConsoleTextAttribute[invalid]");
         v.VerifyBoolFalse(K32::InvokeSetConsoleMode(INVALID_HANDLE_VALUE, 0U), "SetConsoleMode[invalid]");
+        ::SetLastError(0U);
         v.VerifyNonZeroOrLastError(K32::InvokeSetConsoleTitleA("CBNT_W4_K32_ConA"), "SetConsoleTitleA[no_con]");
+        ::SetLastError(0U);
         v.VerifyNonZeroOrLastError(K32::InvokeSetConsoleTitleW(L"CBNT_W4_K32_ConW"), "SetConsoleTitleW[no_con]");
         v.VerifyBoolFalse(K32::InvokeSetConsoleScreenBufferInfoEx(INVALID_HANDLE_VALUE, &sbi), "SetConsoleScreenBufferInfoEx[invalid]");
         v.VerifyBoolFalse(K32::InvokeSetConsoleScreenBufferSize(INVALID_HANDLE_VALUE, COORD{ 80, 25 }), "SetConsoleScreenBufferSize[invalid]");
         v.VerifyBoolFalse(K32::InvokeSetConsoleWindowInfo(INVALID_HANDLE_VALUE, TRUE, &winRect), "SetConsoleWindowInfo[invalid]");
+        ::SetLastError(0U);
         v.VerifyNonZeroOrLastError(K32::InvokeSetConsoleHistoryInfo(&hi), "SetConsoleHistoryInfo[no_con]");
         v.VerifyBoolFalse(K32::InvokeSetConsoleDisplayMode(INVALID_HANDLE_VALUE, CONSOLE_WINDOWED_MODE, &newDims), "SetConsoleDisplayMode[invalid]");
         v.VerifyBoolFalse(K32::InvokeSetCurrentConsoleFontEx(INVALID_HANDLE_VALUE, FALSE, &cfi), "SetCurrentConsoleFontEx[no_con]");
@@ -1242,9 +1265,11 @@ int ChildW4K32P2ConsoleState()
 
     // Console input exe name & command history counts
     {
-        v.VerifyNonZeroOrLastError(K32::InvokeSetConsoleInputExeNameA("cbnt_w4.exe"), "SetConsoleInputExeNameA");
+        ::SetLastError(0U);
+        v.VerifyBoolTrue(K32::InvokeSetConsoleInputExeNameA("cbnt_w4.exe"), "SetConsoleInputExeNameA");
         auto exeUtf16 = MakeUtf16Buf<24U>(L"cbnt_w4.exe");
-        v.VerifyNonZeroOrLastError(K32::InvokeSetConsoleInputExeNameW(exeUtf16.data()), "SetConsoleInputExeNameW");
+        ::SetLastError(0U);
+        v.VerifyBoolTrue(K32::InvokeSetConsoleInputExeNameW(exeUtf16.data()), "SetConsoleInputExeNameW");
 
         std::string cmdExeA = "cbnt_w4.exe";
         std::wstring cmdExeW = L"cbnt_w4.exe";
@@ -1254,36 +1279,35 @@ int ChildW4K32P2ConsoleState()
 
     // Undocumented / legacy console configuration exports (safe boolean / error outcomes)
     {
-        v.VerifyBoolFlag(K32::InvokeSetConsoleCursor(targetBits, 0U), "SetConsoleCursor");
-        v.VerifyBoolFlag(K32::InvokeSetConsoleCursorMode(targetBits, 0, 0), "SetConsoleCursorMode");
-        v.VerifyBoolFlag(K32::InvokeSetConsoleFont(targetBits, 0), "SetConsoleFont");
-        v.VerifyBoolFlag(K32::InvokeSetConsoleHardwareState(targetBits, 0, 0), "SetConsoleHardwareState");
-        v.VerifyBoolFlag(K32::InvokeSetConsoleIcon(0U), "SetConsoleIcon");
-        v.VerifyBoolFlag(K32::InvokeSetConsoleKeyShortcuts(0, '\0', 0U, 0), "SetConsoleKeyShortcuts");
-        v.VerifyBoolFlag(K32::InvokeSetConsoleLocalEUDC(targetBits, 0, 0, 0U), "SetConsoleLocalEUDC");
+        v.VerifyValIn(K32::InvokeSetConsoleCursor(targetBits, 0U), { 0ULL, 1ULL }, "SetConsoleCursor");
+        v.VerifyValIn(K32::InvokeSetConsoleCursorMode(targetBits, 0, 0), { 0ULL, 1ULL }, "SetConsoleCursorMode");
+        v.VerifyValIn(K32::InvokeSetConsoleFont(targetBits, 0), { 0ULL, 1ULL }, "SetConsoleFont");
+        v.VerifyValIn(K32::InvokeSetConsoleHardwareState(targetBits, 0, 0), { 0ULL, 1ULL }, "SetConsoleHardwareState");
+        v.VerifyValIn(K32::InvokeSetConsoleIcon(0U), { 0ULL, 1ULL }, "SetConsoleIcon");
+        v.VerifyValIn(K32::InvokeSetConsoleKeyShortcuts(0, '\0', 0U, 0), { 0ULL, 1ULL }, "SetConsoleKeyShortcuts");
+        v.VerifyValIn(K32::InvokeSetConsoleLocalEUDC(targetBits, 0, 0, 0U), { 0ULL, 1ULL }, "SetConsoleLocalEUDC");
         {
             const auto rMax = K32::InvokeSetConsoleMaximumWindowSize(0U, 0U);
             if (rMax.has_value())
             {
-                v.VerifyBoolFlag(rMax, "SetConsoleMaximumWindowSize");
+                v.VerifyValIn(rMax, { 0ULL, 1ULL }, "SetConsoleMaximumWindowSize");
             }
             else
             {
                 v.VerifyCond(rMax.error().code == LoadErrorCode::ExportNotFound, "SetConsoleMaximumWindowSize[notfound]");
             }
         }
-        v.VerifyBoolFlag(K32::InvokeSetConsoleMenuClose(1), "SetConsoleMenuClose");
-        v.VerifyBoolFlag(K32::InvokeSetConsoleNlsMode(targetBits, 0), "SetConsoleNlsMode");
-        v.VerifyBoolFlag(K32::InvokeSetConsoleOS2OemFormat(0), "SetConsoleOS2OemFormat");
-        v.VerifyBoolFlag(K32::InvokeSetConsolePalette(targetBits, 0U, 0), "SetConsolePalette");
+        v.VerifyValIn(K32::InvokeSetConsoleMenuClose(1), { 0ULL, 1ULL }, "SetConsoleMenuClose");
+        v.VerifyValIn(K32::InvokeSetConsoleNlsMode(targetBits, 0), { 0ULL, 1ULL }, "SetConsoleNlsMode");
+        v.VerifyValIn(K32::InvokeSetConsoleOS2OemFormat(0), { 0ULL, 1ULL }, "SetConsoleOS2OemFormat");
+        v.VerifyValIn(K32::InvokeSetConsolePalette(targetBits, 0U, 0), { 0ULL, 1ULL }, "SetConsolePalette");
+        ::SetLastError(0U);
         const auto rShow1 = K32::InvokeShowConsoleCursor(targetBits, 1);
-        if (rShow1.has_value() && *rShow1 == 0U && hOut.Valid())
+        v.VerifyCond(rShow1.has_value(), "ShowConsoleCursor[first]");
+        if (rShow1.has_value() && hOut.Valid())
         {
-            v.VerifyNonZeroOrLastError(K32::InvokeShowConsoleCursor(targetBits, 1), "ShowConsoleCursor[second_inc]");
-        }
-        else
-        {
-            v.VerifyNonZeroOrLastError(rShow1, "ShowConsoleCursor");
+            const auto rShow2 = K32::InvokeShowConsoleCursor(targetBits, 1);
+            v.VerifyCond(rShow2.has_value() && (*rShow2 == *rShow1 + 1U || *rShow2 == *rShow1), "ShowConsoleCursor[second_inc]");
         }
     }
 
@@ -1320,8 +1344,14 @@ int ChildW4K32P2Wer()
 
     // 2. WerRegisterAdditionalProcess & WerUnregisterAdditionalProcess
     const DWORD selfPid = ::GetCurrentProcessId();
-    VerifyHrOkOrNotFound(v, K32::InvokeWerRegisterAdditionalProcess(selfPid, 0U), "WerRegisterAdditionalProcess[self]");
-    VerifyHrOkOrNotFound(v, K32::InvokeWerUnregisterAdditionalProcess(selfPid), "WerUnregisterAdditionalProcess[self]");
+    {
+        const auto rWerReg = K32::InvokeWerRegisterAdditionalProcess(selfPid, 0U);
+        if (rWerReg.has_value()) { v.VerifyHrOk(rWerReg, "WerRegisterAdditionalProcess[self]"); }
+        else { v.VerifyCond(rWerReg.error().code == LoadErrorCode::ExportNotFound, "WerRegisterAdditionalProcess[nf]"); }
+        const auto rWerUnreg = K32::InvokeWerUnregisterAdditionalProcess(selfPid);
+        if (rWerUnreg.has_value()) { v.VerifyHrOk(rWerUnreg, "WerUnregisterAdditionalProcess[self]"); }
+        else { v.VerifyCond(rWerUnreg.error().code == LoadErrorCode::ExportNotFound, "WerUnregisterAdditionalProcess[nf]"); }
+    }
 
     // 3. WerRegisterAppLocalDump (immediately unregister via K32 helper)
     {
@@ -1509,8 +1539,9 @@ int ChildW4K32P2ProcThreadEnv()
             modA.push_back('\0');
             modA.push_back('\0');
 
+            ::SetLastError(0U);
             const auto rEnvA = K32::InvokeSetEnvironmentStringsA(modA.data());
-            v.VerifyNonZeroOrLastError(rEnvA, "SetEnvironmentStringsA[live]");
+            v.VerifyValIn(rEnvA, { 0ULL, 1ULL }, "SetEnvironmentStringsA[live]");
             if (rEnvA.has_value() && *rEnvA != 0)
             {
                 std::array<char, 32U> chkA{};
@@ -1535,6 +1566,7 @@ int ChildW4K32P2ProcThreadEnv()
         ioInfo.ControlFlags = JOB_OBJECT_IO_RATE_CONTROL_ENABLE;
         if (job.Valid())
         {
+            ::SetLastError(0U);
             v.VerifyNonZeroOrLastError(
                 K32::InvokeSetIoRateControlInformationJobObject(job.Get(), &ioInfo),
                 "SetIoRateControlInformationJobObject[live]");
@@ -1590,6 +1622,7 @@ int ChildW4K32P2ProcThreadEnv()
         }
         else
         {
+            ::SetLastError(0U);
             v.VerifyNonZeroOrLastError(K32::InvokeSetProcessDEPPolicy(PROCESS_DEP_ENABLE), "SetProcessDEPPolicy[x86]");
         }
 
@@ -1600,21 +1633,32 @@ int ChildW4K32P2ProcThreadEnv()
             "SetProcessInformation[memory_priority]");
 
         PROCESS_MITIGATION_FONT_DISABLE_POLICY fontPol{};
-        v.VerifyNonZeroOrLastError(
+        ::SetLastError(0U);
+        v.VerifyValIn(
             K32::InvokeSetProcessMitigationPolicy(static_cast<std::uint32_t>(ProcessFontDisablePolicy), &fontPol, sizeof(fontPol)),
+            { 0ULL, 1ULL },
             "SetProcessMitigationPolicy[font_noop]");
+        v.VerifyBoolFalse(
+            K32::InvokeSetProcessMitigationPolicy(0xFFFFU, &fontPol, sizeof(fontPol)),
+            "SetProcessMitigationPolicy[invalid]");
 
         PROCESS_DYNAMIC_EH_CONTINUATION_TARGET dummyEhTarget{};
-        VerifyNonZeroOrLastErrorOrNotFound(
-            v,
-            K32::InvokeSetProcessDynamicEHContinuationTargets(selfProc, 0U, &dummyEhTarget),
-            "SetProcessDynamicEHContinuationTargets[empty]");
+        ::SetLastError(0U);
+        {
+            const auto rEh = K32::InvokeSetProcessDynamicEHContinuationTargets(selfProc, 0U, &dummyEhTarget);
+            if (rEh.has_value()) { v.VerifyValIn(rEh, { 0ULL, 1ULL }, "SetProcessDynamicEHContinuationTargets[noop]"); }
+            else { v.VerifyCond(rEh.error().code == LoadErrorCode::ExportNotFound, "SetProcessDynamicEHContinuationTargets[nf]"); }
+            v.VerifyBoolFalse(K32::InvokeSetProcessDynamicEHContinuationTargets(nullptr, 0U, nullptr), "SetProcessDynamicEHContinuationTargets[null]");
+        }
 
         PROCESS_DYNAMIC_ENFORCED_ADDRESS_RANGE dummyCetRange{};
-        VerifyNonZeroOrLastErrorOrNotFound(
-            v,
-            K32::InvokeSetProcessDynamicEnforcedCetCompatibleRanges(selfProc, 0U, &dummyCetRange),
-            "SetProcessDynamicEnforcedCetCompatibleRanges[empty]");
+        ::SetLastError(0U);
+        {
+            const auto rCet = K32::InvokeSetProcessDynamicEnforcedCetCompatibleRanges(selfProc, 0U, &dummyCetRange);
+            if (rCet.has_value()) { v.VerifyValIn(rCet, { 0ULL, 1ULL }, "SetProcessDynamicEnforcedCetCompatibleRanges[noop]"); }
+            else { v.VerifyCond(rCet.error().code == LoadErrorCode::ExportNotFound, "SetProcessDynamicEnforcedCetCompatibleRanges[nf]"); }
+            v.VerifyBoolFalse(K32::InvokeSetProcessDynamicEnforcedCetCompatibleRanges(nullptr, 0U, nullptr), "SetProcessDynamicEnforcedCetCompatibleRanges[null]");
+        }
 
         std::uint32_t procLangCount = 0U;
         const wchar_t langMultiSz[] = L"en-US\0";
@@ -1628,9 +1672,17 @@ int ChildW4K32P2ProcThreadEnv()
 
         const GUID customPolicyGuid{ 0x91827364U, 0x1122U, 0x3344U, { 0x55U, 0x66U, 0x77U, 0x88U, 0x99U, 0xAAU, 0xBBU, 0xCCU } };
         std::uintptr_t oldPolicyVal = 0U;
-        v.VerifyNonZeroOrLastError(
-            K32::InvokeSetProtectedPolicy(&customPolicyGuid, 0x1234U, &oldPolicyVal),
-            "SetProtectedPolicy[custom_guid]");
+        ::SetLastError(0U);
+        const auto rPol1 = K32::InvokeSetProtectedPolicy(&customPolicyGuid, 0x1234U, &oldPolicyVal);
+        v.VerifyNonZeroOrLastError(rPol1, "SetProtectedPolicy[custom_guid]");
+        if (rPol1.has_value() && *rPol1 != 0)
+        {
+            std::uintptr_t oldPolicyVal2 = 0U;
+            v.VerifyBoolTrue(
+                K32::InvokeSetProtectedPolicy(&customPolicyGuid, 0U, &oldPolicyVal2),
+                "SetProtectedPolicy[restore]");
+            v.VerifyCond(oldPolicyVal2 == 0x1234U, "SetProtectedPolicy[roundtrip]");
+        }
     }
 
     // 6. WoW64 FS Redirection (need=2 each — always paired Disable+Revert)
@@ -1638,6 +1690,7 @@ int ChildW4K32P2ProcThreadEnv()
         for (int iter = 0; iter < 2; ++iter)
         {
             void* oldRedir = nullptr;
+            ::SetLastError(0U);
             const auto rDis = K32::InvokeWow64DisableWow64FsRedirection(&oldRedir);
             if constexpr (sizeof(void*) == 8U)
             {
@@ -1686,16 +1739,16 @@ int ChildW4K32P2ProcThreadEnv()
             K32::InvokeRegisterWaitForInputIdle(std::bit_cast<void*>(&NoOpWaitForInputIdleCb)),
             "RegisterWaitForInputIdle[child]");
 
-        std::uintptr_t pvCtx = 0U;
+        HANDLE pvCtx = nullptr;
         const auto rCreatePv = K32::InvokeCreatePackageVirtualizationContext(nullptr, &pvCtx);
         if (rCreatePv.has_value())
         {
             v.VerifyHrOk(rCreatePv, "CreatePackageVirtualizationContext[host]");
-            v.VerifyCond(pvCtx != 0U && pvCtx <= 0xFFFFFFFFULL, "CreatePackageVirtualizationContext[handle_valid]");
-            if (*rCreatePv >= 0 && pvCtx != 0U)
+            v.VerifyCond(pvCtx != nullptr, "CreatePackageVirtualizationContext[handle_valid]");
+            if (*rCreatePv >= 0 && pvCtx != nullptr)
             {
                 v.VerifyVoid(
-                    K32::InvokeReleasePackageVirtualizationContext(static_cast<std::uint32_t>(pvCtx)),
+                    K32::InvokeReleasePackageVirtualizationContext(pvCtx),
                     "ReleasePackageVirtualizationContext[live]");
             }
         }
@@ -1704,7 +1757,7 @@ int ChildW4K32P2ProcThreadEnv()
             v.VerifyCond(rCreatePv.error().code == LoadErrorCode::ExportNotFound, "CreatePackageVirtualizationContext[notfound]");
             VerifyVoidOrNotFound(
                 v,
-                K32::InvokeReleasePackageVirtualizationContext(0U),
+                K32::InvokeReleasePackageVirtualizationContext(nullptr),
                 "ReleasePackageVirtualizationContext[notfound]");
         }
 
@@ -2063,6 +2116,9 @@ int ChildW4K32P2TerminateProcess()
 {
     ChildOutcomeTracker v;
     v.VerifyBoolFalse(K32::InvokeTerminateProcess(nullptr, 1U), "TerminateProcess[null]");
+    v.VerifyBoolFalse(
+        K32::InvokeTerminateProcess(std::bit_cast<HANDLE>(static_cast<std::uintptr_t>(0x1234U)), 1U),
+        "TerminateProcess[invalid_handle]");
     if (v.FailCount() != 0U)
     {
         return v.ExitCode();
@@ -2293,6 +2349,7 @@ TEST(Func_Wave4_Kernel32_Part2, FileIoOverlappedScatterGatherLockSeekAndLegacy)
             ASSERT_TRUE(hRw.Valid());
             std::uint32_t xferSize = 0U;
             std::uint32_t numOut = 0U;
+            ::SetLastError(0U);
             ExpectNonZeroOrLastError(
                 K32::InvokeSetFileBandwidthReservation(hRw.Get(), 1000U, 4096U, FALSE, &xferSize, &numOut),
                 "SetFileBandwidthReservation[live]");
@@ -2322,6 +2379,7 @@ TEST(Func_Wave4_Kernel32_Part2, FileIoOverlappedScatterGatherLockSeekAndLegacy)
             {
                 Fix::ScopedWinHandle hOv = attrFile.OpenOverlapped();
                 ASSERT_TRUE(hOv.Valid());
+                ::SetLastError(0U);
                 ExpectNonZeroOrLastError(
                     K32::InvokeSetFileIoOverlappedRange(hOv.Get(), ovBuf.Bytes(), pageSize),
                     "SetFileIoOverlappedRange[live]");
@@ -2348,6 +2406,7 @@ TEST(Func_Wave4_Kernel32_Part2, FileIoOverlappedScatterGatherLockSeekAndLegacy)
                 nullptr));
             if (hSnA.Valid())
             {
+                ::SetLastError(0U);
                 ExpectNonZeroOrLastError(K32::InvokeSetFileShortNameA(hSnA.Get(), "W4K32A.TXT"), "SetFileShortNameA[live]");
             }
             ExpectBoolFalse(K32::InvokeSetFileShortNameA(INVALID_HANDLE_VALUE, "W4K32A.TXT"), "SetFileShortNameA[invalid]");
@@ -2362,6 +2421,7 @@ TEST(Func_Wave4_Kernel32_Part2, FileIoOverlappedScatterGatherLockSeekAndLegacy)
                 nullptr));
             if (hSnW.Valid())
             {
+                ::SetLastError(0U);
                 ExpectNonZeroOrLastError(K32::InvokeSetFileShortNameW(hSnW.Get(), L"W4K32W.TXT"), "SetFileShortNameW[live]");
             }
             ExpectBoolFalse(K32::InvokeSetFileShortNameW(INVALID_HANDLE_VALUE, L"W4K32W.TXT"), "SetFileShortNameW[invalid]");
@@ -2371,6 +2431,7 @@ TEST(Func_Wave4_Kernel32_Part2, FileIoOverlappedScatterGatherLockSeekAndLegacy)
         {
             Fix::ScopedWinHandle hVd = attrFile.OpenReadWrite();
             ASSERT_TRUE(hVd.Valid());
+            ::SetLastError(0U);
             ExpectNonZeroOrLastError(K32::InvokeSetFileValidData(hVd.Get(), 8), "SetFileValidData[live]");
             ExpectBoolFalse(K32::InvokeSetFileValidData(INVALID_HANDLE_VALUE, -1), "SetFileValidData[invalid]");
         }
@@ -2524,6 +2585,7 @@ TEST(Func_Wave4_Kernel32_Part2, FileIoOverlappedScatterGatherLockSeekAndLegacy)
         ASSERT_TRUE(pipePair.Valid());
         std::string attrName = "CbntW4Attr";
         std::array<std::uint8_t, 4U> attrVal{ 1U, 2U, 3U, 4U };
+        ::SetLastError(0U);
         ExpectNonZeroOrLastError(
             K32::InvokeSetNamedPipeAttribute(pipePair.Server(), 0U, attrName.data(), attrVal.data(), attrVal.size()),
             "SetNamedPipeAttribute[live]");
@@ -2776,6 +2838,7 @@ TEST(Func_Wave4_Kernel32_Part2, VirtualMemoryAndMemoryCallbacks)
             ExpectBoolTrue(K32::InvokeVirtualProtectEx(selfProc, guard.Get(), kPage, PAGE_READWRITE, &oldProt), "VirtualProtectEx[rw]");
             EXPECT_EQ(oldProt, static_cast<std::uint32_t>(PAGE_READONLY));
 
+            ::SetLastError(0U);
             const auto rLock = K32::InvokeVirtualLock(guard.Get(), kPage);
             ExpectNonZeroOrLastError(rLock, "VirtualLock[live]");
             if (rLock.has_value() && *rLock != 0)
@@ -2910,7 +2973,8 @@ TEST(Func_Wave4_Kernel32_Part2, SynchronizationWaitsTimerQueueAndThreadpool)
             static_cast<void>(K32::InvokeSleep(10U));
             ::AcquireSRWLockExclusive(&srw);
             ready2 = true;
-            static_cast<void>(K32::InvokeWakeAllConditionVariable(&cv));
+            CbNt::Testing::ChildOutcomeTracker cvV;
+            cvV.VerifyVoid(K32::InvokeWakeAllConditionVariable(&cv), "WakeAllConditionVariable");
             ::ReleaseSRWLockExclusive(&srw);
         });
         ::AcquireSRWLockExclusive(&srw);
@@ -3038,7 +3102,7 @@ TEST(Func_Wave4_Kernel32_Part2, SynchronizationWaitsTimerQueueAndThreadpool)
         ExpectBoolTrue(K32::InvokeSetThreadpoolStackInformation(tp.Pool(), &stackInfo), "SetThreadpoolStackInformation");
 
         ExpectVoidOk(
-            K32::InvokeSetThreadpoolThreadMaximum(tp.Pool(), std::bit_cast<void*>(static_cast<std::uintptr_t>(4U))),
+            K32::InvokeSetThreadpoolThreadMaximum(tp.Pool(), 4U),
             "SetThreadpoolThreadMaximum[4]");
         ExpectBoolTrue(K32::InvokeSetThreadpoolThreadMinimum(tp.Pool(), 1U), "SetThreadpoolThreadMinimum[1]");
 
@@ -3106,7 +3170,7 @@ TEST(Func_Wave4_Kernel32_Part2, SynchronizationWaitsTimerQueueAndThreadpool)
             // Disarm via SetThreadpoolTimerEx & wait for callbacks before closing
             const auto rTimerEx = K32::InvokeSetThreadpoolTimerEx(timer, nullptr, 0U, 0U);
             ExpectBoolFlag(rTimerEx, "SetThreadpoolTimerEx[disarm]");
-            ExpectVoidOk(K32::InvokeWaitForThreadpoolTimerCallbacks(timer, 1U), "WaitForThreadpoolTimerCallbacks");
+            ExpectVoidOk(K32::InvokeWaitForThreadpoolTimerCallbacks(timer, TRUE), "WaitForThreadpoolTimerCallbacks");
             static_cast<void>(K32::InvokeCloseThreadpoolTimer(timer));
         }
 
@@ -3129,7 +3193,7 @@ TEST(Func_Wave4_Kernel32_Part2, SynchronizationWaitsTimerQueueAndThreadpool)
 
             const auto rWaitEx = K32::InvokeSetThreadpoolWaitEx(tpWait, nullptr, nullptr, nullptr);
             ExpectBoolFlag(rWaitEx, "SetThreadpoolWaitEx[disarm]");
-            ExpectVoidOk(K32::InvokeWaitForThreadpoolWaitCallbacks(tpWait, 1U), "WaitForThreadpoolWaitCallbacks");
+            ExpectVoidOk(K32::InvokeWaitForThreadpoolWaitCallbacks(tpWait, TRUE), "WaitForThreadpoolWaitCallbacks");
             static_cast<void>(K32::InvokeCloseThreadpoolWait(tpWait));
         }
 
@@ -3159,7 +3223,7 @@ TEST(Func_Wave4_Kernel32_Part2, SynchronizationWaitsTimerQueueAndThreadpool)
                 FAIL() << "WriteFile for StartThreadpoolIo failed with GLE=" << ::GetLastError();
             }
             EXPECT_EQ(::WaitForSingleObject(doneEv.Get(), 5000U), WAIT_OBJECT_0);
-            ExpectVoidOk(K32::InvokeWaitForThreadpoolIoCallbacks(tpIo, 0U), "WaitForThreadpoolIoCallbacks");
+            ExpectVoidOk(K32::InvokeWaitForThreadpoolIoCallbacks(tpIo, FALSE), "WaitForThreadpoolIoCallbacks");
             EXPECT_EQ(ioCtx.fired.load(std::memory_order_acquire), 1U);
             EXPECT_EQ(ioCtx.ioResult.load(std::memory_order_acquire), static_cast<ULONG>(NO_ERROR));
             EXPECT_EQ(ioCtx.bytes.load(std::memory_order_acquire), 8U);
@@ -3217,13 +3281,13 @@ TEST(Func_Wave4_Kernel32_Part2, RuntimeStackUnwindVectoredHandlersXStateAndDebug
     {
         void* const veh1 = ::AddVectoredExceptionHandler(0U, &NoOpVectoredHandler);
         ASSERT_NE(veh1, nullptr);
-        ExpectVoidOk(K32::InvokeRemoveVectoredExceptionHandler(veh1), "RemoveVectoredExceptionHandler[live]");
-        ExpectVoidOk(K32::InvokeRemoveVectoredExceptionHandler(nullptr), "RemoveVectoredExceptionHandler[null]");
+        ExpectValNe(K32::InvokeRemoveVectoredExceptionHandler(veh1), 0U, "RemoveVectoredExceptionHandler[live]");
+        ExpectValEq(K32::InvokeRemoveVectoredExceptionHandler(nullptr), 0U, "RemoveVectoredExceptionHandler[null]");
 
         void* const vch1 = ::AddVectoredContinueHandler(0U, &NoOpVectoredHandler);
         ASSERT_NE(vch1, nullptr);
-        ExpectVoidOk(K32::InvokeRemoveVectoredContinueHandler(vch1), "RemoveVectoredContinueHandler[live]");
-        ExpectVoidOk(K32::InvokeRemoveVectoredContinueHandler(nullptr), "RemoveVectoredContinueHandler[null]");
+        ExpectValNe(K32::InvokeRemoveVectoredContinueHandler(vch1), 0U, "RemoveVectoredContinueHandler[live]");
+        ExpectValEq(K32::InvokeRemoveVectoredContinueHandler(nullptr), 0U, "RemoveVectoredContinueHandler[null]");
     }
 
     // E. SetXStateFeaturesMask
@@ -3236,11 +3300,12 @@ TEST(Func_Wave4_Kernel32_Part2, RuntimeStackUnwindVectoredHandlersXStateAndDebug
         EXPECT_EQ(contextQueryError, static_cast<DWORD>(ERROR_INSUFFICIENT_BUFFER));
         ASSERT_GT(ctxLen, 0U);
         std::vector<std::uint8_t> ctxStorage(ctxLen + 64U, 0U);
-        CONTEXT* pCtx = nullptr;
+        void* pCtxRaw = nullptr;
         std::uint32_t initLen = static_cast<std::uint32_t>(ctxStorage.size());
         ExpectBoolTrue(
-            K32::InvokeInitializeContext(ctxStorage.data(), CONTEXT_ALL | CONTEXT_XSTATE, &pCtx, &initLen),
+            K32::InvokeInitializeContext(ctxStorage.data(), CONTEXT_ALL | CONTEXT_XSTATE, &pCtxRaw, &initLen),
             "InitializeContext[xstate]");
+        auto* pCtx = static_cast<CONTEXT*>(pCtxRaw);
         ASSERT_NE(pCtx, nullptr);
 
         ExpectBoolTrue(K32::InvokeSetXStateFeaturesMask(pCtx, XSTATE_MASK_LEGACY), "SetXStateFeaturesMask[legacy]");

@@ -26,7 +26,7 @@ Bottom-up clean-room MSDN-style + Build `10.0.26340.10032` control-flow referenc
 | 4 | `dwPosition` | `std::uint32_t` | `in` | `4/4B` | Specifies the position in the list at which to insert this function. The function is inserted at this position ahead of any existing functions. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptAddContextFunction(0U, L"", 0U, L"", 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -77,7 +77,7 @@ The BCryptCloseAlgorithmProvider function closes a CNG algorithm provider. Note:
 | 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are defined for this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptCloseAlgorithmProvider(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -100,7 +100,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 2 | `pConfig` | `const void*` | `in` | `8/4B` | The address of a CRYPT_CONTEXT_CONFIG structure that contains the new context configuration information. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptConfigureContext(0U, L"", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -125,7 +125,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 4 | `pConfig` | `const void*` | `in` | `8/4B` | The address of a CRYPT_CONTEXT_FUNCTION_CONFIG structure that contains the new function configuration information. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptConfigureContextFunction(0U, L"", 0U, L"", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -148,7 +148,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 2 | `pConfig` | `const void*` | `in, opt` | `8/4B` | A pointer to a CRYPT_CONTEXT_CONFIG structure that contains additional configuration data for the new context. This parameter can be NULL if it is not needed. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptCreateContext(0U, L"", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -178,7 +178,7 @@ The BCryptCreateHash function is called to create a hash or Message Authenticati
 | 6 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that modify the behavior of the function. This can be zero or the following value: \| Value \| Meaning \| \|-------\|---------\| \| BCRYPT_HASH_REUSABLE_FLAG \| Creates a reusable hashing object. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptCreateHash(nullptr, nullptr, nullptr, 0U, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -208,7 +208,7 @@ The BCryptCreateMultiHash function creates a multi-hash state that allows for th
 | 7 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | ULONG* [in] Flags that modify the behavior of the function. This can be zero or the values below. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. If the method succeeds, it will return STATUS_SUCCESS. For other NTSTATUS values, see NTSTATUS Values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptCreateMultiHash(nullptr, nullptr, 0U, nullptr, 0U, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -232,7 +232,7 @@ Performs the Decapsulation operation of a KEM algorithm, decrypting a ciphertext
 | 2 | `cbCipherText` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of cipher text. |
 | 3 | `pbSecretKey` | `std::uint8_t*` | `in, opt` | `8/4B` | Pointer (`std::uint8_t*`) referencing pb secret key storage. |
 | 4 | `cbSecretKey` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of secret key. |
-| 5 | `pcbSecretKey` | `std::uint32_t*` | `in, opt` | `8/4B` | Pointer (`std::uint32_t*`) referencing secret key storage. |
+| 5 | `pcbSecretKey` | `std::uint32_t*` | `out, opt` | `8/4B` | Pointer (`std::uint32_t*`) referencing secret key storage. |
 | 6 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `NTSTATUS` (check `>= 0` for success; negative `0xC000xxxx` values indicate failure).
@@ -268,7 +268,7 @@ The BCryptDecrypt function decrypts a block of data. In `bcrypt.dll`, it accepts
 | 9 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. The allowed set of flags depends on the type of key specified by the hKey parameter. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_AUTH_TAG_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_AUTH_TAG_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`
 ```cpp
 std::uint32_t pcbResultVal{};
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptDecrypt(nullptr, nullptr, 0U, nullptr, nullptr, 0U, nullptr, 0U, &pcbResultVal, 0U);
@@ -291,7 +291,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 1 | `pszContext` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated Unicode string that contains the identifier of the context to delete. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptDeleteContext(0U, L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -319,7 +319,7 @@ The BCryptDeriveKey function derives a key from a BCRYPT_SECRET_HANDLE. This is 
 | 6 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. This can be zero or the following value: \| Value \| Meaning \| \| ----- \| ------- \| \| KDF_USE_SECRET_AS_HMAC_KEY_FLAG \| The value in *hSharedSecret* will also serve as the HMAC key. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |-------------|-------------| | STATUS_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INTERNAL_ERROR`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_INTERNAL_ERROR`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbResultVal{};
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptDeriveKey(nullptr, L"", nullptr, nullptr, 0U, &pcbResultVal, 0U);
@@ -347,7 +347,7 @@ The BCryptDeriveKeyCapi function derives a key from a hash value. This function 
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved and must be set to zero. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptDeriveKeyCapi(nullptr, nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -377,7 +377,7 @@ The BCryptDeriveKeyPBKDF2 function derives a key from a hash value by using the 
 | 8 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved and must be set to zero. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptDeriveKeyPBKDF2(nullptr, nullptr, 0U, nullptr, 0U, 0ULL, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -401,7 +401,7 @@ The BCryptDestroyHash function destroys a hash or Message Authentication Code (M
 | 0 | `hHash` | `void*` | `inout` | `8/4B` | The handle of the hash or MAC object to destroy. This handle is obtained by using the BCryptCreateHash function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |-------------|-------------| | STATUS_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptDestroyHash(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -423,7 +423,7 @@ The BCryptDestroyKey function destroys a key. In `bcrypt.dll`, it accepts 1 para
 | 0 | `hKey` | `void*` | `inout` | `8/4B` | The handle of the key to destroy. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptDestroyKey(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -437,7 +437,7 @@ The BCryptDestroySecret function destroys a secret agreement handle that was cre
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!WPP_SF_sDsd`, `ntdll!memset`, `bcrypt!BCryptFree`, `bcrypt!DecrementReferenceCount`, `bcrypt!WPP_SF_q`, `bcrypt!DebugTraceError`
-- **Callers (28 across corpus):** `cdp!wil::details::unique_storage<wil::details::resource_`, `crypt32!ICM_CNGDefaultExportKeyAgree`, `dssenh!PerformBCryptSecretAgreement`, `efscore!EfsxStreamDeriveKekB`, `fveapi!CFveApiBase::DeriveIntermediateKeySecretAgreement`, `fveapi!`CFveApiBase::DeriveIntermediateKeySecretAgreement':`
+- **Callers (28 across corpus):** `cdp!wil::details::unique_storage<wil::details::resource_`, `crypt32!ICM_CNGDefaultExportKeyAgree`, `dssenh!PerformBCryptSecretAgreement`, `efscore!EfsxStreamDeriveKekB`, `fveapi!CFveApiBase::DeriveIntermediateKeySecretAgreement`, `` fveapi!`CFveApiBase::DeriveIntermediateKeySecretAgreement': ``
 - **Signature:** `std::int32_t CBNT_WINAPI BCryptDestroySecret(void* hSecret)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -445,7 +445,7 @@ The BCryptDestroySecret function destroys a secret agreement handle that was cre
 | 0 | `hSecret` | `void*` | `in` | `8/4B` | The BCRYPT_SECRET_HANDLE to be destroyed. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptDestroySecret(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -473,7 +473,7 @@ The BCryptDuplicateHash function duplicates an existing hash or Message Authenti
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are currently defined, so this parameter should be zero. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptDuplicateHash(nullptr, nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -500,7 +500,7 @@ The BCryptDuplicateKey function creates a duplicate of a symmetric key .
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are currently defined, so this parameter should be zero. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptDuplicateKey(nullptr, nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -522,10 +522,10 @@ Uses a key encapsulation mechanism (KEM) to generate a shared secret key and enc
 | 0 | `hKey` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing key storage. |
 | 1 | `pbSecretKey` | `std::uint8_t*` | `in, opt` | `8/4B` | Pointer (`std::uint8_t*`) referencing pb secret key storage. |
 | 2 | `cbSecretKey` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of secret key. |
-| 3 | `pcbSecretKey` | `std::uint32_t*` | `in, opt` | `8/4B` | Pointer (`std::uint32_t*`) referencing secret key storage. |
+| 3 | `pcbSecretKey` | `std::uint32_t*` | `out, opt` | `8/4B` | Pointer (`std::uint32_t*`) referencing secret key storage. |
 | 4 | `pbCipherText` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing pb cipher text storage. |
 | 5 | `cbCipherText` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of cipher text. |
-| 6 | `pcbCipherText` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing cipher text storage. |
+| 6 | `pcbCipherText` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) referencing cipher text storage. |
 | 7 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `NTSTATUS` (check `>= 0` for success; negative `0xC000xxxx` values indicate failure).
@@ -562,7 +562,7 @@ The BCryptEncrypt function encrypts a block of data. In `bcrypt.dll`, it accepts
 | 9 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. The allowed set of flags depends on the type of key specified by the hKey parameter. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_MEMORY`
 ```cpp
 std::uint32_t pcbResultVal{};
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptEncrypt(nullptr, nullptr, 0U, nullptr, nullptr, 0U, nullptr, 0U, &pcbResultVal, 0U);
@@ -589,7 +589,7 @@ The BCryptEnumAlgorithms function gets a list of the registered algorithm identi
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are defined for this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NOT_FOUND`, `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_OVERFLOW`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NOT_FOUND`, `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_OVERFLOW`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`
 ```cpp
 std::uint32_t pAlgCountVal{};
 void* ppAlgListOut = nullptr;
@@ -618,7 +618,7 @@ The BCryptEnumContextFunctionProviders function obtains the providers for the cr
 | 5 | `ppBuffer` | `void*` | `inout` | `8/4B` | The address of a pointer to a CRYPT_CONTEXT_FUNCTION_PROVIDERS structure that receives the set of context function providers retrieved by this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`
 ```cpp
 std::uint32_t pcbBufferVal{};
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptEnumContextFunctionProviders(0U, L"", 0U, L"", &pcbBufferVal, nullptr);
@@ -645,7 +645,7 @@ The BCryptEnumContextFunctions function obtains the cryptographic functions for 
 | 4 | `ppBuffer` | `void*` | `inout` | `8/4B` | The address of a pointer to a CRYPT_CONTEXT_FUNCTIONS structure that receives the set of context functions retrieved by this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_WAIT_1`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_WAIT_1`
 ```cpp
 std::uint32_t pcbBufferVal{};
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptEnumContextFunctions(0U, L"", 0U, &pcbBufferVal, nullptr);
@@ -669,7 +669,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 2 | `ppBuffer` | `void*` | `inout` | `8/4B` | The address of a pointer to a CRYPT_CONTEXTS structure that receives the set of contexts retrieved by this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_WAIT_1`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_WAIT_1`
 ```cpp
 std::uint32_t pcbBufferVal{};
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptEnumContexts(0U, &pcbBufferVal, nullptr);
@@ -695,7 +695,7 @@ The BCryptEnumProviders function obtains all of the CNG providers that support a
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modifies the behavior of this function. There are currently no flags defined, so this parameter must be zero. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_OVERFLOW`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_OVERFLOW`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`
 ```cpp
 std::uint32_t pImplCountVal{};
 void* ppImplListOut = nullptr;
@@ -719,7 +719,7 @@ The BCryptEnumRegisteredProviders function retrieves information about the regis
 | 1 | `ppBuffer` | `void*` | `inout` | `8/4B` | A pointer to a buffer pointer that receives a CRYPT_PROVIDERS structure and other data that describes the collection of registered providers. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_WAIT_1`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_WAIT_1`
 ```cpp
 std::uint32_t pcbBufferVal{};
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptEnumRegisteredProviders(&pcbBufferVal, nullptr);
@@ -748,7 +748,7 @@ The BCryptExportKey function exports a key to a memory BLOB that can be persiste
 | 6 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are defined for this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbResultVal{};
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptExportKey(nullptr, nullptr, L"", nullptr, 0U, &pcbResultVal, 0U);
@@ -772,7 +772,7 @@ The BCryptFinalizeKeyPair function completes a public/private key pair . The key
 | 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are currently defined, so this parameter should be zero. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptFinalizeKeyPair(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -797,7 +797,7 @@ The BCryptFinishHash function retrieves the hash or Message Authentication Code 
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. This can be zero or a combination of one or more of the following values: \| Value \| Meaning \| \|-------\|---------\| \| BCRYPT_HASH_DONT_RESET_FLAG \| This flag only applies to Extendable-output functions... |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |-------------|-------------| | STATUS_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptFinishHash(nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -820,7 +820,7 @@ The BCryptFreeBuffer function is used to free memory that was allocated by one o
 | 0 | `pvBuffer` | `void*` | `in` | `8/4B` | A pointer to the memory buffer to be freed. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::BCrypt::InvokeBCryptFreeBuffer(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -845,7 +845,7 @@ The BCryptGenRandom function generates a random number. In `bcrypt.dll`, it acce
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. This parameter can be zero or the following value. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_SEMAPHORE_LIMIT_EXCEEDED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_SEMAPHORE_LIMIT_EXCEEDED`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptGenRandom(nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -871,7 +871,7 @@ The BCryptGenerateKeyPair function creates an empty public/private key pair. Aft
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. The allowed set of flags depends on the algorithm specified by the *hAlgorithm* parameter. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |--|--| | STATUS_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptGenerateKeyPair(nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -901,7 +901,7 @@ The BCryptGenerateSymmetricKey function creates a key object for use with an alg
 | 6 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are currently defined, so this parameter should be zero. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |-------------|-------------| | STATUS_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptGenerateSymmetricKey(nullptr, nullptr, nullptr, 0U, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -924,7 +924,7 @@ The BCryptGetFipsAlgorithmMode function determines whether Federal Information P
 | 0 | `pfEnabled` | `std::uint8_t*` | `out` | `8/4B` | The address of a BOOLEAN variable that receives zero if FIPS compliance is not enabled, or a nonzero value if FIPS compliance is enabled. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_DATA_ERROR`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TOO_LATE`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_CALLBACK_BYPASS`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_DATA_ERROR`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TOO_LATE`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_CALLBACK_BYPASS`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptGetFipsAlgorithmMode(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -951,7 +951,7 @@ The BCryptGetProperty function retrieves the value of a named property for a CNG
 | 5 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are defined for this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |--|--| | STATUS_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbResultVal{};
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptGetProperty(nullptr, L"", nullptr, 0U, &pcbResultVal, 0U);
@@ -981,7 +981,7 @@ Performs a single cryptographic hash or Message Authentication Code (MAC) comput
 | 6 | `cbOutput` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the *pbOutput* buffer. This size must exactly match the size of the hash or MAC value if it has a fixed size. |
 
 - **Returns:** A status code indicating success or failure.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptHash(nullptr, nullptr, 0U, nullptr, 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1006,7 +1006,7 @@ The BCryptHashData function appends data to an ongoing cryptographic hash or Mes
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are currently defined, so this parameter should be zero. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptHashData(nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1037,7 +1037,7 @@ The BCryptImportKey function imports a symmetric key from a key BLOB . The BCryp
 | 8 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are currently defined, so this parameter should be zero. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BAD_KEY`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BAD_KEY`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptImportKey(nullptr, nullptr, L"", nullptr, nullptr, 0U, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1067,7 +1067,7 @@ The BCryptImportKeyPair function imports a public/private key pair from a key BL
 | 6 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. This can be zero or the following value: \| Value \| Meaning \| \|-------\|---------\| \| BCRYPT_NO_KEY_VALIDATION \| Opt out of any applicable FIPS self-tests. \| |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |-------------|-------------| | STATUS_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_MEMORY`, `STATUS_BAD_KEY`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_MEMORY`, `STATUS_BAD_KEY`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptImportKeyPair(nullptr, nullptr, L"", nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1122,7 +1122,7 @@ The BCryptOpenAlgorithmProvider function loads and initializes a CNG algorithm p
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that modify the behavior of the function. This can be zero or a combination of one or more of the following values: \| Value \| Meaning \| \|-------\|---------\| \| BCRYPT_ALG_HANDLE_HMAC_FLAG \| The provider will perform the Hash-Based Message Authentication... |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |-------------|-------------| | STATUS_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_FOUND`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `S_OK`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_HMAC_NOT_SUPPORTED`, `STATUS_INTERNAL_ERROR`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_HMAC_NOT_SUPPORTED`, `STATUS_INTERNAL_ERROR`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptOpenAlgorithmProvider(nullptr, L"", L"", 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1148,7 +1148,7 @@ The BCryptProcessMultiOperations function processes a sequence of operations on 
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | ULONG* [in] Specify a value of zero (0). |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. If the method succeeds, it will return STATUS_SUCCESS. For other NTSTATUS values, see NTSTATUS Values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptProcessMultiOperations(nullptr, 0U, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1172,7 +1172,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 3 | `ppBuffer` | `void*` | `inout` | `8/4B` | The address of a pointer to a CRYPT_CONTEXT_CONFIG structure that receives the context configuration information retrieved by this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_WAIT_1`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_WAIT_1`
 ```cpp
 std::uint32_t pcbBufferVal{};
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptQueryContextConfiguration(0U, L"", &pcbBufferVal, nullptr);
@@ -1199,7 +1199,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 5 | `ppBuffer` | `void*` | `inout` | `8/4B` | The address of a pointer to a CRYPT_CONTEXT_FUNCTION_CONFIG structure that receives the function configuration information retrieved by this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_WAIT_1`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_WAIT_1`
 ```cpp
 std::uint32_t pcbBufferVal{};
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptQueryContextFunctionConfiguration(0U, L"", 0U, L"", &pcbBufferVal, nullptr);
@@ -1227,7 +1227,7 @@ The BCryptQueryContextFunctionProperty function obtains the value of a named pro
 | 6 | `ppbValue` | `void*` | `inout` | `8/4B` | The address of a pointer to a buffer that receives the property data. The size and format of this buffer depends on the format of the property being retrieved. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`
 ```cpp
 std::uint32_t pcbValueVal{};
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptQueryContextFunctionProperty(0U, L"", 0U, L"", L"", &pcbValueVal, nullptr);
@@ -1254,7 +1254,7 @@ The BCryptQueryProviderRegistration function retrieves information about a CNG p
 | 4 | `ppBuffer` | `void*` | `inout` | `8/4B` | A pointer to a buffer pointer that receives a CRYPT_PROVIDER_REG structure and other data that describes the provider. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NOT_FOUND`
 ```cpp
 std::uint32_t pcbBufferVal{};
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptQueryProviderRegistration(L"", 0U, 0U, &pcbBufferVal, nullptr);
@@ -1278,7 +1278,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 0 | `pEvent` | `void*` | `out` | `8/4B` | The address of a HANDLE variable that receives the event handle. Use one of the Wait Functions , such as WaitForSingleObject , to determine when the event has been signaled. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptRegisterConfigChangeNotify(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1327,7 +1327,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 3 | `pszFunction` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated Unicode string that contains the identifier of the cryptographic function to remove. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptRemoveContextFunction(0U, L"", 0U, L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1383,7 +1383,7 @@ The BCryptResolveProviders function obtains a collection of all of the providers
 | 7 | `ppBuffer` | `void*` | `inout` | `8/4B` | The address of a CRYPT_PROVIDER_REFS pointer that receives the collection of providers that meet the specified criteria. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`, `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`, `STATUS_NO_MEMORY`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_OVERFLOW`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`, `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`, `STATUS_NO_MEMORY`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_OVERFLOW`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t pcbBufferVal{};
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptResolveProviders(L"", 0U, L"", L"", 0U, 0U, &pcbBufferVal, nullptr);
@@ -1411,7 +1411,7 @@ The BCryptSecretAgreement function creates a secret agreement value from a priva
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are defined for this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptSecretAgreement(nullptr, nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1433,7 +1433,7 @@ Routine `BCryptSetAuditingInterface` in the CNG cryptographic primitives library
 | 0 | `auditingInterface` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying auditing interface input data. |
 
 - **Returns:** `NTSTATUS` (check `>= 0` for success; negative `0xC000xxxx` values indicate failure).
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_GEN_FAILURE`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_NOACCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_GEN_FAILURE`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_NOACCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptSetAuditingInterface(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1460,7 +1460,7 @@ The BCryptSetContextFunctionProperty function sets the value of a named property
 | 6 | `pbValue` | `std::uint8_t*` | `in` | `8/4B` | The address of a buffer that contains the new property value. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptSetContextFunctionProperty(0U, L"", 0U, L"", L"", 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1486,7 +1486,7 @@ The BCryptSetProperty function sets the value of a named property for a CNG obje
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are defined for this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |--|--| | STATUS_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptSetProperty(nullptr, L"", nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1515,7 +1515,7 @@ The BCryptSignHash function creates a signature over data to be signed.
 | 7 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. The allowed set of flags depends on the type of key specified by the *hKey* parameter. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |-------------|-------------| | STATUS_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 std::uint32_t pcbResultVal{};
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptSignHash(nullptr, nullptr, nullptr, 0U, nullptr, 0U, &pcbResultVal, 0U);
@@ -1539,7 +1539,7 @@ The BCryptUnregisterConfigChangeNotify(HANDLE) function removes a user mode CNG 
 | 0 | `pEvent` | `void*` | `in` | `8/4B` | The handle of the event to remove. This is the handle that was obtained by using the BCryptRegisterConfigChangeNotify(HANDLE*) function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptUnregisterConfigChangeNotify(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1589,7 +1589,7 @@ The BCryptVerifySignature function verifies that the specified signature matches
 | 6 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. The allowed set of flags depends on the type of key specified by the *hKey* parameter. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |-------------|-------------| | STATUS_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_SIGNATURE`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `STATUS_INTERNAL_ERROR`
+- **Possible Error / Status Codes:** `STATUS_INVALID_SIGNATURE`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `STATUS_INTERNAL_ERROR`
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptVerifySignature(nullptr, nullptr, nullptr, 0U, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }

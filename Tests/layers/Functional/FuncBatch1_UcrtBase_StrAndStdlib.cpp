@@ -701,29 +701,42 @@ TEST(Func_UcrtBase_StrAndStdlib, HeapBitDivSortSearchFenvErrnoAndLocaleQueries)
         }
         {
         void* p = Invoke_malloc_base(32U).value(); ASSERT_NE(p, nullptr);
-        p = Invoke_realloc_base(p, 64U).value(); ASSERT_NE(p, nullptr);
-        static_cast<void>(Invoke_free_base(p));
+        std::memset(p, 0x5A, 32U);
+        const auto rRealloc1 = Invoke_realloc_base(p, 64U);
+        ExpectPtrNonNull(rRealloc1, "_realloc_base[grow_1]");
+        ASSERT_TRUE(rRealloc1.has_value() && *rRealloc1 != nullptr);
+        void* p2 = *rRealloc1;
+        EXPECT_EQ(static_cast<const unsigned char*>(p2)[0], 0x5AU);
+        EXPECT_EQ(static_cast<const unsigned char*>(p2)[31], 0x5AU);
+        ExpectVoidOk(Invoke_free_base(p2), "_free_base");
         }
         {
         void* p = Invoke_o_malloc_base(32U).value(); ASSERT_NE(p, nullptr);
-        p = Invoke_realloc_base(p, 64U).value(); ASSERT_NE(p, nullptr);
-        static_cast<void>(Invoke_free_base(p));
+        std::memset(p, 0x3C, 32U);
+        const auto rRealloc2 = Invoke_realloc_base(p, 64U);
+        ExpectPtrNonNull(rRealloc2, "_realloc_base[grow_2]");
+        ASSERT_TRUE(rRealloc2.has_value() && *rRealloc2 != nullptr);
+        void* p2 = *rRealloc2;
+        EXPECT_EQ(static_cast<const unsigned char*>(p2)[0], 0x3CU);
+        EXPECT_EQ(static_cast<const unsigned char*>(p2)[31], 0x3CU);
+        ExpectVoidOk(Invoke_free_base(p2), "_free_base");
+        ExpectPtrNull(Invoke_realloc_base(nullptr, static_cast<std::size_t>(-1)), "_realloc_base[overflow]");
         }
         {
         void* p = Invoke_calloc_base(4U, 8U).value(); ASSERT_NE(p, nullptr);
-        static_cast<void>(Invoke_free_base(p));
+        ExpectVoidOk(Invoke_free_base(p), "_free_base");
         }
         {
         void* p = Invoke_o_calloc_base(4U, 8U).value(); ASSERT_NE(p, nullptr);
-        static_cast<void>(Invoke_free_base(p));
+        ExpectVoidOk(Invoke_free_base(p), "_free_base");
         }
         {
         void* p = Invoke_o_malloc(32U).value(); ASSERT_NE(p, nullptr); p = Invoke_o_realloc(p, 64U).value(); ASSERT_NE(p, nullptr);
         EXPECT_GE(Invoke_o_msize(p).value(), 64U);
-        static_cast<void>(Invoke_o_free(p));
+        ExpectVoidOk(Invoke_o_free(p), "_o_free");
         }
         {
-            void* p = Invoke_o_calloc(4U, 4U).value(); ASSERT_NE(p, nullptr); p = Invoke_o_recalloc(p, 8U, 4U).value(); ASSERT_NE(p, nullptr); static_cast<void>(Invoke_o_free(p));
+            void* p = Invoke_o_calloc(4U, 4U).value(); ASSERT_NE(p, nullptr); p = Invoke_o_recalloc(p, 8U, 4U).value(); ASSERT_NE(p, nullptr); ExpectVoidOk(Invoke_o_free(p), "_o_free");
         }
         {
             void* p = Invokemalloc(64U).value(); ASSERT_NE(p, nullptr); CbNt::Testing::ExpectValNe(Invoke_expand(p, 32U), 0ULL, "Invoke_expand"); static_cast<void>(Invokefree(p));
@@ -735,40 +748,72 @@ TEST(Func_UcrtBase_StrAndStdlib, HeapBitDivSortSearchFenvErrnoAndLocaleQueries)
         void* p = Invoke_aligned_malloc(64U, 64U).value(); ASSERT_NE(p, nullptr); EXPECT_EQ(std::bit_cast<std::uintptr_t>(p) & 63U, 0U);
         EXPECT_GE(Invoke_aligned_msize(p, 64U, 0U).value(), 64U);
         p = Invoke_aligned_realloc(p, 128U, 64U).value(); ASSERT_NE(p, nullptr);
-        p = Invoke_aligned_recalloc(p, 32U, 4U, 64U).value(); ASSERT_NE(p, nullptr);
-        static_cast<void>(Invoke_aligned_free(p));
+        std::memset(p, 0xA5, 16U);
+        const auto rAlignedRec1 = Invoke_aligned_recalloc(p, 128U, 4U, 64U);
+        ExpectPtrNonNull(rAlignedRec1, "_aligned_recalloc[grow_1]");
+        ASSERT_TRUE(rAlignedRec1.has_value() && *rAlignedRec1 != nullptr);
+        void* pRec1 = *rAlignedRec1;
+        EXPECT_EQ(std::bit_cast<std::uintptr_t>(pRec1) & 63U, 0U);
+        EXPECT_EQ(static_cast<const unsigned char*>(pRec1)[0], 0xA5U);
+        EXPECT_EQ(static_cast<const unsigned char*>(pRec1)[15], 0xA5U);
+        EXPECT_EQ(static_cast<const unsigned char*>(pRec1)[511], 0x00U);
+        ExpectVoidOk(Invoke_aligned_free(pRec1), "_aligned_free");
         }
         {
         void* p = Invoke_o_aligned_malloc(64U, 64U).value(); ASSERT_NE(p, nullptr); EXPECT_EQ(std::bit_cast<std::uintptr_t>(p) & 63U, 0U);
         EXPECT_GE(Invoke_aligned_msize(p, 64U, 0U).value(), 64U);
         p = Invoke_aligned_realloc(p, 128U, 64U).value(); ASSERT_NE(p, nullptr);
-        p = Invoke_aligned_recalloc(p, 32U, 4U, 64U).value(); ASSERT_NE(p, nullptr);
-        static_cast<void>(Invoke_aligned_free(p));
+        std::memset(p, 0x6B, 16U);
+        const auto rAlignedRec2 = Invoke_aligned_recalloc(p, 128U, 4U, 64U);
+        ExpectPtrNonNull(rAlignedRec2, "_aligned_recalloc[grow_2]");
+        ASSERT_TRUE(rAlignedRec2.has_value() && *rAlignedRec2 != nullptr);
+        void* pRec2 = *rAlignedRec2;
+        EXPECT_EQ(std::bit_cast<std::uintptr_t>(pRec2) & 63U, 0U);
+        EXPECT_EQ(static_cast<const unsigned char*>(pRec2)[0], 0x6BU);
+        EXPECT_EQ(static_cast<const unsigned char*>(pRec2)[511], 0x00U);
+        ExpectVoidOk(Invoke_aligned_free(pRec2), "_aligned_free");
+        ExpectPtrNull(Invoke_aligned_recalloc(nullptr, static_cast<std::size_t>(-1), 2U, 64U), "_aligned_recalloc[overflow]");
         }
         {
         void* p = Invoke_aligned_offset_malloc(64U, 32U, 8U).value(); ASSERT_NE(p, nullptr);
         p = Invoke_aligned_offset_realloc(p, 96U, 32U, 8U).value(); ASSERT_NE(p, nullptr);
-        p = Invoke_aligned_offset_recalloc(p, 24U, 4U, 32U, 8U).value(); ASSERT_NE(p, nullptr);
-        static_cast<void>(Invoke_aligned_free(p));
+        std::memset(p, 0xC3, 16U);
+        const auto rAlignedOffRec1 = Invoke_aligned_offset_recalloc(p, 128U, 4U, 32U, 8U);
+        ExpectPtrNonNull(rAlignedOffRec1, "_aligned_offset_recalloc[grow_1]");
+        ASSERT_TRUE(rAlignedOffRec1.has_value() && *rAlignedOffRec1 != nullptr);
+        void* pOffRec1 = *rAlignedOffRec1;
+        EXPECT_EQ((std::bit_cast<std::uintptr_t>(pOffRec1) + 8U) & 31U, 0U);
+        EXPECT_EQ(static_cast<const unsigned char*>(pOffRec1)[0], 0xC3U);
+        EXPECT_EQ(static_cast<const unsigned char*>(pOffRec1)[15], 0xC3U);
+        EXPECT_EQ(static_cast<const unsigned char*>(pOffRec1)[511], 0x00U);
+        ExpectVoidOk(Invoke_aligned_free(pOffRec1), "_aligned_free");
         }
         {
         void* p = Invoke_o_aligned_offset_malloc(64U, 32U, 8U).value(); ASSERT_NE(p, nullptr);
         p = Invoke_aligned_offset_realloc(p, 96U, 32U, 8U).value(); ASSERT_NE(p, nullptr);
-        p = Invoke_aligned_offset_recalloc(p, 24U, 4U, 32U, 8U).value(); ASSERT_NE(p, nullptr);
-        static_cast<void>(Invoke_aligned_free(p));
+        std::memset(p, 0x9E, 16U);
+        const auto rAlignedOffRec2 = Invoke_aligned_offset_recalloc(p, 128U, 4U, 32U, 8U);
+        ExpectPtrNonNull(rAlignedOffRec2, "_aligned_offset_recalloc[grow_2]");
+        ASSERT_TRUE(rAlignedOffRec2.has_value() && *rAlignedOffRec2 != nullptr);
+        void* pOffRec2 = *rAlignedOffRec2;
+        EXPECT_EQ((std::bit_cast<std::uintptr_t>(pOffRec2) + 8U) & 31U, 0U);
+        EXPECT_EQ(static_cast<const unsigned char*>(pOffRec2)[0], 0x9EU);
+        EXPECT_EQ(static_cast<const unsigned char*>(pOffRec2)[511], 0x00U);
+        ExpectVoidOk(Invoke_aligned_free(pOffRec2), "_aligned_free");
+        ExpectPtrNull(Invoke_aligned_offset_recalloc(nullptr, static_cast<std::size_t>(-1), 2U, 32U, 8U), "_aligned_offset_recalloc[overflow]");
         }
         {
         void* op = Invoke_o_aligned_malloc(64U, 32U).value(); ASSERT_NE(op, nullptr);
         EXPECT_GE(Invoke_o_aligned_msize(op, 32U, 0U).value(), 64U);
         op = Invoke_o_aligned_realloc(op, 128U, 32U).value(); ASSERT_NE(op, nullptr);
         op = Invoke_o_aligned_recalloc(op, 16U, 8U, 32U).value(); ASSERT_NE(op, nullptr);
-        static_cast<void>(Invoke_o_aligned_free(op));
+        ExpectVoidOk(Invoke_o_aligned_free(op), "_o__aligned_free");
         }
         {
         void* oop = Invoke_o_aligned_offset_malloc(64U, 32U, 8U).value(); ASSERT_NE(oop, nullptr);
         oop = Invoke_o_aligned_offset_realloc(oop, 96U, 32U, 8U).value(); ASSERT_NE(oop, nullptr);
         oop = Invoke_o_aligned_offset_recalloc(oop, 24U, 4U, 32U, 8U).value(); ASSERT_NE(oop, nullptr);
-        static_cast<void>(Invoke_o_aligned_free(oop));
+        ExpectVoidOk(Invoke_o_aligned_free(oop), "_o__aligned_free[offset]");
         }
         EXPECT_EQ(Invoke_heapchk().value(), -2);
         EXPECT_EQ(Invoke_o_heapchk().value(), -2);

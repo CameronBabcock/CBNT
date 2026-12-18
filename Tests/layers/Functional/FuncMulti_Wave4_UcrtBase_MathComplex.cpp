@@ -304,12 +304,10 @@ int ChildWave4UcrtMathVarIsolated()
     const wchar_t* const envW[2] = { L"CBNT_W4_ISOLATED=1", nullptr };
     constexpr const char* kNullA = nullptr;
     constexpr const wchar_t* kNullW = nullptr;
-    constexpr std::intptr_t kFail = static_cast<std::intptr_t>(-1);
     constexpr std::int32_t kPWait = 0;   // _P_WAIT
     constexpr std::int32_t kPNowait = 1; // _P_NOWAIT
 
-    auto checkExecSpawnFail = [&](const std::expected<std::intptr_t, LoadError>& r, const char* label) {
-        v.VerifyEq(r, kFail, label);
+    auto checkEnoent = [&](const char* label) {
         if (pErrno != nullptr)
         {
             v.VerifyCond(*pErrno == ENOENT, label);
@@ -318,71 +316,71 @@ int ChildWave4UcrtMathVarIsolated()
 
     // Narrow _exec* variadics (4)
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_execl(missingA.c_str(), "cbnt_w4_arg0", kNullA), "_execl[enoent]");
+    v.VerifyEq(UCRT::Invoke_execl(missingA.c_str(), "cbnt_w4_arg0", kNullA), -1, "_execl[enoent]"); checkEnoent("_execl[enoent]");
 
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_execle(missingA.c_str(), "cbnt_w4_arg0", kNullA, envA), "_execle[enoent]");
+    v.VerifyEq(UCRT::Invoke_execle(missingA.c_str(), "cbnt_w4_arg0", kNullA, envA), -1, "_execle[enoent]"); checkEnoent("_execle[enoent]");
 
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_execlp(missingA.c_str(), "cbnt_w4_arg0", kNullA), "_execlp[enoent]");
+    v.VerifyEq(UCRT::Invoke_execlp(missingA.c_str(), "cbnt_w4_arg0", kNullA), -1, "_execlp[enoent]"); checkEnoent("_execlp[enoent]");
 
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_execlpe(missingA.c_str(), "cbnt_w4_arg0", kNullA, envA), "_execlpe[enoent]");
+    v.VerifyEq(UCRT::Invoke_execlpe(missingA.c_str(), "cbnt_w4_arg0", kNullA, envA), -1, "_execlpe[enoent]"); checkEnoent("_execlpe[enoent]");
 
     // Wide _wexec* variadics (4)
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_wexecl(missingW.c_str(), L"cbnt_w4_arg0", kNullW), "_wexecl[enoent]");
+    v.VerifyEq(UCRT::Invoke_wexecl(missingW.c_str(), L"cbnt_w4_arg0", kNullW), -1, "_wexecl[enoent]"); checkEnoent("_wexecl[enoent]");
 
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_wexecle(missingW.c_str(), L"cbnt_w4_arg0", kNullW, envW), "_wexecle[enoent]");
+    v.VerifyEq(UCRT::Invoke_wexecle(missingW.c_str(), L"cbnt_w4_arg0", kNullW, envW), -1, "_wexecle[enoent]"); checkEnoent("_wexecle[enoent]");
 
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_wexeclp(missingW.c_str(), L"cbnt_w4_arg0", kNullW), "_wexeclp[enoent]");
+    v.VerifyEq(UCRT::Invoke_wexeclp(missingW.c_str(), L"cbnt_w4_arg0", kNullW), -1, "_wexeclp[enoent]"); checkEnoent("_wexeclp[enoent]");
 
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_wexeclpe(missingW.c_str(), L"cbnt_w4_arg0", kNullW, envW), "_wexeclpe[enoent]");
+    v.VerifyEq(UCRT::Invoke_wexeclpe(missingW.c_str(), L"cbnt_w4_arg0", kNullW, envW), -1, "_wexeclpe[enoent]"); checkEnoent("_wexeclpe[enoent]");
 
     // Narrow _spawn* variadics (4) — both _P_WAIT and _P_NOWAIT modes
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_spawnl(kPWait, missingA.c_str(), "cbnt_w4_arg0", kNullA), "_spawnl[p_wait_enoent]");
+    v.VerifyEq(UCRT::Invoke_spawnl(kPWait, missingA.c_str(), "cbnt_w4_arg0", kNullA), -1, "_spawnl[p_wait_enoent]"); checkEnoent("_spawnl[p_wait_enoent]");
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_spawnl(kPNowait, missingA.c_str(), "cbnt_w4_arg0", kNullA), "_spawnl[p_nowait_enoent]");
+    v.VerifyEq(UCRT::Invoke_spawnl(kPNowait, missingA.c_str(), "cbnt_w4_arg0", kNullA), -1, "_spawnl[p_nowait_enoent]"); checkEnoent("_spawnl[p_nowait_enoent]");
 
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_spawnle(kPWait, missingA.c_str(), "cbnt_w4_arg0", kNullA, envA), "_spawnle[p_wait_enoent]");
+    v.VerifyEq(UCRT::Invoke_spawnle(kPWait, missingA.c_str(), "cbnt_w4_arg0", kNullA, envA), -1, "_spawnle[p_wait_enoent]"); checkEnoent("_spawnle[p_wait_enoent]");
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_spawnle(kPNowait, missingA.c_str(), "cbnt_w4_arg0", kNullA, envA), "_spawnle[p_nowait_enoent]");
+    v.VerifyEq(UCRT::Invoke_spawnle(kPNowait, missingA.c_str(), "cbnt_w4_arg0", kNullA, envA), -1, "_spawnle[p_nowait_enoent]"); checkEnoent("_spawnle[p_nowait_enoent]");
 
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_spawnlp(kPWait, missingA.c_str(), "cbnt_w4_arg0", kNullA), "_spawnlp[p_wait_enoent]");
+    v.VerifyEq(UCRT::Invoke_spawnlp(kPWait, missingA.c_str(), "cbnt_w4_arg0", kNullA), -1, "_spawnlp[p_wait_enoent]"); checkEnoent("_spawnlp[p_wait_enoent]");
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_spawnlp(kPNowait, missingA.c_str(), "cbnt_w4_arg0", kNullA), "_spawnlp[p_nowait_enoent]");
+    v.VerifyEq(UCRT::Invoke_spawnlp(kPNowait, missingA.c_str(), "cbnt_w4_arg0", kNullA), -1, "_spawnlp[p_nowait_enoent]"); checkEnoent("_spawnlp[p_nowait_enoent]");
 
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_spawnlpe(kPWait, missingA.c_str(), "cbnt_w4_arg0", kNullA, envA), "_spawnlpe[p_wait_enoent]");
+    v.VerifyEq(UCRT::Invoke_spawnlpe(kPWait, missingA.c_str(), "cbnt_w4_arg0", kNullA, envA), -1, "_spawnlpe[p_wait_enoent]"); checkEnoent("_spawnlpe[p_wait_enoent]");
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_spawnlpe(kPNowait, missingA.c_str(), "cbnt_w4_arg0", kNullA, envA), "_spawnlpe[p_nowait_enoent]");
+    v.VerifyEq(UCRT::Invoke_spawnlpe(kPNowait, missingA.c_str(), "cbnt_w4_arg0", kNullA, envA), -1, "_spawnlpe[p_nowait_enoent]"); checkEnoent("_spawnlpe[p_nowait_enoent]");
 
     // Wide _wspawn* variadics (4) — both _P_WAIT and _P_NOWAIT modes
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_wspawnl(kPWait, missingW.c_str(), L"cbnt_w4_arg0", kNullW), "_wspawnl[p_wait_enoent]");
+    v.VerifyEq(UCRT::Invoke_wspawnl(kPWait, missingW.c_str(), L"cbnt_w4_arg0", kNullW), -1, "_wspawnl[p_wait_enoent]"); checkEnoent("_wspawnl[p_wait_enoent]");
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_wspawnl(kPNowait, missingW.c_str(), L"cbnt_w4_arg0", kNullW), "_wspawnl[p_nowait_enoent]");
+    v.VerifyEq(UCRT::Invoke_wspawnl(kPNowait, missingW.c_str(), L"cbnt_w4_arg0", kNullW), -1, "_wspawnl[p_nowait_enoent]"); checkEnoent("_wspawnl[p_nowait_enoent]");
 
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_wspawnle(kPWait, missingW.c_str(), L"cbnt_w4_arg0", kNullW, envW), "_wspawnle[p_wait_enoent]");
+    v.VerifyEq(UCRT::Invoke_wspawnle(kPWait, missingW.c_str(), L"cbnt_w4_arg0", kNullW, envW), -1, "_wspawnle[p_wait_enoent]"); checkEnoent("_wspawnle[p_wait_enoent]");
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_wspawnle(kPNowait, missingW.c_str(), L"cbnt_w4_arg0", kNullW, envW), "_wspawnle[p_nowait_enoent]");
+    v.VerifyEq(UCRT::Invoke_wspawnle(kPNowait, missingW.c_str(), L"cbnt_w4_arg0", kNullW, envW), -1, "_wspawnle[p_nowait_enoent]"); checkEnoent("_wspawnle[p_nowait_enoent]");
 
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_wspawnlp(kPWait, missingW.c_str(), L"cbnt_w4_arg0", kNullW), "_wspawnlp[p_wait_enoent]");
+    v.VerifyEq(UCRT::Invoke_wspawnlp(kPWait, missingW.c_str(), L"cbnt_w4_arg0", kNullW), -1, "_wspawnlp[p_wait_enoent]"); checkEnoent("_wspawnlp[p_wait_enoent]");
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_wspawnlp(kPNowait, missingW.c_str(), L"cbnt_w4_arg0", kNullW), "_wspawnlp[p_nowait_enoent]");
+    v.VerifyEq(UCRT::Invoke_wspawnlp(kPNowait, missingW.c_str(), L"cbnt_w4_arg0", kNullW), -1, "_wspawnlp[p_nowait_enoent]"); checkEnoent("_wspawnlp[p_nowait_enoent]");
 
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_wspawnlpe(kPWait, missingW.c_str(), L"cbnt_w4_arg0", kNullW, envW), "_wspawnlpe[p_wait_enoent]");
+    v.VerifyEq(UCRT::Invoke_wspawnlpe(kPWait, missingW.c_str(), L"cbnt_w4_arg0", kNullW, envW), -1, "_wspawnlpe[p_wait_enoent]"); checkEnoent("_wspawnlpe[p_wait_enoent]");
     if (pErrno != nullptr) { *pErrno = 0; }
-    checkExecSpawnFail(UCRT::Invoke_wspawnlpe(kPNowait, missingW.c_str(), L"cbnt_w4_arg0", kNullW, envW), "_wspawnlpe[p_nowait_enoent]");
+    v.VerifyEq(UCRT::Invoke_wspawnlpe(kPNowait, missingW.c_str(), L"cbnt_w4_arg0", kNullW, envW), -1, "_wspawnlpe[p_nowait_enoent]"); checkEnoent("_wspawnlpe[p_nowait_enoent]");
 
     return v.ExitCode();
 }

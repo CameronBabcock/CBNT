@@ -60,7 +60,7 @@ Performs `crypt32` `reg create key w stub` operation in `crypt32.dll` (exported 
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::Crypt32::InvokeOrdinal_1003(nullptr, nullptr, &outPointerOut);
@@ -91,7 +91,7 @@ Creates the specified registry key. If the key already exists, the function open
 | 8 | `disposition` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives one of the following disposition values. If lpdwDisposition is NULL , no disposition information is returned. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t wideBufferBuf[64]{};
 std::uint32_t dispositionVal{};
@@ -117,7 +117,7 @@ Performs `crypt32` `reg open key w stub` operation in `crypt32.dll` (exported by
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::Crypt32::InvokeOrdinal_1005(nullptr, nullptr, &outPointerOut);
@@ -144,7 +144,7 @@ Opens the specified registry key. Note that key names are not case sensitive. To
 | 4 | `phkResult` | `HKEY*` | `out` | `8/4B` | A pointer to a variable that receives a handle to the opened key. If the key is not one of the predefined registry keys, call the RegCloseKey function after you have finished using the handle. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeOrdinal_1006(nullptr, L"", 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -168,7 +168,7 @@ Performs `crypt32` `reg create key a stub` operation in `crypt32.dll` (exported 
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::Crypt32::InvokeOrdinal_1007(nullptr, "", &outPointerOut);
@@ -199,7 +199,7 @@ Creates the specified registry key. If the key already exists, the function open
 | 8 | `disposition` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives one of the following disposition values. If lpdwDisposition is NULL , no disposition information is returned. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 char bufferBuf[64]{};
 std::uint32_t dispositionVal{};
@@ -225,7 +225,7 @@ Performs `crypt32` `reg open key a stub` operation in `crypt32.dll` (exported by
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::Crypt32::InvokeOrdinal_1009(nullptr, "", &outPointerOut);
@@ -252,7 +252,7 @@ Opens the specified registry key. Note that key names are not case sensitive. To
 | 4 | `phkResult` | `HKEY*` | `out` | `8/4B` | A pointer to a variable that receives a handle to the opened key. If the key is not one of the predefined registry keys, call the RegCloseKey function after you have finished using the handle. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeOrdinal_1010(nullptr, "", 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -274,7 +274,7 @@ Closes a handle to the specified registry key. (Exported by ordinal `#1011` in `
 | 0 | `hKey` | `HKEY` | `in` | `8/4B` | A handle to the open key to be closed. The handle must have been opened by the RegCreateKeyEx , RegCreateKeyTransacted , RegOpenKeyEx , RegOpenKeyTransacted , or RegConnectRegistry function. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `STATUS_SINGLE_STEP`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `STATUS_SINGLE_STEP`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeOrdinal_1011(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -290,17 +290,17 @@ By-ordinal export `PfxGetProtectedPasswordBlob` (ordinal #2000) in `crypt32.dll`
 - **Direct Callees:** `crypt32!_PfxGetNotEncryptedInfo`, `ntdll!RtlSetLastWin32Error`, `crypt32!PfxCloseHandle`, `crypt32!PfxGetProtectedPasswordBlobBySafeBag`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `crypt32!I_PFXImportCertStoreEx`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2000(std::uintptr_t param, std::int32_t value, void** outPointer, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2000(std::uintptr_t cryptSubject, std::int32_t value, void** outPointer, std::uint32_t* cryptValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CryptoAPI certificate routine `Ordinal_2000`. |
+| 0 | `cryptSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` CryptoAPI certificate argument consumed by `Ordinal_2000` when dispatching through `_PfxGetNotEncryptedInfo`. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 | 3 | `cryptValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_2000` with CryptoAPI certificate output data. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 void* outPointerOut = nullptr;
 std::uint32_t outValueVal{};
@@ -555,7 +555,7 @@ The CertAddEncodedCertificateToSystemStore function opens the specified system s
 | 2 | `cbCertEncoded` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the pbCertEncoded buffer. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `CRYPT_E_EXISTS`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `CRYPT_E_EXISTS`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertAddEncodedCertificateToSystemStoreA("", nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -579,7 +579,7 @@ The CertAddEncodedCertificateToSystemStore function opens the specified system s
 | 2 | `cbCertEncoded` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the pbCertEncoded buffer. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE .
-- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `ERROR_CALL_NOT_IMPLEMENTED`, `E_UNEXPECTED`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `CRYPT_E_PENDING_CLOSE`, `CRYPT_E_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `ERROR_CALL_NOT_IMPLEMENTED`, `E_UNEXPECTED`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `CRYPT_E_PENDING_CLOSE`, `CRYPT_E_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertAddEncodedCertificateToSystemStoreW(L"", nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -603,7 +603,7 @@ The CertAddEnhancedKeyUsageIdentifier function adds a usage identifier object id
 | 1 | `pszUsageIdentifier` | `const char*` | `in` | `8/4B` | Specifies the usage identifier OID to add. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ). For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `CRYPT_E_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `CRYPT_E_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertAddEnhancedKeyUsageIdentifier(nullptr, "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -674,7 +674,7 @@ The CertAddSerializedElementToStore function adds a serialized certificate , cer
 | 7 | `ppvContext` | `void**` | `out, opt` | `8/4B` | A pointer to a pointer to the decoded certificate, CRL, or CTL context. This is an optional parameter and can be NULL , which indicates that the calling application does not require the context of the added or existing certificate, CRL, or CTL. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero.
-- **Possible Error / Status Codes:** `CRYPT_E_EXISTS`, `E_INVALIDARG`, `CRYPT_E_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_EXISTS`, `E_INVALIDARG`, `CRYPT_E_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pdwContextTypeVal{};
 void* ppvContextOut = nullptr;
@@ -703,7 +703,7 @@ The CertAddStoreToCollection function adds a sibling certificate store to a coll
 | 3 | `dwPriority` | `std::uint32_t` | `in` | `4/4B` | Sets a priority level of the new store in the collection, with zero being the lowest priority. |
 
 - **Returns:** If the function succeeds, the function returns nonzero and a new store is added to the collection of stores. If the function fails, it returns zero and the store was not added.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertAddStoreToCollection(nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -725,7 +725,7 @@ Use the CryptFindOIDInfo function instead of this function because ALG_ID identi
 | 0 | `dwAlgId` | `std::uint32_t` | `in` | `4/4B` | Value to be converted to an OID. |
 
 - **Returns:** If the function succeeds, the function returns the null-terminated OID string. If no OID string corresponds to the algorithm identifier, the function returns NULL .
-- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertAlgIdToOID(0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -750,7 +750,7 @@ The CertCloseServerOcspResponse function closes an online certificate status pro
 | 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter is not used and must be zero. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Crypt32::InvokeCertCloseServerOcspResponse(nullptr, 0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -774,7 +774,7 @@ The CertCloseStore function closes a certificate store handle and reduces the re
 | 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Typically, this parameter uses the default value zero. The default is to close the store with memory remaining allocated for contexts that have not been freed. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE .
-- **Possible Error / Status Codes:** `CRYPT_E_PENDING_CLOSE`, `E_UNEXPECTED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CRYPT_E_PENDING_CLOSE`, `E_UNEXPECTED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertCloseStore(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -870,7 +870,7 @@ The CertComparePublicKeyInfo function compares two encoded public keys to determ
 | 2 | `pPublicKey2` | `const void*` | `in` | `8/4B` | A pointer to the CERT_PUBLIC_KEY_INFO for the second public key in the comparison. |
 
 - **Returns:** If the public keys are identical and the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ).
-- **Possible Error / Status Codes:** `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertComparePublicKeyInfo(0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -897,7 +897,7 @@ The CertControlStore function allows an application to be notified when there is
 | 3 | `pvCtrlPara` | `const void*` | `in` | `8/4B` | If dwCtrlType is CERT_STORE_NOTIFY_CHANGE, pvCtrlPara is set to the address of a handle where the system signals the notification change event when a change from the persisted state of the store is detected. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero.
-- **Possible Error / Status Codes:** `ERROR_NOT_SUPPORTED`, `WAIT_OBJECT_0`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_NOT_SUPPORTED`, `WAIT_OBJECT_0`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertControlStore(nullptr, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -973,7 +973,7 @@ The CertCreateCTLEntryFromCertificateContextProperties function creates a certif
 | 6 | `outValue` | `std::uint32_t*` | `inout` | `8/4B` | Pointer to a DWORD that contains the number of bytes that must be allocated for the CTL_ENTRY structure. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ). For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `E_UNEXPECTED`, `ERROR_MORE_DATA`, `CRYPT_E_NOT_FOUND`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_UNEXPECTED`, `ERROR_MORE_DATA`, `CRYPT_E_NOT_FOUND`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCertCreateCTLEntryFromCertificateContextProperties(nullptr, 0U, nullptr, 0U, nullptr, nullptr, &outValueVal);
@@ -987,7 +987,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 The CertCreateCertificateChainEngine function creates a new, nondefault chain engine for an application.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `ucrtbase!memset`, `ucrtbase!memmove`, `crypt32!operator new`, `crypt32!CCertChainEngine::CCertChainEngine`, `ntdll!RtlSetLastWin32Error`, `crypt32!CCertChainEngine::`scalar deleting destructor'`
+- **Direct Callees:** `ucrtbase!memset`, `ucrtbase!memmove`, `crypt32!operator new`, `crypt32!CCertChainEngine::CCertChainEngine`, `ntdll!RtlSetLastWin32Error`, `` crypt32!CCertChainEngine::`scalar deleting destructor' ``
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::int32_t CBNT_WINAPI CertCreateCertificateChainEngine(const void* pConfig, void* phChainEngine)`
 
@@ -997,7 +997,7 @@ The CertCreateCertificateChainEngine function creates a new, nondefault chain en
 | 1 | `phChainEngine` | `void*` | `out` | `8/4B` | A pointer to the handle of the chain engine created. When you have finished using the chain engine, release the chain engine by calling the CertFreeCertificateChainEngine function. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ). For extended error information, call GetLastError . The phChainEngine parameter returns the chain engine handle.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertCreateCertificateChainEngine(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1049,7 +1049,7 @@ The CertCreateContext function creates the specified context from the encoded by
 | 5 | `pCreatePara` | `const void*` | `in, opt` | `8/4B` | A pointer to a CERT_CREATE_CONTEXT_PARA structure. If pCreatePara and its pfnFree member are both non- NULL , the pfnFree member is used to free the memory specified by the pvFree member. |
 
 - **Returns:** If the function succeeds, the return value is a pointer to the newly created context.
-- **Possible Error / Status Codes:** `ERROR_CANCELLED`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_CANCELLED`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertCreateContext(0U, 0U, nullptr, 0U, 0U, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1079,7 +1079,7 @@ The CertCreateSelfSignCertificate function builds a self-signed certificate and 
 | 7 | `pExtensions` | `const void*` | `in, opt` | `8/4B` | A pointer to a CERT_EXTENSIONS array of CERT_EXTENSION structures. By default, the array is empty. An alternate subject name, if desired, can be specified as one of these extensions. |
 
 - **Returns:** If the function succeeds, a PCCERT_CONTEXT variable that points to the created certificate is returned. If the function fails, it returns NULL . For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `E_UNEXPECTED`, `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `NTE_BAD_KEYSET`, `NTE_INVALID_HANDLE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_INVALIDARG`, `EINVAL`, `STATUS_RXACT_STATE_CREATED`, `STATUS_IMAGE_NOT_AT_BASE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_UNEXPECTED`, `NTE_BAD_FLAGS`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `NTE_BAD_KEYSET`, `NTE_INVALID_HANDLE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_INVALIDARG`, `EINVAL`, `STATUS_RXACT_STATE_CREATED`, `STATUS_IMAGE_NOT_AT_BASE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertCreateSelfSignCertificate(0ULL, nullptr, 0U, nullptr, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1444,7 +1444,7 @@ The CertEnumSubjectInSortedCTL function retrieves the first or next TrustedSubje
 | 3 | `pEncodedAttributes` | `const void*` | `out` | `8/4B` | A pointer to a CRYPT_DER_BLOB structure containing a byte count and a pointer to the TrustedSubject's encoded attributes. |
 
 - **Returns:** If the function succeeds, the return value is TRUE , with ppvNextSubject updated to point to the next TrustedSubject in the encoded sequence. If the function fails, the return value is FALSE . The return value is FALSE if there are no more subjects or there is an argument that is not valid.
-- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 void* ppvNextSubjectOut = nullptr;
 const auto res = CbNt::Layers::Crypt32::InvokeCertEnumSubjectInSortedCTL(nullptr, &ppvNextSubjectOut, nullptr, nullptr);
@@ -1471,7 +1471,7 @@ The CertEnumSystemStore function retrieves the system stores available. The func
 | 3 | `pfnEnum` | `void*` | `in` | `8/4B` | A pointer to the callback function used to show the details for each system store. |
 
 - **Returns:** If the function succeeds, the function returns TRUE . If the function fails, it returns FALSE .
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_GEN_FAILURE`, `ERROR_FILE_NOT_FOUND`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_GEN_FAILURE`, `ERROR_FILE_NOT_FOUND`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertEnumSystemStore(0U, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1495,7 +1495,7 @@ The CertEnumSystemStoreLocation function retrieves all of the system store locat
 | 2 | `pfnEnum` | `void*` | `in` | `8/4B` | A pointer to the callback function used to show the details for each store location. |
 
 - **Returns:** If the function succeeds, the function returns TRUE . If the function fails, it returns FALSE .
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertEnumSystemStoreLocation(0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1600,7 +1600,7 @@ The CertFindCertificateInCRL function searches the certificate revocation list (
 | 4 | `ppCrlEntry` | `void*` | `out` | `8/4B` | If the certificate is found in the CRL, this pointer is updated with a pointer to the entry. Otherwise, it is set to NULL . The returned entry is not allocated and must not be freed. |
 
 - **Returns:** TRUE if the list was searched; otherwise FALSE .
-- **Possible Error / Status Codes:** `ERROR_ARITHMETIC_OVERFLOW`, `EINVAL`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_ARITHMETIC_OVERFLOW`, `EINVAL`, `ERANGE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertFindCertificateInCRL(nullptr, nullptr, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1628,7 +1628,7 @@ The CertFindCertificateInStore function finds the first or next certificate cont
 | 5 | `pPrevCertContext` | `const void*` | `in` | `8/4B` | A pointer to the last CERT_CONTEXT structure returned by this function. This parameter must be NULL on the first call of the function. |
 
 - **Returns:** If the function succeeds, the function returns a pointer to a read-only CERT_CONTEXT structure.
-- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertFindCertificateInStore(nullptr, 0U, 0U, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1656,7 +1656,7 @@ The CertFindChainInStore function finds the first or next certificate in a store
 | 5 | `pPrevChainContext` | `const void*` | `in` | `8/4B` | A pointer to a CERT_CHAIN_CONTEXT structure returned from a previous call to this function. |
 
 - **Returns:** If the first or next chain context is not built, NULL is returned. Otherwise, a pointer to a read-only CERT_CHAIN_CONTEXT structure is returned.
-- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `E_INVALIDARG`, `ERROR_NO_MORE_FILES`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `E_INVALIDARG`, `ERROR_NO_MORE_FILES`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertFindChainInStore(nullptr, 0U, 0U, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1729,7 +1729,7 @@ The CertFindSubjectInCTL function attempts to find the specified subject in a ce
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved for future use and must be zero. |
 
 - **Returns:** If the function succeeds, the return value is the entry, if it is found. If the function fails, the return value is NULL . For extended error information, call GetLastError . Some possible error codes follow.
-- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `E_INVALIDARG`, `NTE_BAD_ALGID`, `ERROR_MORE_DATA`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `E_INVALIDARG`, `NTE_BAD_ALGID`, `ERROR_MORE_DATA`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertFindSubjectInCTL(0U, 0U, nullptr, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1756,7 +1756,7 @@ The CertFindSubjectInSortedCTL function attempts to find the specified subject i
 | 4 | `pEncodedAttributes` | `const void*` | `out` | `8/4B` | A pointer to a CRYPT_DER_BLOB structure containing a byte count and a pointer to the subject's encoded attributes. |
 
 - **Returns:** If the function succeeds and the subject identifier exists in the CTL, the return value is TRUE . If the function fails and does not locate a matching subject identifier, the return value is FALSE .
-- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertFindSubjectInSortedCTL(nullptr, nullptr, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1865,7 +1865,7 @@ The CertFreeCertificateChainList function frees the array of pointers to chain c
 | 0 | `prgpSelection` | `void*` | `in` | `8/4B` | A pointer to a PCCERT_CHAIN_CONTEXT structure returned by the CertSelectCertificateChains function. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Crypt32::InvokeCertFreeCertificateChainList(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -1923,7 +1923,7 @@ The CertGetCRLContextProperty function gets an extended property for the specifi
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `crypt32!GetProperty`
 - **Callers (20 across corpus):** `certca!DumpChainCRL`, `certenroll!DumpChainCRL`, `certenrollui!DumpChainCRL`, `certmgr!sub_180067950`, `certmgr!sub_180067B84`, `certmgr!sub_180067DAC`
-- **Signature:** `std::int32_t CBNT_WINAPI CertGetCRLContextProperty(const wchar_t* CNGHashAlgid, std::uint32_t flags, void* context, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI CertGetCRLContextProperty(const wchar_t* CNGHashAlgid, std::uint32_t flags, void* context, std::uint32_t* pcbData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1960,7 +1960,7 @@ The CertGetCRLFromStore function gets the first or next certificate revocation l
 | 3 | `pdwFlags` | `std::uint32_t*` | `inout` | `8/4B` | The following flag values are defined to enable verification checks on the returned CRL. |
 
 - **Returns:** If the function succeeds, the return value is a pointer to a read-only CRL_CONTEXT .
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `CRYPT_E_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `CRYPT_E_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pdwFlagsVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCertGetCRLFromStore(nullptr, nullptr, nullptr, &pdwFlagsVal);
@@ -1976,7 +1976,7 @@ The CertGetCTLContextProperty function retrieves an extended property of a certi
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `crypt32!GetProperty`
 - **Callers (20 across corpus):** `certca!DumpChainCRL`, `certenroll!DumpChainCRL`, `certenrollui!DumpChainCRL`, `certmgr!sub_180067950`, `certmgr!sub_180067B84`, `certmgr!sub_180067DAC`
-- **Signature:** `std::int32_t CBNT_WINAPI CertGetCTLContextProperty(const void* inputBuffer, std::uint32_t flags, void* context, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI CertGetCTLContextProperty(const void* inputBuffer, std::uint32_t flags, void* context, std::uint32_t* cryptoValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2018,7 +2018,7 @@ The CertGetCertificateChain function builds a certificate chain context starting
 | 7 | `ppChainContext` | `void*` | `out` | `8/4B` | The address of a pointer to the chain context created. When you have finished using the chain context, release the chain by calling the CertFreeCertificateChain function. |
 
 - **Returns:** If the function succeeds, the function returns nonzero (TRUE). If the function fails, it returns zero (FALSE). For extended error information, call GetLastError.
-- **Possible Error / Status Codes:** `NTE_BAD_ALGID`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `NTE_BAD_ALGID`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertGetCertificateChain(nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2070,7 +2070,7 @@ The CertGetEnhancedKeyUsage function returns information from the enhanced key u
 | 3 | `pcbUsage` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that specifies the size, in bytes, of the structure pointed to by pUsage . When the function returns, the DWORD contains the size, in bytes, of the structure. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ).
-- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `ERROR_MORE_DATA`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `ERROR_MORE_DATA`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbUsageVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCertGetEnhancedKeyUsage(nullptr, 0U, nullptr, &pcbUsageVal);
@@ -2097,7 +2097,7 @@ The CertGetIntendedKeyUsage function acquires the intended key usage bytes from 
 | 3 | `cbKeyUsage` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the buffer pointed to by pbKeyUsage . Currently, the intended key usage occupies 1 or 2 bytes of data. |
 
 - **Returns:** If the certificate does not have any intended key usage bytes, FALSE is returned and pbKeyUsage is zeroed.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertGetIntendedKeyUsage(0U, nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2123,7 +2123,7 @@ The CertGetIssuerCertificateFromStore function retrieves the certificate context
 | 3 | `pdwFlags` | `std::uint32_t*` | `inout` | `8/4B` | The following flags enable verification checks on the returned certificate. They can be combined using a bitwise- OR operation to enable multiple verifications. |
 
 - **Returns:** If the function succeeds, the return value is a pointer to a read-only issuer CERT_CONTEXT .
-- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `CRYPT_E_SELF_SIGNED`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `CRYPT_E_SELF_SIGNED`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pdwFlagsVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCertGetIssuerCertificateFromStore(nullptr, nullptr, nullptr, &pdwFlagsVal);
@@ -2152,7 +2152,7 @@ The CertGetNameString function obtains the subject or issuer name from a certifi
 | 5 | `cchNameString` | `std::uint32_t` | `in` | `4/4B` | Size, in characters, allocated for the returned string. The size must include the terminating NULL character. |
 
 - **Returns:** Returns the number of characters converted, including the terminating zero character.
-- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `E_INVALIDARG`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `E_INVALIDARG`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char pszNameStringBuf[64]{};
 const auto res = CbNt::Layers::Crypt32::InvokeCertGetNameStringA(nullptr, 0U, 0U, nullptr, pszNameStringBuf, 0U);
@@ -2181,7 +2181,7 @@ The CertGetNameString function obtains the subject or issuer name from a certifi
 | 5 | `cchNameString` | `std::uint32_t` | `in` | `4/4B` | Size, in characters, allocated for the returned string. The size must include the terminating NULL character. |
 
 - **Returns:** Returns the number of characters converted, including the terminating zero character.
-- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `E_INVALIDARG`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `E_INVALIDARG`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t pszNameStringBuf[64]{};
 const auto res = CbNt::Layers::Crypt32::InvokeCertGetNameStringW(nullptr, 0U, 0U, nullptr, pszNameStringBuf, 0U);
@@ -2206,7 +2206,7 @@ The CertGetPublicKeyLength function acquires the bit length of public/private ke
 | 1 | `pPublicKey` | `const void*` | `in` | `8/4B` | A pointer to the public key BLOB containing the keys for which the length is being retrieved. |
 
 - **Returns:** Returns the length of the public/private keys in bits. If unable to determine the key's length, returns zero. Call GetLastError to see the reason for any failures.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `CRYPT_E_ASN1_LARGE`, `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `STATUS_IMAGE_NOT_AT_BASE`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `CRYPT_E_ASN1_LARGE`, `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `STATUS_IMAGE_NOT_AT_BASE`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertGetPublicKeyLength(0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2232,7 +2232,7 @@ The CertGetServerOcspResponseContext function retrieves a non-blocking, time val
 | 2 | `pvReserved` | `void*` | `in` | `8/4B` | This parameter is reserved for future use and must be NULL . |
 
 - **Returns:** If the function succeeds, it returns a pointer to a CERT_SERVER_OCSP_RESPONSE_CONTEXT structure.
-- **Possible Error / Status Codes:** `CRYPT_E_REVOCATION_OFFLINE`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_REVOCATION_OFFLINE`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertGetServerOcspResponseContext(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -2259,7 +2259,7 @@ The CertGetStoreProperty function retrieves a store property. In `crypt32.dll`, 
 | 3 | `pcbData` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD value that specifies the size, in bytes, of the pvData buffer. When the function returns, the DWORD value contains the number of bytes stored in the buffer. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero.
-- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `ERROR_MORE_DATA`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `ERROR_MORE_DATA`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t pcbDataVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCertGetStoreProperty(nullptr, 0U, nullptr, &pcbDataVal);
@@ -2285,7 +2285,7 @@ The CertGetSubjectCertificateFromStore function returns from a certificate store
 | 2 | `pCertId` | `const void*` | `in` | `8/4B` | A pointer to a CERT_INFO structure. Only the Issuer and SerialNumber members are used. |
 
 - **Returns:** If the function succeeds, the function returns a pointer to a read-only CERT_CONTEXT .
-- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertGetSubjectCertificateFromStore(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -2312,7 +2312,7 @@ The CertGetValidUsages function returns an array of usages that consist of the i
 | 4 | `pcbOIDs` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD value that specifies the size, in bytes, of the rghOIDs array and the strings pointed to. When the function returns, the DWORD value contains the number of bytes needed for the array. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `E_INVALIDARG`, `CRYPT_E_NOT_FOUND`, `E_OUTOFMEMORY`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `E_INVALIDARG`, `CRYPT_E_NOT_FOUND`, `E_OUTOFMEMORY`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::int32_t cNumOIDsVal{};
 std::uint32_t pcbOIDsVal{};
@@ -2340,7 +2340,7 @@ The CertIsRDNAttrsInCertificateName function compares the attributes in the cert
 | 3 | `pRDN` | `const void*` | `in` | `8/4B` | Array of CERT_RDN structures that contain the attributes to be found in the name. |
 
 - **Returns:** If the function succeeds and all of the RDN values in the specified CERT_RDN are in the certificate name, the return value is nonzero ( TRUE ).
-- **Possible Error / Status Codes:** `CRYPT_E_NO_MATCH`, `ERROR_FILE_NOT_FOUND`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `CRYPT_E_NO_MATCH`, `ERROR_FILE_NOT_FOUND`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertIsRDNAttrsInCertificateName(0U, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2363,7 +2363,7 @@ Determines whether the specified hash algorithm and the public key in the signin
 | 1 | `pwszCNGHashAlgid` | `const wchar_t*` | `in` | `8/4B` | Pointer to a Unicode string that contains the name of the hashing algorithm. The following algorithms are supported: L"MD5" (BCRYPT_MD5_ALGORITHM) L"SHA1" (BCRYPT_SHA1_ALGORITHM) L"SHA256" (BCRYPT_SHA256_ALGORITHM) L"SHA256" (BCRYPT_SHA256_ALGORITHM)... |
 | 2 | `pSigningCert` | `const void*` | `in, opt` | `8/4B` | Pointer to a CERT_CONTEXT structure that contains the signing certificate. The public key algorithm in the signing certificate is checked for strength. |
 
-- **Returns:** If the function succeeds, the function returns TRUE . If the function fails, it returns FALSE . For extended error information, call GetLastError . This function has the following error codes.
+- **Returns:** If the function succeeds, the function returns TRUE . If the function fails, it returns FALSE . For extended error information, call GetLastError . This function has the documented status/error codes listed below.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `NTE_BAD_ALGID`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertIsStrongHashToSign(nullptr, L"", nullptr);
@@ -2390,7 +2390,7 @@ The CertIsValidCRLForCertificate function checks a CRL to find out if it is a CR
 | 3 | `pvReserved` | `void*` | `in` | `8/4B` | Currently not used and must be set to NULL . |
 
 - **Returns:** The function returns TRUE if the CRL is a valid CRL to be searched for the specific certificate. It returns FALSE if the CRL is not a valid CRL for searching for the certificate.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `CRYPT_E_NOT_FOUND`, `ERROR_MORE_DATA`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `CRYPT_E_NOT_FOUND`, `ERROR_MORE_DATA`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertIsValidCRLForCertificate(nullptr, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2418,7 +2418,7 @@ Tests whether weak hash within the X.509 certificate store; delegates to `crypt3
 | 5 | `pwszFileName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying pwsz file name. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertIsWeakHash(0U, L"", 0U, nullptr, nullptr, L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2445,7 +2445,7 @@ The CertNameToStr function converts an encoded name in a CERT_NAME_BLOB structur
 | 4 | `csz` | `std::uint32_t` | `in` | `4/4B` | The size, in characters, of the psz buffer. The size must include the terminating null character. |
 
 - **Returns:** Returns the number of characters converted, including the terminating null character. If psz is NULL or csz is zero, returns the required size of the destination string.
-- **Possible Error / Status Codes:** `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char pszBuf[64]{};
 const auto res = CbNt::Layers::Crypt32::InvokeCertNameToStrA(0U, nullptr, 0U, pszBuf, 0U);
@@ -2473,7 +2473,7 @@ The CertNameToStr function converts an encoded name in a CERT_NAME_BLOB structur
 | 4 | `csz` | `std::uint32_t` | `in` | `4/4B` | The size, in characters, of the psz buffer. The size must include the terminating null character. |
 
 - **Returns:** Returns the number of characters converted, including the terminating null character. If psz is NULL or csz is zero, returns the required size of the destination string.
-- **Possible Error / Status Codes:** `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t pszBuf[64]{};
 const auto res = CbNt::Layers::Crypt32::InvokeCertNameToStrW(0U, nullptr, 0U, pszBuf, 0U);
@@ -2497,7 +2497,7 @@ Use the CryptFindOIDInfo function instead of this function because ALG_ID identi
 | 0 | `pszObjId` | `const char*` | `in` | `8/4B` | Pointer to the ASN.1 OID to be converted to an algorithm identifier. |
 
 - **Returns:** Returns the ALG_ID that corresponds to the object identifier (OID) or zero if no ALG_ID corresponds to the OID.
-- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertOIDToAlgId("");
 if (res.has_value()) { /* consume *res */ }
@@ -2523,7 +2523,7 @@ The CertOpenServerOcspResponse function opens a handle to an online certificate 
 | 2 | `pOpenPara` | `const void*` | `in` | `8/4B` | This parameter is not used and must be NULL . |
 
 - **Returns:** Returns a handle to the OCSP response associated with a server certificate chain if successful; otherwise, NULL .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `CRYPT_E_NOT_IN_REVOCATION_DATABASE`, `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_TOKEN`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_GEN_FAILURE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `CRYPT_E_NOT_IN_REVOCATION_DATABASE`, `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_TOKEN`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_GEN_FAILURE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertOpenServerOcspResponse(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -2550,7 +2550,7 @@ The CertOpenStore function opens a certificate store by using a specified store 
 | 4 | `pvPara` | `const void*` | `in` | `8/4B` | A 32-bit value that can contain additional information for this function. The contents of this parameter depends on the value of the lpszStoreProvider and other parameters. |
 
 - **Returns:** If the function succeeds, the function returns a handle to the certificate store .
-- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `ERROR_CALL_NOT_IMPLEMENTED`, `E_UNEXPECTED`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `CRYPT_E_PENDING_CLOSE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `ERROR_CALL_NOT_IMPLEMENTED`, `E_UNEXPECTED`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `CRYPT_E_PENDING_CLOSE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertOpenStore("", 0U, 0ULL, 0U, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -2574,7 +2574,7 @@ The CertOpenSystemStore function is a simplified function that opens the most co
 | 1 | `szSubsystemProtocol` | `const char*` | `in` | `8/4B` | A string that names a system store. If the system store name provided in this parameter is not the name of an existing system store, a new system store will be created and used. |
 
 - **Returns:** If the function succeeds, the function returns a handle to the certificate store. If the function fails, it returns NULL . For extended error information, call GetLastError . Note Errors from the called function CertOpenStore are propagated to this function.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_FILE_NOT_FOUND`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_FILE_NOT_FOUND`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertOpenSystemStoreA(0ULL, "");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -2598,7 +2598,7 @@ The CertOpenSystemStore function is a simplified function that opens the most co
 | 1 | `szSubsystemProtocol` | `const wchar_t*` | `in` | `8/4B` | A string that names a system store. If the system store name provided in this parameter is not the name of an existing system store, a new system store will be created and used. |
 
 - **Returns:** If the function succeeds, the function returns a handle to the certificate store. If the function fails, it returns NULL . For extended error information, call GetLastError . Note Errors from the called function CertOpenStore are propagated to this function.
-- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `ERROR_CALL_NOT_IMPLEMENTED`, `E_UNEXPECTED`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `CRYPT_E_PENDING_CLOSE`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `ERROR_CALL_NOT_IMPLEMENTED`, `E_UNEXPECTED`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `CRYPT_E_PENDING_CLOSE`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertOpenSystemStoreW(0ULL, L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -2624,7 +2624,7 @@ The CertRDNValueToStr function converts a name in a CERT_RDN_VALUE_BLOB to a nul
 | 3 | `csz` | `std::uint32_t` | `in` | `4/4B` | Size, in characters, allocated for the returned string. The size must include the terminating NULL character. |
 
 - **Returns:** Returns the number of characters converted, including the terminating NULL character. If psz is NULL or csz is zero, returns the required size of the destination string.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 char pszBuf[64]{};
 const auto res = CbNt::Layers::Crypt32::InvokeCertRDNValueToStrA(0U, nullptr, pszBuf, 0U);
@@ -2678,7 +2678,7 @@ The CertRegisterPhysicalStore function adds a physical store to a registry syste
 | 4 | `pvReserved` | `void*` | `in` | `8/4B` | Reserved for future use and must be set to NULL . |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertRegisterPhysicalStore(nullptr, 0U, L"", nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2704,7 +2704,7 @@ The CertRegisterSystemStore function registers a system store. In `crypt32.dll`,
 | 3 | `pvReserved` | `void*` | `in` | `8/4B` | Reserved for future use and must be set to NULL . |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertRegisterSystemStore(nullptr, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2728,7 +2728,7 @@ The CertRemoveEnhancedKeyUsageIdentifier function removes a usage identifier obj
 | 1 | `pszUsageIdentifier` | `const char*` | `in` | `8/4B` | A pointer to the usage identifier OID to remove. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ). For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertRemoveEnhancedKeyUsageIdentifier(nullptr, "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2753,7 +2753,7 @@ The CertRemoveStoreFromCollection function removes a sibling certificate store f
 | 1 | `hSiblingStore` | `void*` | `in` | `8/4B` | Handle of the sibling certificate store to be removed from the collection store. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Crypt32::InvokeCertRemoveStoreFromCollection(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -2775,7 +2775,7 @@ Resyncs the certificate chain engine, which resynchronizes the stores the store'
 | 0 | `hChainEngine` | `void*` | `in, opt` | `8/4B` | The chain engine to resynchronize. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertResyncCertificateChainEngine(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2805,7 +2805,7 @@ The CertRetrieveLogoOrBiometricInfo function performs a URL retrieval of logo or
 | 8 | `context2` | `void*` | `out` | `8/4B` | The address of a pointer to a null-terminated Unicode string that receives the Multipurpose Internet Mail Extensions (MIME) type of the data. |
 
 - **Returns:** Returns nonzero if successful or zero otherwise. For extended error information, call GetLastError . Possible error codes returned by the GetLastError function include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `CRYPT_E_HASH_VALUE`, `CRYPT_E_NOT_FOUND`, `E_INVALIDARG`, `ERROR_INVALID_DATA`, `ERROR_NOT_SUPPORTED`, `NTE_BAD_ALGID`, `ERROR_MORE_DATA`, `E_OUTOFMEMORY`, `ERROR_PROC_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `STATUS_THREAD_WAS_SUSPENDED`, `STATUS_RXACT_STATE_CREATED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CRYPT_E_HASH_VALUE`, `CRYPT_E_NOT_FOUND`, `E_INVALIDARG`, `ERROR_INVALID_DATA`, `ERROR_NOT_SUPPORTED`, `NTE_BAD_ALGID`, `ERROR_MORE_DATA`, `E_OUTOFMEMORY`, `ERROR_PROC_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `STATUS_THREAD_WAS_SUSPENDED`, `STATUS_RXACT_STATE_CREATED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 void* outPointerOut = nullptr;
 std::uint32_t outValueVal{};
@@ -2835,7 +2835,7 @@ The CertSaveStore function saves the certificate store to a file or to a memory 
 | 5 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved for future use and must be set to zero. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero.
-- **Possible Error / Status Codes:** `CRYPT_E_FILE_ERROR`, `E_INVALIDARG`, `INVALID_HANDLE_VALUE`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_FILE_ERROR`, `E_INVALIDARG`, `INVALID_HANDLE_VALUE`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertSaveStore(nullptr, 0U, 0U, 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2881,7 +2881,7 @@ The CertSerializeCRLStoreElement function serializes an encoded certificate revo
 - **Internal Behavior / Modes:** Straight-line execution (~17 decompiled lines, zero internal branches).
 - **Direct Callees:** `crypt32!SerializeContextElement`
 - **Callers (12 across corpus):** `certcredprovider!sub_1800051C0`, `certenroll!Windows::Security::Cryptography::Certificates::CCert`, `certenroll!CertEnroll::scSerializeCertContext`, `davclnt!sub_1800113A4`, `httpsdatasource!SetupDODownloader`, `lsasrv!LsapPersistMachineCertificate`
-- **Signature:** `std::int32_t CBNT_WINAPI CertSerializeCRLStoreElement(const void* inputBuffer, std::uint32_t flags, std::uint8_t* outputData, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI CertSerializeCRLStoreElement(const void* inputBuffer, std::uint32_t flags, std::uint8_t* outputData, std::uint32_t* pcbElement)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2933,7 +2933,7 @@ The CertSerializeCertificateStoreElement function serializes a certificate conte
 - **Internal Behavior / Modes:** Straight-line execution (~17 decompiled lines, zero internal branches).
 - **Direct Callees:** `crypt32!SerializeContextElement`
 - **Callers (12 across corpus):** `certcredprovider!sub_1800051C0`, `certenroll!Windows::Security::Cryptography::Certificates::CCert`, `certenroll!CertEnroll::scSerializeCertContext`, `davclnt!sub_1800113A4`, `httpsdatasource!SetupDODownloader`, `lsasrv!LsapPersistMachineCertificate`
-- **Signature:** `std::int32_t CBNT_WINAPI CertSerializeCertificateStoreElement(const void* inputBuffer, std::uint32_t flags, std::uint8_t* outputData, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI CertSerializeCertificateStoreElement(const void* inputBuffer, std::uint32_t flags, std::uint8_t* outputData, std::uint32_t* cryptoValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3019,7 +3019,7 @@ The CertSetCertificateContextPropertiesFromCTLEntry function sets the properties
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A DWORD . This parameter can be set to CERT_SET_PROPERTY_IGNORE_PERSIST_ERROR_FLAG to ignore any persisted error flags. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertSetCertificateContextPropertiesFromCTLEntry(nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3068,7 +3068,7 @@ The CertSetEnhancedKeyUsage function sets the enhanced key usage (EKU) property 
 | 1 | `pUsage` | `const void*` | `in` | `8/4B` | Pointer to a CERT_ENHKEY_USAGE structure (equivalent to a CTL_USAGE structure) that contains an array of EKU object identifiers (OIDs) to be set as extended properties of the certificate. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ). For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertSetEnhancedKeyUsage(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3095,7 +3095,7 @@ The CertSetStoreProperty function sets a store property. In `crypt32.dll`, it ac
 | 3 | `pvData` | `const void*` | `in` | `8/4B` | The type definition for pvData depends on the dwPropId value. If dwPropId is CERT_STORE_LOCALIZED_NAME_PROP_ID, pvData points to a CRYPT_DATA_BLOB structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertSetStoreProperty(nullptr, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3124,7 +3124,7 @@ The CertStrToName function converts a null-terminated X.500 string to an encoded
 | 6 | `ppszError` | `const char**` | `out, opt` | `8/4B` | A pointer to a string pointer that receives additional error information about an input string that is not valid. |
 
 - **Returns:** Returns nonzero if successful or zero otherwise. For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `E_PENDING`, `S_OK`, `E_INVALIDARG`, `E_UNEXPECTED`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_OUTOFMEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_PENDING`, `E_INVALIDARG`, `E_UNEXPECTED`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_OUTOFMEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t pcbEncodedVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCertStrToNameA(0U, "", 0U, nullptr, nullptr, &pcbEncodedVal, nullptr);
@@ -3154,7 +3154,7 @@ The CertStrToName function converts a null-terminated X.500 string to an encoded
 | 6 | `ppszError` | `const wchar_t**` | `out, opt` | `8/4B` | A pointer to a string pointer that receives additional error information about an input string that is not valid. |
 
 - **Returns:** Returns nonzero if successful or zero otherwise. For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `E_PENDING`, `S_OK`, `E_INVALIDARG`, `E_UNEXPECTED`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_PENDING`, `E_INVALIDARG`, `E_UNEXPECTED`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbEncodedVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCertStrToNameW(0U, L"", 0U, nullptr, nullptr, &pcbEncodedVal, nullptr);
@@ -3180,7 +3180,7 @@ The CertUnregisterPhysicalStore function removes a physical store from a specifi
 | 2 | `pwszStoreName` | `const wchar_t*` | `in` | `8/4B` | Null-terminated Unicode string that contains the name of the physical store. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE .
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertUnregisterPhysicalStore(nullptr, 0U, L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3204,7 +3204,7 @@ The CertUnregisterSystemStore function unregisters a specified system store.
 | 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | The high word of the dwFlags parameter specifies the location of the system store. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE .
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertUnregisterSystemStore(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3280,7 +3280,7 @@ The CertVerifyCTLUsage function verifies that a subject is trusted for a specifi
 | 6 | `pVerifyUsageStatus` | `const void*` | `inout` | `8/4B` | A pointer to a CTL_VERIFY_USAGE_STATUS structure. The cbSize member of the structure must to be set to the size, in bytes, of the structure, and all other fields must be set to zero before CertVerifyCTLUsage is called. |
 
 - **Returns:** If the subject is trusted for the specified usage, TRUE is returned. Otherwise, FALSE is returned. GetLastError can return one of the following error codes. The dwError member of the CTL_VERIFY_USAGE_PARA pointed to by pVerifyUsageStatus is set to the same error code.
-- **Possible Error / Status Codes:** `CRYPT_E_NO_VERIFY_USAGE_DLL`, `CRYPT_E_NO_VERIFY_USAGE_CHECK`, `CRYPT_E_VERIFY_USAGE_OFFLINE`, `CRYPT_E_NOT_IN_CTL`, `CRYPT_E_NO_TRUSTED_SIGNER`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_NO_VERIFY_USAGE_DLL`, `CRYPT_E_NO_VERIFY_USAGE_CHECK`, `CRYPT_E_VERIFY_USAGE_OFFLINE`, `CRYPT_E_NOT_IN_CTL`, `CRYPT_E_NO_TRUSTED_SIGNER`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertVerifyCTLUsage(0U, 0U, nullptr, nullptr, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3307,7 +3307,7 @@ The CertVerifyCertificateChainPolicy function checks a certificate chain to veri
 | 3 | `pPolicyStatus` | `const void*` | `inout` | `8/4B` | A pointer to a CERT_CHAIN_POLICY_STATUS structure where status information on the chain is returned. OID-specific extra status can be returned in the pvExtraPolicyStatus member of this structure. |
 
 - **Returns:** The return value indicates whether the function was able to check for the policy, it does not indicate whether the policy check failed or passed.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_FILE_NOT_FOUND`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_FILE_NOT_FOUND`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertVerifyCertificateChainPolicy("", nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3336,7 +3336,7 @@ The CertVerifyRevocation function checks the revocation status of the certificat
 | 6 | `pRevStatus` | `const void*` | `inout` | `8/4B` | Only the cbSize member of the CERT_REVOCATION_STATUS pointed to by pRevStatus needs to be set before CertVerifyRevocation is called. |
 
 - **Returns:** If the function successfully checks all of the contexts and none were revoked, the function returns TRUE .
-- **Possible Error / Status Codes:** `CRYPT_E_NO_REVOCATION_CHECK`, `CRYPT_E_NO_REVOCATION_DLL`, `CRYPT_E_NOT_IN_REVOCATION_DATABASE`, `CRYPT_E_REVOCATION_OFFLINE`, `CRYPT_E_REVOKED`, `ERROR_SUCCESS`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_NO_REVOCATION_CHECK`, `CRYPT_E_NO_REVOCATION_DLL`, `CRYPT_E_NOT_IN_REVOCATION_DATABASE`, `CRYPT_E_REVOCATION_OFFLINE`, `CRYPT_E_REVOKED`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 void* rgpvContextOut = nullptr;
 const auto res = CbNt::Layers::Crypt32::InvokeCertVerifyRevocation(0U, 0U, 0U, &rgpvContextOut, 0U, nullptr, nullptr);
@@ -3362,7 +3362,7 @@ The CertVerifySubjectCertificateContext function performs the enabled verificati
 | 2 | `pdwFlags` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD value contain verification check flags. The following flags can be set to enable verification checks on the subject certificate. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE .
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pdwFlagsVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCertVerifySubjectCertificateContext(nullptr, nullptr, &pdwFlagsVal);
@@ -3438,7 +3438,7 @@ The CryptAcquireCertificatePrivateKey function obtains the private key for a cer
 | 5 | `pfCallerFreeProvOrNCryptKey` | `std::int32_t*` | `out` | `8/4B` | The address of a BOOL variable that receives a value that indicates whether the caller must free the handle returned in the phCryptProvOrNCryptKey variable. |
 
 - **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ). For extended error information, call GetLastError . One possible error code is the following.
-- **Possible Error / Status Codes:** `NTE_BAD_PUBLIC_KEY`, `NTE_SILENT_CONTEXT`, `E_INVALIDARG`, `ERROR_CANCELLED`, `NTE_BAD_PROV_TYPE`, `ERROR_SUCCESS`, `NTE_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `NTE_BAD_PUBLIC_KEY`, `NTE_SILENT_CONTEXT`, `E_INVALIDARG`, `ERROR_CANCELLED`, `NTE_BAD_PROV_TYPE`, `NTE_INVALID_HANDLE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uintptr_t phCryptProvOrNCryptKeyVal{};
 std::uint32_t pdwKeySpecVal{};
@@ -3468,7 +3468,7 @@ The CryptBinaryToString function converts an array of bytes into a formatted str
 | 4 | `pcchString` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD variable that contains the size, in TCHAR s, of the pszString buffer. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ).
-- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `E_INVALIDARG`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `E_INVALIDARG`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char pszStringBuf[64]{};
 std::uint32_t pcchStringVal{};
@@ -3497,7 +3497,7 @@ The CryptBinaryToString function converts an array of bytes into a formatted str
 | 4 | `pcchString` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD variable that contains the size, in TCHAR s, of the pszString buffer. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ).
-- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 wchar_t pszStringBuf[64]{};
 std::uint32_t pcchStringVal{};
@@ -3521,7 +3521,7 @@ Build 26340 `CryptoAPI cryptographic` constant-return stub for `close async hand
 | 0 | `hAsync` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing async storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptCloseAsyncHandle(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3544,7 +3544,7 @@ Creates async handle within the CryptoAPI cryptographic; reaches syscall(s) `NtA
 | 1 | `phAsync` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving ph async on output. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptCreateAsyncHandle(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3554,7 +3554,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1148` | **RVA:** `0xD0A90` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptcreatekeyidentifierfromcsp)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptCreateKeyIdentifierFromCSP` in the CryptoAPI certificate and PKI library (`crypt32.dll`) creates key identifier from CSP; invokes `crypt32!CryptCreatePublicKeyInfo`, `crypt32!CryptHashPublicKeyInfo`, `crypt32!PkiDefaultCryptFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~40 decompiled lines.
 - **Direct Callees:** `crypt32!CryptCreatePublicKeyInfo`, `crypt32!CryptHashPublicKeyInfo`, `crypt32!PkiDefaultCryptFree`
@@ -3573,7 +3573,7 @@ Important This API is deprecated. New and existing software should start using C
 | 7 | `pcbHash` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that specifies the size, in bytes, of the buffer pointed to by the pbHash parameter. When the function returns, the DWORD contains the number of bytes stored in the buffer. Using SHA1 hashing, the length of the required buffer is twenty. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ). For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `CRYPT_E_BAD_ENCODE`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `CRYPT_E_BAD_ENCODE`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbHashVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptCreateKeyIdentifierFromCSP(0U, "", nullptr, 0U, 0U, nullptr, nullptr, &pcbHashVal);
@@ -3639,7 +3639,7 @@ The CryptDecodeObject function decodes a structure of the type indicated by the 
 | 6 | `pcbStructInfo` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD value specifying the size, in bytes, of the buffer pointed to by the pvStructInfo parameter. |
 
 - **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ).
-- **Possible Error / Status Codes:** `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbStructInfoVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptDecodeObject(0U, "", nullptr, 0U, 0U, nullptr, &pcbStructInfoVal);
@@ -3671,7 +3671,7 @@ The CryptDecodeObjectEx function decodes a structure of the type indicated by th
 | 7 | `pcbStructInfo` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD variable that contains the size, in bytes, of the buffer pointed to by the pvStructInfo parameter. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ).
-- **Possible Error / Status Codes:** `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbStructInfoVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptDecodeObjectEx(0U, "", nullptr, 0U, 0U, nullptr, nullptr, &pcbStructInfoVal);
@@ -3757,7 +3757,7 @@ The CryptEncodeObject function encodes a structure of the type indicated by the 
 | 4 | `pcbEncoded` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD variable that contains the size, in bytes, of the buffer pointed to by the pbEncoded parameter. |
 
 - **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ).
-- **Possible Error / Status Codes:** `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbEncodedVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptEncodeObject(0U, "", nullptr, nullptr, &pcbEncodedVal);
@@ -3787,7 +3787,7 @@ The CryptEncodeObjectEx function encodes a structure of the type indicated by th
 | 6 | `pcbEncoded` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD variable that contains the size, in bytes, of the buffer pointed to by the pvEncoded parameter. |
 
 - **Returns:** Returns nonzero if successful or zero otherwise. For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbEncodedVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptEncodeObjectEx(0U, "", nullptr, 0U, nullptr, nullptr, &pcbEncodedVal);
@@ -3817,7 +3817,7 @@ The CryptEncryptMessage function encrypts and encodes a message. In `crypt32.dll
 | 6 | `outValue` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that specifies the size, in bytes, of the buffer pointed to by the pbEncryptedBlob parameter. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ).
-- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `E_INVALIDARG`, `STATUS_WORKING_SET_LIMIT_RANGE`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `E_INVALIDARG`, `STATUS_WORKING_SET_LIMIT_RANGE`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptEncryptMessage(nullptr, 0U, nullptr, nullptr, 0U, nullptr, &outValueVal);
@@ -3828,7 +3828,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1157` | **RVA:** `0xCB110` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptenumkeyidentifierproperties)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptEnumKeyIdentifierProperties` in the CryptoAPI certificate and PKI library (`crypt32.dll`) enumerates key identifier properties; invokes `crypt32!I_CryptIsAppContainerToken`, `ntdll!RtlSetLastWin32Error`, `crypt32!ILS_ReadKeyIdElement`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0x20`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `crypt32!I_CryptIsAppContainerToken`, `ntdll!RtlSetLastWin32Error`, `crypt32!ILS_ReadKeyIdElement`, `crypt32!KeyIdElementCallback`, `crypt32!PkiDefaultCryptFree`, `crypt32!ILS_OpenAllKeyIdElements`
@@ -3846,7 +3846,7 @@ Important This API is deprecated. New and existing software should start using C
 | 6 | `pfnEnum` | `void*` | `in` | `8/4B` | A pointer to an application-defined callback function that is executed for each key identifier entry that matches the input parameters. For details about the callback functions parameters, see CRYPT_ENUM_KEYID_PROP . |
 
 - **Returns:** The CryptEnumKeyIdentifierProperties function repeatedly calls the CRYPT_ENUM_KEYID_PROP callback function until the last key identifier is enumerated or the callback function returns FALSE .
-- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptEnumKeyIdentifierProperties(nullptr, 0U, 0U, L"", nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3874,7 +3874,7 @@ The CryptEnumOIDFunction function enumerates the registered object identifier (O
 | 5 | `pfnEnumOIDFunc` | `void*` | `in` | `8/4B` | A pointer to the callback function that is executed for each OID function that matches the input parameters. For details, see CRYPT_ENUM_OID_FUNCTION . |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ). For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptEnumOIDFunction(0U, "", "", 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3956,7 +3956,7 @@ The CryptExportPublicKeyInfo function exports the public key information associa
 | 4 | `pcbInfo` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that contains the size, in bytes, of the buffer pointed to by the pInfo parameter. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ).
-- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `E_INVALIDARG`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `E_INVALIDARG`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbInfoVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptExportPublicKeyInfo(0ULL, 0U, 0U, nullptr, &pcbInfoVal);
@@ -3987,7 +3987,7 @@ The CryptExportPublicKeyInfoEx function exports the public key information assoc
 | 7 | `pcbInfo` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that contains the size, in bytes, of the buffer pointed to by the pInfo parameter. |
 
 - **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ).
-- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_INVALIDARG`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_INVALIDARG`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char pszPublicKeyObjIdBuf[64]{};
 std::uint32_t pcbInfoVal{};
@@ -4044,7 +4044,7 @@ The CryptFindCertificateKeyProvInfo function enumerates the cryptographic provid
 | 2 | `pvReserved` | `void*` | `in` | `8/4B` | Reserved for future use and must be NULL . |
 
 - **Returns:** TRUE if the function finds a private key that corresponds to the certificate's public key within a searched container ; FALSE if the function fails to find a container or a private key within a container. GetLastError returns the following error:
-- **Possible Error / Status Codes:** `NTE_NO_KEY`, `STATUS_IMAGE_NOT_AT_BASE`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `NTE_NO_KEY`, `STATUS_IMAGE_NOT_AT_BASE`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptFindCertificateKeyProvInfo(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4067,7 +4067,7 @@ The CryptFindLocalizedName function finds the localized name for the specified n
 | 0 | `pwszCryptName` | `const wchar_t*` | `in` | `8/4B` | A pointer to a specified name. An internal table is searched to compare a predefined localized name to the specified name. |
 
 - **Returns:** If the specified name is found, a pointer to the localized name is returned. The returned pointer must not be freed. If the specified name is not found, NULL is returned.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptFindLocalizedName(L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4093,7 +4093,7 @@ The CryptFindOIDInfo function retrieves the first predefined or registered CRYPT
 | 2 | `dwGroupId` | `std::uint32_t` | `in` | `4/4B` | The group identifier to use when finding OID information. Setting this parameter to zero searches all groups according to the dwKeyType parameter. |
 
 - **Returns:** Returns a pointer to a constant structure of type CRYPT_OID_INFO . The returned pointer must not be freed. When the specified key and group is not found, NULL is returned.
-- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptFindOIDInfo(0U, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4124,7 +4124,7 @@ The CryptFormatObject function formats the encoded data and returns a Unicode st
 | 8 | `pcbFormat` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a variable that specifies the size, in bytes, of the buffer pointed to by the pbFormat parameter. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If it does not succeed, the return value is FALSE . To retrieve extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbFormatVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptFormatObject(0U, 0U, 0U, nullptr, "", nullptr, 0U, nullptr, &pcbFormatVal);
@@ -4150,7 +4150,7 @@ The CryptFreeOIDFunctionAddress function releases a handle returned by CryptGetO
 | 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved for future use and must be zero. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ).
-- **Possible Error / Status Codes:** `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_PROC_NOT_FOUND`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_PROC_NOT_FOUND`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptFreeOIDFunctionAddress(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4175,7 +4175,7 @@ Retrieves async param within the CryptoAPI cryptographic; reaches syscall(s) `Nt
 | 3 | `ppfnFree` | `void*` | `out, opt` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving ppfn free on output. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char pszParamOidBuf[64]{};
 void* ppvParamOut = nullptr;
@@ -4202,8 +4202,8 @@ The CryptGetDefaultOIDDllList function acquires the list of the names of DLL fil
 | 2 | `pwszDllList` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer to receive the list of zero or more null-terminated file names. |
 | 3 | `pcchDllList` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that specifies the size, in wide characters, of the returned list pointed to by the pwszDllList parameter. |
 
-- **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ). For extended error information, call GetLastError . This function has the following error codes.
-- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ). For extended error information, call GetLastError . This function has the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t pwszDllListBuf[64]{};
 std::uint32_t pcchDllListVal{};
@@ -4233,7 +4233,7 @@ The CryptGetDefaultOIDFunctionAddress function loads the DLL that contains a def
 | 5 | `phFuncAddr` | `void*` | `inout` | `8/4B` | Used only if pwszDll is NULL . On the first call to the function, * phFuncAddr must be NULL to acquire the first installed function. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ).
-- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 void* ppvFuncAddrOut = nullptr;
 const auto res = CbNt::Layers::Crypt32::InvokeCryptGetDefaultOIDFunctionAddress(nullptr, 0U, L"", 0U, &ppvFuncAddrOut, nullptr);
@@ -4244,7 +4244,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1172` | **RVA:** `0x48D30` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptgetkeyidentifierproperty)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs. Microsoft may remove this API in future releases. The CryptGetKeyIdentifierProperty acquires a specific property from a specified key identifier.
+The CryptGetKeyIdentifierProperty acquires a specific property from a specified key identifier.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0x20`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `crypt32!I_CryptIsAppContainerToken`, `ntdll!RtlSetLastWin32Error`, `crypt32!FreeKeyIdElement`, `crypt32!PkiDefaultCryptFree`, `crypt32!ILS_ReadKeyIdElement`, `crypt32!DecodeKeyIdElement`, `crypt32!GetCallerProperty`
@@ -4263,7 +4263,7 @@ Important This API is deprecated. New and existing software should start using C
 | 6 | `pcbData` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that contains the size, in bytes, of the buffer pointed to by the pvData parameter. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ). For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbDataVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptGetKeyIdentifierProperty(nullptr, 0U, 0U, L"", nullptr, nullptr, &pcbDataVal);
@@ -4291,7 +4291,7 @@ The CryptGetMessageCertificates function returns the handle of an open certifica
 | 4 | `cbSignedBlob` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the signed message. |
 
 - **Returns:** Returns the certificate store containing the message's certificates and CRLs. For an error, NULL is returned.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `E_OUTOFMEMORY`, `ERROR_CALL_NOT_IMPLEMENTED`, `E_UNEXPECTED`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `CRYPT_E_PENDING_CLOSE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `E_OUTOFMEMORY`, `ERROR_CALL_NOT_IMPLEMENTED`, `E_UNEXPECTED`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `CRYPT_E_PENDING_CLOSE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptGetMessageCertificates(0U, 0ULL, 0U, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4315,7 +4315,7 @@ The CryptGetMessageSignerCount function returns the number of signers of a signe
 | 2 | `cbSignedBlob` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the signed message. |
 
 - **Returns:** Returns the number of signers of a signed message, zero when there are no signers, and minus one (–1) for an error.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_MSG_ERROR`, `CRYPT_E_OID_FORMAT`, `CRYPT_E_UNEXPECTED_ENCODING`, `CRYPT_E_UNKNOWN_ALGO`, `CRYPT_E_ATTRIBUTES_MISSING`, `CRYPT_E_INVALID_INDEX`, `CRYPT_E_NOT_DECRYPTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_MSG_ERROR`, `CRYPT_E_OID_FORMAT`, `CRYPT_E_UNEXPECTED_ENCODING`, `CRYPT_E_UNKNOWN_ALGO`, `CRYPT_E_ATTRIBUTES_MISSING`, `CRYPT_E_INVALID_INDEX`, `CRYPT_E_NOT_DECRYPTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptGetMessageSignerCount(0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4344,7 +4344,7 @@ The CryptGetOIDFunctionAddress function searches the list of registered and inst
 | 5 | `phFuncAddr` | `void*` | `out` | `8/4B` | If a match is found, phFuncAddr points to the function handle. The reference count for the handle is incremented. |
 
 - **Returns:** If the function succeeds and a match is found, the function returns nonzero ( TRUE ). If the function fails or no match is found, it returns zero ( FALSE ). For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 void* ppvFuncAddrOut = nullptr;
 const auto res = CbNt::Layers::Crypt32::InvokeCryptGetOIDFunctionAddress(nullptr, 0U, "", 0U, &ppvFuncAddrOut, nullptr);
@@ -4374,7 +4374,7 @@ The CryptGetOIDFunctionValue function queries a value associated with an OID. Th
 | 6 | `pcbValueData` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that specifies the size, in bytes, of the buffer pointed to by the pbValueData . |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ). For extended error information, call GetLastError . This function has the following error code.
-- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 std::uint32_t pdwValueTypeVal{};
 std::uint32_t pcbValueDataVal{};
@@ -4386,7 +4386,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1177` | **RVA:** `0x19740` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-crypthashcertificate)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs. Microsoft may remove this API in future releases. The CryptHashCertificate function hashes the entire encoded content of a certificate including its signature.
+The CryptHashCertificate function hashes the entire encoded content of a certificate including its signature.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `ntdll!MD5Init`, `ntdll!MD5Update`, `ntdll!MD5Final`, `ntdll!A_SHAInit`, `ntdll!A_SHAUpdate`, `ntdll!A_SHAFinal`, `crypt32!I_CryptGetDefaultCryptProv`, `cryptsp!CryptCreateHash`, `cryptsp!CryptHashData`
@@ -4405,7 +4405,7 @@ Important This API is deprecated. New and existing software should start using C
 | 6 | `pcbComputedHash` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that contains the size, in bytes, of the buffer pointed to by the pbComputedHash parameter. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ). For extended error information, call GetLastError . Note Errors from the called functions CryptCreateHash , CryptGetHashParam and CryptHashData might be propagated to this function.
-- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbComputedHashVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptHashCertificate(0ULL, 0U, 0U, nullptr, 0U, nullptr, &pcbComputedHashVal);
@@ -4436,7 +4436,7 @@ The CryptHashCertificate2 function hashes a block of data by using a CNG hash pr
 | 6 | `pcbComputedHash` | `std::uint32_t*` | `inout` | `8/4B` | The address of a DWORD variable that, on entry, contains the size, in bytes, of the pbComputedHash buffer. After this function returns, this variable contains the number of bytes copied to the pbComputedHash buffer. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ).
-- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 std::uint32_t pcbComputedHashVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptHashCertificate2(L"", 0U, nullptr, nullptr, 0U, nullptr, &pcbComputedHashVal);
@@ -4467,7 +4467,7 @@ The CryptHashMessage function creates a hash of the message. In `crypt32.dll`, i
 | 8 | `pcbComputedHash` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a DWORD that specifies the size, in bytes, of the buffer pointed to by the pbComputedHash parameter. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ).
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_MORE_DATA`, `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_UNKNOWN_ALGO`, `CRYPT_E_OID_FORMAT`, `E_OUTOFMEMORY`, `CRYPT_E_MSG_ERROR`, `CRYPT_E_UNEXPECTED_ENCODING`, `CRYPT_E_ATTRIBUTES_MISSING`, `CRYPT_E_INVALID_INDEX`, `CRYPT_E_NOT_DECRYPTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_MORE_DATA`, `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_UNKNOWN_ALGO`, `CRYPT_E_OID_FORMAT`, `E_OUTOFMEMORY`, `CRYPT_E_MSG_ERROR`, `CRYPT_E_UNEXPECTED_ENCODING`, `CRYPT_E_ATTRIBUTES_MISSING`, `CRYPT_E_INVALID_INDEX`, `CRYPT_E_NOT_DECRYPTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbHashedBlobVal{};
 std::uint32_t pcbComputedHashVal{};
@@ -4479,7 +4479,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1180` | **RVA:** `0x1BED0` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-crypthashpublickeyinfo)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptHashPublicKeyInfo` in the CryptoAPI certificate and PKI library (`crypt32.dll`) hashes public key info; invokes `crypt32!CryptEncodeObjectEx`, `crypt32!CryptHashCertificate`, `crypt32!PkiDefaultCryptFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `crypt32!CryptEncodeObjectEx`, `crypt32!CryptHashCertificate`, `crypt32!PkiDefaultCryptFree`
@@ -4498,7 +4498,7 @@ Important This API is deprecated. New and existing software should start using C
 | 6 | `pcbComputedHash` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that contains the size, in bytes, of the buffer pointed to by the pbComputedHash parameter. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ).
-- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `CRYPT_E_BAD_ENCODE`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `CRYPT_E_BAD_ENCODE`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbComputedHashVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptHashPublicKeyInfo(0ULL, 0U, 0U, 0U, nullptr, nullptr, &pcbComputedHashVal);
@@ -4509,7 +4509,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1181` | **RVA:** `0x89820` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-crypthashtobesigned)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptHashToBeSigned` in the CryptoAPI certificate and PKI library (`crypt32.dll`) hashes to be signed; invokes `crypt32!CryptDecodeObjectEx`, `crypt32!CryptFindOIDInfo`, `crypt32!I_CryptCNGHashToBeSigned`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `crypt32!CryptDecodeObjectEx`, `crypt32!CryptFindOIDInfo`, `crypt32!I_CryptCNGHashToBeSigned`, `kernelbase!GetLastError`, `crypt32!PkiDefaultCryptFree`, `ntdll!RtlSetLastWin32Error`, `crypt32!DefaultHashCertificate`, `cryptsp!CryptCreateHash`, `cryptsp!CryptHashData`, `cryptsp!CryptGetHashParam`
@@ -4527,7 +4527,7 @@ Important This API is deprecated. New and existing software should start using C
 | 5 | `pcbComputedHash` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that contains the size, in bytes, of the buffer pointed to by the pbComputedHash parameter. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ).
-- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `NTE_BAD_ALGID`, `CRYPT_E_BAD_ENCODE`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_RXACT_STATE_CREATED`, `STATUS_THREAD_WAS_SUSPENDED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `NTE_BAD_ALGID`, `CRYPT_E_BAD_ENCODE`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_RXACT_STATE_CREATED`, `STATUS_THREAD_WAS_SUSPENDED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbComputedHashVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptHashToBeSigned(0ULL, 0U, nullptr, 0U, nullptr, &pcbComputedHashVal);
@@ -4554,7 +4554,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 3 | `auxInfo` | `void*` | `in, opt` | `8/4B` | This parameter must be NULL . |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ).
-- **Possible Error / Status Codes:** `ERROR_UNSUPPORTED_TYPE`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_UNSUPPORTED_TYPE`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uintptr_t cryptProvOutVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptImportPKCS8(CbNt::Layers::CryptPkcs8ImportParams{}, 0U, &cryptProvOutVal, nullptr);
@@ -4565,7 +4565,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1183` | **RVA:** `0x3BD70` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptimportpublickeyinfo)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptImportPublicKeyInfo` in the CryptoAPI certificate and PKI library (`crypt32.dll`) imports public key info; invokes `crypt32!GetDllProcAddr`, `crypt32!CryptFreeOIDFunctionAddress`, `cryptsp!CryptImportKey`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `crypt32!GetDllProcAddr`, `crypt32!CryptFreeOIDFunctionAddress`, `cryptsp!CryptImportKey`, `crypt32!PkiDefaultCryptFree`, `ntdll!RtlSetLastWin32Error`, `kernelbase!GetLastError`, `crypt32!ReleaseDll`, `ucrtbase!_o_atol`, `kernelbase!CompareStringA`, `crypt32!GetRegOIDFunctionAddress`
@@ -4581,7 +4581,7 @@ Important This API is deprecated. New and existing software should start using C
 | 3 | `phKey` | `std::uintptr_t*` | `out` | `8/4B` | The address of an HCRYPTKEY variable that receives the handle of the imported public key. When you have finished using the public key, release the handle by calling the CryptDestroyKey function. |
 
 - **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ).
-- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `E_INVALIDARG`, `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `EINVAL`, `ERANGE`, `STATUS_IMAGE_NOT_AT_BASE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `E_INVALIDARG`, `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `EINVAL`, `ERANGE`, `STATUS_IMAGE_NOT_AT_BASE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uintptr_t phKeyVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptImportPublicKeyInfo(0ULL, 0U, nullptr, &phKeyVal);
@@ -4592,7 +4592,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1184` | **RVA:** `0x39FA0` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptimportpublickeyinfoex)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptImportPublicKeyInfoEx` in the CryptoAPI certificate and PKI library (`crypt32.dll`) imports public key info extended; invokes `crypt32!CryptFreeOIDFunctionAddress`, `ntdll!RtlEnterCriticalSection`, `crypt32!AddRefDll`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `EnterCriticalSection`.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -4612,7 +4612,7 @@ Important This API is deprecated. New and existing software should start using C
 | 6 | `phKey` | `std::uintptr_t*` | `out` | `8/4B` | The address of an HCRYPTKEY variable that receives the handle of the imported public key. When you have finished using the public key, release the handle by calling the CryptDestroyKey function. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ).
-- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `E_INVALIDARG`, `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `EINVAL`, `STATUS_IMAGE_NOT_AT_BASE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `E_INVALIDARG`, `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `EINVAL`, `STATUS_IMAGE_NOT_AT_BASE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uintptr_t phKeyVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptImportPublicKeyInfoEx(0ULL, 0U, nullptr, 0U, 0U, nullptr, &phKeyVal);
@@ -4640,7 +4640,7 @@ The CryptImportPublicKeyInfoEx2 function imports a public key into the CNG asymm
 | 4 | `phKey` | `void*` | `out` | `8/4B` | The address of a BCRYPT_KEY_HANDLE variable that receives the handle of the imported key. When this handle is no longer needed, you must release it by calling the BCryptDestroyKey function. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ). For extended error information, call GetLastError . Possible error codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `E_INVALIDARG`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `E_INVALIDARG`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptImportPublicKeyInfoEx2(0U, nullptr, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4665,7 +4665,7 @@ The CryptInitOIDFunctionSet initializes and returns the handle of the OID functi
 | 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved for future use and must be zero. |
 
 - **Returns:** Returns the handle of the OID function set identified by pszFuncName , or NULL if the function fails.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptInitOIDFunctionSet("", 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4675,7 +4675,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1187` | **RVA:** `0xE6650` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptinstalldefaultcontext)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs. Microsoft may remove this API in future releases. The CryptInstallDefaultContext function installs a specific provider to be the default context provider for the specified algorithm.
+The CryptInstallDefaultContext function installs a specific provider to be the default context provider for the specified algorithm.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `EnterCriticalSection`.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -4694,7 +4694,7 @@ Important This API is deprecated. New and existing software should start using C
 | 5 | `phDefaultContext` | `void*` | `out` | `8/4B` | The address of an HCRYPTDEFAULTCONTEXT variable that receives the default context handle. This handle is passed to the CryptUninstallDefaultContext function to uninstall the default context provider. |
 
 - **Returns:** If the function succeeds, the return value is nonzero (TRUE). If the function fails, the return value is zero (FALSE). For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptInstallDefaultContext(0ULL, 0U, nullptr, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4722,7 +4722,7 @@ The CryptInstallOIDFunctionAddress function installs a set of callable object id
 | 5 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | By default, a new function set is installed at the end of the list of function sets. Setting the CRYPT_INSTALL_OID_FUNC_BEFORE_FLAG flag installs the function set at the beginning of the list. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptInstallOIDFunctionAddress(nullptr, 0U, "", 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4747,7 +4747,7 @@ Routine `CryptLoadSip` in the CryptoAPI certificate and PKI library (`crypt32.dl
 | 2 | `pSipDispatch` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing sip dispatch storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptLoadSip(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4770,7 +4770,7 @@ The CryptMemAlloc function allocates memory for a buffer. It is used by all Cryp
 | 0 | `cbSize` | `std::uint32_t` | `in` | `4/4B` | Number of bytes to be allocated. |
 
 - **Returns:** Returns a pointer to the buffer allocated. If the function fails, NULL is returned. When you have finished using the buffer, free the memory by calling the CryptMemFree function.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptMemAlloc(0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4793,7 +4793,7 @@ The CryptMemFree function frees memory allocated by CryptMemAlloc or CryptMemRea
 | 0 | `pv` | `void*` | `in` | `8/4B` | A pointer to the buffer to be freed. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Crypt32::InvokeCryptMemFree(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -4843,7 +4843,7 @@ The CryptMsgCalculateEncodedLength function calculates the maximum number of byt
 | 5 | `cbData` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the content. |
 
 - **Returns:** Returns the required length for an encoded cryptographic message. This length might not be the exact length but it will not be less than the required length.
-- **Possible Error / Status Codes:** `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_UNKNOWN_ALGO`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_UNKNOWN_ALGO`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char pszInnerContentObjIDBuf[64]{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptMsgCalculateEncodedLength(0U, 0U, 0U, nullptr, pszInnerContentObjIDBuf, 0U);
@@ -4868,7 +4868,7 @@ The CryptMsgClose function closes a cryptographic message handle. At each call t
 | 0 | `hCryptMsg` | `void*` | `in` | `8/4B` | Handle of the cryptographic message to be closed. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ). For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptMsgClose(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4895,7 +4895,7 @@ The CryptMsgControl function performs a control operation after a message has be
 | 3 | `pvCtrlPara` | `const void*` | `in` | `8/4B` | A pointer to a structure determined by the value of dwCtrlType . |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero and the GetLastError function returns an Abstract Syntax Notation One (ASN.1) encoding/decoding error.
-- **Possible Error / Status Codes:** `CRYPT_E_ALREADY_DECRYPTED`, `CRYPT_E_AUTH_ATTR_MISSING`, `CRYPT_E_BAD_ENCODE`, `CRYPT_E_CONTROL_TYPE`, `CRYPT_E_HASH_VALUE`, `CRYPT_E_INVALID_INDEX`, `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_OID_FORMAT`, `CRYPT_E_RECIPIENT_NOT_FOUND`, `CRYPT_E_SIGNER_NOT_FOUND`, `CRYPT_E_UNKNOWN_ALGO`, `CRYPT_E_UNEXPECTED_ENCODING`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CRYPT_E_ALREADY_DECRYPTED`, `CRYPT_E_AUTH_ATTR_MISSING`, `CRYPT_E_BAD_ENCODE`, `CRYPT_E_CONTROL_TYPE`, `CRYPT_E_HASH_VALUE`, `CRYPT_E_INVALID_INDEX`, `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_OID_FORMAT`, `CRYPT_E_RECIPIENT_NOT_FOUND`, `CRYPT_E_SIGNER_NOT_FOUND`, `CRYPT_E_UNKNOWN_ALGO`, `CRYPT_E_UNEXPECTED_ENCODING`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptMsgControl(nullptr, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4920,7 +4920,7 @@ The CryptMsgCountersign function countersigns an existing signature in a message
 | 3 | `rgCountersigners` | `const void*` | `in` | `8/4B` | Array of countersigners' CMSG_SIGNER_ENCODE_INFO structures. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ).
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_MORE_DATA`, `CRYPT_E_ATTRIBUTES_MISSING`, `CRYPT_E_INVALID_INDEX`, `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_NOT_DECRYPTED`, `CRYPT_E_OID_FORMAT`, `CRYPT_E_UNEXPECTED_ENCODING`, `CRYPT_E_UNKNOWN_ALGO`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_MORE_DATA`, `CRYPT_E_ATTRIBUTES_MISSING`, `CRYPT_E_INVALID_INDEX`, `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_NOT_DECRYPTED`, `CRYPT_E_OID_FORMAT`, `CRYPT_E_UNEXPECTED_ENCODING`, `CRYPT_E_UNKNOWN_ALGO`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptMsgCountersign(nullptr, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4949,7 +4949,7 @@ The CryptMsgCountersignEncoded function countersigns an existing PKCS #7 message
 | 6 | `pcbCountersignature` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a variable that specifies the size, in bytes, of the buffer pointed to by the pbCountersignature parameter. When the function returns, the variable pointed to by the pcbCountersignature parameter contains the number of bytes stored in the buffer. |
 
 - **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ).
-- **Possible Error / Status Codes:** `CRYPT_E_OID_FORMAT`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_UNKNOWN_ALGO`, `CRYPT_E_MSG_ERROR`, `CRYPT_E_UNEXPECTED_ENCODING`, `CRYPT_E_ATTRIBUTES_MISSING`, `CRYPT_E_INVALID_INDEX`, `CRYPT_E_NOT_DECRYPTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_OID_FORMAT`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_UNKNOWN_ALGO`, `CRYPT_E_MSG_ERROR`, `CRYPT_E_UNEXPECTED_ENCODING`, `CRYPT_E_ATTRIBUTES_MISSING`, `CRYPT_E_INVALID_INDEX`, `CRYPT_E_NOT_DECRYPTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbCountersignatureVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptMsgCountersignEncoded(0U, nullptr, 0U, 0U, nullptr, nullptr, &pcbCountersignatureVal);
@@ -5000,7 +5000,7 @@ The CryptMsgEncodeAndSignCTL function encodes a CTL and creates a signed message
 | 5 | `pcbEncoded` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that specifies the size, in bytes, of the pbEncoded buffer. When the function returns, the DWORD contains the number of bytes stored or to be stored in the buffer. |
 
 - **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ). To get extended error information, call GetLastError . Errors can be propagated from calls to CryptMsgOpenToEncode and CryptMsgUpdate .
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_UNKNOWN_ALGO`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_UNKNOWN_ALGO`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbEncodedVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptMsgEncodeAndSignCTL(0U, nullptr, nullptr, 0U, nullptr, &pcbEncodedVal);
@@ -5029,7 +5029,7 @@ The CryptMsgGetAndVerifySigner function verifies a cryptographic message's signa
 | 5 | `pdwSignerIndex` | `std::uint32_t*` | `inout, opt` | `8/4B` | If the signature is verified, pdwSigner is updated to point to the index of the signer in the array of signers. This parameter can be NULL if the application has no need for the index of the signer. |
 
 - **Returns:** If the function succeeds, the return value is nonzero (TRUE). If the function fails, the return value is zero (FALSE). For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `CRYPT_E_ATTRIBUTES_MISSING`, `CRYPT_E_INVALID_INDEX`, `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_NOT_DECRYPTED`, `CRYPT_E_OID_FORMAT`, `CRYPT_E_UNEXPECTED_ENCODING`, `E_INVALIDARG`, `ERROR_MORE_DATA`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CRYPT_E_ATTRIBUTES_MISSING`, `CRYPT_E_INVALID_INDEX`, `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_NOT_DECRYPTED`, `CRYPT_E_OID_FORMAT`, `CRYPT_E_UNEXPECTED_ENCODING`, `E_INVALIDARG`, `ERROR_MORE_DATA`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t pdwSignerIndexVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptMsgGetAndVerifySigner(nullptr, 0U, nullptr, 0U, nullptr, &pdwSignerIndexVal);
@@ -5058,7 +5058,7 @@ The CryptMsgGetParam function acquires a message parameter after a cryptographic
 | 4 | `pcbData` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a variable that specifies the size, in bytes, of the buffer pointed to by the pvData parameter. When the function returns, the variable pointed to by the pcbData parameter contains the number of bytes stored in the buffer. |
 
 - **Returns:** If the function succeeds, the return value is nonzero (TRUE). If the function fails, the return value is zero (FALSE).
-- **Possible Error / Status Codes:** `CRYPT_E_ATTRIBUTES_MISSING`, `CRYPT_E_INVALID_INDEX`, `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_NOT_DECRYPTED`, `CRYPT_E_OID_FORMAT`, `CRYPT_E_UNEXPECTED_ENCODING`, `E_INVALIDARG`, `ERROR_MORE_DATA`, `ERROR_INVALID_DATA`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CRYPT_E_ATTRIBUTES_MISSING`, `CRYPT_E_INVALID_INDEX`, `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_NOT_DECRYPTED`, `CRYPT_E_OID_FORMAT`, `CRYPT_E_UNEXPECTED_ENCODING`, `E_INVALIDARG`, `ERROR_MORE_DATA`, `ERROR_INVALID_DATA`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t pcbDataVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptMsgGetParam(nullptr, 0U, 0U, nullptr, &pcbDataVal);
@@ -5087,7 +5087,7 @@ The CryptMsgOpenToDecode function opens a cryptographic message for decoding and
 | 5 | `pStreamInfo` | `const void*` | `in, opt` | `8/4B` | When streaming is not being used, this parameter must be set to NULL . Note Streaming is not used with CMSG_HASHED messages. |
 
 - **Returns:** If the function succeeds, the function returns the handle of the opened message. If the function fails, it returns NULL . For extended error information, call GetLastError . The following table lists the error codes most commonly returned by the GetLastError function.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptMsgOpenToDecode(0U, 0U, 0U, 0ULL, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5115,7 +5115,7 @@ The CryptMsgOpenToEncode function opens a cryptographic message for encoding and
 | 5 | `pStreamInfo` | `const void*` | `in` | `8/4B` | When streaming is being used, this parameter is the address of a CMSG_STREAM_INFO structure. |
 
 - **Returns:** If the function succeeds, it returns a handle to the opened message. This handle must be closed when it is no longer needed by passing it to the CryptMsgClose function.
-- **Possible Error / Status Codes:** `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_OID_FORMAT`, `CRYPT_E_UNKNOWN_ALGO`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_OID_FORMAT`, `CRYPT_E_UNKNOWN_ALGO`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char pszInnerContentObjIDBuf[64]{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptMsgOpenToEncode(0U, 0U, 0U, nullptr, pszInnerContentObjIDBuf, nullptr);
@@ -5145,7 +5145,7 @@ The CryptMsgSignCTL function creates a signed message containing an encoded CTL.
 | 6 | `pcbEncoded` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD specifying the size, in bytes, of the pbEncoded buffer. When the function returns, the DWORD contains the number of bytes stored or to be stored in the buffer. |
 
 - **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ). For extended error information, call GetLastError . This function can return errors propagated from calls to CryptMsgOpenToEncode and CryptMsgUpdate .
-- **Possible Error / Status Codes:** `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_UNKNOWN_ALGO`, `E_INVALIDARG`, `CRYPT_E_OID_FORMAT`, `E_OUTOFMEMORY`, `CRYPT_E_MSG_ERROR`, `CRYPT_E_UNEXPECTED_ENCODING`, `CRYPT_E_ATTRIBUTES_MISSING`, `CRYPT_E_INVALID_INDEX`, `CRYPT_E_NOT_DECRYPTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_UNKNOWN_ALGO`, `E_INVALIDARG`, `CRYPT_E_OID_FORMAT`, `E_OUTOFMEMORY`, `CRYPT_E_MSG_ERROR`, `CRYPT_E_UNEXPECTED_ENCODING`, `CRYPT_E_ATTRIBUTES_MISSING`, `CRYPT_E_INVALID_INDEX`, `CRYPT_E_NOT_DECRYPTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbEncodedVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptMsgSignCTL(0U, nullptr, 0U, nullptr, 0U, nullptr, &pcbEncodedVal);
@@ -5173,7 +5173,7 @@ The CryptMsgUpdate function adds contents to a cryptographic message. The use of
 | 3 | `fFinal` | `std::int32_t` | `in` | `4/4B` | Indicates that the last block of data for encoding or decoding is being processed. |
 
 - **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ).
-- **Possible Error / Status Codes:** `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_MSG_ERROR`, `CRYPT_E_OID_FORMAT`, `CRYPT_E_UNEXPECTED_ENCODING`, `CRYPT_E_UNKNOWN_ALGO`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_MSG_ERROR`, `CRYPT_E_OID_FORMAT`, `CRYPT_E_UNEXPECTED_ENCODING`, `CRYPT_E_UNKNOWN_ALGO`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptMsgUpdate(nullptr, nullptr, 0U, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5202,7 +5202,7 @@ The CryptMsgVerifyCountersignatureEncoded function verifies a countersignature i
 | 6 | `pciCountersigner` | `const void*` | `in` | `8/4B` | A pointer to a CERT_INFO that includes with the issuer and serial number of the countersigner. For more information, see Remarks. |
 
 - **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ).
-- **Possible Error / Status Codes:** `CRYPT_E_AUTH_ATTR_MISSING`, `CRYPT_E_HASH_VALUE`, `CRYPT_E_UNEXPECTED_ENCODING`, `CRYPT_E_UNKNOWN_ALGO`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_AUTH_ATTR_MISSING`, `CRYPT_E_HASH_VALUE`, `CRYPT_E_UNEXPECTED_ENCODING`, `CRYPT_E_UNKNOWN_ALGO`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptMsgVerifyCountersignatureEncoded(0ULL, 0U, nullptr, 0U, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5234,7 +5234,7 @@ The CryptMsgVerifyCountersignatureEncodedEx function verifies that the pbSignerI
 | 9 | `pvExtra` | `void*` | `in` | `8/4B` | If you set the dwFlags parameter to CMSG_VERIFY_COUNTER_SIGN_ENABLE_STRONG_FLAG , set this parameter ( pvExtra ) to point to a CERT_STRONG_SIGN_PARA structure that contains the parameters used to check the signature strength. |
 
 - **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ).
-- **Possible Error / Status Codes:** `CRYPT_E_AUTH_ATTR_MISSING`, `CRYPT_E_HASH_VALUE`, `CRYPT_E_UNEXPECTED_ENCODING`, `CRYPT_E_UNKNOWN_ALGO`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_AUTH_ATTR_MISSING`, `CRYPT_E_HASH_VALUE`, `CRYPT_E_UNEXPECTED_ENCODING`, `CRYPT_E_UNKNOWN_ALGO`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptMsgVerifyCountersignatureEncodedEx(0ULL, 0U, nullptr, 0U, nullptr, 0U, 0U, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5257,7 +5257,7 @@ Routine `CryptObjectLocatorFree` in the CryptoAPI certificate and PKI library (`
 | 0 | `targetObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing target object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Crypt32::InvokeCryptObjectLocatorFree(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -5281,7 +5281,7 @@ Routine `CryptObjectLocatorGet` in the CryptoAPI certificate and PKI library (`c
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptObjectLocatorGet(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5304,7 +5304,7 @@ Routine `CryptObjectLocatorGetContent` in the CryptoAPI certificate and PKI libr
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `NTE_BAD_DATA`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `NTE_BAD_DATA`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptObjectLocatorGetContent(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5327,7 +5327,7 @@ Routine `CryptObjectLocatorGetUpdated` in the CryptoAPI certificate and PKI libr
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptObjectLocatorGetUpdated(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5354,7 +5354,7 @@ Routine `CryptObjectLocatorInitialize` in the CryptoAPI certificate and PKI libr
 | 4 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `NTE_BAD_DATA`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `NTE_BAD_DATA`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptObjectLocatorInitialize("", 0U, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5400,7 +5400,7 @@ Routine `CryptObjectLocatorRelease` in the CryptoAPI certificate and PKI library
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Crypt32::InvokeCryptObjectLocatorRelease(0U, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -5428,7 +5428,7 @@ The CryptProtectData function performs encryption on the data in a DATA_BLOB) st
 | 6 | `pDataOut` | `void*` | `out` | `8/4B` | A pointer to a DATA_BLOB) structure that receives the encrypted data. When you have finished using the DATA_BLOB structure, free its pbData member by calling the LocalFree function. |
 
 - **Returns:** If the function succeeds, the function returns TRUE. If the function fails, it returns FALSE. For extended error information, call GetLastError.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptProtectData(nullptr, L"", nullptr, nullptr, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5451,7 +5451,7 @@ The CryptProtectMemory function encrypts memory to prevent others from viewing s
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter can be one of the following flags. You must specify the same flag when encrypting and decrypting the memory. |
 
 - **Returns:** If the function succeeds, the function returns TRUE . If the function fails, it returns FALSE . For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_FAIL`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_FAIL`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptProtectMemory(nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5461,7 +5461,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1210` | **RVA:** `0x46240` | **CC:** `stdcall` | **x86 stack:** `44B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptqueryobject)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptQueryObject` in the CryptoAPI certificate and PKI library (`crypt32.dll`) queries object; invokes `crypt32!I_CryptQueryObject`, `crypt32!DecodeBlobA`, `crypt32!Pki_strnicmp`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwExpectedFormatTypeFlags & 0xE`, `dwExpectedContentTypeFlags & 0x7FFE`, `dwExpectedContentTypeFlags & 0x400`, `FileInformation & 0x10`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `crypt32!I_CryptQueryObject`, `crypt32!DecodeBlobA`, `crypt32!Pki_strnicmp`, `crypt32!RetrieveBLOBFromFile`, `kernelbase!GetFileAttributesExW`, `crypt32!DecodeBlobW`, `crypt32!CryptSIPRetrieveSubjectGuidForCatalogFile`, `crypt32!DecodeAsciiHex`, `kernelbase!GetLastError`, `kernelbase!CloseHandle`
@@ -5484,7 +5484,7 @@ Important This API is deprecated. New and existing software should start using C
 | 10 | `ppvContext` | `void**` | `out` | `8/4B` | A pointer to a pointer that receives additional information about the object. The format of this data depends on the value received by the dwContentType parameter. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SECURITY_DESCR`, `E_UNEXPECTED`, `ERROR_BAD_LENGTH`, `STATUS_NO_MEMORY`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NAME_TOO_LONG`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SECURITY_DESCR`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SECURITY_DESCR`, `E_UNEXPECTED`, `ERROR_BAD_LENGTH`, `STATUS_NO_MEMORY`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SECURITY_DESCR`
 ```cpp
 std::uint32_t pdwMsgAndCertEncodingTypeVal{};
 std::uint32_t pdwContentTypeVal{};
@@ -5514,7 +5514,7 @@ The CryptRegisterDefaultOIDFunction registers a DLL containing the default funct
 | 3 | `pwszDll` | `const wchar_t*` | `in, opt` | `8/4B` | Optional environment-variable string to be expanded using ExpandEnvironmentStrings function before loading the DLL. |
 
 - **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ).
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `ERROR_FILE_EXISTS`, `E_INVALIDARG`, `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `ERROR_FILE_EXISTS`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptRegisterDefaultOIDFunction(0U, "", 0U, L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5541,7 +5541,7 @@ The CryptRegisterOIDFunction function registers a DLL that contains the function
 | 4 | `pszOverrideFuncName` | `const char*` | `in` | `8/4B` | String that specifies a name for the function exported in the DLL. If pszOverrideFuncName is NULL , the function name specified by pszFuncName is used. |
 
 - **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptRegisterOIDFunction(0U, "", "", L"", "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5565,7 +5565,7 @@ The CryptRegisterOIDInfo function registers the OID information specified in the
 | 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | By default, the registered OID information is installed after Crypt32.dll's OID entries. If CRYPT_INSTALL_OID_INFO_BEFORE_FLAG is set, new OID information is install before Crypt32.dll's entries. |
 
 - **Returns:** If the function succeeds, the return value is nonzero (TRUE). If the function fails, the return value is zero (FALSE).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptRegisterOIDInfo(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5596,7 +5596,7 @@ The CryptRetrieveTimeStamp function encodes a time stamp request and retrieves t
 | 9 | `phStore` | `void*` | `out, opt` | `8/4B` | The handle of a certificate store initialized with certificates from the time stamp response. |
 
 - **Returns:** If the function is unable to retrieve, decode, and validate the time stamp context, it returns FALSE . For extended error information, call the GetLastError function.
-- **Possible Error / Status Codes:** `NTE_BAD_ALGID`, `NTE_BAD_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_MORE_DATA`, `E_OUTOFMEMORY`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `E_INVALIDARG`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `NTE_BAD_ALGID`, `NTE_BAD_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_MORE_DATA`, `E_OUTOFMEMORY`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `E_INVALIDARG`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptRetrieveTimeStamp(L"", 0U, 0U, "", nullptr, nullptr, 0U, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5619,7 +5619,7 @@ The CryptSIPAddProvider function registers functions that are exported by a give
 | 0 | `psNewProv` | `void*` | `in` | `8/4B` | A pointer to a SIP_ADD_NEWPROVIDER structure that specifies the DLL file and function names to register. |
 
 - **Returns:** The return value is TRUE if the function succeeds; FALSE if the function fails. If the function fails, call the GetLastError function to determine the reason for failure.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptSIPAddProvider(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5642,8 +5642,8 @@ The SIP_SUBJECTINFO structure, the digest algorithm, and an encoding attribute. 
 | 1 | `pcbIndirectData` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a SIP_INDIRECT_DATA structure. |
 | 2 | `pIndirectData` | `void*` | `out` | `8/4B` | A pointer to a SIP_INDIRECT_DATA structure to receive the catalog item. |
 
-- **Returns:** The return value is TRUE if the function succeeds; otherwise, FALSE . If this function returns FALSE , additional error information can be obtained by calling the GetLastError function. GetLastError will return one of the following error codes.
-- **Possible Error / Status Codes:** `ERROR_BAD_FORMAT`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `NTE_BAD_ALGID`, `TRUST_E_SUBJECT_FORM_UNKNOWN`, `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** The return value is TRUE if the function succeeds; otherwise, FALSE . If this function returns FALSE , additional error information can be obtained by calling the GetLastError function. GetLastError will return one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_BAD_FORMAT`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `NTE_BAD_ALGID`, `TRUST_E_SUBJECT_FORM_UNKNOWN`, `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbIndirectDataVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptSIPCreateIndirectData(nullptr, &pcbIndirectDataVal, nullptr);
@@ -5668,7 +5668,7 @@ The CryptSIPGetCaps function retrieves the capabilities of a subject interface p
 | 1 | `pCaps` | `void*` | `inout` | `8/4B` | Pointer to a SIP_CAP_SET structure that defines the capabilities of an SIP. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptSIPGetCaps(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5692,10 +5692,10 @@ Routine `CryptSIPGetSealedDigest` in the CryptoAPI certificate and PKI library (
 | 1 | `pSig` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying sig input data. |
 | 2 | `dwSig` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying sig. |
 | 3 | `pbDigest` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing pb digest storage. |
-| 4 | `pcbDigest` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing digest storage. |
+| 4 | `pcbDigest` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) referencing digest storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbDigestVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptSIPGetSealedDigest(nullptr, nullptr, 0U, nullptr, &pcbDigestVal);
@@ -5722,7 +5722,7 @@ The CryptSIPGetSignedDataMsg function retrieves an Authenticode signature from t
 | 4 | `pbSignedDataMsg` | `std::uint8_t*` | `out` | `8/4B` | A pointer to a buffer to receive the returned Authenticode signature. To determine the size of the buffer needed, set the pbSignedDataMsg parameter to NULL and call the CryptSIPGetSignedDataMsg function. |
 
 - **Returns:** If the function succeeds, the function returns TRUE . If the function fails, it returns FALSE . For extended error information, call GetLastError . Some possible error codes follow.
-- **Possible Error / Status Codes:** `CRYPT_E_NO_MATCH`, `ERROR_BAD_FORMAT`, `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `TRUST_E_SUBJECT_FORM_UNKNOWN`, `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_NO_MATCH`, `ERROR_BAD_FORMAT`, `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `TRUST_E_SUBJECT_FORM_UNKNOWN`, `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pdwEncodingTypeVal{};
 std::uint32_t pcbSignedDataMsgVal{};
@@ -5749,7 +5749,7 @@ The SIP_DISPATCH_INFO structure. The exported functions must have been previousl
 | 2 | `pSipDispatch` | `void*` | `inout` | `8/4B` | A pointer to a SIP_DISPATCH_INFO structure that contains pointers to SIP provider functions that are specific to the subject type. |
 
 - **Returns:** If the function succeeds, the function returns TRUE . If the function fails, it returns FALSE . For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptSIPLoad(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5775,7 +5775,7 @@ The CryptSIPPutSignedDataMsg function stores an Authenticode signature in the ta
 | 4 | `pbSignedDataMsg` | `std::uint8_t*` | `in` | `8/4B` | Pointer to the buffer that contains the message. |
 
 - **Returns:** If the function succeeds, the function returns TRUE . If the function fails, it returns FALSE . For extended error information, call GetLastError . Some possible error codes follow.
-- **Possible Error / Status Codes:** `ERROR_BAD_FORMAT`, `ERROR_INVALID_PARAMETER`, `TRUST_E_SUBJECT_FORM_UNKNOWN`, `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_BAD_FORMAT`, `ERROR_INVALID_PARAMETER`, `TRUST_E_SUBJECT_FORM_UNKNOWN`, `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pdwIndexVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptSIPPutSignedDataMsg(nullptr, 0U, &pdwIndexVal, 0U, nullptr);
@@ -5799,7 +5799,7 @@ The CryptSIPRemoveProvider function removes registry details of a Subject Interf
 | 0 | `pgProv` | `GUID*` | `in` | `8/4B` | A pointer to the GUID that identifies the SIP DLL to remove. |
 
 - **Returns:** The return value is TRUE if the function succeeds; FALSE if the function fails. If the function fails, call the GetLastError function to determine the reason for failure.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptSIPRemoveProvider(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5822,7 +5822,7 @@ The CryptSIPRemoveSignedDataMsg function removes a specified Authenticode signat
 | 1 | `dwIndex` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved and should be set to zero. |
 
 - **Returns:** If the function succeeds, the function returns TRUE . If the function fails, it returns FALSE . For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptSIPRemoveSignedDataMsg(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5847,7 +5847,7 @@ The CryptSIPRetrieveSubjectGuid function retrieves a GUID based on the header in
 | 2 | `pgSubject` | `GUID*` | `out` | `8/4B` | A GUID that identifies the subject. |
 
 - **Returns:** If the function succeeds, the function returns TRUE . If the function fails, it returns FALSE . For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `E_UNEXPECTED`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_IO_PENDING`, `ERROR_ALERTED`, `ERROR_USER_APC`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_HANDLE_REVOKED`, `ERROR_ALREADY_EXISTS`, `ERROR_DISK_FULL`, `ERROR_NEEDS_REMEDIATION`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_INVALID_INFO_CLASS`, `STATUS_FILE_HANDLE_REVOKED`
+- **Possible Error / Status Codes:** `E_UNEXPECTED`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_IO_PENDING`, `ERROR_ALERTED`, `ERROR_USER_APC`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_HANDLE_REVOKED`, `ERROR_ALREADY_EXISTS`, `ERROR_DISK_FULL`, `ERROR_NEEDS_REMEDIATION`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_INVALID_INFO_CLASS`, `STATUS_FILE_HANDLE_REVOKED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptSIPRetrieveSubjectGuid(L"", nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5871,8 +5871,8 @@ The CryptSIPRetrieveSubjectGuidForCatalogFile function retrieves the subject GUI
 | 1 | `hFileIn` | `HANDLE` | `in, opt` | `8/4B` | A handle to the file to check. This parameter must contain a valid handle if the FileName parameter is NULL . |
 | 2 | `pgSubject` | `GUID*` | `out` | `8/4B` | A globally unique ID that identifies the subject. |
 
-- **Returns:** The return value is TRUE if the function succeeds; otherwise, FALSE . If this function returns FALSE , additional error information can be obtained by calling the GetLastError function. GetLastError will return one of the following error codes.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `E_UNEXPECTED`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_IO_PENDING`, `ERROR_ALERTED`, `ERROR_USER_APC`, `ERROR_FILE_HANDLE_REVOKED`, `ERROR_ALREADY_EXISTS`, `ERROR_DISK_FULL`, `ERROR_NEEDS_REMEDIATION`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_INVALID_INFO_CLASS`, `STATUS_FILE_HANDLE_REVOKED`
+- **Returns:** The return value is TRUE if the function succeeds; otherwise, FALSE . If this function returns FALSE , additional error information can be obtained by calling the GetLastError function. GetLastError will return one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `E_UNEXPECTED`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_IO_PENDING`, `ERROR_ALERTED`, `ERROR_USER_APC`, `ERROR_FILE_HANDLE_REVOKED`, `ERROR_ALREADY_EXISTS`, `ERROR_DISK_FULL`, `ERROR_NEEDS_REMEDIATION`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_INVALID_INFO_CLASS`, `STATUS_FILE_HANDLE_REVOKED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptSIPRetrieveSubjectGuidForCatalogFile(L"", nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5894,8 +5894,8 @@ The CryptSIPVerifyIndirectData function validates the indirect hashed data again
 | 0 | `pSubjectInfo` | `void*` | `in` | `8/4B` | A pointer to a SIP_SUBJECTINFO structure that contains information about the message subject. |
 | 1 | `pIndirectData` | `void*` | `in` | `8/4B` | A pointer to a SIP_INDIRECT_DATA structure that contains information about the hashed subject information. |
 
-- **Returns:** The return value is TRUE if the function succeeds; otherwise, FALSE . If this function returns FALSE , additional error information can be obtained by calling the GetLastError function. GetLastError will return one of the following error codes.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `TRUST_E_SUBJECT_FORM_UNKNOWN`, `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** The return value is TRUE if the function succeeds; otherwise, FALSE . If this function returns FALSE , additional error information can be obtained by calling the GetLastError function. GetLastError will return one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `TRUST_E_SUBJECT_FORM_UNKNOWN`, `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptSIPVerifyIndirectData(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5920,7 +5920,7 @@ Build 26340 `CryptoAPI cryptographic` constant-return stub for `set async param`
 | 3 | `pfnFree` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing free storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char pszParamOidBuf[64]{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptSetAsyncParam(nullptr, pszParamOidBuf, nullptr, nullptr);
@@ -5931,7 +5931,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1228` | **RVA:** `0x49250` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptsetkeyidentifierproperty)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs. Microsoft may remove this API in future releases. The CryptSetKeyIdentifierProperty function sets the property of a specified key identifier. This function can set the property on the computer identified in pwszComputerName .
+The CryptSetKeyIdentifierProperty function sets the property of a specified key identifier. This function can set the property on the computer identified in pwszComputerName .
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0x20`, `dwFlags & 0x10`, `dwFlags & 0x2000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `crypt32!ILS_ReadKeyIdElement`, `crypt32!DecodeKeyIdElement`, `crypt32!FreeKeyIdElement`, `crypt32!PkiDefaultCryptFree`, `crypt32!I_CryptIsAppContainerToken`, `ntdll!RtlSetLastWin32Error`, `crypt32!SetCallerProperty`, `crypt32!EncodeKeyIdElement`, `crypt32!ILS_WriteKeyIdElement`, `kernelbase!GetLastError`
@@ -5949,7 +5949,7 @@ Important This API is deprecated. New and existing software should start using C
 | 5 | `pvData` | `const void*` | `out` | `8/4B` | If dwPropId is CERT_KEY_PROV_INFO_PROP_ID, pvData points to a CRYPT_KEY_PROV_INFO structure containing the property of the key identifier. |
 
 - **Returns:** If the function succeeds, the return value is nonzero (TRUE). If the function fails, the return value is zero ( FALSE ).
-- **Possible Error / Status Codes:** `CRYPT_E_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptSetKeyIdentifierProperty(nullptr, 0U, 0U, L"", nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5978,7 +5978,7 @@ The CryptSetOIDFunctionValue function sets a value for the specified encoding ty
 | 6 | `cbValueData` | `std::uint32_t` | `in` | `4/4B` | Specifies the size, in bytes, of the information pointed to by the pbValueData parameter. If the data is of type REG_SZ, REG_EXPAND_SZ, or REG_MULTI_SZ, the size must include the terminating NULL wide character. |
 
 - **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptSetOIDFunctionValue(0U, "", "", L"", 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6009,7 +6009,7 @@ The CryptSignAndEncodeCertificate function encodes and signs a certificate, cert
 | 8 | `pcbEncoded` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that contains the size, in bytes, of the buffer pointed to by the pbEncoded parameter. |
 
 - **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ).
-- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `NTE_BAD_ALGID`, `CRYPT_E_BAD_ENCODE`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `NTE_BAD_ALGID`, `CRYPT_E_BAD_ENCODE`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbEncodedVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptSignAndEncodeCertificate(0ULL, 0U, 0U, "", nullptr, nullptr, nullptr, nullptr, &pcbEncodedVal);
@@ -6025,7 +6025,7 @@ The CryptSignAndEncryptMessage function creates a hash of the specified content,
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `crypt32!CryptSignMessage`, `crypt32!PkiAlloc`, `crypt32!CryptEncryptMessage`, `crypt32!PkiDefaultCryptFree`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
-- **Signature:** `std::int32_t CBNT_WINAPI CryptSignAndEncryptMessage(const void* inputBuffer, const void* inputBuffer2, std::uint32_t flags, void* context, const std::uint8_t* inputData, std::uint32_t flags2, std::uint8_t* outputData, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI CryptSignAndEncryptMessage(const void* inputBuffer, const void* inputBuffer2, std::uint32_t flags, void* context, const std::uint8_t* inputData, std::uint32_t flags2, std::uint8_t* outputData, std::uint32_t* pcbSignedAndEncryptedBlob)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6039,7 +6039,7 @@ The CryptSignAndEncryptMessage function creates a hash of the specified content,
 | 7 | `pcbSignedAndEncryptedBlob` | `std::uint32_t*` | `inout` | `8/4B` | `std::uint32_t*` argument forwarded by `CryptSignAndEncryptMessage` directly into `CryptEncryptMessage` (slot 6) during CryptoAPI certificate or message processing. |
 
 - **Returns:** If the function succeeds, the return value is nonzero (TRUE). If the function fails, the return value is zero (FALSE).
-- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `E_INVALIDARG`, `CRYPT_E_NO_KEY_PROPERTY`, `STATUS_WORKING_SET_LIMIT_RANGE`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `E_INVALIDARG`, `CRYPT_E_NO_KEY_PROPERTY`, `STATUS_WORKING_SET_LIMIT_RANGE`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptSignAndEncryptMessage(nullptr, nullptr, 0U, nullptr, nullptr, 0U, nullptr, &outValueVal);
@@ -6071,7 +6071,7 @@ The CryptSignCertificate function signs the "to be signed" information in the en
 | 8 | `pcbSignature` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that contains the size, in bytes, of the buffer pointed to by the pbSignature parameter. |
 
 - **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ).
-- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `NTE_BAD_ALGID`, `E_INVALIDARG`, `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `STATUS_RXACT_STATE_CREATED`, `STATUS_THREAD_WAS_SUSPENDED`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `NTE_BAD_ALGID`, `E_INVALIDARG`, `NTE_BAD_FLAGS`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `STATUS_RXACT_STATE_CREATED`, `STATUS_THREAD_WAS_SUSPENDED`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 std::uint32_t pcbSignatureVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptSignCertificate(0ULL, 0U, 0U, nullptr, 0U, nullptr, nullptr, nullptr, &pcbSignatureVal);
@@ -6127,7 +6127,7 @@ The CryptSignMessageWithKey function signs a message by using a CSP's private ke
 | 4 | `pcbSignedBlob` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD value that indicates the size, in bytes, of the pbSignedBlob buffer. |
 
 - **Returns:** If the function succeeds, the return value is nonzero (TRUE). If the function fails, the return value is zero (FALSE). For extended error information, call GetLastError . The following lists the error codes most commonly returned by the GetLastError function.
-- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `E_INVALIDARG`, `CRYPT_E_NO_KEY_PROPERTY`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `E_INVALIDARG`, `CRYPT_E_NO_KEY_PROPERTY`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbSignedBlobVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptSignMessageWithKey(nullptr, nullptr, 0U, nullptr, &pcbSignedBlobVal);
@@ -6157,7 +6157,7 @@ The CryptStringToBinary function converts a formatted string into an array of by
 | 6 | `pdwFlags` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a DWORD value that receives the flags actually used in the conversion. |
 
 - **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ).
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_DATA`, `ERROR_MORE_DATA`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_DATA`, `ERROR_MORE_DATA`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbBinaryVal{};
 std::uint32_t pdwSkipVal{};
@@ -6189,7 +6189,7 @@ The CryptStringToBinary function converts a formatted string into an array of by
 | 6 | `pdwFlags` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a DWORD value that receives the flags actually used in the conversion. |
 
 - **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ).
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_OUTOFMEMORY`, `ERROR_INVALID_USER_BUFFER`, `ERROR_INVALID_DATA`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_OUTOFMEMORY`, `ERROR_INVALID_USER_BUFFER`, `ERROR_INVALID_DATA`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t pcbBinaryVal{};
 std::uint32_t pdwSkipVal{};
@@ -6202,7 +6202,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1237` | **RVA:** `0xE6860` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptuninstalldefaultcontext)
 
-Important This API is deprecated. New and existing software should start using Cryptography Next Generation APIs.
+Routine `CryptUninstallDefaultContext` in the CryptoAPI certificate and PKI library (`crypt32.dll`) uninstalls default context; invokes `ntdll!RtlEnterCriticalSection`, `crypt32!I_CryptGetTls`, `kernelbase!CreateEventA`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `EnterCriticalSection`, `WaitForSingleObject`.
 - **Synchronization / Locks:** `EnterCriticalSection`, `WaitForSingleObject`, `Critical Section`, `Event / Wait`
@@ -6218,7 +6218,7 @@ Important This API is deprecated. New and existing software should start using C
 | 2 | `pvReserved` | `void*` | `in` | `8/4B` | Reserved for future use. |
 
 - **Returns:** If the function succeeds, the return value is nonzero (TRUE) .If the function fails, the return value is zero (FALSE). For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `E_UNEXPECTED`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_ALREADY_EXISTS`, `ERROR_FILENAME_EXCED_RANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_UNEXPECTED`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_ALREADY_EXISTS`, `ERROR_FILENAME_EXCED_RANGE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptUninstallDefaultContext(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6247,7 +6247,7 @@ The CryptUnprotectData function decrypts and does an integrity check of the data
 | 6 | `pDataOut` | `void*` | `out` | `8/4B` | A pointer to a DATA_BLOB structure where the function stores the decrypted data. When you have finished using the DATA_BLOB structure, free its pbData member by calling the LocalFree function. |
 
 - **Returns:** If the function succeeds, the function returns TRUE . If the function fails, it returns FALSE . For extended error information, call GetLastError.
-- **Possible Error / Status Codes:** `ERROR_INVALID_DATA`, `ERROR_INVALID_PARAMETER`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_DATA`, `ERROR_INVALID_PARAMETER`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptUnprotectData(nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6295,7 +6295,7 @@ The CryptUnregisterDefaultOIDFunction removes the registration of a DLL containi
 | 2 | `pwszDll` | `const wchar_t*` | `in` | `8/4B` | Name of the DLL where the function is located. |
 
 - **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ).
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptUnregisterDefaultOIDFunction(0U, "", L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6320,7 +6320,7 @@ The CryptUnregisterOIDFunction function removes the registration of a DLL that c
 | 2 | `pszOID` | `const char*` | `in` | `8/4B` | A pointer to the object identifier (OID) that corresponds to the name of the function being unregistered. |
 
 - **Returns:** If the function succeeds, the return value is nonzero ( TRUE ). If the function fails, the return value is zero ( FALSE ).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptUnregisterOIDFunction(0U, "", "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6342,7 +6342,7 @@ The CryptUnregisterOIDInfo function removes the registration of a specified CRYP
 | 0 | `pInfo` | `const void*` | `in` | `8/4B` | Specifies the object identifier (OID) information for which the registration is to be removed. The group that the registration is removed for is specified by the dwGroupId member in the pInfo . |
 
 - **Returns:** If the function succeeds, the return value is nonzero (TRUE). If the function fails, the return value is zero (FALSE).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptUnregisterOIDInfo(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6426,7 +6426,7 @@ The CryptVerifyCertificateSignatureEx function verifies the signature of a subje
 | 7 | `pvExtra` | `void*` | `inout, opt` | `8/4B` | Pointer to a CRYPT_VERIFY_CERT_SIGN_STRONG_PROPERTIES_INFO structure if the dwFlags parameter is set to CRYPT_VERIFY_CERT_SIGN_RETURN_STRONG_PROPERTIES_FLAG . You must call CryptMemFree to free the structure. |
 
 - **Returns:** Returns nonzero if successful or zero otherwise. For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `NTE_BAD_ALGID`, `NTE_BAD_SIGNATURE`, `E_INVALIDARG`, `CRYPT_E_ASN1_LARGE`, `CRYPT_E_BAD_ENCODE`, `ERROR_MORE_DATA`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `CRYPT_E_NOT_FOUND`, `STATUS_RXACT_STATE_CREATED`, `STATUS_THREAD_WAS_SUSPENDED`, `STATUS_IMAGE_NOT_AT_BASE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `NTE_BAD_ALGID`, `NTE_BAD_SIGNATURE`, `E_INVALIDARG`, `CRYPT_E_ASN1_LARGE`, `CRYPT_E_BAD_ENCODE`, `ERROR_MORE_DATA`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `CRYPT_E_NOT_FOUND`, `STATUS_RXACT_STATE_CREATED`, `STATUS_THREAD_WAS_SUSPENDED`, `STATUS_IMAGE_NOT_AT_BASE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptVerifyCertificateSignatureEx(0ULL, 0U, 0U, nullptr, 0U, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6571,7 +6571,7 @@ The CryptVerifyMessageSignatureWithKey function verifies a signed message's sign
 | 5 | `pcbDecoded` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD value that specifies the size, in bytes, of the pbDecoded buffer. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. For extended error information, call GetLastError . The following table shows the error codes most commonly returned by the GetLastError function.
-- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `E_INVALIDARG`, `CRYPT_E_UNEXPECTED_MSG_TYPE`, `CRYPT_E_NO_SIGNER`, `NTE_BAD_ALGID`, `NTE_BAD_SIGNATURE`, `E_OUTOFMEMORY`, `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_MSG_ERROR`, `CRYPT_E_OID_FORMAT`, `CRYPT_E_UNEXPECTED_ENCODING`, `CRYPT_E_UNKNOWN_ALGO`, `CRYPT_E_ATTRIBUTES_MISSING`, `CRYPT_E_INVALID_INDEX`, `CRYPT_E_NOT_DECRYPTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `E_INVALIDARG`, `CRYPT_E_UNEXPECTED_MSG_TYPE`, `CRYPT_E_NO_SIGNER`, `NTE_BAD_ALGID`, `NTE_BAD_SIGNATURE`, `E_OUTOFMEMORY`, `CRYPT_E_INVALID_MSG_TYPE`, `CRYPT_E_MSG_ERROR`, `CRYPT_E_OID_FORMAT`, `CRYPT_E_UNEXPECTED_ENCODING`, `CRYPT_E_UNKNOWN_ALGO`, `CRYPT_E_ATTRIBUTES_MISSING`, `CRYPT_E_INVALID_INDEX`, `CRYPT_E_NOT_DECRYPTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbDecodedVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCryptVerifyMessageSignatureWithKey(nullptr, nullptr, nullptr, 0U, nullptr, &pcbDecodedVal);
@@ -6626,7 +6626,7 @@ Routine `I_CertChainEngineIsDisallowedCertificate` in the CryptoAPI certificate 
 | 1 | `pCertContext` | `const void*` | `in, opt` | `8/4B` | Read-only pointer (`const void*`) supplying cert context input data. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `CRYPT_E_NOT_FOUND`, `ERROR_MORE_DATA`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `CRYPT_E_NOT_FOUND`, `ERROR_MORE_DATA`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CertChainEngineIsDisallowedCertificate(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6651,7 +6651,7 @@ Routine `I_CertDiagControl` in the CryptoAPI certificate and PKI library (`crypt
 | 2 | `outInt64` | `std::int64_t*` | `out` | `8/4B` | Pointer (`std::int64_t*`) to caller-supplied storage receiving out int64 on output. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_UNEXPECTED`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::int64_t outInt64Val{};
 if (auto res = CbNt::Layers::Crypt32::InvokeI_CertDiagControl(0U, nullptr, &outInt64Val); !res.has_value()) { /* handle load error */ }
@@ -6678,7 +6678,7 @@ Routine `I_CertFinishSslHandshake` in the CryptoAPI certificate and PKI library 
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CertFinishSslHandshake(nullptr, 0U, 0U, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -6695,7 +6695,7 @@ Routine `I_CertProcessSslHandshake` in the CryptoAPI certificate and PKI library
 - **Direct Callees:** `kernelbase!GetTickCount64`, `kernelbase!GetSystemTimeAsFileTime`, `kernelbase!InitOnceExecuteOnce`, `crypt32!CryptHashCertificate2`, `ntdll!RtlAcquireSRWLockExclusive`, `crypt32!CLruCache::LockCache`, `ucrtbase!memcmp`, `crypt32!CLruCache::UnlockCache`, `crypt32!CLruEntry::Release`, `ntdll!RtlReleaseSRWLockExclusive`
 - **Syscall Reach:** `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
 - **Callers (1 across corpus):** `schannel!CreateServerCertificateSerialChainProperty`
-- **Signature:** `std::uintptr_t CBNT_WINAPI I_CertProcessSslHandshake(std::uint8_t* pbEncoded, std::uint32_t cbEncoded, std::uint8_t* outputBytes, std::uint32_t flags, void* context, std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI I_CertProcessSslHandshake(std::uint8_t* pbEncoded, std::uint32_t cbEncoded, std::uint8_t* outputBytes, std::uint32_t flags, void* context, std::uintptr_t cryptAuxData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6704,10 +6704,10 @@ Routine `I_CertProcessSslHandshake` in the CryptoAPI certificate and PKI library
 | 2 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 5 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CryptoAPI certificate routine `I_CertProcessSslHandshake`. |
+| 5 | `cryptAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CryptoAPI certificate argument consumed by `I_CertProcessSslHandshake` when dispatching through `GetTickCount64`. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CertProcessSslHandshake(nullptr, 0U, nullptr, 0U, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -6723,7 +6723,7 @@ Routine `I_CertProtectFunction` in the CryptoAPI certificate and PKI library (`c
 - **Direct Callees:** `crypt32!I_CertCltProtectFunction`, `kernelbase!GetProcAddress`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`, `NtCreateEvent`, `NtManageHotPatch`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetEventEx`
 - **Callers (8 across corpus):** `crypt32!CCertChainEngine::GetAuthRootAutoUpdateCtl`, `crypt32!IPR_InitProtectedRootInfo`, `crypt32!IPR_LogCrypt32Event`, `crypt32!CCertChainEngine::RetrieveAuthRootAutoUpdateObjectBy`, `crypt32!RootStoreProvDeleteCert`, `crypt32!RootStoreProvWriteCert`
-- **Signature:** `std::uintptr_t CBNT_WINAPI I_CertProtectFunction(std::uint32_t flags, std::uint32_t flags2, const wchar_t* wideText, HLOCAL pvData, std::int32_t pcbData, void* context, std::uint32_t* outValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI I_CertProtectFunction(std::uint32_t flags, std::uint32_t flags2, const wchar_t* wideText, HLOCAL pvData, std::int32_t pcbData, void* context, std::uint32_t* cryptValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6736,7 +6736,7 @@ Routine `I_CertProtectFunction` in the CryptoAPI certificate and PKI library (`c
 | 6 | `cryptValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `I_CertProtectFunction` directly into `I_CertCltProtectFunction` (slot 6) during CryptoAPI certificate processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_PROC_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_DLL_NOT_FOUND`, `STATUS_DLL_INIT_FAILED`, `STATUS_PROCEDURE_NOT_FOUND`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`
+- **Possible Error / Status Codes:** `ERROR_PROC_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_DLL_NOT_FOUND`, `STATUS_DLL_INIT_FAILED`, `STATUS_PROCEDURE_NOT_FOUND`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeI_CertProtectFunction(0U, 0U, L"", nullptr, 0, nullptr, &outValueVal);
@@ -6769,7 +6769,7 @@ Routine `I_CertSrvProtectFunction` in the CryptoAPI certificate and PKI library 
 | 9 | `freeCallback` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing free callback storage. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_UNEXPECTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_UNEXPECTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint8_t* outDataOut = nullptr;
 std::uint32_t outBytesVal{};
@@ -6820,7 +6820,7 @@ Routine `I_CertUpdateStore` in the CryptoAPI certificate and PKI library (`crypt
 | 3 | `reserved` | `void*` | `in, opt` | `8/4B` | Reserved ABI parameter (`void*`); ignored by the retired stub. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CertUpdateStore(nullptr, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6840,7 +6840,7 @@ Routine `I_CertWnfEnableFlushCache` in the CryptoAPI certificate and PKI library
 - **Signature:** `std::int32_t CBNT_WINAPI I_CertWnfEnableFlushCache()`
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CertWnfEnableFlushCache();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6875,7 +6875,7 @@ Routine `I_CryptAddSmartCardCertToStore` in the CryptoAPI certificate and PKI li
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `crypt32!CertAddEncodedCertificateToStore`, `crypt32!CertSetCertificateContextProperty`, `crypt32!CertAddCertificateContextToStore`, `crypt32!CertFreeCertificateContext`
-- **Signature:** `std::int32_t CBNT_WINAPI I_CryptAddSmartCardCertToStore(void* hCertStore, std::uintptr_t contextValue, std::uintptr_t contextValue2, const void* pvData, void* context)`
+- **Signature:** `std::int32_t CBNT_WINAPI I_CryptAddSmartCardCertToStore(void* hCertStore, std::uintptr_t cryptState, std::uintptr_t cryptControl, const void* pvData, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6905,7 +6905,7 @@ Routine `I_CryptAllocTls` in the CryptoAPI certificate and PKI library (`crypt32
 - **Signature:** `std::uint32_t CBNT_WINAPI I_CryptAllocTls()`
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptAllocTls();
 if (res.has_value()) { /* consume *res */ }
@@ -6922,14 +6922,14 @@ Routine `I_CryptAllocTlsEx` in the CryptoAPI certificate and PKI library (`crypt
 - **Direct Callees:** `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `crypt32!PkiZeroAlloc`, `crypt32!PkiRealloc`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
 - **Callers (13 across corpus):** `crypt32!CertASNDllMain`, `crypt32!CertChainPolicyDllMain`, `crypt32!CertDiagDllMain`, `crypt32!CertHelperDllMain`, `crypt32!ChainDllMain`, `crypt32!CryptMsgDllMain`
-- **Signature:** `std::uint32_t CBNT_WINAPI I_CryptAllocTlsEx(std::uintptr_t contextValue)`
+- **Signature:** `std::uint32_t CBNT_WINAPI I_CryptAllocTlsEx(std::uintptr_t cryptSubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CryptoAPI certificate routine `I_CryptAllocTlsEx`. |
+| 0 | `cryptSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CryptoAPI certificate argument consumed by `I_CryptAllocTlsEx` when dispatching through `RtlEnterCriticalSection`. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptAllocTlsEx(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -6942,10 +6942,10 @@ if (res.has_value()) { /* consume *res */ }
 Routine `I_CryptCreateLruCache` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt create lru cache; invokes `crypt32!operator new`, `ucrtbase!memset`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `crypt32!operator new`, `ucrtbase!memset`, `ntdll!RtlSetLastWin32Error`, `crypt32!CLruCache::`scalar deleting destructor'`, `crypt32!Pki_InitializeCriticalSection`
+- **Direct Callees:** `crypt32!operator new`, `ucrtbase!memset`, `ntdll!RtlSetLastWin32Error`, `` crypt32!CLruCache::`scalar deleting destructor' ``, `crypt32!Pki_InitializeCriticalSection`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (17 across corpus):** `crypt32!CCertObjectCache::CCertObjectCache`, `crypt32!CSSCtlObjectCache::CSSCtlObjectCache`, `crypt32!CallContextCreateCallObject`, `crypt32!CertDiagPrvCreateTls`, `crypt32!CreateAuthRootAutoUpdateMatchCaches`, `crypt32!CDefaultChainEngineMgr::CreateImpersonationCache`
-- **Signature:** `std::int32_t CBNT_WINAPI I_CryptCreateLruCache(std::uintptr_t contextValue, void* context)`
+- **Signature:** `std::int32_t CBNT_WINAPI I_CryptCreateLruCache(std::uintptr_t cryptState, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6953,7 +6953,7 @@ Routine `I_CryptCreateLruCache` in the CryptoAPI certificate and PKI library (`c
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptCreateLruCache(0ULL, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6966,10 +6966,10 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 Routine `I_CryptCreateLruEntry` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt create lru entry; invokes `kernelbase!LocalAlloc`, `ntdll!RtlSetLastWin32Error`, `crypt32!CLruEntry::`scalar deleting destructor'`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
-- **Direct Callees:** `kernelbase!LocalAlloc`, `ntdll!RtlSetLastWin32Error`, `crypt32!CLruEntry::`scalar deleting destructor'`, `crypt32!operator new`, `ucrtbase!memmove`
+- **Direct Callees:** `kernelbase!LocalAlloc`, `ntdll!RtlSetLastWin32Error`, `` crypt32!CLruEntry::`scalar deleting destructor' ``, `crypt32!operator new`, `ucrtbase!memmove`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (17 across corpus):** `crypt32!CCertObject::CCertObject`, `crypt32!CImpersonationEngine::CImpersonationEngine`, `crypt32!CSSCtlObject::CSSCtlObject`, `crypt32!CCertObjectCache::AddOcspCACert`, `crypt32!CCertObject::CacheEndObject`, `crypt32!I_CertProcessSslHandshake`
-- **Signature:** `std::int32_t CBNT_WINAPI I_CryptCreateLruEntry(std::uintptr_t contextValue, void** pv, void* context, void* context2)`
+- **Signature:** `std::int32_t CBNT_WINAPI I_CryptCreateLruEntry(std::uintptr_t cryptState, void** pv, void* context, void* context2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6979,7 +6979,7 @@ Routine `I_CryptCreateLruEntry` in the CryptoAPI certificate and PKI library (`c
 | 3 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* pvOut = nullptr;
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptCreateLruEntry(0ULL, &pvOut, nullptr, nullptr);
@@ -7003,7 +7003,7 @@ Routine `I_CryptDetachTls` in the CryptoAPI certificate and PKI library (`crypt3
 | 0 | `value` | `std::int32_t` | `in, opt` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptDetachTls(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7084,15 +7084,15 @@ Routine `I_CryptFindLruEntry` in the CryptoAPI certificate and PKI library (`cry
 - **Direct Callees:** `ucrtbase!memcmp`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlEnterCriticalSection`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`, `NtCreateEvent`, `NtQueryDebugFilterState`, `NtRaiseException`, `NtSetEventEx`, `NtSetInformationThread`
 - **Callers (5 across corpus):** `cryptnet!CTVOCache::FindCacheEntry`, `cryptnet!CTVOAgent::GetTimeValidObject`, `cryptnet!CTVOAgent::GetTimeValidObjectByUrl`, `cryptoss!I_CertProcessVerifySct`, `cryptsvc!EnumUrlCacheEntryCallback`
-- **Signature:** `std::uintptr_t CBNT_WINAPI I_CryptFindLruEntry(std::uintptr_t contextValue, void** outPointer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI I_CryptFindLruEntry(std::uintptr_t cryptState, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `I_CryptFindLruEntry` to read CryptoAPI certificate fields. |
+| 0 | `cryptState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `I_CryptFindLruEntry` to read CryptoAPI certificate fields. |
 | 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `STATUS_RESOURCE_NOT_OWNED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptFindLruEntry(0ULL, &outPointerOut);
@@ -7133,7 +7133,7 @@ Routine `I_CryptFindSmartCardCertInStore` in the CryptoAPI certificate and PKI l
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `crypt32!CertFindCertificateInStore`, `kernelbase!LocalFree`, `crypt32!CertGetCertificateContextProperty`, `crypt32!PkiAlloc`, `kernelbase!CompareStringW`, `crypt32!PkiDefaultCryptFree`, `kernelbase!LocalAlloc`, `crypt32!CertFreeCertificateContext`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `const void* CBNT_WINAPI I_CryptFindSmartCardCertInStore(void* hCertStore, const void* pPrevCertContext, std::uintptr_t contextValue, void* context)`
+- **Signature:** `const void* CBNT_WINAPI I_CryptFindSmartCardCertInStore(void* hCertStore, const void* pPrevCertContext, std::uintptr_t cryptState, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7143,7 +7143,7 @@ Routine `I_CryptFindSmartCardCertInStore` in the CryptoAPI certificate and PKI l
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `const void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptFindSmartCardCertInStore(nullptr, nullptr, 0ULL, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -7157,19 +7157,19 @@ Routine `I_CryptFlushLruCache` in the CryptoAPI certificate and PKI library (`cr
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`, `Interlocked Atomic`
-- **Direct Callees:** `crypt32!CLruEntry::`scalar deleting destructor'`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlEnterCriticalSection`
+- **Direct Callees:** `` crypt32!CLruEntry::`scalar deleting destructor' ``, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlEnterCriticalSection`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`, `NtCreateEvent`, `NtQueryDebugFilterState`, `NtRaiseException`, `NtSetEventEx`, `NtSetInformationThread`
 - **Callers (9 across corpus):** `crypt32!CCertChainEngine::CreateChainContextFromPathGraph`, `crypt32!CCertObjectCache::FlushObjects`, `crypt32!CCertChainEngine::GetChainContext`, `crypt32!CCertChainEngine::Resync`, `crypt32!_FlushCacheTriggerThreadCallback`
-- **Signature:** `void CBNT_WINAPI I_CryptFlushLruCache(std::uintptr_t contextValue, char ch, void* context)`
+- **Signature:** `void CBNT_WINAPI I_CryptFlushLruCache(std::uintptr_t cryptState, char ch, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `I_CryptFlushLruCache` to read CryptoAPI certificate fields. |
+| 0 | `cryptState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `I_CryptFlushLruCache` to read CryptoAPI certificate fields. |
 | 1 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::Crypt32::InvokeI_CryptFlushLruCache(0ULL, char{}, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7181,7 +7181,7 @@ if (auto res = CbNt::Layers::Crypt32::InvokeI_CryptFlushLruCache(0ULL, char{}, n
 Routine `I_CryptFreeLruCache` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt free lru cache; invokes `crypt32!CLruCache::PurgeAllEntries`, `crypt32!CLruCache::`scalar deleting destructor'`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `crypt32!CLruCache::PurgeAllEntries`, `crypt32!CLruCache::`scalar deleting destructor'`
+- **Direct Callees:** `crypt32!CLruCache::PurgeAllEntries`, `` crypt32!CLruCache::`scalar deleting destructor' ``
 - **Callers (10 across corpus):** `crypt32!CertChainPolicyDllMain`, `crypt32!CertSslHandshakeUninitialize`, `crypt32!CryptObjectLocatorRelease`, `crypt32!CDefaultChainEngineMgr::FlushDefaultEngine`, `crypt32!CDefaultChainEngineMgr::Uninitialize`, `crypt32!_ReleaseHpkpRulesContext`
 - **Signature:** `void* CBNT_WINAPI I_CryptFreeLruCache(void* hMem, std::int32_t value, void* context)`
 
@@ -7217,7 +7217,7 @@ Routine `I_CryptFreeTls` in the CryptoAPI certificate and PKI library (`crypt32.
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptFreeTls(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7241,7 +7241,7 @@ Routine `I_CryptGetAsn1Decoder` in the CryptoAPI certificate and PKI library (`c
 | 0 | `hAsn1Module` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying asn1 module. |
 
 - **Returns:** `void*`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptGetAsn1Decoder(0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -7265,7 +7265,7 @@ Routine `I_CryptGetAsn1Encoder` in the CryptoAPI certificate and PKI library (`c
 | 0 | `hAsn1Module` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying asn1 module. |
 
 - **Returns:** `void*`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptGetAsn1Encoder(0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -7289,7 +7289,7 @@ Routine `I_CryptGetDefaultCryptProv` in the CryptoAPI certificate and PKI librar
 | 0 | `dwValue` | `std::int32_t` | `in, opt` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptGetDefaultCryptProv(0);
 if (res.has_value()) { /* consume *res */ }
@@ -7315,7 +7315,7 @@ Routine `I_CryptGetDefaultCryptProvForEncrypt` in the CryptoAPI certificate and 
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptGetDefaultCryptProvForEncrypt(0, 0, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -7330,7 +7330,7 @@ Routine `I_CryptGetFileVersion` in the CryptoAPI certificate and PKI library (`c
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetFileVersionInfoSizeExW`, `crypt32!PkiZeroAlloc`, `kernelbase!GetFileVersionInfoExW`, `kernelbase!VerQueryValueW`, `crypt32!PkiDefaultCryptFree`
 - **Syscall Reach:** `NtQueryInformationProcess`, `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`, `NtCreateEvent`, `NtManageHotPatch`, `NtQueryDebugFilterState`
-- **Signature:** `std::uintptr_t CBNT_WINAPI I_CryptGetFileVersion(const wchar_t* filename, std::uint32_t* outValue, std::uint32_t* outValue2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI I_CryptGetFileVersion(const wchar_t* filename, std::uint32_t* cryptValueOut, std::uint32_t* cryptValueOutPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7339,7 +7339,7 @@ Routine `I_CryptGetFileVersion` in the CryptoAPI certificate and PKI library (`c
 | 2 | `cryptValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `I_CryptGetFileVersion` with CryptoAPI certificate output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -7355,7 +7355,7 @@ Routine `I_CryptGetLruEntryData` in the CryptoAPI certificate and PKI library (`
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (6 across corpus):** `cryptnet!CTVOCache::FindCacheEntry`, `cryptnet!CTVOAgent::GetTimeValidObject`, `cryptnet!CTVOAgent::GetTimeValidObjectByUrl`, `cryptoss!I_CertProcessVerifySct`, `cryptsvc!EnumUrlCacheEntryCallback`, `cryptsvc!_WalkFreeCacheFileEntryCallback`
-- **Signature:** `std::uintptr_t CBNT_WINAPI I_CryptGetLruEntryData(std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI I_CryptGetLruEntryData(std::uintptr_t cryptState)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7375,7 +7375,7 @@ if (res.has_value()) { /* consume *res */ }
 Routine `I_CryptGetLruEntryIdentifier` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt get lru entry identifier, taking 1 argument(s) including `cryptTarget`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
-- **Signature:** `std::uintptr_t CBNT_WINAPI I_CryptGetLruEntryIdentifier(std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI I_CryptGetLruEntryIdentifier(std::uintptr_t cryptTarget)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7397,14 +7397,14 @@ Build 26340 `CryptoAPI X.509/ASN.1` constant-return stub for `i crypt get oss gl
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Trivial constant-return stub returning `false`.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `void* CBNT_WINAPI I_CryptGetOssGlobal(std::uintptr_t unused1)`
+- **Signature:** `void* CBNT_WINAPI I_CryptGetOssGlobal(std::uintptr_t reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_CryptGetOssGlobal` in CryptoAPI certificate; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `void*`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `ERROR_INVALID_FUNCTION`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_FUNCTION`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptGetOssGlobal(0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -7428,7 +7428,7 @@ Routine `I_CryptGetTls` in the CryptoAPI certificate and PKI library (`crypt32.d
 | 0 | `value` | `std::int32_t` | `in, opt` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptGetTls(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7453,7 +7453,7 @@ Routine `I_CryptInsertLruEntry` in the CryptoAPI certificate and PKI library (`c
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::int32_t entryVal{};
 if (auto res = CbNt::Layers::Crypt32::InvokeI_CryptInsertLruEntry(&entryVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -7479,7 +7479,7 @@ Routine `I_CryptInstallAsn1Module` in the CryptoAPI certificate and PKI library 
 | 2 | `pvReserved` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing pv reserved storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptInstallAsn1Module(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7494,7 +7494,7 @@ Build 26340 `CryptoAPI X.509/ASN.1` constant-return stub for `i crypt install os
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Trivial constant-return stub returning `false`.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::uintptr_t CBNT_WINAPI I_CryptInstallOssGlobal(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI I_CryptInstallOssGlobal(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7503,7 +7503,7 @@ Build 26340 `CryptoAPI X.509/ASN.1` constant-return stub for `i crypt install os
 | 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_CryptInstallOssGlobal` in CryptoAPI certificate; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_FUNCTION`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_FUNCTION`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptInstallOssGlobal(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -7519,7 +7519,7 @@ Routine `I_CryptReadTrustedPublisherDWORDValueFromRegistry` in the CryptoAPI cer
 - **Direct Callees:** `kernelbase!RegOpenKeyExW`, `ntdll!RtlSetLastWin32Error`, `crypt32!ILS_CloseRegistryKey`, `crypt32!RegOpenHKCUEx`, `crypt32!RegCloseHKCU`, `crypt32!ILS_ReadDWORDValueFromRegistry`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
 - **Callers (2 across corpus):** `crypt32!EnumPhysicalStore`, `wintrust!I_FillProviderData`
-- **Signature:** `std::uintptr_t CBNT_WINAPI I_CryptReadTrustedPublisherDWORDValueFromRegistry(const std::uint16_t* inputWords, std::uint32_t* outValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI I_CryptReadTrustedPublisherDWORDValueFromRegistry(const std::uint16_t* inputWords, std::uint32_t* cryptValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7527,7 +7527,7 @@ Routine `I_CryptReadTrustedPublisherDWORDValueFromRegistry` in the CryptoAPI cer
 | 1 | `cryptValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `I_CryptReadTrustedPublisherDWORDValueFromRegistry` with CryptoAPI certificate output data. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptReadTrustedPublisherDWORDValueFromRegistry(nullptr, &outValueVal);
@@ -7543,7 +7543,7 @@ Build 26340 `CryptoAPI X.509/ASN.1` constant-return stub for `i crypt register s
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Trivial constant-return stub returning `false`.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::int32_t CBNT_WINAPI I_CryptRegisterSmartCardStore(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
+- **Signature:** `std::int32_t CBNT_WINAPI I_CryptRegisterSmartCardStore(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary, std::uintptr_t reservedAbiFieldTertiary, std::uintptr_t reservedAbiFieldQuaternary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7554,7 +7554,7 @@ Build 26340 `CryptoAPI X.509/ASN.1` constant-return stub for `i crypt register s
 | 4 | `reservedAbiFieldQuaternary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_CryptRegisterSmartCardStore` in CryptoAPI certificate; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptRegisterSmartCardStore(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7568,7 +7568,7 @@ Routine `I_CryptReleaseLruEntry` in the CryptoAPI certificate and PKI library (`
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~8 decompiled lines.
 - **Synchronization / Locks:** `Interlocked Atomic`
-- **Direct Callees:** `crypt32!CLruEntry::`scalar deleting destructor'`
+- **Direct Callees:** `` crypt32!CLruEntry::`scalar deleting destructor' ``
 - **Callers (43 across corpus):** `crypt32!CCertObject::~CCertObject`, `crypt32!CImpersonationEngine::~CImpersonationEngine`, `crypt32!CSSCtlObject::~CSSCtlObject`, `crypt32!CCertIssuerList::AddIssuer`, `crypt32!CCertObjectCache::AddKnownStoreCert`, `crypt32!CCertObjectCache::AddOcspCACert`
 - **Signature:** `void CBNT_WINAPI I_CryptReleaseLruEntry(HLOCAL item)`
 
@@ -7625,7 +7625,7 @@ Routine `I_CryptSetTls` in the CryptoAPI certificate and PKI library (`crypt32.d
 | 1 | `started` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying started. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptSetTls(0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7670,7 +7670,7 @@ Routine `I_CryptUninstallAsn1Module` in the CryptoAPI certificate and PKI librar
 | 0 | `hAsn1Module` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying asn1 module. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptUninstallAsn1Module(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7685,14 +7685,14 @@ Build 26340 `CryptoAPI X.509/ASN.1` constant-return stub for `i crypt uninstall 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Trivial constant-return stub returning `false`.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::int32_t CBNT_WINAPI I_CryptUninstallOssGlobal(std::uintptr_t unused1)`
+- **Signature:** `std::int32_t CBNT_WINAPI I_CryptUninstallOssGlobal(std::uintptr_t reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_CryptUninstallOssGlobal` in CryptoAPI certificate; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_FUNCTION`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_FUNCTION`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptUninstallOssGlobal(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7707,14 +7707,14 @@ Build 26340 `CryptoAPI X.509/ASN.1` constant-return stub for `i crypt unregister
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Trivial constant-return stub returning `false`.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::int32_t CBNT_WINAPI I_CryptUnregisterSmartCardStore(std::uintptr_t unused1)`
+- **Signature:** `std::int32_t CBNT_WINAPI I_CryptUnregisterSmartCardStore(std::uintptr_t reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_CryptUnregisterSmartCardStore` in CryptoAPI certificate; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptUnregisterSmartCardStore(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7728,13 +7728,13 @@ Routine `I_CryptWalkAllLruCacheEntries` in the CryptoAPI certificate and PKI lib
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 2 loop(s) across ~25 decompiled lines.
 - **Callers (1 across corpus):** `cryptsvc!_FreeCacheFileEntries`
-- **Signature:** `void** CBNT_WINAPI I_CryptWalkAllLruCacheEntries(std::uintptr_t contextValue, void* callback2, std::uintptr_t contextValue2)`
+- **Signature:** `void** CBNT_WINAPI I_CryptWalkAllLruCacheEntries(std::uintptr_t cryptState, void* callback2, std::uintptr_t cryptControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `I_CryptWalkAllLruCacheEntries` to read CryptoAPI certificate fields. |
+| 0 | `cryptState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `I_CryptWalkAllLruCacheEntries` to read CryptoAPI certificate fields. |
 | 1 | `callback2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback2 storage. |
-| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `I_CryptWalkAllLruCacheEntries` directly into `callback` (slot 0) during CryptoAPI certificate processing. |
+| 2 | `cryptControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `I_CryptWalkAllLruCacheEntries` directly into `callback` (slot 0) during CryptoAPI certificate processing. |
 
 - **Returns:** `void**`: valid handle/pointer on success, or `nullptr` on failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -7753,7 +7753,7 @@ Routine `I_PFXDecrypt` in the CryptoAPI certificate and PKI library (`crypt32.dl
 - **Direct Callees:** `crypt32!CryptGetOIDFunctionAddress`, `kernelbase!GetLastError`, `ucrtbase!strcmp`, `crypt32!PFX_GetMap`, `crypt32!PFX_DecodeParam`, `crypt32!PFX_InitDecrypt`, `kernelbase!LocalAlloc`, `crypt32!PFX_InitDecryptKey`, `bcrypt!BCryptDecrypt`, `bcrypt!BCryptDestroyKey`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (2 across corpus):** `crypt32!Decrypt_Private_Key`, `crypt32!PfxImportBlob`
-- **Signature:** `std::uintptr_t CBNT_WINAPI I_PFXDecrypt(const char* pszOID, std::uintptr_t contextValue, std::uint32_t flags, std::uint8_t* pbInput, std::size_t uBytes, std::uint8_t* pbOutput, std::uint32_t* pcbResult, const wchar_t* wideCharStr, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI I_PFXDecrypt(const char* pszOID, std::uintptr_t cryptAttribute, std::uint32_t flags, std::uint8_t* pbInput, std::size_t uBytes, std::uint8_t* pbOutput, std::uint32_t* pcbResult, const wchar_t* wideCharStr, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7768,7 +7768,7 @@ Routine `I_PFXDecrypt` in the CryptoAPI certificate and PKI library (`crypt32.dl
 | 8 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbResultVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeI_PFXDecrypt("", 0ULL, 0U, nullptr, 0ULL, nullptr, &pcbResultVal, L"", 0);
@@ -7785,7 +7785,7 @@ Routine `I_PFXHMAC` in the CryptoAPI certificate and PKI library (`crypt32.dll`)
 - **Direct Callees:** `crypt32!CryptGetOIDFunctionAddress`, `crypt32!CryptFreeOIDFunctionAddress`, `bcrypt!BCryptHashData`, `kernelbase!LocalAlloc`, `bcrypt!BCryptFinishHash`, `bcrypt!BCryptDestroyHash`, `kernelbase!LocalFree`, `kernelbase!GetLastError`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (2 across corpus):** `crypt32!PfxExportBlob`, `crypt32!PfxImportBlob`
-- **Signature:** `std::uintptr_t CBNT_WINAPI I_PFXHMAC(const char* pszOID, const wchar_t* wideCharStr, std::int32_t value, HLOCAL item, std::uintptr_t contextValue, std::int32_t value2, std::uint8_t* pbInput, std::size_t cbInput, void** outPointer, std::size_t* size)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI I_PFXHMAC(const char* pszOID, const wchar_t* wideCharStr, std::int32_t value, HLOCAL item, std::uintptr_t cryptContext, std::int32_t value2, std::uint8_t* pbInput, std::size_t cbInput, void** outPointer, std::size_t* size)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7793,7 +7793,7 @@ Routine `I_PFXHMAC` in the CryptoAPI certificate and PKI library (`crypt32.dll`)
 | 1 | `wideCharStr` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide char str. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 3 | `item` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying item. |
-| 4 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `I_PFXHMAC` directly into `ppvFuncAddr` (slot 6) during CryptoAPI certificate processing. |
+| 4 | `cryptContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `I_PFXHMAC` directly into `ppvFuncAddr` (slot 6) during CryptoAPI certificate processing. |
 | 5 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 6 | `pbInput` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing pb input storage. |
 | 7 | `cbInput` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of input. |
@@ -7801,7 +7801,7 @@ Routine `I_PFXHMAC` in the CryptoAPI certificate and PKI library (`crypt32.dll`)
 | 9 | `size` | `std::size_t*` | `in` | `8/4B` | Pointer (`std::size_t*`) referencing size storage. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `S_FALSE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 void* outPointerOut = nullptr;
 std::size_t sizeVal{};
@@ -7830,7 +7830,7 @@ Routine `I_PFXImportCertStoreEx` in the CryptoAPI certificate and PKI library (`
 | 4 | `context3` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context3 storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `ERROR_CALL_NOT_IMPLEMENTED`, `E_UNEXPECTED`, `ERROR_NOT_ENOUGH_MEMORY`, `CRYPT_E_PENDING_CLOSE`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `ERROR_CALL_NOT_IMPLEMENTED`, `E_UNEXPECTED`, `ERROR_NOT_ENOUGH_MEMORY`, `CRYPT_E_PENDING_CLOSE`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_PFXImportCertStoreEx(nullptr, nullptr, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -7905,7 +7905,7 @@ The PFXExportCertStoreEx function exports the certificates and, if available, th
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flag values can be set to any combination of the following. |
 
 - **Returns:** Returns TRUE (nonzero) if the function succeeds, and FALSE (zero) if the function fails. For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokePFXExportCertStoreEx(nullptr, nullptr, L"", nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }

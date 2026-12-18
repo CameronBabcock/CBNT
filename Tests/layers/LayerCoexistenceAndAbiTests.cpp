@@ -545,7 +545,7 @@ static_assert(kCheckExport<KernelBase::TFnGetApplicationUserModelIdFromToken,3U,
 static_assert(kCheckExport<KernelBase::TFnGetAppliedGPOListInternalA,5U,false,20>(KernelBase::kExports[469U]));
 static_assert(kCheckExport<KernelBase::TFnGetAppliedGPOListInternalW,5U,false,20>(KernelBase::kExports[470U]));
 static_assert(kCheckExport<KernelBase::TFnGetCPFileNameFromRegistry,3U,false,12>(KernelBase::kExports[471U]));
-static_assert(kCheckExport<KernelBase::TFnGetCPHashNode,2U,false,8>(KernelBase::kExports[472U]));
+static_assert(kCheckExport<KernelBase::TFnGetCPHashNode,2U,false,0>(KernelBase::kExports[472U]));
 static_assert(kCheckExport<KernelBase::TFnGetCPInfo,2U,false,8>(KernelBase::kExports[473U]));
 static_assert(kCheckExport<KernelBase::TFnGetCPInfoExW,3U,false,12>(KernelBase::kExports[474U]));
 static_assert(kCheckExport<KernelBase::TFnGetCachedSigningLevel,6U,false,24>(KernelBase::kExports[475U]));
@@ -1034,9 +1034,9 @@ static_assert(kCheckExport<KernelBase::TFnInstallELAMCertificateInfo,1U,false,4>
 static_assert(kCheckExport<KernelBase::TFnInterlockedFlushSList,1U,false,4>(KernelBase::kExports[958U]));
 static_assert(kCheckExport<KernelBase::TFnInterlockedPopEntrySList,1U,false,4>(KernelBase::kExports[959U]));
 static_assert(kCheckExport<KernelBase::TFnInterlockedPushEntrySList,2U,false,8>(KernelBase::kExports[960U]));
-static_assert(kCheckExport<KernelBase::TFnInterlockedPushListSList,4U,false,16>(KernelBase::kExports[961U]));
+static_assert(kCheckExport<KernelBase::TFnInterlockedPushListSList,4U,false,8>(KernelBase::kExports[961U]));
 static_assert(kCheckExport<KernelBase::TFnInterlockedPushListSListEx,4U,false,16>(KernelBase::kExports[962U]));
-static_assert(kCheckExport<KernelBase::TFnInternalLcidToName,2U,false,8>(KernelBase::kExports[963U]));
+static_assert(kCheckExport<KernelBase::TFnInternalLcidToName,2U,false,0>(KernelBase::kExports[963U]));
 static_assert(kCheckExport<KernelBase::TFnInternal_EnumCalendarInfo,8U,false,32>(KernelBase::kExports[964U]));
 static_assert(kCheckExport<KernelBase::TFnInternal_EnumDateFormats,7U,false,28>(KernelBase::kExports[965U]));
 static_assert(kCheckExport<KernelBase::TFnInternal_EnumLanguageGroupLocales,5U,false,20>(KernelBase::kExports[966U]));
@@ -2182,7 +2182,7 @@ static_assert(kCheckExport<Kernel32::TFnBaseMarkProcessTokenForInstallers,7U,fal
 static_assert(kCheckExport<Kernel32::TFnBaseQueryModuleData,7U,false,28>(Kernel32::kExports[71U]));
 static_assert(kCheckExport<Kernel32::TFnBaseReadAppCompatDataForProcessWorker,3U,false,12>(Kernel32::kExports[72U]));
 static_assert(kCheckExport<Kernel32::TFnBaseSetLastNTError,1U,false,4>(Kernel32::kExports[73U]));
-static_assert(kCheckExport<Kernel32::TFnBaseThreadInitThunk,3U,false,12>(Kernel32::kExports[74U]));
+static_assert(kCheckExport<Kernel32::TFnBaseThreadInitThunk,3U,false,4>(Kernel32::kExports[74U]));
 static_assert(kCheckExport<Kernel32::TFnBaseUpdateAppcompatCache,3U,false,12>(Kernel32::kExports[75U]));
 static_assert(kCheckExport<Kernel32::TFnBaseUpdateAppcompatCacheWorker,3U,false,12>(Kernel32::kExports[76U]));
 static_assert(kCheckExport<Kernel32::TFnBaseUpdateVDMEntry,4U,false,16>(Kernel32::kExports[77U]));
@@ -3043,7 +3043,7 @@ static_assert(kCheckExport<Kernel32::TFnInstallELAMCertificateInfo,1U,false,4>(K
 static_assert(kCheckExport<Kernel32::TFnInterlockedFlushSList,1U,false,4>(Kernel32::kExports[932U]));
 static_assert(kCheckExport<Kernel32::TFnInterlockedPopEntrySList,1U,false,4>(Kernel32::kExports[933U]));
 static_assert(kCheckExport<Kernel32::TFnInterlockedPushEntrySList,2U,false,8>(Kernel32::kExports[934U]));
-static_assert(kCheckExport<Kernel32::TFnInterlockedPushListSList,4U,false,16>(Kernel32::kExports[935U]));
+static_assert(kCheckExport<Kernel32::TFnInterlockedPushListSList,4U,false,8>(Kernel32::kExports[935U]));
 static_assert(kCheckExport<Kernel32::TFnInterlockedPushListSListEx,4U,false,16>(Kernel32::kExports[936U]));
 static_assert(kCheckExport<Kernel32::TFnInvalidateConsoleDIBits,2U,false,8>(Kernel32::kExports[937U]));
 static_assert(kCheckExport<Kernel32::TFnIsBadCodePtr,1U,false,4>(Kernel32::kExports[938U]));
@@ -4131,15 +4131,15 @@ static_assert(kCheckExport<User32::TFnDdeSetQualityOfService,3U,false,12>(User32
 static_assert(kCheckExport<User32::TFnDdeSetUserHandle,3U,false,12>(User32::kExports[322U]));
 static_assert(kCheckExport<User32::TFnDdeUnaccessData,1U,false,4>(User32::kExports[323U]));
 static_assert(kCheckExport<User32::TFnDdeUninitialize,1U,false,4>(User32::kExports[324U]));
-static_assert(kCheckExport<User32::TFnDefDlgProcA,4U,false,0>(User32::kExports[325U]));
-static_assert(kCheckExport<User32::TFnDefDlgProcW,4U,false,0>(User32::kExports[326U]));
+static_assert(kCheckExport<User32::TFnDefDlgProcA,4U,false,16>(User32::kExports[325U]));
+static_assert(kCheckExport<User32::TFnDefDlgProcW,4U,false,16>(User32::kExports[326U]));
 static_assert(kCheckExport<User32::TFnDefFrameProcA,5U,false,20>(User32::kExports[327U]));
 static_assert(kCheckExport<User32::TFnDefFrameProcW,5U,false,20>(User32::kExports[328U]));
 static_assert(kCheckExport<User32::TFnDefMDIChildProcA,4U,false,16>(User32::kExports[329U]));
 static_assert(kCheckExport<User32::TFnDefMDIChildProcW,4U,false,16>(User32::kExports[330U]));
 static_assert(kCheckExport<User32::TFnDefRawInputProc,3U,false,12>(User32::kExports[331U]));
-static_assert(kCheckExport<User32::TFnDefWindowProcA,4U,false,0>(User32::kExports[332U]));
-static_assert(kCheckExport<User32::TFnDefWindowProcW,4U,false,0>(User32::kExports[333U]));
+static_assert(kCheckExport<User32::TFnDefWindowProcA,4U,false,16>(User32::kExports[332U]));
+static_assert(kCheckExport<User32::TFnDefWindowProcW,4U,false,16>(User32::kExports[333U]));
 static_assert(kCheckExport<User32::TFnDeferWindowPos,8U,false,32>(User32::kExports[334U]));
 static_assert(kCheckExport<User32::TFnDeferWindowPosAndBand,9U,false,36>(User32::kExports[335U]));
 static_assert(kCheckExport<User32::TFnDelegateInput,6U,false,24>(User32::kExports[336U]));
@@ -12820,7 +12820,7 @@ static_assert(kCheckExport<DnsApi::TFnDnsSetWellKnownServerProperty,3U,false,12>
 static_assert(kCheckExport<DnsApi::TFnDnsSetZtSettings,2U,false,12>(DnsApi::kExports[216U]));
 static_assert(kCheckExport<DnsApi::TFnDnsSplitDotHost,3U,false,12>(DnsApi::kExports[217U]));
 static_assert(kCheckExport<DnsApi::TFnDnsStartMulticastQuery,2U,false,8>(DnsApi::kExports[218U]));
-static_assert(kCheckExport<DnsApi::TFnDnsStatusString,1U,false,4>(DnsApi::kExports[219U]));
+static_assert(kCheckExport<DnsApi::TFnDnsStatusString,1U,false,0>(DnsApi::kExports[219U]));
 static_assert(kCheckExport<DnsApi::TFnDnsStopMulticastQuery,1U,false,4>(DnsApi::kExports[220U]));
 static_assert(kCheckExport<DnsApi::TFnDnsStringCopyAllocateEx,4U,false,16>(DnsApi::kExports[221U]));
 static_assert(kCheckExport<DnsApi::TFnDnsStringToAddress,6U,false,24>(DnsApi::kExports[222U]));

@@ -182,7 +182,7 @@ LONG WINAPI ChildTestVeh(PEXCEPTION_POINTERS /*ep*/)
 int ChildKbExitProcess()
 {
     const auto rEx = KB::InvokeExitProcess(77U);
-    return (rEx.has_value() && *rEx == 0) ? 99 : 1;
+    return rEx.has_value() ? 99 : 1;
 }
 
 int ChildKbTerminateProcess()
@@ -215,8 +215,12 @@ int ChildKbProcessStateMutators()
     if (std::wstring(got.data()) != L"VAL_W") return 17;
 
     if (KB::InvokeSetPriorityClass(::GetCurrentProcess(), NORMAL_PRIORITY_CLASS).value_or(0) == 0) return 18;
-    static_cast<void>(KB::InvokeAddVectoredExceptionHandler(0U, std::bit_cast<void*>(&ChildTestVeh)));
-    static_cast<void>(KB::InvokeAddVectoredContinueHandler(0U, std::bit_cast<void*>(&ChildTestVeh)));
+    const auto vehCookie = KB::InvokeAddVectoredExceptionHandler(0U, std::bit_cast<void*>(&ChildTestVeh));
+    if (!vehCookie.has_value() || *vehCookie == nullptr) return 19;
+    if (::RemoveVectoredExceptionHandler(*vehCookie) == 0U) return 20;
+    const auto vchCookie = KB::InvokeAddVectoredContinueHandler(0U, std::bit_cast<void*>(&ChildTestVeh));
+    if (!vchCookie.has_value() || *vchCookie == nullptr) return 21;
+    if (::RemoveVectoredContinueHandler(*vchCookie) == 0U) return 22;
     return 79;
 }
 
@@ -254,8 +258,8 @@ TEST(Func_CapKernelBase, SyncBarrierWaitOnAddrSListFibersTimerQueueThreadpoolAnd
     std::uint32_t woaVal = 42U;
     std::uint32_t woaUndesired = 41U;
     EXPECT_NE(KB::InvokeWaitOnAddress(&woaVal, &woaUndesired, sizeof(woaVal), 10U).value_or(0), 0);
-    EXPECT_TRUE(KB::InvokeWakeByAddressSingle(std::bit_cast<std::uintptr_t>(&woaVal)).has_value());
-    EXPECT_TRUE(KB::InvokeWakeByAddressAll(std::bit_cast<std::uintptr_t>(&woaVal)).has_value());
+    EXPECT_TRUE(KB::InvokeWakeByAddressSingle(&woaVal).has_value());
+    EXPECT_TRUE(KB::InvokeWakeByAddressAll(&woaVal).has_value());
 
     // C. Interlocked SList stack
     SLIST_HEADER slHead{};
@@ -360,7 +364,7 @@ TEST(Func_CapKernelBase, SyncBarrierWaitOnAddrSListFibersTimerQueueThreadpoolAnd
     // G. Threadpool CleanupGroup + ThreadpoolIo + InitOnce + FLS
     PTP_CLEANUP_GROUP cg = KB::InvokeCreateThreadpoolCleanupGroup().value_or(nullptr);
     ASSERT_NE(cg, nullptr);
-    EXPECT_TRUE(KB::InvokeCloseThreadpoolCleanupGroupMembers(cg, 0U, 0U).has_value());
+    EXPECT_TRUE(KB::InvokeCloseThreadpoolCleanupGroupMembers(cg, FALSE, nullptr).has_value());
     EXPECT_TRUE(KB::InvokeCloseThreadpoolCleanupGroup(cg).has_value());
 
     Fix::ScopedTempDir ovDir(L"cbnt_tpio");
@@ -374,7 +378,7 @@ TEST(Func_CapKernelBase, SyncBarrierWaitOnAddrSListFibersTimerQueueThreadpoolAnd
         ASSERT_NE(tpIo, nullptr);
         EXPECT_TRUE(KB::InvokeStartThreadpoolIo(tpIo).has_value());
         EXPECT_TRUE(KB::InvokeCancelThreadpoolIo(tpIo).has_value());
-        EXPECT_TRUE(KB::InvokeWaitForThreadpoolIoCallbacks(tpIo, 1U).has_value());
+        EXPECT_TRUE(KB::InvokeWaitForThreadpoolIoCallbacks(tpIo, TRUE).has_value());
         EXPECT_TRUE(KB::InvokeCloseThreadpoolIo(tpIo).has_value());
         ::CloseHandle(hOv);
     }
@@ -663,16 +667,17 @@ TEST(Func_CapKernelBase, MemoryXStateNumaFirmwareActCtxPrivateNsWerAppPolicyEtwA
     if (ctxLen > 0U)
     {
         std::vector<std::uint8_t> ctxBuf(ctxLen + 64U);
-        PCONTEXT pCtx = nullptr;
-        if (KB::InvokeInitializeContext(ctxBuf.data(), CONTEXT_ALL, &pCtx, &ctxLen).value_or(0) != 0 && pCtx != nullptr)
+        void* pCtxRaw = nullptr;
+        if (KB::InvokeInitializeContext(ctxBuf.data(), CONTEXT_ALL, &pCtxRaw, &ctxLen).value_or(0) != 0 && pCtxRaw != nullptr)
         {
+            auto* pCtx = static_cast<PCONTEXT>(pCtxRaw);
             std::uint64_t gotMask = 0ULL;
             CbNt::Testing::ExpectBoolTrue(KB::InvokeGetXStateFeaturesMask(pCtx, &gotMask), "InvokeGetXStateFeaturesMask");
             std::uint32_t featLen = 0U;
             CbNt::Testing::ExpectValNe(KB::InvokeLocateXStateFeature(pCtx, 0U, &featLen), 0ULL, "InvokeLocateXStateFeature");
         }
         std::uint32_t ctxLen2 = static_cast<std::uint32_t>(ctxBuf.size());
-        PCONTEXT pCtx2 = nullptr;
+        void* pCtx2 = nullptr;
         CbNt::Testing::ExpectBoolTrue(KB::InvokeInitializeContext2(ctxBuf.data(), CONTEXT_ALL, &pCtx2, &ctxLen2, 0ULL), "InvokeInitializeContext2");
     }
 
@@ -716,7 +721,7 @@ TEST(Func_CapKernelBase, MemoryXStateNumaFirmwareActCtxPrivateNsWerAppPolicyEtwA
     HANDLE privHeap = ::HeapCreate(0U, 4096U, 0U);
     ASSERT_NE(privHeap, nullptr);
     EXPECT_NE(KB::InvokeHeapValidate(privHeap, 0U, nullptr).value_or(0), 0);
-    CbNt::Testing::ExpectValNe(KB::InvokeHeapCompact(privHeap, 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeHeapCompact");
+    { ::SetLastError(0U); const auto hc = KB::InvokeHeapCompact(privHeap, 0U); ASSERT_TRUE(hc.has_value()) << "InvokeHeapCompact"; EXPECT_TRUE(*hc != 0U || ::GetLastError() == 0U); EXPECT_EQ(*hc & 7U, 0U); }
     PROCESS_HEAP_ENTRY phe{};
     CbNt::Testing::ExpectBoolFlag(KB::InvokeHeapWalk(privHeap, &phe), "InvokeHeapWalk");
     EXPECT_NE(KB::InvokeHeapDestroy(privHeap).value_or(0), 0);
@@ -894,15 +899,13 @@ TEST(Func_CapKernelBase, TimeNlsCharCompareLocaleIdnEnumsAndChildIsolatedMutator
     std::int64_t tNow = 0LL;
     EXPECT_GT(KB::Invoketime(&tNow).value_or(0LL), 0LL);
     EXPECT_GT(KB::Invoke_time64(&tNow).value_or(0LL), 0LL);
-    void* grpSids = nullptr;
-    void* capSids = nullptr;
+    void** grpSids = nullptr;
+    void** capSids = nullptr;
     std::uint32_t grpCnt = 0U, capCnt = 0U;
     if (KB::InvokeDeriveCapabilitySidsFromName(L"internetClient", &grpSids, &grpCnt, &capSids, &capCnt).value_or(0) != 0)
     {
-        auto** gArr = static_cast<void**>(grpSids);
-        auto** cArr = static_cast<void**>(capSids);
-        for (std::uint32_t i = 0U; i < grpCnt; ++i) ::LocalFree(gArr[i]);
-        for (std::uint32_t i = 0U; i < capCnt; ++i) ::LocalFree(cArr[i]);
+        for (std::uint32_t i = 0U; i < grpCnt; ++i) ::LocalFree(grpSids[i]);
+        for (std::uint32_t i = 0U; i < capCnt; ++i) ::LocalFree(capSids[i]);
         ::LocalFree(grpSids);
         ::LocalFree(capSids);
     }

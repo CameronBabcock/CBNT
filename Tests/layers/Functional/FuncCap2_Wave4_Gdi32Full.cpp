@@ -156,11 +156,13 @@ TEST(Func_Cap2_Wave4, Gdi32FullDcBitmapFontMetafileEngLpkUspAndPrint)
     EXPECT_GT(GDI::InvokeStretchDIBitsImpl(memDc.Dc(), 0U, 0U, 4U, 4, 0, 0, 4U, 4U, dib.px.data(), &dib.hdr, DIB_RGB_COLORS, SRCCOPY).value_or(0), 0);
 
     LOGCOLORSPACEA lcsA{};
-    lcsA.lcsSignature = 0x50534F43U;
+    lcsA.lcsSignature = LCS_SIGNATURE;
     lcsA.lcsVersion = 0x400U;
     lcsA.lcsSize = sizeof(lcsA);
     lcsA.lcsCSType = LCS_sRGB;
+    lcsA.lcsIntent = LCS_GM_IMAGES;
     HCOLORSPACE hCsA = GDI::InvokeCreateColorSpaceA(&lcsA).value_or(nullptr);
+    EXPECT_NE(hCsA, nullptr);
     if (hCsA != nullptr) ::DeleteColorSpace(hCsA);
 
     HDC hMfDc = GDI::InvokeCreateMetaFileA(nullptr).value_or(nullptr);
@@ -176,8 +178,10 @@ TEST(Func_Cap2_Wave4, Gdi32FullDcBitmapFontMetafileEngLpkUspAndPrint)
         if (::GetMetaFileBitsEx(hMf, mfBytes, mfBuf.data()) == mfBytes)
         {
             HMETAFILE hMfCopy = GDI::InvokeSetMetaFileBitsEx(mfBytes, mfBuf.data()).value_or(nullptr);
+            EXPECT_NE(hMfCopy, nullptr);
             if (hMfCopy != nullptr) ::DeleteMetaFile(hMfCopy);
             HENHMETAFILE hEmf = GDI::InvokeSetWinMetaFileBits(mfBytes, mfBuf.data(), memDc.Dc(), nullptr).value_or(nullptr);
+            EXPECT_NE(hEmf, nullptr);
             if (hEmf != nullptr) ::DeleteEnhMetaFile(hEmf);
         }
     }
@@ -264,7 +268,7 @@ TEST(Func_Cap2_Wave4, Gdi32FullDcBitmapFontMetafileEngLpkUspAndPrint)
     ASSERT_NE(hSem, nullptr);
     EXPECT_TRUE(GDI::InvokeEngAcquireSemaphore(hSem).has_value());
     EXPECT_TRUE(GDI::InvokeEngReleaseSemaphore(hSem).has_value());
-    static_cast<void>(GDI::InvokeEngDeleteSemaphore(hSem));
+    CbNt::Testing::ExpectVoidOk(GDI::InvokeEngDeleteSemaphore(hSem), "InvokeEngDeleteSemaphore");
 
     std::array<wchar_t, 16> engW{};
     std::uint32_t engOutBytes = 0U;
@@ -371,7 +375,12 @@ TEST(Func_Cap2_Wave4, Gdi32FullDcBitmapFontMetafileEngLpkUspAndPrint)
     CbNt::Testing::ExpectValEq(GDI::InvokeModerncoreGdiInit(), 0ULL, "InvokeModerncoreGdiInit");
     CbNt::Testing::ExpectValEq(GDI::InvokeModerncoreCreateICW(0U, 0U, 0U, 0U), 0ULL, "InvokeModerncoreCreateICW");
     CbNt::Testing::ExpectValEq(GDI::InvokeModerncoreDeleteDC(0U), 0ULL, "InvokeModerncoreDeleteDC");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeTraceLoggingGdiBatchInProcessing(0U), "InvokeTraceLoggingGdiBatchInProcessing");
+    {
+        const auto rTlg1 = GDI::InvokeTraceLoggingGdiBatchInProcessing(0U);
+        const auto rTlg2 = GDI::InvokeTraceLoggingGdiBatchInProcessing(0U);
+        ASSERT_TRUE(rTlg1.has_value() && rTlg2.has_value());
+        EXPECT_EQ(*rTlg1, *rTlg2);
+    }
     char icmNameA[] = "cbnt_none.icm";
     wchar_t icmNameW[] = L"cbnt_none.icm";
     CbNt::Testing::ExpectValEq(GDI::InvokeUpdateICMRegKeyA(0U, icmNameA, icmNameA, 3U /*ICM_QUERY*/), 0ULL, "InvokeUpdateICMRegKeyA");
@@ -394,19 +403,27 @@ TEST(Func_Cap2_Wave4, Gdi32FullDcBitmapFontMetafileEngLpkUspAndPrint)
 
 int ChildWave4Gdi32FullGlobal()
 {
-    if (!GDI::InvokeGdiProcessSetup().has_value()) return 1;
-    if (!GDI::InvokeGdiDllInitializeWrapper().has_value()) return 2;
-    if (!GDI::InvokeGdiDllInitialize(::GetModuleHandleW(L"gdi32full.dll"), 99).has_value()) return 3;
-    if (!GDI::InvokeGdiDisableUMPDSandboxing().has_value()) return 4;
-    if (!GDI::InvokeGditPopCallerInfo().has_value()) return 5;
-    if (!GDI::InvokeSetFontEnumeration(0U).has_value()) return 6;
-    if (!GDI::InvokeNtGdiSetFontEnumeration(0U).has_value()) return 7;
-    if (!GDI::InvokeNtGdiInit().has_value()) return 8;
-    if (!GDI::InvokeNtGdiInit2().has_value()) return 9;
-    if (!GDI::InvokeNtGdiInitSpool().has_value()) return 10;
-    if (!GDI::InvokeNtGdiSetUMPDSandboxState(0U).has_value()) return 11;
-    if (!GDI::InvokeNtGdiEnableEudc(0U).has_value()) return 12;
-    return 0;
+    CbNt::Testing::ChildOutcomeTracker v;
+    v.VerifyEq(GDI::InvokeGdiProcessSetup(), 0ULL, "GdiProcessSetup");
+    v.VerifyVoid(GDI::InvokeGdiDllInitializeWrapper(), "GdiDllInitializeWrapper");
+    v.VerifyEq(GDI::InvokeGdiDllInitialize(::GetModuleHandleW(L"gdi32full.dll"), 99), 0ULL, "GdiDllInitialize[99]");
+    v.VerifyVoid(GDI::InvokeGdiDisableUMPDSandboxing(), "GdiDisableUMPDSandboxing");
+    v.VerifyValIn(GDI::InvokeGditPopCallerInfo(), { 0ULL, 1ULL }, "GditPopCallerInfo");
+    const auto rSfe = GDI::InvokeSetFontEnumeration(0U);
+    v.VerifyCond(rSfe.has_value() && *rSfe != 0xFFFFFFFFU, "SetFontEnumeration[0]");
+    const auto rNtSfe = GDI::InvokeNtGdiSetFontEnumeration(0U);
+    v.VerifyCond(rNtSfe.has_value() && *rNtSfe != 0xFFFFFFFFU, "NtGdiSetFontEnumeration[0]");
+    const auto rNtInit = GDI::InvokeNtGdiInit();
+    v.VerifyCond(rNtInit.has_value() && (*rNtInit == 0U || *rNtInit == 1U), "NtGdiInit");
+    const auto rNtInit2 = GDI::InvokeNtGdiInit2();
+    v.VerifyNe(rNtInit2, 0ULL, "NtGdiInit2");
+    const auto rNtSpool = GDI::InvokeNtGdiInitSpool();
+    v.VerifyCond(rNtSpool.has_value() && (*rNtSpool == 0U || *rNtSpool == 1U), "NtGdiInitSpool");
+    const auto rNtUmpd = GDI::InvokeNtGdiSetUMPDSandboxState(0U);
+    v.VerifyCond(rNtUmpd.has_value() && (*rNtUmpd == 0U || *rNtUmpd == 1U), "NtGdiSetUMPDSandboxState[0]");
+    const auto rNtEudc = GDI::InvokeNtGdiEnableEudc(0U);
+    v.VerifyCond(rNtEudc.has_value() && (*rNtEudc == 0U || *rNtEudc == 1U), "NtGdiEnableEudc[0]");
+    return v.ExitCode();
 }
 
 const Fix::ChildSpecRegistrar g_regWave4Gdi32Full("wave4_gdi32full_global", &ChildWave4Gdi32FullGlobal);
@@ -446,7 +463,7 @@ TEST(Func_Cap2_Wave4, Gdi32FullNtGdiSyscallsAndChildGlobalSetup)
     if (ntMetaDc != nullptr) ::DeleteDC(ntMetaDc);
 
     LOGCOLORSPACEW lcsW{};
-    lcsW.lcsSignature = 0x50534F43U; lcsW.lcsVersion = 0x400U; lcsW.lcsSize = sizeof(lcsW); lcsW.lcsCSType = LCS_sRGB;
+    lcsW.lcsSignature = LCS_SIGNATURE; lcsW.lcsVersion = 0x400U; lcsW.lcsSize = sizeof(lcsW); lcsW.lcsCSType = LCS_sRGB; lcsW.lcsIntent = LCS_GM_IMAGES;
     HCOLORSPACE ntCs = GDI::InvokeNtGdiCreateColorSpace(&lcsW).value_or(nullptr);
     if (ntCs != nullptr) ::DeleteColorSpace(ntCs);
 
@@ -480,7 +497,7 @@ TEST(Func_Cap2_Wave4, Gdi32FullNtGdiSyscallsAndChildGlobalSetup)
     CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiStrokeAndFillPath(std::bit_cast<std::uintptr_t>(ntDc)), "InvokeNtGdiStrokeAndFillPath");
     CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiWidenPath(std::bit_cast<std::uintptr_t>(ntDc)), "InvokeNtGdiWidenPath");
     CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiAbortPath(std::bit_cast<std::uintptr_t>(ntDc)), "InvokeNtGdiAbortPath");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiFlush(), "InvokeNtGdiFlush");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiFlush(), "InvokeNtGdiFlush");
 
     XFORM xf1{ 1.0F, 0.0F, 0.0F, 1.0F, 0.0F, 0.0F };
     XFORM xf2{ 2.0F, 0.0F, 0.0F, 2.0F, 1.0F, 1.0F };
@@ -511,20 +528,30 @@ TEST(Func_Cap2_Wave4, Gdi32FullNtGdiSyscallsAndChildGlobalSetup)
     CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiSetLayout(std::bit_cast<std::uintptr_t>(ntDc), 0U, 0U), "InvokeNtGdiSetLayout");
     CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiUpdateColors(std::bit_cast<std::uintptr_t>(ntDc)), "InvokeNtGdiUpdateColors");
     CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiSetColorAdjustment(std::bit_cast<std::uintptr_t>(ntDc), 0U), "InvokeNtGdiSetColorAdjustment");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiResizePalette(0U, 0U), "InvokeNtGdiResizePalette");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDoPalette(0U, 0U, 0U, 0U, 0, 0), "InvokeNtGdiDoPalette");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiColorCorrectPalette(0U, 0U, 0U, 0U, 0U, 0), "InvokeNtGdiColorCorrectPalette");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiAnyLinkedFonts(), "InvokeNtGdiAnyLinkedFonts");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiGetEmbedFonts(), "InvokeNtGdiGetEmbedFonts");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiResizePalette(0U, 0U), "InvokeNtGdiResizePalette");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDoPalette(0U, 0U, 0U, 0U, 0, 0), "InvokeNtGdiDoPalette");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiColorCorrectPalette(0U, 0U, 0U, 0U, 0U, 0), "InvokeNtGdiColorCorrectPalette");
+    {
+        const auto rNtAlf = GDI::InvokeNtGdiAnyLinkedFonts();
+        const auto rAnyLf = GDI::InvokeAnyLinkedFonts();
+        ASSERT_TRUE(rNtAlf.has_value() && rAnyLf.has_value());
+        EXPECT_EQ(*rNtAlf, static_cast<std::uintptr_t>(*rAnyLf));
+    }
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiGetEmbedFonts(), "InvokeNtGdiGetEmbedFonts");
     CbNt::Testing::ExpectValNe(GDI::InvokeNtGdiDdQueryVisRgnUniqueness(), 0ULL, "InvokeNtGdiDdQueryVisRgnUniqueness");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDwmCreatedBitmapRemotingOutput(), "InvokeNtGdiDwmCreatedBitmapRemotingOutput");
+    {
+        const auto rDwmRem1 = GDI::InvokeNtGdiDwmCreatedBitmapRemotingOutput();
+        const auto rDwmRem2 = GDI::InvokeNtGdiDwmCreatedBitmapRemotingOutput();
+        ASSERT_TRUE(rDwmRem1.has_value() && rDwmRem2.has_value());
+        EXPECT_EQ(*rDwmRem1, *rDwmRem2);
+    }
     CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiAbortDoc(ntDc), "InvokeNtGdiAbortDoc");
     CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiStartDoc(ntDc, nullptr, nullptr, 0), "InvokeNtGdiStartDoc");
     CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiStartPage(ntDc), "InvokeNtGdiStartPage");
     CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEndPage(ntDc), "InvokeNtGdiEndPage");
     CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEndDoc(ntDc), "InvokeNtGdiEndDoc");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiResetDC(0U, nullptr, 0U, 0U, 0U), "InvokeNtGdiResetDC");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiExtEscape(0U, 0U, 0U, 0U, 0, nullptr, 0, nullptr), "InvokeNtGdiExtEscape");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiResetDC(0U, nullptr, 0U, 0U, 0U), "InvokeNtGdiResetDC");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiExtEscape(0U, 0U, 0U, 0U, 0, nullptr, 0, nullptr), "InvokeNtGdiExtEscape");
     CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEnumObjects(memDc.Dc(), OBJ_PEN, std::bit_cast<void*>(&CbntEnumObjProc), 0), "InvokeNtGdiEnumObjects");
     CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiGetCharABCWidthsW(memDc.Dc(), 'A', 0U, nullptr, 0U, nullptr), "InvokeNtGdiGetCharABCWidthsW");
     CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiGetCharWidthW(memDc.Dc(), 'A', 0U, nullptr, 0U, nullptr), "InvokeNtGdiGetCharWidthW");
@@ -538,37 +565,37 @@ TEST(Func_Cap2_Wave4, Gdi32FullNtGdiSyscallsAndChildGlobalSetup)
     CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiPolyTextOutW(dcVal, 0U, 0U, 0U), "InvokeNtGdiPolyTextOutW");
 
     // B. Remaining NtGdi* DIB/Font/Region/Spool/OPM/DDCCI/Monitor/Halftone/Driver kernel-validated boundaries
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiAddFontMemResourceEx(0U, 0U, 0U, 0U, 0U), "InvokeNtGdiAddFontMemResourceEx");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiBeginGdiRendering(0U, 0U, 0U), "InvokeNtGdiBeginGdiRendering");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEndGdiRendering(0U, 0U, nullptr, 0U), "InvokeNtGdiEndGdiRendering");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiChangeGhostFont(0U, 0), "InvokeNtGdiChangeGhostFont");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiCheckBitmapBits(0U, 0U, 0U, 0U, 0U, 0, 0, 0U), "InvokeNtGdiCheckBitmapBits");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiCreateBitmapFromDxSurface(nullptr, 0U, 0U, 0U, nullptr), "InvokeNtGdiCreateBitmapFromDxSurface");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiCreateBitmapFromDxSurface2(nullptr, 0U, 0U, 0U, 0U, 0, nullptr), "InvokeNtGdiCreateBitmapFromDxSurface2");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiCreateDIBBrush(0U, 0U, 0U, 0U, 0, 0U), "InvokeNtGdiCreateDIBBrush");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiCreateDIBSection(0U, 0U, 0U, 0U, 0, 0, 0, nullptr, 0U), "InvokeNtGdiCreateDIBSection");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiCreateDIBitmapInternal(0U, 0U, 0U, 0U, nullptr, 0U, 0, 0, 0, 0, 0U), "InvokeNtGdiCreateDIBitmapInternal");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiCreatePaletteInternal(nullptr, 0U), "InvokeNtGdiCreatePaletteInternal");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiCreateServerMetaFile(0U, 0U, nullptr, 0U, 0U, 0U), "InvokeNtGdiCreateServerMetaFile");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiCreateSessionMappedDIBSection(0U, 0U, 0U, 0U, 0, 0, 0, nullptr), "InvokeNtGdiCreateSessionMappedDIBSection");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEnsureDpiDepDefaultGuiFontForPlateau(nullptr), "InvokeNtGdiEnsureDpiDepDefaultGuiFontForPlateau");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiExtCreatePen(0U, 0U, 0U, 0U, 0U, 0U, 0, 0U, 0, 0, 0U), "InvokeNtGdiExtCreatePen");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiAddFontMemResourceEx(0U, 0U, 0U, 0U, 0U), "InvokeNtGdiAddFontMemResourceEx");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiBeginGdiRendering(0U, 0U, 0U), "InvokeNtGdiBeginGdiRendering");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiEndGdiRendering(0U, 0U, nullptr, 0U), "InvokeNtGdiEndGdiRendering");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiChangeGhostFont(0U, 0), "InvokeNtGdiChangeGhostFont");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiCheckBitmapBits(0U, 0U, 0U, 0U, 0U, 0, 0, 0U), "InvokeNtGdiCheckBitmapBits");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiCreateBitmapFromDxSurface(nullptr, 0U, 0U, 0U, nullptr), "InvokeNtGdiCreateBitmapFromDxSurface");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiCreateBitmapFromDxSurface2(nullptr, 0U, 0U, 0U, 0U, 0, nullptr), "InvokeNtGdiCreateBitmapFromDxSurface2");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiCreateDIBBrush(0U, 0U, 0U, 0U, 0, 0U), "InvokeNtGdiCreateDIBBrush");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiCreateDIBSection(0U, 0U, 0U, 0U, 0, 0, 0, nullptr, 0U), "InvokeNtGdiCreateDIBSection");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiCreateDIBitmapInternal(0U, 0U, 0U, 0U, nullptr, 0U, 0, 0, 0, 0, 0U), "InvokeNtGdiCreateDIBitmapInternal");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiCreatePaletteInternal(nullptr, 0U), "InvokeNtGdiCreatePaletteInternal");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiCreateServerMetaFile(0U, 0U, nullptr, 0U, 0U, 0U), "InvokeNtGdiCreateServerMetaFile");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiCreateSessionMappedDIBSection(0U, 0U, 0U, 0U, 0, 0, 0, nullptr), "InvokeNtGdiCreateSessionMappedDIBSection");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiEnsureDpiDepDefaultGuiFontForPlateau(nullptr), "InvokeNtGdiEnsureDpiDepDefaultGuiFontForPlateau");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiExtCreatePen(0U, 0U, 0U, 0U, 0U, 0U, 0, 0U, 0, 0, 0U), "InvokeNtGdiExtCreatePen");
     EXPECT_EQ(GDI::InvokeNtGdiExtCreateRegion(nullptr, 0U, nullptr).value_or(std::bit_cast<HRGN>(static_cast<std::uintptr_t>(1U))), nullptr);
     CbNt::Testing::ExpectHrErr(GDI::InvokeNtGdiFullscreenControl(0U, nullptr, 0U, nullptr, nullptr), "InvokeNtGdiFullscreenControl");
     CbNt::Testing::ExpectHrErr(GDI::InvokeNtGdiGetCurrentDpiInfo(0U, nullptr), "InvokeNtGdiGetCurrentDpiInfo");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiGetDIBitsInternal(0U, 0U, 0U, 0U, 0U, 0U, 0, 0U, 0), "InvokeNtGdiGetDIBitsInternal");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiGetDIBitsInternal(0U, 0U, 0U, 0U, 0U, 0U, 0, 0U, 0), "InvokeNtGdiGetDIBitsInternal");
     CbNt::Testing::ExpectHrErr(GDI::InvokeNtGdiGetEntry(0U, nullptr), "InvokeNtGdiGetEntry");
     CbNt::Testing::ExpectValNe(GDI::InvokeNtGdiGetEudcTimeStampEx(0U, 0U, 0U), 0ULL, "InvokeNtGdiGetEudcTimeStampEx");
     CbNt::Testing::ExpectValNe(GDI::InvokeNtGdiGetFontFileData(0U, 0U, nullptr, nullptr, 0U), 0ULL, "InvokeNtGdiGetFontFileData");
     CbNt::Testing::ExpectValNe(GDI::InvokeNtGdiGetFontFileInfo(0U, 0U, nullptr, 0U, nullptr), 0ULL, "InvokeNtGdiGetFontFileInfo");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiGetServerMetaFileBits(0U, 0U, nullptr, nullptr, nullptr, nullptr, nullptr), "InvokeNtGdiGetServerMetaFileBits");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiGetSpoolMessage(nullptr, 0U, nullptr, 0U), "InvokeNtGdiGetSpoolMessage");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiGetUFIPathname(nullptr, nullptr, nullptr, nullptr, 0U, nullptr, nullptr, nullptr, nullptr, nullptr), "InvokeNtGdiGetUFIPathname");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiGetServerMetaFileBits(0U, 0U, nullptr, nullptr, nullptr, nullptr, nullptr), "InvokeNtGdiGetServerMetaFileBits");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiGetSpoolMessage(nullptr, 0U, nullptr, 0U), "InvokeNtGdiGetSpoolMessage");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiGetUFIPathname(nullptr, nullptr, nullptr, nullptr, 0U, nullptr, nullptr, nullptr, nullptr, nullptr), "InvokeNtGdiGetUFIPathname");
     CbNt::Testing::ExpectValNe(GDI::InvokeNtGdiHT_Get8BPPFormatPalette(nullptr, 10000U, 10000U, 10000U), 0ULL, "InvokeNtGdiHT_Get8BPPFormatPalette");
     CbNt::Testing::ExpectValNe(GDI::InvokeNtGdiHT_Get8BPPMaskPalette(nullptr, 0, 0U, 10000U, 10000U, 10000U), 0ULL, "InvokeNtGdiHT_Get8BPPMaskPalette");
     EXPECT_EQ(GDI::InvokeNtGdiHfontCreate(nullptr, 0U, 0U, 0U, nullptr).value_or(std::bit_cast<HFONT>(static_cast<std::uintptr_t>(1U))), nullptr);
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiMakeFontDir(0U, nullptr, 0U, nullptr, 0U), "InvokeNtGdiMakeFontDir");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiMonoBitmap(nullptr), "InvokeNtGdiMonoBitmap");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiMakeFontDir(0U, nullptr, 0U, nullptr, 0U), "InvokeNtGdiMakeFontDir");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiMonoBitmap(nullptr), "InvokeNtGdiMonoBitmap");
     {
         const auto hOpenDcRes = GDI::InvokeNtGdiOpenDCW(nullptr, nullptr, 0U, 0U, nullptr, 0U, 0U, nullptr, nullptr);
         EXPECT_TRUE(hOpenDcRes.has_value());
@@ -578,14 +605,19 @@ TEST(Func_Cap2_Wave4, Gdi32FullNtGdiSyscallsAndChildGlobalSetup)
         }
     }
     CbNt::Testing::ExpectValIn(GDI::InvokeNtGdiQueryFonts(nullptr, 0U, nullptr), { 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeNtGdiQueryFonts");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiRemoveFontResourceW(0U, 0U, 0U, 0U, 0, 0U), "InvokeNtGdiRemoveFontResourceW");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiSetBitmapAttributes(0U, 0U), "InvokeNtGdiSetBitmapAttributes");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiSetDIBitsToDeviceInternal(0U, 0U, 0U, 0U, 0, 0, 0, 0, 0, 0U, 0U, 0U, 0U, 0, 0, 0U), "InvokeNtGdiSetDIBitsToDeviceInternal");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiSetPUMPDOBJ(nullptr, 0U, nullptr, nullptr), "InvokeNtGdiSetPUMPDOBJ");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiRemoveFontResourceW(0U, 0U, 0U, 0U, 0, 0U), "InvokeNtGdiRemoveFontResourceW");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiSetBitmapAttributes(0U, 0U), "InvokeNtGdiSetBitmapAttributes");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiSetDIBitsToDeviceInternal(0U, 0U, 0U, 0U, 0, 0, 0, 0, 0, 0U, 0U, 0U, 0U, 0, 0, 0U), "InvokeNtGdiSetDIBitsToDeviceInternal");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiSetPUMPDOBJ(nullptr, 0U, nullptr, nullptr), "InvokeNtGdiSetPUMPDOBJ");
     CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiStretchDIBitsInternal(nullptr, 0, 0, 0, 0, 0, 0, 0, 0, nullptr, nullptr, 0U, 0U, 0U, 0U, nullptr), "InvokeNtGdiStretchDIBitsInternal");
     CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiUMPDEngFreeUserMem(0U), "InvokeNtGdiUMPDEngFreeUserMem");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiUnloadPrinterDriver(L"CbntNoDrv", 0U), "InvokeNtGdiUnloadPrinterDriver");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiUnmapMemFont(nullptr), "InvokeNtGdiUnmapMemFont");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiUnloadPrinterDriver(L"CbntNoDrv", 0U), "InvokeNtGdiUnloadPrinterDriver");
+    {
+        constexpr void* kInvalidMemFont = nullptr;
+        const auto rUnmap = GDI::InvokeNtGdiUnmapMemFont(kInvalidMemFont);
+        ASSERT_TRUE(rUnmap.has_value());
+        EXPECT_LE(*rUnmap, 1);
+    }
 
     // OPM / Certificate / PhysicalMonitor / DDCCI kernel-validated boundaries
     CbNt::Testing::ExpectHrErr(GDI::InvokeNtGdiConfigureOPMProtectedOutput(nullptr, nullptr, 0U, nullptr), "InvokeNtGdiConfigureOPMProtectedOutput");
@@ -614,136 +646,153 @@ TEST(Func_Cap2_Wave4, Gdi32FullNtGdiSyscallsAndChildGlobalSetup)
     CbNt::Testing::ExpectHrErr(GDI::InvokeNtGdiDDCCISetVCPFeature(0U, 0U, 0U), "InvokeNtGdiDDCCISetVCPFeature");
 
     // C. NtGdi*OBJ_* / NtGdiEng* / NtGdiD3d* / NtGdiDd* / NtGdiDvp* / NtGdiDxgGenericThunk kernel syscalls
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiBRUSHOBJ_DeleteRbrush(0U, 0U), "InvokeNtGdiBRUSHOBJ_DeleteRbrush");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiBRUSHOBJ_hGetColorTransform(nullptr), "InvokeNtGdiBRUSHOBJ_hGetColorTransform");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiBRUSHOBJ_pvAllocRbrush(nullptr, 0U), "InvokeNtGdiBRUSHOBJ_pvAllocRbrush");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiBRUSHOBJ_pvGetRbrush(nullptr), "InvokeNtGdiBRUSHOBJ_pvGetRbrush");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiBRUSHOBJ_ulGetBrushColor(nullptr), "InvokeNtGdiBRUSHOBJ_ulGetBrushColor");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiCLIPOBJ_bEnum(nullptr, 0U, nullptr), "InvokeNtGdiCLIPOBJ_bEnum");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiBRUSHOBJ_DeleteRbrush(0U, 0U), "InvokeNtGdiBRUSHOBJ_DeleteRbrush");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiBRUSHOBJ_hGetColorTransform(nullptr), "InvokeNtGdiBRUSHOBJ_hGetColorTransform");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiBRUSHOBJ_pvAllocRbrush(nullptr, 0U), "InvokeNtGdiBRUSHOBJ_pvAllocRbrush");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiBRUSHOBJ_pvGetRbrush(nullptr), "InvokeNtGdiBRUSHOBJ_pvGetRbrush");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiBRUSHOBJ_ulGetBrushColor(nullptr), "InvokeNtGdiBRUSHOBJ_ulGetBrushColor");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiCLIPOBJ_bEnum(nullptr, 0U, nullptr), "InvokeNtGdiCLIPOBJ_bEnum");
     CbNt::Testing::ExpectValIn(GDI::InvokeNtGdiCLIPOBJ_cEnumStart(nullptr, 0, 0U, 0U, 0U), { 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeNtGdiCLIPOBJ_cEnumStart");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiCLIPOBJ_ppoGetPath(nullptr), "InvokeNtGdiCLIPOBJ_ppoGetPath");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiFONTOBJ_cGetAllGlyphHandles(nullptr, nullptr), "InvokeNtGdiFONTOBJ_cGetAllGlyphHandles");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiFONTOBJ_cGetGlyphs(nullptr, 0U, 0U, nullptr, nullptr), "InvokeNtGdiFONTOBJ_cGetGlyphs");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiFONTOBJ_pQueryGlyphAttrs(nullptr, 0U), "InvokeNtGdiFONTOBJ_pQueryGlyphAttrs");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiFONTOBJ_pfdg(nullptr), "InvokeNtGdiFONTOBJ_pfdg");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiFONTOBJ_pifi(nullptr), "InvokeNtGdiFONTOBJ_pifi");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiFONTOBJ_pvTrueTypeFontFile(nullptr, nullptr), "InvokeNtGdiFONTOBJ_pvTrueTypeFontFile");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiFONTOBJ_pxoGetXform(nullptr), "InvokeNtGdiFONTOBJ_pxoGetXform");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiCLIPOBJ_ppoGetPath(nullptr), "InvokeNtGdiCLIPOBJ_ppoGetPath");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiFONTOBJ_cGetAllGlyphHandles(nullptr, nullptr), "InvokeNtGdiFONTOBJ_cGetAllGlyphHandles");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiFONTOBJ_cGetGlyphs(nullptr, 0U, 0U, nullptr, nullptr), "InvokeNtGdiFONTOBJ_cGetGlyphs");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiFONTOBJ_pQueryGlyphAttrs(nullptr, 0U), "InvokeNtGdiFONTOBJ_pQueryGlyphAttrs");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiFONTOBJ_pfdg(nullptr), "InvokeNtGdiFONTOBJ_pfdg");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiFONTOBJ_pifi(nullptr), "InvokeNtGdiFONTOBJ_pifi");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiFONTOBJ_pvTrueTypeFontFile(nullptr, nullptr), "InvokeNtGdiFONTOBJ_pvTrueTypeFontFile");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiFONTOBJ_pxoGetXform(nullptr), "InvokeNtGdiFONTOBJ_pxoGetXform");
     EXPECT_TRUE(GDI::InvokeNtGdiFONTOBJ_vGetInfo(nullptr, 0U, nullptr).has_value());
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiPATHOBJ_bEnum(nullptr, nullptr), "InvokeNtGdiPATHOBJ_bEnum");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiPATHOBJ_bEnumClipLines(nullptr, 0U, nullptr), "InvokeNtGdiPATHOBJ_bEnumClipLines");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiPATHOBJ_bEnum(nullptr, nullptr), "InvokeNtGdiPATHOBJ_bEnum");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiPATHOBJ_bEnumClipLines(nullptr, 0U, nullptr), "InvokeNtGdiPATHOBJ_bEnumClipLines");
     CbNt::Testing::ExpectHrErr(GDI::InvokeNtGdiPATHOBJ_vEnumStart(nullptr), "InvokeNtGdiPATHOBJ_vEnumStart");
     CbNt::Testing::ExpectHrErr(GDI::InvokeNtGdiPATHOBJ_vEnumStartClipLines(nullptr, nullptr, nullptr, nullptr), "InvokeNtGdiPATHOBJ_vEnumStartClipLines");
     CbNt::Testing::ExpectHrErr(GDI::InvokeNtGdiPATHOBJ_vGetBounds(nullptr, nullptr), "InvokeNtGdiPATHOBJ_vGetBounds");
-    CbNt::Testing::ExpectValIn(GDI::InvokeNtGdiSTROBJ_bEnum(nullptr, nullptr, nullptr), { 0ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeNtGdiSTROBJ_bEnum");
-    CbNt::Testing::ExpectValIn(GDI::InvokeNtGdiSTROBJ_bEnumPositionsOnly(nullptr, nullptr, nullptr), { 0ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeNtGdiSTROBJ_bEnumPositionsOnly");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiSTROBJ_bGetAdvanceWidths(nullptr, 0U, 0U, nullptr), "InvokeNtGdiSTROBJ_bGetAdvanceWidths");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiSTROBJ_dwGetCodePage(nullptr), "InvokeNtGdiSTROBJ_dwGetCodePage");
+    {
+        constexpr void* kInvalidStrobj = nullptr;
+        const auto rStrEnum = GDI::InvokeNtGdiSTROBJ_bEnum(kInvalidStrobj, nullptr, nullptr);
+        ASSERT_TRUE(rStrEnum.has_value());
+        EXPECT_TRUE(*rStrEnum == 0U || static_cast<std::uint32_t>(*rStrEnum) == 0xFFFFFFFFU);
+        const auto rStrPos = GDI::InvokeNtGdiSTROBJ_bEnumPositionsOnly(kInvalidStrobj, nullptr, nullptr);
+        ASSERT_TRUE(rStrPos.has_value());
+        EXPECT_TRUE(*rStrPos == 0U || static_cast<std::uint32_t>(*rStrPos) == 0xFFFFFFFFU);
+    }
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiSTROBJ_bGetAdvanceWidths(nullptr, 0U, 0U, nullptr), "InvokeNtGdiSTROBJ_bGetAdvanceWidths");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiSTROBJ_dwGetCodePage(nullptr), "InvokeNtGdiSTROBJ_dwGetCodePage");
     CbNt::Testing::ExpectHrErr(GDI::InvokeNtGdiSTROBJ_vEnumStart(nullptr), "InvokeNtGdiSTROBJ_vEnumStart");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiXFORMOBJ_bApplyXform(nullptr, 0U, 0U, nullptr, nullptr), "InvokeNtGdiXFORMOBJ_bApplyXform");
-    CbNt::Testing::ExpectValIn(GDI::InvokeNtGdiXFORMOBJ_iGetXform(nullptr, nullptr), { 0ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeNtGdiXFORMOBJ_iGetXform");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiXLATEOBJ_cGetPalette(nullptr, 0U, 0U, nullptr), "InvokeNtGdiXLATEOBJ_cGetPalette");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiXLATEOBJ_hGetColorTransform(nullptr), "InvokeNtGdiXLATEOBJ_hGetColorTransform");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiXFORMOBJ_bApplyXform(nullptr, 0U, 0U, nullptr, nullptr), "InvokeNtGdiXFORMOBJ_bApplyXform");
+    {
+        constexpr void* kInvalidXformObj = nullptr;
+        const auto rXfo = GDI::InvokeNtGdiXFORMOBJ_iGetXform(kInvalidXformObj, nullptr);
+        ASSERT_TRUE(rXfo.has_value());
+        EXPECT_TRUE(*rXfo == 0U || static_cast<std::uint32_t>(*rXfo) == 0xFFFFFFFFU);
+    }
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiXLATEOBJ_cGetPalette(nullptr, 0U, 0U, nullptr), "InvokeNtGdiXLATEOBJ_cGetPalette");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiXLATEOBJ_hGetColorTransform(nullptr), "InvokeNtGdiXLATEOBJ_hGetColorTransform");
     CbNt::Testing::ExpectValIn(GDI::InvokeNtGdiXLATEOBJ_iXlate(nullptr, 0U), { 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeNtGdiXLATEOBJ_iXlate");
 
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEngAlphaBlend(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr), "InvokeNtGdiEngAlphaBlend");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEngAssociateSurface(nullptr, nullptr, 0U), "InvokeNtGdiEngAssociateSurface");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEngBitBlt(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U), "InvokeNtGdiEngBitBlt");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEngCheckAbort(nullptr), "InvokeNtGdiEngCheckAbort");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEngComputeGlyphSet(0, 0, 0), "InvokeNtGdiEngComputeGlyphSet");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEngCopyBits(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr), "InvokeNtGdiEngCopyBits");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiEngAlphaBlend(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr), "InvokeNtGdiEngAlphaBlend");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiEngAssociateSurface(nullptr, nullptr, 0U), "InvokeNtGdiEngAssociateSurface");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiEngBitBlt(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U), "InvokeNtGdiEngBitBlt");
+    {
+        constexpr void* kInvalidSurfObj = nullptr;
+        const auto rChkAbt = GDI::InvokeNtGdiEngCheckAbort(kInvalidSurfObj);
+        ASSERT_TRUE(rChkAbt.has_value());
+        EXPECT_LE(*rChkAbt, static_cast<std::uintptr_t>(1U));
+    }
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiEngComputeGlyphSet(0, 0, 0), "InvokeNtGdiEngComputeGlyphSet");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiEngCopyBits(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr), "InvokeNtGdiEngCopyBits");
     const std::uintptr_t engClip = GDI::InvokeNtGdiEngCreateClip().value_or(0U);
     CbNt::Testing::ExpectHrErr(GDI::InvokeNtGdiEngDeleteClip(std::bit_cast<void*>(engClip)), "InvokeNtGdiEngDeleteClip");
     CbNt::Testing::ExpectHrErr(GDI::InvokeNtGdiEngDeletePath(nullptr), "InvokeNtGdiEngDeletePath");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEngEraseSurface(nullptr, nullptr, 0U), "InvokeNtGdiEngEraseSurface");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEngFillPath(nullptr, nullptr, nullptr, nullptr, nullptr, 0U, 0U), "InvokeNtGdiEngFillPath");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEngGradientFill(nullptr, nullptr, nullptr, nullptr, 0U, nullptr, 0U, nullptr, nullptr, 0U), "InvokeNtGdiEngGradientFill");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEngLineTo(nullptr, nullptr, nullptr, 0, 0, 0, 0, nullptr, 0U), "InvokeNtGdiEngLineTo");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEngLockSurface(nullptr), "InvokeNtGdiEngLockSurface");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEngMarkBandingSurface(nullptr), "InvokeNtGdiEngMarkBandingSurface");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEngPaint(nullptr, nullptr, nullptr, nullptr, 0U), "InvokeNtGdiEngPaint");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEngPlgBlt(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U), "InvokeNtGdiEngPlgBlt");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEngStretchBlt(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U), "InvokeNtGdiEngStretchBlt");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEngStretchBltROP(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr, 0U), "InvokeNtGdiEngStretchBltROP");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEngStrokeAndFillPath(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, 0U), "InvokeNtGdiEngStrokeAndFillPath");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEngStrokePath(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U), "InvokeNtGdiEngStrokePath");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEngTextOut(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U), "InvokeNtGdiEngTextOut");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiEngTransparentBlt(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, 0U), "InvokeNtGdiEngTransparentBlt");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiEngEraseSurface(nullptr, nullptr, 0U), "InvokeNtGdiEngEraseSurface");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiEngFillPath(nullptr, nullptr, nullptr, nullptr, nullptr, 0U, 0U), "InvokeNtGdiEngFillPath");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiEngGradientFill(nullptr, nullptr, nullptr, nullptr, 0U, nullptr, 0U, nullptr, nullptr, 0U), "InvokeNtGdiEngGradientFill");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiEngLineTo(nullptr, nullptr, nullptr, 0, 0, 0, 0, nullptr, 0U), "InvokeNtGdiEngLineTo");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiEngLockSurface(nullptr), "InvokeNtGdiEngLockSurface");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiEngMarkBandingSurface(nullptr), "InvokeNtGdiEngMarkBandingSurface");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiEngPaint(nullptr, nullptr, nullptr, nullptr, 0U), "InvokeNtGdiEngPaint");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiEngPlgBlt(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U), "InvokeNtGdiEngPlgBlt");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiEngStretchBlt(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U), "InvokeNtGdiEngStretchBlt");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiEngStretchBltROP(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr, 0U), "InvokeNtGdiEngStretchBltROP");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiEngStrokeAndFillPath(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, 0U), "InvokeNtGdiEngStrokeAndFillPath");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiEngStrokePath(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U), "InvokeNtGdiEngStrokePath");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiEngTextOut(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U), "InvokeNtGdiEngTextOut");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiEngTransparentBlt(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, 0U), "InvokeNtGdiEngTransparentBlt");
     CbNt::Testing::ExpectHrErr(GDI::InvokeNtGdiEngUnlockSurface(nullptr), "InvokeNtGdiEngUnlockSurface");
 
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiD3dContextCreate(0U, 0U, 0U, 0U), "InvokeNtGdiD3dContextCreate");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiD3dContextDestroy(0U), "InvokeNtGdiD3dContextDestroy");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiD3dContextDestroyAll(0U), "InvokeNtGdiD3dContextDestroyAll");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiD3dDrawPrimitives2(0U, 0U, 0U, 0U, 0U, 0U, 0U), "InvokeNtGdiD3dDrawPrimitives2");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiD3dValidateTextureStageState(0U), "InvokeNtGdiD3dValidateTextureStageState");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdAddAttachedSurface(0U, 0U, 0U), "InvokeNtGdiDdAddAttachedSurface");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdAlphaBlt(0U, 0U, 0U), "InvokeNtGdiDdAlphaBlt");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdAttachSurface(0U, 0U), "InvokeNtGdiDdAttachSurface");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdBeginMoCompFrame(0U, 0U), "InvokeNtGdiDdBeginMoCompFrame");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdBlt(0U, 0U, 0U), "InvokeNtGdiDdBlt");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdCanCreateD3DBuffer(0U, 0U), "InvokeNtGdiDdCanCreateD3DBuffer");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdCanCreateSurface(0U, 0U), "InvokeNtGdiDdCanCreateSurface");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdColorControl(0U, 0U), "InvokeNtGdiDdColorControl");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdCreateD3DBuffer(0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U), "InvokeNtGdiDdCreateD3DBuffer");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdCreateDirectDrawObject(0U), "InvokeNtGdiDdCreateDirectDrawObject");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdCreateMoComp(0U, 0U), "InvokeNtGdiDdCreateMoComp");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdCreateSurface(0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U), "InvokeNtGdiDdCreateSurface");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdCreateSurfaceEx(0U, 0U, 0U), "InvokeNtGdiDdCreateSurfaceEx");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdCreateSurfaceObject(0U, 0U, 0U, 0U, 0U, 0U), "InvokeNtGdiDdCreateSurfaceObject");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdDeleteDirectDrawObject(0U), "InvokeNtGdiDdDeleteDirectDrawObject");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdDeleteSurfaceObject(0U), "InvokeNtGdiDdDeleteSurfaceObject");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdDestroyD3DBuffer(0U), "InvokeNtGdiDdDestroyD3DBuffer");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdDestroyMoComp(0U, 0U), "InvokeNtGdiDdDestroyMoComp");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdDestroySurface(0U, 0U), "InvokeNtGdiDdDestroySurface");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdEndMoCompFrame(0U, 0U), "InvokeNtGdiDdEndMoCompFrame");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdFlip(0U, 0U, 0U, 0U, 0U), "InvokeNtGdiDdFlip");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdFlipToGDISurface(0U, 0U), "InvokeNtGdiDdFlipToGDISurface");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdGetAvailDriverMemory(0U, 0U), "InvokeNtGdiDdGetAvailDriverMemory");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdGetBltStatus(0U, 0U), "InvokeNtGdiDdGetBltStatus");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdGetDC(0U, 0U), "InvokeNtGdiDdGetDC");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdGetDriverInfo(0U, 0U), "InvokeNtGdiDdGetDriverInfo");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdGetDriverState(0U), "InvokeNtGdiDdGetDriverState");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdGetDxHandle(0U, 0U, 0U), "InvokeNtGdiDdGetDxHandle");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdGetFlipStatus(0U, 0U), "InvokeNtGdiDdGetFlipStatus");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdGetInternalMoCompInfo(0U, 0U), "InvokeNtGdiDdGetInternalMoCompInfo");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdGetMoCompBuffInfo(0U, 0U), "InvokeNtGdiDdGetMoCompBuffInfo");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdGetMoCompFormats(0U, 0U), "InvokeNtGdiDdGetMoCompFormats");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdGetMoCompGuids(0U, 0U), "InvokeNtGdiDdGetMoCompGuids");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdGetScanLine(0U, 0U), "InvokeNtGdiDdGetScanLine");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdLock(0U, 0U, 0U), "InvokeNtGdiDdLock");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdLockD3D(0U, 0U), "InvokeNtGdiDdLockD3D");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdQueryDirectDrawObject(0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U), "InvokeNtGdiDdQueryDirectDrawObject");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdQueryMoCompStatus(0U, 0U), "InvokeNtGdiDdQueryMoCompStatus");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdReenableDirectDrawObject(0U, 0U), "InvokeNtGdiDdReenableDirectDrawObject");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdReleaseDC(0U), "InvokeNtGdiDdReleaseDC");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdRenderMoComp(0U, 0U), "InvokeNtGdiDdRenderMoComp");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdResetVisrgn(0U, 0U), "InvokeNtGdiDdResetVisrgn");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdSetColorKey(0U, 0U), "InvokeNtGdiDdSetColorKey");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdSetExclusiveMode(0U, 0U), "InvokeNtGdiDdSetExclusiveMode");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdSetGammaRamp(0U, 0U, 0U), "InvokeNtGdiDdSetGammaRamp");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdSetOverlayPosition(0U, 0U, 0U), "InvokeNtGdiDdSetOverlayPosition");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdUnlock(0U, 0U), "InvokeNtGdiDdUnlock");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdUnlockD3D(0U, 0U), "InvokeNtGdiDdUnlockD3D");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdUpdateOverlay(0U, 0U, 0U), "InvokeNtGdiDdUpdateOverlay");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDdWaitForVerticalBlank(0U, 0U), "InvokeNtGdiDdWaitForVerticalBlank");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDvpAcquireNotification(0U, 0U, 0U), "InvokeNtGdiDvpAcquireNotification");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDvpCanCreateVideoPort(0U, 0U), "InvokeNtGdiDvpCanCreateVideoPort");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDvpColorControl(0U, 0U), "InvokeNtGdiDvpColorControl");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDvpCreateVideoPort(0U, 0U), "InvokeNtGdiDvpCreateVideoPort");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDvpDestroyVideoPort(0U, 0U), "InvokeNtGdiDvpDestroyVideoPort");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDvpFlipVideoPort(0U, 0U, 0U, 0U), "InvokeNtGdiDvpFlipVideoPort");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDvpGetVideoPortBandwidth(0U, 0U), "InvokeNtGdiDvpGetVideoPortBandwidth");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDvpGetVideoPortConnectInfo(0U, 0U), "InvokeNtGdiDvpGetVideoPortConnectInfo");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDvpGetVideoPortField(0U, 0U), "InvokeNtGdiDvpGetVideoPortField");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDvpGetVideoPortFlipStatus(0U, 0U), "InvokeNtGdiDvpGetVideoPortFlipStatus");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDvpGetVideoPortInputFormats(0U, 0U), "InvokeNtGdiDvpGetVideoPortInputFormats");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDvpGetVideoPortLine(0U, 0U), "InvokeNtGdiDvpGetVideoPortLine");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDvpGetVideoPortOutputFormats(0U, 0U), "InvokeNtGdiDvpGetVideoPortOutputFormats");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDvpGetVideoSignalStatus(0U, 0U), "InvokeNtGdiDvpGetVideoSignalStatus");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDvpReleaseNotification(0U, 0U), "InvokeNtGdiDvpReleaseNotification");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDvpUpdateVideoPort(0U, 0U, 0U, 0U), "InvokeNtGdiDvpUpdateVideoPort");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDvpWaitForVideoPortSync(0U, 0U), "InvokeNtGdiDvpWaitForVideoPortSync");
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeNtGdiDxgGenericThunk(0U, 0U, 0U, 0U, 0U, 0U), "InvokeNtGdiDxgGenericThunk");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiD3dContextCreate(0U, 0U, 0U, 0U), "InvokeNtGdiD3dContextCreate");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiD3dContextDestroy(0U), "InvokeNtGdiD3dContextDestroy");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiD3dContextDestroyAll(0U), "InvokeNtGdiD3dContextDestroyAll");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiD3dDrawPrimitives2(0U, 0U, 0U, 0U, 0U, 0U, 0U), "InvokeNtGdiD3dDrawPrimitives2");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiD3dValidateTextureStageState(0U), "InvokeNtGdiD3dValidateTextureStageState");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdAddAttachedSurface(0U, 0U, 0U), "InvokeNtGdiDdAddAttachedSurface");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdAlphaBlt(0U, 0U, 0U), "InvokeNtGdiDdAlphaBlt");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdAttachSurface(0U, 0U), "InvokeNtGdiDdAttachSurface");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdBeginMoCompFrame(0U, 0U), "InvokeNtGdiDdBeginMoCompFrame");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdBlt(0U, 0U, 0U), "InvokeNtGdiDdBlt");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdCanCreateD3DBuffer(0U, 0U), "InvokeNtGdiDdCanCreateD3DBuffer");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdCanCreateSurface(0U, 0U), "InvokeNtGdiDdCanCreateSurface");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdColorControl(0U, 0U), "InvokeNtGdiDdColorControl");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdCreateD3DBuffer(0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U), "InvokeNtGdiDdCreateD3DBuffer");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdCreateDirectDrawObject(0U), "InvokeNtGdiDdCreateDirectDrawObject");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdCreateMoComp(0U, 0U), "InvokeNtGdiDdCreateMoComp");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdCreateSurface(0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U), "InvokeNtGdiDdCreateSurface");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdCreateSurfaceEx(0U, 0U, 0U), "InvokeNtGdiDdCreateSurfaceEx");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdCreateSurfaceObject(0U, 0U, 0U, 0U, 0U, 0U), "InvokeNtGdiDdCreateSurfaceObject");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdDeleteDirectDrawObject(0U), "InvokeNtGdiDdDeleteDirectDrawObject");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdDeleteSurfaceObject(0U), "InvokeNtGdiDdDeleteSurfaceObject");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdDestroyD3DBuffer(0U), "InvokeNtGdiDdDestroyD3DBuffer");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdDestroyMoComp(0U, 0U), "InvokeNtGdiDdDestroyMoComp");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdDestroySurface(0U, 0U), "InvokeNtGdiDdDestroySurface");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdEndMoCompFrame(0U, 0U), "InvokeNtGdiDdEndMoCompFrame");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdFlip(0U, 0U, 0U, 0U, 0U), "InvokeNtGdiDdFlip");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdFlipToGDISurface(0U, 0U), "InvokeNtGdiDdFlipToGDISurface");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdGetAvailDriverMemory(0U, 0U), "InvokeNtGdiDdGetAvailDriverMemory");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdGetBltStatus(0U, 0U), "InvokeNtGdiDdGetBltStatus");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdGetDC(0U, 0U), "InvokeNtGdiDdGetDC");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdGetDriverInfo(0U, 0U), "InvokeNtGdiDdGetDriverInfo");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdGetDriverState(0U), "InvokeNtGdiDdGetDriverState");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdGetDxHandle(0U, 0U, 0U), "InvokeNtGdiDdGetDxHandle");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdGetFlipStatus(0U, 0U), "InvokeNtGdiDdGetFlipStatus");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdGetInternalMoCompInfo(0U, 0U), "InvokeNtGdiDdGetInternalMoCompInfo");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdGetMoCompBuffInfo(0U, 0U), "InvokeNtGdiDdGetMoCompBuffInfo");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdGetMoCompFormats(0U, 0U), "InvokeNtGdiDdGetMoCompFormats");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdGetMoCompGuids(0U, 0U), "InvokeNtGdiDdGetMoCompGuids");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdGetScanLine(0U, 0U), "InvokeNtGdiDdGetScanLine");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdLock(0U, 0U, 0U), "InvokeNtGdiDdLock");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdLockD3D(0U, 0U), "InvokeNtGdiDdLockD3D");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdQueryDirectDrawObject(0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U), "InvokeNtGdiDdQueryDirectDrawObject");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdQueryMoCompStatus(0U, 0U), "InvokeNtGdiDdQueryMoCompStatus");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdReenableDirectDrawObject(0U, 0U), "InvokeNtGdiDdReenableDirectDrawObject");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdReleaseDC(0U), "InvokeNtGdiDdReleaseDC");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdRenderMoComp(0U, 0U), "InvokeNtGdiDdRenderMoComp");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdResetVisrgn(0U, 0U), "InvokeNtGdiDdResetVisrgn");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdSetColorKey(0U, 0U), "InvokeNtGdiDdSetColorKey");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdSetExclusiveMode(0U, 0U), "InvokeNtGdiDdSetExclusiveMode");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdSetGammaRamp(0U, 0U, 0U), "InvokeNtGdiDdSetGammaRamp");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdSetOverlayPosition(0U, 0U, 0U), "InvokeNtGdiDdSetOverlayPosition");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdUnlock(0U, 0U), "InvokeNtGdiDdUnlock");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdUnlockD3D(0U, 0U), "InvokeNtGdiDdUnlockD3D");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdUpdateOverlay(0U, 0U, 0U), "InvokeNtGdiDdUpdateOverlay");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDdWaitForVerticalBlank(0U, 0U), "InvokeNtGdiDdWaitForVerticalBlank");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDvpAcquireNotification(0U, 0U, 0U), "InvokeNtGdiDvpAcquireNotification");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDvpCanCreateVideoPort(0U, 0U), "InvokeNtGdiDvpCanCreateVideoPort");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDvpColorControl(0U, 0U), "InvokeNtGdiDvpColorControl");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDvpCreateVideoPort(0U, 0U), "InvokeNtGdiDvpCreateVideoPort");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDvpDestroyVideoPort(0U, 0U), "InvokeNtGdiDvpDestroyVideoPort");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDvpFlipVideoPort(0U, 0U, 0U, 0U), "InvokeNtGdiDvpFlipVideoPort");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDvpGetVideoPortBandwidth(0U, 0U), "InvokeNtGdiDvpGetVideoPortBandwidth");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDvpGetVideoPortConnectInfo(0U, 0U), "InvokeNtGdiDvpGetVideoPortConnectInfo");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDvpGetVideoPortField(0U, 0U), "InvokeNtGdiDvpGetVideoPortField");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDvpGetVideoPortFlipStatus(0U, 0U), "InvokeNtGdiDvpGetVideoPortFlipStatus");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDvpGetVideoPortInputFormats(0U, 0U), "InvokeNtGdiDvpGetVideoPortInputFormats");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDvpGetVideoPortLine(0U, 0U), "InvokeNtGdiDvpGetVideoPortLine");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDvpGetVideoPortOutputFormats(0U, 0U), "InvokeNtGdiDvpGetVideoPortOutputFormats");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDvpGetVideoSignalStatus(0U, 0U), "InvokeNtGdiDvpGetVideoSignalStatus");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDvpReleaseNotification(0U, 0U), "InvokeNtGdiDvpReleaseNotification");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDvpUpdateVideoPort(0U, 0U, 0U, 0U), "InvokeNtGdiDvpUpdateVideoPort");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDvpWaitForVideoPortSync(0U, 0U), "InvokeNtGdiDvpWaitForVideoPortSync");
+    CbNt::Testing::ExpectBoolFalse(GDI::InvokeNtGdiDxgGenericThunk(0U, 0U, 0U, 0U, 0U, 0U), "InvokeNtGdiDxgGenericThunk");
 
     // Cleanup live NtGdi objects
     if (oldNtBmp != nullptr) ::SelectObject(ntDc, oldNtBmp);
@@ -762,7 +811,7 @@ TEST(Func_Cap2_Wave4, Gdi32FullNtGdiSyscallsAndChildGlobalSetup)
     const auto childRes = Fix::RunSelfChildProbe("wave4_gdi32full_global", 15000U);
     ASSERT_TRUE(childRes.launched);
     EXPECT_FALSE(childRes.timedOut);
-    EXPECT_EQ(childRes.exitCode, 0U);
+    EXPECT_EQ(childRes.exitCode, 0U) << childRes.output;
 }
 
 } // namespace

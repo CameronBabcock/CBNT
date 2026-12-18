@@ -163,21 +163,42 @@ std::int32_t CALLBACK CountHwndCallback(HWND /*hwnd*/, std::intptr_t lp)
 {
     auto* cnt = std::bit_cast<std::uint32_t*>(lp);
     if (cnt != nullptr) ++(*cnt);
-    return (*cnt < 8U) ? 1 : 0;
+    return 1;
 }
 
 std::int32_t CALLBACK CountNameCallbackA(char* /*name*/, std::intptr_t lp)
 {
     auto* cnt = std::bit_cast<std::uint32_t*>(lp);
     if (cnt != nullptr) ++(*cnt);
-    return (*cnt < 8U) ? 1 : 0;
+    return 1;
 }
 
 std::int32_t CALLBACK CountNameCallbackW(wchar_t* /*name*/, std::intptr_t lp)
 {
     auto* cnt = std::bit_cast<std::uint32_t*>(lp);
     if (cnt != nullptr) ++(*cnt);
-    return (*cnt < 8U) ? 1 : 0;
+    return 1;
+}
+
+std::int32_t CALLBACK StopHwndCallback(HWND /*hwnd*/, std::intptr_t lp)
+{
+    auto* cnt = std::bit_cast<std::uint32_t*>(lp);
+    if (cnt != nullptr) ++(*cnt);
+    return 0;
+}
+
+std::int32_t CALLBACK StopNameCallbackA(char* /*name*/, std::intptr_t lp)
+{
+    auto* cnt = std::bit_cast<std::uint32_t*>(lp);
+    if (cnt != nullptr) ++(*cnt);
+    return 0;
+}
+
+std::int32_t CALLBACK StopNameCallbackW(wchar_t* /*name*/, std::intptr_t lp)
+{
+    auto* cnt = std::bit_cast<std::uint32_t*>(lp);
+    if (cnt != nullptr) ++(*cnt);
+    return 0;
 }
 
 std::int32_t CALLBACK PropEnumProcA(HWND /*hwnd*/, const char* /*str*/, HANDLE /*data*/)
@@ -208,7 +229,7 @@ TEST(Func_CapGdi32Full, UniscribeScriptPipelineFullCapabilities)
     ASSERT_TRUE(dc.Valid());
 
     // ScriptGetProperties + ScriptIsComplex + ScriptRecordDigitSubstitution + ScriptApplyDigitSubstitution
-    const void* pScriptProps = nullptr;
+    const void** pScriptProps = nullptr;
     std::int32_t numScripts = 0;
     ASSERT_EQ(GDI::InvokeScriptGetProperties(&pScriptProps, &numScripts).value_or(-1), 0);
     EXPECT_GT(numScripts, 10);
@@ -301,7 +322,9 @@ TEST(Func_CapGdi32Full, UniscribeScriptPipelineFullCapabilities)
     ASSERT_EQ(GDI::InvokeScriptStringAnalyse(dc.Dc(), text, kLen, kLen * 2, -1, 0x000000C0U /*SSA_GLYPHS | SSA_BREAK*/, 0, nullptr, nullptr, nullptr, nullptr, nullptr, &ssa).value_or(-1), 0);
     ASSERT_NE(ssa, nullptr);
     EXPECT_EQ(GDI::InvokeScriptStringValidate(ssa).value_or(-1), 0);
-    const auto* pSz = static_cast<const SIZE*>(GDI::InvokeScriptString_pSize(ssa).value_or(nullptr));
+    const auto rSsSize = GDI::InvokeScriptString_pSize(ssa);
+    CbNt::Testing::ExpectPtrNonNull(rSsSize, "InvokeScriptString_pSize");
+    const auto* pSz = static_cast<const SIZE*>(rSsSize.value_or(nullptr));
     ASSERT_NE(pSz, nullptr);
     EXPECT_GT(pSz->cx, 0);
     EXPECT_NE(GDI::InvokeScriptString_pLogAttr(ssa).value_or(nullptr), nullptr);
@@ -503,6 +526,7 @@ TEST(Func_CapGdi32Full, DrawingDibPaletteMetaFilesFontsAndInternalHelpers)
         EXPECT_NE(GDI::InvokeEnumEnhMetaFile(dc.Dc(), hEmf, std::bit_cast<void*>(&CountEmfCallback), &emfRecs, &playRc).value_or(0), 0);
         EXPECT_GT(emfRecs, 0U);
         HENHMETAFILE hEmfCopy = GDI::InvokeCopyEnhMetaFileA(hEmf, nullptr).value_or(nullptr);
+        EXPECT_NE(hEmfCopy, nullptr);
         if (hEmfCopy != nullptr) ::DeleteEnhMetaFile(hEmfCopy);
         ::DeleteEnhMetaFile(hEmf);
     }
@@ -512,7 +536,12 @@ TEST(Func_CapGdi32Full, DrawingDibPaletteMetaFilesFontsAndInternalHelpers)
     EXPECT_NE(GDI::InvokeGdiValidateHandle(std::bit_cast<std::uintptr_t>(dc.Dc())).value_or(0), 0);
     EXPECT_EQ(GDI::InvokeGdiIsMetaFileDC(dc.Dc()).value_or(1), 0);
     EXPECT_EQ(GDI::InvokeGdiIsScreenDC(dc.Dc()).value_or(1U), 0U);
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeGdiIsUMPDSandboxingEnabled(), "InvokeGdiIsUMPDSandboxingEnabled");
+    {
+        const auto rUmpd1 = GDI::InvokeGdiIsUMPDSandboxingEnabled();
+        const auto rUmpd2 = GDI::InvokeGdiIsUMPDSandboxingEnabled();
+        ASSERT_TRUE(rUmpd1.has_value() && rUmpd2.has_value());
+        EXPECT_EQ(*rUmpd1, *rUmpd2);
+    }
     CbNt::Testing::ExpectBoolTrue(GDI::InvokeAnyLinkedFonts(), "InvokeAnyLinkedFonts");
     CbNt::Testing::ExpectValEq(GDI::InvokeFontIsLinked(dc.Dc()), 0ULL, "InvokeFontIsLinked");
     std::int32_t charCy = 0;
@@ -582,25 +611,75 @@ TEST(Func_CapUser32, HeadlessWindowDeferPosDrawMenuEnumDisplayAndCharApis)
     CbNt::Testing::ExpectValNe(U32::InvokeFindWindowExW(HWND_MESSAGE, nullptr, nullptr, nullptr), 0ULL, "InvokeFindWindowExW");
 
     std::uint32_t winCnt = 0U;
-    CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumWindows(std::bit_cast<void*>(&CountHwndCallback), std::bit_cast<std::intptr_t>(&winCnt)), "InvokeEnumWindows");
+    CbNt::Testing::ExpectBoolTrue(U32::InvokeEnumWindows(std::bit_cast<void*>(&CountHwndCallback), std::bit_cast<std::intptr_t>(&winCnt)), "InvokeEnumWindows");
+    // user32!EnumWindows dispatches lpEnumFunc via CFG icall without a null check; exercise early-stop callback instead.
+    std::uint32_t winStopCnt = 0U;
+    if (winCnt > 0U)
+    {
+        CbNt::Testing::ExpectBoolFalse(U32::InvokeEnumWindows(std::bit_cast<void*>(&StopHwndCallback), std::bit_cast<std::intptr_t>(&winStopCnt)), "InvokeEnumWindows[early_stop]");
+        EXPECT_EQ(winStopCnt, 1U);
+    }
+    else
+    {
+        CbNt::Testing::ExpectBoolTrue(U32::InvokeEnumWindows(std::bit_cast<void*>(&StopHwndCallback), std::bit_cast<std::intptr_t>(&winStopCnt)), "InvokeEnumWindows[early_stop_empty]");
+        EXPECT_EQ(winStopCnt, 0U);
+    }
     std::uint32_t thWinCnt = 0U;
-    CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumThreadWindows(::GetCurrentThreadId(), std::bit_cast<void*>(&CountHwndCallback), std::bit_cast<std::intptr_t>(&thWinCnt)), "InvokeEnumThreadWindows");
-    std::uint32_t chWinCnt = 0U;
-    CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumChildWindows(hwnd, std::bit_cast<void*>(&CountHwndCallback), std::bit_cast<std::intptr_t>(&chWinCnt)), "InvokeEnumChildWindows");
+    CbNt::Testing::ExpectBoolTrue(U32::InvokeEnumThreadWindows(::GetCurrentThreadId(), std::bit_cast<void*>(&CountHwndCallback), std::bit_cast<std::intptr_t>(&thWinCnt)), "InvokeEnumThreadWindows");
+    // user32!EnumChildWindows returns FALSE when BuildHwndList returns <= 1 (no children); verify both empty and live-child paths.
+    std::uint32_t chEmptyCnt = 0U;
+    CbNt::Testing::ExpectBoolFalse(U32::InvokeEnumChildWindows(hwnd, std::bit_cast<void*>(&CountHwndCallback), std::bit_cast<std::intptr_t>(&chEmptyCnt)), "InvokeEnumChildWindows[empty]");
+    EXPECT_EQ(chEmptyCnt, 0U);
+    if (HWND hChild = ::CreateWindowExW(0U, L"STATIC", L"CbntChild", WS_CHILD, 0, 0, 8, 8, hwnd, nullptr, nullptr, nullptr); hChild != nullptr)
+    {
+        std::uint32_t chWinCnt = 0U;
+        CbNt::Testing::ExpectBoolTrue(U32::InvokeEnumChildWindows(hwnd, std::bit_cast<void*>(&CountHwndCallback), std::bit_cast<std::intptr_t>(&chWinCnt)), "InvokeEnumChildWindows[live_child]");
+        EXPECT_EQ(chWinCnt, 1U);
+        ::DestroyWindow(hChild);
+    }
     std::uint32_t wsCntA = 0U;
-    CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumWindowStationsA(std::bit_cast<void*>(&CountNameCallbackA), std::bit_cast<std::intptr_t>(&wsCntA)), "InvokeEnumWindowStationsA");
+    CbNt::Testing::ExpectBoolTrue(U32::InvokeEnumWindowStationsA(std::bit_cast<void*>(&CountNameCallbackA), std::bit_cast<std::intptr_t>(&wsCntA)), "InvokeEnumWindowStationsA");
+    std::uint32_t wsStopCntA = 0U;
+    if (wsCntA > 0U)
+    {
+        CbNt::Testing::ExpectBoolFalse(U32::InvokeEnumWindowStationsA(std::bit_cast<void*>(&StopNameCallbackA), std::bit_cast<std::intptr_t>(&wsStopCntA)), "InvokeEnumWindowStationsA[early_stop]");
+        EXPECT_EQ(wsStopCntA, 1U);
+    }
+    else
+    {
+        CbNt::Testing::ExpectBoolTrue(U32::InvokeEnumWindowStationsA(std::bit_cast<void*>(&StopNameCallbackA), std::bit_cast<std::intptr_t>(&wsStopCntA)), "InvokeEnumWindowStationsA[early_stop_empty]");
+        EXPECT_EQ(wsStopCntA, 0U);
+    }
     std::uint32_t wsCntW = 0U;
-    CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumWindowStationsW(std::bit_cast<void*>(&CountNameCallbackW), std::bit_cast<std::intptr_t>(&wsCntW)), "InvokeEnumWindowStationsW");
+    CbNt::Testing::ExpectBoolTrue(U32::InvokeEnumWindowStationsW(std::bit_cast<void*>(&CountNameCallbackW), std::bit_cast<std::intptr_t>(&wsCntW)), "InvokeEnumWindowStationsW");
+    std::uint32_t wsStopCntW = 0U;
+    if (wsCntW > 0U)
+    {
+        CbNt::Testing::ExpectBoolFalse(U32::InvokeEnumWindowStationsW(std::bit_cast<void*>(&StopNameCallbackW), std::bit_cast<std::intptr_t>(&wsStopCntW)), "InvokeEnumWindowStationsW[early_stop]");
+        EXPECT_EQ(wsStopCntW, 1U);
+    }
+    else
+    {
+        CbNt::Testing::ExpectBoolTrue(U32::InvokeEnumWindowStationsW(std::bit_cast<void*>(&StopNameCallbackW), std::bit_cast<std::intptr_t>(&wsStopCntW)), "InvokeEnumWindowStationsW[early_stop_empty]");
+        EXPECT_EQ(wsStopCntW, 0U);
+    }
     if (HWINSTA hWs = ::GetProcessWindowStation(); hWs != nullptr)
     {
+        // Session-0 service window stations may deny WINSTA_ENUMDESKTOPS (FALSE + ERROR_ACCESS_DENIED); Session-1 returns TRUE + dk > 0.
         std::uint32_t dkA = 0U, dkW = 0U;
-        CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumDesktopsA(hWs, std::bit_cast<void*>(&CountNameCallbackA), std::bit_cast<std::intptr_t>(&dkA)), "InvokeEnumDesktopsA");
-        CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumDesktopsW(hWs, std::bit_cast<void*>(&CountNameCallbackW), std::bit_cast<std::intptr_t>(&dkW)), "InvokeEnumDesktopsW");
+        ::SetLastError(0U);
+        const auto rDkA = U32::InvokeEnumDesktopsA(hWs, std::bit_cast<void*>(&CountNameCallbackA), std::bit_cast<std::intptr_t>(&dkA));
+        ASSERT_TRUE(rDkA.has_value()) << "InvokeEnumDesktopsA";
+        if (*rDkA != 0) { EXPECT_GT(dkA, 0U); } else { EXPECT_EQ(dkA, 0U); EXPECT_EQ(::GetLastError(), static_cast<DWORD>(ERROR_ACCESS_DENIED)); }
+        ::SetLastError(0U);
+        const auto rDkW = U32::InvokeEnumDesktopsW(hWs, std::bit_cast<void*>(&CountNameCallbackW), std::bit_cast<std::intptr_t>(&dkW));
+        ASSERT_TRUE(rDkW.has_value()) << "InvokeEnumDesktopsW";
+        if (*rDkW != 0) { EXPECT_GT(dkW, 0U); } else { EXPECT_EQ(dkW, 0U); EXPECT_EQ(::GetLastError(), static_cast<DWORD>(ERROR_ACCESS_DENIED)); }
     }
     if (HDESK hDk = ::GetThreadDesktop(::GetCurrentThreadId()); hDk != nullptr)
     {
         std::uint32_t dkW = 0U;
-        CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumDesktopWindows(hDk, std::bit_cast<void*>(&CountHwndCallback), std::bit_cast<std::intptr_t>(&dkW)), "InvokeEnumDesktopWindows");
+        CbNt::Testing::ExpectBoolTrue(U32::InvokeEnumDesktopWindows(hDk, std::bit_cast<void*>(&CountHwndCallback), std::bit_cast<std::intptr_t>(&dkW)), "InvokeEnumDesktopWindows");
     }
 
     // B. Drawing on offscreen ScopedMemoryDc (DrawFocusRect, DrawFrameControl, DrawIcon/Ex, DrawStateA/W, DrawTextExA)
@@ -691,12 +770,15 @@ TEST(Func_CapUser32, HeadlessWindowDeferPosDrawMenuEnumDisplayAndCharApis)
     CbNt::Testing::ExpectBoolFalse(U32::InvokeGetMessageExtraInfo(), "InvokeGetMessageExtraInfo");
     POINT pt{};
     CbNt::Testing::ExpectBoolFlag(U32::InvokeGetPhysicalCursorPos(&pt), "InvokeGetPhysicalCursorPos");
+    CbNt::Testing::ExpectBoolFalse(U32::InvokeGetPhysicalCursorPos(nullptr), "InvokeGetPhysicalCursorPos[null]");
     CbNt::Testing::ExpectBoolTrue(U32::InvokeGetCaretPos(&pt), "InvokeGetCaretPos");
     RECT clipCur{};
     CbNt::Testing::ExpectBoolTrue(U32::InvokeGetClipCursor(&clipCur), "InvokeGetClipCursor");
     CURSORINFO curInfo{};
     curInfo.cbSize = sizeof(curInfo);
     CbNt::Testing::ExpectBoolFlag(U32::InvokeGetCursorInfo(&curInfo), "InvokeGetCursorInfo");
+    CURSORINFO badCurInfo{};
+    CbNt::Testing::ExpectBoolFalse(U32::InvokeGetCursorInfo(&badCurInfo), "InvokeGetCursorInfo[zero_cbsize]");
     std::uint32_t autoRot = 0U;
     CbNt::Testing::ExpectBoolTrue(U32::InvokeGetAutoRotationState(&autoRot), "InvokeGetAutoRotationState");
     std::uint32_t numPaths = 0U, numModes = 0U;
@@ -704,13 +786,17 @@ TEST(Func_CapUser32, HeadlessWindowDeferPosDrawMenuEnumDisplayAndCharApis)
     DISPLAY_DEVICEA ddA{};
     ddA.cb = sizeof(ddA);
     CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumDisplayDevicesA(nullptr, 0U, &ddA, 0U), "InvokeEnumDisplayDevicesA");
+    CbNt::Testing::ExpectBoolFalse(U32::InvokeEnumDisplayDevicesA(nullptr, 9999U, &ddA, 0U), "InvokeEnumDisplayDevicesA[oob_dev]");
     DEVMODEA dmA{};
     dmA.dmSize = sizeof(dmA);
     CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumDisplaySettingsA(nullptr, ENUM_CURRENT_SETTINGS, &dmA), "InvokeEnumDisplaySettingsA");
+    CbNt::Testing::ExpectBoolFalse(U32::InvokeEnumDisplaySettingsA("\\\\.\\DISPLAY_CBNT_NO_SUCH_99", ENUM_CURRENT_SETTINGS, &dmA), "InvokeEnumDisplaySettingsA[invalid_dev]");
     CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumDisplaySettingsExA(nullptr, ENUM_CURRENT_SETTINGS, &dmA, 0U), "InvokeEnumDisplaySettingsExA");
+    CbNt::Testing::ExpectBoolFalse(U32::InvokeEnumDisplaySettingsExA("\\\\.\\DISPLAY_CBNT_NO_SUCH_99", ENUM_CURRENT_SETTINGS, &dmA, 0U), "InvokeEnumDisplaySettingsExA[invalid_dev]");
     DEVMODEW dmW{};
     dmW.dmSize = sizeof(dmW);
     CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumDisplaySettingsExW(nullptr, ENUM_CURRENT_SETTINGS, &dmW, 0U), "InvokeEnumDisplaySettingsExW");
+    CbNt::Testing::ExpectBoolFalse(U32::InvokeEnumDisplaySettingsExW(L"\\\\.\\DISPLAY_CBNT_NO_SUCH_99", ENUM_CURRENT_SETTINGS, &dmW, 0U), "InvokeEnumDisplaySettingsExW[invalid_dev]");
     HMONITOR hMon = ::MonitorFromPoint(POINT{ 0, 0 }, MONITOR_DEFAULTTOPRIMARY);
     if (hMon != nullptr)
     {
@@ -727,5 +813,9 @@ TEST(Func_CapUser32, HeadlessWindowDeferPosDrawMenuEnumDisplayAndCharApis)
     std::uint32_t ptrDevCnt = 0U;
     CbNt::Testing::ExpectBoolTrue(U32::InvokeGetPointerDevices(&ptrDevCnt, nullptr), "InvokeGetPointerDevices");
     EXPECT_NE(U32::InvokeMB_GetString(0U /*IDOK*/).value_or(0U), 0U);
-    CbNt::Testing::ExpectBoolFlag(U32::InvokeIsWinEventHookInstalled(EVENT_OBJECT_CREATE), "InvokeIsWinEventHookInstalled");
+    {
+        const auto rWeh = U32::InvokeIsWinEventHookInstalled(EVENT_OBJECT_CREATE);
+        ASSERT_TRUE(rWeh.has_value()) << "InvokeIsWinEventHookInstalled";
+        EXPECT_EQ(*rWeh, ::IsWinEventHookInstalled(EVENT_OBJECT_CREATE));
+    }
 }

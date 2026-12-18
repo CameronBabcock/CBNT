@@ -16,7 +16,7 @@ VTL1 trustlet syscall stub `iumdll!IumAssignMemoryToSocDomain` (SSN `0x08000000`
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_IMPLEMENTED`.
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumAssignMemoryToSocDomain
@@ -32,7 +32,7 @@ VTL1 trustlet syscall stub `iumdll!IumAwaitSmc` (SSN `0x08000001`): transitions 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_IMPLEMENTED`.
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumAwaitSmc
@@ -53,7 +53,7 @@ VTL1 trustlet syscall stub `iumdll!IumCreateSecureDevice` (SSN `0x08000002`): tr
 | 1 | `secureOutput64` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `IumCreateSecureDevice` with VTL1 isolated secure service output data. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumCreateSecureDevice
@@ -78,7 +78,7 @@ VTL1 trustlet syscall stub `iumdll!IumCreateSecureSection` (SSN `0x08000003`): t
 | 5 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_INVALID_PARAMETER_6`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_INVALID_PARAMETER_6`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumCreateSecureSection
@@ -104,7 +104,7 @@ VTL1 trustlet syscall stub `iumdll!IumCreateSecureSectionSpecifyPages` (SSN `0x0
 | 6 | `valueExtra` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value extra. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_INVALID_PARAMETER_7`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_INVALID_PARAMETER_7`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumCreateSecureSectionSpecifyPages
@@ -124,7 +124,7 @@ VTL1 trustlet syscall stub `iumdll!IumCrypto` (SSN `0x08000005`): transitions in
 | 0 | `secureSubject` | `INT64` | `in, opt` | `8/8B` | `INT64` VTL1 isolated secure service argument supplied to `IumCrypto` (slot 0). |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumCrypto
@@ -151,7 +151,7 @@ VTL1 trustlet syscall stub `iumdll!IumDmaMapMemory` (SSN `0x08000006`): transiti
 | 7 | `contextBuffer` | `void*` | `inout, opt` | `8/4B` | Pointer (`void*`) referencing context buffer storage. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_1`, `STATUS_UNSUCCESSFUL`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER_2`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_1`, `STATUS_UNSUCCESSFUL`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER_2`, `STATUS_ACCESS_DENIED`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumDmaMapMemory
@@ -167,7 +167,7 @@ VTL1 trustlet syscall stub `iumdll!IumEmitSmc` (SSN `0x08000007`): transitions i
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_IMPLEMENTED`.
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumEmitSmc
@@ -189,7 +189,7 @@ VTL1 trustlet syscall stub `iumdll!IumFlushSecureSectionBuffers` (SSN `0x0800000
 | 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_DEVICE_STATE`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_DEVICE_STATE`, `STATUS_ACCESS_DENIED`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumFlushSecureSectionBuffers
@@ -211,7 +211,7 @@ VTL1 trustlet syscall stub `iumdll!IumGetDmaEnabler` (SSN `0x08000009`): transit
 | 2 | `secureOutput64` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `IumGetDmaEnabler` with VTL1 isolated secure service output data. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`, `STATUS_UNSUCCESSFUL`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumGetDmaEnabler
@@ -232,7 +232,7 @@ VTL1 trustlet syscall stub `iumdll!IumGetExposedSecureSection` (SSN `0x0800000A`
 | 1 | `hObject` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumGetExposedSecureSection
@@ -254,7 +254,7 @@ VTL1 trustlet syscall stub `iumdll!IumGetIdk` (SSN `0x0800000B`): transitions in
 | 2 | `Address` | `SIZE_T*` | `out, opt` | `8/4B` | Pointer (`SIZE_T*`) to caller-supplied storage receiving address on output. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumGetIdk
@@ -279,7 +279,7 @@ VTL1 trustlet syscall stub `iumdll!IumMapSecureIo` (SSN `0x0800000C`): transitio
 | 5 | `secureOutput64` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `IumMapSecureIo` with VTL1 isolated secure service output data. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumMapSecureIo
@@ -295,7 +295,7 @@ VTL1 trustlet syscall stub `iumdll!IumOpenCurrentExtension` (SSN `0x0800000D`): 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_IMPLEMENTED`.
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumOpenCurrentExtension
@@ -316,7 +316,7 @@ VTL1 trustlet syscall stub `iumdll!IumOpenSecureSection` (SSN `0x0800000E`): tra
 | 1 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` VTL1 isolated secure service argument supplied to `IumOpenSecureSection` (slot 1). |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumOpenSecureSection
@@ -335,10 +335,10 @@ VTL1 trustlet syscall stub `iumdll!IumPostMailbox` (SSN `0x0800000F`): transitio
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 | 1 | `Src` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying src input data. |
-| 2 | `Size` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of size. |
+| 2 | `Size` | `size_t` | `in` | `8/4B` | Count or size value (`size_t`) specifying the extent of size. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_PORT_MESSAGE_TOO_LONG`, `STATUS_NO_SUCH_MEMBER`, `STATUS_NOT_SUPPORTED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_DEVICE_BUSY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_PORT_MESSAGE_TOO_LONG`, `STATUS_NO_SUCH_MEMBER`, `STATUS_NOT_SUPPORTED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_DEVICE_BUSY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumPostMailbox
@@ -360,7 +360,7 @@ VTL1 trustlet syscall stub `iumdll!IumProtectSecureIo` (SSN `0x08000010`): trans
 | 2 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_3`, `STATUS_ACCESS_DENIED`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_3`, `STATUS_ACCESS_DENIED`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumProtectSecureIo
@@ -383,7 +383,7 @@ VTL1 trustlet syscall stub `iumdll!IumQuerySecureDeviceInformation` (SSN `0x0800
 | 3 | `Address` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing address storage. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_ACCESS_DENIED`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumQuerySecureDeviceInformation
@@ -405,7 +405,7 @@ VTL1 trustlet syscall stub `iumdll!IumSecureStorageGet` (SSN `0x08000012`): tran
 | 2 | `secureOutput64` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `IumSecureStorageGet` with VTL1 isolated secure service output data. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumSecureStorageGet
@@ -427,7 +427,7 @@ VTL1 trustlet syscall stub `iumdll!IumSecureStoragePut` (SSN `0x08000013`): tran
 | 2 | `secureOptions` | `ULONGLONG` | `in, opt` | `8/8B` | `ULONGLONG` VTL1 isolated secure service argument supplied to `IumSecureStoragePut` (slot 2). |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumSecureStoragePut
@@ -449,7 +449,7 @@ VTL1 trustlet syscall stub `iumdll!IumSetDmaTargetProperties` (SSN `0x08000014`)
 | 2 | `value` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumSetDmaTargetProperties
@@ -469,7 +469,7 @@ VTL1 trustlet syscall stub `iumdll!IumSetPolicyExtension` (SSN `0x08000015`): tr
 | 0 | `secureTarget` | `ULONGLONG` | `in, opt` | `8/8B` | `ULONGLONG` VTL1 isolated secure service argument supplied to `IumSetPolicyExtension` (slot 0). |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`, `STATUS_ALREADY_COMPLETE`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_ALREADY_COMPLETE`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumSetPolicyExtension
@@ -489,7 +489,7 @@ VTL1 trustlet syscall stub `iumdll!IumUnmapSecureIo` (SSN `0x08000016`): transit
 | 0 | `secureSubject` | `ULONGLONG` | `in, opt` | `8/8B` | `ULONGLONG` VTL1 isolated secure service argument supplied to `IumUnmapSecureIo` (slot 0). |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_CONFLICTING_ADDRESSES`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumUnmapSecureIo
@@ -510,7 +510,7 @@ VTL1 trustlet syscall stub `iumdll!IumUpdateSecureDeviceState` (SSN `0x08000017`
 | 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_DEVICE_STATE`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_DEVICE_STATE`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumUpdateSecureDeviceState
@@ -526,7 +526,7 @@ VTL1 trustlet syscall stub `iumdll!IumEnclaveUsesAttestedKeys` (SSN `0x08000018`
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumdllExports; // symbol: IumEnclaveUsesAttestedKeys
@@ -551,7 +551,7 @@ VTL1 trustlet base runtime export `iumbase!AssignMemoryToSocDomain` (PDB-verifie
 | 6 | `valueAux` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value aux. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: AssignMemoryToSocDomain
@@ -566,7 +566,7 @@ VTL1 trustlet base runtime export `iumbase!AwaitSmc` (PDB-verified, arity `0`), 
 - **Internal Behavior / Modes:** Delegates to VTL1 trustlet syscall `iumdll!IumAwaitSmc`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Trivial constant-return stub returning `STATUS_NOT_IMPLEMENTED`.
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: AwaitSmc
@@ -585,7 +585,7 @@ VTL1 trustlet base runtime export `iumbase!CreateSecureDevice` (PDB-verified, ar
 | 0 | `secureSubject` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `CreateSecureDevice` directly into `IumCreateSecureDevice` (slot 0) during VTL1 isolated user mode processing. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: CreateSecureDevice
@@ -608,7 +608,7 @@ VTL1 trustlet base runtime export `iumbase!CreateSecureSection` (PDB-verified, a
 | 4 | `valueExtra` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value extra. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_INVALID_PARAMETER_6`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_INVALID_PARAMETER_6`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: CreateSecureSection
@@ -632,7 +632,7 @@ VTL1 trustlet base runtime export `iumbase!CreateSecureSectionSpecifyPages` (PDB
 | 5 | `valueAlt` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value alt. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_INVALID_PARAMETER_7`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_INVALID_PARAMETER_7`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: CreateSecureSectionSpecifyPages
@@ -656,7 +656,7 @@ VTL1 trustlet base runtime export `iumbase!DecryptData` (PDB-verified, arity `6`
 | 5 | `securityValueOut` | `UINT32*` | `out` | `8/4B` | Writable `UINT32*` destination populated by `DecryptData` with security descriptor, token, or audit output data. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: DecryptData
@@ -679,7 +679,7 @@ VTL1 trustlet base runtime export `iumbase!DecryptISKBoundData` (PDB-verified, a
 | 4 | `securityOutput64` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `DecryptISKBoundData` with security descriptor, token, or audit output data. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: DecryptISKBoundData
@@ -704,7 +704,7 @@ VTL1 trustlet base runtime export `iumbase!DmaMapMemory` (PDB-verified, arity `7
 | 6 | `optionValueAux` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value aux. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_1`, `STATUS_UNSUCCESSFUL`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER_2`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_1`, `STATUS_UNSUCCESSFUL`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER_2`, `STATUS_ACCESS_DENIED`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: DmaMapMemory
@@ -719,7 +719,7 @@ VTL1 trustlet base runtime export `iumbase!EmitSmc` (PDB-verified, arity `0`), d
 - **Internal Behavior / Modes:** Delegates to VTL1 trustlet syscall `iumdll!IumEmitSmc`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Trivial constant-return stub returning `STATUS_NOT_IMPLEMENTED`.
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: EmitSmc
@@ -745,7 +745,7 @@ VTL1 trustlet base runtime export `iumbase!EncryptData` (PDB-verified, arity `8`
 | 7 | `value` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying value. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: EncryptData
@@ -760,7 +760,7 @@ VTL1 trustlet base runtime export `iumbase!FlushSecureSectionBuffers` (PDB-verif
 - **Internal Behavior / Modes:** Delegates to VTL1 trustlet syscall `iumdll!IumFlushSecureSectionBuffers`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_DEVICE_STATE`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_DEVICE_STATE`, `STATUS_ACCESS_DENIED`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: FlushSecureSectionBuffers
@@ -780,7 +780,7 @@ VTL1 trustlet base runtime export `iumbase!GetDmaEnabler` (PDB-verified, arity `
 | 1 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `GetDmaEnabler` directly into `IumGetDmaEnabler` (slot 1) during VTL1 isolated user mode processing. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_FOUND`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_FOUND`, `STATUS_UNSUCCESSFUL`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: GetDmaEnabler
@@ -799,7 +799,7 @@ VTL1 trustlet base runtime export `iumbase!GetExposedSecureSection` (PDB-verifie
 | 0 | `secureTarget` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `GetExposedSecureSection` directly into `IumGetExposedSecureSection` (slot 1) during VTL1 isolated user mode processing. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: GetExposedSecureSection
@@ -818,7 +818,7 @@ VTL1 trustlet base runtime export `iumbase!GetFipsModeFromIumKernelState` (PDB-v
 | 0 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` VTL1 isolated user mode argument supplied to `GetFipsModeFromIumKernelState` (slot 0). |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: GetFipsModeFromIumKernelState
@@ -838,7 +838,7 @@ VTL1 trustlet base runtime export `iumbase!GetSecureIdentityKey` (PDB-verified, 
 | 1 | `secureIdentityKey` | `INT64*` | `out` | `8/4B` | Writable `INT64*` destination populated by `GetSecureIdentityKey` with VTL1 isolated user mode output data. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: GetSecureIdentityKey
@@ -858,7 +858,7 @@ VTL1 trustlet base runtime export `iumbase!GetSecureIdentitySigningKey` (PDB-ver
 | 1 | `secureIdentitySigningKey` | `INT64*` | `out` | `8/4B` | Writable `INT64*` destination populated by `GetSecureIdentitySigningKey` with VTL1 isolated user mode output data. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: GetSecureIdentitySigningKey
@@ -879,7 +879,7 @@ VTL1 trustlet base runtime export `iumbase!GetSeedFromIumKernelState` (PDB-verif
 | 2 | `seed` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `GetSeedFromIumKernelState` with VTL1 isolated user mode output data. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: GetSeedFromIumKernelState
@@ -906,7 +906,7 @@ VTL1 trustlet base runtime export `iumbase!GetSignedReport` (PDB-verified, arity
 | 8 | `valueExtra` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value extra. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: GetSignedReport
@@ -925,7 +925,7 @@ VTL1 trustlet base runtime export `iumbase!GetTaggedData` (PDB-verified, arity `
 | 0 | `secureState` | `INT64` | `in, opt` | `8/8B` | `INT64` structure address dereferenced by `GetTaggedData` to read VTL1 isolated user mode fields. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: GetTaggedData
@@ -944,7 +944,7 @@ VTL1 trustlet base runtime export `iumbase!GetTaggedDataSize` (PDB-verified, ari
 | 0 | `secureState` | `INT64` | `in, opt` | `8/8B` | `INT64` structure address dereferenced by `GetTaggedDataSize` to read VTL1 isolated user mode fields. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: GetTaggedDataSize
@@ -964,7 +964,7 @@ VTL1 trustlet base runtime export `iumbase!GetTpmBindingInfo` (PDB-verified, ari
 | 1 | `tpmBindingInfo` | `INT64*` | `out` | `8/4B` | Writable `INT64*` destination populated by `GetTpmBindingInfo` with VTL1 isolated user mode output data. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: GetTpmBindingInfo
@@ -979,7 +979,7 @@ VTL1 trustlet base runtime export `iumbase!IsSecureProcess` (PDB-verified, arity
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: IsSecureProcess
@@ -1002,7 +1002,7 @@ VTL1 trustlet base runtime export `iumbase!MapSecureIo` (PDB-verified, arity `5`
 | 4 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: MapSecureIo
@@ -1017,7 +1017,7 @@ VTL1 trustlet base runtime export `iumbase!OpenCurrentExtension` (PDB-verified, 
 - **Internal Behavior / Modes:** Delegates to VTL1 trustlet syscall `iumdll!IumOpenCurrentExtension`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Trivial constant-return stub returning `STATUS_NOT_IMPLEMENTED`.
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: OpenCurrentExtension
@@ -1036,7 +1036,7 @@ VTL1 trustlet base runtime export `iumbase!OpenSecureSection` (PDB-verified, ari
 | 0 | `secureSubject` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `OpenSecureSection` directly into `IumOpenSecureSection` (slot 1) during VTL1 isolated user mode processing. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: OpenSecureSection
@@ -1051,7 +1051,7 @@ VTL1 trustlet base runtime export `iumbase!PostMailbox` (PDB-verified, arity `0`
 - **Internal Behavior / Modes:** Delegates to VTL1 trustlet syscall `iumdll!IumPostMailbox`; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_PORT_MESSAGE_TOO_LONG`, `STATUS_NO_SUCH_MEMBER`, `STATUS_NOT_SUPPORTED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_DEVICE_BUSY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_PORT_MESSAGE_TOO_LONG`, `STATUS_NO_SUCH_MEMBER`, `STATUS_NOT_SUPPORTED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_DEVICE_BUSY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: PostMailbox
@@ -1071,7 +1071,7 @@ VTL1 trustlet base runtime export `iumbase!ProtectSecureIo` (PDB-verified, arity
 | 1 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` VTL1 isolated user mode argument supplied to `ProtectSecureIo` (slot 1). |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_3`, `STATUS_ACCESS_DENIED`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_3`, `STATUS_ACCESS_DENIED`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: ProtectSecureIo
@@ -1092,7 +1092,7 @@ VTL1 trustlet base runtime export `iumbase!QuerySecureDeviceInformation` (PDB-ve
 | 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_ACCESS_DENIED`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: QuerySecureDeviceInformation
@@ -1107,7 +1107,7 @@ VTL1 trustlet base runtime export `iumbase!SecureProcessUsesAttestedKeys` (PDB-v
 - **Internal Behavior / Modes:** Delegates to VTL1 trustlet syscall `iumdll!IumEnclaveUsesAttestedKeys`; Straight-line execution (~7 decompiled lines, zero internal branches); Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: SecureProcessUsesAttestedKeys
@@ -1122,7 +1122,7 @@ VTL1 trustlet base runtime export `iumbase!SecureStorageGet` (PDB-verified, arit
 - **Internal Behavior / Modes:** Delegates to VTL1 trustlet syscall `iumdll!IumSecureStorageGet`; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates writable user-mode buffer via `ProbeForWrite`; Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: SecureStorageGet
@@ -1137,7 +1137,7 @@ VTL1 trustlet base runtime export `iumbase!SecureStoragePut` (PDB-verified, arit
 - **Internal Behavior / Modes:** Delegates to VTL1 trustlet syscall `iumdll!IumSecureStoragePut`; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: SecureStoragePut
@@ -1157,7 +1157,7 @@ VTL1 trustlet base runtime export `iumbase!SetDmaTargetProperties` (PDB-verified
 | 1 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` VTL1 isolated user mode argument supplied to `SetDmaTargetProperties` (slot 1). |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: SetDmaTargetProperties
@@ -1172,7 +1172,7 @@ VTL1 trustlet base runtime export `iumbase!SetPolicyExtension` (PDB-verified, ar
 - **Internal Behavior / Modes:** Delegates to VTL1 trustlet syscall `iumdll!IumSetPolicyExtension`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Checks flag/bitmask branch(es): `pPcr & 0x1600`; Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`, `STATUS_ALREADY_COMPLETE`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_ALREADY_COMPLETE`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: SetPolicyExtension
@@ -1187,7 +1187,7 @@ VTL1 trustlet base runtime export `iumbase!UnmapSecureIo` (PDB-verified, arity `
 - **Internal Behavior / Modes:** Delegates to VTL1 trustlet syscall `iumdll!IumUnmapSecureIo`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_CONFLICTING_ADDRESSES`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: UnmapSecureIo
@@ -1202,7 +1202,7 @@ VTL1 trustlet base runtime export `iumbase!UpdateSecureDeviceState` (PDB-verifie
 - **Internal Behavior / Modes:** Delegates to VTL1 trustlet syscall `iumdll!IumUpdateSecureDeviceState`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Executes 3 conditional branch(es) and 0 loop(s) across ~37 decompiled lines.
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_DEVICE_STATE`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_DEVICE_STATE`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: UpdateSecureDeviceState
@@ -1225,7 +1225,7 @@ VTL1 trustlet base runtime export `iumbase!VbsVmSysCall` (PDB-verified, arity `5
 | 4 | `secureOutput64` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `VbsVmSysCall` with VTL1 isolated user mode output data. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: VbsVmSysCall
@@ -1246,7 +1246,7 @@ VTL1 trustlet base runtime export `iumbase!VerifyEnclaveAttestationReport` (PDB-
 | 2 | `valueSecondary` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value secondary. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumbaseExports; // symbol: VerifyEnclaveAttestationReport
@@ -1516,7 +1516,7 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciCompareSigningLevels` (PDB sy
 | 1 | `valueSecondary` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value secondary. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kSkciExports; // symbol: SkciCompareSigningLevels
@@ -1582,7 +1582,7 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciFinalizeSecureImageHash` (PDB
 | 1 | `secureState` | `INT64` | `in, opt` | `8/8B` | `INT64` structure address dereferenced by `SkciFinalizeSecureImageHash` to read VTL1 isolated secure service fields. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kSkciExports; // symbol: SkciFinalizeSecureImageHash
@@ -1629,7 +1629,7 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciFreeImageContext` (PDB symbol
 | 0 | `secureState` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `SkciFreeImageContext` directly into `SkciCleanupImageContextAfterImageValidation` (slot 0) during VTL1 isolated secure service processing. |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kSkciExports; // symbol: SkciFreeImageContext
@@ -1667,12 +1667,12 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciMatchHotPatch` (PDB symbol `S
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
-| 1 | `byteCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of byte count. |
+| 1 | `byteCount` | `size_t` | `in` | `8/4B` | Count or size value (`size_t`) specifying the extent of byte count. |
 | 2 | `Buf1` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying buf1 input data. |
 | 3 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` VTL1 isolated secure service argument supplied to `SkciMatchHotPatch` (slot 3). |
 
 - **Returns:** `NTSTATUS / BOOL`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kSkciExports; // symbol: SkciMatchHotPatch
@@ -1797,7 +1797,7 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciTransferVersionResource` (PDB
 | 0 | `secureState` | `INT64` | `in, opt` | `8/8B` | `INT64` structure address dereferenced by `SkciTransferVersionResource` to read VTL1 isolated secure service fields. |
 | 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 | 2 | `inputBytes` | `const UCHAR*` | `in` | `8/4B` | Read-only pointer (`const UCHAR*`) supplying input bytes input data. |
-| 3 | `byteCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of byte count. |
+| 3 | `byteCount` | `size_t` | `in` | `8/4B` | Count or size value (`size_t`) specifying the extent of byte count. |
 | 4 | `secureOptions` | `ULONGLONG` | `in, opt` | `8/8B` | `ULONGLONG` VTL1 isolated secure service argument supplied to `SkciTransferVersionResource` (slot 4). |
 | 5 | `valueSecondary` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value secondary. |
 | 6 | `optionValueSecondary` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value secondary. |
@@ -1866,7 +1866,7 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciValidateDynamicCodePages` (PD
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `m128i` | `__m128i*` | `in` | `8/4B` | Pointer (`__m128i*`) referencing m128i storage. |
-| 1 | `__int64` | `ULONGLONG` | `in, opt` | `8/8B` | `ULONGLONG` argument forwarded by `SkciValidateDynamicCodePages` directly into `CiValidateFullImagePages` (slot 1) during VTL1 isolated secure service processing. |
+| 1 | `secureAttribute` | `ULONGLONG` | `in, opt` | `8/8B` | `ULONGLONG` argument forwarded by `SkciValidateDynamicCodePages` directly into `CiValidateFullImagePages` (slot 1) during VTL1 isolated secure service processing. |
 | 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 | 3 | `optionValueExtra` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value extra. |
 
@@ -1889,7 +1889,7 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciValidateImageData` (PDB symbo
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `secureState` | `INT64` | `in, opt` | `8/8B` | `INT64` structure address dereferenced by `SkciValidateImageData` to read VTL1 isolated secure service fields. |
 | 1 | `inputBytes` | `const UCHAR*` | `in` | `8/4B` | Read-only pointer (`const UCHAR*`) supplying input bytes input data. |
-| 2 | `byteCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of byte count. |
+| 2 | `byteCount` | `size_t` | `in` | `8/4B` | Count or size value (`size_t`) specifying the extent of byte count. |
 | 3 | `reservedAbiField` | `INT64` | `in, opt` | `8/8B` | Reserved `INT64` ABI slot not read by `SkciValidateImageData` in VTL1 isolated secure service; callers should pass zero for calling-convention compatibility. |
 | 4 | `optionValueSecondary` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value secondary. |
 

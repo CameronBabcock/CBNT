@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--
+    NuGet auto-import entry point (`build\native\CBNT.props`).
+    Delegates directly to `CBNT.Consume.props` (or `CBNT.Consume.props` in the monorepo).
+  -->
+  <Import Project="$(MSBuildThisFileDirectory)CBNT.Consume.props" Condition="Exists('$(MSBuildThisFileDirectory)CBNT.Consume.props')" />
+  <Import Project="$(MSBuildThisFileDirectory)CBNT.Consume.props" Condition="!Exists('$(MSBuildThisFileDirectory)CBNT.Consume.props') and Exists('$(MSBuildThisFileDirectory)CBNT.Consume.props')" />
+</Project>

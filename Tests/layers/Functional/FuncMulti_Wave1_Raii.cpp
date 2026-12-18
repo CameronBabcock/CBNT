@@ -816,12 +816,13 @@ TEST(Func_Wave1_Raii, Crypt32All54TargetsMultiMode)
     ASSERT_NE(pCert, nullptr);
     const auto* certCtx = static_cast<const W1CertContext*>(pCert);
 
-    const auto prop1 = C32::InvokeCertEnumCertificateContextProperties(pCert, 0U);
-    ASSERT_TRUE(prop1.has_value());
-    EXPECT_GE(*prop1, 0U);
     std::uint32_t cbSha = 0U;
     ExpectBoolTrue(C32::InvokeCertGetCertificateContextProperty(pCert, 3U, nullptr, &cbSha), "CertGetCertificateContextProperty[size_query]");
     EXPECT_EQ(cbSha, 20U);
+    const auto prop1 = C32::InvokeCertEnumCertificateContextProperties(pCert, 0U);
+    ASSERT_TRUE(prop1.has_value());
+    EXPECT_GT(*prop1, 0U);
+    EXPECT_LE(*prop1, 0xFFFFU);
     std::array<std::uint8_t, 20> shaBuf{};
     ExpectBoolTrue(C32::InvokeCertGetCertificateContextProperty(pCert, 3U, shaBuf.data(), &cbSha), "CertGetCertificateContextProperty[sized_fill]");
 
@@ -835,7 +836,7 @@ TEST(Func_Wave1_Raii, Crypt32All54TargetsMultiMode)
 
     W1ChainPara chainPara{};
     chainPara.cbSize = sizeof(chainPara);
-    const void* pChain = nullptr;
+    void* pChain = nullptr;
     if (C32::InvokeCertGetCertificateChain(nullptr, pCert, nullptr, hRoot, &chainPara, 0x00000004U, nullptr, &pChain).value_or(0) != 0 && pChain != nullptr)
     {
         const void* pDupChain = C32::InvokeCertDuplicateCertificateChain(pChain).value_or(nullptr);

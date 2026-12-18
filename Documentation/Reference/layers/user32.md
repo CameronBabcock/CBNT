@@ -17,7 +17,7 @@ By-ordinal export `SendTouchFrame` (ordinal #1502) in `user32.dll` sends touch f
 - **Direct Callees:** `user32!InputTraceLogging::PerfRegion::PerfRegion`, `user32!ValidateHwnd`, `user32!_GETPTI`, `user32!PtiCurrent`, `user32!GetTouchInputDataSize`, `ntdll!RtlEnterCriticalSection`, `user32!AllocUMHandle`, `ntdll!memmove`, `ntdll!RtlLeaveCriticalSection`, `user32!SetLastNtError`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
 - **Callers (1 across corpus):** `ninput!CWmTouchSender::SendFrame`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1502(HWND window, std::uintptr_t param, void* context)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1502(HWND window, std::uintptr_t wParam, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -26,7 +26,7 @@ By-ordinal export `SendTouchFrame` (ordinal #1502) in `user32.dll` sends touch f
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_1502(nullptr, 0ULL, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -42,7 +42,7 @@ By-ordinal export `DwmGetRedirSurfaceUpdateId` (ordinal #1550) in `user32.dll` i
 - **Direct Callees:** `win32u!NtUserHwndQueryRedirectionInfo`
 - **Syscall Reach:** `NtUserHwndQueryRedirectionInfo`
 - **Callers (1 across corpus):** `magnification!CMilMagnifier::UpdateContentSurfaces`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_1550(std::uintptr_t param, std::uint64_t* outQword, std::uint64_t* outQword2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_1550(std::uintptr_t windowSubject, std::uint64_t* outQword, std::uint64_t* outQword2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -68,7 +68,7 @@ By-ordinal export `DwmSetRedirSurfacePresentFlags` (ordinal #1551) in `user32.dl
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserHwndSetRedirectionInfo`
 - **Syscall Reach:** `NtUserHwndSetRedirectionInfo`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_1551(std::uintptr_t param, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_1551(std::uintptr_t windowSubject, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -91,7 +91,7 @@ By-ordinal export `DwmGetRedirSurfacePresentFlags` (ordinal #1552) in `user32.dl
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~16 decompiled lines.
 - **Direct Callees:** `win32u!NtUserHwndQueryRedirectionInfo`
 - **Syscall Reach:** `NtUserHwndQueryRedirectionInfo`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_1552(std::uintptr_t param, std::uint32_t* outValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_1552(std::uintptr_t windowSubject, std::uint32_t* windowValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -113,7 +113,7 @@ if (res.has_value()) { /* consume *res */ }
 Build 26340 `Win32 USER subsystem` constant-return stub for `dummy imm unlock imc` in `user32.dll` (exported by ordinal `#1554`; PDB symbol `dummyImmUnlockIMC`) (accepts `2` ABI parameter(s)): returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1554(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1554(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -137,14 +137,14 @@ By-ordinal export `SetMagnificationInputTransform` (ordinal #2001) in `user32.dl
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `win32u!NtUserMagSetContextInformation`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `magnification!CDesktopMag::_HandleMagSetInputTransform`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2001(std::uintptr_t param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2001(std::uintptr_t windowSubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2001` when dispatching through `RtlSetLastWin32Error`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2001(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -160,7 +160,7 @@ By-ordinal export `GetMagnificationInputTransform` (ordinal #2002) in `user32.dl
 - **Direct Callees:** `win32u!NtUserMagGetContextInformation`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtUserMagGetContextInformation`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
 - **Callers (2 across corpus):** `magnification!CDesktopMag::_HandleMagGetInputTransform`, `magnification!CDesktopMag::_HandleMagSetInputTransform`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2002(std::uintptr_t param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2002(std::uintptr_t windowSubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -240,7 +240,7 @@ By-ordinal export `SendGesture` (ordinal #2506) in `user32.dll` sends gesture; i
 | 2 | `ansiText` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying ansi text. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2506(nullptr, nullptr, "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -277,7 +277,7 @@ By-ordinal export `NtUserPromotePointer` (ordinal #2508) in `user32.dll` promote
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserPromotePointer`
 - **Syscall Reach:** `NtUserPromotePointer`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2508(std::uintptr_t param, std::uint32_t flags)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2508(std::uintptr_t windowSubject, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -347,7 +347,7 @@ By-ordinal export `SetShellSpecialWindow` (ordinal #2511) in `user32.dll` config
 - **Direct Callees:** `win32u!NtUserSetShellSpecialWindow`
 - **Syscall Reach:** `NtUserSetShellSpecialWindow`
 - **Callers (2 across corpus):** `twinui.pcshell!CPrivilegedDesktopOperations::SetFallbackForeground`, `twinui.pcshell!CPrivilegedForegroundOperations::SetFallbackForegrou`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2511(HWND windowHandle, std::uint32_t optionValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2511(HWND windowHandle, std::uint32_t windowOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -396,7 +396,7 @@ By-ordinal export `NtUserSetActiveProcessForMonitor` (ordinal #2513) in `user32.
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetActiveProcessForMonitor`
 - **Syscall Reach:** `NtUserSetActiveProcessForMonitor`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2513(std::uint32_t optionValue, HANDLE monitorHandle)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2513(std::uint32_t windowOptions, HANDLE monitorHandle)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -420,7 +420,7 @@ By-ordinal export `RegisterEdgy` (ordinal #2514) in `user32.dll` registers edgy;
 - **Direct Callees:** `win32u!NtUserRegisterEdgy`
 - **Syscall Reach:** `NtUserRegisterEdgy`
 - **Callers (1 across corpus):** `twinui!CEdgeUiManager::_RegisterForEdgeGestureWithDevice`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2514(std::uintptr_t param, std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2514(std::uintptr_t lpDevModeW, std::uintptr_t lpDevModeA)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -444,7 +444,7 @@ By-ordinal export `UnregisterEdgy` (ordinal #2515) in `user32.dll` unregisters e
 - **Direct Callees:** `win32u!NtUserRegisterEdgy`
 - **Syscall Reach:** `NtUserRegisterEdgy`
 - **Callers (2 across corpus):** `twinui!CEdgeUiManager::_RegisterForEdgeGestureWithDevice`, `twinui!CEdgeUiManager::_UnregisterForEdgeGestureWithDevice`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2515(std::uintptr_t param, std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2515(std::uintptr_t lpDevModeA, std::uintptr_t lpDevModeW)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -467,7 +467,7 @@ By-ordinal export `NtUserDelegateCapturePointers` (ordinal #2516) in `user32.dll
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserDelegateCapturePointers`
 - **Syscall Reach:** `NtUserDelegateCapturePointers`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2516(std::uint32_t value, std::uint32_t* outputValue, std::uint32_t* returnLength)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2516(std::uint32_t value, std::uint32_t* windowValueOut, std::uint32_t* returnLength)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -596,7 +596,7 @@ By-ordinal export `InternalGetWindow` (ordinal #2523) in `user32.dll` implements
 - **Direct Callees:** `user32!ValidateHwnd`, `user32!GetWindowWorker`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (14 across corpus):** `uiamanager!BasicHwndUtils::GetDescendantFromPointInternal`, `uiamanager!BasicHwndUtils::GetEmbeddedHwndFragmentRoots`, `uiamanager!BasicHwndNavUtils::GetFirstOrLastOwnedWindow`, `uiamanager!BasicHwndUtils::GetRealOwner`, `uiamanager!BasicHwndNavUtils::InternalGetWindowHelper`, `uiautomationcore!BasicHwndUtils::GetDescendantFromPointInternal`
-- **Signature:** `void* CBNT_WINAPI Ordinal_2523(void* context, std::uintptr_t param)`
+- **Signature:** `void* CBNT_WINAPI Ordinal_2523(void* context, std::uintptr_t windowAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -604,7 +604,7 @@ By-ordinal export `InternalGetWindow` (ordinal #2523) in `user32.dll` implements
 | 1 | `windowAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2523` when dispatching through `ValidateHwnd`. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2523(nullptr, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -619,12 +619,12 @@ By-ordinal export `InternalEnumWindows` (ordinal #2524) in `user32.dll` implemen
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `user32!EnumWindowsWorker`
 - **Callers (1 across corpus):** `rdpsharercom!CWindowsComposerGfxSource::OnWindowMoved`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2524(void* context, std::uintptr_t param)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2524(void* context, std::uintptr_t windowAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2524`. |
+| 1 | `windowAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2524` when dispatching through `EnumWindowsWorker`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -642,13 +642,13 @@ By-ordinal export `InternalEnumChildWindows` (ordinal #2525) in `user32.dll` imp
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `user32!EnumWindowsWorker`
 - **Callers (1 across corpus):** `uxtheme!CMessageBroadcast::TopWindowCallBack`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2525(HWND window, void* context, std::uintptr_t param)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2525(HWND window, void* context, std::uintptr_t windowControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 2 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2525`. |
+| 2 | `windowControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2525` when dispatching through `EnumWindowsWorker`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -666,13 +666,13 @@ By-ordinal export `InternalEnumThreadWindows` (ordinal #2526) in `user32.dll` im
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `user32!EnumWindowsWorker`
 - **Callers (1 across corpus):** `uiautomationcore!HwndProxy::get_WindowInteractionState`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2526(std::uint32_t flags, void* context, std::uintptr_t param)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2526(std::uint32_t flags, void* context, std::uintptr_t windowControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 2 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2526`. |
+| 2 | `windowControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2526` when dispatching through `EnumWindowsWorker`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -690,13 +690,13 @@ By-ordinal export `InternalEnumDesktopWindows` (ordinal #2527) in `user32.dll` i
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `user32!EnumWindowsWorker`
 - **Callers (1 across corpus):** `uxtheme!CMessageBroadcast::DesktopCallBack`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2527(HDESK desktop, void* context, std::uintptr_t param)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2527(HDESK desktop, void* context, std::uintptr_t windowControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `desktop` | `HDESK` | `in` | `8/4B` | Handle (`HDESK`) identifying the target desktop. |
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 2 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2527`. |
+| 2 | `windowControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2527` when dispatching through `EnumWindowsWorker`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -835,7 +835,7 @@ By-ordinal export `InternalClipCursor` (ordinal #2534) in `user32.dll` implement
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2534(nullptr, 0, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -864,7 +864,7 @@ By-ordinal export `SetWindowServicesDestroyCallback` (ordinal #2536) in `user32.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `AcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
-- **Direct Callees:** `ntdll!RtlAcquireSRWLockExclusive`, `user32!`anonymous namespace'::SetWindowServicesFlag`, `ntdll!RtlReleaseSRWLockExclusive`, `user32!WindowServicesCommon::AddModuleReference`, `user32!WindowServicesCommon::ReleaseModuleReference`, `ntdll!RtlSetLastWin32Error`
+- **Direct Callees:** `ntdll!RtlAcquireSRWLockExclusive`, `` user32!`anonymous namespace'::SetWindowServicesFlag ``, `ntdll!RtlReleaseSRWLockExclusive`, `user32!WindowServicesCommon::AddModuleReference`, `user32!WindowServicesCommon::ReleaseModuleReference`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtQueryVirtualMemory`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (3 across corpus):** `twinapi.appcore!CWindowViewServicesLifetimeManager::Rundown`, `twinapi.appcore!CWindowViewServicesLifetimeManager::SetupRundownCall`, `user32!CallWindowServiceCallback`
 - **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2536(HWND window, const wchar_t* text)`
@@ -875,7 +875,7 @@ By-ordinal export `SetWindowServicesDestroyCallback` (ordinal #2536) in `user32.
 | 1 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2536(nullptr, L"");
 if (res.has_value()) { /* consume *res */ }
@@ -890,7 +890,7 @@ By-ordinal export `NtUserSendEventMessage` (ordinal #2537) in `user32.dll` sends
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSendEventMessage`
 - **Syscall Reach:** `NtUserSendEventMessage`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2537(HWND windowHandle, std::uint32_t flags, std::uint32_t flags2, std::uintptr_t parameter)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2537(HWND windowHandle, std::uint32_t flags, std::uint32_t flags2, std::uintptr_t chSep)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1026,7 +1026,7 @@ By-ordinal export `NtUserGetPhysicalDeviceRect` (ordinal #2545) in `user32.dll` 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetPhysicalDeviceRect`
 - **Syscall Reach:** `NtUserGetPhysicalDeviceRect`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2545(std::uintptr_t enabled, void* outputPointer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2545(std::uintptr_t enabled, void* windowResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1115,7 +1115,7 @@ By-ordinal export `NtUserCompositionInputSinkLuidFromPoint` (ordinal #2550) in `
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserCompositionInputSinkLuidFromPoint`
 - **Syscall Reach:** `NtUserCompositionInputSinkLuidFromPoint`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2550(std::uintptr_t parameter, const void* inputBuffer, void* outputBuffer, void* outputBuffer2, void* outputBuffer3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2550(std::uintptr_t windowSubject, const void* inputBuffer, void* outputBuffer, void* outputBuffer2, void* outputBuffer3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1163,7 +1163,7 @@ By-ordinal export `ToUnicodeExNonDestructive` (ordinal #2553) in `user32.dll` im
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `user32!ValidateHwnd`, `ntdll!RtlSetLastWin32Error`, `user32!ToUnicodeEx`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2553(void* context, std::uint32_t flags, std::uint32_t flags2, const std::uint8_t* inputData, wchar_t* buffer, std::int32_t value, std::int32_t value2, HKL param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2553(void* context, std::uint32_t flags, std::uint32_t flags2, const std::uint8_t* inputData, wchar_t* buffer, std::int32_t value, std::int32_t value2, HKL dwhkl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1177,7 +1177,7 @@ By-ordinal export `ToUnicodeExNonDestructive` (ordinal #2553) in `user32.dll` im
 | 7 | `dwhkl` | `HKL` | `in` | `8/4B` | `HKL` handle identifying the USER windowing object operated on by `Ordinal_2553`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2553(nullptr, 0U, 0U, nullptr, bufferBuf, 0, 0, nullptr);
@@ -1193,7 +1193,7 @@ By-ordinal export `PostUIActions` (ordinal #2554) in `user32.dll` posts UI actio
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!MicrosoftTelemetryAssertTriggeredNoArgs`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2554(std::uintptr_t param, std::int32_t value, std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2554(std::uintptr_t windowSubject, std::int32_t value, std::uintptr_t windowControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1202,7 +1202,7 @@ By-ordinal export `PostUIActions` (ordinal #2554) in `user32.dll` posts UI actio
 | 2 | `windowControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2554` when dispatching through `MicrosoftTelemetryAssertTriggeredNoArgs`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2554(0ULL, 0, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1216,13 +1216,13 @@ By-ordinal export `GetPrefixCount` (ordinal #2555) in `user32.dll` retrieves pre
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (4 across corpus):** `msutb!DT_GetExtentMinusPrefixesVert`, `msutb!PSMTextOutVert`, `user32!PSMGetTextExtent`, `user32!UserLpkPSMTextOut`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2555(const wchar_t* text, std::uintptr_t param, std::uintptr_t contextValue, std::uintptr_t contextValue2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2555(const wchar_t* text, std::uintptr_t wData, std::uintptr_t windowControl, std::uintptr_t WPARAM)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 | 1 | `wData` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`wData`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2555`. |
-| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2555`. |
+| 2 | `windowControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` USER windowing argument supplied to `Ordinal_2555` (slot 2). |
 | 3 | `WPARAM` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`WPARAM`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2555`. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -1241,7 +1241,7 @@ By-ordinal export `NtUserSetActivationFilter` (ordinal #2556) in `user32.dll` co
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetActivationFilter`
 - **Syscall Reach:** `NtUserSetActivationFilter`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2556(HWND windowHandle, std::uintptr_t parameter)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2556(HWND windowHandle, std::uintptr_t windowAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1265,7 +1265,7 @@ By-ordinal export `TransformPoint` (ordinal #2557) in `user32.dll` transforms po
 - **Direct Callees:** `user32!ValidateDpiAwarenessContextEx`, `win32u!NtUserTransformPoint`
 - **Syscall Reach:** `NtUserTransformPoint`
 - **Callers (7 across corpus):** `dataexchange!DropTargetInternal::DragInfo::EnsurePosition`, `dataexchange!CWinRtTarget::_ExtractFromArgs`, `dwmapi!DwmDefWindowProc`, `dwmapi!DwmRenderGesture`, `dwmapi!DwmTetherContact`, `dwmapi!DwmpRenderFlick`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2557(std::uintptr_t param, void* context, void* context2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2557(std::uintptr_t windowSubject, void* context, void* context2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1290,7 +1290,7 @@ By-ordinal export `TransformRect` (ordinal #2558) in `user32.dll` transforms rec
 - **Direct Callees:** `user32!ValidateDpiAwarenessContextEx`, `win32u!NtUserTransformRect`
 - **Syscall Reach:** `NtUserTransformRect`
 - **Callers (3 across corpus):** `textinputframework!CInputContextAdapter::GetLayoutBounds`, `textinputframework!RectToTextRectWithDpi`, `uiautomationcore!DesktopCoordinateConverter::ConvertProviderToScreenU`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2558(std::uintptr_t param, void* context, void* context2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2558(std::uintptr_t windowSubject, void* context, void* context2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1314,7 +1314,7 @@ By-ordinal export `NtUserGetOwnerTransformedMonitorRect` (ordinal #2559) in `use
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetOwnerTransformedMonitorRect`
 - **Syscall Reach:** `NtUserGetOwnerTransformedMonitorRect`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2559(HWND windowHandle, HANDLE monitorHandle, std::int32_t value, void* outputPointer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2559(HWND windowHandle, HANDLE monitorHandle, std::int32_t value, void* windowResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1350,7 +1350,7 @@ By-ordinal export `GetHimetricScaleFactorFromPixelLocation` (ordinal #2560) in `
 | 3 | `outScaleY` | `float*` | `out` | `8/4B` | Pointer (`float*`) to caller-supplied storage receiving out scale y on output. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2560(nullptr, POINT{}, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1444,7 +1444,7 @@ By-ordinal export `SetWindowArrangement` (ordinal #2566) in `user32.dll` configu
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `win32u!NtUserShellSetWindowPos`
 - **Syscall Reach:** `NtUserShellSetWindowPos`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2566(std::uintptr_t param, std::uintptr_t contextValue, std::uintptr_t contextValue2, char ch)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2566(std::uintptr_t windowSubject, std::uintptr_t windowAttribute, std::uintptr_t windowControl, char ch)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1470,7 +1470,7 @@ By-ordinal export `EnableShellWindowManagementBehavior` (ordinal #2567) in `user
 - **Direct Callees:** `win32u!NtUserEnableShellWindowManagementBehavior`
 - **Syscall Reach:** `NtUserEnableShellWindowManagementBehavior`
 - **Callers (1 across corpus):** `twinui.pcshell!CPrivilegedTabletModeOperations::EnableShellWindowMa`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2567(std::uintptr_t parameter, std::uint32_t flags)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2567(std::uintptr_t windowSubject, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1592,7 +1592,7 @@ By-ordinal export `IsShellFrameWindow` (ordinal #2573) in `user32.dll` tests whe
 | 0 | `win32Error` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying win32 error. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::User32::InvokeOrdinal_2573(0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -1614,7 +1614,7 @@ By-ordinal export `IsShellManagedWindow` (ordinal #2574) in `user32.dll` tests w
 | 0 | `win32Error` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying win32 error. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::User32::InvokeOrdinal_2574(0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -1674,7 +1674,7 @@ By-ordinal export `NtUserNavigateFocus` (ordinal #2578) in `user32.dll` implemen
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserNavigateFocus`
 - **Syscall Reach:** `NtUserNavigateFocus`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2578(HWND windowHandle, std::uintptr_t unusedArg2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2578(HWND windowHandle, std::uintptr_t reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1769,7 +1769,7 @@ By-ordinal export `EnableModernAppWindowKeyboardIntercept` (ordinal #2584) in `u
 - **Direct Callees:** `win32u!NtUserEnableModernAppWindowKeyboardIntercept`
 - **Syscall Reach:** `NtUserEnableModernAppWindowKeyboardIntercept`
 - **Callers (1 across corpus):** `windows.ui!Windows::UI::Input::KeyboardDeliveryInterceptorImpl:`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2584(HWND windowHandle, std::uintptr_t parameter)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2584(HWND windowHandle, std::uintptr_t Enable)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1816,7 +1816,7 @@ By-ordinal export `NtUserSetInputServiceState` (ordinal #2586) in `user32.dll` c
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetInputServiceState`
 - **Syscall Reach:** `NtUserSetInputServiceState`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2586(void* inputBuffer, std::uint32_t optionValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2586(void* inputBuffer, std::uint32_t windowOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1910,7 +1910,7 @@ By-ordinal export `NtUserGetInteractiveControlDeviceInfo` (ordinal #2590) in `us
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetInteractiveControlDeviceInfo`
 - **Syscall Reach:** `NtUserGetInteractiveControlDeviceInfo`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2590(std::uintptr_t parameter, void* outputBuffer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2590(std::uintptr_t windowSubject, void* outputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1933,7 +1933,7 @@ By-ordinal export `NtUserSendInteractiveControlHapticsReport` (ordinal #2591) in
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSendInteractiveControlHapticsReport`
 - **Syscall Reach:** `NtUserSendInteractiveControlHapticsReport`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2591(std::uintptr_t parameter, std::uintptr_t parameter2, std::uintptr_t parameter3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2591(std::uintptr_t windowSubject, std::uintptr_t windowAttribute, std::uintptr_t windowControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1981,7 +1981,7 @@ By-ordinal export `NtUserInteractiveControlQueryUsage` (ordinal #2593) in `user3
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserInteractiveControlQueryUsage`
 - **Syscall Reach:** `NtUserInteractiveControlQueryUsage`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2593(std::uint32_t value, std::uint16_t wordValue, std::uint16_t wordValue2, std::uint16_t wordValue3, void* outputPointer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2593(std::uint32_t value, std::uint16_t wordValue, std::uint16_t wordValue2, std::uint16_t wordValue3, void* windowResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2033,7 +2033,7 @@ By-ordinal export `NtUserSetProcessInteractionFlags` (ordinal #2595) in `user32.
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetProcessInteractionFlags`
 - **Syscall Reach:** `NtUserSetProcessInteractionFlags`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2595(std::uintptr_t parameter, std::uintptr_t parameter2, std::uintptr_t parameter3)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2595(std::uintptr_t windowSubject, std::uintptr_t windowAttribute, std::uintptr_t windowControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2118,7 +2118,7 @@ By-ordinal export `ForceEnableNumpadTranslation` (ordinal #2600) in `user32.dll`
 - **Direct Callees:** `win32u!NtUserForceEnableNumpadTranslation`
 - **Syscall Reach:** `NtUserForceEnableNumpadTranslation`
 - **Callers (5 across corpus):** `consolelogon!EditControl::v_OnFocusChange`, `windows.ui.logon!LogonUX::CredentialEditField::[Windows::UI::Xaml::Co`, `windows.ui.logon!UpdateTextBoxTouchKeyboardSkin`, `windows.ui.logon!LogonUX::RequestCredentialUserControl::_PasswordBox_`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2600(std::uintptr_t parameter)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2600(std::uintptr_t ForceNumlockTranslation)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2140,7 +2140,7 @@ By-ordinal export `NtUserEnableSoftwareCursorForScreenCapture` (ordinal #2606) i
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserEnableSoftwareCursorForScreenCapture`
 - **Syscall Reach:** `NtUserEnableSoftwareCursorForScreenCapture`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2606(std::uint32_t optionValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2606(std::uint32_t windowOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2233,7 +2233,7 @@ By-ordinal export `NtUserEnableWindowResizeOptimization` (ordinal #2611) in `use
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserEnableWindowResizeOptimization`
 - **Syscall Reach:** `NtUserEnableWindowResizeOptimization`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2611(HWND windowHandle, std::uintptr_t parameter, std::uintptr_t parameter2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2611(HWND windowHandle, std::uintptr_t windowAttribute, std::uintptr_t windowControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2297,7 +2297,7 @@ Retrieves resize d composition synchronization object within the USER window man
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetResizeDCompositionSynchronizationObject`
 - **Syscall Reach:** `NtUserGetResizeDCompositionSynchronizationObject`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2614(HWND windowHandle, void* outputPointer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2614(HWND windowHandle, void* windowResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2415,7 +2415,7 @@ By-ordinal export `QueryDisplayConfig2` (ordinal #2619) in `user32.dll` implemen
 - **Direct Callees:** `win32u!NtUserQueryDisplayConfig`, `ntdll!RtlNtStatusToDosError`
 - **Syscall Reach:** `NtUserQueryDisplayConfig`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
 - **Callers (2 across corpus):** `dispbroker.desktop!OsWrappers::QueryDisplayConfig`, `dispbroker!OsWrappersImpl::QueryDisplayConfig`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2619(std::uint32_t flags, std::uint32_t* outputValue, void* outputBuffer, void* outputBuffer2, void* outputBuffer3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2619(std::uint32_t flags, std::uint32_t* windowValueOut, void* outputBuffer, void* outputBuffer2, void* outputBuffer3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2443,7 +2443,7 @@ By-ordinal export `FunctionalizeDisplayConfig` (ordinal #2620) in `user32.dll` i
 - **Direct Callees:** `win32u!NtUserFunctionalizeDisplayConfig`, `ntdll!RtlNtStatusToDosError`
 - **Syscall Reach:** `NtUserFunctionalizeDisplayConfig`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
 - **Callers (2 across corpus):** `dispbroker.desktop!OsWrappers::FunctionalizeDisplayConfig`, `dispbroker!OsWrappersImpl::FunctionalizeDisplayConfig`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2620(std::uint32_t flags, void* outputPointer, void* outputBuffer, const void* inputBlock16, std::uintptr_t inputBlock16Length, void* outputBuffer2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2620(std::uint32_t flags, void* windowResultPtr, void* outputBuffer, const void* inputBlock16, std::uintptr_t inputBlock16Length, void* outputBuffer2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2592,7 +2592,7 @@ By-ordinal export `IsWindowGdiScaledX` (ordinal #2635) in `user32.dll` tests whe
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_RECEIVE_PARTIAL`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_RECEIVE_PARTIAL`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2635(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2608,7 +2608,7 @@ By-ordinal export `GetCurrentDpiInfoForWindow` (ordinal #2636) in `user32.dll` r
 - **Direct Callees:** `win32u!NtUserGetCurrentDpiInfoForWindow`, `win32u!NtUserGetThreadState`
 - **Syscall Reach:** `NtUserGetCurrentDpiInfoForWindow`, `NtUserGetThreadState`
 - **Callers (2 across corpus):** `shcore!CImmersiveOrPrimaryMonitor::Init`, `shcore!IsGetCurrentDpiInfoForWindowAvailable`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2636(std::uintptr_t param, std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2636(std::uintptr_t windowSubject, std::uintptr_t windowAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2631,7 +2631,7 @@ By-ordinal export `NtSetShellCursorState` (ordinal #2637) in `user32.dll` config
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtSetShellCursorState`
 - **Syscall Reach:** `NtSetShellCursorState`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2637(std::uint32_t displayconfigRotation, const void* source, std::uint32_t optionValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2637(std::uint32_t displayconfigRotation, const void* source, std::uint32_t windowOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2655,7 +2655,7 @@ By-ordinal export `NtConfigureInputSpace` (ordinal #2638) in `user32.dll` implem
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtConfigureInputSpace`
 - **Syscall Reach:** `NtConfigureInputSpace`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2638(const void* inputBuffer, const void* inputBuffer2, std::uint32_t optionValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2638(const void* inputBuffer, const void* inputBuffer2, std::uint32_t windowOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2679,7 +2679,7 @@ By-ordinal export `NtSetCursorInputSpace` (ordinal #2639) in `user32.dll` config
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtSetCursorInputSpace`
 - **Syscall Reach:** `NtSetCursorInputSpace`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2639(std::uintptr_t luid, std::uintptr_t parameter)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2639(std::uintptr_t luid, std::uintptr_t windowAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2702,7 +2702,7 @@ By-ordinal export `CreatePalmRejectionDelayZone` (ordinal #2640) in `user32.dll`
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!Microsoft::WRL::ComPtr<...>::InternalRelease`, `user32!Microsoft::WRL::ComPtr<...>::As<...>`, `user32!CreatePalmRejectionDelayZoneInternal`
 - **Callers (1 across corpus):** `windows.ui.xaml!CHandwritingView::UpdatePalmRejectionDelayZone`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2640(void* context, const void* inputBuffer, std::int32_t value, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2640(void* context, const void* inputBuffer, std::int32_t value, std::uint32_t* windowValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2727,7 +2727,7 @@ Creates palm rejection delay zone with viewport clipping within the Win32 USER s
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!Microsoft::WRL::ComPtr<...>::InternalRelease`, `user32!Microsoft::WRL::ComPtr<...>::As<...>`, `user32!CreatePalmRejectionDelayZoneInternal`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2641(void* context, const void* inputBuffer, void* context2, const void* inputBuffer2, std::int32_t value, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2641(void* context, const void* inputBuffer, void* context2, const void* inputBuffer2, std::int32_t value, std::uint32_t* windowValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2755,7 +2755,7 @@ By-ordinal export `NtUserForceWindowToDpiForTest` (ordinal #2642) in `user32.dll
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserForceWindowToDpiForTest`
 - **Syscall Reach:** `NtUserForceWindowToDpiForTest`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2642(HWND windowHandle, std::uintptr_t parameter)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2642(HWND windowHandle, std::uintptr_t windowAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2963,7 +2963,7 @@ By-ordinal export `NtUserGetUniformSpaceMapping` (ordinal #2652) in `user32.dll`
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetUniformSpaceMapping`
 - **Syscall Reach:** `NtUserGetUniformSpaceMapping`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2652(std::uintptr_t uniformSpaceMappingContext, void* outputPointer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2652(std::uintptr_t uniformSpaceMappingContext, void* windowResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3075,7 +3075,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 Checks banned one core transform api within the Win32 USER subsystem (exported by ordinal `#2659`; PDB symbol `CheckBannedOneCoreTransformApi`); operates directly in `user32.dll` with `1` parameter(s).
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
-- **Signature:** `void CBNT_WINAPI Ordinal_2659(std::uintptr_t unused1)`
+- **Signature:** `void CBNT_WINAPI Ordinal_2659(std::uintptr_t reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3202,7 +3202,7 @@ By-ordinal export `NtUserEnableChildWindowDpiMessage` (ordinal #2704) in `user32
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserEnableChildWindowDpiMessage`
 - **Syscall Reach:** `NtUserEnableChildWindowDpiMessage`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2704(HWND windowHandle, std::uintptr_t unusedArg2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2704(HWND windowHandle, std::uintptr_t reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3277,7 +3277,7 @@ By-ordinal export `GetWindowDPI` (ordinal #2707) in `user32.dll` retrieves windo
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
 
 - **Returns:** `void*`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2707(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3292,7 +3292,7 @@ By-ordinal export `NtUserBroadcastThemeChangeEvent` (ordinal #2708) in `user32.d
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserBroadcastThemeChangeEvent`
 - **Syscall Reach:** `NtUserBroadcastThemeChangeEvent`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2708(std::uintptr_t themeChangeEventContext, std::uintptr_t parameter)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2708(std::uintptr_t themeChangeEventContext, std::uintptr_t windowAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3386,7 +3386,7 @@ By-ordinal export `GetRealWindowOwner` (ordinal #2712) in `user32.dll` retrieves
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
 
 - **Returns:** `HWND`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2712(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3437,7 +3437,7 @@ By-ordinal export `NtUserLogicalToPhysicalDpiPointForWindow` (ordinal #2715) in 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserLogicalToPhysicalDpiPointForWindow`
 - **Syscall Reach:** `NtUserLogicalToPhysicalDpiPointForWindow`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2715(HWND windowHandle, void* outputPointer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2715(HWND windowHandle, void* pObject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3460,7 +3460,7 @@ By-ordinal export `NtUserPhysicalToLogicalDpiPointForWindow` (ordinal #2716) in 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserPhysicalToLogicalDpiPointForWindow`
 - **Syscall Reach:** `NtUserPhysicalToLogicalDpiPointForWindow`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2716(HWND windowHandle, void* outputPointer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2716(HWND windowHandle, void* pObject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3508,15 +3508,15 @@ Calls win32u function<int   cdecl(enum coremessagingk endpoint id,tag msg routin
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `kernelbase!GetModuleHandleW`, `kernelbase!GetProcAddress`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`, `NtOpenFile`, `NtProtectVirtualMemory`, `NtQueryAttributesFile`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2808(std::uint32_t flags, std::uintptr_t param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2808(std::uint32_t flags, std::uintptr_t windowAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2808`. |
+| 1 | `windowAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2808` when dispatching through `GetModuleHandleW`. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2808(0U, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3532,14 +3532,14 @@ Calls win32u function<int   cdecl(tag input message data *),&`get latest input m
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `kernelbase!GetModuleHandleW`, `kernelbase!GetProcAddress`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`, `NtOpenFile`, `NtProtectVirtualMemory`, `NtQueryAttributesFile`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2809(std::uintptr_t param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_2809(std::uintptr_t windowSubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2809`. |
+| 0 | `windowSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2809` when dispatching through `GetModuleHandleW`. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2809(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3558,7 +3558,7 @@ Calls win32u function<unsigned short   cdecl(void),&`get pointer id for promotio
 - **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2810()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2810();
 if (res.has_value()) { /* consume *res */ }
@@ -3577,7 +3577,7 @@ By-ordinal export `GetKeyboardInputThreadId` (ordinal #2813) in `user32.dll` ret
 - **Signature:** `std::uint32_t CBNT_WINAPI Ordinal_2813()`
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2813();
 if (res.has_value()) { /* consume *res */ }
@@ -3601,7 +3601,7 @@ Calls win32u function<int   cdecl(void *,unsigned long),&`set job ui limits'::`2
 | 1 | `uiRestrictionsClass` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying ui restrictions class. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2814(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3624,7 +3624,7 @@ By-ordinal export `GetSendMessageThread` (ordinal #2815) in `user32.dll` retriev
 | 1 | `inheritHandle` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying inherit handle. |
 
 - **Returns:** `HANDLE`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `ERROR_INVALID_STATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_STATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2815(0U, 0);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3648,7 +3648,7 @@ Calls win32u function<int   cdecl( luid *,enum low latency profile request reaso
 | 1 | `reason` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying reason. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2816(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3673,7 +3673,7 @@ Calls win32u function<int   cdecl(enum gui system information class,void *,unsig
 | 2 | `informationLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of information length. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2819(0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3696,7 +3696,7 @@ Calls win32u function<unsigned   int64   cdecl(unsigned long),&`dwm get thread d
 | 0 | `threadId` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying thread id. |
 
 - **Returns:** Returns `std::uint64_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2820(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -3716,10 +3716,10 @@ Sets the input locale identifier (formerly called the keyboard layout handle) fo
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkl` | `HKL` | `in` | `8/4B` | Type: HKL Input locale identifier to be activated. The input locale identifier must have been loaded by a previous call to the LoadKeyboardLayout function. This parameter must be either the handle to a keyboard layout or one of the following values. |
-| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies how the input locale identifier is to be activated. This parameter can be one of the following values. |
+| 0 | `hkl` | `HKL` | `in` | `8/4B` | Input locale identifier to be activated. The input locale identifier must have been loaded by a previous call to the LoadKeyboardLayout function. This parameter must be either the handle to a keyboard layout or one of the following values. |
+| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Specifies how the input locale identifier is to be activated. This parameter can be one of the following values. |
 
-- **Returns:** Type: HKL The return value is of type HKL . If the function succeeds, the return value is the previous input locale identifier. Otherwise, it is zero. To get extended error information, use the GetLastError function.
+- **Returns:** The return value is of type HKL . If the function succeeds, the return value is the previous input locale identifier. Otherwise, it is zero. To get extended error information, use the GetLastError function.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeActivateKeyboardLayout(nullptr, 0U);
@@ -3740,9 +3740,9 @@ Places the given window in the system-maintained clipboard format listener list.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be placed in the clipboard format listener list. |
+| 0 | `hwnd` | `HWND` | `in` | `8/4B` | A handle to the window to be placed in the clipboard format listener list. |
 
-- **Returns:** Type: BOOL Returns TRUE if successful, FALSE otherwise. Call GetLastError for additional details.
+- **Returns:** Returns TRUE if successful, FALSE otherwise. Call GetLastError for additional details.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeAddClipboardFormatListener(nullptr);
@@ -3787,11 +3787,11 @@ Calculates the required size of the window rectangle, based on the desired clien
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rect` | `RECT*` | `inout` | `8/4B` | Type: LPRECT A pointer to a RECT structure that contains the coordinates of the top-left and bottom-right corners of the desired client area. |
-| 1 | `dwStyle` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The window style of the window whose required size is to be calculated. Note that you cannot specify the WS_OVERLAPPED style. |
-| 2 | `bMenu` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Indicates whether the window has a menu. |
+| 0 | `rect` | `RECT*` | `inout` | `8/4B` | A pointer to a RECT structure that contains the coordinates of the top-left and bottom-right corners of the desired client area. |
+| 1 | `dwStyle` | `std::uint32_t` | `in` | `4/4B` | The window style of the window whose required size is to be calculated. Note that you cannot specify the WS_OVERLAPPED style. |
+| 2 | `bMenu` | `std::int32_t` | `in` | `4/4B` | Indicates whether the window has a menu. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeAdjustWindowRect(nullptr, 0U, 0);
@@ -3812,12 +3812,12 @@ Calculates the required size of the window rectangle, based on the desired size 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rect` | `RECT*` | `inout` | `8/4B` | Type: LPRECT A pointer to a RECT structure that contains the coordinates of the top-left and bottom-right corners of the desired client area. |
-| 1 | `dwStyle` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The window style of the window whose required size is to be calculated. Note that you cannot specify the WS_OVERLAPPED style. |
-| 2 | `bMenu` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Indicates whether the window has a menu. |
-| 3 | `dwExStyle` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The extended window style of the window whose required size is to be calculated. |
+| 0 | `rect` | `RECT*` | `inout` | `8/4B` | A pointer to a RECT structure that contains the coordinates of the top-left and bottom-right corners of the desired client area. |
+| 1 | `dwStyle` | `std::uint32_t` | `in` | `4/4B` | The window style of the window whose required size is to be calculated. Note that you cannot specify the WS_OVERLAPPED style. |
+| 2 | `bMenu` | `std::int32_t` | `in` | `4/4B` | Indicates whether the window has a menu. |
+| 3 | `dwExStyle` | `std::uint32_t` | `in` | `4/4B` | The extended window style of the window whose required size is to be calculated. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeAdjustWindowRectEx(nullptr, 0U, 0, 0U);
@@ -3845,7 +3845,7 @@ Calculates the required size of the window rectangle, based on the desired size 
 | 4 | `dpi` | `std::uint32_t` | `in` | `4/4B` | The DPI to use for scaling. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeAdjustWindowRectExForDpi(nullptr, 0U, 0, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3907,9 +3907,9 @@ Enables the specified process to set the foreground window using the SetForegrou
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `dwProcessId` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The identifier of the process that will be enabled to set the foreground window. If this parameter is ASFW_ANY , all processes will be enabled to set the foreground window. |
+| 0 | `dwProcessId` | `std::uint32_t` | `in` | `4/4B` | The identifier of the process that will be enabled to set the foreground window. If this parameter is ASFW_ANY , all processes will be enabled to set the foreground window. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. The function will fail if the calling process cannot set the foreground window. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. The function will fail if the calling process cannot set the foreground window. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeAllowSetForegroundWindow(0U);
@@ -3930,12 +3930,12 @@ Enables you to produce special effects when showing or hiding windows. There are
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to animate. The calling thread must own this window. |
-| 1 | `dwTime` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The time it takes to play the animation, in milliseconds. Typically, an animation takes 200 milliseconds to play. |
-| 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The type of animation. This parameter can be one or more of the following values. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window to animate. The calling thread must own this window. |
+| 1 | `dwTime` | `std::uint32_t` | `in` | `4/4B` | The time it takes to play the animation, in milliseconds. Typically, an animation takes 200 milliseconds to play. |
+| 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | The type of animation. This parameter can be one or more of the following values. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_WINDOW_HANDLE`, `WAIT_IO_COMPLETION`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `WAIT_IO_COMPLETION`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeAnimateWindow(nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3951,7 +3951,7 @@ Indicates whether an owned, visible, top-level pop-up, or overlapped window exis
 - **Direct Callees:** `user32!GetCurrentThreadDesktopWindow`
 - **Signature:** `std::int32_t CBNT_WINAPI AnyPopup()`
 
-- **Returns:** Type: BOOL If a pop-up window exists, the return value is nonzero, even if the pop-up window is completely covered by other windows. If a pop-up window does not exist, the return value is zero.
+- **Returns:** If a pop-up window exists, the return value is nonzero, even if the pop-up window is completely covered by other windows. If a pop-up window does not exist, the return value is zero.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeAnyPopup();
@@ -4058,7 +4058,7 @@ Determines whether two DPI_AWARENESS_CONTEXT values are identical. In `user32.dl
 | 1 | `dpiContextB` | `DPI_AWARENESS_CONTEXT` | `in` | `8/4B` | The second value to compare. |
 
 - **Returns:** Returns TRUE if the values are equal, otherwise FALSE .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeAreDpiAwarenessContextsEqual(DPI_AWARENESS_CONTEXT{}, DPI_AWARENESS_CONTEXT{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4078,9 +4078,9 @@ Arranges all the minimized (iconic) child windows of the specified parent window
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the parent window. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the parent window. |
 
-- **Returns:** Type: UINT If the function succeeds, the return value is the height of one row of icons. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the height of one row of icons. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeArrangeIconicWindows(nullptr);
@@ -4126,10 +4126,10 @@ Allocates memory for a multiple-window- position structure and returns the handl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `nNumWindows` | `std::int32_t` | `in` | `4/4B` | Type: int The initial number of windows for which to store position information. The DeferWindowPos function increases the size of the structure, if necessary. |
+| 0 | `nNumWindows` | `std::int32_t` | `in` | `4/4B` | The initial number of windows for which to store position information. The DeferWindowPos function increases the size of the structure, if necessary. |
 
-- **Returns:** Type: HDWP If the function succeeds, the return value identifies the multiple-window-position structure. If insufficient system resources are available to allocate the structure, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value identifies the multiple-window-position structure. If insufficient system resources are available to allocate the structure, the return value is NULL . To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeBeginDeferWindowPos(0);
 if (res.has_value()) { /* consume *res */ }
@@ -4180,9 +4180,9 @@ Blocks keyboard and mouse input events from reaching applications. In `user32.dl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `fBlockIt` | `std::int32_t` | `in` | `4/4B` | Type: BOOL The function's purpose. If this parameter is TRUE , keyboard and mouse input events are blocked. If this parameter is FALSE , keyboard and mouse events are unblocked. Note that only the thread that blocked input can successfully unblock input. |
+| 0 | `fBlockIt` | `std::int32_t` | `in` | `4/4B` | The function's purpose. If this parameter is TRUE , keyboard and mouse input events are blocked. If this parameter is FALSE , keyboard and mouse events are unblocked. Note that only the thread that blocked input can successfully unblock input. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If input is already blocked, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If input is already blocked, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeBlockInput(0);
@@ -4203,9 +4203,9 @@ Brings the specified window to the top of the Z order. If the window is a top-le
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to bring to the top of the Z order. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window to bring to the top of the Z order. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeBringWindowToTop(nullptr);
@@ -4224,13 +4224,13 @@ Sends a message to the specified recipients. The recipients can be applications,
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The broadcast option. This parameter can be one or more of the following values. |
-| 1 | `info` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: LPDWORD A pointer to a variable that contains and receives information about the recipients of the message. |
-| 2 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
-| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | The broadcast option. This parameter can be one or more of the following values. |
+| 1 | `info` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a variable that contains and receives information about the recipients of the message. |
+| 2 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
+| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
 
-- **Returns:** Type: long If the function succeeds, the return value is a positive value. If the function is unable to broadcast the message, the return value is –1.
+- **Returns:** If the function succeeds, the return value is a positive value. If the function is unable to broadcast the message, the return value is –1.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t infoVal{};
@@ -4250,13 +4250,13 @@ Sends a message to the specified recipients. The recipients can be applications,
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The broadcast option. This parameter can be one or more of the following values. |
-| 1 | `info` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: LPDWORD A pointer to a variable that contains and receives information about the recipients of the message. |
-| 2 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
-| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | The broadcast option. This parameter can be one or more of the following values. |
+| 1 | `info` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a variable that contains and receives information about the recipients of the message. |
+| 2 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
+| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
 
-- **Returns:** Type: long If the function succeeds, the return value is a positive value. If the function is unable to broadcast the message, the return value is –1.
+- **Returns:** If the function succeeds, the return value is a positive value. If the function is unable to broadcast the message, the return value is –1.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t infoVal{};
@@ -4276,14 +4276,14 @@ Sends a message to the specified recipients. The recipients can be applications,
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The broadcast option. This parameter can be one or more of the following values. |
-| 1 | `info` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: LPDWORD A pointer to a variable that contains and receives information about the recipients of the message. |
-| 2 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
-| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
-| 5 | `pbsmInfo` | `void*` | `out, opt` | `8/4B` | Type: PBSMINFO A pointer to a BSMINFO structure that contains additional information if the request is denied and dwFlags is set to BSF_QUERY . |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | The broadcast option. This parameter can be one or more of the following values. |
+| 1 | `info` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a variable that contains and receives information about the recipients of the message. |
+| 2 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
+| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 5 | `pbsmInfo` | `void*` | `out, opt` | `8/4B` | A pointer to a BSMINFO structure that contains additional information if the request is denied and dwFlags is set to BSF_QUERY . |
 
-- **Returns:** Type: long If the function succeeds, the return value is a positive value. If the function is unable to broadcast the message, the return value is –1.
+- **Returns:** If the function succeeds, the return value is a positive value. If the function is unable to broadcast the message, the return value is –1.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t infoVal{};
@@ -4304,14 +4304,14 @@ Sends a message to the specified recipients. The recipients can be applications,
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The broadcast option. This parameter can be one or more of the following values. |
-| 1 | `info` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: LPDWORD A pointer to a variable that contains and receives information about the recipients of the message. |
-| 2 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
-| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
-| 5 | `pbsmInfo` | `void*` | `out, opt` | `8/4B` | Type: PBSMINFO A pointer to a BSMINFO structure that contains additional information if the request is denied and dwFlags is set to BSF_QUERY . |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | The broadcast option. This parameter can be one or more of the following values. |
+| 1 | `info` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a variable that contains and receives information about the recipients of the message. |
+| 2 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
+| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 5 | `pbsmInfo` | `void*` | `out, opt` | `8/4B` | A pointer to a BSMINFO structure that contains additional information if the request is denied and dwFlags is set to BSF_QUERY . |
 
-- **Returns:** Type: long If the function succeeds, the return value is a positive value. If the function is unable to broadcast the message, the return value is –1.
+- **Returns:** If the function succeeds, the return value is a positive value. If the function is unable to broadcast the message, the return value is –1.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t infoVal{};
@@ -4332,13 +4332,13 @@ Sends a message to the specified recipients. The recipients can be applications,
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The broadcast option. This parameter can be one or more of the following values. |
-| 1 | `info` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: LPDWORD A pointer to a variable that contains and receives information about the recipients of the message. |
-| 2 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
-| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | The broadcast option. This parameter can be one or more of the following values. |
+| 1 | `info` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a variable that contains and receives information about the recipients of the message. |
+| 2 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
+| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
 
-- **Returns:** Type: long If the function succeeds, the return value is a positive value. If the function is unable to broadcast the message, the return value is –1.
+- **Returns:** If the function succeeds, the return value is a positive value. If the function is unable to broadcast the message, the return value is –1.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t infoVal{};
@@ -4365,7 +4365,7 @@ Routine `BuildReasonArray` in the USER windowing and input subsystem (`user32.dl
 | 2 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeBuildReasonArray(nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4412,13 +4412,13 @@ Calculates an appropriate pop-up window position using the specified anchor poin
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `anchorPoint` | `const POINT*` | `in` | `8/4B` | Type: const POINT* The specified anchor point. |
-| 1 | `windowSize` | `const SIZE*` | `in` | `8/4B` | Type: const SIZE* The specified window size. |
-| 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Use one of the following flags to specify how the function positions the pop-up window horizontally and vertically. |
-| 3 | `excludeRect` | `RECT*` | `in, opt` | `8/4B` | Type: RECT * A pointer to a structure that specifies the exclude rectangle. It can be NULL . |
-| 4 | `popupWindowPosition` | `RECT*` | `out` | `8/4B` | Type: RECT * A pointer to a structure that specifies the pop-up window position. |
+| 0 | `anchorPoint` | `const POINT*` | `in` | `8/4B` | The specified anchor point. |
+| 1 | `windowSize` | `const SIZE*` | `in` | `8/4B` | The specified window size. |
+| 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Use one of the following flags to specify how the function positions the pop-up window horizontally and vertically. |
+| 3 | `excludeRect` | `RECT*` | `in, opt` | `8/4B` | A pointer to a structure that specifies the exclude rectangle. It can be NULL . |
+| 4 | `popupWindowPosition` | `RECT*` | `out` | `8/4B` | A pointer to a structure that specifies the pop-up window position. |
 
-- **Returns:** Type: BOOL If the function succeeds, it returns TRUE ; otherwise, it returns FALSE . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, it returns TRUE ; otherwise, it returns FALSE . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCalculatePopupWindowPosition(nullptr, nullptr, 0U, nullptr, nullptr);
@@ -4461,10 +4461,10 @@ Passes the specified message and hook code to the hook procedures associated wit
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `msg` | `MSG*` | `in` | `8/4B` | Type: LPMSG A pointer to an MSG structure that contains the message to be passed to the hook procedures. |
-| 1 | `nCode` | `std::int32_t` | `in` | `4/4B` | Type: int An application-defined code used by the hook procedure to determine how to process the message. The code must not have the same value as system-defined hook codes (MSGF_ and HC_) associated with the WH_SYSMSGFILTER and WH_MSGFILTER hooks. |
+| 0 | `msg` | `MSG*` | `in` | `8/4B` | A pointer to an MSG structure that contains the message to be passed to the hook procedures. |
+| 1 | `nCode` | `std::int32_t` | `in` | `4/4B` | An application-defined code used by the hook procedure to determine how to process the message. The code must not have the same value as system-defined hook codes (MSGF_ and HC_) associated with the WH_SYSMSGFILTER and WH_MSGFILTER hooks. |
 
-- **Returns:** Type: BOOL If the application should process the message further, the return value is zero. If the application should not process the message further, the return value is nonzero.
+- **Returns:** If the application should process the message further, the return value is zero. If the application should not process the message further, the return value is nonzero.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCallMsgFilterA(nullptr, 0);
@@ -4485,10 +4485,10 @@ Passes the specified message and hook code to the hook procedures associated wit
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `msg` | `MSG*` | `in` | `8/4B` | Type: LPMSG A pointer to an MSG structure that contains the message to be passed to the hook procedures. |
-| 1 | `nCode` | `std::int32_t` | `in` | `4/4B` | Type: int An application-defined code used by the hook procedure to determine how to process the message. The code must not have the same value as system-defined hook codes (MSGF_ and HC_) associated with the WH_SYSMSGFILTER and WH_MSGFILTER hooks. |
+| 0 | `msg` | `MSG*` | `in` | `8/4B` | A pointer to an MSG structure that contains the message to be passed to the hook procedures. |
+| 1 | `nCode` | `std::int32_t` | `in` | `4/4B` | An application-defined code used by the hook procedure to determine how to process the message. The code must not have the same value as system-defined hook codes (MSGF_ and HC_) associated with the WH_SYSMSGFILTER and WH_MSGFILTER hooks. |
 
-- **Returns:** Type: BOOL If the application should process the message further, the return value is zero. If the application should not process the message further, the return value is nonzero.
+- **Returns:** If the application should process the message further, the return value is zero. If the application should not process the message further, the return value is nonzero.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCallMsgFilterW(nullptr, 0);
@@ -4509,12 +4509,12 @@ Passes the hook information to the next hook procedure in the current hook chain
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hhk` | `HHOOK` | `in, opt` | `8/4B` | Type: HHOOK This parameter is ignored. |
-| 1 | `nCode` | `std::int32_t` | `in` | `4/4B` | Type: int The hook code passed to the current hook procedure. The next hook procedure uses this code to determine how to process the hook information. |
-| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM The wParam value passed to the current hook procedure. The meaning of this parameter depends on the type of hook associated with the current hook chain. |
-| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The lParam value passed to the current hook procedure. The meaning of this parameter depends on the type of hook associated with the current hook chain. |
+| 0 | `hhk` | `HHOOK` | `in, opt` | `8/4B` | This parameter is ignored. |
+| 1 | `nCode` | `std::int32_t` | `in` | `4/4B` | The hook code passed to the current hook procedure. The next hook procedure uses this code to determine how to process the hook information. |
+| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | The wParam value passed to the current hook procedure. The meaning of this parameter depends on the type of hook associated with the current hook chain. |
+| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | The lParam value passed to the current hook procedure. The meaning of this parameter depends on the type of hook associated with the current hook chain. |
 
-- **Returns:** Type: LRESULT This value is returned by the next hook procedure in the chain. The current hook procedure must also return this value. The meaning of the return value depends on the hook type. For more information, see the descriptions of the individual hook procedures.
+- **Returns:** This value is returned by the next hook procedure in the chain. The current hook procedure must also return this value. The meaning of the return value depends on the hook type. For more information, see the descriptions of the individual hook procedures.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCallNextHookEx(nullptr, 0, 0ULL, 0LL);
@@ -4534,13 +4534,13 @@ Passes message information to the specified window procedure. In `user32.dll`, i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `prevWndFunc` | `void*` | `in` | `8/4B` | Type: WNDPROC The previous window procedure. If this value is obtained by calling the GetWindowLong function with the nIndex parameter set to GWL_WNDPROC or DWL_DLGPROC , it is actually either the address of a window or dialog box procedure, or a special... |
-| 1 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window procedure to receive the message. |
-| 2 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message. |
-| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. The contents of this parameter depend on the value of the Msg parameter. |
-| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. The contents of this parameter depend on the value of the Msg parameter. |
+| 0 | `prevWndFunc` | `void*` | `in` | `8/4B` | The previous window procedure. If this value is obtained by calling the GetWindowLong function with the nIndex parameter set to GWL_WNDPROC or DWL_DLGPROC , it is actually either the address of a window or dialog box procedure, or a special... |
+| 1 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window procedure to receive the message. |
+| 2 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message. |
+| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. The contents of this parameter depend on the value of the Msg parameter. |
+| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. The contents of this parameter depend on the value of the Msg parameter. |
 
-- **Returns:** Type: LRESULT The return value specifies the result of the message processing and depends on the message sent.
+- **Returns:** The return value specifies the result of the message processing and depends on the message sent.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCallWindowProcA(nullptr, nullptr, 0U, 0ULL, 0LL);
@@ -4561,14 +4561,14 @@ Passes message information to the specified window procedure. In `user32.dll`, i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `prevWndFunc` | `void*` | `in` | `8/4B` | Type: WNDPROC The previous window procedure. If this value is obtained by calling the GetWindowLong function with the nIndex parameter set to GWL_WNDPROC or DWL_DLGPROC , it is actually either the address of a window or dialog box procedure, or a special... |
-| 1 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window procedure to receive the message. |
-| 2 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message. |
-| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. The contents of this parameter depend on the value of the Msg parameter. |
-| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. The contents of this parameter depend on the value of the Msg parameter. |
+| 0 | `prevWndFunc` | `void*` | `in` | `8/4B` | The previous window procedure. If this value is obtained by calling the GetWindowLong function with the nIndex parameter set to GWL_WNDPROC or DWL_DLGPROC , it is actually either the address of a window or dialog box procedure, or a special... |
+| 1 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window procedure to receive the message. |
+| 2 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message. |
+| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. The contents of this parameter depend on the value of the Msg parameter. |
+| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. The contents of this parameter depend on the value of the Msg parameter. |
 
-- **Returns:** Type: LRESULT The return value specifies the result of the message processing and depends on the message sent.
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** The return value specifies the result of the message processing and depends on the message sent.
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCallWindowProcW(nullptr, nullptr, 0U, 0ULL, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -4627,13 +4627,13 @@ Cascades the specified child windows of the specified parent window.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the parent window. If this parameter is NULL , the desktop window is assumed. |
-| 1 | `wHow` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A cascade flag. This parameter can be one or more of the following values. |
-| 2 | `rect` | `const RECT*` | `in, opt` | `8/4B` | Type: const RECT * A pointer to a structure that specifies the rectangular area, in client coordinates, within which the windows are arranged. This parameter can be NULL , in which case the client area of the parent window is used. |
-| 3 | `cKids` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The number of elements in the array specified by the lpKids parameter. This parameter is ignored if lpKids is NULL . |
-| 4 | `kids` | `const HWND*` | `in, opt` | `8/4B` | Type: const HWND* An array of handles to the child windows to arrange. If a specified child window is a top-level window with the style WS_EX_TOPMOST or WS_EX_TOOLWINDOW , the child window is not arranged. |
+| 0 | `hwndParent` | `HWND` | `in, opt` | `8/4B` | A handle to the parent window. If this parameter is NULL , the desktop window is assumed. |
+| 1 | `wHow` | `std::uint32_t` | `in` | `4/4B` | A cascade flag. This parameter can be one or more of the following values. |
+| 2 | `rect` | `const RECT*` | `in, opt` | `8/4B` | A pointer to a structure that specifies the rectangular area, in client coordinates, within which the windows are arranged. This parameter can be NULL , in which case the client area of the parent window is used. |
+| 3 | `cKids` | `std::uint32_t` | `in` | `4/4B` | The number of elements in the array specified by the lpKids parameter. This parameter is ignored if lpKids is NULL . |
+| 4 | `kids` | `const HWND*` | `in, opt` | `8/4B` | An array of handles to the child windows to arrange. If a specified child window is a top-level window with the style WS_EX_TOPMOST or WS_EX_TOOLWINDOW , the child window is not arranged. |
 
-- **Returns:** Type: WORD If the function succeeds, the return value is the number of windows arranged. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the number of windows arranged. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCascadeWindows(nullptr, 0U, nullptr, 0U, nullptr);
@@ -4654,10 +4654,10 @@ Removes a specified window from the chain of clipboard viewers. In `user32.dll`,
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWndRemove` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be removed from the chain. The handle must have been passed to the SetClipboardViewer function. |
-| 1 | `hWndNewNext` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window that follows the hWndRemove window in the clipboard viewer chain. (This is the handle returned by SetClipboardViewer , unless the sequence was changed in response to a WM_CHANGECBCHAIN message.) |
+| 0 | `hWndRemove` | `HWND` | `in` | `8/4B` | A handle to the window to be removed from the chain. The handle must have been passed to the SetClipboardViewer function. |
+| 1 | `hWndNewNext` | `HWND` | `in` | `8/4B` | A handle to the window that follows the hWndRemove window in the clipboard viewer chain. (This is the handle returned by SetClipboardViewer , unless the sequence was changed in response to a WM_CHANGECBCHAIN message.) |
 
-- **Returns:** Type: BOOL The return value indicates the result of passing the WM_CHANGECBCHAIN message to the windows in the clipboard viewer chain.
+- **Returns:** The return value indicates the result of passing the WM_CHANGECBCHAIN message to the windows in the clipboard viewer chain.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeChangeClipboardChain(nullptr, nullptr);
@@ -4681,7 +4681,7 @@ The ChangeDisplaySettings function changes the settings of the default display d
 | 0 | `devMode` | `void*` | `in` | `8/4B` | A pointer to a DEVMODE structure that describes the new graphics mode. If lpDevMode is NULL , all the values currently in the registry will be used for the display setting. |
 | 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Indicates how the graphics mode should be changed. This parameter can be one of the following values. |
 
-- **Returns:** The ChangeDisplaySettings function returns one of the following values.
+- **Returns:** The ChangeDisplaySettings function returns one of the documented status/error codes listed below.
 - **Possible Error / Status Codes:** `STATUS_AAD_CLOUDAP_E_CALLER_MISMATCH`, `STATUS_RTPM_CONTEXT_CONTINUE`, `STATUS_ABANDONED`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeChangeDisplaySettingsA(nullptr, 0U);
@@ -4708,7 +4708,7 @@ The ChangeDisplaySettingsEx function changes the settings of the specified displ
 | 3 | `dwflags` | `std::uint32_t` | `in` | `4/4B` | Indicates how the graphics mode should be changed. This parameter can be one of the following values. |
 | 4 | `lParam` | `void*` | `in` | `8/4B` | If dwFlags is CDS_VIDEOPARAMETERS , lParam is a pointer to a VIDEOPARAMETERS structure. Otherwise lParam must be NULL . |
 
-- **Returns:** The ChangeDisplaySettingsEx function returns one of the following values.
+- **Returns:** The ChangeDisplaySettingsEx function returns one of the documented status/error codes listed below.
 - **Possible Error / Status Codes:** `STATUS_AAD_CLOUDAP_E_CALLER_MISMATCH`, `STATUS_RTPM_CONTEXT_CONTINUE`, `STATUS_ABANDONED`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeChangeDisplaySettingsExA("", nullptr, nullptr, 0U, nullptr);
@@ -4735,7 +4735,7 @@ The ChangeDisplaySettingsEx function changes the settings of the specified displ
 | 3 | `dwflags` | `std::uint32_t` | `in` | `4/4B` | Indicates how the graphics mode should be changed. This parameter can be one of the following values. |
 | 4 | `lParam` | `void*` | `in` | `8/4B` | If dwFlags is CDS_VIDEOPARAMETERS , lParam is a pointer to a VIDEOPARAMETERS structure. Otherwise lParam must be NULL . |
 
-- **Returns:** The ChangeDisplaySettingsEx function returns one of the following values.
+- **Returns:** The ChangeDisplaySettingsEx function returns one of the documented status/error codes listed below.
 - **Possible Error / Status Codes:** `STATUS_AAD_CLOUDAP_E_CALLER_MISMATCH`, `STATUS_RTPM_CONTEXT_CONTINUE`, `STATUS_ABANDONED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeChangeDisplaySettingsExW(L"", nullptr, nullptr, 0U, nullptr);
@@ -4759,7 +4759,7 @@ The ChangeDisplaySettings function changes the settings of the default display d
 | 0 | `devMode` | `DEVMODEW*` | `in` | `8/4B` | A pointer to a DEVMODE structure that describes the new graphics mode. If lpDevMode is NULL , all the values currently in the registry will be used for the display setting. |
 | 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Indicates how the graphics mode should be changed. This parameter can be one of the following values. |
 
-- **Returns:** The ChangeDisplaySettings function returns one of the following values.
+- **Returns:** The ChangeDisplaySettings function returns one of the documented status/error codes listed below.
 - **Possible Error / Status Codes:** `STATUS_AAD_CLOUDAP_E_CALLER_MISMATCH`, `STATUS_RTPM_CONTEXT_CONTINUE`, `STATUS_ABANDONED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeChangeDisplaySettingsW(nullptr, 0U);
@@ -4830,10 +4830,10 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `message` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to add to or remove from the filter. |
-| 1 | `dwFlag` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The action to be performed. One of the following values. |
+| 0 | `message` | `std::uint32_t` | `in` | `4/4B` | The message to add to or remove from the filter. |
+| 1 | `dwFlag` | `std::uint32_t` | `in` | `4/4B` | The action to be performed. One of the following values. |
 
-- **Returns:** Type: BOOL TRUE if successful; otherwise, FALSE . To get extended error information, call GetLastError . Note A message can be successfully removed from the filter, but that is not a guarantee that the message will be blocked. See the Remarks section for more details.
+- **Returns:** TRUE if successful; otherwise, FALSE . To get extended error information, call GetLastError . Note A message can be successfully removed from the filter, but that is not a guarantee that the message will be blocked. See the Remarks section for more details.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeChangeWindowMessageFilter(0U, 0U);
@@ -4854,12 +4854,12 @@ Modifies the User Interface Privilege Isolation (UIPI) message filter for a spec
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose UIPI message filter is to be modified. |
-| 1 | `message` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message that the message filter allows through or blocks. |
-| 2 | `action` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The action to be performed, and can take one of the following values: |
-| 3 | `pChangeFilterStruct` | `const void*` | `inout, opt` | `8/4B` | Type: PCHANGEFILTERSTRUCT Optional pointer to a CHANGEFILTERSTRUCT structure. |
+| 0 | `hwnd` | `HWND` | `in` | `8/4B` | A handle to the window whose UIPI message filter is to be modified. |
+| 1 | `message` | `std::uint32_t` | `in` | `4/4B` | The message that the message filter allows through or blocks. |
+| 2 | `action` | `std::uint32_t` | `in` | `4/4B` | The action to be performed, and can take one of the following values: |
+| 3 | `pChangeFilterStruct` | `const void*` | `inout, opt` | `8/4B` | Optional pointer to a CHANGEFILTERSTRUCT structure. |
 
-- **Returns:** Type: BOOL If the function succeeds, it returns TRUE ; otherwise, it returns FALSE . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, it returns TRUE ; otherwise, it returns FALSE . To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeChangeWindowMessageFilterEx(nullptr, 0U, 0U, nullptr);
@@ -5319,7 +5319,7 @@ const auto result = CbNt::Layers::User32::InvokeCharUpperW(text).value();
 Checks banned one core transform api within the Win32 USER subsystem; operates directly in `user32.dll` with `1` parameter(s).
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
-- **Signature:** `void CBNT_WINAPI CheckBannedOneCoreTransformApi(std::uintptr_t unused1)`
+- **Signature:** `void CBNT_WINAPI CheckBannedOneCoreTransformApi(std::uintptr_t reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5635,7 +5635,7 @@ Routine `ClientThreadSetup` in the USER windowing and input subsystem (`user32.d
 - **Signature:** `std::int32_t CBNT_WINAPI ClientThreadSetup()`
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_OUTOFMEMORY`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_OUTOFMEMORY`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeClientThreadSetup();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5684,9 +5684,9 @@ Confines the cursor to a rectangular area on the screen. If a subsequent cursor 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rect` | `const RECT*` | `in, opt` | `8/4B` | Type: const RECT * A pointer to the structure that contains the screen coordinates of the upper-left and lower-right corners of the confining rectangle. If this parameter is NULL , the cursor is free to move anywhere on the screen. |
+| 0 | `rect` | `const RECT*` | `in, opt` | `8/4B` | A pointer to the structure that contains the screen coordinates of the upper-left and lower-right corners of the confining rectangle. If this parameter is NULL , the cursor is free to move anywhere on the screen. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeClipCursor(nullptr);
@@ -5705,7 +5705,7 @@ Closes the clipboard. In `user32.dll`, it takes no parameters; transitions via `
 - **Callers (97 across corpus):** `avicap32!StartAddress`, `avicap32!sub_18000A648`, `azroleui!sub_1800302C0`, `certmgr!sub_180074A24`, `chartv!sub_180010D4C`, `comuid!sub_180019700`
 - **Signature:** `std::int32_t CBNT_WINAPI CloseClipboard()`
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCloseClipboard();
@@ -5753,7 +5753,7 @@ Closes resources associated with a gesture information handle. In `user32.dll`, 
 | 0 | `hGestureInfo` | `void*` | `in` | `8/4B` | The gesture information handle. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCloseGestureInfoHandle(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5777,7 +5777,7 @@ Closes a touch input handle, frees process memory associated with it, and invali
 | 0 | `hTouchInput` | `void*` | `in` | `8/4B` | The touch input handle received in the LPARAM of a touch message. The function fails with ERROR_INVALID_HANDLE if this handle is not valid. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCloseTouchInputHandle(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5797,9 +5797,9 @@ Minimizes (but does not destroy) the specified window. In `user32.dll`, it accep
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be minimized. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window to be minimized. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCloseWindow(nullptr);
@@ -5847,7 +5847,7 @@ Routine `ConsoleControl` in the USER windowing and input subsystem (`user32.dll`
 | 2 | `consoleInformationLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of console information length. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_ACCESS_DENIED`, `STATUS_SUCCESS`, `STATUS_LPC_RECEIVE_BUFFER_EXPECTED`, `STATUS_INVALID_PARAMETER_2`
+- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_ACCESS_DENIED`, `STATUS_LPC_RECEIVE_BUFFER_EXPECTED`, `STATUS_INVALID_PARAMETER_2`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeConsoleControl(0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5890,7 +5890,7 @@ Routine `ConvertPrimaryPointerToMouseDrag` in the USER windowing and input subsy
 - **Signature:** `std::int32_t CBNT_WINAPI ConvertPrimaryPointerToMouseDrag()`
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeConvertPrimaryPointerToMouseDrag();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5932,12 +5932,12 @@ Copies the specified accelerator table. This function is used to obtain the acce
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hAccelSrc` | `HACCEL` | `in` | `8/4B` | Type: HACCEL A handle to the accelerator table to copy. |
-| 1 | `accelDst` | `ACCEL*` | `out, opt` | `8/4B` | Type: LPACCEL An array of ACCEL structures that receives the accelerator-table information. |
-| 2 | `cAccelEntries` | `std::int32_t` | `in` | `4/4B` | Type: int The number of ACCEL structures to copy to the buffer pointed to by the lpAccelDst parameter. |
+| 0 | `hAccelSrc` | `HACCEL` | `in` | `8/4B` | A handle to the accelerator table to copy. |
+| 1 | `accelDst` | `ACCEL*` | `out, opt` | `8/4B` | An array of ACCEL structures that receives the accelerator-table information. |
+| 2 | `cAccelEntries` | `std::int32_t` | `in` | `4/4B` | The number of ACCEL structures to copy to the buffer pointed to by the lpAccelDst parameter. |
 
-- **Returns:** Type: int If lpAccelDst is NULL , the return value specifies the number of accelerator-table entries in the original table. Otherwise, it specifies the number of accelerator-table entries that were copied.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Returns:** If lpAccelDst is NULL , the return value specifies the number of accelerator-table entries in the original table. Otherwise, it specifies the number of accelerator-table entries that were copied.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCopyAcceleratorTableA(nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5957,11 +5957,11 @@ Copies the specified accelerator table. This function is used to obtain the acce
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hAccelSrc` | `HACCEL` | `in` | `8/4B` | Type: HACCEL A handle to the accelerator table to copy. |
-| 1 | `accelDst` | `ACCEL*` | `out, opt` | `8/4B` | Type: LPACCEL An array of ACCEL structures that receives the accelerator-table information. |
-| 2 | `cAccelEntries` | `std::int32_t` | `in` | `4/4B` | Type: int The number of ACCEL structures to copy to the buffer pointed to by the lpAccelDst parameter. |
+| 0 | `hAccelSrc` | `HACCEL` | `in` | `8/4B` | A handle to the accelerator table to copy. |
+| 1 | `accelDst` | `ACCEL*` | `out, opt` | `8/4B` | An array of ACCEL structures that receives the accelerator-table information. |
+| 2 | `cAccelEntries` | `std::int32_t` | `in` | `4/4B` | The number of ACCEL structures to copy to the buffer pointed to by the lpAccelDst parameter. |
 
-- **Returns:** Type: int If lpAccelDst is NULL , the return value specifies the number of accelerator-table entries in the original table. Otherwise, it specifies the number of accelerator-table entries that were copied.
+- **Returns:** If lpAccelDst is NULL , the return value specifies the number of accelerator-table entries in the original table. Otherwise, it specifies the number of accelerator-table entries that were copied.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCopyAcceleratorTableW(nullptr, nullptr, 0);
@@ -5982,10 +5982,10 @@ Copies the specified icon from another module to the current module.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hIcon` | `HICON` | `in` | `8/4B` | Type: HICON A handle to the icon to be copied. |
+| 0 | `hIcon` | `HICON` | `in` | `8/4B` | A handle to the icon to be copied. |
 
-- **Returns:** Type: HICON If the function succeeds, the return value is a handle to the duplicate icon. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** If the function succeeds, the return value is a handle to the duplicate icon. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCopyIcon(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6005,14 +6005,14 @@ Creates a new image (icon, cursor, or bitmap) and copies the attributes of the s
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `h` | `HANDLE` | `in` | `8/4B` | Type: HANDLE A handle to the image to be copied. |
-| 1 | `type` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The type of image to be copied. This parameter can be one of the following values. |
-| 2 | `cx` | `std::int32_t` | `in` | `4/4B` | Type: int The desired width, in pixels, of the image. If this is zero, then the returned image will have the same width as the original hImage . |
-| 3 | `cy` | `std::int32_t` | `in` | `4/4B` | Type: int The desired height, in pixels, of the image. If this is zero, then the returned image will have the same height as the original hImage . |
-| 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT This parameter can be one or more of the following values. |
+| 0 | `h` | `HANDLE` | `in` | `8/4B` | A handle to the image to be copied. |
+| 1 | `type` | `std::uint32_t` | `in` | `4/4B` | The type of image to be copied. This parameter can be one of the following values. |
+| 2 | `cx` | `std::int32_t` | `in` | `4/4B` | The desired width, in pixels, of the image. If this is zero, then the returned image will have the same width as the original hImage . |
+| 3 | `cy` | `std::int32_t` | `in` | `4/4B` | The desired height, in pixels, of the image. If this is zero, then the returned image will have the same height as the original hImage . |
+| 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | This parameter can be one or more of the following values. |
 
-- **Returns:** Type: HANDLE If the function succeeds, the return value is the handle to the newly created image. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is the handle to the newly created image. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCopyImage(nullptr, 0U, 0, 0, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6052,7 +6052,7 @@ Retrieves the number of different data formats currently on the clipboard.
 - **Callers (8 across corpus):** `mfc140!CRichEditView::CanPaste`, `mfc140d!CRichEditView::CanPaste`, `mfc140u!CRichEditView::CanPaste`, `mfc140ud!CRichEditView::CanPaste`, `mfc42!CRichEditView::CanPaste`, `mfc42u!CRichEditView::CanPaste`
 - **Signature:** `std::int32_t CBNT_WINAPI CountClipboardFormats()`
 
-- **Returns:** Type: int If the function succeeds, the return value is the number of different data formats currently on the clipboard. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the number of different data formats currently on the clipboard. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCountClipboardFormats();
@@ -6073,11 +6073,11 @@ Creates an accelerator table. In `user32.dll`, it accepts 2 parameter(s) (`pacce
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `paccel` | `ACCEL*` | `in` | `8/4B` | Type: LPACCEL An array of ACCEL structures that describes the accelerator table. |
-| 1 | `cAccel` | `std::int32_t` | `in` | `4/4B` | Type: int The number of ACCEL structures in the array. This must be within the range 1 to 32767 or the function will fail. |
+| 0 | `paccel` | `ACCEL*` | `in` | `8/4B` | An array of ACCEL structures that describes the accelerator table. |
+| 1 | `cAccel` | `std::int32_t` | `in` | `4/4B` | The number of ACCEL structures in the array. This must be within the range 1 to 32767 or the function will fail. |
 
-- **Returns:** Type: HACCEL If the function succeeds, the return value is the handle to the created accelerator table; otherwise, it is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Returns:** If the function succeeds, the return value is the handle to the created accelerator table; otherwise, it is NULL . To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateAcceleratorTableA(nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -6097,10 +6097,10 @@ Creates an accelerator table. In `user32.dll`, it accepts 2 parameter(s) (`pacce
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `paccel` | `ACCEL*` | `in` | `8/4B` | Type: LPACCEL An array of ACCEL structures that describes the accelerator table. |
-| 1 | `cAccel` | `std::int32_t` | `in` | `4/4B` | Type: int The number of ACCEL structures in the array. This must be within the range 1 to 32767 or the function will fail. |
+| 0 | `paccel` | `ACCEL*` | `in` | `8/4B` | An array of ACCEL structures that describes the accelerator table. |
+| 1 | `cAccel` | `std::int32_t` | `in` | `4/4B` | The number of ACCEL structures in the array. This must be within the range 1 to 32767 or the function will fail. |
 
-- **Returns:** Type: HACCEL If the function succeeds, the return value is the handle to the created accelerator table; otherwise, it is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the handle to the created accelerator table; otherwise, it is NULL . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateAcceleratorTableW(nullptr, 0);
@@ -6121,12 +6121,12 @@ Creates a new shape for the system caret and assigns ownership of the caret to t
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window that owns the caret. |
-| 1 | `hBitmap` | `HBITMAP` | `in, opt` | `8/4B` | Type: HBITMAP A handle to the bitmap that defines the caret shape. If this parameter is NULL , the caret is solid. |
-| 2 | `nWidth` | `std::int32_t` | `in` | `4/4B` | Type: int The width of the caret, in logical units. If this parameter is zero, the width is set to the system-defined window border width. If hBitmap is a bitmap handle, CreateCaret ignores this parameter. |
-| 3 | `nHeight` | `std::int32_t` | `in` | `4/4B` | Type: int The height of the caret, in logical units. If this parameter is zero, the height is set to the system-defined window border height. If hBitmap is a bitmap handle, CreateCaret ignores this parameter. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window that owns the caret. |
+| 1 | `hBitmap` | `HBITMAP` | `in, opt` | `8/4B` | A handle to the bitmap that defines the caret shape. If this parameter is NULL , the caret is solid. |
+| 2 | `nWidth` | `std::int32_t` | `in` | `4/4B` | The width of the caret, in logical units. If this parameter is zero, the width is set to the system-defined window border width. If hBitmap is a bitmap handle, CreateCaret ignores this parameter. |
+| 3 | `nHeight` | `std::int32_t` | `in` | `4/4B` | The height of the caret, in logical units. If this parameter is zero, the height is set to the system-defined window border height. If hBitmap is a bitmap handle, CreateCaret ignores this parameter. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateCaret(nullptr, nullptr, 0, 0);
@@ -6146,15 +6146,15 @@ Creates a monochrome cursor having the specified size, bit patterns, and hot spo
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInst` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the current instance of the application creating the cursor. |
-| 1 | `xHotSpot` | `std::int32_t` | `in` | `4/4B` | Type: int The horizontal position of the cursor's hot spot. |
-| 2 | `yHotSpot` | `std::int32_t` | `in` | `4/4B` | Type: int The vertical position of the cursor's hot spot. |
-| 3 | `nWidth` | `std::int32_t` | `in` | `4/4B` | Type: int The width of the cursor, in pixels. |
-| 4 | `nHeight` | `std::int32_t` | `in` | `4/4B` | Type: int The height of the cursor, in pixels. |
-| 5 | `pvANDPlane` | `const void*` | `in` | `8/4B` | Type: const VOID* An array of bytes that contains the bit values for the AND mask of the cursor, as in a monochrome bitmap. See remarks. |
-| 6 | `pvXORPlane` | `const void*` | `in` | `8/4B` | Type: const VOID* An array of bytes that contains the bit values for the XOR mask of the cursor, as in a monochrome bitmap. See remarks. |
+| 0 | `hInst` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the current instance of the application creating the cursor. |
+| 1 | `xHotSpot` | `std::int32_t` | `in` | `4/4B` | The horizontal position of the cursor's hot spot. |
+| 2 | `yHotSpot` | `std::int32_t` | `in` | `4/4B` | The vertical position of the cursor's hot spot. |
+| 3 | `nWidth` | `std::int32_t` | `in` | `4/4B` | The width of the cursor, in pixels. |
+| 4 | `nHeight` | `std::int32_t` | `in` | `4/4B` | The height of the cursor, in pixels. |
+| 5 | `pvANDPlane` | `const void*` | `in` | `8/4B` | An array of bytes that contains the bit values for the AND mask of the cursor, as in a monochrome bitmap. See remarks. |
+| 6 | `pvXORPlane` | `const void*` | `in` | `8/4B` | An array of bytes that contains the bit values for the XOR mask of the cursor, as in a monochrome bitmap. See remarks. |
 
-- **Returns:** Type: HCURSOR If the function succeeds, the return value is a handle to the cursor. If the function fails, the return value is NULL. To get extended error information, call GetLastError.
+- **Returns:** If the function succeeds, the return value is a handle to the cursor. If the function fails, the return value is NULL. To get extended error information, call GetLastError.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateCursor(nullptr, 0, 0, 0, 0, nullptr, nullptr);
@@ -6171,7 +6171,7 @@ Routine `CreateDCompositionHwndTarget` in the USER windowing and input subsystem
 - **Direct Callees:** `win32u!NtUserCreateDCompositionHwndTarget`
 - **Syscall Reach:** `NtUserCreateDCompositionHwndTarget`
 - **Callers (1 across corpus):** `dcomp!DirectComposition::CHwndTarget::InitWindow`
-- **Signature:** `std::uintptr_t CBNT_WINAPI CreateDCompositionHwndTarget(HWND windowHandle, std::uint32_t optionValue, void* outputPointer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI CreateDCompositionHwndTarget(HWND windowHandle, std::uint32_t windowOptions, void* windowResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6207,7 +6207,7 @@ Creates a new desktop, associates it with the current window station of the call
 | 5 | `securityAttributes` | `SECURITY_ATTRIBUTES*` | `in, opt` | `8/4B` | A pointer to a SECURITY_ATTRIBUTES structure that determines whether the returned handle can be inherited by child processes. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the newly created desktop.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateDesktopA("", "", nullptr, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6237,7 +6237,7 @@ Creates a new desktop with the specified heap, associates it with the current wi
 | 7 | `pvoid` | `void*` | `in` | `8/4B` | This parameter is reserved and must be NULL. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the newly created desktop.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateDesktopExA("", "", nullptr, 0U, 0U, nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6312,13 +6312,13 @@ Creates a modeless dialog box from a dialog box template in memory. Before displ
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module which contains the dialog box template. If this parameter is NULL, then the current executable is used. |
-| 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Type: LPCDLGTEMPLATE The template CreateDialogIndirectParam uses to create the dialog box. |
-| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window that owns the dialog box. |
-| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | Type: DLGPROC A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
-| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module which contains the dialog box template. If this parameter is NULL, then the current executable is used. |
+| 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | The template CreateDialogIndirectParam uses to create the dialog box. |
+| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | A handle to the window that owns the dialog box. |
+| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
+| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is the window handle to the dialog box. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the window handle to the dialog box. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateDialogIndirectParamA(nullptr, nullptr, nullptr, nullptr, 0LL);
@@ -6365,13 +6365,13 @@ Creates a modeless dialog box from a dialog box template in memory. Before displ
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module which contains the dialog box template. If this parameter is NULL, then the current executable is used. |
-| 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Type: LPCDLGTEMPLATE The template CreateDialogIndirectParam uses to create the dialog box. |
-| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window that owns the dialog box. |
-| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | Type: DLGPROC A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
-| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module which contains the dialog box template. If this parameter is NULL, then the current executable is used. |
+| 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | The template CreateDialogIndirectParam uses to create the dialog box. |
+| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | A handle to the window that owns the dialog box. |
+| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
+| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is the window handle to the dialog box. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the window handle to the dialog box. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateDialogIndirectParamW(nullptr, nullptr, nullptr, nullptr, 0LL);
@@ -6392,14 +6392,14 @@ Creates a modeless dialog box from a dialog box template resource. Before displa
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module which contains the dialog box template. If this parameter is NULL, then the current executable is used. |
-| 1 | `templateName` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The dialog box template. This parameter is either the pointer to a null-terminated character string that specifies the name of the dialog box template or an integer value that specifies the resource identifier of the dialog box template. |
-| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window that owns the dialog box. |
-| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | Type: DLGPROC A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
-| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The value to be passed to the dialog box procedure in the lParam parameter in the WM_INITDIALOG message. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module which contains the dialog box template. If this parameter is NULL, then the current executable is used. |
+| 1 | `templateName` | `const char*` | `in` | `8/4B` | The dialog box template. This parameter is either the pointer to a null-terminated character string that specifies the name of the dialog box template or an integer value that specifies the resource identifier of the dialog box template. |
+| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | A handle to the window that owns the dialog box. |
+| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
+| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | The value to be passed to the dialog box procedure in the lParam parameter in the WM_INITDIALOG message. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is the window handle to the dialog box. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_WMI_ALREADY_DISABLED`, `ERROR_SHUTDOWN_IN_PROGRESS`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_WMI_ALREADY_DISABLED`, `STATUS_SHUTDOWN_IN_PROGRESS`
+- **Returns:** If the function succeeds, the return value is the window handle to the dialog box. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_WMI_ALREADY_DISABLED`, `ERROR_SHUTDOWN_IN_PROGRESS`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_WMI_ALREADY_DISABLED`, `STATUS_SHUTDOWN_IN_PROGRESS`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateDialogParamA(nullptr, "", nullptr, nullptr, 0LL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6419,14 +6419,14 @@ Creates a modeless dialog box from a dialog box template resource. Before displa
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module which contains the dialog box template. If this parameter is NULL, then the current executable is used. |
-| 1 | `templateName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The dialog box template. This parameter is either the pointer to a null-terminated character string that specifies the name of the dialog box template or an integer value that specifies the resource identifier of the dialog box template. |
-| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window that owns the dialog box. |
-| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | Type: DLGPROC A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
-| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The value to be passed to the dialog box procedure in the lParam parameter in the WM_INITDIALOG message. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module which contains the dialog box template. If this parameter is NULL, then the current executable is used. |
+| 1 | `templateName` | `const wchar_t*` | `in` | `8/4B` | The dialog box template. This parameter is either the pointer to a null-terminated character string that specifies the name of the dialog box template or an integer value that specifies the resource identifier of the dialog box template. |
+| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | A handle to the window that owns the dialog box. |
+| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
+| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | The value to be passed to the dialog box procedure in the lParam parameter in the WM_INITDIALOG message. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is the window handle to the dialog box. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is the window handle to the dialog box. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateDialogParamW(nullptr, L"", nullptr, nullptr, 0LL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6445,15 +6445,15 @@ Creates an icon that has the specified size, colors, and bit patterns. To create
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the instance of the module creating the icon. |
-| 1 | `nWidth` | `std::int32_t` | `in` | `4/4B` | Type: int The width, in pixels, of the icon. See remarks. |
-| 2 | `nHeight` | `std::int32_t` | `in` | `4/4B` | Type: int The height, in pixels, of the icon. See remarks. |
-| 3 | `cPlanes` | `std::uint8_t` | `in` | `1/1B` | Type: BYTE The number of planes in the XOR bitmask of the icon. See remarks. |
-| 4 | `cBitsPixel` | `std::uint8_t` | `in` | `1/1B` | Type: BYTE The number of bits-per-pixel in the XOR bitmask of the icon. |
-| 5 | `ANDbits` | `const std::uint8_t*` | `in` | `8/4B` | Type: const BYTE* An array of bytes that contains the bit values for the AND bitmask of the icon. This bitmask describes a monochrome bitmap. See remarks. |
-| 6 | `XORbits` | `const std::uint8_t*` | `in` | `8/4B` | Type: const BYTE* An array of bytes that contains the bit values for the XOR bitmask of the icon. This bitmask describes a monochrome or color bitmap. See remarks. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the instance of the module creating the icon. |
+| 1 | `nWidth` | `std::int32_t` | `in` | `4/4B` | The width, in pixels, of the icon. See remarks. |
+| 2 | `nHeight` | `std::int32_t` | `in` | `4/4B` | The height, in pixels, of the icon. See remarks. |
+| 3 | `cPlanes` | `std::uint8_t` | `in` | `1/1B` | The number of planes in the XOR bitmask of the icon. See remarks. |
+| 4 | `cBitsPixel` | `std::uint8_t` | `in` | `1/1B` | The number of bits-per-pixel in the XOR bitmask of the icon. |
+| 5 | `ANDbits` | `const std::uint8_t*` | `in` | `8/4B` | An array of bytes that contains the bit values for the AND bitmask of the icon. This bitmask describes a monochrome bitmap. See remarks. |
+| 6 | `XORbits` | `const std::uint8_t*` | `in` | `8/4B` | An array of bytes that contains the bit values for the XOR bitmask of the icon. This bitmask describes a monochrome or color bitmap. See remarks. |
 
-- **Returns:** Type: HICON If the function succeeds, the return value is a handle to an icon. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is a handle to an icon. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateIcon(nullptr, 0, 0, 0U, 0U, nullptr, nullptr);
@@ -6473,12 +6473,12 @@ Creates an icon or cursor from resource bits describing the icon. To specify a d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `presbits` | `std::uint8_t*` | `in` | `8/4B` | Type: PBYTE The buffer pointer containing the icon or cursor resource bits. These bits are typically loaded by calls to the LookupIconIdFromDirectory , LookupIconIdFromDirectoryEx , and LoadResource functions. |
-| 1 | `dwResSize` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The size, in bytes, of the set of bits pointed to by the presbits parameter. |
-| 2 | `fIcon` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Indicates whether an icon or a cursor is to be created. If this parameter is TRUE , an icon is to be created. |
-| 3 | `dwVer` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The version number of the icon or cursor format for the resource bits pointed to by the presbits parameter. The value must be greater than or equal to 0x00020000 and less than or equal to 0x00030000. This parameter is generally set to 0x00030000. |
+| 0 | `presbits` | `std::uint8_t*` | `in` | `8/4B` | The buffer pointer containing the icon or cursor resource bits. These bits are typically loaded by calls to the LookupIconIdFromDirectory , LookupIconIdFromDirectoryEx , and LoadResource functions. |
+| 1 | `dwResSize` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the set of bits pointed to by the presbits parameter. |
+| 2 | `fIcon` | `std::int32_t` | `in` | `4/4B` | Indicates whether an icon or a cursor is to be created. If this parameter is TRUE , an icon is to be created. |
+| 3 | `dwVer` | `std::uint32_t` | `in` | `4/4B` | The version number of the icon or cursor format for the resource bits pointed to by the presbits parameter. The value must be greater than or equal to 0x00020000 and less than or equal to 0x00030000. This parameter is generally set to 0x00030000. |
 
-- **Returns:** Type: HICON If the function succeeds, the return value is a handle to the icon or cursor. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is a handle to the icon or cursor. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateIconFromResource(nullptr, 0U, 0, 0U);
@@ -6499,15 +6499,15 @@ Creates an icon or cursor from resource bits describing the icon. In `user32.dll
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `presbits` | `std::uint8_t*` | `in` | `8/4B` | Type: PBYTE The buffer pointer containing the icon ( RT_ICON ) or cursor ( RT_CURSOR ) resource bits. |
-| 1 | `dwResSize` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The size, in bytes, of the set of bits pointed to by the pbIconBits parameter. |
-| 2 | `fIcon` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Indicates whether an icon or a cursor is to be created. If this parameter is TRUE , an icon is to be created. |
-| 3 | `dwVer` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The version number of the icon or cursor format for the resource bits pointed to by the presbits parameter. The value must be greater than or equal to 0x00020000 and less than or equal to 0x00030000. This parameter is generally set to 0x00030000. |
-| 4 | `cxDesired` | `std::int32_t` | `in` | `4/4B` | Type: int The width, in pixels, of the icon or cursor. If this parameter is zero and the Flags parameter is LR_DEFAULTSIZE , the function uses the SM_CXICON or SM_CXCURSOR system metric value to set the width. |
-| 5 | `cyDesired` | `std::int32_t` | `in` | `4/4B` | Type: int The height, in pixels, of the icon or cursor. If this parameter is zero and the Flags parameter is LR_DEFAULTSIZE , the function uses the SM_CYICON or SM_CYCURSOR system metric value to set the height. |
-| 6 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A combination of the following values. |
+| 0 | `presbits` | `std::uint8_t*` | `in` | `8/4B` | The buffer pointer containing the icon ( RT_ICON ) or cursor ( RT_CURSOR ) resource bits. |
+| 1 | `dwResSize` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the set of bits pointed to by the pbIconBits parameter. |
+| 2 | `fIcon` | `std::int32_t` | `in` | `4/4B` | Indicates whether an icon or a cursor is to be created. If this parameter is TRUE , an icon is to be created. |
+| 3 | `dwVer` | `std::uint32_t` | `in` | `4/4B` | The version number of the icon or cursor format for the resource bits pointed to by the presbits parameter. The value must be greater than or equal to 0x00020000 and less than or equal to 0x00030000. This parameter is generally set to 0x00030000. |
+| 4 | `cxDesired` | `std::int32_t` | `in` | `4/4B` | The width, in pixels, of the icon or cursor. If this parameter is zero and the Flags parameter is LR_DEFAULTSIZE , the function uses the SM_CXICON or SM_CXCURSOR system metric value to set the width. |
+| 5 | `cyDesired` | `std::int32_t` | `in` | `4/4B` | The height, in pixels, of the icon or cursor. If this parameter is zero and the Flags parameter is LR_DEFAULTSIZE , the function uses the SM_CYICON or SM_CYCURSOR system metric value to set the height. |
+| 6 | `flags` | `std::uint32_t` | `in` | `4/4B` | A combination of the following values. |
 
-- **Returns:** Type: HICON If the function succeeds, the return value is a handle to the icon or cursor. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is a handle to the icon or cursor. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateIconFromResourceEx(nullptr, 0U, 0, 0U, 0, 0, 0U);
@@ -6529,10 +6529,10 @@ Creates an icon or cursor from an ICONINFO structure. In `user32.dll`, it accept
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `piconinfo` | `ICONINFO*` | `in` | `8/4B` | Type: PICONINFO A pointer to an ICONINFO structure the function uses to create the icon or cursor. |
+| 0 | `piconinfo` | `ICONINFO*` | `in` | `8/4B` | A pointer to an ICONINFO structure the function uses to create the icon or cursor. |
 
-- **Returns:** Type: HICON If the function succeeds, the return value is a handle to the icon or cursor that is created. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** If the function succeeds, the return value is a handle to the icon or cursor that is created. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateIconIndirect(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6547,7 +6547,7 @@ Routine `CreateLayoutSyncForHwnd` in the USER windowing and input subsystem (`us
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserCreateLayoutSyncForHwnd`
 - **Syscall Reach:** `NtUserCreateLayoutSyncForHwnd`
-- **Signature:** `std::uintptr_t CBNT_WINAPI CreateLayoutSyncForHwnd(HWND windowHandle, void* outputPointer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI CreateLayoutSyncForHwnd(HWND windowHandle, void* windowResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6573,18 +6573,18 @@ Creates a multiple-document interface (MDI) child window. In `user32.dll`, it ac
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `className` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The window class of the MDI child window. The class name must have been registered by a call to the RegisterClassEx function. |
-| 1 | `windowName` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The window name. The system displays the name in the title bar of the child window. |
-| 2 | `dwStyle` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The style of the MDI child window. If the MDI client window is created with the MDIS_ALLCHILDSTYLES window style, this parameter can be any combination of the window styles listed in the Window Styles page. |
-| 3 | `x` | `std::int32_t` | `in` | `4/4B` | Type: int The initial horizontal position, in client coordinates, of the MDI child window. If this parameter is CW_USEDEFAULT ((int)0x80000000), the MDI child window is assigned the default horizontal position. |
-| 4 | `y` | `std::int32_t` | `in` | `4/4B` | Type: int The initial vertical position, in client coordinates, of the MDI child window. If this parameter is CW_USEDEFAULT , the MDI child window is assigned the default vertical position. |
-| 5 | `nWidth` | `std::int32_t` | `in` | `4/4B` | Type: int The initial width, in device units, of the MDI child window. If this parameter is CW_USEDEFAULT , the MDI child window is assigned the default width. |
-| 6 | `nHeight` | `std::int32_t` | `in` | `4/4B` | Type: int The initial height, in device units, of the MDI child window. If this parameter is set to CW_USEDEFAULT , the MDI child window is assigned the default height. |
-| 7 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the MDI client window that will be the parent of the new MDI child window. |
-| 8 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the instance of the application creating the MDI child window. |
-| 9 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM An application-defined value. |
+| 0 | `className` | `const char*` | `in` | `8/4B` | The window class of the MDI child window. The class name must have been registered by a call to the RegisterClassEx function. |
+| 1 | `windowName` | `const char*` | `in` | `8/4B` | The window name. The system displays the name in the title bar of the child window. |
+| 2 | `dwStyle` | `std::uint32_t` | `in` | `4/4B` | The style of the MDI child window. If the MDI client window is created with the MDIS_ALLCHILDSTYLES window style, this parameter can be any combination of the window styles listed in the Window Styles page. |
+| 3 | `x` | `std::int32_t` | `in` | `4/4B` | The initial horizontal position, in client coordinates, of the MDI child window. If this parameter is CW_USEDEFAULT ((int)0x80000000), the MDI child window is assigned the default horizontal position. |
+| 4 | `y` | `std::int32_t` | `in` | `4/4B` | The initial vertical position, in client coordinates, of the MDI child window. If this parameter is CW_USEDEFAULT , the MDI child window is assigned the default vertical position. |
+| 5 | `nWidth` | `std::int32_t` | `in` | `4/4B` | The initial width, in device units, of the MDI child window. If this parameter is CW_USEDEFAULT , the MDI child window is assigned the default width. |
+| 6 | `nHeight` | `std::int32_t` | `in` | `4/4B` | The initial height, in device units, of the MDI child window. If this parameter is set to CW_USEDEFAULT , the MDI child window is assigned the default height. |
+| 7 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | A handle to the MDI client window that will be the parent of the new MDI child window. |
+| 8 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the instance of the application creating the MDI child window. |
+| 9 | `lParam` | `std::intptr_t` | `in` | `8/4B` | An application-defined value. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is the handle to the created window. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the handle to the created window. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateMDIWindowA("", "", 0U, 0, 0, 0, 0, nullptr, nullptr, 0LL);
@@ -6603,18 +6603,18 @@ Creates a multiple-document interface (MDI) child window. In `user32.dll`, it ac
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `className` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The window class of the MDI child window. The class name must have been registered by a call to the RegisterClassEx function. |
-| 1 | `windowName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The window name. The system displays the name in the title bar of the child window. |
-| 2 | `dwStyle` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The style of the MDI child window. If the MDI client window is created with the MDIS_ALLCHILDSTYLES window style, this parameter can be any combination of the window styles listed in the Window Styles page. |
-| 3 | `x` | `std::int32_t` | `in` | `4/4B` | Type: int The initial horizontal position, in client coordinates, of the MDI child window. If this parameter is CW_USEDEFAULT ((int)0x80000000), the MDI child window is assigned the default horizontal position. |
-| 4 | `y` | `std::int32_t` | `in` | `4/4B` | Type: int The initial vertical position, in client coordinates, of the MDI child window. If this parameter is CW_USEDEFAULT , the MDI child window is assigned the default vertical position. |
-| 5 | `nWidth` | `std::int32_t` | `in` | `4/4B` | Type: int The initial width, in device units, of the MDI child window. If this parameter is CW_USEDEFAULT , the MDI child window is assigned the default width. |
-| 6 | `nHeight` | `std::int32_t` | `in` | `4/4B` | Type: int The initial height, in device units, of the MDI child window. If this parameter is set to CW_USEDEFAULT , the MDI child window is assigned the default height. |
-| 7 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the MDI client window that will be the parent of the new MDI child window. |
-| 8 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the instance of the application creating the MDI child window. |
-| 9 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM An application-defined value. |
+| 0 | `className` | `const wchar_t*` | `in` | `8/4B` | The window class of the MDI child window. The class name must have been registered by a call to the RegisterClassEx function. |
+| 1 | `windowName` | `const wchar_t*` | `in` | `8/4B` | The window name. The system displays the name in the title bar of the child window. |
+| 2 | `dwStyle` | `std::uint32_t` | `in` | `4/4B` | The style of the MDI child window. If the MDI client window is created with the MDIS_ALLCHILDSTYLES window style, this parameter can be any combination of the window styles listed in the Window Styles page. |
+| 3 | `x` | `std::int32_t` | `in` | `4/4B` | The initial horizontal position, in client coordinates, of the MDI child window. If this parameter is CW_USEDEFAULT ((int)0x80000000), the MDI child window is assigned the default horizontal position. |
+| 4 | `y` | `std::int32_t` | `in` | `4/4B` | The initial vertical position, in client coordinates, of the MDI child window. If this parameter is CW_USEDEFAULT , the MDI child window is assigned the default vertical position. |
+| 5 | `nWidth` | `std::int32_t` | `in` | `4/4B` | The initial width, in device units, of the MDI child window. If this parameter is CW_USEDEFAULT , the MDI child window is assigned the default width. |
+| 6 | `nHeight` | `std::int32_t` | `in` | `4/4B` | The initial height, in device units, of the MDI child window. If this parameter is set to CW_USEDEFAULT , the MDI child window is assigned the default height. |
+| 7 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | A handle to the MDI client window that will be the parent of the new MDI child window. |
+| 8 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the instance of the application creating the MDI child window. |
+| 9 | `lParam` | `std::intptr_t` | `in` | `8/4B` | An application-defined value. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is the handle to the created window. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the handle to the created window. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateMDIWindowW(L"", L"", 0U, 0, 0, 0, 0, nullptr, nullptr, 0LL);
@@ -6818,7 +6818,7 @@ Routine `CreateWindowInBand` in the USER windowing and input subsystem (`user32.
 - **Internal Behavior / Modes:** Straight-line execution (~36 decompiled lines, zero internal branches).
 - **Direct Callees:** `user32!CreateWindowInternal`
 - **Callers (54 across corpus):** `authui!SlideToShutDownHost::CreateHostWindow`, `controlcenter!winrt::ControlCenter::ControlCenterApplication::Star`, `desktopswitcherdatamodel!sub_180009CB8`, `dwmghost!sub_1800067B4`, `inputhost!sub_180014518`, `inputswitch!FlyoutWindowHost::CreateHostWindow`
-- **Signature:** `HWND CBNT_WINAPI CreateWindowInBand(std::uint32_t dwExStyle, const char* className, const wchar_t* windowName, std::uint32_t dwStyle, std::int32_t value, std::int32_t value2, std::int32_t nWidth, std::int32_t nHeight, HWND hWndParent, HMENU hMenu, HMODULE hInstance, void* param, std::uint32_t flags)`
+- **Signature:** `HWND CBNT_WINAPI CreateWindowInBand(std::uint32_t dwExStyle, const char* className, const wchar_t* windowName, std::uint32_t dwStyle, std::int32_t value, std::int32_t value2, std::int32_t nWidth, std::int32_t nHeight, HWND hWndParent, HMENU hMenu, HMODULE hInstance, void* lpParam, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6852,7 +6852,7 @@ Routine `CreateWindowInBandEx` in the USER windowing and input subsystem (`user3
 - **Internal Behavior / Modes:** Straight-line execution (~37 decompiled lines, zero internal branches).
 - **Direct Callees:** `user32!CreateWindowInternal`
 - **Callers (22 across corpus):** `applicationframe!sub_18001B090`, `lockcontroller!sub_1800067C0`, `lockcontroller!sub_18001A160`, `lockhostingframework!sub_18001D7A4`, `lockhostingframework!sub_180027A80`, `lockhostingframework!sub_18003CDB0`
-- **Signature:** `HWND CBNT_WINAPI CreateWindowInBandEx(std::uint32_t dwExStyle, const char* className, const wchar_t* windowName, std::uint32_t dwStyle, std::int32_t value, std::int32_t value2, std::int32_t nWidth, std::int32_t nHeight, HWND hWndParent, HMENU hMenu, HMODULE hInstance, void* param, std::uint32_t flags, std::uint32_t flags2)`
+- **Signature:** `HWND CBNT_WINAPI CreateWindowInBandEx(std::uint32_t dwExStyle, const char* className, const wchar_t* windowName, std::uint32_t dwStyle, std::int32_t value, std::int32_t value2, std::int32_t nWidth, std::int32_t nHeight, HWND hWndParent, HMENU hMenu, HMODULE hInstance, void* lpParam, std::uint32_t flags, std::uint32_t flags2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6888,14 +6888,14 @@ Routine `CreateWindowIndirect` in the USER windowing and input subsystem (`user3
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `user32!CreateWindowInternal`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `shell32!COperationStatusTileRateChart::_CreateOverlay`
-- **Signature:** `HWND CBNT_WINAPI CreateWindowIndirect(std::uintptr_t contextValue)`
+- **Signature:** `HWND CBNT_WINAPI CreateWindowIndirect(std::uintptr_t windowLength)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `CreateWindowIndirect` to read USER windowing fields. |
+| 0 | `windowLength` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `CreateWindowIndirect` to read USER windowing fields. |
 
 - **Returns:** `HWND`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateWindowIndirect(0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6919,7 +6919,7 @@ Creates a window station object, associates it with the calling process, and ass
 | 3 | `securityAttributes` | `SECURITY_ATTRIBUTES*` | `in, opt` | `8/4B` | A pointer to a SECURITY_ATTRIBUTES structure that determines whether the returned handle can be inherited by child processes. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the newly created window station.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateWindowStationA("", 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6959,15 +6959,15 @@ Routine `CsrBroadcastSystemMessageExW` in the USER windowing and input subsystem
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~28 decompiled lines.
 - **Direct Callees:** `win32u!NtUserSetInformationThread`, `user32!BroadcastSystemMessageWorker`
 - **Syscall Reach:** `NtUserSetInformationThread`
-- **Signature:** `std::int32_t CBNT_WINAPI CsrBroadcastSystemMessageExW(std::int32_t value, std::uint32_t* outValue, std::uint32_t flags, std::uintptr_t contextValue, std::uintptr_t contextValue2, void* context)`
+- **Signature:** `std::int32_t CBNT_WINAPI CsrBroadcastSystemMessageExW(std::int32_t value, std::uint32_t* lpInfo, std::uint32_t flags, std::uintptr_t ipcExtent, std::uintptr_t ipcContext, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 1 | `lpInfo` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `CsrBroadcastSystemMessageExW` directly into `BroadcastSystemMessageWorker` (slot 1) during ALPC/CSR inter-process messaging processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `CsrBroadcastSystemMessageExW` directly into `BroadcastSystemMessageWorker` (slot 3) during ALPC/CSR inter-process messaging processing. |
-| 4 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `CsrBroadcastSystemMessageExW` directly into `BroadcastSystemMessageWorker` (slot 4) during ALPC/CSR inter-process messaging processing. |
+| 3 | `ipcExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `CsrBroadcastSystemMessageExW` directly into `BroadcastSystemMessageWorker` (slot 3) during ALPC/CSR inter-process messaging processing. |
+| 4 | `ipcContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `CsrBroadcastSystemMessageExW` directly into `BroadcastSystemMessageWorker` (slot 4) during ALPC/CSR inter-process messaging processing. |
 | 5 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -7010,12 +7010,12 @@ Abandons the specified asynchronous transaction and releases all resources assoc
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The application instance identifier obtained by a previous call to the DdeInitialize function. |
-| 1 | `hConv` | `HCONV` | `in` | `8/4B` | Type: HCONV A handle to the conversation in which the transaction was initiated. If this parameter is 0L, all transactions are abandoned (that is, the idTransaction parameter is ignored). |
-| 2 | `idTransaction` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The identifier of the transaction to be abandoned. If this parameter is 0L, all active transactions in the specified conversation are abandoned. |
+| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | The application instance identifier obtained by a previous call to the DdeInitialize function. |
+| 1 | `hConv` | `HCONV` | `in` | `8/4B` | A handle to the conversation in which the transaction was initiated. If this parameter is 0L, all transactions are abandoned (that is, the idTransaction parameter is ignored). |
+| 2 | `idTransaction` | `std::uint32_t` | `in` | `4/4B` | The identifier of the transaction to be abandoned. If this parameter is 0L, all active transactions in the specified conversation are abandoned. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. The DdeGetLastError function can be used to get the error code, which can be one of the following values:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. The DdeGetLastError function can be used to get the error code, which can be one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeAbandonTransaction(0U, HCONV{}, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7036,11 +7036,11 @@ Provides access to the data in the specified Dynamic Data Exchange (DDE) object.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hData` | `HDDEDATA` | `in` | `8/4B` | Type: HDDEDATA A handle to the DDE object to be accessed. |
-| 1 | `pcbDataSize` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD A pointer to a variable that receives the size, in bytes, of the DDE object identified by the hData parameter. If this parameter is NULL , no size information is returned. |
+| 0 | `hData` | `HDDEDATA` | `in` | `8/4B` | A handle to the DDE object to be accessed. |
+| 1 | `pcbDataSize` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the size, in bytes, of the DDE object identified by the hData parameter. If this parameter is NULL , no size information is returned. |
 
-- **Returns:** Type: LPBYTE If the function succeeds, the return value is a pointer to the first byte of data in the DDE object. If the function fails, the return value is NULL . The DdeGetLastError function can be used to get the error code, which can be one of the following values:
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is a pointer to the first byte of data in the DDE object. If the function fails, the return value is NULL . The DdeGetLastError function can be used to get the error code, which can be one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t pcbDataSizeVal{};
 const auto res = CbNt::Layers::User32::InvokeDdeAccessData(HDDEDATA{}, &pcbDataSizeVal);
@@ -7061,13 +7061,13 @@ Adds data to the specified Dynamic Data Exchange (DDE) object. An application ca
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hData` | `HDDEDATA` | `in` | `8/4B` | Type: HDDEDATA A handle to the DDE object that receives additional data. |
-| 1 | `pSrc` | `std::uint8_t*` | `in` | `8/4B` | Type: LPBYTE The data to be added to the DDE object. |
-| 2 | `cb` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The length, in bytes, of the data to be added to the DDE object, including the terminating NULL , if the data is a string. |
-| 3 | `cbOff` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD An offset, in bytes, from the beginning of the DDE object. The additional data is copied to the object beginning at this offset. |
+| 0 | `hData` | `HDDEDATA` | `in` | `8/4B` | A handle to the DDE object that receives additional data. |
+| 1 | `pSrc` | `std::uint8_t*` | `in` | `8/4B` | The data to be added to the DDE object. |
+| 2 | `cb` | `std::uint32_t` | `in` | `4/4B` | The length, in bytes, of the data to be added to the DDE object, including the terminating NULL , if the data is a string. |
+| 3 | `cbOff` | `std::uint32_t` | `in` | `4/4B` | An offset, in bytes, from the beginning of the DDE object. The additional data is copied to the object beginning at this offset. |
 
-- **Returns:** Type: HDDEDATA If the function succeeds, the return value is a new handle to the DDE object.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_DISCARDED`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is a new handle to the DDE object.
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_DISCARDED`, `ERROR_NOT_LOCKED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeAddData(HDDEDATA{}, nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -7088,17 +7088,17 @@ Begins a data transaction between a client and a server. Only a Dynamic Data Exc
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pData` | `std::uint8_t*` | `in, opt` | `8/4B` | Type: LPBYTE The beginning of the data the client must pass to the server. Optionally, an application can specify the data handle ( HDDEDATA ) to pass to the server and in that case the cbData parameter should be set to -1. |
-| 1 | `cbData` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The length, in bytes, of the data pointed to by the pData parameter, including the terminating NULL , if the data is a string. A value of -1 indicates that pData is a data handle that identifies the data being sent. |
-| 2 | `hConv` | `HCONV` | `in` | `8/4B` | Type: HCONV A handle to the conversation in which the transaction is to take place. |
-| 3 | `hszItem` | `HSZ` | `in, opt` | `8/4B` | Type: HSZ A handle to the data item for which data is being exchanged during the transaction. |
-| 4 | `wFmt` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The standard clipboard format in which the data item is being submitted or requested. |
-| 5 | `wType` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The transaction type. This parameter can be one of the following values. |
-| 6 | `dwTimeout` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The maximum amount of time, in milliseconds, that the client will wait for a response from the server application in a synchronous transaction. This parameter should be TIMEOUT_ASYNC for asynchronous transactions. |
-| 7 | `pdwResult` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD A pointer to a variable that receives the result of the transaction. |
+| 0 | `pData` | `std::uint8_t*` | `in, opt` | `8/4B` | The beginning of the data the client must pass to the server. Optionally, an application can specify the data handle ( HDDEDATA ) to pass to the server and in that case the cbData parameter should be set to -1. |
+| 1 | `cbData` | `std::uint32_t` | `in` | `4/4B` | The length, in bytes, of the data pointed to by the pData parameter, including the terminating NULL , if the data is a string. A value of -1 indicates that pData is a data handle that identifies the data being sent. |
+| 2 | `hConv` | `HCONV` | `in` | `8/4B` | A handle to the conversation in which the transaction is to take place. |
+| 3 | `hszItem` | `HSZ` | `in, opt` | `8/4B` | A handle to the data item for which data is being exchanged during the transaction. |
+| 4 | `wFmt` | `std::uint32_t` | `in` | `4/4B` | The standard clipboard format in which the data item is being submitted or requested. |
+| 5 | `wType` | `std::uint32_t` | `in` | `4/4B` | The transaction type. This parameter can be one of the following values. |
+| 6 | `dwTimeout` | `std::uint32_t` | `in` | `4/4B` | The maximum amount of time, in milliseconds, that the client will wait for a response from the server application in a synchronous transaction. This parameter should be TIMEOUT_ASYNC for asynchronous transactions. |
+| 7 | `pdwResult` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the result of the transaction. |
 
-- **Returns:** Type: HDDEDATA If the function succeeds, the return value is a data handle that identifies the data for successful synchronous transactions in which the client expects data from the server.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `ERROR_SUCCESS`, `ERROR_ACCESS_DENIED`, `ERROR_WAS_LOCKED`, `ERROR_IO_PENDING`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is a data handle that identifies the data for successful synchronous transactions in which the client expects data from the server.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `ERROR_NOT_LOCKED`, `ERROR_ACCESS_DENIED`, `ERROR_WAS_LOCKED`, `ERROR_IO_PENDING`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t pdwResultVal{};
 const auto res = CbNt::Layers::User32::InvokeDdeClientTransaction(nullptr, 0U, HCONV{}, HSZ{}, 0U, 0U, 0U, &pdwResultVal);
@@ -7116,10 +7116,10 @@ Compares the values of two string handles. The value of a string handle is not r
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hsz1` | `HSZ` | `in` | `8/4B` | Type: HSZ A handle to the first string. |
-| 1 | `hsz2` | `HSZ` | `in` | `8/4B` | Type: HSZ A handle to the second string. |
+| 0 | `hsz1` | `HSZ` | `in` | `8/4B` | A handle to the first string. |
+| 1 | `hsz2` | `HSZ` | `in` | `8/4B` | A handle to the second string. |
 
-- **Returns:** Type: int The return value can be one of the following values.
+- **Returns:** The return value can be one of the documented status/error codes listed below.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeCmpStringHandles(HSZ{}, HSZ{});
@@ -7141,13 +7141,13 @@ Establishes a conversation with a server application that supports the specified
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The application instance identifier obtained by a previous call to the DdeInitialize function. |
-| 1 | `hszService` | `HSZ` | `in` | `8/4B` | Type: HSZ A handle to the string that specifies the service name of the server application with which a conversation is to be established. |
-| 2 | `hszTopic` | `HSZ` | `in` | `8/4B` | Type: HSZ A handle to the string that specifies the name of the topic on which a conversation is to be established. |
-| 3 | `pCC` | `const CONVCONTEXT*` | `in, opt` | `8/4B` | Type: PCONVCONTEXT A pointer to the CONVCONTEXT structure that contains conversation context information. If this parameter is NULL , the server receives the default CONVCONTEXT structure during the XTYP_CONNECT or XTYP_WILDCONNECT transaction. |
+| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | The application instance identifier obtained by a previous call to the DdeInitialize function. |
+| 1 | `hszService` | `HSZ` | `in` | `8/4B` | A handle to the string that specifies the service name of the server application with which a conversation is to be established. |
+| 2 | `hszTopic` | `HSZ` | `in` | `8/4B` | A handle to the string that specifies the name of the topic on which a conversation is to be established. |
+| 3 | `pCC` | `const CONVCONTEXT*` | `in, opt` | `8/4B` | A pointer to the CONVCONTEXT structure that contains conversation context information. If this parameter is NULL , the server receives the default CONVCONTEXT structure during the XTYP_CONNECT or XTYP_WILDCONNECT transaction. |
 
-- **Returns:** Type: HCONV If the function succeeds, the return value is the handle to the established conversation. If the function fails, the return value is 0L. The DdeGetLastError function can be used to get the error code, which can be one of the following values:
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_WAS_LOCKED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is the handle to the established conversation. If the function fails, the return value is 0L. The DdeGetLastError function can be used to get the error code, which can be one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_WAS_LOCKED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeConnect(0U, HSZ{}, HSZ{}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7167,14 +7167,14 @@ Establishes a conversation with all server applications that support the specifi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The application instance identifier obtained by a previous call to the DdeInitialize function. |
-| 1 | `hszService` | `HSZ` | `in` | `8/4B` | Type: HSZ A handle to the string that specifies the service name of the server application with which a conversation is to be established. |
-| 2 | `hszTopic` | `HSZ` | `in` | `8/4B` | Type: HSZ A handle to the string that specifies the name of the topic on which a conversation is to be established. |
-| 3 | `hConvList` | `HCONVLIST` | `in` | `8/4B` | Type: HCONVLIST A handle to the conversation list to be enumerated. This parameter should be 0L if a new conversation list is to be established. |
-| 4 | `pCC` | `const CONVCONTEXT*` | `in, opt` | `8/4B` | Type: PCONVCONTEXT A pointer to the CONVCONTEXT structure that contains conversation-context information. If this parameter is NULL , the server receives the default CONVCONTEXT structure during the XTYP_CONNECT or XTYP_WILDCONNECT transaction. |
+| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | The application instance identifier obtained by a previous call to the DdeInitialize function. |
+| 1 | `hszService` | `HSZ` | `in` | `8/4B` | A handle to the string that specifies the service name of the server application with which a conversation is to be established. |
+| 2 | `hszTopic` | `HSZ` | `in` | `8/4B` | A handle to the string that specifies the name of the topic on which a conversation is to be established. |
+| 3 | `hConvList` | `HCONVLIST` | `in` | `8/4B` | A handle to the conversation list to be enumerated. This parameter should be 0L if a new conversation list is to be established. |
+| 4 | `pCC` | `const CONVCONTEXT*` | `in, opt` | `8/4B` | A pointer to the CONVCONTEXT structure that contains conversation-context information. If this parameter is NULL , the server receives the default CONVCONTEXT structure during the XTYP_CONNECT or XTYP_WILDCONNECT transaction. |
 
-- **Returns:** Type: HCONVLIST If the function succeeds, the return value is the handle to a new conversation list.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is the handle to a new conversation list.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeConnectList(0U, HSZ{}, HSZ{}, HCONVLIST{}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7195,16 +7195,16 @@ Creates a Dynamic Data Exchange (DDE) object and fills the object with data from
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The application instance identifier obtained by a previous call to the DdeInitialize function. |
-| 1 | `pSrc` | `std::uint8_t*` | `in, opt` | `8/4B` | Type: LPBYTE The data to be copied to the DDE object. If this parameter is NULL , no data is copied to the object. |
-| 2 | `cb` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The amount of memory, in bytes, to copy from the buffer pointed to by pSrc . (include the terminating NULL, if the data is a string). If this parameter is zero, the pSrc parameter is ignored. |
-| 3 | `cbOff` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD An offset, in bytes, from the beginning of the buffer pointed to by the pSrc parameter. The data beginning at this offset is copied from the buffer to the DDE object. |
-| 4 | `hszItem` | `HSZ` | `in, opt` | `8/4B` | Type: HSZ A handle to the string that specifies the data item corresponding to the DDE object. |
-| 5 | `wFmt` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The standard clipboard format of the data. |
-| 6 | `afCmd` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The creation flags. This parameter can be HDATA_APPOWNED , which specifies that the server application calling the DdeCreateDataHandle function owns the data handle this function creates. |
+| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | The application instance identifier obtained by a previous call to the DdeInitialize function. |
+| 1 | `pSrc` | `std::uint8_t*` | `in, opt` | `8/4B` | The data to be copied to the DDE object. If this parameter is NULL , no data is copied to the object. |
+| 2 | `cb` | `std::uint32_t` | `in` | `4/4B` | The amount of memory, in bytes, to copy from the buffer pointed to by pSrc . (include the terminating NULL, if the data is a string). If this parameter is zero, the pSrc parameter is ignored. |
+| 3 | `cbOff` | `std::uint32_t` | `in` | `4/4B` | An offset, in bytes, from the beginning of the buffer pointed to by the pSrc parameter. The data beginning at this offset is copied from the buffer to the DDE object. |
+| 4 | `hszItem` | `HSZ` | `in, opt` | `8/4B` | A handle to the string that specifies the data item corresponding to the DDE object. |
+| 5 | `wFmt` | `std::uint32_t` | `in` | `4/4B` | The standard clipboard format of the data. |
+| 6 | `afCmd` | `std::uint32_t` | `in` | `4/4B` | The creation flags. This parameter can be HDATA_APPOWNED , which specifies that the server application calling the DdeCreateDataHandle function owns the data handle this function creates. |
 
-- **Returns:** Type: HDDEDATA If the function succeeds, the return value is a data handle. If the function fails, the return value is 0L. The DdeGetLastError function can be used to get the error code, which can be one of the following values:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is a data handle. If the function fails, the return value is 0L. The DdeGetLastError function can be used to get the error code, which can be one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeCreateDataHandle(0U, nullptr, 0U, 0U, HSZ{}, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -7222,11 +7222,11 @@ Creates a handle that identifies the specified string. A Dynamic Data Exchange (
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The application instance identifier obtained by a previous call to the DdeInitialize function. |
-| 1 | `psz` | `const char*` | `in` | `8/4B` | Type: LPTSTR The null-terminated string for which a handle is to be created. This string can be up to 255 characters. The reason for this limit is that DDEML string management functions are implemented using atoms. |
-| 2 | `iCodePage` | `std::int32_t` | `in` | `4/4B` | Type: int The code page to be used to render the string. This value should be either CP_WINANSI (the default code page) or CP_WINUNICODE, depending on whether the ANSI or Unicode version of DdeInitialize was called by the client application. |
+| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | The application instance identifier obtained by a previous call to the DdeInitialize function. |
+| 1 | `psz` | `const char*` | `in` | `8/4B` | The null-terminated string for which a handle is to be created. This string can be up to 255 characters. The reason for this limit is that DDEML string management functions are implemented using atoms. |
+| 2 | `iCodePage` | `std::int32_t` | `in` | `4/4B` | The code page to be used to render the string. This value should be either CP_WINANSI (the default code page) or CP_WINUNICODE, depending on whether the ANSI or Unicode version of DdeInitialize was called by the client application. |
 
-- **Returns:** Type: HSZ If the function succeeds, the return value is a string handle. If the function fails, the return value is 0L. The DdeGetLastError function can be used to get the error code, which can be one of the following values:
+- **Returns:** If the function succeeds, the return value is a string handle. If the function fails, the return value is 0L. The DdeGetLastError function can be used to get the error code, which can be one of the documented status/error codes listed below.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeCreateStringHandleA(0U, "", 0);
@@ -7246,11 +7246,11 @@ Creates a handle that identifies the specified string. A Dynamic Data Exchange (
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The application instance identifier obtained by a previous call to the DdeInitialize function. |
-| 1 | `psz` | `const wchar_t*` | `in` | `8/4B` | Type: LPTSTR The null-terminated string for which a handle is to be created. This string can be up to 255 characters. The reason for this limit is that DDEML string management functions are implemented using atoms. |
-| 2 | `iCodePage` | `std::int32_t` | `in` | `4/4B` | Type: int The code page to be used to render the string. This value should be either CP_WINANSI (the default code page) or CP_WINUNICODE, depending on whether the ANSI or Unicode version of DdeInitialize was called by the client application. |
+| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | The application instance identifier obtained by a previous call to the DdeInitialize function. |
+| 1 | `psz` | `const wchar_t*` | `in` | `8/4B` | The null-terminated string for which a handle is to be created. This string can be up to 255 characters. The reason for this limit is that DDEML string management functions are implemented using atoms. |
+| 2 | `iCodePage` | `std::int32_t` | `in` | `4/4B` | The code page to be used to render the string. This value should be either CP_WINANSI (the default code page) or CP_WINUNICODE, depending on whether the ANSI or Unicode version of DdeInitialize was called by the client application. |
 
-- **Returns:** Type: HSZ If the function succeeds, the return value is a string handle. If the function fails, the return value is 0L. The DdeGetLastError function can be used to get the error code, which can be one of the following values:
+- **Returns:** If the function succeeds, the return value is a string handle. If the function fails, the return value is 0L. The DdeGetLastError function can be used to get the error code, which can be one of the documented status/error codes listed below.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeCreateStringHandleW(0U, L"", 0);
@@ -7272,10 +7272,10 @@ Terminates a conversation started by either the DdeConnect or DdeConnectList fun
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hConv` | `HCONV` | `in` | `8/4B` | Type: HCONV A handle to the active conversation to be terminated. |
+| 0 | `hConv` | `HCONV` | `in` | `8/4B` | A handle to the active conversation to be terminated. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. The DdeGetLastError function can be used to get the error code, which can be one of the following values:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. The DdeGetLastError function can be used to get the error code, which can be one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeDisconnect(HCONV{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7295,10 +7295,10 @@ Destroys the specified conversation list and terminates all conversations associ
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hConvList` | `HCONVLIST` | `in` | `8/4B` | Type: HCONVLIST A handle to the conversation list. This handle must have been created by a previous call to the DdeConnectList function. |
+| 0 | `hConvList` | `HCONVLIST` | `in` | `8/4B` | A handle to the conversation list. This handle must have been created by a previous call to the DdeConnectList function. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. The DdeGetLastError function can be used to get the error code, which can be one of the following values:
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. The DdeGetLastError function can be used to get the error code, which can be one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `ERROR_INVALID_HANDLE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeDisconnectList(HCONVLIST{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7318,12 +7318,12 @@ Enables or disables transactions for a specific conversation or for all conversa
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The application-instance identifier obtained by a previous call to the DdeInitialize function. |
-| 1 | `hConv` | `HCONV` | `in` | `8/4B` | Type: HCONV A handle to the conversation to enable or disable. If this parameter is NULL , the function affects all conversations. |
-| 2 | `wCmd` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The function code. This parameter can be one of the following values. |
+| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | The application-instance identifier obtained by a previous call to the DdeInitialize function. |
+| 1 | `hConv` | `HCONV` | `in` | `8/4B` | A handle to the conversation to enable or disable. If this parameter is NULL , the function affects all conversations. |
+| 2 | `wCmd` | `std::uint32_t` | `in` | `4/4B` | The function code. This parameter can be one of the following values. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeEnableCallback(0U, HCONV{}, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7344,10 +7344,10 @@ Frees a Dynamic Data Exchange (DDE) object and deletes the data handle associate
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hData` | `HDDEDATA` | `in` | `8/4B` | Type: HDDEDATA A handle to the DDE object to be freed. This handle must have been created by a previous call to the DdeCreateDataHandle function or returned by the DdeClientTransaction function. |
+| 0 | `hData` | `HDDEDATA` | `in` | `8/4B` | A handle to the DDE object to be freed. This handle must have been created by a previous call to the DdeCreateDataHandle function or returned by the DdeClientTransaction function. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. The DdeGetLastError function can be used to get the error code, which can be one of the following values:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. The DdeGetLastError function can be used to get the error code, which can be one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeFreeDataHandle(HDDEDATA{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7368,11 +7368,11 @@ Frees a string handle in the calling application. In `user32.dll`, it accepts 2 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The application instance identifier obtained by a previous call to the DdeInitialize function. |
-| 1 | `hsz` | `HSZ` | `in` | `8/4B` | Type: HSZ A handle to the string handle to be freed. This handle must have been created by a previous call to the DdeCreateStringHandle function. |
+| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | The application instance identifier obtained by a previous call to the DdeInitialize function. |
+| 1 | `hsz` | `HSZ` | `in` | `8/4B` | A handle to the string handle to be freed. This handle must have been created by a previous call to the DdeCreateStringHandle function. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeFreeStringHandle(0U, HSZ{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7393,13 +7393,13 @@ Copies data from the specified Dynamic Data Exchange (DDE) object to the specifi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hData` | `HDDEDATA` | `in` | `8/4B` | Type: HDDEDATA A handle to the DDE object that contains the data to copy. |
-| 1 | `pDst` | `std::uint8_t*` | `out, opt` | `8/4B` | Type: LPBYTE A pointer to the buffer that receives the data. If this parameter is NULL , the DdeGetData function returns the amount of data, in bytes, that would be copied to the buffer. |
-| 2 | `cbMax` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The maximum amount of data, in bytes, to copy to the buffer pointed to by the pDst parameter. Typically, this parameter specifies the length of the buffer pointed to by pDst . |
-| 3 | `cbOff` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD An offset within the DDE object. Data is copied from the object beginning at this offset. |
+| 0 | `hData` | `HDDEDATA` | `in` | `8/4B` | A handle to the DDE object that contains the data to copy. |
+| 1 | `pDst` | `std::uint8_t*` | `out, opt` | `8/4B` | A pointer to the buffer that receives the data. If this parameter is NULL , the DdeGetData function returns the amount of data, in bytes, that would be copied to the buffer. |
+| 2 | `cbMax` | `std::uint32_t` | `in` | `4/4B` | The maximum amount of data, in bytes, to copy to the buffer pointed to by the pDst parameter. Typically, this parameter specifies the length of the buffer pointed to by pDst . |
+| 3 | `cbOff` | `std::uint32_t` | `in` | `4/4B` | An offset within the DDE object. Data is copied from the object beginning at this offset. |
 
-- **Returns:** Type: DWORD If the pDst parameter points to a buffer, the return value is the size, in bytes, of the memory object associated with the data handle or the size specified in the cbMax parameter, whichever is lower.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the pDst parameter points to a buffer, the return value is the size, in bytes, of the memory object associated with the data handle or the size specified in the cbMax parameter, whichever is lower.
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `ERROR_NOT_LOCKED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeGetData(HDDEDATA{}, nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -7420,10 +7420,10 @@ Retrieves the most recent error code set by the failure of a Dynamic Data Exchan
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The application instance identifier obtained by a previous call to the DdeInitialize function. |
+| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | The application instance identifier obtained by a previous call to the DdeInitialize function. |
 
-- **Returns:** Type: UINT If the function succeeds, the return value is the last error code, which can be one of the following values.
-- **Possible Error / Status Codes:** `DMLERR_ADVACKTIMEOUT`, `DMLERR_BUSY`, `DMLERR_DATAACKTIMEOUT`, `DMLERR_DLL_NOT_INITIALIZED`, `DMLERR_DLL_USAGE`, `DMLERR_EXECACKTIMEOUT`, `DMLERR_INVALIDPARAMETER`, `DMLERR_LOW_MEMORY`, `DMLERR_MEMORY_ERROR`, `DMLERR_NO_CONV_ESTABLISHED`, `DMLERR_NOTPROCESSED`, `DMLERR_POKEACKTIMEOUT`, `DMLERR_POSTMSG_FAILED`, `DMLERR_REENTRANCY`, `DMLERR_SERVER_DIED`, `DMLERR_SYS_ERROR`, `DMLERR_UNADVACKTIMEOUT`, `DMLERR_UNFOUND_QUEUE_ID`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`
+- **Returns:** If the function succeeds, the return value is the last error code, which can be one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `DMLERR_ADVACKTIMEOUT`, `DMLERR_BUSY`, `DMLERR_DATAACKTIMEOUT`, `DMLERR_DLL_NOT_INITIALIZED`, `DMLERR_DLL_USAGE`, `DMLERR_EXECACKTIMEOUT`, `DMLERR_INVALIDPARAMETER`, `DMLERR_LOW_MEMORY`, `DMLERR_MEMORY_ERROR`, `DMLERR_NO_CONV_ESTABLISHED`, `DMLERR_NOTPROCESSED`, `DMLERR_POKEACKTIMEOUT`, `DMLERR_POSTMSG_FAILED`, `DMLERR_REENTRANCY`, `DMLERR_SERVER_DIED`, `DMLERR_SYS_ERROR`, `DMLERR_UNADVACKTIMEOUT`, `DMLERR_UNFOUND_QUEUE_ID`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeGetLastError(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -7436,7 +7436,7 @@ if (res.has_value()) { /* consume *res */ }
 Build 26340 `Win32 USER subsystem` constant-return stub for `dde get quality of service` in `user32.dll` (accepts `3` ABI parameter(s)): returns `1` (`TRUE` / `S_FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `1`.
-- **Signature:** `std::int32_t CBNT_WINAPI DdeGetQualityOfService(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `std::int32_t CBNT_WINAPI DdeGetQualityOfService(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7465,10 +7465,10 @@ Impersonates a Dynamic Data Exchange (DDE) client application in a DDE client co
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hConv` | `HCONV` | `in` | `8/4B` | Type: HCONV A handle to the DDE client conversation to be impersonated. |
+| 0 | `hConv` | `HCONV` | `in` | `8/4B` | A handle to the DDE client conversation to be impersonated. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeImpersonateClient(HCONV{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7486,12 +7486,12 @@ Registers an application with the Dynamic Data Exchange Management Library (DDEM
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pidInst` | `std::uint32_t*` | `inout` | `8/4B` | Type: LPDWORD The application instance identifier. At initialization, this parameter should point to 0. |
-| 1 | `pfnCallback` | `void*` | `in` | `8/4B` | Type: PFNCALLBACK A pointer to the application-defined DDE callback function. This function processes DDE transactions sent by the system. For more information, see the DdeCallback callback function. |
-| 2 | `afCmd` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD A set of APPCMD_ , CBF_ , and MF_ flags. The APPCMD_ flags provide special instructions to DdeInitialize . |
-| 3 | `ulRes` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Reserved; must be set to zero. |
+| 0 | `pidInst` | `std::uint32_t*` | `inout` | `8/4B` | The application instance identifier. At initialization, this parameter should point to 0. |
+| 1 | `pfnCallback` | `void*` | `in` | `8/4B` | A pointer to the application-defined DDE callback function. This function processes DDE transactions sent by the system. For more information, see the DdeCallback callback function. |
+| 2 | `afCmd` | `std::uint32_t` | `in` | `4/4B` | A set of APPCMD_ , CBF_ , and MF_ flags. The APPCMD_ flags provide special instructions to DdeInitialize . |
+| 3 | `ulRes` | `std::uint32_t` | `in` | `4/4B` | Reserved; must be set to zero. |
 
-- **Returns:** Type: UINT If the function succeeds, the return value is DMLERR_NO_ERROR . If the function fails, the return value is one of the following values:
+- **Returns:** If the function succeeds, the return value is DMLERR_NO_ERROR . If the function fails, the return value is one of the documented status/error codes listed below.
 - **Possible Error / Status Codes:** `DMLERR_NO_ERROR`, `DMLERR_REENTRANCY`
 ```cpp
 std::uint32_t pidInstVal{};
@@ -7512,12 +7512,12 @@ Registers an application with the Dynamic Data Exchange Management Library (DDEM
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pidInst` | `std::uint32_t*` | `inout` | `8/4B` | Type: LPDWORD The application instance identifier. At initialization, this parameter should point to 0. |
-| 1 | `pfnCallback` | `void*` | `in` | `8/4B` | Type: PFNCALLBACK A pointer to the application-defined DDE callback function. This function processes DDE transactions sent by the system. For more information, see the DdeCallback callback function. |
-| 2 | `afCmd` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD A set of APPCMD_ , CBF_ , and MF_ flags. The APPCMD_ flags provide special instructions to DdeInitialize . |
-| 3 | `ulRes` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Reserved; must be set to zero. |
+| 0 | `pidInst` | `std::uint32_t*` | `inout` | `8/4B` | The application instance identifier. At initialization, this parameter should point to 0. |
+| 1 | `pfnCallback` | `void*` | `in` | `8/4B` | A pointer to the application-defined DDE callback function. This function processes DDE transactions sent by the system. For more information, see the DdeCallback callback function. |
+| 2 | `afCmd` | `std::uint32_t` | `in` | `4/4B` | A set of APPCMD_ , CBF_ , and MF_ flags. The APPCMD_ flags provide special instructions to DdeInitialize . |
+| 3 | `ulRes` | `std::uint32_t` | `in` | `4/4B` | Reserved; must be set to zero. |
 
-- **Returns:** Type: UINT If the function succeeds, the return value is DMLERR_NO_ERROR . If the function fails, the return value is one of the following values:
+- **Returns:** If the function succeeds, the return value is DMLERR_NO_ERROR . If the function fails, the return value is one of the documented status/error codes listed below.
 - **Possible Error / Status Codes:** `DMLERR_NO_ERROR`, `DMLERR_REENTRANCY`
 ```cpp
 std::uint32_t pidInstVal{};
@@ -7539,11 +7539,11 @@ Increments the usage count associated with the specified handle. This function e
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The application instance identifier obtained by a previous call to the DdeInitialize function. |
-| 1 | `hsz` | `HSZ` | `in` | `8/4B` | Type: HSZ A handle to the string handle to be saved. |
+| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | The application instance identifier obtained by a previous call to the DdeInitialize function. |
+| 1 | `hsz` | `HSZ` | `in` | `8/4B` | A handle to the string handle to be saved. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeKeepStringHandle(0U, HSZ{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7564,13 +7564,13 @@ Registers or unregisters the service names a Dynamic Data Exchange (DDE) server 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The application instance identifier obtained by a previous call to the DdeInitialize function. |
-| 1 | `hsz1` | `HSZ` | `in, opt` | `8/4B` | Type: HSZ A handle to the string that specifies the service name the server is registering or unregistering. An application that is unregistering all of its service names should set this parameter to 0L. |
-| 2 | `hsz2` | `HSZ` | `in, opt` | `8/4B` | Type: HSZ Reserved; should be set to 0L. |
-| 3 | `afCmd` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The service name options. This parameter can be one of the following values. |
+| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | The application instance identifier obtained by a previous call to the DdeInitialize function. |
+| 1 | `hsz1` | `HSZ` | `in, opt` | `8/4B` | A handle to the string that specifies the service name the server is registering or unregistering. An application that is unregistering all of its service names should set this parameter to 0L. |
+| 2 | `hsz2` | `HSZ` | `in, opt` | `8/4B` | Reserved; should be set to 0L. |
+| 3 | `afCmd` | `std::uint32_t` | `in` | `4/4B` | The service name options. This parameter can be one of the following values. |
 
-- **Returns:** Type: HDDEDATA If the function succeeds, it returns a nonzero value. That value is not a true HDDEDATA value, merely a Boolean indicator of success.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_ACCESS_DENIED`, `ERROR_WAS_LOCKED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, it returns a nonzero value. That value is not a true HDDEDATA value, merely a Boolean indicator of success.
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_WAS_LOCKED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeNameService(0U, HSZ{}, HSZ{}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -7590,12 +7590,12 @@ Causes the system to send an XTYP_ADVREQ transaction to the calling (server) app
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The application instance identifier obtained by a previous call to the DdeInitialize function. |
-| 1 | `hszTopic` | `HSZ` | `in` | `8/4B` | Type: HSZ A handle to a string that specifies the topic name. To send notifications for all topics with active advise loops, an application can set this parameter to 0L. |
-| 2 | `hszItem` | `HSZ` | `in` | `8/4B` | Type: HSZ A handle to a string that specifies the item name. To send notifications for all items with active advise loops, an application can set this parameter to 0L. |
+| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | The application instance identifier obtained by a previous call to the DdeInitialize function. |
+| 1 | `hszTopic` | `HSZ` | `in` | `8/4B` | A handle to a string that specifies the topic name. To send notifications for all topics with active advise loops, an application can set this parameter to 0L. |
+| 2 | `hszItem` | `HSZ` | `in` | `8/4B` | A handle to a string that specifies the item name. To send notifications for all items with active advise loops, an application can set this parameter to 0L. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. The DdeGetLastError function can be used to get the error code, which can be one of the following values:
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. The DdeGetLastError function can be used to get the error code, which can be one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdePostAdvise(0U, HSZ{}, HSZ{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7616,12 +7616,12 @@ Retrieves information about a Dynamic Data Exchange (DDE) transaction and about 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hConv` | `HCONV` | `in` | `8/4B` | Type: HCONV A handle to the conversation. |
-| 1 | `idTransaction` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The transaction. For asynchronous transactions, this parameter should be a transaction identifier returned by the DdeClientTransaction function. For synchronous transactions, this parameter should be QID_SYNC. |
-| 2 | `pConvInfo` | `const void*` | `inout` | `8/4B` | Type: PCONVINFO A pointer to the CONVINFO structure that receives information about the transaction and conversation. The cb member of the CONVINFO structure must specify the length of the buffer allocated for the structure. |
+| 0 | `hConv` | `HCONV` | `in` | `8/4B` | A handle to the conversation. |
+| 1 | `idTransaction` | `std::uint32_t` | `in` | `4/4B` | The transaction. For asynchronous transactions, this parameter should be a transaction identifier returned by the DdeClientTransaction function. For synchronous transactions, this parameter should be QID_SYNC. |
+| 2 | `pConvInfo` | `const void*` | `inout` | `8/4B` | A pointer to the CONVINFO structure that receives information about the transaction and conversation. The cb member of the CONVINFO structure must specify the length of the buffer allocated for the structure. |
 
-- **Returns:** Type: UINT If the function succeeds, the return value is the number of bytes copied into the CONVINFO structure. If the function fails, the return value is FALSE . The DdeGetLastError function can be used to get the error code, which can be one of the following values:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is the number of bytes copied into the CONVINFO structure. If the function fails, the return value is FALSE . The DdeGetLastError function can be used to get the error code, which can be one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeQueryConvInfo(HCONV{}, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7641,11 +7641,11 @@ Retrieves the next conversation handle in the specified conversation list.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hConvList` | `HCONVLIST` | `in` | `8/4B` | Type: HCONVLIST A handle to the conversation list. This handle must have been created by a previous call to the DdeConnectList function. |
-| 1 | `hConvPrev` | `HCONV` | `in` | `8/4B` | Type: HCONV A handle to the conversation handle previously returned by this function. If this parameter is 0L, the function returns the first conversation handle in the list. |
+| 0 | `hConvList` | `HCONVLIST` | `in` | `8/4B` | A handle to the conversation list. This handle must have been created by a previous call to the DdeConnectList function. |
+| 1 | `hConvPrev` | `HCONV` | `in` | `8/4B` | A handle to the conversation handle previously returned by this function. If this parameter is 0L, the function returns the first conversation handle in the list. |
 
-- **Returns:** Type: HCONV If the list contains any more conversation handles, the return value is the next conversation handle in the list; otherwise, it is 0L.
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the list contains any more conversation handles, the return value is the next conversation handle in the list; otherwise, it is 0L.
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeQueryNextServer(HCONVLIST{}, HCONV{});
 if (res.has_value()) { /* consume *res */ }
@@ -7663,13 +7663,13 @@ Copies text associated with a string handle into a buffer. In `user32.dll`, it a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The application instance identifier obtained by a previous call to the DdeInitialize function. |
-| 1 | `hsz` | `HSZ` | `in` | `8/4B` | Type: HSZ A handle to the string to copy. This handle must have been created by a previous call to the DdeCreateStringHandle function. |
-| 2 | `psz` | `char*` | `out, opt` | `8/4B` | Type: LPTSTR A pointer to a buffer that receives the string. To obtain the length of the string, this parameter should be set to NULL . |
-| 3 | `cchMax` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The length, in characters, of the buffer pointed to by the psz parameter. |
-| 4 | `iCodePage` | `std::int32_t` | `in` | `4/4B` | Type: int The code page used to render the string. This value should be either CP_WINANSI or CP_WINUNICODE . |
+| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | The application instance identifier obtained by a previous call to the DdeInitialize function. |
+| 1 | `hsz` | `HSZ` | `in` | `8/4B` | A handle to the string to copy. This handle must have been created by a previous call to the DdeCreateStringHandle function. |
+| 2 | `psz` | `char*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the string. To obtain the length of the string, this parameter should be set to NULL . |
+| 3 | `cchMax` | `std::uint32_t` | `in` | `4/4B` | The length, in characters, of the buffer pointed to by the psz parameter. |
+| 4 | `iCodePage` | `std::int32_t` | `in` | `4/4B` | The code page used to render the string. This value should be either CP_WINANSI or CP_WINUNICODE . |
 
-- **Returns:** Type: DWORD If the psz parameter specified a valid pointer, the return value is the length, in characters, of the returned text (not including the terminating null character).
+- **Returns:** If the psz parameter specified a valid pointer, the return value is the length, in characters, of the returned text (not including the terminating null character).
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszBuf[64]{};
@@ -7690,13 +7690,13 @@ Copies text associated with a string handle into a buffer. In `user32.dll`, it a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The application instance identifier obtained by a previous call to the DdeInitialize function. |
-| 1 | `hsz` | `HSZ` | `in` | `8/4B` | Type: HSZ A handle to the string to copy. This handle must have been created by a previous call to the DdeCreateStringHandle function. |
-| 2 | `psz` | `wchar_t*` | `out, opt` | `8/4B` | Type: LPTSTR A pointer to a buffer that receives the string. To obtain the length of the string, this parameter should be set to NULL . |
-| 3 | `cchMax` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The length, in characters, of the buffer pointed to by the psz parameter. |
-| 4 | `iCodePage` | `std::int32_t` | `in` | `4/4B` | Type: int The code page used to render the string. This value should be either CP_WINANSI or CP_WINUNICODE . |
+| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | The application instance identifier obtained by a previous call to the DdeInitialize function. |
+| 1 | `hsz` | `HSZ` | `in` | `8/4B` | A handle to the string to copy. This handle must have been created by a previous call to the DdeCreateStringHandle function. |
+| 2 | `psz` | `wchar_t*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the string. To obtain the length of the string, this parameter should be set to NULL . |
+| 3 | `cchMax` | `std::uint32_t` | `in` | `4/4B` | The length, in characters, of the buffer pointed to by the psz parameter. |
+| 4 | `iCodePage` | `std::int32_t` | `in` | `4/4B` | The code page used to render the string. This value should be either CP_WINANSI or CP_WINUNICODE . |
 
-- **Returns:** Type: DWORD If the psz parameter specified a valid pointer, the return value is the length, in characters, of the returned text (not including the terminating null character).
+- **Returns:** If the psz parameter specified a valid pointer, the return value is the length, in characters, of the returned text (not including the terminating null character).
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszBuf[64]{};
@@ -7718,10 +7718,10 @@ Enables a client Dynamic Data Exchange Management Library (DDEML) application to
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hConv` | `HCONV` | `in` | `8/4B` | Type: HCONV A handle to the conversation to be reestablished. A client must have obtained the conversation handle by a previous call to the DdeConnect function or from an XTYP_DISCONNECT transaction. |
+| 0 | `hConv` | `HCONV` | `in` | `8/4B` | A handle to the conversation to be reestablished. A client must have obtained the conversation handle by a previous call to the DdeConnect function or from an XTYP_DISCONNECT transaction. |
 
-- **Returns:** Type: HCONV If the function succeeds, the return value is the handle to the reestablished conversation. If the function fails, the return value is 0L. The DdeGetLastError function can be used to get the error code, which can be one of the following values:
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_SUCCESS`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_WAS_LOCKED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is the handle to the reestablished conversation. If the function fails, the return value is 0L. The DdeGetLastError function can be used to get the error code, which can be one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_WAS_LOCKED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeReconnect(HCONV{});
 if (res.has_value()) { /* consume *res */ }
@@ -7738,11 +7738,11 @@ Specifies the quality of service (QOS) a raw Dynamic Data Exchange (DDE) applica
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwndClient` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the DDE client window that specifies the source of WM_DDE_INITIATE messages a client will send to start DDE conversations. |
-| 1 | `pqosNew` | `const void*` | `in` | `8/4B` | Type: const SECURITY_QUALITY_OF_SERVICE * A pointer to a SECURITY_QUALITY_OF_SERVICE structure for the desired quality of service values. |
-| 2 | `pqosPrev` | `void*` | `out, opt` | `8/4B` | Type: PSECURITY_QUALITY_OF_SERVICE A pointer to a SECURITY_QUALITY_OF_SERVICE structure that receives the previous quality of service values associated with the window identified by hwndClient . |
+| 0 | `hwndClient` | `HWND` | `in` | `8/4B` | A handle to the DDE client window that specifies the source of WM_DDE_INITIATE messages a client will send to start DDE conversations. |
+| 1 | `pqosNew` | `const void*` | `in` | `8/4B` | A pointer to a SECURITY_QUALITY_OF_SERVICE structure for the desired quality of service values. |
+| 2 | `pqosPrev` | `void*` | `out, opt` | `8/4B` | A pointer to a SECURITY_QUALITY_OF_SERVICE structure that receives the previous quality of service values associated with the window identified by hwndClient . |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeSetQualityOfService(nullptr, nullptr, nullptr);
@@ -7763,12 +7763,12 @@ Associates an application-defined value with a conversation handle or a transact
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hConv` | `HCONV` | `in` | `8/4B` | Type: HCONV A handle to the conversation. |
-| 1 | `id` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The transaction identifier to associate with the value specified by the hUser parameter. An application should set this parameter to QID_SYNC to associate hUser with the conversation identified by the hConv parameter. |
-| 2 | `hUser` | `std::uintptr_t` | `in` | `8/4B` | Type: DWORD_PTR The value to be associated with the conversation handle. |
+| 0 | `hConv` | `HCONV` | `in` | `8/4B` | A handle to the conversation. |
+| 1 | `id` | `std::uint32_t` | `in` | `4/4B` | The transaction identifier to associate with the value specified by the hUser parameter. An application should set this parameter to QID_SYNC to associate hUser with the conversation identified by the hConv parameter. |
+| 2 | `hUser` | `std::uintptr_t` | `in` | `8/4B` | The value to be associated with the conversation handle. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. The DdeGetLastError function can be used to get the error code, which can be one of the following values:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. The DdeGetLastError function can be used to get the error code, which can be one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeSetUserHandle(HCONV{}, 0U, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7789,10 +7789,10 @@ Unaccesses a Dynamic Data Exchange (DDE) object. An application must call this f
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hData` | `HDDEDATA` | `in` | `8/4B` | Type: HDDEDATA A handle to the DDE object. |
+| 0 | `hData` | `HDDEDATA` | `in` | `8/4B` | A handle to the DDE object. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. The DdeGetLastError function can be used to get the error code, which can be one of the following values:
-- **Possible Error / Status Codes:** `NO_ERROR`, `ERROR_NOT_LOCKED`, `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. The DdeGetLastError function can be used to get the error code, which can be one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_NOT_LOCKED`, `ERROR_INVALID_HANDLE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeUnaccessData(HDDEDATA{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7813,10 +7813,10 @@ Frees all Dynamic Data Exchange Management Library (DDEML) resources associated 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The application instance identifier obtained by a previous call to the DdeInitialize function. |
+| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | The application instance identifier obtained by a previous call to the DdeInitialize function. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeUninitialize(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7841,7 +7841,7 @@ Export `DefDlgProcA` in `user32.dll` implements def dlg proc (ANSI multi-byte va
 | 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Value parameter (`std::intptr_t`) specifying param. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDefDlgProcA(nullptr, 0U, 0ULL, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -7860,13 +7860,13 @@ Calls the default dialog box window procedure to provide default processing for 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `dialog` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box. |
-| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message. |
-| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `dialog` | `HWND` | `in` | `8/4B` | A handle to the dialog box. |
+| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message. |
+| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
 
-- **Returns:** Type: LRESULT The return value specifies the result of the message processing and depends on the message sent.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`
+- **Returns:** The return value specifies the result of the message processing and depends on the message sent.
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDefDlgProcW(nullptr, 0U, 0ULL, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -7885,13 +7885,13 @@ Provides default processing for any window messages that the window procedure of
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the MDI frame window. |
-| 1 | `hWndMDIClient` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the MDI client window. |
-| 2 | `uMsg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be processed. |
-| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the MDI frame window. |
+| 1 | `hWndMDIClient` | `HWND` | `in` | `8/4B` | A handle to the MDI client window. |
+| 2 | `uMsg` | `std::uint32_t` | `in` | `4/4B` | The message to be processed. |
+| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
 
-- **Returns:** Type: LRESULT The return value specifies the result of the message processing and depends on the message. If the hWndMDIClient parameter is NULL , the return value is the same as for the DefWindowProc function.
+- **Returns:** The return value specifies the result of the message processing and depends on the message. If the hWndMDIClient parameter is NULL , the return value is the same as for the DefWindowProc function.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDefFrameProcA(nullptr, nullptr, 0U, 0ULL, 0LL);
@@ -7911,13 +7911,13 @@ Provides default processing for any window messages that the window procedure of
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the MDI frame window. |
-| 1 | `hWndMDIClient` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the MDI client window. |
-| 2 | `uMsg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be processed. |
-| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the MDI frame window. |
+| 1 | `hWndMDIClient` | `HWND` | `in` | `8/4B` | A handle to the MDI client window. |
+| 2 | `uMsg` | `std::uint32_t` | `in` | `4/4B` | The message to be processed. |
+| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
 
-- **Returns:** Type: LRESULT The return value specifies the result of the message processing and depends on the message. If the hWndMDIClient parameter is NULL , the return value is the same as for the DefWindowProc function.
+- **Returns:** The return value specifies the result of the message processing and depends on the message. If the hWndMDIClient parameter is NULL , the return value is the same as for the DefWindowProc function.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDefFrameProcW(nullptr, nullptr, 0U, 0ULL, 0LL);
@@ -7937,12 +7937,12 @@ Provides default processing for any window message that the window procedure of 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the MDI child window. |
-| 1 | `uMsg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be processed. |
-| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the MDI child window. |
+| 1 | `uMsg` | `std::uint32_t` | `in` | `4/4B` | The message to be processed. |
+| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
 
-- **Returns:** Type: LRESULT The return value specifies the result of the message processing and depends on the message.
+- **Returns:** The return value specifies the result of the message processing and depends on the message.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDefMDIChildProcA(nullptr, 0U, 0ULL, 0LL);
@@ -7962,12 +7962,12 @@ Provides default processing for any window message that the window procedure of 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the MDI child window. |
-| 1 | `uMsg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be processed. |
-| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the MDI child window. |
+| 1 | `uMsg` | `std::uint32_t` | `in` | `4/4B` | The message to be processed. |
+| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
 
-- **Returns:** Type: LRESULT The return value specifies the result of the message processing and depends on the message.
+- **Returns:** The return value specifies the result of the message processing and depends on the message.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDefMDIChildProcW(nullptr, 0U, 0ULL, 0LL);
@@ -7985,11 +7985,11 @@ Unlike DefWindowProcA and DefWindowProcW , this function doesn't do any processi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `paRawInput` | `void*` | `in` | `8/4B` | Type: PRAWINPUT* Ignored. |
-| 1 | `nInput` | `std::int32_t` | `in` | `4/4B` | Type: INT Ignored. |
-| 2 | `cbSizeHeader` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size, in bytes, of the RAWINPUTHEADER structure. |
+| 0 | `paRawInput` | `void*` | `in` | `8/4B` | Ignored. |
+| 1 | `nInput` | `std::int32_t` | `in` | `4/4B` | Ignored. |
+| 2 | `cbSizeHeader` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the RAWINPUTHEADER structure. |
 
-- **Returns:** Type: LRESULT If successful, the function returns 0 . Otherwise it returns -1 .
+- **Returns:** If successful, the function returns 0 . Otherwise it returns -1 .
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDefRawInputProc(nullptr, 0, 0U);
@@ -8009,13 +8009,13 @@ Calls the default window procedure to provide default processing for any window 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `window` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window procedure that received the message. |
-| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message. |
-| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message information. The content of this parameter depends on the value of the Msg parameter. |
-| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message information. The content of this parameter depends on the value of the Msg parameter. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | A handle to the window procedure that received the message. |
+| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message. |
+| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message information. The content of this parameter depends on the value of the Msg parameter. |
+| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message information. The content of this parameter depends on the value of the Msg parameter. |
 
-- **Returns:** Type: LRESULT The return value is the result of the message processing and depends on the message.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`
+- **Returns:** The return value is the result of the message processing and depends on the message.
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDefWindowProcA(nullptr, 0U, 0ULL, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -8034,13 +8034,13 @@ Calls the default window procedure to provide default processing for any window 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `window` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window procedure that received the message. |
-| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message. |
-| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message information. The content of this parameter depends on the value of the Msg parameter. |
-| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message information. The content of this parameter depends on the value of the Msg parameter. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | A handle to the window procedure that received the message. |
+| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message. |
+| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message information. The content of this parameter depends on the value of the Msg parameter. |
+| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message information. The content of this parameter depends on the value of the Msg parameter. |
 
-- **Returns:** Type: LRESULT The return value is the result of the message processing and depends on the message.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`
+- **Returns:** The return value is the result of the message processing and depends on the message.
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDefWindowProcW(nullptr, 0U, 0ULL, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -8060,16 +8060,16 @@ Updates the specified multiple-window – position structure for the specified w
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWinPosInfo` | `HDWP` | `in` | `8/4B` | Type: HDWP A handle to a multiple-window – position structure that contains size and position information for one or more windows. This structure is returned by BeginDeferWindowPos or by the most recent call to DeferWindowPos . |
-| 1 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window for which update information is stored in the structure. All windows in a multiple-window – position structure must have the same parent. |
-| 2 | `hWndInsertAfter` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window that precedes the positioned window in the Z order. This parameter must be a window handle or one of the following values. This parameter is ignored if the SWP_NOZORDER flag is set in the uFlags parameter. |
-| 3 | `x` | `std::int32_t` | `in` | `4/4B` | Type: int The x-coordinate of the window's upper-left corner. |
-| 4 | `y` | `std::int32_t` | `in` | `4/4B` | Type: int The y-coordinate of the window's upper-left corner. |
-| 5 | `cx` | `std::int32_t` | `in` | `4/4B` | Type: int The window's new width, in pixels. |
-| 6 | `cy` | `std::int32_t` | `in` | `4/4B` | Type: int The window's new height, in pixels. |
-| 7 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A combination of the following values that affect the size and position of the window. |
+| 0 | `hWinPosInfo` | `HDWP` | `in` | `8/4B` | A handle to a multiple-window – position structure that contains size and position information for one or more windows. This structure is returned by BeginDeferWindowPos or by the most recent call to DeferWindowPos . |
+| 1 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window for which update information is stored in the structure. All windows in a multiple-window – position structure must have the same parent. |
+| 2 | `hWndInsertAfter` | `HWND` | `in, opt` | `8/4B` | A handle to the window that precedes the positioned window in the Z order. This parameter must be a window handle or one of the following values. This parameter is ignored if the SWP_NOZORDER flag is set in the uFlags parameter. |
+| 3 | `x` | `std::int32_t` | `in` | `4/4B` | The x-coordinate of the window's upper-left corner. |
+| 4 | `y` | `std::int32_t` | `in` | `4/4B` | The y-coordinate of the window's upper-left corner. |
+| 5 | `cx` | `std::int32_t` | `in` | `4/4B` | The window's new width, in pixels. |
+| 6 | `cy` | `std::int32_t` | `in` | `4/4B` | The window's new height, in pixels. |
+| 7 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | A combination of the following values that affect the size and position of the window. |
 
-- **Returns:** Type: HDWP The return value identifies the updated multiple-window – position structure.
+- **Returns:** The return value identifies the updated multiple-window – position structure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDeferWindowPos(nullptr, nullptr, nullptr, 0, 0, 0, 0, 0U);
@@ -8085,14 +8085,14 @@ Routine `DeferWindowPosAndBand` in the USER windowing and input subsystem (`user
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Direct Callees:** `win32u!NtUserDeferWindowPosAndBand`
 - **Syscall Reach:** `NtUserDeferWindowPosAndBand`
-- **Signature:** `HDWP CBNT_WINAPI DeferWindowPosAndBand(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::int32_t value, std::int32_t value2, std::int32_t value3, std::int32_t value4, std::int32_t value5)`
+- **Signature:** `HDWP CBNT_WINAPI DeferWindowPosAndBand(std::uintptr_t windowSubject, std::uintptr_t windowAttribute, std::uintptr_t windowControl, std::uintptr_t windowExtent, std::int32_t value, std::int32_t value2, std::int32_t value3, std::int32_t value4, std::int32_t value5)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DeferWindowPosAndBand` directly into `NtUserDeferWindowPosAndBand` (slot 0) during USER windowing processing. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DeferWindowPosAndBand` directly into `NtUserDeferWindowPosAndBand` (slot 1) during USER windowing processing. |
-| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DeferWindowPosAndBand` directly into `NtUserDeferWindowPosAndBand` (slot 2) during USER windowing processing. |
-| 3 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DeferWindowPosAndBand` directly into `NtUserDeferWindowPosAndBand` (slot 3) during USER windowing processing. |
+| 0 | `windowSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DeferWindowPosAndBand` directly into `NtUserDeferWindowPosAndBand` (slot 0) during USER windowing processing. |
+| 1 | `windowAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DeferWindowPosAndBand` directly into `NtUserDeferWindowPosAndBand` (slot 1) during USER windowing processing. |
+| 2 | `windowControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DeferWindowPosAndBand` directly into `NtUserDeferWindowPosAndBand` (slot 2) during USER windowing processing. |
+| 3 | `windowExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DeferWindowPosAndBand` directly into `NtUserDeferWindowPosAndBand` (slot 3) during USER windowing processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 5 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 6 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
@@ -8167,7 +8167,7 @@ bool ExampleDeleteMenu(HMENU menu, HMENU removedPopup)
 
 **Kind:** `Function` | **Ordinal:** `1681` | **RVA:** `0x653A0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-deregistershellhookwindow)
 
-[This function is not intended for general use. It may be altered or unavailable in subsequent versions of Windows.] Unregisters a specified Shell window that is registered to receive Shell hook messages.
+Unregisters a specified Shell window that is registered to receive Shell hook messages.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserDeregisterShellHookWindow`
@@ -8177,9 +8177,9 @@ bool ExampleDeleteMenu(HMENU menu, HMENU removedPopup)
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be unregistered. The window was registered with a call to the RegisterShellHookWindow function. |
+| 0 | `hwnd` | `HWND` | `in` | `8/4B` | A handle to the window to be unregistered. The window was registered with a call to the RegisterShellHookWindow function. |
 
-- **Returns:** Type: BOOL TRUE if the function succeeds; FALSE if the function fails.
+- **Returns:** TRUE if the function succeeds; FALSE if the function fails.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDeregisterShellHookWindow(nullptr);
@@ -8201,10 +8201,10 @@ Destroys an accelerator table. In `user32.dll`, it accepts 1 parameter(s) (`hAcc
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hAccel` | `HACCEL` | `in` | `8/4B` | Type: HACCEL A handle to the accelerator table to be destroyed. This handle must have been created by a call to the CreateAcceleratorTable or LoadAccelerators function. |
+| 0 | `hAccel` | `HACCEL` | `in` | `8/4B` | A handle to the accelerator table to be destroyed. This handle must have been created by a call to the CreateAcceleratorTable or LoadAccelerators function. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. However, if the table has been loaded more than one call to LoadAccelerators , the function will return a nonzero value only when DestroyAcceleratorTable has been called an equal number of times.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is nonzero. However, if the table has been loaded more than one call to LoadAccelerators , the function will return a nonzero value only when DestroyAcceleratorTable has been called an equal number of times.
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDestroyAcceleratorTable(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8222,7 +8222,7 @@ Destroys the caret's current shape, frees the caret from the window, and removes
 - **Callers (13 across corpus):** `comctl32!sub_18006AAA0`, `dui70!DirectUI::TouchEditInner::_DestroyCaret`, `edgehtml!CCaretBase::DestroyCaret`, `explorerframe!CSearchEditTextHost::OnListenedPropertyChanged`, `ieframe!DirectUI::TouchEditInner::_DestroyCaret`, `msftedit!CTxtSelection::DeleteCaretBitmap`
 - **Signature:** `std::int32_t CBNT_WINAPI DestroyCaret()`
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDestroyCaret();
@@ -8243,9 +8243,9 @@ Destroys a cursor and frees any memory the cursor occupied. Do not use this func
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hCursor` | `HCURSOR` | `in` | `8/4B` | Type: HCURSOR A handle to the cursor to be destroyed. The cursor must not be in use. |
+| 0 | `hCursor` | `HCURSOR` | `in` | `8/4B` | A handle to the cursor to be destroyed. The cursor must not be in use. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDestroyCursor(nullptr);
@@ -8262,7 +8262,7 @@ Routine `DestroyDCompositionHwndTarget` in the USER windowing and input subsyste
 - **Direct Callees:** `win32u!NtUserDestroyDCompositionHwndTarget`
 - **Syscall Reach:** `NtUserDestroyDCompositionHwndTarget`
 - **Callers (1 across corpus):** `dcomp!DirectComposition::CHwndTarget::~CHwndTarget`
-- **Signature:** `std::int32_t CBNT_WINAPI DestroyDCompositionHwndTarget(HWND windowHandle, std::uint32_t optionValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI DestroyDCompositionHwndTarget(HWND windowHandle, std::uint32_t windowOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8290,9 +8290,9 @@ Destroys an icon and frees any memory the icon occupied. In `user32.dll`, it acc
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hIcon` | `HICON` | `in` | `8/4B` | Type: HICON A handle to the icon to be destroyed. The icon must not be in use. |
+| 0 | `hIcon` | `HICON` | `in` | `8/4B` | A handle to the icon to be destroyed. The icon must not be in use. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDestroyIcon(nullptr);
@@ -8343,7 +8343,7 @@ Routine `DestroyReasons` in the USER windowing and input subsystem (`user32.dll`
 | 0 | `targetObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing target object storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDestroyReasons(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8411,13 +8411,13 @@ Creates a modal dialog box from a dialog box template in memory. Before displayi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module that creates the dialog box. |
-| 1 | `hDialogTemplate` | `const void*` | `in` | `8/4B` | Type: LPCDLGTEMPLATE The template that DialogBoxIndirectParam uses to create the dialog box. |
-| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window that owns the dialog box. |
-| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | Type: DLGPROC A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
-| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module that creates the dialog box. |
+| 1 | `hDialogTemplate` | `const void*` | `in` | `8/4B` | The template that DialogBoxIndirectParam uses to create the dialog box. |
+| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | A handle to the window that owns the dialog box. |
+| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
+| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
 
-- **Returns:** Type: INT_PTR If the function succeeds, the return value is the nResult parameter specified in the call to the EndDialog function that was used to terminate the dialog box.
+- **Returns:** If the function succeeds, the return value is the nResult parameter specified in the call to the EndDialog function that was used to terminate the dialog box.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDialogBoxIndirectParamA(nullptr, nullptr, nullptr, nullptr, 0LL);
@@ -8464,13 +8464,13 @@ Creates a modal dialog box from a dialog box template in memory. Before displayi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module that creates the dialog box. |
-| 1 | `hDialogTemplate` | `const void*` | `in` | `8/4B` | Type: LPCDLGTEMPLATE The template that DialogBoxIndirectParam uses to create the dialog box. |
-| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window that owns the dialog box. |
-| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | Type: DLGPROC A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
-| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module that creates the dialog box. |
+| 1 | `hDialogTemplate` | `const void*` | `in` | `8/4B` | The template that DialogBoxIndirectParam uses to create the dialog box. |
+| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | A handle to the window that owns the dialog box. |
+| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
+| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
 
-- **Returns:** Type: INT_PTR If the function succeeds, the return value is the nResult parameter specified in the call to the EndDialog function that was used to terminate the dialog box.
+- **Returns:** If the function succeeds, the return value is the nResult parameter specified in the call to the EndDialog function that was used to terminate the dialog box.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDialogBoxIndirectParamW(nullptr, nullptr, nullptr, nullptr, 0LL);
@@ -8491,14 +8491,14 @@ Creates a modal dialog box from a dialog box template resource. Before displayin
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module which contains the dialog box template. If this parameter is NULL, then the current executable is used. |
-| 1 | `templateName` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The dialog box template. This parameter is either the pointer to a null-terminated character string that specifies the name of the dialog box template or an integer value that specifies the resource identifier of the dialog box template. |
-| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window that owns the dialog box. |
-| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | Type: DLGPROC A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
-| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module which contains the dialog box template. If this parameter is NULL, then the current executable is used. |
+| 1 | `templateName` | `const char*` | `in` | `8/4B` | The dialog box template. This parameter is either the pointer to a null-terminated character string that specifies the name of the dialog box template or an integer value that specifies the resource identifier of the dialog box template. |
+| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | A handle to the window that owns the dialog box. |
+| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
+| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
 
-- **Returns:** Type: INT_PTR If the function succeeds, the return value is the value of the nResult parameter specified in the call to the EndDialog function used to terminate the dialog box.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_WMI_ALREADY_DISABLED`, `ERROR_SHUTDOWN_IN_PROGRESS`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_WMI_ALREADY_DISABLED`, `STATUS_SHUTDOWN_IN_PROGRESS`
+- **Returns:** If the function succeeds, the return value is the value of the nResult parameter specified in the call to the EndDialog function used to terminate the dialog box.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_WMI_ALREADY_DISABLED`, `ERROR_SHUTDOWN_IN_PROGRESS`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_WMI_ALREADY_DISABLED`, `STATUS_SHUTDOWN_IN_PROGRESS`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDialogBoxParamA(nullptr, "", nullptr, nullptr, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -8518,14 +8518,14 @@ Creates a modal dialog box from a dialog box template resource. Before displayin
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module which contains the dialog box template. If this parameter is NULL, then the current executable is used. |
-| 1 | `templateName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The dialog box template. This parameter is either the pointer to a null-terminated character string that specifies the name of the dialog box template or an integer value that specifies the resource identifier of the dialog box template. |
-| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window that owns the dialog box. |
-| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | Type: DLGPROC A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
-| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module which contains the dialog box template. If this parameter is NULL, then the current executable is used. |
+| 1 | `templateName` | `const wchar_t*` | `in` | `8/4B` | The dialog box template. This parameter is either the pointer to a null-terminated character string that specifies the name of the dialog box template or an integer value that specifies the resource identifier of the dialog box template. |
+| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | A handle to the window that owns the dialog box. |
+| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
+| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
 
-- **Returns:** Type: INT_PTR If the function succeeds, the return value is the value of the nResult parameter specified in the call to the EndDialog function used to terminate the dialog box.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is the value of the nResult parameter specified in the call to the EndDialog function used to terminate the dialog box.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDialogBoxParamW(nullptr, L"", nullptr, nullptr, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -8561,9 +8561,9 @@ Dispatches a message to a window procedure. It is typically used to dispatch a m
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `msg` | `const MSG*` | `in` | `8/4B` | Type: const MSG * A pointer to a structure that contains the message. |
+| 0 | `msg` | `const MSG*` | `in` | `8/4B` | A pointer to a structure that contains the message. |
 
-- **Returns:** Type: LRESULT The return value specifies the value returned by the window procedure. Although its meaning depends on the message being dispatched, the return value generally is ignored.
+- **Returns:** The return value specifies the value returned by the window procedure. Although its meaning depends on the message being dispatched, the return value generally is ignored.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDispatchMessageA(nullptr);
@@ -8583,9 +8583,9 @@ Dispatches a message to a window procedure. It is typically used to dispatch a m
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `msg` | `const MSG*` | `in` | `8/4B` | Type: const MSG * A pointer to a structure that contains the message. |
+| 0 | `msg` | `const MSG*` | `in` | `8/4B` | A pointer to a structure that contains the message. |
 
-- **Returns:** Type: LRESULT The return value specifies the value returned by the window procedure. Although its meaning depends on the message being dispatched, the return value generally is ignored.
+- **Returns:** The return value specifies the value returned by the window procedure. Although its meaning depends on the message being dispatched, the return value generally is ignored.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDispatchMessageW(nullptr);
@@ -8608,8 +8608,8 @@ The DisplayConfigGetDeviceInfo function retrieves display configuration informat
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `requestPacket` | `void*` | `inout` | `8/4B` | A pointer to a DISPLAYCONFIG_DEVICE_INFO_HEADER structure. This structure contains information about the request, which includes the packet type in the type member. |
 
-- **Returns:** The function returns one of the following return codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_GEN_FAILURE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_MORE_DATA`, `ERROR_IO_PENDING`
+- **Returns:** The function returns one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_GEN_FAILURE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_MORE_DATA`, `ERROR_IO_PENDING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDisplayConfigGetDeviceInfo(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8624,15 +8624,15 @@ The DisplayConfigSetDeviceInfo function sets the properties of a target.
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserDisplayConfigSetDeviceInfo`, `ntdll!RtlNtStatusToDosError`
 - **Syscall Reach:** `NtUserDisplayConfigSetDeviceInfo`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
-- **Callers (33 across corpus):** `dispbroker.desktop!OsWrappersImpl::DisplayConfigSetDeviceInfo`, `dispbroker.desktop!Microsoft::Windows::ColorManagement::ColorManagement`, `dispbroker.desktop!`Microsoft::Windows::ColorManagement::ColorManagemen`, `dispbroker.desktop!``Microsoft::Windows::ColorManagement::ColorManageme`, `display!CDisplayData::SaveData`
+- **Callers (33 across corpus):** `dispbroker.desktop!OsWrappersImpl::DisplayConfigSetDeviceInfo`, `dispbroker.desktop!Microsoft::Windows::ColorManagement::ColorManagement`, `` dispbroker.desktop!`Microsoft::Windows::ColorManagement::ColorManagemen ``, ``` dispbroker.desktop!``Microsoft::Windows::ColorManagement::ColorManageme ```, `display!CDisplayData::SaveData`
 - **Signature:** `std::int32_t CBNT_WINAPI DisplayConfigSetDeviceInfo(void* setPacket)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `setPacket` | `void*` | `in` | `8/4B` | A pointer to a DISPLAYCONFIG_DEVICE_INFO_HEADER structure that contains information to set for the device. |
 
-- **Returns:** The function returns one of the following return codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_GEN_FAILURE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_MORE_DATA`, `ERROR_IO_PENDING`
+- **Returns:** The function returns one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_GEN_FAILURE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_MORE_DATA`, `ERROR_IO_PENDING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDisplayConfigSetDeviceInfo(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8655,7 +8655,7 @@ Routine `DisplayExitWindowsWarnings` in the USER windowing and input subsystem (
 | 0 | `shortValue` | `std::int16_t` | `in` | `2/2B` | Value parameter (`std::int16_t`) specifying short value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_BAD_EXE_FORMAT`, `ERROR_NOT_SUPPORTED`, `ERROR_RESOURCE_DATA_NOT_FOUND`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_ACCESS_DENIED`, `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TOO_LATE`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_CALLBACK_BYPASS`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_BAD_EXE_FORMAT`, `ERROR_NOT_SUPPORTED`, `ERROR_RESOURCE_DATA_NOT_FOUND`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TOO_LATE`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_CALLBACK_BYPASS`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDisplayExitWindowsWarnings(0);
 if (res.has_value()) { /* consume *res */ }
@@ -8675,14 +8675,14 @@ Replaces the contents of a list box with the names of the subdirectories and fil
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box that contains the list box. |
-| 1 | `pathSpec` | `char*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a buffer containing a null-terminated string that specifies an absolute path, relative path, or filename. |
-| 2 | `nIDListBox` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of a list box in the hDlg dialog box. If this parameter is zero, DlgDirList does not try to fill a list box. |
-| 3 | `nIDStaticPath` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of a static control in the hDlg dialog box. DlgDirList sets the text of this control to display the current drive and directory. This parameter can be zero if you do not want to display the current drive and directory. |
-| 4 | `uFileType` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies the attributes of the files or directories to be added to the list box. This parameter can be one or more of the following values. |
+| 0 | `hDlg` | `HWND` | `in` | `8/4B` | A handle to the dialog box that contains the list box. |
+| 1 | `pathSpec` | `char*` | `inout` | `8/4B` | A pointer to a buffer containing a null-terminated string that specifies an absolute path, relative path, or filename. |
+| 2 | `nIDListBox` | `std::int32_t` | `in` | `4/4B` | The identifier of a list box in the hDlg dialog box. If this parameter is zero, DlgDirList does not try to fill a list box. |
+| 3 | `nIDStaticPath` | `std::int32_t` | `in` | `4/4B` | The identifier of a static control in the hDlg dialog box. DlgDirList sets the text of this control to display the current drive and directory. This parameter can be zero if you do not want to display the current drive and directory. |
+| 4 | `uFileType` | `std::uint32_t` | `in` | `4/4B` | Specifies the attributes of the files or directories to be added to the list box. This parameter can be one or more of the following values. |
 
-- **Returns:** Type: int If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. For example, if the string specified by lpPathSpec is not a valid path, the function fails. To get extended error information, call .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. For example, if the string specified by lpPathSpec is not a valid path, the function fails. To get extended error information, call .
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 char pathSpecBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeDlgDirListA(nullptr, pathSpecBuf, 0, 0, 0U);
@@ -8703,14 +8703,14 @@ Replaces the contents of a combo box with the names of the subdirectories and fi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box that contains the combo box. |
-| 1 | `pathSpec` | `char*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a buffer containing a null-terminated string that specifies an absolute path, relative path, or file name. |
-| 2 | `nIDComboBox` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of a combo box in the hDlg dialog box. If this parameter is zero, DlgDirListComboBox does not try to fill a combo box. |
-| 3 | `nIDStaticPath` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of a static control in the hDlg dialog box. DlgDirListComboBox sets the text of this control to display the current drive and directory. This parameter can be zero if you do not want to display the current drive and directory. |
-| 4 | `uFiletype` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A set of bit flags that specifies the attributes of the files or directories to be added to the combo box. This parameter can be a combination of the following values. |
+| 0 | `hDlg` | `HWND` | `in` | `8/4B` | A handle to the dialog box that contains the combo box. |
+| 1 | `pathSpec` | `char*` | `inout` | `8/4B` | A pointer to a buffer containing a null-terminated string that specifies an absolute path, relative path, or file name. |
+| 2 | `nIDComboBox` | `std::int32_t` | `in` | `4/4B` | The identifier of a combo box in the hDlg dialog box. If this parameter is zero, DlgDirListComboBox does not try to fill a combo box. |
+| 3 | `nIDStaticPath` | `std::int32_t` | `in` | `4/4B` | The identifier of a static control in the hDlg dialog box. DlgDirListComboBox sets the text of this control to display the current drive and directory. This parameter can be zero if you do not want to display the current drive and directory. |
+| 4 | `uFiletype` | `std::uint32_t` | `in` | `4/4B` | A set of bit flags that specifies the attributes of the files or directories to be added to the combo box. This parameter can be a combination of the following values. |
 
-- **Returns:** Type: int If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. For example, if the string specified by lpPathSpec is not a valid path, the function fails. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. For example, if the string specified by lpPathSpec is not a valid path, the function fails. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 char pathSpecBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeDlgDirListComboBoxA(nullptr, pathSpecBuf, 0, 0, 0U);
@@ -8730,13 +8730,13 @@ Replaces the contents of a combo box with the names of the subdirectories and fi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box that contains the combo box. |
-| 1 | `pathSpec` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a buffer containing a null-terminated string that specifies an absolute path, relative path, or file name. |
-| 2 | `nIDComboBox` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of a combo box in the hDlg dialog box. If this parameter is zero, DlgDirListComboBox does not try to fill a combo box. |
-| 3 | `nIDStaticPath` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of a static control in the hDlg dialog box. DlgDirListComboBox sets the text of this control to display the current drive and directory. This parameter can be zero if you do not want to display the current drive and directory. |
-| 4 | `uFiletype` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A set of bit flags that specifies the attributes of the files or directories to be added to the combo box. This parameter can be a combination of the following values. |
+| 0 | `hDlg` | `HWND` | `in` | `8/4B` | A handle to the dialog box that contains the combo box. |
+| 1 | `pathSpec` | `wchar_t*` | `inout` | `8/4B` | A pointer to a buffer containing a null-terminated string that specifies an absolute path, relative path, or file name. |
+| 2 | `nIDComboBox` | `std::int32_t` | `in` | `4/4B` | The identifier of a combo box in the hDlg dialog box. If this parameter is zero, DlgDirListComboBox does not try to fill a combo box. |
+| 3 | `nIDStaticPath` | `std::int32_t` | `in` | `4/4B` | The identifier of a static control in the hDlg dialog box. DlgDirListComboBox sets the text of this control to display the current drive and directory. This parameter can be zero if you do not want to display the current drive and directory. |
+| 4 | `uFiletype` | `std::uint32_t` | `in` | `4/4B` | A set of bit flags that specifies the attributes of the files or directories to be added to the combo box. This parameter can be a combination of the following values. |
 
-- **Returns:** Type: int If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. For example, if the string specified by lpPathSpec is not a valid path, the function fails. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. For example, if the string specified by lpPathSpec is not a valid path, the function fails. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pathSpecBuf[64]{};
@@ -8757,13 +8757,13 @@ Replaces the contents of a list box with the names of the subdirectories and fil
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box that contains the list box. |
-| 1 | `pathSpec` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a buffer containing a null-terminated string that specifies an absolute path, relative path, or filename. |
-| 2 | `nIDListBox` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of a list box in the hDlg dialog box. If this parameter is zero, DlgDirList does not try to fill a list box. |
-| 3 | `nIDStaticPath` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of a static control in the hDlg dialog box. DlgDirList sets the text of this control to display the current drive and directory. This parameter can be zero if you do not want to display the current drive and directory. |
-| 4 | `uFileType` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies the attributes of the files or directories to be added to the list box. This parameter can be one or more of the following values. |
+| 0 | `hDlg` | `HWND` | `in` | `8/4B` | A handle to the dialog box that contains the list box. |
+| 1 | `pathSpec` | `wchar_t*` | `inout` | `8/4B` | A pointer to a buffer containing a null-terminated string that specifies an absolute path, relative path, or filename. |
+| 2 | `nIDListBox` | `std::int32_t` | `in` | `4/4B` | The identifier of a list box in the hDlg dialog box. If this parameter is zero, DlgDirList does not try to fill a list box. |
+| 3 | `nIDStaticPath` | `std::int32_t` | `in` | `4/4B` | The identifier of a static control in the hDlg dialog box. DlgDirList sets the text of this control to display the current drive and directory. This parameter can be zero if you do not want to display the current drive and directory. |
+| 4 | `uFileType` | `std::uint32_t` | `in` | `4/4B` | Specifies the attributes of the files or directories to be added to the list box. This parameter can be one or more of the following values. |
 
-- **Returns:** Type: int If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. For example, if the string specified by lpPathSpec is not a valid path, the function fails. To get extended error information, call .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. For example, if the string specified by lpPathSpec is not a valid path, the function fails. To get extended error information, call .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pathSpecBuf[64]{};
@@ -8785,13 +8785,13 @@ Retrieves the current selection from a combo box filled by using the DlgDirListC
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwndDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box that contains the combo box. |
-| 1 | `string` | `char*` | `out` | `8/4B` | Type: LPTSTR A pointer to the buffer that receives the selected path. |
-| 2 | `cchOut` | `std::int32_t` | `in` | `4/4B` | Type: int The length, in characters, of the buffer pointed to by the lpString parameter. |
-| 3 | `idComboBox` | `std::int32_t` | `in` | `4/4B` | Type: int The integer identifier of the combo box control in the dialog box. |
+| 0 | `hwndDlg` | `HWND` | `in` | `8/4B` | A handle to the dialog box that contains the combo box. |
+| 1 | `string` | `char*` | `out` | `8/4B` | A pointer to the buffer that receives the selected path. |
+| 2 | `cchOut` | `std::int32_t` | `in` | `4/4B` | The length, in characters, of the buffer pointed to by the lpString parameter. |
+| 3 | `idComboBox` | `std::int32_t` | `in` | `4/4B` | The integer identifier of the combo box control in the dialog box. |
 
-- **Returns:** Type: BOOL If the current selection is a directory name, the return value is nonzero. If the current selection is not a directory name, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If the current selection is a directory name, the return value is nonzero. If the current selection is not a directory name, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char stringBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeDlgDirSelectComboBoxExA(nullptr, stringBuf, 0, 0);
@@ -8812,13 +8812,13 @@ Retrieves the current selection from a combo box filled by using the DlgDirListC
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwndDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box that contains the combo box. |
-| 1 | `string` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR A pointer to the buffer that receives the selected path. |
-| 2 | `cchOut` | `std::int32_t` | `in` | `4/4B` | Type: int The length, in characters, of the buffer pointed to by the lpString parameter. |
-| 3 | `idComboBox` | `std::int32_t` | `in` | `4/4B` | Type: int The integer identifier of the combo box control in the dialog box. |
+| 0 | `hwndDlg` | `HWND` | `in` | `8/4B` | A handle to the dialog box that contains the combo box. |
+| 1 | `string` | `wchar_t*` | `out` | `8/4B` | A pointer to the buffer that receives the selected path. |
+| 2 | `cchOut` | `std::int32_t` | `in` | `4/4B` | The length, in characters, of the buffer pointed to by the lpString parameter. |
+| 3 | `idComboBox` | `std::int32_t` | `in` | `4/4B` | The integer identifier of the combo box control in the dialog box. |
 
-- **Returns:** Type: BOOL If the current selection is a directory name, the return value is nonzero. If the current selection is not a directory name, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the current selection is a directory name, the return value is nonzero. If the current selection is not a directory name, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t stringBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeDlgDirSelectComboBoxExW(nullptr, stringBuf, 0, 0);
@@ -8839,13 +8839,13 @@ Retrieves the current selection from a single-selection list box. It assumes tha
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwndDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box that contains the list box. |
-| 1 | `string` | `char*` | `out` | `8/4B` | Type: LPTSTR A pointer to a buffer that receives the selected path. |
-| 2 | `chCount` | `std::int32_t` | `in` | `4/4B` | Type: int The length, in TCHARs , of the buffer pointed to by lpString . |
-| 3 | `idListBox` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of a list box in the dialog box. |
+| 0 | `hwndDlg` | `HWND` | `in` | `8/4B` | A handle to the dialog box that contains the list box. |
+| 1 | `string` | `char*` | `out` | `8/4B` | A pointer to a buffer that receives the selected path. |
+| 2 | `chCount` | `std::int32_t` | `in` | `4/4B` | The length, in TCHARs , of the buffer pointed to by lpString . |
+| 3 | `idListBox` | `std::int32_t` | `in` | `4/4B` | The identifier of a list box in the dialog box. |
 
-- **Returns:** Type: BOOL If the current selection is a directory name, the return value is nonzero. If the current selection is not a directory name, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If the current selection is a directory name, the return value is nonzero. If the current selection is not a directory name, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char stringBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeDlgDirSelectExA(nullptr, stringBuf, 0, 0);
@@ -8866,13 +8866,13 @@ Retrieves the current selection from a single-selection list box. It assumes tha
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwndDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box that contains the list box. |
-| 1 | `string` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR A pointer to a buffer that receives the selected path. |
-| 2 | `chCount` | `std::int32_t` | `in` | `4/4B` | Type: int The length, in TCHARs , of the buffer pointed to by lpString . |
-| 3 | `idListBox` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of a list box in the dialog box. |
+| 0 | `hwndDlg` | `HWND` | `in` | `8/4B` | A handle to the dialog box that contains the list box. |
+| 1 | `string` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer that receives the selected path. |
+| 2 | `chCount` | `std::int32_t` | `in` | `4/4B` | The length, in TCHARs , of the buffer pointed to by lpString . |
+| 3 | `idListBox` | `std::int32_t` | `in` | `4/4B` | The identifier of a list box in the dialog box. |
 
-- **Returns:** Type: BOOL If the current selection is a directory name, the return value is nonzero. If the current selection is not a directory name, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the current selection is a directory name, the return value is nonzero. If the current selection is not a directory name, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t stringBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeDlgDirSelectExW(nullptr, stringBuf, 0, 0);
@@ -8931,10 +8931,10 @@ Captures the mouse and tracks its movement until the user releases the left butt
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window receiving mouse input. |
-| 1 | `pt` | `POINT` | `in` | `8/8B` | Type: POINT Initial position of the mouse, in screen coordinates. The function determines the coordinates of the drag rectangle by using this point. |
+| 0 | `hwnd` | `HWND` | `in` | `8/4B` | A handle to the window receiving mouse input. |
+| 1 | `pt` | `POINT` | `in` | `8/8B` | Initial position of the mouse, in screen coordinates. The function determines the coordinates of the drag rectangle by using this point. |
 
-- **Returns:** Type: BOOL If the user moved the mouse outside of the drag rectangle while holding down the left button, the return value is nonzero. If the user did not move the mouse outside of the drag rectangle while holding down the left button, the return value is zero.
+- **Returns:** If the user moved the mouse outside of the drag rectangle while holding down the left button, the return value is nonzero. If the user did not move the mouse outside of the drag rectangle while holding down the left button, the return value is zero.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDragDetect(nullptr, POINT{});
@@ -9028,7 +9028,7 @@ Routine `DrawCaptionTempA` in the USER windowing and input subsystem (`user32.dl
 - **Internal Behavior / Modes:** Executes 4 conditional branch(es) and 0 loop(s) across ~35 decompiled lines.
 - **Direct Callees:** `user32!IsMetaFile`, `gdi32!GdiConvertAndCheckDC`, `user32!RtlCaptureAnsiString`, `win32u!NtUserDrawCaptionTemp`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtUserDrawCaptionTemp`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
-- **Signature:** `std::uintptr_t CBNT_WINAPI DrawCaptionTempA(std::uintptr_t contextValue, HDC hdc, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, const char* text, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DrawCaptionTempA(std::uintptr_t WindowHandle, HDC hdc, std::uintptr_t CaptionTempData, std::uintptr_t FontIndirectW, std::uintptr_t ObjectHandle, const char* text, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9041,7 +9041,7 @@ Routine `DrawCaptionTempA` in the USER windowing and input subsystem (`user32.dl
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDrawCaptionTempA(0ULL, nullptr, 0ULL, 0ULL, 0ULL, "", 0);
 if (res.has_value()) { /* consume *res */ }
@@ -9056,7 +9056,7 @@ Routine `DrawCaptionTempW` in the USER windowing and input subsystem (`user32.dl
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~37 decompiled lines.
 - **Direct Callees:** `user32!IsMetaFile`, `gdi32!GdiConvertAndCheckDC`, `ntdll!RtlInitUnicodeString`, `win32u!NtUserDrawCaptionTemp`
 - **Syscall Reach:** `NtUserDrawCaptionTemp`
-- **Signature:** `std::uintptr_t CBNT_WINAPI DrawCaptionTempW(std::uintptr_t contextValue, HDC hdc, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, wchar_t* sourceString, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DrawCaptionTempW(std::uintptr_t WindowHandle, HDC hdc, std::uintptr_t CaptionTempData, std::uintptr_t FontIndirectW, std::uintptr_t ObjectHandle, wchar_t* sourceString, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9189,13 +9189,13 @@ Draws an icon or cursor into the specified device context. To specify additional
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDC` | `HDC` | `in` | `8/4B` | Type: HDC A handle to the device context into which the icon or cursor will be drawn. |
-| 1 | `x` | `std::int32_t` | `in` | `4/4B` | Type: int The logical x-coordinate of the upper-left corner of the icon. |
-| 2 | `y` | `std::int32_t` | `in` | `4/4B` | Type: int The logical y-coordinate of the upper-left corner of the icon. |
-| 3 | `hIcon` | `HICON` | `in` | `8/4B` | Type: HICON A handle to the icon to be drawn. |
+| 0 | `hDC` | `HDC` | `in` | `8/4B` | A handle to the device context into which the icon or cursor will be drawn. |
+| 1 | `x` | `std::int32_t` | `in` | `4/4B` | The logical x-coordinate of the upper-left corner of the icon. |
+| 2 | `y` | `std::int32_t` | `in` | `4/4B` | The logical y-coordinate of the upper-left corner of the icon. |
+| 3 | `hIcon` | `HICON` | `in` | `8/4B` | A handle to the icon to be drawn. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDrawIcon(nullptr, 0, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9216,18 +9216,18 @@ Draws an icon or cursor into the specified device context, performing the specif
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hdc` | `HDC` | `in` | `8/4B` | Type: HDC A handle to the device context into which the icon or cursor will be drawn. |
-| 1 | `xLeft` | `std::int32_t` | `in` | `4/4B` | Type: int The logical x-coordinate of the upper-left corner of the icon or cursor. |
-| 2 | `yTop` | `std::int32_t` | `in` | `4/4B` | Type: int The logical y-coordinate of the upper-left corner of the icon or cursor. |
-| 3 | `hIcon` | `HICON` | `in` | `8/4B` | Type: HICON A handle to the icon or cursor to be drawn. This parameter can identify an animated cursor. |
-| 4 | `cxWidth` | `std::int32_t` | `in` | `4/4B` | Type: int The logical width of the icon or cursor. If this parameter is zero and the diFlags parameter is DI_DEFAULTSIZE , the function uses the SM_CXICON system metric value to set the width. |
-| 5 | `cyWidth` | `std::int32_t` | `in` | `4/4B` | Type: int The logical height of the icon or cursor. If this parameter is zero and the diFlags parameter is DI_DEFAULTSIZE , the function uses the SM_CYICON system metric value to set the height. |
-| 6 | `istepIfAniCur` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The index of the frame to draw, if hIcon identifies an animated cursor. This parameter is ignored if hIcon does not identify an animated cursor. |
-| 7 | `hbrFlickerFreeDraw` | `HBRUSH` | `in, opt` | `8/4B` | Type: HBRUSH A handle to a brush that the system uses for flicker-free drawing. If hbrFlickerFreeDraw is a valid brush handle, the system creates an offscreen bitmap using the specified brush for the background color, draws the icon or cursor into the bitmap... |
-| 8 | `diFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The drawing flags. This parameter can be one of the following values. |
+| 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context into which the icon or cursor will be drawn. |
+| 1 | `xLeft` | `std::int32_t` | `in` | `4/4B` | The logical x-coordinate of the upper-left corner of the icon or cursor. |
+| 2 | `yTop` | `std::int32_t` | `in` | `4/4B` | The logical y-coordinate of the upper-left corner of the icon or cursor. |
+| 3 | `hIcon` | `HICON` | `in` | `8/4B` | A handle to the icon or cursor to be drawn. This parameter can identify an animated cursor. |
+| 4 | `cxWidth` | `std::int32_t` | `in` | `4/4B` | The logical width of the icon or cursor. If this parameter is zero and the diFlags parameter is DI_DEFAULTSIZE , the function uses the SM_CXICON system metric value to set the width. |
+| 5 | `cyWidth` | `std::int32_t` | `in` | `4/4B` | The logical height of the icon or cursor. If this parameter is zero and the diFlags parameter is DI_DEFAULTSIZE , the function uses the SM_CYICON system metric value to set the height. |
+| 6 | `istepIfAniCur` | `std::uint32_t` | `in` | `4/4B` | The index of the frame to draw, if hIcon identifies an animated cursor. This parameter is ignored if hIcon does not identify an animated cursor. |
+| 7 | `hbrFlickerFreeDraw` | `HBRUSH` | `in, opt` | `8/4B` | A handle to a brush that the system uses for flicker-free drawing. If hbrFlickerFreeDraw is a valid brush handle, the system creates an offscreen bitmap using the specified brush for the background color, draws the icon or cursor into the bitmap... |
+| 8 | `diFlags` | `std::uint32_t` | `in` | `4/4B` | The drawing flags. This parameter can be one of the following values. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDrawIconEx(nullptr, 0, 0, nullptr, 0, 0, 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9312,7 +9312,7 @@ The DrawState function displays an image and applies a visual effect to indicate
 | 9 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | The image type and state. This parameter can be one of the following type values. This parameter can also be one of the following state values. For all states except DSS_NORMAL, the image is converted to monochrome before the visual effect is applied. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDrawStateA(nullptr, nullptr, nullptr, 0LL, 0ULL, 0, 0, 0, 0, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9345,7 +9345,7 @@ The DrawState function displays an image and applies a visual effect to indicate
 | 9 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | The image type and state. This parameter can be one of the following type values. This parameter can also be one of the following state values. For all states except DSS_NORMAL, the image is converted to monochrome before the visual effect is applied. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDrawStateW(nullptr, nullptr, nullptr, 0LL, 0ULL, 0, 0, 0, 0, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9372,7 +9372,7 @@ The DrawText function draws formatted text in the specified rectangle. It format
 | 4 | `format` | `std::uint32_t` | `in` | `4/4B` | The method of formatting the text. This parameter can be one or more of the following values. |
 
 - **Returns:** If the function succeeds, the return value is the height of the text in logical units. If DT_VCENTER or DT_BOTTOM is specified, the return value is the offset from lpRect-&gt;top to the bottom of the drawn text If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDrawTextA(nullptr, "", 0, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9400,7 +9400,7 @@ The DrawTextEx function draws formatted text in the specified rectangle.
 | 5 | `dtp` | `void*` | `in` | `8/4B` | A pointer to a DRAWTEXTPARAMS structure that specifies additional formatting options. This parameter can be NULL . |
 
 - **Returns:** If the function succeeds, the return value is the text height in logical units. If DT_VCENTER or DT_BOTTOM is specified, the return value is the offset from lprc-&gt;top to the bottom of the drawn text If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char textBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeDrawTextExA(nullptr, textBuf, 0, nullptr, 0U, nullptr);
@@ -9468,7 +9468,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 Build 26340 `Desktop Window Manager` constant-return stub for `get dx rgn` in `user32.dll` (accepts `3` ABI parameter(s)): returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
-- **Signature:** `std::int32_t CBNT_WINAPI DwmGetDxRgn(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `std::int32_t CBNT_WINAPI DwmGetDxRgn(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9493,7 +9493,7 @@ Routine `DwmGetDxSharedSurface` in the USER windowing and input subsystem (`user
 - **Direct Callees:** `win32u!NtUserHwndQueryRedirectionInfo`
 - **Syscall Reach:** `NtUserHwndQueryRedirectionInfo`
 - **Callers (1 across corpus):** `dwmapi!DwmpDxGetWindowSharedSurface`
-- **Signature:** `std::uintptr_t CBNT_WINAPI DwmGetDxSharedSurface(std::uintptr_t contextValue, std::uint64_t* outQword, std::uint64_t* outQword2, std::uint32_t* outValue, std::uint32_t* outValue2, std::uint64_t* outQword3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DwmGetDxSharedSurface(std::uintptr_t WindowHandle, std::uint64_t* outQword, std::uint64_t* outQword2, std::uint32_t* windowValueOut, std::uint32_t* windowValueOutPrimary, std::uint64_t* outQword3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9698,7 +9698,7 @@ Empties the clipboard and frees handles to data in the clipboard. The function t
 - **Callers (63 across corpus):** `avicap32!StartAddress`, `avicap32!sub_18000A648`, `certmgr!sub_180074A24`, `chartv!sub_180010D4C`, `cryptui!CCopyableTextListViewCtrl::CopyItemToClipboard`, `d3d9!WindowProc`
 - **Signature:** `std::int32_t CBNT_WINAPI EmptyClipboard()`
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEmptyClipboard();
@@ -9908,7 +9908,7 @@ Routine `EnableWindowShellWindowManagementBehavior` in the USER windowing and in
 - **Direct Callees:** `win32u!NtUserEnableWindowShellWindowManagementBehavior`
 - **Syscall Reach:** `NtUserEnableWindowShellWindowManagementBehavior`
 - **Callers (1 across corpus):** `twinui.pcshell!CPrivilegedArrangementOperations::EnableShellWindowM`
-- **Signature:** `std::int32_t CBNT_WINAPI EnableWindowShellWindowManagementBehavior(HWND windowHandle, std::uintptr_t flags, std::uintptr_t parameter)`
+- **Signature:** `std::int32_t CBNT_WINAPI EnableWindowShellWindowManagementBehavior(HWND windowHandle, std::uintptr_t flags, std::uintptr_t windowControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9937,9 +9937,9 @@ Simultaneously updates the position and size of one or more windows in a single 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWinPosInfo` | `HDWP` | `in` | `8/4B` | Type: HDWP A handle to a multiple-window – position structure that contains size and position information for one or more windows. |
+| 0 | `hWinPosInfo` | `HDWP` | `in` | `8/4B` | A handle to a multiple-window – position structure that contains size and position information for one or more windows. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEndDeferWindowPos(nullptr);
@@ -9955,12 +9955,12 @@ Routine `EndDeferWindowPosEx` in the USER windowing and input subsystem (`user32
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserEndDeferWindowPosEx`
 - **Syscall Reach:** `NtUserEndDeferWindowPosEx`
-- **Signature:** `std::int32_t CBNT_WINAPI EndDeferWindowPosEx(std::uintptr_t contextValue, std::uintptr_t contextValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI EndDeferWindowPosEx(std::uintptr_t windowSubject, std::uintptr_t windowAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for USER windowing routine `EndDeferWindowPosEx`. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for USER windowing routine `EndDeferWindowPosEx`. |
+| 0 | `windowSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `EndDeferWindowPosEx` when dispatching through `NtUserEndDeferWindowPosEx`. |
+| 1 | `windowAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `EndDeferWindowPosEx` when dispatching through `NtUserEndDeferWindowPosEx`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -9983,11 +9983,11 @@ Destroys a modal dialog box, causing the system to end any processing for the di
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box to be destroyed. |
-| 1 | `nResult` | `std::intptr_t` | `in` | `8/4B` | Type: INT_PTR The value to be returned to the application from the function that created the dialog box. |
+| 0 | `hDlg` | `HWND` | `in` | `8/4B` | A handle to the dialog box to be destroyed. |
+| 1 | `nResult` | `std::intptr_t` | `in` | `8/4B` | The value to be returned to the application from the function that created the dialog box. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEndDialog(nullptr, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10005,7 +10005,7 @@ Ends the calling thread's active menu. In `user32.dll`, it takes no parameters; 
 - **Callers (5 across corpus):** `ieframe!CLinksExplorer::_Hide`, `msftedit!CTouchHandlerImpl2::OnInputServiceSelect`, `msftedit!CTouchHandlerImpl::OnSecondaryTap`, `msftedit!CTouchHandlerImpl::OnTap`, `shell32!CDefView::_DestroyView`
 - **Signature:** `std::int32_t CBNT_WINAPI EndMenu()`
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEndMenu();
@@ -10046,7 +10046,7 @@ bool ExampleEndPaint(HWND window)
 
 **Kind:** `Function` | **Ordinal:** `1753` | **RVA:** `0x78E30` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-endtask)
 
-[This function is not intended for general use. It may be altered or unavailable in subsequent versions of Windows.] Forcibly closes the specified window.
+Routine `EndTask` in the USER windowing and input subsystem (`user32.dll`) completes task; invokes `ntdll!memset`, `ntdll!CsrClientCallServer`, `user32!SetLastNtError`; reaches syscall(s) `NtAlpcSendWaitReceivePort`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `ntdll!memset`, `ntdll!CsrClientCallServer`, `user32!SetLastNtError`
@@ -10056,12 +10056,12 @@ bool ExampleEndPaint(HWND window)
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be closed. |
-| 1 | `fShutDown` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Ignored. Must be FALSE . |
-| 2 | `fForce` | `std::int32_t` | `in` | `4/4B` | Type: BOOL A TRUE for this parameter will force the destruction of the window if an initial attempt fails to gently close the window using WM_CLOSE . With a FALSE for this parameter, only the close with WM_CLOSE is attempted. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window to be closed. |
+| 1 | `fShutDown` | `std::int32_t` | `in` | `4/4B` | Ignored. Must be FALSE . |
+| 2 | `fForce` | `std::int32_t` | `in` | `4/4B` | A TRUE for this parameter will force the destruction of the window if an initial attempt fails to gently close the window using WM_CLOSE . With a FALSE for this parameter, only the close with WM_CLOSE is attempted. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is FALSE . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_ACCESS_DENIED`, `STATUS_SUCCESS`, `STATUS_LPC_RECEIVE_BUFFER_EXPECTED`, `STATUS_INVALID_PARAMETER_2`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is FALSE . To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_ACCESS_DENIED`, `STATUS_LPC_RECEIVE_BUFFER_EXPECTED`, `STATUS_INVALID_PARAMETER_2`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEndTask(nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10128,11 +10128,11 @@ Enumerates the child windows that belong to the specified parent window by passi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the parent window whose child windows are to be enumerated. If this parameter is NULL , this function is equivalent to EnumWindows . |
-| 1 | `enumFunc` | `void*` | `in` | `8/4B` | Type: WNDENUMPROC A pointer to an application-defined callback function. For more information, see EnumChildProc . |
-| 2 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM An application-defined value to be passed to the callback function. |
+| 0 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | A handle to the parent window whose child windows are to be enumerated. If this parameter is NULL , this function is equivalent to EnumWindows . |
+| 1 | `enumFunc` | `void*` | `in` | `8/4B` | A pointer to an application-defined callback function. For more information, see EnumChildProc . |
+| 2 | `lParam` | `std::intptr_t` | `in` | `8/4B` | An application-defined value to be passed to the callback function. |
 
-- **Returns:** Type: BOOL The return value is not used.
+- **Returns:** The return value is not used.
 - **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumChildWindows(nullptr, nullptr, 0LL);
@@ -10153,10 +10153,10 @@ Enumerates the data formats currently available on the clipboard. Clipboard data
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `format` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A clipboard format that is known to be available. To start an enumeration of clipboard formats, set format to zero. |
+| 0 | `format` | `std::uint32_t` | `in` | `4/4B` | A clipboard format that is known to be available. To start an enumeration of clipboard formats, set format to zero. |
 
-- **Returns:** Type: UINT If the function succeeds, the return value is the clipboard format that follows the specified format, namely the next available clipboard format.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is the clipboard format that follows the specified format, namely the next available clipboard format.
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumClipboardFormats(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -10253,7 +10253,7 @@ The EnumDisplayDevices function lets you obtain information about the display de
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Set this flag to EDD_GET_DEVICE_INTERFACE_NAME (0x00000001) to retrieve the device interface name for GUID_DEVINTERFACE_MONITOR, which is registered by the operating system on a per monitor basis. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. The function fails if iDevNum is greater than the largest device index.
-- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_2`
+- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER_2`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumDisplayDevicesA("", 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10330,7 +10330,7 @@ The EnumDisplaySettings function retrieves information about one of the graphics
 | 2 | `devMode` | `void*` | `out` | `8/4B` | A pointer to a DEVMODE structure into which the function stores information about the specified graphics mode. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumDisplaySettingsA("", 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10356,7 +10356,7 @@ The EnumDisplaySettingsEx function retrieves information about one of the graphi
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter can be the following value. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumDisplaySettingsExA("", 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10382,7 +10382,7 @@ The EnumDisplaySettingsEx function retrieves information about one of the graphi
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter can be the following value. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumDisplaySettingsExW(L"", 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10407,7 +10407,7 @@ The EnumDisplaySettings function retrieves information about one of the graphics
 | 2 | `devMode` | `DEVMODEW*` | `out` | `8/4B` | A pointer to a DEVMODE structure into which the function stores information about the specified graphics mode. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumDisplaySettingsW(L"", 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10426,10 +10426,10 @@ Enumerates all entries in the property list of a window by passing them, one by 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose property list is to be enumerated. |
-| 1 | `enumFunc` | `void*` | `in` | `8/4B` | Type: PROPENUMPROC A pointer to the callback function. For more information about the callback function, see the PropEnumProc function. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose property list is to be enumerated. |
+| 1 | `enumFunc` | `void*` | `in` | `8/4B` | A pointer to the callback function. For more information about the callback function, see the PropEnumProc function. |
 
-- **Returns:** Type: int The return value specifies the last value returned by the callback function. It is -1 if the function did not find a property for enumeration.
+- **Returns:** The return value specifies the last value returned by the callback function. It is -1 if the function did not find a property for enumeration.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumPropsA(nullptr, nullptr);
@@ -10449,11 +10449,11 @@ Enumerates all entries in the property list of a window by passing them, one by 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose property list is to be enumerated. |
-| 1 | `enumFunc` | `void*` | `in` | `8/4B` | Type: PROPENUMPROCEX A pointer to the callback function. For more information about the callback function, see the PropEnumProcEx function. |
-| 2 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Application-defined data to be passed to the callback function. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose property list is to be enumerated. |
+| 1 | `enumFunc` | `void*` | `in` | `8/4B` | A pointer to the callback function. For more information about the callback function, see the PropEnumProcEx function. |
+| 2 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Application-defined data to be passed to the callback function. |
 
-- **Returns:** Type: int The return value specifies the last value returned by the callback function. It is -1 if the function did not find a property for enumeration.
+- **Returns:** The return value specifies the last value returned by the callback function. It is -1 if the function did not find a property for enumeration.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumPropsExA(nullptr, nullptr, 0LL);
@@ -10473,11 +10473,11 @@ Enumerates all entries in the property list of a window by passing them, one by 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose property list is to be enumerated. |
-| 1 | `enumFunc` | `void*` | `in` | `8/4B` | Type: PROPENUMPROCEX A pointer to the callback function. For more information about the callback function, see the PropEnumProcEx function. |
-| 2 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Application-defined data to be passed to the callback function. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose property list is to be enumerated. |
+| 1 | `enumFunc` | `void*` | `in` | `8/4B` | A pointer to the callback function. For more information about the callback function, see the PropEnumProcEx function. |
+| 2 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Application-defined data to be passed to the callback function. |
 
-- **Returns:** Type: int The return value specifies the last value returned by the callback function. It is -1 if the function did not find a property for enumeration.
+- **Returns:** The return value specifies the last value returned by the callback function. It is -1 if the function did not find a property for enumeration.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumPropsExW(nullptr, nullptr, 0LL);
@@ -10497,10 +10497,10 @@ Enumerates all entries in the property list of a window by passing them, one by 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose property list is to be enumerated. |
-| 1 | `enumFunc` | `void*` | `in` | `8/4B` | Type: PROPENUMPROC A pointer to the callback function. For more information about the callback function, see the PropEnumProc function. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose property list is to be enumerated. |
+| 1 | `enumFunc` | `void*` | `in` | `8/4B` | A pointer to the callback function. For more information about the callback function, see the PropEnumProc function. |
 
-- **Returns:** Type: int The return value specifies the last value returned by the callback function. It is -1 if the function did not find a property for enumeration.
+- **Returns:** The return value specifies the last value returned by the callback function. It is -1 if the function did not find a property for enumeration.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumPropsW(nullptr, nullptr);
@@ -10520,11 +10520,11 @@ Enumerates all nonchild windows associated with a thread by passing the handle t
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `dwThreadId` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The identifier of the thread whose windows are to be enumerated. |
-| 1 | `callback` | `void*` | `in` | `8/4B` | Type: WNDENUMPROC A pointer to an application-defined callback function. For more information, see EnumThreadWndProc . |
-| 2 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM An application-defined value to be passed to the callback function. |
+| 0 | `dwThreadId` | `std::uint32_t` | `in` | `4/4B` | The identifier of the thread whose windows are to be enumerated. |
+| 1 | `callback` | `void*` | `in` | `8/4B` | A pointer to an application-defined callback function. For more information, see EnumThreadWndProc . |
+| 2 | `lParam` | `std::intptr_t` | `in` | `8/4B` | An application-defined value to be passed to the callback function. |
 
-- **Returns:** Type: BOOL If the callback function returns TRUE for all windows in the thread specified by dwThreadId , the return value is TRUE . If the callback function returns FALSE on any enumerated window, or if there are no windows found in the thread specified by dwThreadId , the return value is FALSE .
+- **Returns:** If the callback function returns TRUE for all windows in the thread specified by dwThreadId , the return value is TRUE . If the callback function returns FALSE on any enumerated window, or if there are no windows found in the thread specified by dwThreadId , the return value is FALSE .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumThreadWindows(0U, nullptr, 0LL);
@@ -10591,10 +10591,10 @@ Enumerates all top-level windows on the screen by passing the handle to each win
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `enumFunc` | `void*` | `in` | `8/4B` | Type: WNDENUMPROC A pointer to an application-defined callback function. For more information, see EnumWindowsProc . |
-| 1 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM An application-defined value to be passed to the callback function. |
+| 0 | `enumFunc` | `void*` | `in` | `8/4B` | A pointer to an application-defined callback function. For more information, see EnumWindowsProc . |
+| 1 | `lParam` | `std::intptr_t` | `in` | `8/4B` | An application-defined value to be passed to the callback function. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumWindows(nullptr, 0LL);
@@ -10643,7 +10643,7 @@ Returns the score of a polygon as the probable touch target (compared to all oth
 | 3 | `pProximityEval` | `void*` | `out` | `8/4B` | The TOUCH_HIT_TESTING_PROXIMITY_EVALUATION structure that holds the score and adjusted touch-point data. |
 
 - **Returns:** If this function succeeds, it returns TRUE. Otherwise, it returns FALSE. To retrieve extended error information, call the GetLastError function.
-- **Possible Error / Status Codes:** `ERROR_BAD_ARGUMENTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_BAD_ARGUMENTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEvaluateProximityToPolygon(0U, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10668,7 +10668,7 @@ Returns the score of a rectangle as the probable touch target, compared to all o
 | 2 | `pProximityEval` | `void*` | `out` | `8/4B` | The TOUCH_HIT_TESTING_PROXIMITY_EVALUATION structure that holds the score and adjusted touch-point data. |
 
 - **Returns:** If this function succeeds, it returns TRUE. Otherwise, it returns FALSE. To retrieve extended error information, call the GetLastError function.
-- **Possible Error / Status Codes:** `ERROR_BAD_ARGUMENTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_BAD_ARGUMENTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEvaluateProximityToRect(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10720,7 +10720,7 @@ Logs off the interactive user, shuts down the system, or shuts down and restarts
 | 1 | `dwReason` | `std::uint32_t` | `in` | `4/4B` | The reason for initiating the shutdown. This parameter must be one of the system shutdown reason codes . |
 
 - **Returns:** If the function succeeds, the return value is nonzero. Because the function executes asynchronously, a nonzero return value indicates that the shutdown has been initiated.
-- **Possible Error / Status Codes:** `ERROR_CANCELLED`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_EXE_FORMAT`, `ERROR_NOT_SUPPORTED`, `ERROR_RESOURCE_DATA_NOT_FOUND`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TOO_LATE`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_CALLBACK_BYPASS`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `ERROR_CANCELLED`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_EXE_FORMAT`, `ERROR_NOT_SUPPORTED`, `ERROR_RESOURCE_DATA_NOT_FOUND`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TOO_LATE`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_CALLBACK_BYPASS`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeExitWindowsEx(0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10763,10 +10763,10 @@ Retrieves a handle to the top-level window whose class name and window name matc
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `className` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The class name or a class atom created by a previous call to the RegisterClass or RegisterClassEx function. |
-| 1 | `windowName` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The window name (the window's title). If this parameter is NULL , all window names match. |
+| 0 | `className` | `const char*` | `in, opt` | `8/4B` | The class name or a class atom created by a previous call to the RegisterClass or RegisterClassEx function. |
+| 1 | `windowName` | `const char*` | `in, opt` | `8/4B` | The window name (the window's title). If this parameter is NULL , all window names match. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is a handle to the window that has the specified class name and window name. If the function fails, the return value is NULL . This function does not modify the last error value.
+- **Returns:** If the function succeeds, the return value is a handle to the window that has the specified class name and window name. If the function fails, the return value is NULL . This function does not modify the last error value.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeFindWindowA("", "");
@@ -10846,10 +10846,10 @@ Retrieves a handle to the top-level window whose class name and window name matc
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `className` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The class name or a class atom created by a previous call to the RegisterClass or RegisterClassEx function. |
-| 1 | `windowName` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The window name (the window's title). If this parameter is NULL , all window names match. |
+| 0 | `className` | `const wchar_t*` | `in, opt` | `8/4B` | The class name or a class atom created by a previous call to the RegisterClass or RegisterClassEx function. |
+| 1 | `windowName` | `const wchar_t*` | `in, opt` | `8/4B` | The window name (the window's title). If this parameter is NULL , all window names match. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is a handle to the window that has the specified class name and window name. If the function fails, the return value is NULL . This function does not modify the last error value.
+- **Returns:** If the function succeeds, the return value is a handle to the window that has the specified class name and window name. If the function fails, the return value is NULL . This function does not modify the last error value.
 - **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeFindWindowW(L"", L"");
@@ -10941,11 +10941,11 @@ Frees the memory specified by the lParam parameter of a posted Dynamic Data Exch
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The posted DDE message. |
-| 1 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The lParam parameter of the posted DDE message. |
+| 0 | `msg` | `std::uint32_t` | `in` | `4/4B` | The posted DDE message. |
+| 1 | `lParam` | `std::intptr_t` | `in` | `8/4B` | The lParam parameter of the posted DDE message. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeFreeDDElParam(0U, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10984,7 +10984,7 @@ Retrieves the window handle to the active window attached to the calling thread'
 - **Callers (331 across corpus):** `aclui!CAdvancedListPage2::ApplyAudits`, `aclui!CAdvancedListPage2::ApplyPermissions`, `aclui!CAdvancedListPage2::BuildAcl`, `aclui!CAdvancedListPage2::CanAclBeDisplayed`, `aclui!CAdvancedListPage2::CheckAuditPolicy`, `aclui!CAdvancedListPage2::EditAce`
 - **Signature:** `HWND CBNT_WINAPI GetActiveWindow()`
 
-- **Returns:** Type: HWND The return value is the handle to the active window attached to the calling thread's message queue. Otherwise, the return value is NULL .
+- **Returns:** The return value is the handle to the active window attached to the calling thread's message queue. Otherwise, the return value is NULL .
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetActiveWindow();
@@ -11011,7 +11011,7 @@ Build 26340 `Win32 USER subsystem` constant-return stub for `get alt tab info` i
 | 4 | `cchItemText` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of item text. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t pszItemTextBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeGetAltTabInfo(nullptr, 0, nullptr, pszItemTextBuf, 0U);
@@ -11031,14 +11031,14 @@ Retrieves status information for the specified window if it is the application-s
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window for which status information will be retrieved. This window must be the application-switching window. |
-| 1 | `iItem` | `std::int32_t` | `in` | `4/4B` | Type: int The index of the icon in the application-switching window. If the pszItemText parameter is not NULL , the name of the item is copied to the pszItemText string. If this parameter is –1, the name of the item is not copied. |
-| 2 | `pati` | `ALTTABINFO*` | `inout` | `8/4B` | Type: PALTTABINFO A pointer to an ALTTABINFO structure to receive the status information. Note that you must set the csSize member to sizeof(ALTTABINFO) before calling this function. |
-| 3 | `pszItemText` | `char*` | `out, opt` | `8/4B` | Type: LPTSTR The name of the item. If this parameter is NULL , the name of the item is not copied. |
-| 4 | `cchItemText` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size, in characters, of the pszItemText buffer. |
+| 0 | `hwnd` | `HWND` | `in, opt` | `8/4B` | A handle to the window for which status information will be retrieved. This window must be the application-switching window. |
+| 1 | `iItem` | `std::int32_t` | `in` | `4/4B` | The index of the icon in the application-switching window. If the pszItemText parameter is not NULL , the name of the item is copied to the pszItemText string. If this parameter is –1, the name of the item is not copied. |
+| 2 | `pati` | `ALTTABINFO*` | `inout` | `8/4B` | A pointer to an ALTTABINFO structure to receive the status information. Note that you must set the csSize member to sizeof(ALTTABINFO) before calling this function. |
+| 3 | `pszItemText` | `char*` | `out, opt` | `8/4B` | The name of the item. If this parameter is NULL , the name of the item is not copied. |
+| 4 | `cchItemText` | `std::uint32_t` | `in` | `4/4B` | The size, in characters, of the pszItemText buffer. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char pszItemTextBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeGetAltTabInfoA(nullptr, 0, nullptr, pszItemTextBuf, 0U);
@@ -11058,14 +11058,14 @@ Retrieves status information for the specified window if it is the application-s
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window for which status information will be retrieved. This window must be the application-switching window. |
-| 1 | `iItem` | `std::int32_t` | `in` | `4/4B` | Type: int The index of the icon in the application-switching window. If the pszItemText parameter is not NULL , the name of the item is copied to the pszItemText string. If this parameter is –1, the name of the item is not copied. |
-| 2 | `pati` | `ALTTABINFO*` | `inout` | `8/4B` | Type: PALTTABINFO A pointer to an ALTTABINFO structure to receive the status information. Note that you must set the csSize member to sizeof(ALTTABINFO) before calling this function. |
-| 3 | `pszItemText` | `wchar_t*` | `out, opt` | `8/4B` | Type: LPTSTR The name of the item. If this parameter is NULL , the name of the item is not copied. |
-| 4 | `cchItemText` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size, in characters, of the pszItemText buffer. |
+| 0 | `hwnd` | `HWND` | `in, opt` | `8/4B` | A handle to the window for which status information will be retrieved. This window must be the application-switching window. |
+| 1 | `iItem` | `std::int32_t` | `in` | `4/4B` | The index of the icon in the application-switching window. If the pszItemText parameter is not NULL , the name of the item is copied to the pszItemText string. If this parameter is –1, the name of the item is not copied. |
+| 2 | `pati` | `ALTTABINFO*` | `inout` | `8/4B` | A pointer to an ALTTABINFO structure to receive the status information. Note that you must set the csSize member to sizeof(ALTTABINFO) before calling this function. |
+| 3 | `pszItemText` | `wchar_t*` | `out, opt` | `8/4B` | The name of the item. If this parameter is NULL , the name of the item is not copied. |
+| 4 | `cchItemText` | `std::uint32_t` | `in` | `4/4B` | The size, in characters, of the pszItemText buffer. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t pszItemTextBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeGetAltTabInfoW(nullptr, 0, nullptr, pszItemTextBuf, 0U);
@@ -11161,9 +11161,9 @@ Determines whether a key is up or down at the time the function is called, and w
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `vKey` | `std::int32_t` | `in` | `4/4B` | Type: int The virtual-key code. For more information, see Virtual Key Codes . You can use left- and right-distinguishing constants to specify certain keys. See the Remarks section for further information. |
+| 0 | `vKey` | `std::int32_t` | `in` | `4/4B` | The virtual-key code. For more information, see Virtual Key Codes . You can use left- and right-distinguishing constants to specify certain keys. See the Remarks section for further information. |
 
-- **Returns:** Type: SHORT The most significant bit of the return value is set if the specified key is currently down.
+- **Returns:** The most significant bit of the return value is set if the specified key is currently down.
 - **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetAsyncKeyState(0);
@@ -11211,7 +11211,7 @@ Retrieves the DPI_AWARENESS value from a DPI_AWARENESS_CONTEXT . In `user32.dll`
 | 0 | `value` | `DPI_AWARENESS_CONTEXT` | `in` | `8/4B` | The DPI_AWARENESS_CONTEXT you want to examine. |
 
 - **Returns:** The DPI_AWARENESS . If the provided value is null or invalid, this method will return DPI_AWARENESS_INVALID .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetAwarenessFromDpiAwarenessContext(DPI_AWARENESS_CONTEXT{});
 if (res.has_value()) { /* consume *res */ }
@@ -11252,7 +11252,7 @@ Retrieves a handle to the window (if any) that has captured the mouse. Only one 
 - **Callers (274 across corpus):** `comctl32!COMCTL32_383`, `comctl32!sub_18000C93C`, `comctl32!sub_180019D78`, `comctl32!sub_18001DFC0`, `comctl32!sub_180020BA0`, `comctl32!sub_1800231B0`
 - **Signature:** `HWND CBNT_WINAPI GetCapture()`
 
-- **Returns:** Type: HWND The return value is a handle to the capture window associated with the current thread. If no window in the thread has captured the mouse, the return value is NULL .
+- **Returns:** The return value is a handle to the capture window associated with the current thread. If no window in the thread has captured the mouse, the return value is NULL .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetCapture();
@@ -11271,7 +11271,7 @@ Retrieves the time required to invert the caret's pixels. The user can set this 
 - **Callers (22 across corpus):** `comctl32!sub_1800238C0`, `dui70!DirectUI::CaretElement::_CreateAnimation`, `dwmghost!sub_180009C20`, `edgehtml!CWUCCaretAnimationClient::CreateHeartBeatAnimation`, `edgehtml!CCaretBase::SafeGetCaretBlinkTime`, `edgehtml!CSelectElement::SetCaretTimer`
 - **Signature:** `std::uint32_t CBNT_WINAPI GetCaretBlinkTime()`
 
-- **Returns:** Type: UINT If the function succeeds, the return value is the blink time, in milliseconds. A return value of INFINITE indicates that the caret does not blink. A return value is zero indicates that the function has failed. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the blink time, in milliseconds. A return value of INFINITE indicates that the caret does not blink. A return value is zero indicates that the function has failed. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetCaretBlinkTime();
@@ -11292,9 +11292,9 @@ Copies the caret's position to the specified POINT structure. In `user32.dll`, i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `point` | `POINT*` | `out` | `8/4B` | Type: LPPOINT A pointer to the POINT structure that is to receive the client coordinates of the caret. |
+| 0 | `point` | `POINT*` | `out` | `8/4B` | A pointer to the POINT structure that is to receive the client coordinates of the caret. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetCaretPos(nullptr);
@@ -11465,11 +11465,11 @@ Retrieves the specified value from the WNDCLASSEX structure associated with the 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The value to be retrieved. To retrieve a value from the extra class memory, specify the positive, zero-based byte offset of the value to be retrieved. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window and, indirectly, the class to which the window belongs. |
+| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | The value to be retrieved. To retrieve a value from the extra class memory, specify the positive, zero-based byte offset of the value to be retrieved. |
 
-- **Returns:** Type: ULONG_PTR If the function succeeds, the return value is the requested value. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is the requested value. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetClassLongPtrA(nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -11489,11 +11489,11 @@ Retrieves the specified value from the WNDCLASSEX structure associated with the 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The value to be retrieved. To retrieve a value from the extra class memory, specify the positive, zero-based byte offset of the value to be retrieved. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window and, indirectly, the class to which the window belongs. |
+| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | The value to be retrieved. To retrieve a value from the extra class memory, specify the positive, zero-based byte offset of the value to be retrieved. |
 
-- **Returns:** Type: ULONG_PTR If the function succeeds, the return value is the requested value. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `ERROR_INVALID_INDEX`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is the requested value. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `ERROR_INVALID_INDEX`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetClassLongPtrW(nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -11657,9 +11657,9 @@ Retrieves the screen coordinates of the rectangular area to which the cursor is 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rect` | `RECT*` | `out` | `8/4B` | Type: LPRECT A pointer to a RECT structure that receives the screen coordinates of the confining rectangle. The structure receives the dimensions of the screen if the cursor is not confined to a rectangle. |
+| 0 | `rect` | `RECT*` | `out` | `8/4B` | A pointer to a RECT structure that receives the screen coordinates of the confining rectangle. The structure receives the dimensions of the screen if the cursor is not confined to a rectangle. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetClipCursor(nullptr);
@@ -11676,7 +11676,7 @@ Routine `GetClipboardAccessToken` in the USER windowing and input subsystem (`us
 - **Direct Callees:** `win32u!NtUserGetClipboardAccessToken`
 - **Syscall Reach:** `NtUserGetClipboardAccessToken`
 - **Callers (2 across corpus):** `windows.applicationmodel.datatransfer!CHtmlLocalFileResolver::s_ValidateCallerAndClipboard`, `windows.immersiveshell.serviceprovider!<lambda_243134ae537f8278025a7e1ce3663f5d>::operator(`
-- **Signature:** `std::uintptr_t CBNT_WINAPI GetClipboardAccessToken(void* outputPointer, std::uint32_t desiredAccess)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GetClipboardAccessToken(void* windowResultPtr, std::uint32_t desiredAccess)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11705,10 +11705,10 @@ Retrieves data from the clipboard in a specified format. The clipboard must have
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `uFormat` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A clipboard format. For a description of the standard clipboard formats, see Standard Clipboard Formats . |
+| 0 | `uFormat` | `std::uint32_t` | `in` | `4/4B` | A clipboard format. For a description of the standard clipboard formats, see Standard Clipboard Formats . |
 
-- **Returns:** Type: HANDLE If the function succeeds, the return value is the handle to a clipboard object in the specified format. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `E_ACCESSDENIED`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is the handle to a clipboard object in the specified format. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `E_ACCESSDENIED`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetClipboardData(0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -11728,12 +11728,12 @@ Retrieves from the clipboard the name of the specified registered format. The fu
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `format` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The type of format to be retrieved. This parameter must not specify any of the predefined clipboard formats. |
-| 1 | `formatName` | `char*` | `out` | `8/4B` | Type: LPTSTR The buffer that is to receive the format name. |
-| 2 | `cchMaxCount` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum length, in characters, of the string to be copied to the buffer. If the name exceeds this limit, it is truncated. |
+| 0 | `format` | `std::uint32_t` | `in` | `4/4B` | The type of format to be retrieved. This parameter must not specify any of the predefined clipboard formats. |
+| 1 | `formatName` | `char*` | `out` | `8/4B` | The buffer that is to receive the format name. |
+| 2 | `cchMaxCount` | `std::int32_t` | `in` | `4/4B` | The maximum length, in characters, of the string to be copied to the buffer. If the name exceeds this limit, it is truncated. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the length, in characters, of the string copied to the buffer. If the function fails, the return value is zero, indicating that the requested format does not exist or is predefined. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is the length, in characters, of the string copied to the buffer. If the function fails, the return value is zero, indicating that the requested format does not exist or is predefined. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char formatNameBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeGetClipboardFormatNameA(0U, formatNameBuf, 0);
@@ -11754,11 +11754,11 @@ Retrieves from the clipboard the name of the specified registered format. The fu
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `format` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The type of format to be retrieved. This parameter must not specify any of the predefined clipboard formats. |
-| 1 | `formatName` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The buffer that is to receive the format name. |
-| 2 | `cchMaxCount` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum length, in characters, of the string to be copied to the buffer. If the name exceeds this limit, it is truncated. |
+| 0 | `format` | `std::uint32_t` | `in` | `4/4B` | The type of format to be retrieved. This parameter must not specify any of the predefined clipboard formats. |
+| 1 | `formatName` | `wchar_t*` | `out` | `8/4B` | The buffer that is to receive the format name. |
+| 2 | `cchMaxCount` | `std::int32_t` | `in` | `4/4B` | The maximum length, in characters, of the string to be copied to the buffer. If the name exceeds this limit, it is truncated. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the length, in characters, of the string copied to the buffer. If the function fails, the return value is zero, indicating that the requested format does not exist or is predefined. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the length, in characters, of the string copied to the buffer. If the function fails, the return value is zero, indicating that the requested format does not exist or is predefined. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t formatNameBuf[64]{};
@@ -11802,7 +11802,7 @@ Retrieves the window handle of the current owner of the clipboard. In `user32.dl
 - **Callers (18 across corpus):** `cbdhsvc!ClipboardOperationAppInfoStatics::TryGetCurrentClipb`, `mfc140d!CWnd::GetClipboardOwner`, `mfc140ud!CWnd::GetClipboardOwner`, `msftedit!CLightDTEngine::PasteDataObjectToRange`, `msftedit!CLightDTEngine::RenderAllClipboardFormats`, `mstscax!OleGetClipboardWithFallbackInternal`
 - **Signature:** `HWND CBNT_WINAPI GetClipboardOwner()`
 
-- **Returns:** Type: HWND If the function succeeds, the return value is the handle to the window that owns the clipboard. If the clipboard is not owned, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the handle to the window that owns the clipboard. If the clipboard is not owned, the return value is NULL . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetClipboardOwner();
@@ -11821,7 +11821,7 @@ Retrieves the clipboard sequence number for the current window station.
 - **Callers (4 across corpus):** `ole32!CreateClipDataObjectFromPersistedData`, `ole32!CreateWrapperClipDataObjectFromFormatsArray`, `ole32!GetClipDataObjectFromTLS`, `windows.applicationmodel.datatransfer!ClipboardApartmentStateOleImpl::s_WndProc`
 - **Signature:** `std::uint32_t CBNT_WINAPI GetClipboardSequenceNumber()`
 
-- **Returns:** Type: DWORD The return value is the clipboard sequence number. If you do not have WINSTA_ACCESSCLIPBOARD access to the window station, the function returns zero.
+- **Returns:** The return value is the clipboard sequence number. If you do not have WINSTA_ACCESSCLIPBOARD access to the window station, the function returns zero.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetClipboardSequenceNumber();
@@ -11840,7 +11840,7 @@ Retrieves the handle to the first window in the clipboard viewer chain.
 - **Callers (2 across corpus):** `mfc140d!CWnd::GetClipboardViewer`, `mfc140ud!CWnd::GetClipboardViewer`
 - **Signature:** `HWND CBNT_WINAPI GetClipboardViewer()`
 
-- **Returns:** Type: HWND If the function succeeds, the return value is the handle to the first window in the clipboard viewer chain. If there is no clipboard viewer, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the handle to the first window in the clipboard viewer chain. If there is no clipboard viewer, the return value is NULL . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetClipboardViewer();
@@ -11929,7 +11929,7 @@ Retrieves a handle to the current cursor. To get information on the global curso
 - **Callers (35 across corpus):** `cmdial32!sub_1800086D8`, `comctl32!sub_1800492A8`, `cryptui!CDlgAddPolicyServer::OnValidate`, `cryptui!CryptUIDlgViewCertificateW`, `d3d9!CCursor::Destroy`, `d3d9!CCursor::SetVisibility`
 - **Signature:** `HCURSOR CBNT_WINAPI GetCursor()`
 
-- **Returns:** Type: HCURSOR The return value is the handle to the current cursor. If there is no cursor, the return value is NULL .
+- **Returns:** The return value is the handle to the current cursor. If there is no cursor, the return value is NULL .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetCursor();
@@ -11946,7 +11946,7 @@ Routine `GetCursorFrameInfo` in the USER windowing and input subsystem (`user32.
 - **Direct Callees:** `user32!LoadIcoCur`, `win32u!NtUserGetCursorFrameInfo`
 - **Syscall Reach:** `NtUserGetCursorFrameInfo`
 - **Callers (3 across corpus):** `taskbar!NotifyIconUtilities::IsValidIcon`, `user32!xxxNextAniIconStep`, `user32!xxxSetStaticImage`
-- **Signature:** `std::uintptr_t CBNT_WINAPI GetCursorFrameInfo(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint32_t flags, std::uintptr_t contextValue3, std::uintptr_t contextValue4)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GetCursorFrameInfo(std::uintptr_t windowTarget, std::uintptr_t sourceString, std::uint32_t flags, std::uintptr_t windowExtent, std::uintptr_t windowContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11977,9 +11977,9 @@ Retrieves information about the global cursor. In `user32.dll`, it accepts 1 par
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pci` | `CURSORINFO*` | `inout` | `8/4B` | Type: PCURSORINFO A pointer to a CURSORINFO structure that receives the information. Note that you must set the cbSize member to sizeof(CURSORINFO) before calling this function. |
+| 0 | `pci` | `CURSORINFO*` | `inout` | `8/4B` | A pointer to a CURSORINFO structure that receives the information. Note that you must set the cbSize member to sizeof(CURSORINFO) before calling this function. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetCursorInfo(nullptr);
@@ -12000,9 +12000,9 @@ Retrieves the position of the mouse cursor, in screen coordinates. In `user32.dl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `point` | `POINT*` | `out` | `8/4B` | Type: LPPOINT A pointer to a POINT structure that receives the screen coordinates of the cursor. |
+| 0 | `point` | `POINT*` | `out` | `8/4B` | A pointer to a POINT structure that receives the screen coordinates of the cursor. |
 
-- **Returns:** Type: BOOL Returns nonzero if successful or zero otherwise. To get extended error information, call GetLastError .
+- **Returns:** Returns nonzero if successful or zero otherwise. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetCursorPos(nullptr);
@@ -12079,7 +12079,7 @@ Routine `GetDCompositionHwndBitmap` in the USER windowing and input subsystem (`
 - **Direct Callees:** `win32u!NtUserGetDCompositionHwndBitmap`
 - **Syscall Reach:** `NtUserGetDCompositionHwndBitmap`
 - **Callers (1 across corpus):** `dcomp!DirectComposition::CDevice::CreateSurfaceFromHwnd`
-- **Signature:** `HANDLE CBNT_WINAPI GetDCompositionHwndBitmap(HWND windowHandle, void* outputPointer)`
+- **Signature:** `HANDLE CBNT_WINAPI GetDCompositionHwndBitmap(HWND windowHandle, void* windowResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12129,7 +12129,7 @@ Retrieves a handle to the desktop window. The desktop window covers the entire s
 - **Callers (465 across corpus):** `advpack!DirDlgProc`, `advpack!SaveRestoreProgressDlgProc`, `appverifui!CenterDlg`, `appverifui!EnableScroll`, `atl!ATL::CAxHostWindow::get_Font`, `bcastdvruserservice!Windows::Media::Capture::Internal::CaptureTargetInfo`
 - **Signature:** `HWND CBNT_WINAPI GetDesktopWindow()`
 
-- **Returns:** Type: HWND The return value is a handle to the desktop window.
+- **Returns:** The return value is a handle to the desktop window.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetDesktopWindow();
@@ -12147,7 +12147,7 @@ Retrieves the system's dialog base units, which are the average width and height
 - **Callers (28 across corpus):** `comdlg32!AddNetButton`, `cryptui!CACUIControl::_DoExpando`, `dsquery!sub_1800120D8`, `ieframe!CAutoComplete::_CommonInit`, `mfc140!CDialogTemplate::GetSizeInPixels`, `mfc140d!CDialogTemplate::GetSizeInPixels`
 - **Signature:** `std::int32_t CBNT_WINAPI GetDialogBaseUnits()`
 
-- **Returns:** Type: LONG The function returns the dialog base units. The low-order word of the return value contains the horizontal dialog box base unit, and the high-order word contains the vertical dialog box base unit.
+- **Returns:** The function returns the dialog base units. The low-order word of the return value contains the horizontal dialog box base unit, and the high-order word contains the vertical dialog box base unit.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetDialogBaseUnits();
@@ -12238,8 +12238,8 @@ The GetDisplayConfigBufferSizes function retrieves the size of the buffers that 
 | 1 | `numPathArrayElements` | `std::uint32_t*` | `out` | `8/4B` | Pointer to a variable that receives the number of elements in the path information table. The pNumPathArrayElements parameter value is then used by a subsequent call to the QueryDisplayConfig function. This parameter cannot be NULL . |
 | 2 | `numModeInfoArrayElements` | `std::uint32_t*` | `out` | `8/4B` | Pointer to a variable that receives the number of elements in the mode information table. The pNumModeInfoArrayElements parameter value is then used by a subsequent call to the QueryDisplayConfig function. This parameter cannot be NULL . |
 
-- **Returns:** The function returns one of the following return codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_ACCESS_DENIED`, `ERROR_GEN_FAILURE`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
+- **Returns:** The function returns one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_ACCESS_DENIED`, `ERROR_GEN_FAILURE`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
 ```cpp
 std::uint32_t numPathArrayElementsVal{};
 std::uint32_t numModeInfoArrayElementsVal{};
@@ -12407,7 +12407,7 @@ Retrieves the current double-click time for the mouse. A double-click is a serie
 - **Callers (99 across corpus):** `applicationframe!sub_180039B68`, `comctl32!COMCTL32_382`, `comctl32!TimerFunc`, `comctl32!sub_18002A890`, `comctl32!sub_18002AC18`, `comctl32!sub_1800312A0`
 - **Signature:** `std::uint32_t CBNT_WINAPI GetDoubleClickTime()`
 
-- **Returns:** Type: UINT The return value specifies the current double-click time, in milliseconds. The maximum return value is 5000 milliseconds.
+- **Returns:** The return value specifies the current double-click time, in milliseconds. The maximum return value is 5000 milliseconds.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetDoubleClickTime();
@@ -12456,7 +12456,7 @@ Routine `GetDpiForMonitorInternal` in the USER windowing and input subsystem (`u
 | 3 | `dpiY` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing dpi y storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_BAD_ARGUMENTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_BAD_ARGUMENTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t dpiXVal{};
 std::uint32_t dpiYVal{};
@@ -12564,7 +12564,7 @@ Retrieves the handle to the window that has the keyboard focus, if the window is
 - **Callers (878 across corpus):** `accessibilitycpl!FrameProvider::OptionallyTakeInitialFocus`, `aclui!DirectUI::MultiSelect::SpecialCharacter`, `actioncentercpl!FrameProvider::OptionallyTakeInitialFocus`, `appmgr!sub_1800039A8`, `atl!ATL::CAxHostWindow::OnSetFocus`, `autoplay!sub_18000BE70`
 - **Signature:** `HWND CBNT_WINAPI GetFocus()`
 
-- **Returns:** Type: HWND The return value is the handle to the window with the keyboard focus. If the calling thread's message queue does not have an associated window with the keyboard focus, the return value is NULL .
+- **Returns:** The return value is the handle to the window with the keyboard focus. If the calling thread's message queue does not have an associated window with the keyboard focus, the return value is NULL .
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetFocus();
@@ -12583,7 +12583,7 @@ Retrieves a handle to the foreground window (the window with which the user is c
 - **Callers (416 across corpus):** `activationmanager!ApplicationActivationImpl::IsAppForeground`, `applicationframe!sub_180034D3C`, `bcastdvruserservice!Windows::Media::Capture::Internal::CaptureHelpers::G`, `bcastdvruserservice!Windows::Media::Capture::Internal::CScreenshot::Take`, `cbdhsvc!ClipboardOperationAppInfoStatics::TryGetApplicationI`, `cbdhsvc!ClipboardOperationAppInfoStatics::TryGetForegroundIn`
 - **Signature:** `HWND CBNT_WINAPI GetForegroundWindow()`
 
-- **Returns:** Type: HWND The return value is a handle to the foreground window. The foreground window can be NULL in certain circumstances, such as when a window is losing activation.
+- **Returns:** The return value is a handle to the foreground window. The foreground window can be NULL in certain circumstances, such as when a window is losing activation.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetForegroundWindow();
@@ -12667,7 +12667,7 @@ Retrieves additional information about a gesture from its GESTUREINFO handle.
 | 2 | `pExtraArgs` | `std::uint8_t*` | `out` | `8/4B` | A pointer to the extra argument information. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `ERROR_NO_DATA`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_NO_DATA`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetGestureExtraArgs(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12692,7 +12692,7 @@ Retrieves a GESTUREINFO structure given a handle to the gesture information.
 | 1 | `pGestureInfo` | `void*` | `out` | `8/4B` | A pointer to the gesture information structure. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetGestureInfo(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12736,10 +12736,10 @@ Retrieves information about the specified icon or cursor. In `user32.dll`, it ac
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hIcon` | `HICON` | `in` | `8/4B` | Type: HICON A handle to the icon or cursor. To retrieve information about a standard icon or cursor, specify the identifier beginning with the IDI\_ prefix or the identifier beginning with the IDC\_ prefix in this parameter. |
-| 1 | `piconinfo` | `ICONINFO*` | `out` | `8/4B` | Type: PICONINFO A pointer to an ICONINFO structure. The function fills in the structure's members. |
+| 0 | `hIcon` | `HICON` | `in` | `8/4B` | A handle to the icon or cursor. To retrieve information about a standard icon or cursor, specify the identifier beginning with the IDI\_ prefix or the identifier beginning with the IDC\_ prefix in this parameter. |
+| 1 | `piconinfo` | `ICONINFO*` | `out` | `8/4B` | A pointer to an ICONINFO structure. The function fills in the structure's members. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero and the function fills in the members of the specified ICONINFO structure. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero and the function fills in the members of the specified ICONINFO structure. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetIconInfo(nullptr, nullptr);
@@ -12759,11 +12759,11 @@ Retrieves information about the specified icon or cursor. GetIconInfoEx extends 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hicon` | `HICON` | `in` | `8/4B` | Type: HICON A handle to the icon or cursor. To retrieve information about a standard icon or cursor, specify the identifier beginning with the IDI\_ prefix or the identifier beginning with the IDC\_ prefix in this parameter. |
-| 1 | `piconinfo` | `void*` | `inout` | `8/4B` | Type: PICONINFOEX When this method returns, contains a pointer to an ICONINFOEX structure. The function fills in the structure's members. |
+| 0 | `hicon` | `HICON` | `in` | `8/4B` | A handle to the icon or cursor. To retrieve information about a standard icon or cursor, specify the identifier beginning with the IDI\_ prefix or the identifier beginning with the IDC\_ prefix in this parameter. |
+| 1 | `piconinfo` | `void*` | `inout` | `8/4B` | When this method returns, contains a pointer to an ICONINFOEX structure. The function fills in the structure's members. |
 
-- **Returns:** Type: BOOL TRUE indicates success, FALSE indicates failure.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** TRUE indicates success, FALSE indicates failure.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetIconInfoExA(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12783,11 +12783,11 @@ Retrieves information about the specified icon or cursor. GetIconInfoEx extends 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hicon` | `HICON` | `in` | `8/4B` | Type: HICON A handle to the icon or cursor. To retrieve information about a standard icon or cursor, specify the identifier beginning with the IDI\_ prefix or the identifier beginning with the IDC\_ prefix in this parameter. |
-| 1 | `piconinfo` | `void*` | `inout` | `8/4B` | Type: PICONINFOEX When this method returns, contains a pointer to an ICONINFOEX structure. The function fills in the structure's members. |
+| 0 | `hicon` | `HICON` | `in` | `8/4B` | A handle to the icon or cursor. To retrieve information about a standard icon or cursor, specify the identifier beginning with the IDI\_ prefix or the identifier beginning with the IDC\_ prefix in this parameter. |
+| 1 | `piconinfo` | `void*` | `inout` | `8/4B` | When this method returns, contains a pointer to an ICONINFOEX structure. The function fills in the structure's members. |
 
-- **Returns:** Type: BOOL TRUE indicates success, FALSE indicates failure.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** TRUE indicates success, FALSE indicates failure.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetIconInfoExW(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12847,7 +12847,7 @@ Determines whether there are mouse-button or keyboard messages in the calling th
 - **Callers (2 across corpus):** `dinput!StartAddress`, `dinput8!StartAddress`
 - **Signature:** `std::int32_t CBNT_WINAPI GetInputState()`
 
-- **Returns:** Type: BOOL If the queue contains one or more new mouse-button or keyboard messages, the return value is nonzero. If there are no new mouse-button or keyboard messages in the queue, the return value is zero.
+- **Returns:** If the queue contains one or more new mouse-button or keyboard messages, the return value is nonzero. If there are no new mouse-button or keyboard messages in the queue, the return value is zero.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetInputState();
@@ -12888,7 +12888,7 @@ Retrieves the current code page. Note This function is provided only for compati
 - **Direct Callees:** `kernelbase!GetOEMCP`
 - **Signature:** `std::uint32_t CBNT_WINAPI GetKBCodePage()`
 
-- **Returns:** Type: UINT The return value is an OEM code-page identifier, or it is the default identifier if the registry value is not readable. For a list of OEM code-page identifiers, see Code Page Identifiers .
+- **Returns:** The return value is an OEM code-page identifier, or it is the default identifier if the registry value is not readable. For a list of OEM code-page identifiers, see Code Page Identifiers .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetKBCodePage();
@@ -12909,12 +12909,12 @@ Retrieves a string that represents the name of a key. In `user32.dll`, it accept
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `lParam` | `std::int32_t` | `in` | `4/4B` | Type: LONG The second parameter of the keyboard message (such as WM_KEYDOWN ) to be processed. |
-| 1 | `string` | `char*` | `out` | `8/4B` | Type: LPTSTR The buffer that will receive the key name. |
-| 2 | `cchSize` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum length, in characters, of the key name, including the terminating null character. (This parameter should be equal to the size of the buffer pointed to by the lpString parameter.) |
+| 0 | `lParam` | `std::int32_t` | `in` | `4/4B` | The second parameter of the keyboard message (such as WM_KEYDOWN ) to be processed. |
+| 1 | `string` | `char*` | `out` | `8/4B` | The buffer that will receive the key name. |
+| 2 | `cchSize` | `std::int32_t` | `in` | `4/4B` | The maximum length, in characters, of the key name, including the terminating null character. (This parameter should be equal to the size of the buffer pointed to by the lpString parameter.) |
 
-- **Returns:** Type: int If the function succeeds, a null-terminated string is copied into the specified buffer, and the return value is the length of the string, in characters, not counting the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If the function succeeds, a null-terminated string is copied into the specified buffer, and the return value is the length of the string, in characters, not counting the terminating null character.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char stringBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeGetKeyNameTextA(0, stringBuf, 0);
@@ -12935,11 +12935,11 @@ Retrieves a string that represents the name of a key. In `user32.dll`, it accept
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `lParam` | `std::int32_t` | `in` | `4/4B` | Type: LONG The second parameter of the keyboard message (such as WM_KEYDOWN ) to be processed. |
-| 1 | `string` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The buffer that will receive the key name. |
-| 2 | `cchSize` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum length, in characters, of the key name, including the terminating null character. (This parameter should be equal to the size of the buffer pointed to by the lpString parameter.) |
+| 0 | `lParam` | `std::int32_t` | `in` | `4/4B` | The second parameter of the keyboard message (such as WM_KEYDOWN ) to be processed. |
+| 1 | `string` | `wchar_t*` | `out` | `8/4B` | The buffer that will receive the key name. |
+| 2 | `cchSize` | `std::int32_t` | `in` | `4/4B` | The maximum length, in characters, of the key name, including the terminating null character. (This parameter should be equal to the size of the buffer pointed to by the lpString parameter.) |
 
-- **Returns:** Type: int If the function succeeds, a null-terminated string is copied into the specified buffer, and the return value is the length of the string, in characters, not counting the terminating null character.
+- **Returns:** If the function succeeds, a null-terminated string is copied into the specified buffer, and the return value is the length of the string, in characters, not counting the terminating null character.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t stringBuf[64]{};
@@ -12961,9 +12961,9 @@ Retrieves the status of the specified virtual key. The status specifies whether 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `nVirtKey` | `std::int32_t` | `in` | `4/4B` | Type: int A virtual key. If the desired virtual key is a letter or digit (A through Z, a through z, or 0 through 9), nVirtKey must be set to the ASCII value of that character. |
+| 0 | `nVirtKey` | `std::int32_t` | `in` | `4/4B` | A virtual key. If the desired virtual key is a letter or digit (A through Z, a through z, or 0 through 9), nVirtKey must be set to the ASCII value of that character. |
 
-- **Returns:** Type: SHORT The return value specifies the status of the specified virtual key, as follows: If the high-order bit is 1, the key is down; otherwise, it is up.
+- **Returns:** The return value specifies the status of the specified virtual key, as follows: If the high-order bit is 1, the key is down; otherwise, it is up.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetKeyState(0);
@@ -12984,9 +12984,9 @@ Retrieves the active input locale identifier (formerly called the keyboard layou
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idThread` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The identifier of the thread to query, or 0 for the current thread. |
+| 0 | `idThread` | `std::uint32_t` | `in` | `4/4B` | The identifier of the thread to query, or 0 for the current thread. |
 
-- **Returns:** Type: HKL The return value is the input locale identifier for the thread. The low word contains a Language Identifier for the input language and the high word contains a device handle to the physical layout of the keyboard.
+- **Returns:** The return value is the input locale identifier for the thread. The low word contains a Language Identifier for the input language and the high word contains a device handle to the physical layout of the keyboard.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetKeyboardLayout(0U);
@@ -13007,10 +13007,10 @@ Retrieves the input locale identifiers (formerly called keyboard layout handles)
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `nBuff` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum number of handles that the buffer can hold. |
-| 1 | `list` | `void*` | `out` | `8/4B` | Type: HKL* A pointer to the buffer that receives the array of input locale identifiers. |
+| 0 | `nBuff` | `std::int32_t` | `in` | `4/4B` | The maximum number of handles that the buffer can hold. |
+| 1 | `list` | `void*` | `out` | `8/4B` | A pointer to the buffer that receives the array of input locale identifiers. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the number of input locale identifiers copied to the buffer or, if nBuff is zero, the return value is the size, in array elements, of the buffer needed to receive all current input locale identifiers.
+- **Returns:** If the function succeeds, the return value is the number of input locale identifiers copied to the buffer or, if nBuff is zero, the return value is the size, in array elements, of the buffer needed to receive all current input locale identifiers.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetKeyboardLayoutList(0, nullptr);
@@ -13031,10 +13031,10 @@ Retrieves the name of the active input locale identifier (formerly called the ke
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pwszKLID` | `char*` | `out` | `8/4B` | Type: LPTSTR The buffer (of at least KL_NAMELENGTH characters in length) that receives the name of the input locale identifier, including the terminating null character. |
+| 0 | `pwszKLID` | `char*` | `out` | `8/4B` | The buffer (of at least KL_NAMELENGTH characters in length) that receives the name of the input locale identifier, including the terminating null character. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 char pwszKLIDBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeGetKeyboardLayoutNameA(pwszKLIDBuf);
@@ -13055,9 +13055,9 @@ Retrieves the name of the active input locale identifier (formerly called the ke
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pwszKLID` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The buffer (of at least KL_NAMELENGTH characters in length) that receives the name of the input locale identifier, including the terminating null character. |
+| 0 | `pwszKLID` | `wchar_t*` | `out` | `8/4B` | The buffer (of at least KL_NAMELENGTH characters in length) that receives the name of the input locale identifier, including the terminating null character. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pwszKLIDBuf[64]{};
@@ -13079,9 +13079,9 @@ Copies the status of the 256 virtual keys to the specified buffer. In `user32.dl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `keyState` | `std::uint8_t*` | `out` | `8/4B` | Type: PBYTE The 256-byte array that receives the status data for each virtual key. |
+| 0 | `keyState` | `std::uint8_t*` | `out` | `8/4B` | The 256-byte array that receives the status data for each virtual key. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetKeyboardState(nullptr);
@@ -13102,9 +13102,9 @@ Retrieves information about the current keyboard. In `user32.dll`, it accepts 1 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `nTypeFlag` | `std::int32_t` | `in` | `4/4B` | Type: int The type of keyboard information to be retrieved. This parameter can be one of the following values. |
+| 0 | `nTypeFlag` | `std::int32_t` | `in` | `4/4B` | The type of keyboard information to be retrieved. This parameter can be one of the following values. |
 
-- **Returns:** Type: int If the function succeeds, the return value specifies the requested information. If the function fails and nTypeFlag is not 1, the return value is 0; 0 is a valid return value when nTypeFlag is 1 (keyboard subtype). To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value specifies the requested information. If the function fails and nTypeFlag is not 1, the return value is 0; 0 is a valid return value when nTypeFlag is 1 (keyboard subtype). To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetKeyboardType(0);
@@ -13152,10 +13152,10 @@ Retrieves the time of the last input event. In `user32.dll`, it accepts 1 parame
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `plii` | `LASTINPUTINFO*` | `out` | `8/4B` | Type: PLASTINPUTINFO A pointer to a LASTINPUTINFO structure that receives the time of the last input event. |
+| 0 | `plii` | `LASTINPUTINFO*` | `out` | `8/4B` | A pointer to a LASTINPUTINFO structure that receives the time of the last input event. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetLastInputInfo(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13228,7 +13228,7 @@ Routine `GetMagnificationDesktopColorEffect` in the USER windowing and input sub
 - **Direct Callees:** `ntdll!memset`, `win32u!NtUserMagGetContextInformation`
 - **Syscall Reach:** `NtUserMagGetContextInformation`
 - **Callers (1 across corpus):** `magnification!MagGetFullscreenColorEffect`
-- **Signature:** `std::uintptr_t CBNT_WINAPI GetMagnificationDesktopColorEffect(std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GetMagnificationDesktopColorEffect(std::uintptr_t windowState)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13251,7 +13251,7 @@ Routine `GetMagnificationDesktopMagnification` in the USER windowing and input s
 - **Direct Callees:** `win32u!NtUserMagGetContextInformation`
 - **Syscall Reach:** `NtUserMagGetContextInformation`
 - **Callers (1 across corpus):** `magnification!CDesktopMag::MagGetDesktopTransform`
-- **Signature:** `std::uintptr_t CBNT_WINAPI GetMagnificationDesktopMagnification(std::uint64_t* outQword, std::int32_t* outInt, std::uint32_t* outValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GetMagnificationDesktopMagnification(std::uint64_t* outQword, std::int32_t* outInt, std::uint32_t* windowValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13307,7 +13307,7 @@ Routine `GetMagnificationDesktopSamplingMode` in the USER windowing and input su
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~16 decompiled lines.
 - **Direct Callees:** `win32u!NtUserMagGetContextInformation`
 - **Syscall Reach:** `NtUserMagGetContextInformation`
-- **Signature:** `std::uintptr_t CBNT_WINAPI GetMagnificationDesktopSamplingMode(std::uint32_t* outValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GetMagnificationDesktopSamplingMode(std::uint32_t* windowValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13358,7 +13358,7 @@ Routine `GetMagnificationLensCtxInformation` in the USER windowing and input sub
 - **Direct Callees:** `win32u!NtUserMagGetContextInformation`
 - **Syscall Reach:** `NtUserMagGetContextInformation`
 - **Callers (2 across corpus):** `magnification!Magnifier_WndProc`, `magnification!CMilMagnifier::UpdateContentSurfaces`
-- **Signature:** `std::uintptr_t CBNT_WINAPI GetMagnificationLensCtxInformation(HWND windowHandle, std::uint32_t operationClass, const void* inputBuffer, void* outputPointer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GetMagnificationLensCtxInformation(HWND windowHandle, std::uint32_t operationClass, const void* inputBuffer, void* windowResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13444,7 +13444,7 @@ Retrieves the dimensions of the default check-mark bitmap. The system displays t
 - **Callers (6 across corpus):** `mfc140!CCmdUI::SetRadio`, `mfc140d!_AfxLoadDotBitmap`, `mfc140u!CCmdUI::SetRadio`, `mfc140ud!_AfxLoadDotBitmap`, `mfc42!_AfxLoadDotBitmap`, `mfc42u!_AfxLoadDotBitmap`
 - **Signature:** `std::int32_t CBNT_WINAPI GetMenuCheckMarkDimensions()`
 
-- **Returns:** Type: LONG The return value specifies the height and width, in pixels, of the default check-mark bitmap. The high-order word contains the height; the low-order word contains the width.
+- **Returns:** The return value specifies the height and width, in pixels, of the default check-mark bitmap. The high-order word contains the height; the low-order word contains the width.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMenuCheckMarkDimensions();
@@ -13788,13 +13788,13 @@ Retrieves a message from the calling thread's message queue. The function dispat
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `msg` | `MSG*` | `out` | `8/4B` | Type: LPMSG A pointer to an MSG structure that receives message information from the thread's message queue. |
-| 1 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window whose messages are to be retrieved. The window must belong to the current thread. |
-| 2 | `wMsgFilterMin` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The integer value of the lowest message value to be retrieved. Use WM_KEYFIRST (0x0100) to specify the first keyboard message or WM_MOUSEFIRST (0x0200) to specify the first mouse message. |
-| 3 | `wMsgFilterMax` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The integer value of the highest message value to be retrieved. Use WM_KEYLAST to specify the last keyboard message or WM_MOUSELAST to specify the last mouse message. |
+| 0 | `msg` | `MSG*` | `out` | `8/4B` | A pointer to an MSG structure that receives message information from the thread's message queue. |
+| 1 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the window whose messages are to be retrieved. The window must belong to the current thread. |
+| 2 | `wMsgFilterMin` | `std::uint32_t` | `in` | `4/4B` | The integer value of the lowest message value to be retrieved. Use WM_KEYFIRST (0x0100) to specify the first keyboard message or WM_MOUSEFIRST (0x0200) to specify the first mouse message. |
+| 3 | `wMsgFilterMax` | `std::uint32_t` | `in` | `4/4B` | The integer value of the highest message value to be retrieved. Use WM_KEYLAST to specify the last keyboard message or WM_MOUSELAST to specify the last mouse message. |
 
-- **Returns:** Type: BOOL If the function retrieves a message other than WM_QUIT , the return value is nonzero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function retrieves a message other than WM_QUIT , the return value is nonzero.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMessageA(nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13812,7 +13812,7 @@ Retrieves the extra message information for the current thread. Extra message in
 - **Callers (35 across corpus):** `applicationframe!sub_18006CCA8`, `edgehtml!CDoc::OnMouseMessage`, `explorerframe!ImmersiveContextMenuHelper::ApplyOwnerDrawToMenu`, `explorerframe!CNscTree::_SubClassTreeWndProc`, `ieframe!CBrowserFrame::FrameMessagePump`, `ieframe!CULVWindow::OnTouch`
 - **Signature:** `std::intptr_t CBNT_WINAPI GetMessageExtraInfo()`
 
-- **Returns:** Type: LPARAM The return value specifies the extra information. The meaning of the extra information is device specific.
+- **Returns:** The return value specifies the extra information. The meaning of the extra information is device specific.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMessageExtraInfo();
@@ -13831,7 +13831,7 @@ Retrieves the cursor position for the last message retrieved by the GetMessage f
 - **Callers (98 across corpus):** `admtmpl!CFilterDialog::FilterDlgProc`, `comctl32!TimerFunc`, `comctl32!sub_18000D328`, `comctl32!sub_180029A80`, `comctl32!sub_1800465A4`, `comctl32!sub_180047AC0`
 - **Signature:** `std::uint32_t CBNT_WINAPI GetMessagePos()`
 
-- **Returns:** Type: DWORD The return value specifies the x- and y-coordinates of the cursor position. The x-coordinate is the low order short and the y-coordinate is the high-order short .
+- **Returns:** The return value specifies the x- and y-coordinates of the cursor position. The x-coordinate is the low order short and the y-coordinate is the high-order short .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMessagePos();
@@ -13850,7 +13850,7 @@ Retrieves the message time for the last message retrieved by the GetMessage func
 - **Callers (102 across corpus):** `comctl32!sub_18000D238`, `comctl32!sub_18000D298`, `comctl32!sub_18000D394`, `comctl32!sub_18000D504`, `comdlg32!CFileOpenSave::HandleTab`, `dinput!sub_18000A4F0`
 - **Signature:** `std::int32_t CBNT_WINAPI GetMessageTime()`
 
-- **Returns:** Type: LONG The return value specifies the message time.
+- **Returns:** The return value specifies the message time.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMessageTime();
@@ -13871,13 +13871,13 @@ Retrieves a message from the calling thread's message queue. The function dispat
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `msg` | `MSG*` | `out` | `8/4B` | Type: LPMSG A pointer to an MSG structure that receives message information from the thread's message queue. |
-| 1 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window whose messages are to be retrieved. The window must belong to the current thread. |
-| 2 | `wMsgFilterMin` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The integer value of the lowest message value to be retrieved. Use WM_KEYFIRST (0x0100) to specify the first keyboard message or WM_MOUSEFIRST (0x0200) to specify the first mouse message. |
-| 3 | `wMsgFilterMax` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The integer value of the highest message value to be retrieved. Use WM_KEYLAST to specify the last keyboard message or WM_MOUSELAST to specify the last mouse message. |
+| 0 | `msg` | `MSG*` | `out` | `8/4B` | A pointer to an MSG structure that receives message information from the thread's message queue. |
+| 1 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the window whose messages are to be retrieved. The window must belong to the current thread. |
+| 2 | `wMsgFilterMin` | `std::uint32_t` | `in` | `4/4B` | The integer value of the lowest message value to be retrieved. Use WM_KEYFIRST (0x0100) to specify the first keyboard message or WM_MOUSEFIRST (0x0200) to specify the first mouse message. |
+| 3 | `wMsgFilterMax` | `std::uint32_t` | `in` | `4/4B` | The integer value of the highest message value to be retrieved. Use WM_KEYLAST to specify the last keyboard message or WM_MOUSELAST to specify the last mouse message. |
 
-- **Returns:** Type: BOOL If the function retrieves a message other than WM_QUIT , the return value is nonzero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function retrieves a message other than WM_QUIT , the return value is nonzero.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMessageW(nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13901,7 +13901,7 @@ The GetMonitorInfo function retrieves information about a display monitor.
 | 1 | `mi` | `MONITORINFO*` | `out` | `8/4B` | A pointer to a MONITORINFO or MONITORINFOEX structure that receives information about the specified display monitor. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMonitorInfoA(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13925,7 +13925,7 @@ The GetMonitorInfo function retrieves information about a display monitor.
 | 1 | `mi` | `MONITORINFO*` | `out` | `8/4B` | A pointer to a MONITORINFO or MONITORINFOEX structure that receives information about the specified display monitor. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_MONITOR_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_MONITOR_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMonitorInfoW(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13944,13 +13944,13 @@ Retrieves a history of up to 64 previous coordinates of the mouse or pen.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `cbSize` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size, in bytes, of the MOUSEMOVEPOINT structure. |
-| 1 | `point` | `void*` | `in` | `8/4B` | Type: LPMOUSEMOVEPOINT A pointer to a MOUSEMOVEPOINT structure containing valid mouse coordinates (in screen coordinates). |
-| 2 | `buf` | `void*` | `out` | `8/4B` | Type: LPMOUSEMOVEPOINT A pointer to a buffer that will receive the points. It should be at least cbSize * nBufPoints in size. |
-| 3 | `nBufPoints` | `std::int32_t` | `in` | `4/4B` | Type: int The number of points to be retrieved. |
-| 4 | `resolution` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The resolution desired. This parameter can be one of the following values. |
+| 0 | `cbSize` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the MOUSEMOVEPOINT structure. |
+| 1 | `point` | `void*` | `in` | `8/4B` | A pointer to a MOUSEMOVEPOINT structure containing valid mouse coordinates (in screen coordinates). |
+| 2 | `buf` | `void*` | `out` | `8/4B` | A pointer to a buffer that will receive the points. It should be at least cbSize * nBufPoints in size. |
+| 3 | `nBufPoints` | `std::int32_t` | `in` | `4/4B` | The number of points to be retrieved. |
+| 4 | `resolution` | `std::uint32_t` | `in` | `4/4B` | The resolution desired. This parameter can be one of the following values. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the number of points in the buffer. Otherwise, the function returns –1. For extended error information, your application can call GetLastError .
+- **Returns:** If the function succeeds, the return value is the number of points in the buffer. Otherwise, the function returns –1. For extended error information, your application can call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMouseMovePointsEx(0U, nullptr, nullptr, 0, 0U);
@@ -14025,7 +14025,7 @@ Retrieves the handle to the window that currently has the clipboard open.
 - **Callers (3 across corpus):** `mfc140d!CWnd::GetOpenClipboardWindow`, `mfc140ud!CWnd::GetOpenClipboardWindow`, `ole32!CanRetrieveOle2FromOle1`
 - **Signature:** `HWND CBNT_WINAPI GetOpenClipboardWindow()`
 
-- **Returns:** Type: HWND If the function succeeds, the return value is the handle to the window that has the clipboard open. If no window has the clipboard open, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the handle to the window that has the clipboard open. If no window has the clipboard open, the return value is NULL . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetOpenClipboardWindow();
@@ -14073,9 +14073,9 @@ Retrieves the position of the cursor in physical coordinates. In `user32.dll`, i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `point` | `POINT*` | `out` | `8/4B` | Type: LPPOINT The position of the cursor, in physical coordinates. |
+| 0 | `point` | `POINT*` | `out` | `8/4B` | The position of the cursor, in physical coordinates. |
 
-- **Returns:** Type: BOOL TRUE if successful; otherwise FALSE . GetLastError can be called to get more information about any error that is generated.
+- **Returns:** TRUE if successful; otherwise FALSE . GetLastError can be called to get more information about any error that is generated.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetPhysicalCursorPos(nullptr);
@@ -14265,7 +14265,7 @@ Gets information about the pointer devices attached to the system. In `user32.dl
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetPointerDevices`
 - **Syscall Reach:** `NtUserGetPointerDevices`
-- **Callers (18 across corpus):** `settingsenvironment.desktop!SystemSettings::Environment::Is4PointTouchDevicePres`, `settingshandlers_desktoptaskbar!sub_1800347C8`, `settingshandlers_pen!`anonymous namespace'::IsPenPresent`, `shell32!TaskCondEval_IsPenAvailable`, `shell32!TaskCondEval_IsTouchAvailable`, `shell32!CControlPanelFolder::_IsDigitizerAttached`
+- **Callers (18 across corpus):** `settingsenvironment.desktop!SystemSettings::Environment::Is4PointTouchDevicePres`, `settingshandlers_desktoptaskbar!sub_1800347C8`, `` settingshandlers_pen!`anonymous namespace'::IsPenPresent ``, `shell32!TaskCondEval_IsPenAvailable`, `shell32!TaskCondEval_IsTouchAvailable`, `shell32!CControlPanelFolder::_IsDigitizerAttached`
 - **Signature:** `std::int32_t CBNT_WINAPI GetPointerDevices(std::uint32_t* deviceCount, void* pointerDevices)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -14300,7 +14300,7 @@ Build 26340 `Win32 USER subsystem` constant-return stub for `get pointer frame a
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint64_t outQwordVal{};
 const auto res = CbNt::Layers::User32::InvokeGetPointerFrameArrivalTimes(0U, 0U, &outQwordVal);
@@ -14527,7 +14527,7 @@ Routine `GetPointerFrameTouchpadInfoHistory` in the USER windowing and input sub
 - **Direct Callees:** `win32u!NtUserGetPointerInfoList`
 - **Syscall Reach:** `NtUserGetPointerInfoList`
 - **Callers (1 across corpus):** `twinui!TouchpadGestureInputProvider::_ProcessPointerFrame`
-- **Signature:** `std::uintptr_t CBNT_WINAPI GetPointerFrameTouchpadInfoHistory(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, POINTER_TOUCH_INFO* address)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GetPointerFrameTouchpadInfoHistory(std::uintptr_t PointerId, std::uintptr_t EntriesCount, std::uintptr_t PointerCount, POINTER_TOUCH_INFO* address)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14805,10 +14805,10 @@ Retrieves the first available clipboard format in the specified list.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `paFormatPriorityList` | `std::uint32_t*` | `in` | `8/4B` | Type: UINT* The clipboard formats, in priority order. For a description of the standard clipboard formats, see Standard Clipboard Formats . |
-| 1 | `cFormats` | `std::int32_t` | `in` | `4/4B` | Type: int The number of entries in the paFormatPriorityList array. This value must not be greater than the number of entries in the list. |
+| 0 | `paFormatPriorityList` | `std::uint32_t*` | `in` | `8/4B` | The clipboard formats, in priority order. For a description of the standard clipboard formats, see Standard Clipboard Formats . |
+| 1 | `cFormats` | `std::int32_t` | `in` | `4/4B` | The number of entries in the paFormatPriorityList array. This value must not be greater than the number of entries in the list. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the first clipboard format in the list for which data is available.
+- **Returns:** If the function succeeds, the return value is the first clipboard format in the list for which data is available.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t paFormatPriorityListVal{};
@@ -14830,9 +14830,9 @@ Retrieves the default layout that is used when windows are created with no paren
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pdwDefaultLayout` | `std::uint32_t*` | `out` | `8/4B` | Type: DWORD* The current default process layout. For a list of values, see SetProcessDefaultLayout . |
+| 0 | `pdwDefaultLayout` | `std::uint32_t*` | `out` | `8/4B` | The current default process layout. For a list of values, see SetProcessDefaultLayout . |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pdwDefaultLayoutVal{};
@@ -14850,7 +14850,7 @@ Routine `GetProcessDpiAwarenessInternal` in the USER windowing and input subsyst
 - **Direct Callees:** `win32u!NtUserGetProcessDpiAwarenessContext`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtUserGetProcessDpiAwarenessContext`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
 - **Callers (9 across corpus):** `d3d9!CBaseDevice::ApplyHighDPIAwareShim`, `d3d9!CD3D9TelemetryHelper::LogFullscreenPresentInfo`, `ddraw!ApplyHighDPIAwareShim`, `dui70!CallingProcessIsDpiAware`, `dxgi!ApplyHighDPIAwareShim`, `dxgi!CDXGIOutput::DuplicateOutputInternal`
-- **Signature:** `std::int32_t CBNT_WINAPI GetProcessDpiAwarenessInternal(std::uintptr_t contextValue, std::int32_t* outInt)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetProcessDpiAwarenessInternal(std::uintptr_t Handle, std::int32_t* outInt)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14858,7 +14858,7 @@ Routine `GetProcessDpiAwarenessInternal` in the USER windowing and input subsyst
 | 1 | `outInt` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int on output. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::int32_t outIntVal{};
 const auto res = CbNt::Layers::User32::InvokeGetProcessDpiAwarenessInternal(0ULL, &outIntVal);
@@ -14996,10 +14996,10 @@ Retrieves the type of messages found in the calling thread's message queue.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The types of messages for which to check. This parameter can be one or more of the following values. |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | The types of messages for which to check. This parameter can be one or more of the following values. |
 
-- **Returns:** Type: DWORD The high-order word of the return value indicates the types of messages currently in the queue.
-- **Possible Error / Status Codes:** `ERROR_INVALID_FLAGS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** The high-order word of the return value indicates the types of messages currently in the queue.
+- **Possible Error / Status Codes:** `ERROR_INVALID_FLAGS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetQueueStatus(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -15018,12 +15018,12 @@ Performs a buffered read of the raw input messages data found in the calling thr
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pData` | `void*` | `out, opt` | `8/4B` | Type: PRAWINPUT A pointer to a buffer of RAWINPUT structures that contain the raw input data. |
-| 1 | `pcbSize` | `std::uint32_t*` | `inout` | `8/4B` | Type: PUINT The size, in bytes, of the provided RAWINPUT buffer. |
-| 2 | `cbSizeHeader` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size, in bytes, of the RAWINPUTHEADER structure. |
+| 0 | `pData` | `void*` | `out, opt` | `8/4B` | A pointer to a buffer of RAWINPUT structures that contain the raw input data. |
+| 1 | `pcbSize` | `std::uint32_t*` | `inout` | `8/4B` | The size, in bytes, of the provided RAWINPUT buffer. |
+| 2 | `cbSizeHeader` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the RAWINPUTHEADER structure. |
 
-- **Returns:** Type: UINT If *pData* is NULL and the function is successful, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If *pData* is NULL and the function is successful, the return value is zero.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbSizeVal{};
 const auto res = CbNt::Layers::User32::InvokeGetRawInputBuffer(nullptr, &pcbSizeVal, 0U);
@@ -15044,13 +15044,13 @@ Retrieves the raw input from the specified device. In `user32.dll`, it accepts 5
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hRawInput` | `HRAWINPUT` | `in` | `8/4B` | Type: HRAWINPUT A handle to the RAWINPUT structure. This comes from the lParam in WM_INPUT . |
-| 1 | `uiCommand` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The command flag. This parameter can be one of the following values. |
-| 2 | `pData` | `void*` | `out, opt` | `8/4B` | Type: LPVOID A pointer to the data that comes from the RAWINPUT structure. This depends on the value of uiCommand . Pointer should be aligned on a DWORD (32-bit) boundary. If pData is NULL , the required size of the buffer is returned in * pcbSize . |
-| 3 | `pcbSize` | `std::uint32_t*` | `inout` | `8/4B` | Type: PUINT The size, in bytes, of the data in pData . |
-| 4 | `cbSizeHeader` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size, in bytes, of the RAWINPUTHEADER structure. |
+| 0 | `hRawInput` | `HRAWINPUT` | `in` | `8/4B` | A handle to the RAWINPUT structure. This comes from the lParam in WM_INPUT . |
+| 1 | `uiCommand` | `std::uint32_t` | `in` | `4/4B` | The command flag. This parameter can be one of the following values. |
+| 2 | `pData` | `void*` | `out, opt` | `8/4B` | A pointer to the data that comes from the RAWINPUT structure. This depends on the value of uiCommand . Pointer should be aligned on a DWORD (32-bit) boundary. If pData is NULL , the required size of the buffer is returned in * pcbSize . |
+| 3 | `pcbSize` | `std::uint32_t*` | `inout` | `8/4B` | The size, in bytes, of the data in pData . |
+| 4 | `cbSizeHeader` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the RAWINPUTHEADER structure. |
 
-- **Returns:** Type: UINT If pData is NULL and the function is successful, the return value is 0. If pData is not NULL and the function is successful, the return value is the number of bytes copied into pData. If there is an error, the return value is ( UINT )-1.
+- **Returns:** If pData is NULL and the function is successful, the return value is 0. If pData is not NULL and the function is successful, the return value is the number of bytes copied into pData. If there is an error, the return value is ( UINT )-1.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pcbSizeVal{};
@@ -15071,13 +15071,13 @@ Retrieves information about the raw input device. In `user32.dll`, it accepts 4 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDevice` | `HANDLE` | `in, opt` | `8/4B` | Type: HANDLE A handle to the raw input device. This comes from the hDevice member of RAWINPUTHEADER or from GetRawInputDeviceList . |
-| 1 | `uiCommand` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies what data will be returned in pData . This parameter can be one of the following values. |
-| 2 | `pData` | `void*` | `inout, opt` | `8/4B` | Type: LPVOID A pointer to a buffer that contains the information specified by uiCommand . |
-| 3 | `pcbSize` | `std::uint32_t*` | `inout` | `8/4B` | Type: PUINT The size, in bytes, of the data in pData . |
+| 0 | `hDevice` | `HANDLE` | `in, opt` | `8/4B` | A handle to the raw input device. This comes from the hDevice member of RAWINPUTHEADER or from GetRawInputDeviceList . |
+| 1 | `uiCommand` | `std::uint32_t` | `in` | `4/4B` | Specifies what data will be returned in pData . This parameter can be one of the following values. |
+| 2 | `pData` | `void*` | `inout, opt` | `8/4B` | A pointer to a buffer that contains the information specified by uiCommand . |
+| 3 | `pcbSize` | `std::uint32_t*` | `inout` | `8/4B` | The size, in bytes, of the data in pData . |
 
-- **Returns:** Type: UINT If successful, this function returns a non-negative number indicating the number of bytes copied to pData .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If successful, this function returns a non-negative number indicating the number of bytes copied to pData .
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t pcbSizeVal{};
 const auto res = CbNt::Layers::User32::InvokeGetRawInputDeviceInfoA(nullptr, 0U, nullptr, &pcbSizeVal);
@@ -15098,12 +15098,12 @@ Retrieves information about the raw input device. In `user32.dll`, it accepts 4 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDevice` | `HANDLE` | `in, opt` | `8/4B` | Type: HANDLE A handle to the raw input device. This comes from the hDevice member of RAWINPUTHEADER or from GetRawInputDeviceList . |
-| 1 | `uiCommand` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies what data will be returned in pData . This parameter can be one of the following values. |
-| 2 | `pData` | `void*` | `inout, opt` | `8/4B` | Type: LPVOID A pointer to a buffer that contains the information specified by uiCommand . |
-| 3 | `pcbSize` | `std::uint32_t*` | `inout` | `8/4B` | Type: PUINT The size, in bytes, of the data in pData . |
+| 0 | `hDevice` | `HANDLE` | `in, opt` | `8/4B` | A handle to the raw input device. This comes from the hDevice member of RAWINPUTHEADER or from GetRawInputDeviceList . |
+| 1 | `uiCommand` | `std::uint32_t` | `in` | `4/4B` | Specifies what data will be returned in pData . This parameter can be one of the following values. |
+| 2 | `pData` | `void*` | `inout, opt` | `8/4B` | A pointer to a buffer that contains the information specified by uiCommand . |
+| 3 | `pcbSize` | `std::uint32_t*` | `inout` | `8/4B` | The size, in bytes, of the data in pData . |
 
-- **Returns:** Type: UINT If successful, this function returns a non-negative number indicating the number of bytes copied to pData .
+- **Returns:** If successful, this function returns a non-negative number indicating the number of bytes copied to pData .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pcbSizeVal{};
@@ -15125,11 +15125,11 @@ Enumerates the raw input devices attached to the system. In `user32.dll`, it acc
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pRawInputDeviceList` | `RAWINPUTDEVICELIST*` | `out, opt` | `8/4B` | Type: PRAWINPUTDEVICELIST An array of RAWINPUTDEVICELIST structures for the devices attached to the system. Pointer should be aligned on a DWORD (32-bit) boundary. If NULL , the number of devices are returned in * puiNumDevices . |
-| 1 | `puiNumDevices` | `std::uint32_t*` | `inout` | `8/4B` | Type: PUINT If pRawInputDeviceList is NULL , the function populates this variable with the number of devices attached to the system; otherwise, this variable specifies the number of RAWINPUTDEVICELIST structures that can be contained in the buffer to which... |
-| 2 | `cbSize` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size of a RAWINPUTDEVICELIST structure, in bytes. |
+| 0 | `pRawInputDeviceList` | `RAWINPUTDEVICELIST*` | `out, opt` | `8/4B` | An array of RAWINPUTDEVICELIST structures for the devices attached to the system. Pointer should be aligned on a DWORD (32-bit) boundary. If NULL , the number of devices are returned in * puiNumDevices . |
+| 1 | `puiNumDevices` | `std::uint32_t*` | `inout` | `8/4B` | If pRawInputDeviceList is NULL , the function populates this variable with the number of devices attached to the system; otherwise, this variable specifies the number of RAWINPUTDEVICELIST structures that can be contained in the buffer to which... |
+| 2 | `cbSize` | `std::uint32_t` | `in` | `4/4B` | The size of a RAWINPUTDEVICELIST structure, in bytes. |
 
-- **Returns:** Type: UINT If the function is successful, the return value is the number of devices stored in the buffer pointed to by pRawInputDeviceList . On any other error, the function returns ( UINT ) -1 and GetLastError returns the error indication.
+- **Returns:** If the function is successful, the return value is the number of devices stored in the buffer pointed to by pRawInputDeviceList . On any other error, the function returns ( UINT ) -1 and GetLastError returns the error indication.
 - **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`
 ```cpp
 std::uint32_t puiNumDevicesVal{};
@@ -15184,7 +15184,7 @@ Routine `GetReasonTitleFromReasonCode` in the USER windowing and input subsystem
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_BAD_EXE_FORMAT`, `ERROR_NOT_SUPPORTED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_BAD_EXE_FORMAT`, `ERROR_NOT_SUPPORTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* unicodeStringOut = nullptr;
 const auto res = CbNt::Layers::User32::InvokeGetReasonTitleFromReasonCode(0, &unicodeStringOut, 0U);
@@ -15204,11 +15204,11 @@ Retrieves the information about the raw input devices for the current applicatio
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pRawInputDevices` | `RAWINPUTDEVICE*` | `out, opt` | `8/4B` | Type: PRAWINPUTDEVICE An array of RAWINPUTDEVICE structures for the application. Pointer should be aligned on a DWORD (32-bit) boundary. |
-| 1 | `puiNumDevices` | `std::uint32_t*` | `inout` | `8/4B` | Type: PUINT The number of RAWINPUTDEVICE structures in * pRawInputDevices . |
-| 2 | `cbSize` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size, in bytes, of a RAWINPUTDEVICE structure. |
+| 0 | `pRawInputDevices` | `RAWINPUTDEVICE*` | `out, opt` | `8/4B` | An array of RAWINPUTDEVICE structures for the application. Pointer should be aligned on a DWORD (32-bit) boundary. |
+| 1 | `puiNumDevices` | `std::uint32_t*` | `inout` | `8/4B` | The number of RAWINPUTDEVICE structures in * pRawInputDevices . |
+| 2 | `cbSize` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of a RAWINPUTDEVICE structure. |
 
-- **Returns:** Type: UINT If successful, the function returns a non-negative number that is the number of RAWINPUTDEVICE structures written to the buffer.
+- **Returns:** If successful, the function returns a non-negative number that is the number of RAWINPUTDEVICE structures written to the buffer.
 - **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`
 ```cpp
 std::uint32_t puiNumDevicesVal{};
@@ -15392,7 +15392,7 @@ Retrieves a handle to the Shell's desktop window. In `user32.dll`, it takes no p
 - **Callers (102 across corpus):** `abovelockapphost!sub_18000A7FC`, `accessibilitycpl!GetShellProcessHandle`, `acgenral!NS_GetTopWindowToShellWnd::APIHook_GetTopWindow`, `cloudrestorelauncher!DesktopSettingBackupRestoreHandler::OnRestore`, `comctl32!sub_18004C3D4`, `comctl32!sub_180050C5C`
 - **Signature:** `HWND CBNT_WINAPI GetShellWindow()`
 
-- **Returns:** Type: HWND The return value is the handle of the Shell's desktop window. If no Shell process is present, the return value is NULL .
+- **Returns:** The return value is the handle of the Shell's desktop window. If no Shell process is present, the return value is NULL .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetShellWindow();
@@ -15440,10 +15440,10 @@ Retrieves the current color of the specified display element. Display elements a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The display element whose color is to be retrieved. This parameter can be one of the following values. |
+| 0 | `nIndex` | `std::int32_t` | `in` | `4/4B` | The display element whose color is to be retrieved. This parameter can be one of the following values. |
 
-- **Returns:** Type: DWORD The function returns the red, green, blue (RGB) color value of the given element.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** The function returns the red, green, blue (RGB) color value of the given element.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetSysColor(0);
 if (res.has_value()) { /* consume *res */ }
@@ -15535,9 +15535,9 @@ Retrieves the specified system metric or system configuration setting. Note that
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The system metric or configuration setting to be retrieved. This parameter can be one of the following values. |
+| 0 | `nIndex` | `std::int32_t` | `in` | `4/4B` | The system metric or configuration setting to be retrieved. This parameter can be one of the following values. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the requested system metric or configuration setting. If the function fails, the return value is 0. GetLastError does not provide extended error information.
+- **Returns:** If the function succeeds, the return value is the requested system metric or configuration setting. If the function fails, the return value is 0. GetLastError does not provide extended error information.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetSystemMetrics(0);
@@ -15590,7 +15590,7 @@ The GetTabbedTextExtent function computes the width and height of a character st
 | 4 | `tabStopPositions` | `const std::int32_t*` | `in` | `8/4B` | A pointer to an array containing the tab-stop positions, in device units. The tab stops must be sorted in increasing order; the smallest x-value should be the first item in the array. |
 
 - **Returns:** If the function succeeds, the return value is the dimensions of the string in logical units. The height is in the high-order word and the width is in the low-order word. If the function fails, the return value is 0. GetTabbedTextExtent will fail if hDC is invalid and if nTabPositions is less than 0.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetTabbedTextExtentA(nullptr, "", 0, 0, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15799,7 +15799,7 @@ Retrieves detailed information about touch inputs associated with a particular t
 | 3 | `cbSize` | `std::int32_t` | `in` | `4/4B` | The size, in bytes, of a single TOUCHINPUT structure. If cbSize is not the size of a single TOUCHINPUT structure, the function fails with ERROR_INVALID_PARAMETER . |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetTouchInputInfo(nullptr, 0U, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15894,11 +15894,11 @@ Retrieves the currently supported clipboard formats. In `user32.dll`, it accepts
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `formats` | `std::uint32_t*` | `out` | `8/4B` | Type: PUINT An array of clipboard formats. For a description of the standard clipboard formats, see Standard Clipboard Formats . |
-| 1 | `cFormats` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The number of entries in the array pointed to by lpuiFormats . |
-| 2 | `pcFormatsOut` | `std::uint32_t*` | `out` | `8/4B` | Type: PUINT The actual number of clipboard formats in the array pointed to by lpuiFormats . |
+| 0 | `formats` | `std::uint32_t*` | `out` | `8/4B` | An array of clipboard formats. For a description of the standard clipboard formats, see Standard Clipboard Formats . |
+| 1 | `cFormats` | `std::uint32_t` | `in` | `4/4B` | The number of entries in the array pointed to by lpuiFormats . |
+| 2 | `pcFormatsOut` | `std::uint32_t*` | `out` | `8/4B` | The actual number of clipboard formats in the array pointed to by lpuiFormats . |
 
-- **Returns:** Type: BOOL The function returns TRUE if successful; otherwise, FALSE . Call GetLastError for additional details.
+- **Returns:** The function returns TRUE if successful; otherwise, FALSE . Call GetLastError for additional details.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t formatsVal{};
@@ -15928,7 +15928,7 @@ Retrieves information about the specified window station or desktop object.
 | 4 | `lengthNeeded` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable receiving the number of bytes required to store the requested information. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t lengthNeededVal{};
 const auto res = CbNt::Layers::User32::InvokeGetUserObjectInformationA(nullptr, 0, nullptr, 0U, &lengthNeededVal);
@@ -15984,7 +15984,7 @@ The GetUserObjectSecurity function retrieves security information for the specif
 | 4 | `lengthNeeded` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable to receive the number of bytes required to store the complete security descriptor . |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNKNOWN_REVISION`, `STATUS_NO_SECURITY_ON_OBJECT`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNKNOWN_REVISION`, `STATUS_NO_SECURITY_ON_OBJECT`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 std::uint32_t lengthNeededVal{};
 const auto res = CbNt::Layers::User32::InvokeGetUserObjectSecurity(nullptr, nullptr, nullptr, 0U, &lengthNeededVal);
@@ -16059,7 +16059,7 @@ Routine `GetWindowBand` in the USER windowing and input subsystem (`user32.dll`)
 | 1 | `hwnd2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing hwnd2 storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetWindowBand(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16176,10 +16176,10 @@ Retrieves the current display affinity setting, from any process, for a given wi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window. |
-| 1 | `pdwAffinity` | `std::uint32_t*` | `out` | `8/4B` | Type: DWORD* A pointer to a variable that receives the display affinity setting. See SetWindowDisplayAffinity for a list of affinity settings and their meanings. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window. |
+| 1 | `pdwAffinity` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the display affinity setting. See SetWindowDisplayAffinity for a list of affinity settings and their meanings. |
 
-- **Returns:** Type: BOOL This function succeeds only when the window is layered and Desktop Windows Manager is composing the desktop. If this function succeeds, it returns TRUE ; otherwise, it returns FALSE . To get extended error information, call GetLastError .
+- **Returns:** This function succeeds only when the window is layered and Desktop Windows Manager is composing the desktop. If this function succeeds, it returns TRUE ; otherwise, it returns FALSE . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pdwAffinityVal{};
@@ -16204,7 +16204,7 @@ Returns the DPI_AWARENESS_CONTEXT associated with a window. In `user32.dll`, it 
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | The window to query. |
 
 - **Returns:** The DPI_AWARENESS_CONTEXT for the provided window. If the window is not valid, the return value is NULL .
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetWindowDpiAwarenessContext(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16226,7 +16226,7 @@ Returns the DPI_HOSTING_BEHAVIOR of the specified window. In `user32.dll`, it ac
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | The handle for the window to examine. |
 
 - **Returns:** The DPI_HOSTING_BEHAVIOR of the specified window.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetWindowDpiHostingBehavior(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16332,11 +16332,11 @@ Retrieves information about the specified window. The function also retrieves th
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The zero-based offset to the value to be retrieved. Valid values are in the range zero through the number of bytes of extra window memory, minus the size of a LONG_PTR . |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window and, indirectly, the class to which the window belongs. |
+| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | The zero-based offset to the value to be retrieved. Valid values are in the range zero through the number of bytes of extra window memory, minus the size of a LONG_PTR . |
 
-- **Returns:** Type: LONG_PTR If the function succeeds, the return value is the requested value.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is the requested value.
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetWindowLongPtrA(nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -16356,11 +16356,11 @@ Retrieves information about the specified window. The function also retrieves th
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The zero-based offset to the value to be retrieved. Valid values are in the range zero through the number of bytes of extra window memory, minus the size of a LONG_PTR . |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window and, indirectly, the class to which the window belongs. |
+| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | The zero-based offset to the value to be retrieved. Valid values are in the range zero through the number of bytes of extra window memory, minus the size of a LONG_PTR . |
 
-- **Returns:** Type: LONG_PTR If the function succeeds, the return value is the requested value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is the requested value.
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetWindowLongPtrW(nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -16404,7 +16404,7 @@ Routine `GetWindowMinimizeRect` in the USER windowing and input subsystem (`user
 - **Direct Callees:** `win32u!NtUserGetWindowMinimizeRect`
 - **Syscall Reach:** `NtUserGetWindowMinimizeRect`
 - **Callers (4 across corpus):** `twinui.pcshell!CAppThumbnailWindow::StartMinimizeGestureOperation`, `twinui.pcshell!CAppThumbnailWindow::StartTaskbarBounceAnimation`, `twinui.pcshell!CAppArrangementSingleTransitionTarget::_PrepareTaggi`, `udwm!CTopLevelWindow3D::StartAnimation`
-- **Signature:** `std::uintptr_t CBNT_WINAPI GetWindowMinimizeRect(HWND windowHandle, void* outputPointer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GetWindowMinimizeRect(HWND windowHandle, void* windowResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16436,7 +16436,7 @@ Routine `GetWindowModuleFileName` in the USER windowing and input subsystem (`us
 | 2 | `cchFileNameMax` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of file name max. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_SUCCESS`, `ERROR_MOD_NOT_FOUND`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_MOD_NOT_FOUND`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`
 ```cpp
 char pszFileNameBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeGetWindowModuleFileName(nullptr, pszFileNameBuf, 0U);
@@ -16456,12 +16456,12 @@ Retrieves the full path and file name of the module associated with the specifie
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose module file name is to be retrieved. |
-| 1 | `pszFileName` | `char*` | `out` | `8/4B` | Type: LPTSTR The path and file name. |
-| 2 | `cchFileNameMax` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The maximum number of characters that can be copied into the lpszFileName buffer. |
+| 0 | `hwnd` | `HWND` | `in` | `8/4B` | A handle to the window whose module file name is to be retrieved. |
+| 1 | `pszFileName` | `char*` | `out` | `8/4B` | The path and file name. |
+| 2 | `cchFileNameMax` | `std::uint32_t` | `in` | `4/4B` | The maximum number of characters that can be copied into the lpszFileName buffer. |
 
-- **Returns:** Type: UINT The return value is the total number of characters copied into the buffer.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_SUCCESS`, `ERROR_MOD_NOT_FOUND`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`
+- **Returns:** The return value is the total number of characters copied into the buffer.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_MOD_NOT_FOUND`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`
 ```cpp
 char pszFileNameBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeGetWindowModuleFileNameA(nullptr, pszFileNameBuf, 0U);
@@ -16481,12 +16481,12 @@ Retrieves the full path and file name of the module associated with the specifie
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose module file name is to be retrieved. |
-| 1 | `pszFileName` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The path and file name. |
-| 2 | `cchFileNameMax` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The maximum number of characters that can be copied into the lpszFileName buffer. |
+| 0 | `hwnd` | `HWND` | `in` | `8/4B` | A handle to the window whose module file name is to be retrieved. |
+| 1 | `pszFileName` | `wchar_t*` | `out` | `8/4B` | The path and file name. |
+| 2 | `cchFileNameMax` | `std::uint32_t` | `in` | `4/4B` | The maximum number of characters that can be copied into the lpszFileName buffer. |
 
-- **Returns:** Type: UINT The return value is the total number of characters copied into the buffer.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_SUCCESS`, `ERROR_MOD_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`
+- **Returns:** The return value is the total number of characters copied into the buffer.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_MOD_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 wchar_t pszFileNameBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeGetWindowModuleFileNameW(nullptr, pszFileNameBuf, 0U);
@@ -16541,7 +16541,7 @@ Routine `GetWindowProcessHandle` in the USER windowing and input subsystem (`use
 | 1 | `desiredAccess` | `std::uint32_t` | `in` | `4/4B` | Bitmask of `ACCESS_MASK` rights requested for the operation. |
 
 - **Returns:** `HANDLE`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetWindowProcessHandle(nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -16863,7 +16863,7 @@ The GrayString function draws gray text at the specified location. The function 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hDC` | `HDC` | `in` | `8/4B` | A handle to the device context. |
 | 1 | `hBrush` | `HBRUSH` | `in` | `8/4B` | A handle to the brush to be used for graying. If this parameter is NULL , the text is grayed with the same brush that was used to draw window text. |
-| 2 | `outputFunc` | `void*` | `in` | `8/4B` | A pointer to the application-defined function that will draw the string, or, if TextOut is to be used to draw the string, it is a NULL pointer. For details, see the OutputProc callback function. |
+| 2 | `outputFunc` | `void*` | `out` | `8/4B` | A pointer to the application-defined function that will draw the string, or, if TextOut is to be used to draw the string, it is a NULL pointer. For details, see the OutputProc callback function. |
 | 3 | `data` | `std::intptr_t` | `in` | `8/4B` | A pointer to data to be passed to the output function. If the lpOutputFunc parameter is NULL , lpData must be a pointer to the string to be output. |
 | 4 | `nCount` | `std::int32_t` | `in` | `4/4B` | The number of characters to be output. If the nCount parameter is zero, GrayString calculates the length of the string (assuming lpData is a pointer to the string). |
 | 5 | `x` | `std::int32_t` | `in` | `4/4B` | The device x-coordinate of the starting position of the rectangle that encloses the string. |
@@ -16893,7 +16893,7 @@ The GrayString function draws gray text at the specified location. The function 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hDC` | `HDC` | `in` | `8/4B` | A handle to the device context. |
 | 1 | `hBrush` | `HBRUSH` | `in` | `8/4B` | A handle to the brush to be used for graying. If this parameter is NULL , the text is grayed with the same brush that was used to draw window text. |
-| 2 | `outputFunc` | `void*` | `in` | `8/4B` | A pointer to the application-defined function that will draw the string, or, if TextOut is to be used to draw the string, it is a NULL pointer. For details, see the OutputProc callback function. |
+| 2 | `outputFunc` | `void*` | `out` | `8/4B` | A pointer to the application-defined function that will draw the string, or, if TextOut is to be used to draw the string, it is a NULL pointer. For details, see the OutputProc callback function. |
 | 3 | `data` | `std::intptr_t` | `in` | `8/4B` | A pointer to data to be passed to the output function. If the lpOutputFunc parameter is NULL , lpData must be a pointer to the string to be output. |
 | 4 | `nCount` | `std::int32_t` | `in` | `4/4B` | The number of characters to be output. If the nCount parameter is zero, GrayString calculates the length of the string (assuming lpData is a pointer to the string). |
 | 5 | `x` | `std::int32_t` | `in` | `4/4B` | The device x-coordinate of the starting position of the rectangle that encloses the string. |
@@ -16946,9 +16946,9 @@ Removes the caret from the screen. Hiding a caret does not destroy its current s
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window that owns the caret. If this parameter is NULL , HideCaret searches the current task for the window that owns the caret. |
+| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the window that owns the caret. If this parameter is NULL , HideCaret searches the current task for the window that owns the caret. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeHideCaret(nullptr);
@@ -16969,12 +16969,12 @@ Adds or removes highlighting from an item in a menu bar. In `user32.dll`, it acc
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window that contains the menu. |
-| 1 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu bar that contains the item. |
-| 2 | `uIDHiliteItem` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The menu item. This parameter is either the identifier of the menu item or the offset of the menu item in the menu bar, depending on the value of the uHilite parameter. |
-| 3 | `uHilite` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Controls the interpretation of the uItemHilite parameter and indicates whether the menu item is highlighted. This parameter must be a combination of either MF_BYCOMMAND or MF_BYPOSITION and MF_HILITE or MF_UNHILITE . |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window that contains the menu. |
+| 1 | `hMenu` | `HMENU` | `in` | `8/4B` | A handle to the menu bar that contains the item. |
+| 2 | `uIDHiliteItem` | `std::uint32_t` | `in` | `4/4B` | The menu item. This parameter is either the identifier of the menu item or the offset of the menu item in the menu bar, depending on the value of the uHilite parameter. |
+| 3 | `uHilite` | `std::uint32_t` | `in` | `4/4B` | Controls the interpretation of the uItemHilite parameter and indicates whether the menu item is highlighted. This parameter must be a combination of either MF_BYCOMMAND or MF_BYPOSITION and MF_HILITE or MF_UNHILITE . |
 
-- **Returns:** Type: BOOL If the menu item is set to the specified highlight state, the return value is nonzero. If the menu item is not set to the specified highlight state, the return value is zero.
+- **Returns:** If the menu item is set to the specified highlight state, the return value is nonzero. If the menu item is not set to the specified highlight state, the return value is zero.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeHiliteMenuItem(nullptr, nullptr, 0U, 0U);
@@ -17141,10 +17141,10 @@ Enables a Dynamic Data Exchange (DDE) server application to impersonate a DDE cl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWndClient` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the DDE client window to be impersonated. The client window must have established a DDE conversation with the server window identified by the hWndServer parameter. |
-| 1 | `hWndServer` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the DDE server window. An application must create the server window before calling this function. |
+| 0 | `hWndClient` | `HWND` | `in` | `8/4B` | A handle to the DDE client window to be impersonated. The client window must have established a DDE conversation with the server window identified by the hWndServer parameter. |
+| 1 | `hWndServer` | `HWND` | `in` | `8/4B` | A handle to the DDE server window. An application must create the server window before calling this function. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeImpersonateDdeClientWindow(nullptr, nullptr);
@@ -17163,7 +17163,7 @@ Determines whether the current window procedure is processing a message that was
 - **Callers (33 across corpus):** `edgehtml!CIndependentHitTestManager::HitTestPointer`, `edgehtml!CCoreWebViewUIHandler::OnSetFocus`, `edgehtml!COleSite::QueryStatus`, `edgehtml!COleSite::_DefaultHandleMessageImpl`, `edgehtml!IsBlockingCaller`, `ieframe!CInternetToolbarHost::_CreateHostWindow`
 - **Signature:** `std::int32_t CBNT_WINAPI InSendMessage()`
 
-- **Returns:** Type: BOOL If the window procedure is processing a message sent to it from another thread using the SendMessage function, the return value is nonzero. If the window procedure is not processing a message sent to it from another thread using the SendMessage function, the return value is zero.
+- **Returns:** If the window procedure is processing a message sent to it from another thread using the SendMessage function, the return value is nonzero. If the window procedure is not processing a message sent to it from another thread using the SendMessage function, the return value is zero.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeInSendMessage();
@@ -17184,9 +17184,9 @@ Determines whether the current window procedure is processing a message that was
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved` | `void*` | `in` | `8/4B` | Type: LPVOID Reserved; must be NULL . |
+| 0 | `reserved` | `void*` | `in` | `8/4B` | Reserved; must be NULL . |
 
-- **Returns:** Type: DWORD If the message was not sent, the return value is ISMEX_NOSEND (0x00000000). Otherwise, the return value is one or more of the following values.
+- **Returns:** If the message was not sent, the return value is ISMEX_NOSEND (0x00000000). Otherwise, the return value is one or more of the documented status/error codes listed below.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeInSendMessageEx(nullptr);
@@ -17269,7 +17269,7 @@ Routine `InitializeGenericHidInjection` in the USER windowing and input subsyste
 - **Direct Callees:** `win32u!NtUserInitializeGenericHidInjection`
 - **Syscall Reach:** `NtUserInitializeGenericHidInjection`
 - **Callers (2 across corpus):** `heatcore!sub_180015198`, `inputinjectionbroker!Windows::UI::Input::Preview::Injection::InputInjecto`
-- **Signature:** `std::uintptr_t CBNT_WINAPI InitializeGenericHidInjection(std::uintptr_t genericHidInjectionContext, void* outputPointer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI InitializeGenericHidInjection(std::uintptr_t genericHidInjectionContext, void* windowResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17293,7 +17293,7 @@ Routine `InitializeInputDeviceInjection` in the USER windowing and input subsyst
 - **Direct Callees:** `win32u!NtUserInitializeInputDeviceInjection`
 - **Syscall Reach:** `NtUserInitializeInputDeviceInjection`
 - **Callers (2 across corpus):** `docking.virtualinput!Docking::VirtualInput::PtpInputManager::_Initialize`, `ism!ManipulationInjector::Initialize`
-- **Signature:** `std::uintptr_t CBNT_WINAPI InitializeInputDeviceInjection(std::size_t numberOfBytes, std::size_t numberOfBytes2, const void* inputBuffer, std::uint32_t optionValue, std::uintptr_t enabled, std::uintptr_t parameter, std::uint64_t* outputValue64)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI InitializeInputDeviceInjection(std::size_t numberOfBytes, std::size_t numberOfBytes2, const void* inputBuffer, std::uint32_t windowOptions, std::uintptr_t enabled, std::uintptr_t windowAuxData, std::uint64_t* windowOutput64)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17321,7 +17321,7 @@ Routine `InitializeLpkHooks` in the USER windowing and input subsystem (`user32.
 
 - **Internal Behavior / Modes:** Executes 4 conditional branch(es) and 0 loop(s) across ~37 decompiled lines.
 - **Callers (1 across corpus):** `gdi32full!GdiInitializeLanguagePack`
-- **Signature:** `std::uintptr_t CBNT_WINAPI InitializeLpkHooks(std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI InitializeLpkHooks(std::uintptr_t windowState)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17424,7 +17424,7 @@ Routine `InjectDeviceInput` in the USER windowing and input subsystem (`user32.d
 - **Direct Callees:** `win32u!NtUserInjectDeviceInput`
 - **Syscall Reach:** `NtUserInjectDeviceInput`
 - **Callers (2 across corpus):** `docking.virtualinput!Docking::VirtualInput::PtpInputManager::_DoInjection`, `ism!ManipulationInjector::InjectAndScrub`
-- **Signature:** `std::uintptr_t CBNT_WINAPI InjectDeviceInput(HANDLE objectHandle, const void* source, std::uint32_t optionValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI InjectDeviceInput(HANDLE objectHandle, const void* source, std::uint32_t windowOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17788,7 +17788,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2056` | **RVA:** `0x48440` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-internalgetwindowtext)
 
-[This function is not intended for general use. It may be altered or unavailable in subsequent versions of Windows.] Copies the text of the specified window's title bar (if it has one) into a buffer.
+Copies the text of the specified window's title bar (if it has one) into a buffer.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtUserInternalGetWindowText`
@@ -17798,11 +17798,11 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window or control containing the text. |
-| 1 | `pString` | `wchar_t*` | `out` | `8/4B` | Type: LPWSTR The buffer that is to receive the text. If the string is as long or longer than the buffer, the string is truncated and terminated with a null character. |
-| 2 | `cchMaxCount` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum number of characters to be copied to the buffer, including the null character. If the text exceeds this limit, it is truncated. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window or control containing the text. |
+| 1 | `pString` | `wchar_t*` | `out` | `8/4B` | The buffer that is to receive the text. If the string is as long or longer than the buffer, the string is truncated and terminated with a null character. |
+| 2 | `cchMaxCount` | `std::int32_t` | `in` | `4/4B` | The maximum number of characters to be copied to the buffer, including the null character. If the text exceeds this limit, it is truncated. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the length, in characters, of the copied string, not including the terminating null character.
+- **Returns:** If the function succeeds, the return value is the length, in characters, of the copied string, not including the terminating null character.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pStringBuf[64]{};
@@ -18132,9 +18132,9 @@ Determines whether the clipboard contains data in the specified format.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `format` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A standard or registered clipboard format. For a description of the standard clipboard formats, see Standard Clipboard Formats . |
+| 0 | `format` | `std::uint32_t` | `in` | `4/4B` | A standard or registered clipboard format. For a description of the standard clipboard formats, see Standard Clipboard Formats . |
 
-- **Returns:** Type: BOOL If the clipboard format is available, the return value is nonzero. If the clipboard format is not available, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the clipboard format is available, the return value is nonzero. If the clipboard format is not available, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsClipboardFormatAvailable(0U);
@@ -18159,7 +18159,7 @@ Routine `IsDialogMessage` in the USER windowing and input subsystem (`user32.dll
 | 1 | `msg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing msg storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `ERROR_MESSAGE_SYNC_ONLY`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_WINDOW_HANDLE`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_MESSAGE_SYNC_ONLY`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_WINDOW_HANDLE`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsDialogMessage(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18179,11 +18179,11 @@ Determines whether a message is intended for the specified dialog box and, if it
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box. |
-| 1 | `msg` | `MSG*` | `in` | `8/4B` | Type: LPMSG A pointer to an MSG structure that contains the message to be checked. |
+| 0 | `hDlg` | `HWND` | `in` | `8/4B` | A handle to the dialog box. |
+| 1 | `msg` | `MSG*` | `in` | `8/4B` | A pointer to an MSG structure that contains the message to be checked. |
 
-- **Returns:** Type: BOOL If the message has been processed, the return value is nonzero. If the message has not been processed, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_MESSAGE_SYNC_ONLY`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_WINDOW_HANDLE`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the message has been processed, the return value is nonzero. If the message has not been processed, the return value is zero.
+- **Possible Error / Status Codes:** `ERROR_MESSAGE_SYNC_ONLY`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_WINDOW_HANDLE`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsDialogMessageA(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18203,11 +18203,11 @@ Determines whether a message is intended for the specified dialog box and, if it
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box. |
-| 1 | `msg` | `MSG*` | `in` | `8/4B` | Type: LPMSG A pointer to an MSG structure that contains the message to be checked. |
+| 0 | `hDlg` | `HWND` | `in` | `8/4B` | A handle to the dialog box. |
+| 1 | `msg` | `MSG*` | `in` | `8/4B` | A pointer to an MSG structure that contains the message to be checked. |
 
-- **Returns:** Type: BOOL If the message has been processed, the return value is nonzero. If the message has not been processed, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_MESSAGE_SYNC_ONLY`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the message has been processed, the return value is nonzero. If the message has not been processed, the return value is zero.
+- **Possible Error / Status Codes:** `ERROR_MESSAGE_SYNC_ONLY`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsDialogMessageW(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18255,10 +18255,10 @@ Determines whether the calling thread is already a GUI thread. It can also optio
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `bConvert` | `std::int32_t` | `in` | `4/4B` | Type: BOOL If TRUE and the thread is not a GUI thread, convert the thread to a GUI thread. |
+| 0 | `bConvert` | `std::int32_t` | `in` | `4/4B` | If TRUE and the thread is not a GUI thread, convert the thread to a GUI thread. |
 
-- **Returns:** Type: BOOL The function returns a nonzero value in the following situations: If the calling thread is already a GUI thread.
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_OUTOFMEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** The function returns a nonzero value in the following situations: If the calling thread is already a GUI thread.
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_OUTOFMEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsGUIThread(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18268,7 +18268,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2076` | **RVA:** `0x4E210` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-ishungappwindow)
 
-[This function is not intended for general use. It may be altered or unavailable in subsequent versions of Windows.] Determines whether the system considers that a specified application is not responding.
+Determines whether the system considers that a specified application is not responding.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserQueryWindow`
@@ -18278,9 +18278,9 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be tested. |
+| 0 | `hwnd` | `HWND` | `in` | `8/4B` | A handle to the window to be tested. |
 
-- **Returns:** Type: BOOL The return value is TRUE if the window stops responding; otherwise, it is FALSE . Ghost windows always return TRUE .
+- **Returns:** The return value is TRUE if the window stops responding; otherwise, it is FALSE . Ghost windows always return TRUE .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsHungAppWindow(nullptr);
@@ -18301,10 +18301,10 @@ Determines whether the specified window is minimized (iconic). In `user32.dll`, 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be tested. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window to be tested. |
 
-- **Returns:** Type: BOOL If the window is iconic, the return value is nonzero. If the window is not iconic, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the window is iconic, the return value is nonzero. If the window is not iconic, the return value is zero.
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsIconic(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18454,7 +18454,7 @@ if (res.has_value()) { /* consume *res */ }
 - **Callers (6 across corpus):** `ninput!<lambda_658d0c61bdb9ab7daa629e650f57ac66>::operator(`, `spacecontrol!ControlPage::AdjustComboboxWidth`, `taskbar!CApi::IsProcessDPIAware`, `uiribbon!sub_18015D430`, `windows.storage!_GetLargeIconSizeCB`, `windows.storage!_GetSmallIconSizeCB`
 - **Signature:** `std::int32_t CBNT_WINAPI IsProcessDPIAware()`
 
-- **Returns:** Type: BOOL TRUE if the process is dpi aware; otherwise, FALSE .
+- **Returns:** TRUE if the process is dpi aware; otherwise, FALSE .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsProcessDPIAware();
@@ -18495,7 +18495,7 @@ Routine `IsSETEnabled` in the USER windowing and input subsystem (`user32.dll`) 
 - **Signature:** `std::int32_t CBNT_WINAPI IsSETEnabled()`
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsSETEnabled();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18651,7 +18651,7 @@ Determines if a specified DPI_AWARENESS_CONTEXT is valid and supported by the cu
 | 0 | `value` | `DPI_AWARENESS_CONTEXT` | `in` | `8/4B` | The context that you want to determine if it is supported. |
 
 - **Returns:** TRUE if the provided context is supported, otherwise FALSE .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsValidDpiAwarenessContext(DPI_AWARENESS_CONTEXT{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18671,9 +18671,9 @@ Determines whether there is an installed WinEvent hook that might be notified of
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `event` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The event constant that hooks might be notified of. The function checks whether there is an installed hook for this event constant. |
+| 0 | `event` | `std::uint32_t` | `in` | `4/4B` | The event constant that hooks might be notified of. The function checks whether there is an installed hook for this event constant. |
 
-- **Returns:** Type: BOOL If there is a hook to be notified of the specified event, the return value is TRUE . If there are no hooks to be notified of the specified event, the return value is FALSE .
+- **Returns:** If there is a hook to be notified of the specified event, the return value is TRUE . If there are no hooks to be notified of the specified event, the return value is FALSE .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsWinEventHookInstalled(0U);
@@ -18721,10 +18721,10 @@ Determines whether a window is arranged. In `user32.dll`, it accepts 1 parameter
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be tested. |
+| 0 | `hwnd` | `HWND` | `in` | `8/4B` | A handle to the window to be tested. |
 
-- **Returns:** Type: BOOL A nonzero value if the window is arranged; otherwise, zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** A nonzero value if the window is arranged; otherwise, zero.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsWindowArranged(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18906,10 +18906,10 @@ Determines whether a window is maximized. In `user32.dll`, it accepts 1 paramete
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be tested. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window to be tested. |
 
-- **Returns:** Type: BOOL If the window is zoomed, the return value is nonzero. If the window is not zoomed, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the window is zoomed, the return value is nonzero. If the window is not zoomed, the return value is zero.
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsZoomed(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18929,10 +18929,10 @@ Destroys the specified timer. In `user32.dll`, it accepts 2 parameter(s) (`hWnd`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window associated with the specified timer. This value must be the same as the hWnd value passed to the SetTimer function that created the timer. |
-| 1 | `uIDEvent` | `std::uintptr_t` | `in` | `8/4B` | Type: UINT_PTR The timer to be destroyed. If the window handle passed to SetTimer is valid, this parameter must be the same as the nIDEvent value passed to SetTimer . |
+| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the window associated with the specified timer. This value must be the same as the hWnd value passed to the SetTimer function that created the timer. |
+| 1 | `uIDEvent` | `std::uintptr_t` | `in` | `8/4B` | The timer to be destroyed. If the window handle passed to SetTimer is valid, this parameter must be the same as the nIDEvent value passed to SetTimer . |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeKillTimer(nullptr, 0ULL);
@@ -18953,11 +18953,11 @@ Loads the specified accelerator table. In `user32.dll`, it accepts 2 parameter(s
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module whose executable file contains the accelerator table to be loaded. |
-| 1 | `tableName` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The name of the accelerator table to be loaded. Alternatively, this parameter can specify the resource identifier of an accelerator-table resource in the low-order word and zero in the high-order word. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module whose executable file contains the accelerator table to be loaded. |
+| 1 | `tableName` | `const char*` | `in` | `8/4B` | The name of the accelerator table to be loaded. Alternatively, this parameter can specify the resource identifier of an accelerator-table resource in the low-order word and zero in the high-order word. |
 
-- **Returns:** Type: HACCEL If the function succeeds, the return value is a handle to the loaded accelerator table. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_WMI_ALREADY_DISABLED`, `ERROR_SHUTDOWN_IN_PROGRESS`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_WMI_ALREADY_DISABLED`, `STATUS_SHUTDOWN_IN_PROGRESS`
+- **Returns:** If the function succeeds, the return value is a handle to the loaded accelerator table. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_WMI_ALREADY_DISABLED`, `ERROR_SHUTDOWN_IN_PROGRESS`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_WMI_ALREADY_DISABLED`, `STATUS_SHUTDOWN_IN_PROGRESS`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadAcceleratorsA(nullptr, "");
 if (res.has_value()) { /* consume *res */ }
@@ -18977,11 +18977,11 @@ Loads the specified accelerator table. In `user32.dll`, it accepts 2 parameter(s
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module whose executable file contains the accelerator table to be loaded. |
-| 1 | `tableName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The name of the accelerator table to be loaded. Alternatively, this parameter can specify the resource identifier of an accelerator-table resource in the low-order word and zero in the high-order word. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module whose executable file contains the accelerator table to be loaded. |
+| 1 | `tableName` | `const wchar_t*` | `in` | `8/4B` | The name of the accelerator table to be loaded. Alternatively, this parameter can specify the resource identifier of an accelerator-table resource in the low-order word and zero in the high-order word. |
 
-- **Returns:** Type: HACCEL If the function succeeds, the return value is a handle to the loaded accelerator table. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is a handle to the loaded accelerator table. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadAcceleratorsW(nullptr, L"");
 if (res.has_value()) { /* consume *res */ }
@@ -19005,7 +19005,7 @@ if (res.has_value()) { /* consume *res */ }
 | 1 | `bitmapName` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string that contains the name of the bitmap resource to be loaded. |
 
 - **Returns:** If the function succeeds, the return value is the handle to the specified bitmap. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadBitmapA(nullptr, "");
 if (res.has_value()) { /* consume *res */ }
@@ -19048,11 +19048,11 @@ Loads the specified cursor resource from the executable (.EXE) file associated w
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module of either a DLL or executable (.exe) file that contains the cursor to be loaded. For more information, see GetModuleHandle . To load a predefined system cursor, set this parameter to NULL . |
-| 1 | `cursorName` | `const char*` | `in` | `8/4B` | Type: LPCTSTR If hInstance is non- NULL , lpCursorName specifies the cursor resource either by name or ordinal. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module of either a DLL or executable (.exe) file that contains the cursor to be loaded. For more information, see GetModuleHandle . To load a predefined system cursor, set this parameter to NULL . |
+| 1 | `cursorName` | `const char*` | `in` | `8/4B` | If hInstance is non- NULL , lpCursorName specifies the cursor resource either by name or ordinal. |
 
-- **Returns:** Type: HCURSOR If the function succeeds, the return value is the handle to the newly loaded cursor. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Returns:** If the function succeeds, the return value is the handle to the newly loaded cursor. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadCursorA(nullptr, "");
 if (res.has_value()) { /* consume *res */ }
@@ -19071,10 +19071,10 @@ Creates a cursor based on data contained in a file. This function has been super
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `fileName` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The source of the file data to be used to create the cursor. The data in the file must be in either .CUR or .ANI format. |
+| 0 | `fileName` | `const char*` | `in` | `8/4B` | The source of the file data to be used to create the cursor. The data in the file must be in either .CUR or .ANI format. |
 
-- **Returns:** Type: HCURSOR If the function is successful, the return value is a handle to the new cursor. If the function fails, the return value is NULL . To get extended error information, call GetLastError . GetLastError may return the following value.
-- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Returns:** If the function is successful, the return value is a handle to the new cursor. If the function fails, the return value is NULL . To get extended error information, call GetLastError . GetLastError may return the following value.
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadCursorFromFileA("");
 if (res.has_value()) { /* consume *res */ }
@@ -19094,10 +19094,10 @@ Creates a cursor based on data contained in a file. This function has been super
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `fileName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The source of the file data to be used to create the cursor. The data in the file must be in either .CUR or .ANI format. |
+| 0 | `fileName` | `const wchar_t*` | `in` | `8/4B` | The source of the file data to be used to create the cursor. The data in the file must be in either .CUR or .ANI format. |
 
-- **Returns:** Type: HCURSOR If the function is successful, the return value is a handle to the new cursor. If the function fails, the return value is NULL . To get extended error information, call GetLastError . GetLastError may return the following value.
-- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Returns:** If the function is successful, the return value is a handle to the new cursor. If the function fails, the return value is NULL . To get extended error information, call GetLastError . GetLastError may return the following value.
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadCursorFromFileW(L"");
 if (res.has_value()) { /* consume *res */ }
@@ -19116,10 +19116,10 @@ Loads the specified cursor resource from the executable (.exe) file associated w
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module of either a DLL or executable (.exe) file that contains the cursor to be loaded. For more information, see GetModuleHandle . To load a predefined system cursor, set this parameter to NULL . |
-| 1 | `cursorName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR If hInstance is non- NULL , lpCursorName specifies the cursor resource either by name or ordinal. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module of either a DLL or executable (.exe) file that contains the cursor to be loaded. For more information, see GetModuleHandle . To load a predefined system cursor, set this parameter to NULL . |
+| 1 | `cursorName` | `const wchar_t*` | `in` | `8/4B` | If hInstance is non- NULL , lpCursorName specifies the cursor resource either by name or ordinal. |
 
-- **Returns:** Type: HCURSOR If the function succeeds, the return value is the handle to the newly loaded cursor. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the handle to the newly loaded cursor. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadCursorW(nullptr, L"");
@@ -19140,11 +19140,11 @@ Loads the specified icon resource from the executable (.exe) file associated wit
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module of either a DLL or executable (.exe) file that contains the icon to be loaded. For more information, see GetModuleHandle . To load a predefined system icon, set this parameter to NULL . |
-| 1 | `iconName` | `const char*` | `in` | `8/4B` | Type: LPCTSTR If hInstance is non- NULL , lpIconName specifies the icon resource either by name or ordinal. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module of either a DLL or executable (.exe) file that contains the icon to be loaded. For more information, see GetModuleHandle . To load a predefined system icon, set this parameter to NULL . |
+| 1 | `iconName` | `const char*` | `in` | `8/4B` | If hInstance is non- NULL , lpIconName specifies the icon resource either by name or ordinal. |
 
-- **Returns:** Type: HICON If the function succeeds, the return value is a handle to the newly loaded icon. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Returns:** If the function succeeds, the return value is a handle to the newly loaded icon. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadIconA(nullptr, "");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -19163,10 +19163,10 @@ Loads the specified icon resource from the executable (.exe) file associated wit
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module of either a DLL or executable (.exe) file that contains the icon to be loaded. For more information, see GetModuleHandle . To load a predefined system icon, set this parameter to NULL . |
-| 1 | `iconName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR If hInstance is non- NULL , lpIconName specifies the icon resource either by name or ordinal. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module of either a DLL or executable (.exe) file that contains the icon to be loaded. For more information, see GetModuleHandle . To load a predefined system icon, set this parameter to NULL . |
+| 1 | `iconName` | `const wchar_t*` | `in` | `8/4B` | If hInstance is non- NULL , lpIconName specifies the icon resource either by name or ordinal. |
 
-- **Returns:** Type: HICON If the function succeeds, the return value is a handle to the newly loaded icon. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is a handle to the newly loaded icon. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadIconW(nullptr, L"");
@@ -19187,15 +19187,15 @@ Loads an icon, cursor, animated cursor, or bitmap. In `user32.dll`, it accepts 6
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInst` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module of either a DLL or executable (.exe) that contains the image to be loaded. |
-| 1 | `name` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The image to be loaded. If the hInst parameter is non- NULL and the fuLoad parameter omits LR_LOADFROMFILE , name specifies the image resource in the hInst module. |
-| 2 | `type` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The type of image to be loaded. This parameter can be one of the following values: \| Value \| Meaning \| \|---\|---\| \| IMAGE\_BITMAP \| Loads a bitmap. \| \| IMAGE\_CURSOR \| Loads a cursor. \| \| IMAGE\_ICON \| Loads an icon. \| |
-| 3 | `cx` | `std::int32_t` | `in` | `4/4B` | Type: int The width, in pixels, of the icon or cursor. If this parameter is zero and the fuLoad parameter is LR_DEFAULTSIZE , the function uses the SM_CXICON or SM_CXCURSOR system metric value to set the width. |
-| 4 | `cy` | `std::int32_t` | `in` | `4/4B` | Type: int The height, in pixels, of the icon or cursor. If this parameter is zero and the fuLoad parameter is LR_DEFAULTSIZE , the function uses the SM_CYICON or SM_CYCURSOR system metric value to set the height. |
-| 5 | `fuLoad` | `std::uint32_t` | `in` | `4/4B` | Type: UINT This parameter can be one or more of the following values. |
+| 0 | `hInst` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module of either a DLL or executable (.exe) that contains the image to be loaded. |
+| 1 | `name` | `const char*` | `in` | `8/4B` | The image to be loaded. If the hInst parameter is non- NULL and the fuLoad parameter omits LR_LOADFROMFILE , name specifies the image resource in the hInst module. |
+| 2 | `type` | `std::uint32_t` | `in` | `4/4B` | The type of image to be loaded. This parameter can be one of the following values: \| Value \| Meaning \| \|---\|---\| \| IMAGE\_BITMAP \| Loads a bitmap. \| \| IMAGE\_CURSOR \| Loads a cursor. \| \| IMAGE\_ICON \| Loads an icon. \| |
+| 3 | `cx` | `std::int32_t` | `in` | `4/4B` | The width, in pixels, of the icon or cursor. If this parameter is zero and the fuLoad parameter is LR_DEFAULTSIZE , the function uses the SM_CXICON or SM_CXCURSOR system metric value to set the width. |
+| 4 | `cy` | `std::int32_t` | `in` | `4/4B` | The height, in pixels, of the icon or cursor. If this parameter is zero and the fuLoad parameter is LR_DEFAULTSIZE , the function uses the SM_CYICON or SM_CYCURSOR system metric value to set the height. |
+| 5 | `fuLoad` | `std::uint32_t` | `in` | `4/4B` | This parameter can be one or more of the following values. |
 
-- **Returns:** Type: HANDLE If the function succeeds, the return value is the handle of the newly loaded image. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is the handle of the newly loaded image. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadImageA(nullptr, "", 0U, 0, 0, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -19214,14 +19214,14 @@ Loads an icon, cursor, animated cursor, or bitmap. In `user32.dll`, it accepts 6
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInst` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module of either a DLL or executable (.exe) that contains the image to be loaded. |
-| 1 | `name` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The image to be loaded. If the hInst parameter is non- NULL and the fuLoad parameter omits LR_LOADFROMFILE , name specifies the image resource in the hInst module. |
-| 2 | `type` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The type of image to be loaded. This parameter can be one of the following values: \| Value \| Meaning \| \|---\|---\| \| IMAGE\_BITMAP \| Loads a bitmap. \| \| IMAGE\_CURSOR \| Loads a cursor. \| \| IMAGE\_ICON \| Loads an icon. \| |
-| 3 | `cx` | `std::int32_t` | `in` | `4/4B` | Type: int The width, in pixels, of the icon or cursor. If this parameter is zero and the fuLoad parameter is LR_DEFAULTSIZE , the function uses the SM_CXICON or SM_CXCURSOR system metric value to set the width. |
-| 4 | `cy` | `std::int32_t` | `in` | `4/4B` | Type: int The height, in pixels, of the icon or cursor. If this parameter is zero and the fuLoad parameter is LR_DEFAULTSIZE , the function uses the SM_CYICON or SM_CYCURSOR system metric value to set the height. |
-| 5 | `fuLoad` | `std::uint32_t` | `in` | `4/4B` | Type: UINT This parameter can be one or more of the following values. |
+| 0 | `hInst` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module of either a DLL or executable (.exe) that contains the image to be loaded. |
+| 1 | `name` | `const wchar_t*` | `in` | `8/4B` | The image to be loaded. If the hInst parameter is non- NULL and the fuLoad parameter omits LR_LOADFROMFILE , name specifies the image resource in the hInst module. |
+| 2 | `type` | `std::uint32_t` | `in` | `4/4B` | The type of image to be loaded. This parameter can be one of the following values: \| Value \| Meaning \| \|---\|---\| \| IMAGE\_BITMAP \| Loads a bitmap. \| \| IMAGE\_CURSOR \| Loads a cursor. \| \| IMAGE\_ICON \| Loads an icon. \| |
+| 3 | `cx` | `std::int32_t` | `in` | `4/4B` | The width, in pixels, of the icon or cursor. If this parameter is zero and the fuLoad parameter is LR_DEFAULTSIZE , the function uses the SM_CXICON or SM_CXCURSOR system metric value to set the width. |
+| 4 | `cy` | `std::int32_t` | `in` | `4/4B` | The height, in pixels, of the icon or cursor. If this parameter is zero and the fuLoad parameter is LR_DEFAULTSIZE , the function uses the SM_CYICON or SM_CYCURSOR system metric value to set the height. |
+| 5 | `fuLoad` | `std::uint32_t` | `in` | `4/4B` | This parameter can be one or more of the following values. |
 
-- **Returns:** Type: HANDLE If the function succeeds, the return value is the handle of the newly loaded image. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the handle of the newly loaded image. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadImageW(nullptr, L"", 0U, 0, 0, 0U);
@@ -19241,11 +19241,11 @@ Loads a new input locale identifier (formerly called the keyboard layout) into t
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pwszKLID` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The name of the input locale identifier to load. This name is a string composed of the hexadecimal value of the Language Identifier (low word) and a device identifier (high word). |
-| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies how the input locale identifier is to be loaded. This parameter can be one or more of the following values. |
+| 0 | `pwszKLID` | `const char*` | `in` | `8/4B` | The name of the input locale identifier to load. This name is a string composed of the hexadecimal value of the Language Identifier (low word) and a device identifier (high word). |
+| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Specifies how the input locale identifier is to be loaded. This parameter can be one or more of the following values. |
 
-- **Returns:** Type: HKL If the function succeeds, the return value is the input locale identifier corresponding to the name specified in pwszKLID .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Returns:** If the function succeeds, the return value is the input locale identifier corresponding to the name specified in pwszKLID .
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadKeyboardLayoutA("", 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -19288,10 +19288,10 @@ Loads a new input locale identifier (formerly called the keyboard layout) into t
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pwszKLID` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The name of the input locale identifier to load. This name is a string composed of the hexadecimal value of the Language Identifier (low word) and a device identifier (high word). |
-| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies how the input locale identifier is to be loaded. This parameter can be one of the following values. |
+| 0 | `pwszKLID` | `const wchar_t*` | `in` | `8/4B` | The name of the input locale identifier to load. This name is a string composed of the hexadecimal value of the Language Identifier (low word) and a device identifier (high word). |
+| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Specifies how the input locale identifier is to be loaded. This parameter can be one of the following values. |
 
-- **Returns:** Type: HKL If the function succeeds, the return value is the input locale identifier corresponding to the name specified in pwszKLID .
+- **Returns:** If the function succeeds, the return value is the input locale identifier corresponding to the name specified in pwszKLID .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadKeyboardLayoutW(L"", 0U);
@@ -19331,11 +19331,11 @@ Loads the specified menu resource from the executable (.exe) file associated wit
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module containing the menu resource to be loaded. |
-| 1 | `menuName` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The name of the menu resource. Alternatively, this parameter can consist of the resource identifier in the low-order word and zero in the high-order word. To create this value, use the MAKEINTRESOURCE macro. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module containing the menu resource to be loaded. |
+| 1 | `menuName` | `const char*` | `in` | `8/4B` | The name of the menu resource. Alternatively, this parameter can consist of the resource identifier in the low-order word and zero in the high-order word. To create this value, use the MAKEINTRESOURCE macro. |
 
-- **Returns:** Type: HMENU If the function succeeds, the return value is a handle to the menu resource. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_WMI_ALREADY_DISABLED`, `ERROR_SHUTDOWN_IN_PROGRESS`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_WMI_ALREADY_DISABLED`, `STATUS_SHUTDOWN_IN_PROGRESS`
+- **Returns:** If the function succeeds, the return value is a handle to the menu resource. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_WMI_ALREADY_DISABLED`, `ERROR_SHUTDOWN_IN_PROGRESS`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_WMI_ALREADY_DISABLED`, `STATUS_SHUTDOWN_IN_PROGRESS`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadMenuA(nullptr, "");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -19354,9 +19354,9 @@ Loads the specified menu template in memory. In `user32.dll`, it accepts 1 param
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `menuTemplate` | `const void*` | `in` | `8/4B` | Type: const MENUTEMPLATE* A pointer to a menu template or an extended menu template. |
+| 0 | `menuTemplate` | `const void*` | `in` | `8/4B` | A pointer to a menu template or an extended menu template. |
 
-- **Returns:** Type: HMENU If the function succeeds, the return value is a handle to the menu. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is a handle to the menu. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadMenuIndirectA(nullptr);
@@ -19376,9 +19376,9 @@ Loads the specified menu template in memory. In `user32.dll`, it accepts 1 param
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `menuTemplate` | `const void*` | `in` | `8/4B` | Type: const MENUTEMPLATE* A pointer to a menu template or an extended menu template. |
+| 0 | `menuTemplate` | `const void*` | `in` | `8/4B` | A pointer to a menu template or an extended menu template. |
 
-- **Returns:** Type: HMENU If the function succeeds, the return value is a handle to the menu. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is a handle to the menu. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadMenuIndirectW(nullptr);
@@ -19399,11 +19399,11 @@ Loads the specified menu resource from the executable (.exe) file associated wit
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module containing the menu resource to be loaded. |
-| 1 | `menuName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The name of the menu resource. Alternatively, this parameter can consist of the resource identifier in the low-order word and zero in the high-order word. To create this value, use the MAKEINTRESOURCE macro. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module containing the menu resource to be loaded. |
+| 1 | `menuName` | `const wchar_t*` | `in` | `8/4B` | The name of the menu resource. Alternatively, this parameter can consist of the resource identifier in the low-order word and zero in the high-order word. To create this value, use the MAKEINTRESOURCE macro. |
 
-- **Returns:** Type: HMENU If the function succeeds, the return value is a handle to the menu resource. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is a handle to the menu resource. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadMenuW(nullptr, L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -19442,12 +19442,12 @@ Loads a string resource from the executable file associated with a specified mod
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to an instance of the module whose executable file contains the string resource. To get the handle to the application itself, call the GetModuleHandle function with NULL . |
-| 1 | `uID` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The identifier of the string to be loaded. |
-| 2 | `buffer` | `char*` | `out` | `8/4B` | Type: LPTSTR The buffer to receive the string. Must be at least *cchBufferMax* characters in size. |
-| 3 | `cchBufferMax` | `std::int32_t` | `in` | `4/4B` | Type: int The size of the buffer, in characters. The string is truncated and null-terminated if it is longer than the number of characters specified. This parameter may not be zero. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to an instance of the module whose executable file contains the string resource. To get the handle to the application itself, call the GetModuleHandle function with NULL . |
+| 1 | `uID` | `std::uint32_t` | `in` | `4/4B` | The identifier of the string to be loaded. |
+| 2 | `buffer` | `char*` | `out` | `8/4B` | The buffer to receive the string. Must be at least *cchBufferMax* characters in size. |
+| 3 | `cchBufferMax` | `std::int32_t` | `in` | `4/4B` | The size of the buffer, in characters. The string is truncated and null-terminated if it is longer than the number of characters specified. This parameter may not be zero. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the number of characters copied into the buffer, not including the terminating null character. If the string resource does not exist, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the number of characters copied into the buffer, not including the terminating null character. If the string resource does not exist, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_BAD_EXE_FORMAT`, `ERROR_NOT_SUPPORTED`, `ERROR_RESOURCE_DATA_NOT_FOUND`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_IMAGE_FORMAT`, `STATUS_NOT_SUPPORTED`, `STATUS_RESOURCE_DATA_NOT_FOUND`, `STATUS_NOT_IMPLEMENTED`, `STATUS_INVALID_VIEW_SIZE`, `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_PARAMETER_3`
 ```cpp
 char bufferBuf[64]{};
@@ -19469,12 +19469,12 @@ Loads a string resource from the executable file associated with a specified mod
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to an instance of the module whose executable file contains the string resource. To get the handle to the application itself, call the GetModuleHandle function with NULL . |
-| 1 | `uID` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The identifier of the string to be loaded. |
-| 2 | `buffer` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The buffer to receive the string (if *cchBufferMax* is non-zero) or a read-only pointer to the string resource itself (if *cchBufferMax* is zero). Must be of sufficient length to hold a pointer (8 bytes). |
-| 3 | `cchBufferMax` | `std::int32_t` | `in` | `4/4B` | Type: int The size of the buffer, in characters. The string is truncated and null-terminated if it is longer than the number of characters specified. If this parameter is 0, then lpBuffer receives a read-only pointer to the string resource itself. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to an instance of the module whose executable file contains the string resource. To get the handle to the application itself, call the GetModuleHandle function with NULL . |
+| 1 | `uID` | `std::uint32_t` | `in` | `4/4B` | The identifier of the string to be loaded. |
+| 2 | `buffer` | `wchar_t*` | `out` | `8/4B` | The buffer to receive the string (if *cchBufferMax* is non-zero) or a read-only pointer to the string resource itself (if *cchBufferMax* is zero). Must be of sufficient length to hold a pointer (8 bytes). |
+| 3 | `cchBufferMax` | `std::int32_t` | `in` | `4/4B` | The size of the buffer, in characters. The string is truncated and null-terminated if it is longer than the number of characters specified. If this parameter is 0, then lpBuffer receives a read-only pointer to the string resource itself. |
 
-- **Returns:** Type: int If the function succeeds, the return value is one of the following: The number of characters copied into the buffer (if *cchBufferMax* is non-zero), not including the terminating null character.
+- **Returns:** If the function succeeds, the return value is one of the following: The number of characters copied into the buffer (if *cchBufferMax* is non-zero), not including the terminating null character.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_BAD_EXE_FORMAT`, `ERROR_NOT_SUPPORTED`, `ERROR_RESOURCE_DATA_NOT_FOUND`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_IMAGE_FORMAT`, `STATUS_NOT_SUPPORTED`, `STATUS_RESOURCE_DATA_NOT_FOUND`, `STATUS_NOT_IMPLEMENTED`, `STATUS_INVALID_VIEW_SIZE`, `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_PARAMETER_3`
 ```cpp
 wchar_t bufferBuf[64]{};
@@ -19496,9 +19496,9 @@ The foreground process can call the LockSetForegroundWindow function to disable 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `uLockCode` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies whether to enable or disable calls to SetForegroundWindow . This parameter can be one of the following values. |
+| 0 | `uLockCode` | `std::uint32_t` | `in` | `4/4B` | Specifies whether to enable or disable calls to SetForegroundWindow . This parameter can be one of the following values. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLockSetForegroundWindow(0U);
@@ -19583,8 +19583,8 @@ Converts the logical coordinates of a point in a window to physical coordinates.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose transform is used for the conversion. Top level windows are fully supported. In the case of child windows, only the area of overlap between the parent and the child window is converted. |
-| 1 | `point` | `POINT*` | `inout` | `8/4B` | Type: LPPOINT A pointer to a POINT structure that specifies the logical coordinates to be converted. The new physical coordinates are copied into this structure if the function succeeds. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose transform is used for the conversion. Top level windows are fully supported. In the case of child windows, only the area of overlap between the parent and the child window is converted. |
+| 1 | `point` | `POINT*` | `inout` | `8/4B` | A pointer to a POINT structure that specifies the logical coordinates to be converted. The new physical coordinates are copied into this structure if the function succeeds. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -19631,10 +19631,10 @@ Searches through icon ( RT_GROUP_ICON ) or cursor ( RT_GROUP_CURSOR ) resource d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `presbits` | `std::uint8_t*` | `in` | `8/4B` | Type: PBYTE The icon or cursor directory data. Because this function does not validate the resource data, it causes a general protection (GP) fault or returns an undefined value if presbits is not pointing to valid resource data. |
-| 1 | `fIcon` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Indicates whether an icon or a cursor is sought. If this parameter is TRUE , the function is searching for an icon; if the parameter is FALSE , the function is searching for a cursor. |
+| 0 | `presbits` | `std::uint8_t*` | `in` | `8/4B` | The icon or cursor directory data. Because this function does not validate the resource data, it causes a general protection (GP) fault or returns an undefined value if presbits is not pointing to valid resource data. |
+| 1 | `fIcon` | `std::int32_t` | `in` | `4/4B` | Indicates whether an icon or a cursor is sought. If this parameter is TRUE , the function is searching for an icon; if the parameter is FALSE , the function is searching for a cursor. |
 
-- **Returns:** Type: int If the function succeeds, the return value is an integer resource identifier for the icon ( RT_ICON ) or cursor ( RT_CURSOR ) that best fits the current display device. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is an integer resource identifier for the icon ( RT_ICON ) or cursor ( RT_CURSOR ) that best fits the current display device. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLookupIconIdFromDirectory(nullptr, 0);
@@ -19655,13 +19655,13 @@ Searches through icon ( RT_GROUP_ICON ) or cursor ( RT_GROUP_CURSOR ) resource d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `presbits` | `std::uint8_t*` | `in` | `8/4B` | Type: PBYTE The icon or cursor directory data. Because this function does not validate the resource data, it causes a general protection (GP) fault or returns an undefined value if presbits is not pointing to valid resource data. |
-| 1 | `fIcon` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Indicates whether an icon or a cursor is sought. If this parameter is TRUE , the function is searching for an icon; if the parameter is FALSE , the function is searching for a cursor. |
-| 2 | `cxDesired` | `std::int32_t` | `in` | `4/4B` | Type: int The desired width, in pixels, of the icon. If this parameter is zero, the function uses the SM_CXICON or SM_CXCURSOR system metric value. |
-| 3 | `cyDesired` | `std::int32_t` | `in` | `4/4B` | Type: int The desired height, in pixels, of the icon. If this parameter is zero, the function uses the SM_CYICON or SM_CYCURSOR system metric value. |
-| 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A combination of the following values. |
+| 0 | `presbits` | `std::uint8_t*` | `in` | `8/4B` | The icon or cursor directory data. Because this function does not validate the resource data, it causes a general protection (GP) fault or returns an undefined value if presbits is not pointing to valid resource data. |
+| 1 | `fIcon` | `std::int32_t` | `in` | `4/4B` | Indicates whether an icon or a cursor is sought. If this parameter is TRUE , the function is searching for an icon; if the parameter is FALSE , the function is searching for a cursor. |
+| 2 | `cxDesired` | `std::int32_t` | `in` | `4/4B` | The desired width, in pixels, of the icon. If this parameter is zero, the function uses the SM_CXICON or SM_CXCURSOR system metric value. |
+| 3 | `cyDesired` | `std::int32_t` | `in` | `4/4B` | The desired height, in pixels, of the icon. If this parameter is zero, the function uses the SM_CYICON or SM_CYCURSOR system metric value. |
+| 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | A combination of the following values. |
 
-- **Returns:** Type: int If the function succeeds, the return value is an integer resource identifier for the icon ( RT_ICON ) or cursor ( RT_CURSOR ) that best fits the current display device. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is an integer resource identifier for the icon ( RT_ICON ) or cursor ( RT_CURSOR ) that best fits the current display device. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLookupIconIdFromDirectoryEx(nullptr, 0, 0, 0, 0U);
@@ -19690,7 +19690,7 @@ Routine `MBToWCSEx` in the USER windowing and input subsystem (`user32.dll`) imp
 | 5 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMBToWCSEx(0U, "", 0, nullptr, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -19717,7 +19717,7 @@ Routine `MBToWCSExt` in the USER windowing and input subsystem (`user32.dll`) im
 | 4 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 char multiByteStringBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeMBToWCSExt(multiByteStringBuf, 0, nullptr, 0, 0);
@@ -19846,10 +19846,10 @@ Converts the specified dialog box units to screen units (pixels). The function r
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to a dialog box. This function accepts only handles returned by one of the dialog box creation functions; handles for other windows are not valid. |
-| 1 | `rect` | `RECT*` | `inout` | `8/4B` | Type: LPRECT A pointer to a RECT structure that contains the dialog box coordinates to be converted. |
+| 0 | `hDlg` | `HWND` | `in` | `8/4B` | A handle to a dialog box. This function accepts only handles returned by one of the dialog box creation functions; handles for other windows are not valid. |
+| 1 | `rect` | `RECT*` | `inout` | `8/4B` | A pointer to a RECT structure that contains the dialog box coordinates to be converted. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMapDialogRect(nullptr, nullptr);
@@ -19865,7 +19865,7 @@ Routine `MapPointsByVisualIdentifier` in the USER windowing and input subsystem 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserMapPointsByVisualIdentifier`
 - **Syscall Reach:** `NtUserMapPointsByVisualIdentifier`
-- **Callers (5 across corpus):** `ism!ControllerProcessor::MapPointByVisualIdentifier`, `ism!ControllerProcessor::MapRectByVisualIdentifier`, `uiautomationcore!`anonymous namespace'::MapPointsByVisualIdentifierAd`, `windows.ui.xaml!CXamlIslandRoot::GetScreenOffset`, `windows.ui.xaml!ContentRootInput::MouseModeProcessor::SuspendMouseMo`
+- **Callers (5 across corpus):** `ism!ControllerProcessor::MapPointByVisualIdentifier`, `ism!ControllerProcessor::MapRectByVisualIdentifier`, `` uiautomationcore!`anonymous namespace'::MapPointsByVisualIdentifierAd ``, `windows.ui.xaml!CXamlIslandRoot::GetScreenOffset`, `windows.ui.xaml!ContentRootInput::MouseModeProcessor::SuspendMouseMo`
 - **Signature:** `std::uintptr_t CBNT_WINAPI MapPointsByVisualIdentifier(const void* inputBuffer, const void* inputBuffer2, std::uint32_t inputData, const void* inputBuffer3, void* outputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -19897,11 +19897,11 @@ Translates (maps) a virtual-key code into a scan code or character value, or tra
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `uCode` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The virtual key code or scan code for a key. How this value is interpreted depends on the value of the *uMapType* parameter. |
-| 1 | `uMapType` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The translation to be performed. The value of this parameter depends on the value of the *uCode* parameter. |
+| 0 | `uCode` | `std::uint32_t` | `in` | `4/4B` | The virtual key code or scan code for a key. How this value is interpreted depends on the value of the *uMapType* parameter. |
+| 1 | `uMapType` | `std::uint32_t` | `in` | `4/4B` | The translation to be performed. The value of this parameter depends on the value of the *uCode* parameter. |
 
-- **Returns:** Type: UINT The return value is either a scan code, a virtual-key code, or a character value, depending on the value of *uCode* and *uMapType*. If there is no translation, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Returns:** The return value is either a scan code, a virtual-key code, or a character value, depending on the value of *uCode* and *uMapType*. If there is no translation, the return value is zero.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMapVirtualKeyA(0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -19921,12 +19921,12 @@ Translates (maps) a virtual-key code into a scan code or character value, or tra
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `uCode` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The virtual key code or scan code for a key. How this value is interpreted depends on the value of the *uMapType* parameter. |
-| 1 | `uMapType` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The translation to perform. The value of this parameter depends on the value of the uCode parameter. |
-| 2 | `dwhkl` | `HKL` | `inout, opt` | `8/4B` | Type: HKL Input locale identifier to use for translating the specified code. This parameter can be any input locale identifier previously returned by the LoadKeyboardLayout function. |
+| 0 | `uCode` | `std::uint32_t` | `in` | `4/4B` | The virtual key code or scan code for a key. How this value is interpreted depends on the value of the *uMapType* parameter. |
+| 1 | `uMapType` | `std::uint32_t` | `in` | `4/4B` | The translation to perform. The value of this parameter depends on the value of the uCode parameter. |
+| 2 | `dwhkl` | `HKL` | `inout, opt` | `8/4B` | Input locale identifier to use for translating the specified code. This parameter can be any input locale identifier previously returned by the LoadKeyboardLayout function. |
 
-- **Returns:** Type: UINT The return value is either a scan code, a virtual-key code, or a character value, depending on the value of *uCode* and *uMapType*. If there is no translation, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Returns:** The return value is either a scan code, a virtual-key code, or a character value, depending on the value of *uCode* and *uMapType*. If there is no translation, the return value is zero.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMapVirtualKeyExA(0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -19946,11 +19946,11 @@ Translates (maps) a virtual-key code into a scan code or character value, or tra
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `uCode` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The virtual key code or scan code for a key. How this value is interpreted depends on the value of the *uMapType* parameter. |
-| 1 | `uMapType` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The translation to perform. The value of this parameter depends on the value of the uCode parameter. |
-| 2 | `dwhkl` | `HKL` | `inout, opt` | `8/4B` | Type: HKL Input locale identifier to use for translating the specified code. This parameter can be any input locale identifier previously returned by the LoadKeyboardLayout function. |
+| 0 | `uCode` | `std::uint32_t` | `in` | `4/4B` | The virtual key code or scan code for a key. How this value is interpreted depends on the value of the *uMapType* parameter. |
+| 1 | `uMapType` | `std::uint32_t` | `in` | `4/4B` | The translation to perform. The value of this parameter depends on the value of the uCode parameter. |
+| 2 | `dwhkl` | `HKL` | `inout, opt` | `8/4B` | Input locale identifier to use for translating the specified code. This parameter can be any input locale identifier previously returned by the LoadKeyboardLayout function. |
 
-- **Returns:** Type: UINT The return value is either a scan code, a virtual-key code, or a character value, depending on the value of *uCode* and *uMapType*. If there is no translation, the return value is zero.
+- **Returns:** The return value is either a scan code, a virtual-key code, or a character value, depending on the value of *uCode* and *uMapType*. If there is no translation, the return value is zero.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMapVirtualKeyExW(0U, 0U, nullptr);
@@ -19971,10 +19971,10 @@ Translates (maps) a virtual-key code into a scan code or character value, or tra
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `uCode` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The virtual key code or scan code for a key. How this value is interpreted depends on the value of the *uMapType* parameter. |
-| 1 | `uMapType` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The translation to be performed. The value of this parameter depends on the value of the *uCode* parameter. |
+| 0 | `uCode` | `std::uint32_t` | `in` | `4/4B` | The virtual key code or scan code for a key. How this value is interpreted depends on the value of the *uMapType* parameter. |
+| 1 | `uMapType` | `std::uint32_t` | `in` | `4/4B` | The translation to be performed. The value of this parameter depends on the value of the *uCode* parameter. |
 
-- **Returns:** Type: UINT The return value is either a scan code, a virtual-key code, or a character value, depending on the value of *uCode* and *uMapType*. If there is no translation, the return value is zero.
+- **Returns:** The return value is either a scan code, a virtual-key code, or a character value, depending on the value of *uCode* and *uMapType*. If there is no translation, the return value is zero.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMapVirtualKeyW(0U, 0U);
@@ -20055,11 +20055,11 @@ Determines which menu item, if any, is at the specified location. In `user32.dll
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window containing the menu. If this value is NULL and the hMenu parameter represents a popup menu, the function will find the menu window. |
-| 1 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu containing the menu items to hit test. |
-| 2 | `ptScreen` | `POINT` | `in` | `8/8B` | Type: POINT A structure that specifies the location to test. If hMenu specifies a menu bar, this parameter is in window coordinates. Otherwise, it is in client coordinates. |
+| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the window containing the menu. If this value is NULL and the hMenu parameter represents a popup menu, the function will find the menu window. |
+| 1 | `hMenu` | `HMENU` | `in` | `8/4B` | A handle to the menu containing the menu items to hit test. |
+| 2 | `ptScreen` | `POINT` | `in` | `8/8B` | A structure that specifies the location to test. If hMenu specifies a menu bar, this parameter is in window coordinates. Otherwise, it is in client coordinates. |
 
-- **Returns:** Type: int Returns the zero-based position of the menu item at the specified location or -1 if no menu item is at the specified location.
+- **Returns:** Returns the zero-based position of the menu item at the specified location or -1 if no menu item is at the specified location.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMenuItemFromPoint(nullptr, nullptr, POINT{});
@@ -20075,7 +20075,7 @@ Routine `MenuWindowProcA` in the USER windowing and input subsystem (`user32.dll
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `win32u!NtUserMessageCall`
 - **Syscall Reach:** `NtUserMessageCall`
-- **Signature:** `std::uintptr_t CBNT_WINAPI MenuWindowProcA(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint32_t flags, std::uintptr_t contextValue3, std::uintptr_t contextValue4)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI MenuWindowProcA(std::uintptr_t WindowHandle, std::uintptr_t FuFlags, std::uint32_t flags, std::uintptr_t WParam, std::uintptr_t LParam)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20101,7 +20101,7 @@ Routine `MenuWindowProcW` in the USER windowing and input subsystem (`user32.dll
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `win32u!NtUserMessageCall`
 - **Syscall Reach:** `NtUserMessageCall`
-- **Signature:** `std::uintptr_t CBNT_WINAPI MenuWindowProcW(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint32_t flags, std::uintptr_t contextValue3, std::uintptr_t contextValue4)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI MenuWindowProcW(std::uintptr_t WindowHandle, std::uintptr_t FuFlags, std::uint32_t flags, std::uintptr_t WParam, std::uintptr_t LParam)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20156,13 +20156,13 @@ Displays a modal dialog box that contains a system icon, a set of buttons, and a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the owner window of the message box to be created. If this parameter is NULL , the message box has no owner window. |
-| 1 | `text` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The message to be displayed. If the string consists of more than one line, you can separate the lines using a carriage return and/or linefeed character between each line. |
-| 2 | `caption` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The dialog box title. If this parameter is NULL , the default title is Error . |
-| 3 | `uType` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The contents and behavior of the dialog box. This parameter can be a combination of flags from the following groups of flags. |
+| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the owner window of the message box to be created. If this parameter is NULL , the message box has no owner window. |
+| 1 | `text` | `const char*` | `in, opt` | `8/4B` | The message to be displayed. If the string consists of more than one line, you can separate the lines using a carriage return and/or linefeed character between each line. |
+| 2 | `caption` | `const char*` | `in, opt` | `8/4B` | The dialog box title. If this parameter is NULL , the default title is Error . |
+| 3 | `uType` | `std::uint32_t` | `in` | `4/4B` | The contents and behavior of the dialog box. This parameter can be a combination of flags from the following groups of flags. |
 
-- **Returns:** Type: int If a message box has a Cancel button, the function returns the IDCANCEL value if either the ESC key is pressed or the Cancel button is selected.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Returns:** If a message box has a Cancel button, the function returns the IDCANCEL value if either the ESC key is pressed or the Cancel button is selected.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMessageBoxA(nullptr, "", "", 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20182,14 +20182,14 @@ Creates, displays, and operates a message box. The message box contains an appli
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the owner window of the message box to be created. If this parameter is NULL , the message box has no owner window. |
-| 1 | `text` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The message to be displayed. |
-| 2 | `caption` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The dialog box title. If this parameter is NULL , the default title Error is used. |
-| 3 | `uType` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The contents and behavior of the dialog box. For information on the supported flags, see MessageBox . |
-| 4 | `wLanguageId` | `std::uint16_t` | `in` | `2/2B` | Type: WORD The language for the text displayed in the message box button(s). Specifying a value of zero (0) indicates to display the button text in the default system language. |
+| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the owner window of the message box to be created. If this parameter is NULL , the message box has no owner window. |
+| 1 | `text` | `const char*` | `in, opt` | `8/4B` | The message to be displayed. |
+| 2 | `caption` | `const char*` | `in, opt` | `8/4B` | The dialog box title. If this parameter is NULL , the default title Error is used. |
+| 3 | `uType` | `std::uint32_t` | `in` | `4/4B` | The contents and behavior of the dialog box. For information on the supported flags, see MessageBox . |
+| 4 | `wLanguageId` | `std::uint16_t` | `in` | `2/2B` | The language for the text displayed in the message box button(s). Specifying a value of zero (0) indicates to display the button text in the default system language. |
 
-- **Returns:** Type: int If a message box has a Cancel button, the function returns the IDCANCEL value if either the ESC key is pressed or the Cancel button is selected.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Returns:** If a message box has a Cancel button, the function returns the IDCANCEL value if either the ESC key is pressed or the Cancel button is selected.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMessageBoxExA(nullptr, "", "", 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20209,14 +20209,14 @@ Creates, displays, and operates a message box. The message box contains an appli
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the owner window of the message box to be created. If this parameter is NULL , the message box has no owner window. |
-| 1 | `text` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The message to be displayed. |
-| 2 | `caption` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The dialog box title. If this parameter is NULL , the default title Error is used. |
-| 3 | `uType` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The contents and behavior of the dialog box. For information on the supported flags, see MessageBox . |
-| 4 | `wLanguageId` | `std::uint16_t` | `in` | `2/2B` | Type: WORD The language for the text displayed in the message box button(s). Specifying a value of zero (0) indicates to display the button text in the default system language. |
+| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the owner window of the message box to be created. If this parameter is NULL , the message box has no owner window. |
+| 1 | `text` | `const wchar_t*` | `in, opt` | `8/4B` | The message to be displayed. |
+| 2 | `caption` | `const wchar_t*` | `in, opt` | `8/4B` | The dialog box title. If this parameter is NULL , the default title Error is used. |
+| 3 | `uType` | `std::uint32_t` | `in` | `4/4B` | The contents and behavior of the dialog box. For information on the supported flags, see MessageBox . |
+| 4 | `wLanguageId` | `std::uint16_t` | `in` | `2/2B` | The language for the text displayed in the message box button(s). Specifying a value of zero (0) indicates to display the button text in the default system language. |
 
-- **Returns:** Type: int If a message box has a Cancel button, the function returns the IDCANCEL value if either the ESC key is pressed or the Cancel button is selected.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If a message box has a Cancel button, the function returns the IDCANCEL value if either the ESC key is pressed or the Cancel button is selected.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMessageBoxExW(nullptr, L"", L"", 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20236,10 +20236,10 @@ Creates, displays, and operates a message box. The message box contains applicat
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `mbp` | `const void*` | `in` | `8/4B` | Type: const LPMSGBOXPARAMS A pointer to a MSGBOXPARAMS structure that contains information used to display the message box. |
+| 0 | `mbp` | `const void*` | `in` | `8/4B` | A pointer to a MSGBOXPARAMS structure that contains information used to display the message box. |
 
-- **Returns:** Type: int If the function succeeds, the return value is one of the following menu-item values.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** If the function succeeds, the return value is one of the following menu-item values.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMessageBoxIndirectA(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20259,9 +20259,9 @@ Creates, displays, and operates a message box. The message box contains applicat
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `mbp` | `const void*` | `in` | `8/4B` | Type: const LPMSGBOXPARAMS A pointer to a MSGBOXPARAMS structure that contains information used to display the message box. |
+| 0 | `mbp` | `const void*` | `in` | `8/4B` | A pointer to a MSGBOXPARAMS structure that contains information used to display the message box. |
 
-- **Returns:** Type: int If the function succeeds, the return value is one of the following menu-item values.
+- **Returns:** If the function succeeds, the return value is one of the following menu-item values.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMessageBoxIndirectW(nullptr);
@@ -20291,7 +20291,7 @@ Routine `MessageBoxTimeoutA` in the USER windowing and input subsystem (`user32.
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMessageBoxTimeoutA(nullptr, "", "", 0U, 0U, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -20320,7 +20320,7 @@ Routine `MessageBoxTimeoutW` in the USER windowing and input subsystem (`user32.
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMessageBoxTimeoutW(nullptr, L"", L"", 0U, 0U, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -20341,13 +20341,13 @@ Displays a modal dialog box that contains a system icon, a set of buttons, and a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the owner window of the message box to be created. If this parameter is NULL , the message box has no owner window. |
-| 1 | `text` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The message to be displayed. If the string consists of more than one line, you can separate the lines using a carriage return and/or linefeed character between each line. |
-| 2 | `caption` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The dialog box title. If this parameter is NULL , the default title is Error . |
-| 3 | `uType` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The contents and behavior of the dialog box. This parameter can be a combination of flags from the following groups of flags. |
+| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the owner window of the message box to be created. If this parameter is NULL , the message box has no owner window. |
+| 1 | `text` | `const wchar_t*` | `in, opt` | `8/4B` | The message to be displayed. If the string consists of more than one line, you can separate the lines using a carriage return and/or linefeed character between each line. |
+| 2 | `caption` | `const wchar_t*` | `in, opt` | `8/4B` | The dialog box title. If this parameter is NULL , the default title is Error . |
+| 3 | `uType` | `std::uint32_t` | `in` | `4/4B` | The contents and behavior of the dialog box. This parameter can be a combination of flags from the following groups of flags. |
 
-- **Returns:** Type: int If a message box has a Cancel button, the function returns the IDCANCEL value if either the ESC key is pressed or the Cancel button is selected.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If a message box has a Cancel button, the function returns the IDCANCEL value if either the ESC key is pressed or the Cancel button is selected.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMessageBoxW(nullptr, L"", L"", 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20431,7 +20431,7 @@ The MonitorFromPoint function retrieves a handle to the display monitor that con
 | 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Determines the function's return value if the point is not contained within any display monitor. This parameter can be one of the following values. |
 
 - **Returns:** If the point is contained by a display monitor, the return value is an HMONITOR handle to that display monitor. If the point is not contained by a display monitor, the return value depends on the value of dwFlags .
-- **Possible Error / Status Codes:** `ERROR_INVALID_FLAGS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_FLAGS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMonitorFromPoint(POINT{}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -20455,7 +20455,7 @@ The MonitorFromRect function retrieves a handle to the display monitor that has 
 | 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Determines the function's return value if the rectangle does not intersect any display monitor. This parameter can be one of the following values. |
 
 - **Returns:** If the rectangle intersects one or more display monitor rectangles, the return value is an HMONITOR handle to the display monitor that has the largest area of intersection with the rectangle. If the rectangle does not intersect a display monitor, the return value depends on the value of dwFlags .
-- **Possible Error / Status Codes:** `ERROR_INVALID_FLAGS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_FLAGS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMonitorFromRect(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -20479,7 +20479,7 @@ The MonitorFromWindow function retrieves a handle to the display monitor that ha
 | 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Determines the function's return value if the window does not intersect any display monitor. This parameter can be one of the following values. |
 
 - **Returns:** If the window intersects one or more display monitor rectangles, the return value is an HMONITOR handle to the display monitor that has the largest area of intersection with the window. If the window does not intersect a display monitor, the return value depends on the value of dwFlags .
-- **Possible Error / Status Codes:** `ERROR_INVALID_FLAGS`, `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_FLAGS`, `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMonitorFromWindow(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -20568,7 +20568,7 @@ Waits until one or all of the specified objects are in the signaled state, an I/
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | The wait type. This parameter can be one or more of the following values. |
 
 - **Returns:** If the function succeeds, the return value indicates the event that caused the function to return. It can be one of the following values. (Note that WAIT_OBJECT_0 is defined as 0 and WAIT_ABANDONED_0 is defined as 0x00000080L.)
-- **Possible Error / Status Codes:** `WAIT_OBJECT_0`, `WAIT_IO_COMPLETION`, `WAIT_TIMEOUT`, `WAIT_FAILED`, `ERROR_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `WAIT_OBJECT_0`, `WAIT_IO_COMPLETION`, `WAIT_TIMEOUT`, `WAIT_FAILED`, `ERROR_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMsgWaitForMultipleObjectsEx(0U, nullptr, 0U, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -20612,10 +20612,10 @@ Signals the system that a predefined event occurred. If any client applications 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `event` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Specifies the event that occurred. This value must be one of the event constants . |
-| 1 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND Handle to the window that contains the object that generated the event. |
-| 2 | `idObject` | `std::int32_t` | `in` | `4/4B` | Type: LONG Identifies the object that generated the event. This value is either one of the predefined object identifiers or a custom object ID value. |
-| 3 | `idChild` | `std::int32_t` | `in` | `4/4B` | Type: LONG Identifies whether the event was generated by an object or by a child element of the object. |
+| 0 | `event` | `std::uint32_t` | `in` | `4/4B` | Specifies the event that occurred. This value must be one of the event constants . |
+| 1 | `hwnd` | `HWND` | `in` | `8/4B` | Handle to the window that contains the object that generated the event. |
+| 2 | `idObject` | `std::int32_t` | `in` | `4/4B` | Identifies the object that generated the event. This value is either one of the predefined object identifiers or a custom object ID value. |
+| 3 | `idChild` | `std::int32_t` | `in` | `4/4B` | Identifies whether the event was generated by an object or by a child element of the object. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -20637,10 +20637,10 @@ Maps OEMASCII codes 0 through 0x0FF into the OEM scan codes and shift states. Th
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `wOemChar` | `std::uint16_t` | `in` | `2/2B` | Type: WORD The ASCII value of the OEM character. |
+| 0 | `wOemChar` | `std::uint16_t` | `in` | `2/2B` | The ASCII value of the OEM character. |
 
-- **Returns:** Type: DWORD The low-order word of the return value contains the scan code of the OEM character, and the high-order word contains the shift state, which can be a combination of the following bits.
-- **Possible Error / Status Codes:** `ERROR_INVALID_ADDRESS`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** The low-order word of the return value contains the scan code of the OEM character, and the high-order word contains the shift state, which can be a combination of the following bits.
+- **Possible Error / Status Codes:** `ERROR_INVALID_ADDRESS`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOemKeyScan(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -20784,9 +20784,9 @@ Opens the clipboard for examination and prevents other applications from modifyi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWndNewOwner` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window to be associated with the open clipboard. If this parameter is NULL , the open clipboard is associated with the current task. |
+| 0 | `hWndNewOwner` | `HWND` | `in, opt` | `8/4B` | A handle to the window to be associated with the open clipboard. If this parameter is NULL , the open clipboard is associated with the current task. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `E_ACCESSDENIED`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOpenClipboard(nullptr);
@@ -20811,7 +20811,7 @@ Opens the specified desktop object. In `user32.dll`, it accepts 4 parameter(s) (
 | 3 | `dwDesiredAccess` | `std::uint32_t` | `in` | `4/4B` | The access to the desktop. For a list of access rights, see Desktop Security and Access Rights . |
 
 - **Returns:** If the function succeeds, the return value is a handle to the opened desktop. When you are finished using the handle, call the CloseDesktop function to close it. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOpenDesktopA("", 0U, 0, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -20856,9 +20856,9 @@ Restores a minimized (iconic) window to its previous size and position; it then 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be restored and activated. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window to be restored and activated. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOpenIcon(nullptr);
@@ -20900,7 +20900,7 @@ Routine `OpenThreadDesktop` in the USER windowing and input subsystem (`user32.d
 - **Direct Callees:** `win32u!NtUserOpenThreadDesktop`
 - **Syscall Reach:** `NtUserOpenThreadDesktop`
 - **Callers (3 across corpus):** `dwmghost!sub_1800087B4`, `ism!DragManagerClientProxy::GetDesktop`, `ism!ShellGesturesClientProxy::GetDesktop`
-- **Signature:** `std::int32_t CBNT_WINAPI OpenThreadDesktop(HANDLE threadId, std::uintptr_t parameter, std::uintptr_t parameter2, std::uintptr_t parameter3)`
+- **Signature:** `std::int32_t CBNT_WINAPI OpenThreadDesktop(HANDLE threadId, std::uintptr_t windowAttribute, std::uintptr_t windowControl, std::uintptr_t windowExtent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20933,7 +20933,7 @@ Opens the specified window station. In `user32.dll`, it accepts 3 parameter(s) (
 | 2 | `dwDesiredAccess` | `std::uint32_t` | `in` | `4/4B` | The access to the window station. For a list of access rights, see Window Station Security and Access Rights . |
 
 - **Returns:** If the function succeeds, the return value is the handle to the specified window station. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOpenWindowStationA("", 0, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -20977,12 +20977,12 @@ Packs a Dynamic Data Exchange (DDE) lParam value into an internal structure used
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The DDE message to be posted. |
-| 1 | `uiLo` | `std::uintptr_t` | `in` | `8/4B` | Type: UINT_PTR A value that corresponds to the 16-bit Windows low-order word of an lParam parameter for the DDE message being posted. |
-| 2 | `uiHi` | `std::uintptr_t` | `in` | `8/4B` | Type: UINT_PTR A value that corresponds to the 16-bit Windows high-order word of an lParam parameter for the DDE message being posted. |
+| 0 | `msg` | `std::uint32_t` | `in` | `4/4B` | The DDE message to be posted. |
+| 1 | `uiLo` | `std::uintptr_t` | `in` | `8/4B` | A value that corresponds to the 16-bit Windows low-order word of an lParam parameter for the DDE message being posted. |
+| 2 | `uiHi` | `std::uintptr_t` | `in` | `8/4B` | A value that corresponds to the 16-bit Windows high-order word of an lParam parameter for the DDE message being posted. |
 
-- **Returns:** Type: LPARAM The return value is the lParam value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** The return value is the lParam value.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokePackDDElParam(0U, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -21026,7 +21026,7 @@ The PaintDesktop function fills the clipping region in the specified device cont
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle to the device context. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_DISK_FULL`, `ERROR_INVALID_PARAMETER`, `ERROR_NEEDS_REMEDIATION`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_LOCK_VIOLATION`, `ERROR_BAD_EXE_FORMAT`, `ERROR_FILE_INVALID`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_DISK_FULL`, `ERROR_INVALID_PARAMETER`, `ERROR_NEEDS_REMEDIATION`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_LOCK_VIOLATION`, `ERROR_BAD_EXE_FORMAT`, `ERROR_FILE_INVALID`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokePaintDesktop(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21098,14 +21098,14 @@ Dispatches incoming nonqueued messages, checks the thread message queue for a po
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `msg` | `MSG*` | `out` | `8/4B` | Type: LPMSG A pointer to an MSG structure that receives message information. |
-| 1 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window whose messages are to be retrieved. The window must belong to the current thread. |
-| 2 | `wMsgFilterMin` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The value of the first message in the range of messages to be examined. |
-| 3 | `wMsgFilterMax` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The value of the last message in the range of messages to be examined. |
-| 4 | `wRemoveMsg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies how messages are to be handled. This parameter can be one or more of the following values. |
+| 0 | `msg` | `MSG*` | `out` | `8/4B` | A pointer to an MSG structure that receives message information. |
+| 1 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the window whose messages are to be retrieved. The window must belong to the current thread. |
+| 2 | `wMsgFilterMin` | `std::uint32_t` | `in` | `4/4B` | The value of the first message in the range of messages to be examined. |
+| 3 | `wMsgFilterMax` | `std::uint32_t` | `in` | `4/4B` | The value of the last message in the range of messages to be examined. |
+| 4 | `wRemoveMsg` | `std::uint32_t` | `in` | `4/4B` | Specifies how messages are to be handled. This parameter can be one or more of the following values. |
 
-- **Returns:** Type: BOOL If a message is available, the return value is nonzero. If no messages are available, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_YIELD_PERFORMED`
+- **Returns:** If a message is available, the return value is nonzero. If no messages are available, the return value is zero.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_YIELD_PERFORMED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokePeekMessageA(nullptr, nullptr, 0U, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21125,14 +21125,14 @@ Dispatches incoming nonqueued messages, checks the thread message queue for a po
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `msg` | `MSG*` | `out` | `8/4B` | Type: LPMSG A pointer to an MSG structure that receives message information. |
-| 1 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window whose messages are to be retrieved. The window must belong to the current thread. |
-| 2 | `wMsgFilterMin` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The value of the first message in the range of messages to be examined. |
-| 3 | `wMsgFilterMax` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The value of the last message in the range of messages to be examined. |
-| 4 | `wRemoveMsg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies how messages are to be handled. This parameter can be one or more of the following values. |
+| 0 | `msg` | `MSG*` | `out` | `8/4B` | A pointer to an MSG structure that receives message information. |
+| 1 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the window whose messages are to be retrieved. The window must belong to the current thread. |
+| 2 | `wMsgFilterMin` | `std::uint32_t` | `in` | `4/4B` | The value of the first message in the range of messages to be examined. |
+| 3 | `wMsgFilterMax` | `std::uint32_t` | `in` | `4/4B` | The value of the last message in the range of messages to be examined. |
+| 4 | `wRemoveMsg` | `std::uint32_t` | `in` | `4/4B` | Specifies how messages are to be handled. This parameter can be one or more of the following values. |
 
-- **Returns:** Type: BOOL If a message is available, the return value is nonzero. If no messages are available, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_YIELD_PERFORMED`
+- **Returns:** If a message is available, the return value is nonzero. If no messages are available, the return value is zero.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_YIELD_PERFORMED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokePeekMessageW(nullptr, nullptr, 0U, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21151,8 +21151,8 @@ Converts the physical coordinates of a point in a window to logical coordinates.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose transform is used for the conversion. Top level windows are fully supported. In the case of child windows, only the area of overlap between the parent and the child window is converted. |
-| 1 | `point` | `POINT*` | `inout` | `8/4B` | Type: LPPOINT A pointer to a POINT structure that specifies the physical/screen coordinates to be converted. The new logical coordinates are copied into this structure if the function succeeds. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose transform is used for the conversion. Top level windows are fully supported. In the case of child windows, only the area of overlap between the parent and the child window is converted. |
+| 1 | `point` | `POINT*` | `inout` | `8/4B` | A pointer to a POINT structure that specifies the physical/screen coordinates to be converted. The new logical coordinates are copied into this structure if the function succeeds. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -21199,13 +21199,13 @@ Places (posts) a message in the message queue associated with the thread that cr
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window whose window procedure is to receive the message. |
-| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be posted. For lists of the system-provided messages, see System-Defined Messages . |
-| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the window whose window procedure is to receive the message. |
+| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message to be posted. For lists of the system-provided messages, see System-Defined Messages . |
+| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokePostMessageA(nullptr, 0U, 0ULL, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21225,13 +21225,13 @@ Places (posts) a message in the message queue associated with the thread that cr
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window whose window procedure is to receive the message. |
-| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be posted. For lists of the system-provided messages, see System-Defined Messages . |
-| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the window whose window procedure is to receive the message. |
+| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message to be posted. For lists of the system-provided messages, see System-Defined Messages . |
+| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokePostMessageW(nullptr, 0U, 0ULL, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21251,7 +21251,7 @@ Indicates to the system that a thread has made a request to terminate (quit). It
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `nExitCode` | `std::int32_t` | `in` | `4/4B` | Type: int The application exit code. This value is used as the wParam parameter of the WM_QUIT message. |
+| 0 | `nExitCode` | `std::int32_t` | `in` | `4/4B` | The application exit code. This value is used as the wParam parameter of the WM_QUIT message. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -21273,13 +21273,13 @@ Posts a message to the message queue of the specified thread. It returns without
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idThread` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The identifier of the thread to which the message is to be posted. The function fails if the specified thread does not have a message queue. |
-| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The type of message to be posted. |
-| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `idThread` | `std::uint32_t` | `in` | `4/4B` | The identifier of the thread to which the message is to be posted. The function fails if the specified thread does not have a message queue. |
+| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | The type of message to be posted. |
+| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_THREAD_ID`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_INVALID_MESSAGE`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
+- **Possible Error / Status Codes:** `ERROR_INVALID_THREAD_ID`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_INVALID_MESSAGE`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokePostThreadMessageA(0U, 0U, 0ULL, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21294,18 +21294,18 @@ Posts a message to the message queue of the specified thread. It returns without
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `win32u!NtUserPostThreadMessage`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtUserPostThreadMessage`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
-- **Callers (353 across corpus):** `authui!`dynamic atexit destructor for 'g_uacIndicatorContro`, `azroleui!sub_18000B698`, `bootmenuux!UACIndicatorControlHost::Deactivate`, `bootux!`dynamic atexit destructor for 'g_uacIndicatorContro`, `cewmdm!sub_180006400`, `combase!CDllHost::ClientCleanupStart`
+- **Callers (353 across corpus):** `` authui!`dynamic atexit destructor for 'g_uacIndicatorContro ``, `azroleui!sub_18000B698`, `bootmenuux!UACIndicatorControlHost::Deactivate`, `` bootux!`dynamic atexit destructor for 'g_uacIndicatorContro ``, `cewmdm!sub_180006400`, `combase!CDllHost::ClientCleanupStart`
 - **Signature:** `std::int32_t CBNT_WINAPI PostThreadMessageW(std::uint32_t idThread, std::uint32_t msg, std::uintptr_t wParam, std::intptr_t lParam)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idThread` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The identifier of the thread to which the message is to be posted. The function fails if the specified thread does not have a message queue. |
-| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The type of message to be posted. |
-| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `idThread` | `std::uint32_t` | `in` | `4/4B` | The identifier of the thread to which the message is to be posted. The function fails if the specified thread does not have a message queue. |
+| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | The type of message to be posted. |
+| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_THREAD_ID`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_INVALID_MESSAGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
+- **Possible Error / Status Codes:** `ERROR_INVALID_THREAD_ID`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_INVALID_MESSAGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokePostThreadMessageW(0U, 0U, 0ULL, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21356,7 +21356,7 @@ Routine `PrivateExtractIconExA` in the USER windowing and input subsystem (`user
 | 4 | `nIcons` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying icons. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_GEN_FAILURE`, `ERROR_FILENAME_EXCED_RANGE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_GEN_FAILURE`, `ERROR_FILENAME_EXCED_RANGE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokePrivateExtractIconExA("", 0, nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -21393,7 +21393,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2203` | **RVA:** `0x7FB70` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-privateextracticonsa)
 
-[This function is not intended for general use. It may be altered or unavailable in subsequent versions of Windows.] Creates an array of handles to icons that are extracted from a specified file.
+Creates an array of handles to icons that are extracted from a specified file.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!MBToWCSEx`, `user32!PrivateExtractIconsW`, `ntdll!RtlFreeHeap`
@@ -21402,17 +21402,17 @@ if (res.has_value()) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `szFileName` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The path and name of the file from which the icon(s) are to be extracted. |
-| 1 | `nIconIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The zero-based index of the first icon to extract. For example, if this value is zero, the function extracts the first icon in the specified file. |
-| 2 | `cxIcon` | `std::int32_t` | `in` | `4/4B` | Type: int The horizontal icon size wanted. See Remarks. |
-| 3 | `cyIcon` | `std::int32_t` | `in` | `4/4B` | Type: int The vertical icon size wanted. See Remarks. |
-| 4 | `phicon` | `HICON*` | `out, opt` | `8/4B` | Type: HICON* A pointer to the returned array of icon handles. |
-| 5 | `piconid` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: UINT* A pointer to a returned resource identifier for the icon that best fits the current display device. |
-| 6 | `nIcons` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The number of icons to extract from the file. This parameter is only valid when extracting from .exe and .dll files. |
-| 7 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies flags that control this function. These flags are the LR_* flags used by the LoadImage function. |
+| 0 | `szFileName` | `const char*` | `in` | `8/4B` | The path and name of the file from which the icon(s) are to be extracted. |
+| 1 | `nIconIndex` | `std::int32_t` | `in` | `4/4B` | The zero-based index of the first icon to extract. For example, if this value is zero, the function extracts the first icon in the specified file. |
+| 2 | `cxIcon` | `std::int32_t` | `in` | `4/4B` | The horizontal icon size wanted. See Remarks. |
+| 3 | `cyIcon` | `std::int32_t` | `in` | `4/4B` | The vertical icon size wanted. See Remarks. |
+| 4 | `phicon` | `HICON*` | `out, opt` | `8/4B` | A pointer to the returned array of icon handles. |
+| 5 | `piconid` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a returned resource identifier for the icon that best fits the current display device. |
+| 6 | `nIcons` | `std::uint32_t` | `in` | `4/4B` | The number of icons to extract from the file. This parameter is only valid when extracting from .exe and .dll files. |
+| 7 | `flags` | `std::uint32_t` | `in` | `4/4B` | Specifies flags that control this function. These flags are the LR_* flags used by the LoadImage function. |
 
-- **Returns:** Type: UINT If the phicon parameter is NULL and this function succeeds, then the return value is the number of icons in the file.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_GEN_FAILURE`, `ERROR_FILENAME_EXCED_RANGE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Returns:** If the phicon parameter is NULL and this function succeeds, then the return value is the number of icons in the file.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_GEN_FAILURE`, `ERROR_FILENAME_EXCED_RANGE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t piconidVal{};
 const auto res = CbNt::Layers::User32::InvokePrivateExtractIconsA("", 0, 0, 0, nullptr, &piconidVal, 0U, 0U);
@@ -21423,7 +21423,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2204` | **RVA:** `0x20420` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-privateextracticonsw)
 
-[This function is not intended for general use. It may be altered or unavailable in subsequent versions of Windows.] Creates an array of handles to icons that are extracted from a specified file.
+Creates an array of handles to icons that are extracted from a specified file.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `flags & 0x10000`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `user32!HasExtension`, `kernelbase!ExpandEnvironmentStringsW`, `kernelbase!SearchPathW`, `kernelbase!LoadLibraryExW`, `kernelbase!EnumResourceNamesExW`, `kernelbase!FreeLibrary`, `kernelbase!SetFileTime`, `kernelbase!ReadFile`, `user32!ExtractIconFromICO`
@@ -21433,16 +21433,16 @@ if (res.has_value()) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `szFileName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The path and name of the file from which the icon(s) are to be extracted. |
-| 1 | `nIconIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The zero-based index of the first icon to extract. For example, if this value is zero, the function extracts the first icon in the specified file. |
-| 2 | `cxIcon` | `std::int32_t` | `in` | `4/4B` | Type: int The horizontal icon size wanted. See Remarks. |
-| 3 | `cyIcon` | `std::int32_t` | `in` | `4/4B` | Type: int The vertical icon size wanted. See Remarks. |
-| 4 | `phicon` | `HICON*` | `out, opt` | `8/4B` | Type: HICON* A pointer to the returned array of icon handles. |
-| 5 | `piconid` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: UINT* A pointer to a returned resource identifier for the icon that best fits the current display device. |
-| 6 | `nIcons` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The number of icons to extract from the file. This parameter is only valid when extracting from .exe and .dll files. |
-| 7 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies flags that control this function. These flags are the LR_* flags used by the LoadImage function. |
+| 0 | `szFileName` | `const wchar_t*` | `in` | `8/4B` | The path and name of the file from which the icon(s) are to be extracted. |
+| 1 | `nIconIndex` | `std::int32_t` | `in` | `4/4B` | The zero-based index of the first icon to extract. For example, if this value is zero, the function extracts the first icon in the specified file. |
+| 2 | `cxIcon` | `std::int32_t` | `in` | `4/4B` | The horizontal icon size wanted. See Remarks. |
+| 3 | `cyIcon` | `std::int32_t` | `in` | `4/4B` | The vertical icon size wanted. See Remarks. |
+| 4 | `phicon` | `HICON*` | `out, opt` | `8/4B` | A pointer to the returned array of icon handles. |
+| 5 | `piconid` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a returned resource identifier for the icon that best fits the current display device. |
+| 6 | `nIcons` | `std::uint32_t` | `in` | `4/4B` | The number of icons to extract from the file. This parameter is only valid when extracting from .exe and .dll files. |
+| 7 | `flags` | `std::uint32_t` | `in` | `4/4B` | Specifies flags that control this function. These flags are the LR_* flags used by the LoadImage function. |
 
-- **Returns:** Type: UINT If the phicon parameter is NULL and this function succeeds, then the return value is the number of icons in the file.
+- **Returns:** If the phicon parameter is NULL and this function succeeds, then the return value is the number of icons in the file.
 - **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_GEN_FAILURE`, `ERROR_INVALID_PARAMETER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_FILE_NOT_FOUND`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INTERNAL_ERROR`, `ERROR_SXS_KEY_NOT_FOUND`, `ERROR_SHARING_VIOLATION`, `ERROR_MORE_DATA`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`, `STATUS_NAME_TOO_LONG`, `STATUS_NO_SUCH_FILE`, `STATUS_NO_MEMORY`, `STATUS_INTERNAL_ERROR`, `STATUS_SXS_KEY_NOT_FOUND`
 ```cpp
 std::uint32_t piconidVal{};
@@ -21531,8 +21531,8 @@ The QueryDisplayConfig function retrieves information about all possible display
 | 4 | `modeInfoArray` | `void*` | `out` | `8/4B` | Pointer to a variable that contains an array of DISPLAYCONFIG_MODE_INFO elements. This parameter cannot be NULL . |
 | 5 | `currentTopologyId` | `void*` | `out, opt` | `8/4B` | Pointer to a variable that receives the identifier of the currently active topology in the CCD database. |
 
-- **Returns:** The function returns one of the following return codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_ACCESS_DENIED`, `ERROR_GEN_FAILURE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_MORE_DATA`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_IO_PENDING`
+- **Returns:** The function returns one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_ACCESS_DENIED`, `ERROR_GEN_FAILURE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_MORE_DATA`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_IO_PENDING`
 ```cpp
 std::uint32_t numPathArrayElementsVal{};
 std::uint32_t numModeInfoArrayElementsVal{};
@@ -21547,7 +21547,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 Build 26340 `Win32 USER subsystem` constant-return stub for `query send message` in `user32.dll` (accepts `1` ABI parameter(s)): returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
-- **Signature:** `std::int32_t CBNT_WINAPI QuerySendMessage(std::uintptr_t unused1)`
+- **Signature:** `std::int32_t CBNT_WINAPI QuerySendMessage(std::uintptr_t reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21569,7 +21569,7 @@ Routine `RIMAddInputObserver` in the USER windowing and input subsystem (`user32
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMAddInputObserver`
 - **Syscall Reach:** `NtRIMAddInputObserver`
-- **Signature:** `std::int32_t CBNT_WINAPI RIMAddInputObserver(std::uintptr_t rimHandle, std::uintptr_t parameter, HANDLE objectHandle, std::uintptr_t parameter2, std::uintptr_t parameter3, std::uintptr_t parameter4, std::uintptr_t enabled, void* outputPointer)`
+- **Signature:** `std::int32_t CBNT_WINAPI RIMAddInputObserver(std::uintptr_t rimHandle, std::uintptr_t windowAttribute, HANDLE objectHandle, std::uintptr_t windowExtent, std::uintptr_t windowContext, std::uintptr_t windowAuxData, std::uintptr_t enabled, void* windowResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21653,7 +21653,7 @@ Routine `RIMEnableMonitorMappingForDevice` in the USER windowing and input subsy
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMEnableMonitorMappingForDevice`
 - **Syscall Reach:** `NtRIMEnableMonitorMappingForDevice`
-- **Signature:** `std::int32_t CBNT_WINAPI RIMEnableMonitorMappingForDevice(HANDLE objectHandle, HANDLE objectHandle2, std::uintptr_t unusedArg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI RIMEnableMonitorMappingForDevice(HANDLE objectHandle, HANDLE objectHandle2, std::uintptr_t reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21937,7 +21937,7 @@ Routine `RIMQueryDevicePath` in the USER windowing and input subsystem (`user32.
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMQueryDevicePath`
 - **Syscall Reach:** `NtRIMQueryDevicePath`
-- **Signature:** `std::int32_t CBNT_WINAPI RIMQueryDevicePath(const std::uint32_t* inputBuffer, void* outputPointer)`
+- **Signature:** `std::int32_t CBNT_WINAPI RIMQueryDevicePath(const std::uint32_t* inputBuffer, void* windowResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -22005,7 +22005,7 @@ Routine `RIMRegisterForInput` in the USER windowing and input subsystem (`user32
 | 8 | `context4` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context4 storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `WAIT_TIMEOUT`, `STATUS_NOT_SUPPORTED`, `STATUS_FAIL_FAST_EXCEPTION`, `STATUS_TIMEOUT`, `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `WAIT_TIMEOUT`, `STATUS_NOT_SUPPORTED`, `STATUS_FAIL_FAST_EXCEPTION`, `STATUS_TIMEOUT`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRIMRegisterForInput(0U, nullptr, 0U, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22021,7 +22021,7 @@ Routine `RIMRegisterForInputEx` in the USER windowing and input subsystem (`user
 - **Direct Callees:** `win32u!NtRIMRegisterForInputEx`
 - **Syscall Reach:** `NtRIMRegisterForInputEx`
 - **Callers (2 across corpus):** `ism!HIDDeviceCollection::Initialize`, `ism!RIMDeviceCollection::Initialize`
-- **Signature:** `std::int32_t CBNT_WINAPI RIMRegisterForInputEx(std::uintptr_t forInputContext, std::uintptr_t parameter, std::uintptr_t parameter2, std::uintptr_t parameter3, std::uintptr_t parameter4, std::uintptr_t parameter5, std::uintptr_t parameter6, std::uintptr_t parameter7, std::uintptr_t parameter8, std::uintptr_t parameter9)`
+- **Signature:** `std::int32_t CBNT_WINAPI RIMRegisterForInputEx(std::uintptr_t forInputContext, std::uintptr_t windowAttribute, std::uintptr_t windowControl, std::uintptr_t windowExtent, std::uintptr_t windowContext, std::uintptr_t windowAuxData, std::uintptr_t windowTag, std::uintptr_t windowExtra, std::uintptr_t windowSubject, std::uintptr_t windowAttributePrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -22144,7 +22144,7 @@ Routine `RIMUpdateInputObserverRegistration` in the USER windowing and input sub
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMUpdateInputObserverRegistration`
 - **Syscall Reach:** `NtRIMUpdateInputObserverRegistration`
-- **Signature:** `std::int32_t CBNT_WINAPI RIMUpdateInputObserverRegistration(HANDLE rawInputManagerHandle, std::uintptr_t parameter, std::uintptr_t parameter2, void* outputBuffer)`
+- **Signature:** `std::int32_t CBNT_WINAPI RIMUpdateInputObserverRegistration(HANDLE rawInputManagerHandle, std::uintptr_t windowAttribute, std::uintptr_t windowControl, void* outputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -22230,7 +22230,7 @@ Routine `RealGetWindowClass` in the USER windowing and input subsystem (`user32.
 | 2 | `cchClassNameMax` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of class name max. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char ptszClassNameBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeRealGetWindowClass(nullptr, ptszClassNameBuf, 0U);
@@ -22349,14 +22349,14 @@ Routine `RecordShutdownReason` in the USER windowing and input subsystem (`user3
 - **Direct Callees:** `ntdll!memset`, `ntdll!NtOpenThreadToken`, `user32!TestShutdownPrivilege`, `ntdll!NtClose`, `ntdll!RtlAllocateHeap`, `ntdll!CsrAllocateCaptureBuffer`, `user32!StringCchCopyW`, `ntdll!CsrAllocateMessagePointer`, `user32!GetShutdownType`, `ntdll!CsrClientCallServer`
 - **Syscall Reach:** `NtOpenThreadToken`, `NtClose`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`
 - **Callers (6 across corpus):** `authui!CShutdownFlyout::OnShutdownReason`, `shutdownext!ShutdownExDirtyDialog`, `shutdownux!ShutdownViewModel::OnShutdownReasonSelected`, `shutdownux!_ShutdownDialogEx`, `user32!ExitWindowsEx`, `winsrvext!_ExitWindowsEx`
-- **Signature:** `std::uintptr_t CBNT_WINAPI RecordShutdownReason(std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI RecordShutdownReason(std::uintptr_t windowState)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `RecordShutdownReason` to read USER windowing fields. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_PATH_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_NO_TOKEN`, `STATUS_SUCCESS`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_PATH_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_NO_TOKEN`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRecordShutdownReason(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -22402,7 +22402,7 @@ Routine `RegisterBSDRWindow` in the USER windowing and input subsystem (`user32.
 - **Direct Callees:** `win32u!NtUserRegisterBSDRWindow`
 - **Syscall Reach:** `NtUserRegisterBSDRWindow`
 - **Callers (5 across corpus):** `logoncontroller!CLogonController::Invoke`, `logoncontroller!CProcessStateManager::ResolveBlockedShutdown`, `logoncontroller!CUserSettingChangeMonitor::ResolveBlockedShutdown`, `logoncontroller!CUserSettingChangeMonitor::_MonitorThreadProc`, `logoncontroller!CUserSettingChangeMonitor::s_WndProc`
-- **Signature:** `std::int32_t CBNT_WINAPI RegisterBSDRWindow(HWND windowHandle, std::uint32_t optionValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI RegisterBSDRWindow(HWND windowHandle, std::uint32_t registryOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -22536,10 +22536,10 @@ Registers a new clipboard format. This format can then be used as a valid clipbo
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `format` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The name of the new format. |
+| 0 | `format` | `const char*` | `in` | `8/4B` | The name of the new format. |
 
-- **Returns:** Type: UINT If the function succeeds, the return value identifies the registered clipboard format. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** If the function succeeds, the return value identifies the registered clipboard format. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterClipboardFormatA("");
 if (res.has_value()) { /* consume *res */ }
@@ -22554,14 +22554,14 @@ Registers a new clipboard format. This format can then be used as a valid clipbo
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `win32u!NtUserRegisterWindowMessage`
 - **Syscall Reach:** `NtUserRegisterWindowMessage`
-- **Callers (995 across corpus):** `aclui!CAdvancedSecurityDialog::HideACLUIOwnerWindow`, `aclui!DllMain`, `admtmpl!CPolicySnapIn::CPolicySnapIn`, `admtmpl!`dynamic initializer for 'CPolicyDataObject::m_cfCoC`, `admtmpl!`dynamic initializer for 'CPolicyDataObject::m_cfDes`
+- **Callers (995 across corpus):** `aclui!CAdvancedSecurityDialog::HideACLUIOwnerWindow`, `aclui!DllMain`, `admtmpl!CPolicySnapIn::CPolicySnapIn`, `` admtmpl!`dynamic initializer for 'CPolicyDataObject::m_cfCoC ``, `` admtmpl!`dynamic initializer for 'CPolicyDataObject::m_cfDes ``
 - **Signature:** `std::uint32_t CBNT_WINAPI RegisterClipboardFormatW(const wchar_t* format)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `format` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The name of the new format. |
+| 0 | `format` | `const wchar_t*` | `in` | `8/4B` | The name of the new format. |
 
-- **Returns:** Type: UINT If the function succeeds, the return value identifies the registered clipboard format. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value identifies the registered clipboard format. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterClipboardFormatW(L"");
@@ -22629,7 +22629,7 @@ Registers the device or type of device for which a window will receive notificat
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | This parameter can be one of the following values. In addition, you can specify the following value. |
 
 - **Returns:** If the function succeeds, the return value is a device notification handle. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_DATA`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_DATA`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterDeviceNotificationA(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -22654,7 +22654,7 @@ Registers the device or type of device for which a window will receive notificat
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | This parameter can be one of the following values. In addition, you can specify the following value. |
 
 - **Returns:** If the function succeeds, the return value is a device notification handle. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_DATA`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_DATA`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterDeviceNotificationW(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -22669,7 +22669,7 @@ Routine `RegisterErrorReportingDialog` in the USER windowing and input subsystem
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRegisterErrorReportingDialog`
 - **Syscall Reach:** `NtUserRegisterErrorReportingDialog`
-- **Signature:** `std::int32_t CBNT_WINAPI RegisterErrorReportingDialog(HWND windowHandle, std::uintptr_t parameter)`
+- **Signature:** `std::int32_t CBNT_WINAPI RegisterErrorReportingDialog(HWND windowHandle, std::uintptr_t registryAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -22791,12 +22791,12 @@ Defines a system-wide hot key. In `user32.dll`, it accepts 4 parameter(s) (`hWnd
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window that will receive WM_HOTKEY messages generated by the hot key. If this parameter is NULL, WM_HOTKEY messages are posted to the message queue of the calling thread and must be processed in the message loop. |
-| 1 | `id` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of the hot key. If the *hWnd* parameter is NULL, then the hot key is associated with the current thread rather than with a particular window. |
-| 2 | `fsModifiers` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The keys that must be pressed in combination with the key specified by the *vk* parameter in order to generate the WM_HOTKEY message. |
-| 3 | `vk` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The virtual-key code of the hot key. See Virtual Key Codes . |
+| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the window that will receive WM_HOTKEY messages generated by the hot key. If this parameter is NULL, WM_HOTKEY messages are posted to the message queue of the calling thread and must be processed in the message loop. |
+| 1 | `id` | `std::int32_t` | `in` | `4/4B` | The identifier of the hot key. If the *hWnd* parameter is NULL, then the hot key is associated with the current thread rather than with a particular window. |
+| 2 | `fsModifiers` | `std::uint32_t` | `in` | `4/4B` | The keys that must be pressed in combination with the key specified by the *vk* parameter in order to generate the WM_HOTKEY message. |
+| 3 | `vk` | `std::uint32_t` | `in` | `4/4B` | The virtual-key code of the hot key. See Virtual Key Codes . |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterHotKey(nullptr, 0, 0U, 0U);
@@ -22844,7 +22844,7 @@ Routine `RegisterMessagePumpHook` in the USER windowing and input subsystem (`us
 | 0 | `callback1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback1 storage. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterMessagePumpHook(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -22917,7 +22917,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 2 | `fObserve` | `std::int32_t` | `in` | `4/4B` | Not supported. |
 
 - **Returns:** Not supported.
-- **Possible Error / Status Codes:** `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterPointerInputTargetEx(nullptr, 0U, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22942,7 +22942,7 @@ Registers the application to receive power setting notifications for the specifi
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns a notification handle for unregistering for power notifications. If the function fails, the return value is NULL. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterPowerSettingNotification(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -22962,11 +22962,11 @@ Registers the devices that supply the raw input data. In `user32.dll`, it accept
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pRawInputDevices` | `const void*` | `in` | `8/4B` | Type: PCRAWINPUTDEVICE An array of RAWINPUTDEVICE structures that represent the devices that supply the raw input. Pointer should be aligned on a DWORD (32-bit) boundary. |
-| 1 | `uiNumDevices` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The number of RAWINPUTDEVICE structures pointed to by pRawInputDevices . |
-| 2 | `cbSize` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size, in bytes, of a RAWINPUTDEVICE structure. |
+| 0 | `pRawInputDevices` | `const void*` | `in` | `8/4B` | An array of RAWINPUTDEVICE structures that represent the devices that supply the raw input. Pointer should be aligned on a DWORD (32-bit) boundary. |
+| 1 | `uiNumDevices` | `std::uint32_t` | `in` | `4/4B` | The number of RAWINPUTDEVICE structures pointed to by pRawInputDevices . |
+| 2 | `cbSize` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of a RAWINPUTDEVICE structure. |
 
-- **Returns:** Type: BOOL TRUE if the function succeeds; otherwise, FALSE . If the function fails, call GetLastError for more information.
+- **Returns:** TRUE if the function succeeds; otherwise, FALSE . If the function fails, call GetLastError for more information.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterRawInputDevices(nullptr, 0U, 0U);
@@ -23022,7 +23022,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2262` | **RVA:** `0x63540` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-registershellhookwindow)
 
-[This function is not intended for general use. It may be altered or unavailable in subsequent versions of Windows.] Registers a specified Shell window to receive certain messages for events or notifications that are useful to Shell applications.
+Registers a specified Shell window to receive certain messages for events or notifications that are useful to Shell applications.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRegisterShellHookWindow`
@@ -23032,9 +23032,9 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to register for Shell hook messages. |
+| 0 | `hwnd` | `HWND` | `in` | `8/4B` | A handle to the window to register for Shell hook messages. |
 
-- **Returns:** Type: BOOL TRUE if the function succeeds; otherwise, FALSE .
+- **Returns:** TRUE if the function succeeds; otherwise, FALSE .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterShellHookWindow(nullptr);
@@ -23059,7 +23059,7 @@ Registers to receive notification when the system is suspended or resumed. Simil
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | This parameter can be DEVICE_NOTIFY_WINDOW_HANDLE or DEVICE_NOTIFY_CALLBACK . |
 
 - **Returns:** A handle to the registration. Use this handle to unregister for notifications. If the function fails, the return value is NULL. To get extended error information call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterSuspendResumeNotification(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -23214,7 +23214,7 @@ Routine `RegisterUserApiHook` in the USER windowing and input subsystem (`user32
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `win32u!NtUserRegisterUserApiHook`
 - **Syscall Reach:** `NtUserRegisterUserApiHook`
 - **Callers (1 across corpus):** `uxtheme!CThemeServices::InstallThemeHooks`
-- **Signature:** `std::uintptr_t CBNT_WINAPI RegisterUserApiHook(std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI RegisterUserApiHook(std::uintptr_t registryState)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -23241,10 +23241,10 @@ Defines a new window message that is guaranteed to be unique throughout the syst
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The message to be registered. |
+| 0 | `string` | `const char*` | `in` | `8/4B` | The message to be registered. |
 
-- **Returns:** Type: UINT If the message is successfully registered, the return value is a message identifier in the range 0xC000 through 0xFFFF. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** If the message is successfully registered, the return value is a message identifier in the range 0xC000 through 0xFFFF. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterWindowMessageA("");
 if (res.has_value()) { /* consume *res */ }
@@ -23259,14 +23259,14 @@ Defines a new window message that is guaranteed to be unique throughout the syst
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `win32u!NtUserRegisterWindowMessage`
 - **Syscall Reach:** `NtUserRegisterWindowMessage`
-- **Callers (995 across corpus):** `aclui!CAdvancedSecurityDialog::HideACLUIOwnerWindow`, `aclui!DllMain`, `admtmpl!CPolicySnapIn::CPolicySnapIn`, `admtmpl!`dynamic initializer for 'CPolicyDataObject::m_cfCoC`, `admtmpl!`dynamic initializer for 'CPolicyDataObject::m_cfDes`
+- **Callers (995 across corpus):** `aclui!CAdvancedSecurityDialog::HideACLUIOwnerWindow`, `aclui!DllMain`, `admtmpl!CPolicySnapIn::CPolicySnapIn`, `` admtmpl!`dynamic initializer for 'CPolicyDataObject::m_cfCoC ``, `` admtmpl!`dynamic initializer for 'CPolicyDataObject::m_cfDes ``
 - **Signature:** `std::uint32_t CBNT_WINAPI RegisterWindowMessageW(const wchar_t* string)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The message to be registered. |
+| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | The message to be registered. |
 
-- **Returns:** Type: UINT If the message is successfully registered, the return value is a message identifier in the range 0xC000 through 0xFFFF. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the message is successfully registered, the return value is a message identifier in the range 0xC000 through 0xFFFF. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterWindowMessageW(L"");
@@ -23285,7 +23285,7 @@ Releases the mouse capture from a window in the current thread and restores norm
 - **Callers (459 across corpus):** `atl!ATL::CAxHostWindow::SetCapture`, `chartv!sub_180011EA0`, `comctl32!COMCTL32_383`, `comctl32!sub_18000C93C`, `comctl32!sub_1800238C0`, `comctl32!sub_180027354`
 - **Signature:** `std::int32_t CBNT_WINAPI ReleaseCapture()`
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeReleaseCapture();
@@ -23354,9 +23354,9 @@ Removes the given window from the system-maintained clipboard format listener li
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to remove from the clipboard format listener list. |
+| 0 | `hwnd` | `HWND` | `in` | `8/4B` | A handle to the window to remove from the clipboard format listener list. |
 
-- **Returns:** Type: BOOL Returns TRUE if successful, FALSE otherwise. Call GetLastError for additional details.
+- **Returns:** Returns TRUE if successful, FALSE otherwise. Call GetLastError for additional details.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRemoveClipboardFormatListener(nullptr);
@@ -23530,9 +23530,9 @@ Replies to a message sent from another thread by the SendMessage function.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `lResult` | `std::intptr_t` | `in` | `8/4B` | Type: LRESULT The result of the message processing. The possible values are based on the message sent. |
+| 0 | `lResult` | `std::intptr_t` | `in` | `8/4B` | The result of the message processing. The possible values are based on the message sent. |
 
-- **Returns:** Type: BOOL If the calling thread was processing a message sent from another thread or process, the return value is nonzero. If the calling thread was not processing a message sent from another thread or process, the return value is zero.
+- **Returns:** If the calling thread was processing a message sent from another thread or process, the return value is nonzero. If the calling thread was not processing a message sent from another thread or process, the return value is zero.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeReplyMessage(0LL);
@@ -23549,7 +23549,7 @@ Routine `ReportInertia` in the USER windowing and input subsystem (`user32.dll`)
 - **Direct Callees:** `win32u!NtUserReportInertia`
 - **Syscall Reach:** `NtUserReportInertia`
 - **Callers (6 across corpus):** `directmanipulation!CViewportImpl::_ReportInertiaEnd`, `directmanipulation!CViewportImpl::_ReportInertiaStart`, `dwmcore!ReportInertiaStartHelper`, `dwmcore!CInteraction::ReportInertiaStop`, `ninput!CInteractionEngine::_reportInertiaStopped`, `ninput!CInteractionEngine::_startInertia`
-- **Signature:** `std::uintptr_t CBNT_WINAPI ReportInertia(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t src, std::uintptr_t contextValue4)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI ReportInertia(std::uintptr_t WindowHandle, std::uintptr_t StartInertia, std::uintptr_t WindowHandle2, std::uintptr_t src, std::uintptr_t OutputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -23598,7 +23598,7 @@ Routine `ResolveDesktopForWOW` in the USER windowing and input subsystem (`user3
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserResolveDesktopForWOW`
 - **Syscall Reach:** `NtUserResolveDesktopForWOW`
-- **Signature:** `std::uintptr_t CBNT_WINAPI ResolveDesktopForWOW(void* outputPointer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI ResolveDesktopForWOW(void* windowResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -23625,14 +23625,14 @@ Enables an application to reuse a packed Dynamic Data Exchange (DDE) lParam para
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The lParam parameter of the posted DDE message being reused. |
-| 1 | `msgIn` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The identifier of the received DDE message. |
-| 2 | `msgOut` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The identifier of the DDE message to be posted. The DDE message will reuse the packed lParam parameter. |
-| 3 | `uiLo` | `std::uintptr_t` | `in` | `8/4B` | Type: UINT_PTR The value to be packed into the low-order word of the reused lParam parameter. |
-| 4 | `uiHi` | `std::uintptr_t` | `in` | `8/4B` | Type: UINT_PTR The value to be packed into the high-order word of the reused lParam parameter. |
+| 0 | `lParam` | `std::intptr_t` | `in` | `8/4B` | The lParam parameter of the posted DDE message being reused. |
+| 1 | `msgIn` | `std::uint32_t` | `in` | `4/4B` | The identifier of the received DDE message. |
+| 2 | `msgOut` | `std::uint32_t` | `in` | `4/4B` | The identifier of the DDE message to be posted. The DDE message will reuse the packed lParam parameter. |
+| 3 | `uiLo` | `std::uintptr_t` | `in` | `8/4B` | The value to be packed into the low-order word of the reused lParam parameter. |
+| 4 | `uiHi` | `std::uintptr_t` | `in` | `8/4B` | The value to be packed into the high-order word of the reused lParam parameter. |
 
-- **Returns:** Type: LPARAM The return value is the new lParam value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** The return value is the new lParam value.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeReuseDDElParam(0LL, 0U, 0U, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -23702,15 +23702,15 @@ The ScrollDC function scrolls a rectangle of bits horizontally and vertically.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDC` | `HDC` | `in` | `8/4B` | Type: HDC Handle to the device context that contains the bits to be scrolled. |
-| 1 | `dx` | `std::int32_t` | `in` | `4/4B` | Type: int Specifies the amount, in device units, of horizontal scrolling. This parameter must be a negative value to scroll to the left. |
-| 2 | `dy` | `std::int32_t` | `in` | `4/4B` | Type: int Specifies the amount, in device units, of vertical scrolling. This parameter must be a negative value to scroll up. |
-| 3 | `scroll` | `const RECT*` | `in` | `8/4B` | Type: const RECT * Pointer to a RECT structure containing the coordinates of the bits to be scrolled. |
-| 4 | `clip` | `const RECT*` | `in` | `8/4B` | Type: const RECT * Pointer to a RECT structure containing the coordinates of the clipping rectangle. |
-| 5 | `hrgnUpdate` | `HRGN` | `in` | `8/4B` | Type: HRGN Handle to the region uncovered by the scrolling process. ScrollDC defines this region; it is not necessarily a rectangle. |
-| 6 | `update` | `RECT*` | `out` | `8/4B` | Type: LPRECT Pointer to a RECT structure that receives the coordinates of the rectangle bounding the scrolling update region. |
+| 0 | `hDC` | `HDC` | `in` | `8/4B` | Handle to the device context that contains the bits to be scrolled. |
+| 1 | `dx` | `std::int32_t` | `in` | `4/4B` | Specifies the amount, in device units, of horizontal scrolling. This parameter must be a negative value to scroll to the left. |
+| 2 | `dy` | `std::int32_t` | `in` | `4/4B` | Specifies the amount, in device units, of vertical scrolling. This parameter must be a negative value to scroll up. |
+| 3 | `scroll` | `const RECT*` | `in` | `8/4B` | Pointer to a RECT structure containing the coordinates of the bits to be scrolled. |
+| 4 | `clip` | `const RECT*` | `in` | `8/4B` | Pointer to a RECT structure containing the coordinates of the clipping rectangle. |
+| 5 | `hrgnUpdate` | `HRGN` | `in` | `8/4B` | Handle to the region uncovered by the scrolling process. ScrollDC defines this region; it is not necessarily a rectangle. |
+| 6 | `update` | `RECT*` | `out` | `8/4B` | Pointer to a RECT structure that receives the coordinates of the rectangle bounding the scrolling update region. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeScrollDC(nullptr, 0, 0, nullptr, nullptr, nullptr, nullptr);
@@ -23731,13 +23731,13 @@ The ScrollWindow function scrolls the contents of the specified window's client 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND Handle to the window where the client area is to be scrolled. |
-| 1 | `XAmount` | `std::int32_t` | `in` | `4/4B` | Type: int Specifies the amount, in device units, of horizontal scrolling. If the window being scrolled has the CS_OWNDC or CS_CLASSDC style, then this parameter uses logical units rather than device units. |
-| 2 | `YAmount` | `std::int32_t` | `in` | `4/4B` | Type: int Specifies the amount, in device units, of vertical scrolling. If the window being scrolled has the CS_OWNDC or CS_CLASSDC style, then this parameter uses logical units rather than device units. |
-| 3 | `rect` | `const RECT*` | `in` | `8/4B` | Type: const RECT * Pointer to the RECT structure specifying the portion of the client area to be scrolled. If this parameter is NULL , the entire client area is scrolled. |
-| 4 | `clipRect` | `const RECT*` | `in` | `8/4B` | Type: const RECT * Pointer to the RECT structure containing the coordinates of the clipping rectangle. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Handle to the window where the client area is to be scrolled. |
+| 1 | `XAmount` | `std::int32_t` | `in` | `4/4B` | Specifies the amount, in device units, of horizontal scrolling. If the window being scrolled has the CS_OWNDC or CS_CLASSDC style, then this parameter uses logical units rather than device units. |
+| 2 | `YAmount` | `std::int32_t` | `in` | `4/4B` | Specifies the amount, in device units, of vertical scrolling. If the window being scrolled has the CS_OWNDC or CS_CLASSDC style, then this parameter uses logical units rather than device units. |
+| 3 | `rect` | `const RECT*` | `in` | `8/4B` | Pointer to the RECT structure specifying the portion of the client area to be scrolled. If this parameter is NULL , the entire client area is scrolled. |
+| 4 | `clipRect` | `const RECT*` | `in` | `8/4B` | Pointer to the RECT structure containing the coordinates of the clipping rectangle. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeScrollWindow(nullptr, 0, 0, nullptr, nullptr);
@@ -23758,16 +23758,16 @@ The ScrollWindowEx function scrolls the contents of the specified window's clien
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND Handle to the window where the client area is to be scrolled. |
-| 1 | `dx` | `std::int32_t` | `in` | `4/4B` | Type: int Specifies the amount, in device units, of horizontal scrolling. This parameter must be a negative value to scroll to the left. |
-| 2 | `dy` | `std::int32_t` | `in` | `4/4B` | Type: int Specifies the amount, in device units, of vertical scrolling. This parameter must be a negative value to scroll up. |
-| 3 | `prcScroll` | `const RECT*` | `in` | `8/4B` | Type: const RECT * Pointer to a RECT structure that specifies the portion of the client area to be scrolled. If this parameter is NULL , the entire client area is scrolled. |
-| 4 | `prcClip` | `const RECT*` | `in` | `8/4B` | Type: const RECT * Pointer to a RECT structure that contains the coordinates of the clipping rectangle. |
-| 5 | `hrgnUpdate` | `HRGN` | `in` | `8/4B` | Type: HRGN Handle to the region that is modified to hold the region invalidated by scrolling. This parameter may be NULL . |
-| 6 | `prcUpdate` | `RECT*` | `out` | `8/4B` | Type: LPRECT Pointer to a RECT structure that receives the boundaries of the rectangle invalidated by scrolling. This parameter may be NULL . |
-| 7 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies flags that control scrolling. This parameter can be a combination of the following values. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Handle to the window where the client area is to be scrolled. |
+| 1 | `dx` | `std::int32_t` | `in` | `4/4B` | Specifies the amount, in device units, of horizontal scrolling. This parameter must be a negative value to scroll to the left. |
+| 2 | `dy` | `std::int32_t` | `in` | `4/4B` | Specifies the amount, in device units, of vertical scrolling. This parameter must be a negative value to scroll up. |
+| 3 | `prcScroll` | `const RECT*` | `in` | `8/4B` | Pointer to a RECT structure that specifies the portion of the client area to be scrolled. If this parameter is NULL , the entire client area is scrolled. |
+| 4 | `prcClip` | `const RECT*` | `in` | `8/4B` | Pointer to a RECT structure that contains the coordinates of the clipping rectangle. |
+| 5 | `hrgnUpdate` | `HRGN` | `in` | `8/4B` | Handle to the region that is modified to hold the region invalidated by scrolling. This parameter may be NULL . |
+| 6 | `prcUpdate` | `RECT*` | `out` | `8/4B` | Pointer to a RECT structure that receives the boundaries of the rectangle invalidated by scrolling. This parameter may be NULL . |
+| 7 | `flags` | `std::uint32_t` | `in` | `4/4B` | Specifies flags that control scrolling. This parameter can be a combination of the following values. |
 
-- **Returns:** Type: int If the function succeeds, the return value is SIMPLEREGION (rectangular invalidated region), COMPLEXREGION (nonrectangular invalidated region; overlapping rectangles), or NULLREGION (no invalidated region).
+- **Returns:** If the function succeeds, the return value is SIMPLEREGION (rectangular invalidated region), COMPLEXREGION (nonrectangular invalidated region; overlapping rectangles), or NULLREGION (no invalidated region).
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeScrollWindowEx(nullptr, 0, 0, nullptr, nullptr, nullptr, nullptr, 0U);
@@ -23840,7 +23840,7 @@ bool ExampleSendDlgItemMessageW(HWND parent)
 
 **Kind:** `Function` | **Ordinal:** `2291` | **RVA:** `0xB02A0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ime/nf-ime-sendimemessageexa)
 
-[This function is obsolete and should not be used.] Specifies an action or processing for the Input Method Editor (IME) through a specified subfunction.
+Specifies an action or processing for the Input Method Editor (IME) through a specified subfunction.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `std::intptr_t CBNT_WINAPI SendIMEMessageExA(HWND hwnd, std::intptr_t aram)`
@@ -23861,7 +23861,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2292` | **RVA:** `0xB02C0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ime/nf-ime-sendimemessageexw)
 
-[This function is obsolete and should not be used.] Specifies an action or processing for the Input Method Editor (IME) through a specified subfunction.
+Specifies an action or processing for the Input Method Editor (IME) through a specified subfunction.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `std::intptr_t CBNT_WINAPI SendIMEMessageExW(HWND hwnd, std::intptr_t aram)`
@@ -23892,11 +23892,11 @@ Synthesizes keystrokes, mouse motions, and button clicks. In `user32.dll`, it ac
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `cInputs` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The number of structures in the pInputs array. |
-| 1 | `pInputs` | `INPUT*` | `in` | `8/4B` | Type: LPINPUT An array of INPUT structures. Each structure represents an event to be inserted into the keyboard or mouse input stream. |
-| 2 | `cbSize` | `std::int32_t` | `in` | `4/4B` | Type: int The size, in bytes, of an INPUT structure. If cbSize is not the size of an INPUT structure, the function fails. |
+| 0 | `cInputs` | `std::uint32_t` | `in` | `4/4B` | The number of structures in the pInputs array. |
+| 1 | `pInputs` | `INPUT*` | `in` | `8/4B` | An array of INPUT structures. Each structure represents an event to be inserted into the keyboard or mouse input stream. |
+| 2 | `cbSize` | `std::int32_t` | `in` | `4/4B` | The size, in bytes, of an INPUT structure. If cbSize is not the size of an INPUT structure, the function fails. |
 
-- **Returns:** Type: UINT The function returns the number of events that it successfully inserted into the keyboard or mouse input stream.
+- **Returns:** The function returns the number of events that it successfully inserted into the keyboard or mouse input stream.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSendInput(0U, nullptr, 0);
@@ -23946,14 +23946,14 @@ Sends the specified message to a window or windows. It calls the window procedur
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose window procedure will receive the message. |
-| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
-| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
-| 4 | `resultCallBack` | `void*` | `in` | `8/4B` | Type: SENDASYNCPROC A pointer to a callback function that the system calls after the window procedure processes the message. |
-| 5 | `dwData` | `std::uintptr_t` | `in` | `8/4B` | Type: ULONG_PTR An application-defined value to be sent to the callback function pointed to by the lpCallBack parameter. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose window procedure will receive the message. |
+| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
+| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 4 | `resultCallBack` | `void*` | `in` | `8/4B` | A pointer to a callback function that the system calls after the window procedure processes the message. |
+| 5 | `dwData` | `std::uintptr_t` | `in` | `8/4B` | An application-defined value to be sent to the callback function pointed to by the lpCallBack parameter. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSendMessageCallbackA(nullptr, 0U, 0ULL, 0LL, nullptr, 0ULL);
@@ -23974,14 +23974,14 @@ Sends the specified message to a window or windows. It calls the window procedur
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose window procedure will receive the message. |
-| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
-| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
-| 4 | `resultCallBack` | `void*` | `in` | `8/4B` | Type: SENDASYNCPROC A pointer to a callback function that the system calls after the window procedure processes the message. |
-| 5 | `dwData` | `std::uintptr_t` | `in` | `8/4B` | Type: ULONG_PTR An application-defined value to be sent to the callback function pointed to by the lpCallBack parameter. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose window procedure will receive the message. |
+| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
+| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 4 | `resultCallBack` | `void*` | `in` | `8/4B` | A pointer to a callback function that the system calls after the window procedure processes the message. |
+| 5 | `dwData` | `std::uintptr_t` | `in` | `8/4B` | An application-defined value to be sent to the callback function pointed to by the lpCallBack parameter. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSendMessageCallbackW(nullptr, 0U, 0ULL, 0LL, nullptr, 0ULL);
@@ -24001,16 +24001,16 @@ Sends the specified message to one or more windows. In `user32.dll`, it accepts 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose window procedure will receive the message. |
-| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
-| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Any additional message-specific information. |
-| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Any additional message-specific information. |
-| 4 | `fuFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The behavior of this function. This parameter can be one or more of the following values. |
-| 5 | `uTimeout` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The duration of the time-out period, in milliseconds. If the message is a broadcast message, each window can use the full time-out period. |
-| 6 | `result` | `std::uintptr_t*` | `out, opt` | `8/4B` | Type: PDWORD_PTR The result of the message processing. The value of this parameter depends on the message that is specified. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose window procedure will receive the message. |
+| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
+| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Any additional message-specific information. |
+| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Any additional message-specific information. |
+| 4 | `fuFlags` | `std::uint32_t` | `in` | `4/4B` | The behavior of this function. This parameter can be one or more of the following values. |
+| 5 | `uTimeout` | `std::uint32_t` | `in` | `4/4B` | The duration of the time-out period, in milliseconds. If the message is a broadcast message, each window can use the full time-out period. |
+| 6 | `result` | `std::uintptr_t*` | `out, opt` | `8/4B` | The result of the message processing. The value of this parameter depends on the message that is specified. |
 
-- **Returns:** Type: LRESULT If the function succeeds, the return value is nonzero. SendMessageTimeout does not provide information about individual windows timing out if HWND_BROADCAST is used.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** If the function succeeds, the return value is nonzero. SendMessageTimeout does not provide information about individual windows timing out if HWND_BROADCAST is used.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 std::uintptr_t resultVal{};
 const auto res = CbNt::Layers::User32::InvokeSendMessageTimeoutA(nullptr, 0U, 0ULL, 0LL, 0U, 0U, &resultVal);
@@ -24031,16 +24031,16 @@ Sends the specified message to one or more windows. In `user32.dll`, it accepts 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose window procedure will receive the message. |
-| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
-| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Any additional message-specific information. |
-| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Any additional message-specific information. |
-| 4 | `fuFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The behavior of this function. This parameter can be one or more of the following values. |
-| 5 | `uTimeout` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The duration of the time-out period, in milliseconds. If the message is a broadcast message, each window can use the full time-out period. |
-| 6 | `result` | `std::uintptr_t*` | `out, opt` | `8/4B` | Type: PDWORD_PTR The result of the message processing. The value of this parameter depends on the message that is specified. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose window procedure will receive the message. |
+| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
+| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Any additional message-specific information. |
+| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Any additional message-specific information. |
+| 4 | `fuFlags` | `std::uint32_t` | `in` | `4/4B` | The behavior of this function. This parameter can be one or more of the following values. |
+| 5 | `uTimeout` | `std::uint32_t` | `in` | `4/4B` | The duration of the time-out period, in milliseconds. If the message is a broadcast message, each window can use the full time-out period. |
+| 6 | `result` | `std::uintptr_t*` | `out, opt` | `8/4B` | The result of the message processing. The value of this parameter depends on the message that is specified. |
 
-- **Returns:** Type: LRESULT If the function succeeds, the return value is nonzero. SendMessageTimeout does not provide information about individual windows timing out if HWND_BROADCAST is used.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** If the function succeeds, the return value is nonzero. SendMessageTimeout does not provide information about individual windows timing out if HWND_BROADCAST is used.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 std::uintptr_t resultVal{};
 const auto res = CbNt::Layers::User32::InvokeSendMessageTimeoutW(nullptr, 0U, 0ULL, 0LL, 0U, 0U, &resultVal);
@@ -24091,12 +24091,12 @@ Sends the specified message to a window or windows. If the window was created by
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose window procedure will receive the message. |
-| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
-| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose window procedure will receive the message. |
+| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
+| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSendNotifyMessageA(nullptr, 0U, 0ULL, 0LL);
@@ -24117,12 +24117,12 @@ Sends the specified message to a window or windows. If the window was created by
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose window procedure will receive the message. |
-| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
-| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose window procedure will receive the message. |
+| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
+| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSendNotifyMessageW(nullptr, 0U, 0ULL, 0LL);
@@ -24143,9 +24143,9 @@ Activates a window. The window must be attached to the calling thread's message 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the top-level window to be activated. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the top-level window to be activated. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is the handle to the window that was previously active. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the handle to the window that was previously active. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetActiveWindow(nullptr);
@@ -24191,9 +24191,9 @@ Sets the mouse capture to the specified window belonging to the current thread. 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window in the current thread that is to capture the mouse. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window in the current thread that is to capture the mouse. |
 
-- **Returns:** Type: HWND The return value is a handle to the window that had previously captured the mouse. If there is no such window, the return value is NULL .
+- **Returns:** The return value is a handle to the window that had previously captured the mouse. If there is no such window, the return value is NULL .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetCapture(nullptr);
@@ -24214,9 +24214,9 @@ Sets the caret blink time to the specified number of milliseconds. The blink tim
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `uMSeconds` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The new blink time, in milliseconds. |
+| 0 | `uMSeconds` | `std::uint32_t` | `in` | `4/4B` | The new blink time, in milliseconds. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetCaretBlinkTime(0U);
@@ -24237,10 +24237,10 @@ Moves the caret to the specified coordinates. If the window that owns the caret 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `x` | `std::int32_t` | `in` | `4/4B` | Type: int The new x-coordinate of the caret. |
-| 1 | `y` | `std::int32_t` | `in` | `4/4B` | Type: int The new y-coordinate of the caret. |
+| 0 | `x` | `std::int32_t` | `in` | `4/4B` | The new x-coordinate of the caret. |
+| 1 | `y` | `std::int32_t` | `in` | `4/4B` | The new y-coordinate of the caret. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetCaretPos(0, 0);
@@ -24260,11 +24260,11 @@ Replaces the specified 32-bit ( long ) value at the specified offset into the ex
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The value to be replaced. To set a 32-bit value in the extra class memory, specify the positive, zero-based byte offset of the value to be set. |
-| 2 | `dwNewLong` | `std::int32_t` | `in` | `4/4B` | Type: LONG The replacement value. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window and, indirectly, the class to which the window belongs. |
+| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | The value to be replaced. To set a 32-bit value in the extra class memory, specify the positive, zero-based byte offset of the value to be set. |
+| 2 | `dwNewLong` | `std::int32_t` | `in` | `4/4B` | The replacement value. |
 
-- **Returns:** Type: DWORD If the function succeeds, the return value is the previous value of the specified 32-bit integer. If the value was not previously set, the return value is zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the previous value of the specified 32-bit integer. If the value was not previously set, the return value is zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetClassLongA(nullptr, 0, 0);
@@ -24285,12 +24285,12 @@ Replaces the specified value at the specified offset in the extra class memory o
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The value to be replaced. To set a value in the extra class memory, specify the positive, zero-based byte offset of the value to be set. |
-| 2 | `dwNewLong` | `std::intptr_t` | `in` | `8/4B` | Type: LONG_PTR The replacement value. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window and, indirectly, the class to which the window belongs. |
+| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | The value to be replaced. To set a value in the extra class memory, specify the positive, zero-based byte offset of the value to be set. |
+| 2 | `dwNewLong` | `std::intptr_t` | `in` | `8/4B` | The replacement value. |
 
-- **Returns:** Type: ULONG_PTR If the function succeeds, the return value is the previous value of the specified offset. If this was not previously set, the return value is zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is the previous value of the specified offset. If this was not previously set, the return value is zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetClassLongPtrA(nullptr, 0, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -24310,12 +24310,12 @@ Replaces the specified value at the specified offset in the extra class memory o
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The value to be replaced. To set a value in the extra class memory, specify the positive, zero-based byte offset of the value to be set. |
-| 2 | `dwNewLong` | `std::intptr_t` | `in` | `8/4B` | Type: LONG_PTR The replacement value. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window and, indirectly, the class to which the window belongs. |
+| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | The value to be replaced. To set a value in the extra class memory, specify the positive, zero-based byte offset of the value to be set. |
+| 2 | `dwNewLong` | `std::intptr_t` | `in` | `8/4B` | The replacement value. |
 
-- **Returns:** Type: ULONG_PTR If the function succeeds, the return value is the previous value of the specified offset. If this was not previously set, the return value is zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is the previous value of the specified offset. If this was not previously set, the return value is zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetClassLongPtrW(nullptr, 0, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -24335,11 +24335,11 @@ Replaces the specified 32-bit ( long ) value at the specified offset into the ex
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The value to be replaced. To set a 32-bit value in the extra class memory, specify the positive, zero-based byte offset of the value to be set. |
-| 2 | `dwNewLong` | `std::int32_t` | `in` | `4/4B` | Type: LONG The replacement value. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window and, indirectly, the class to which the window belongs. |
+| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | The value to be replaced. To set a 32-bit value in the extra class memory, specify the positive, zero-based byte offset of the value to be set. |
+| 2 | `dwNewLong` | `std::int32_t` | `in` | `4/4B` | The replacement value. |
 
-- **Returns:** Type: DWORD If the function succeeds, the return value is the previous value of the specified 32-bit integer. If the value was not previously set, the return value is zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the previous value of the specified 32-bit integer. If the value was not previously set, the return value is zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetClassLongW(nullptr, 0, 0);
@@ -24389,10 +24389,10 @@ Places data on the clipboard in a specified clipboard format. The window must be
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `uFormat` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The clipboard format. This parameter can be a registered format or any of the standard clipboard formats. For more information, see Standard Clipboard Formats and Registered Clipboard Formats . |
-| 1 | `hMem` | `HANDLE` | `in, opt` | `8/4B` | Type: HANDLE A handle to the data in the specified format. This parameter can be NULL , indicating that the window provides data in the specified clipboard format (renders the format) upon request; this is known as delayed rendering. |
+| 0 | `uFormat` | `std::uint32_t` | `in` | `4/4B` | The clipboard format. This parameter can be a registered format or any of the standard clipboard formats. For more information, see Standard Clipboard Formats and Registered Clipboard Formats . |
+| 1 | `hMem` | `HANDLE` | `in, opt` | `8/4B` | A handle to the data in the specified format. This parameter can be NULL , indicating that the window provides data in the specified clipboard format (renders the format) upon request; this is known as delayed rendering. |
 
-- **Returns:** Type: HANDLE If the function succeeds, the return value is the handle to the data. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the handle to the data. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_TOKEN_TYPE`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `E_ACCESSDENIED`, `ERROR_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetClipboardData(0U, nullptr);
@@ -24413,9 +24413,9 @@ Adds the specified window to the chain of clipboard viewers. Clipboard viewer wi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWndNewViewer` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be added to the clipboard chain. |
+| 0 | `hWndNewViewer` | `HWND` | `in` | `8/4B` | A handle to the window to be added to the clipboard chain. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value identifies the next window in the clipboard viewer chain. If an error occurs or there are no other windows in the clipboard viewer chain, the return value is NULL. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value identifies the next window in the clipboard viewer chain. If an error occurs or there are no other windows in the clipboard viewer chain, the return value is NULL. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetClipboardViewer(nullptr);
@@ -24436,13 +24436,13 @@ Creates a timer with the specified time-out value and coalescing tolerance delay
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window to be associated with the timer. This window must be owned by the calling thread. |
-| 1 | `nIDEvent` | `std::uintptr_t` | `in` | `8/4B` | Type: UINT_PTR A timer identifier. If the hWnd parameter is NULL , and the nIDEvent does not match an existing timer, then the nIDEvent is ignored and a new timer ID is generated. |
-| 2 | `uElapse` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The time-out value, in milliseconds. If uElapse is less than USER_TIMER_MINIMUM (0x0000000A), the timeout is set to USER_TIMER_MINIMUM . |
-| 3 | `timerFunc` | `void*` | `in, opt` | `8/4B` | Type: TIMERPROC A pointer to the function to be notified when the time-out value elapses. |
-| 4 | `uToleranceDelay` | `std::uint32_t` | `in` | `4/4B` | Type: ULONG It can be one of the following values: |
+| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the window to be associated with the timer. This window must be owned by the calling thread. |
+| 1 | `nIDEvent` | `std::uintptr_t` | `in` | `8/4B` | A timer identifier. If the hWnd parameter is NULL , and the nIDEvent does not match an existing timer, then the nIDEvent is ignored and a new timer ID is generated. |
+| 2 | `uElapse` | `std::uint32_t` | `in` | `4/4B` | The time-out value, in milliseconds. If uElapse is less than USER_TIMER_MINIMUM (0x0000000A), the timeout is set to USER_TIMER_MINIMUM . |
+| 3 | `timerFunc` | `void*` | `in, opt` | `8/4B` | A pointer to the function to be notified when the time-out value elapses. |
+| 4 | `uToleranceDelay` | `std::uint32_t` | `in` | `4/4B` | It can be one of the following values: |
 
-- **Returns:** Type: UINT_PTR If the function succeeds and the hWnd parameter is NULL , the return value is an integer identifying the new timer.
+- **Returns:** If the function succeeds and the hWnd parameter is NULL , the return value is an integer identifying the new timer.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetCoalescableTimer(nullptr, 0ULL, 0U, nullptr, 0U);
@@ -24510,9 +24510,9 @@ Sets the cursor shape. In `user32.dll`, it accepts 1 parameter(s) (`hCursor`); t
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hCursor` | `HCURSOR` | `in, opt` | `8/4B` | Type: HCURSOR A handle to the cursor. The cursor must have been created by either the CreateCursor or the CreateIconIndirect function, or loaded by either the LoadCursor or the LoadImage function. |
+| 0 | `hCursor` | `HCURSOR` | `in, opt` | `8/4B` | A handle to the cursor. The cursor must have been created by either the CreateCursor or the CreateIconIndirect function, or loaded by either the LoadCursor or the LoadImage function. |
 
-- **Returns:** Type: HCURSOR The return value is the handle to the previous cursor, if there was one. If there was no previous cursor, the return value is NULL .
+- **Returns:** The return value is the handle to the previous cursor, if there was one. If there was no previous cursor, the return value is NULL .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetCursor(nullptr);
@@ -24526,7 +24526,7 @@ if (res.has_value()) { /* consume *res */ }
 Build 26340 `Security Reference Monitor` constant-return stub for `t cursor contents` in `user32.dll` (accepts `2` ABI parameter(s)): returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
-- **Signature:** `std::int32_t CBNT_WINAPI SetCursorContents(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetCursorContents(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -24554,10 +24554,10 @@ Moves the cursor to the specified screen coordinates. If the new coordinates are
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `x` | `std::int32_t` | `in` | `4/4B` | Type: int The new x-coordinate of the cursor, in screen coordinates. |
-| 1 | `y` | `std::int32_t` | `in` | `4/4B` | Type: int The new y-coordinate of the cursor, in screen coordinates. |
+| 0 | `x` | `std::int32_t` | `in` | `4/4B` | The new x-coordinate of the cursor, in screen coordinates. |
+| 1 | `y` | `std::int32_t` | `in` | `4/4B` | The new y-coordinate of the cursor, in screen coordinates. |
 
-- **Returns:** Type: BOOL Returns nonzero if successful or zero otherwise. To get extended error information, call GetLastError .
+- **Returns:** Returns nonzero if successful or zero otherwise. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetCursorPos(0, 0);
@@ -24671,7 +24671,7 @@ Dialogs in Per-Monitor v2 contexts are automatically DPI scaled. This method let
 | 2 | `values` | `std::uint32_t` | `in` | `4/4B` | The desired value to be set for the specified subset of flags. |
 
 - **Returns:** This function returns TRUE if the operation was successful, and FALSE otherwise. To get extended error information, call GetLastError . Possible errors are ERROR_INVALID_HANDLE if passed an invalid dialog HWND, and ERROR_ACCESS_DENIED if the dialog belongs to another process.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetDialogDpiChangeBehavior(nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24720,8 +24720,8 @@ The SetDisplayConfig function modifies the display topology, source, and target 
 | 3 | `modeInfoArray` | `void*` | `in, opt` | `8/4B` | Array of display source and target mode information ( DISPLAYCONFIG_MODE_INFO ) that is referenced by the modeInfoIdx member of DISPLAYCONFIG_PATH_SOURCE_INFO and DISPLAYCONFIG_PATH_TARGET_INFO element of path information from pathArray . |
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | A bitwise OR of flag values that indicates the behavior of this function. This parameter can be one the following values, or a combination of the following values; 0 is not valid. |
 
-- **Returns:** The function returns one of the following return codes.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_ACCESS_DENIED`, `ERROR_GEN_FAILURE`, `ERROR_BAD_CONFIGURATION`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_IO_PENDING`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_CALL_NOT_IMPLEMENTED`
+- **Returns:** The function returns one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_ACCESS_DENIED`, `ERROR_GEN_FAILURE`, `ERROR_BAD_CONFIGURATION`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_IO_PENDING`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_CALL_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetDisplayConfig(0U, nullptr, 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24829,9 +24829,9 @@ Sets the double-click time for the mouse. A double-click is a series of two clic
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The number of milliseconds that may occur between the first and second clicks of a double-click. |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | The number of milliseconds that may occur between the first and second clicks of a double-click. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetDoubleClickTime(0U);
@@ -24847,7 +24847,7 @@ Routine `SetFeatureReportResponse` in the USER windowing and input subsystem (`u
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetFeatureReportResponse`
 - **Syscall Reach:** `NtUserSetFeatureReportResponse`
-- **Signature:** `std::int32_t CBNT_WINAPI SetFeatureReportResponse(HANDLE objectHandle, const void* source, std::uint32_t optionValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetFeatureReportResponse(HANDLE objectHandle, const void* source, std::uint32_t windowOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -24876,9 +24876,9 @@ Sets the keyboard focus to the specified window. The window must be attached to 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window that will receive the keyboard input. If this parameter is NULL, keystrokes are ignored. |
+| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the window that will receive the keyboard input. If this parameter is NULL, keystrokes are ignored. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is the handle to the window that previously had the keyboard focus.
+- **Returns:** If the function succeeds, the return value is the handle to the window that previously had the keyboard focus.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetFocus(nullptr);
@@ -24923,9 +24923,9 @@ Brings the thread that created the specified window into the foreground and acti
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window that should be activated and brought to the foreground. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window that should be activated and brought to the foreground. |
 
-- **Returns:** Type: BOOL If the window was brought to the foreground, the return value is nonzero. If the window was not brought to the foreground, the return value is zero.
+- **Returns:** If the window was brought to the foreground, the return value is nonzero. If the window was not brought to the foreground, the return value is zero.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetForegroundWindow(nullptr);
@@ -24941,7 +24941,7 @@ Routine `SetFullscreenMagnifierOffsetsDWMUpdated` in the USER windowing and inpu
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetFullscreenMagnifierOffsetsDWMUpdated`
 - **Syscall Reach:** `NtUserSetFullscreenMagnifierOffsetsDWMUpdated`
-- **Signature:** `std::int32_t CBNT_WINAPI SetFullscreenMagnifierOffsetsDWMUpdated(std::uintptr_t parameter, std::uintptr_t parameter2, std::uintptr_t parameter3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetFullscreenMagnifierOffsetsDWMUpdated(std::uintptr_t windowTarget, std::uintptr_t windowAttribute, std::uintptr_t windowControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -25022,9 +25022,9 @@ Copies an array of keyboard key states into the calling thread's keyboard input-
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `keyState` | `std::uint8_t*` | `in` | `8/4B` | Type: LPBYTE A pointer to a 256-byte array that contains keyboard key states. |
+| 0 | `keyState` | `std::uint8_t*` | `in` | `8/4B` | A pointer to a 256-byte array that contains keyboard key states. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetKeyboardState(nullptr);
@@ -25049,7 +25049,7 @@ Sets the last-error code. Currently, this function is identical to the SetLastEr
 | 1 | `dwType` | `std::uint32_t` | `in` | `4/4B` | This parameter is ignored. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::User32::InvokeSetLastErrorEx(0U, 0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -25173,7 +25173,7 @@ Routine `SetMagnificationDesktopMonitorTransformList` in the USER windowing and 
 | 1 | `transformList` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying transform list input data. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetMagnificationDesktopMonitorTransformList(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25221,7 +25221,7 @@ Routine `SetMagnificationInputTransformList` in the USER windowing and input sub
 | 1 | `transformList` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying transform list input data. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetMagnificationInputTransformList(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25270,7 +25270,7 @@ Routine `SetMaxTouchpadSensitivity` in the USER windowing and input subsystem (`
 | 0 | `maxSensitivity` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying max sensitivity. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetMaxTouchpadSensitivity(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25406,13 +25406,13 @@ Associates the specified bitmap with a menu item. Whether the menu item is selec
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu containing the item to receive new check-mark bitmaps. |
-| 1 | `uPosition` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The menu item to be changed, as determined by the uFlags parameter. |
-| 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies how the uPosition parameter is to be interpreted. The uFlags parameter must be one of the following values. |
-| 3 | `hBitmapUnchecked` | `HBITMAP` | `in, opt` | `8/4B` | Type: HBITMAP A handle to the bitmap displayed when the menu item is not selected. |
-| 4 | `hBitmapChecked` | `HBITMAP` | `in, opt` | `8/4B` | Type: HBITMAP A handle to the bitmap displayed when the menu item is selected. |
+| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | A handle to the menu containing the item to receive new check-mark bitmaps. |
+| 1 | `uPosition` | `std::uint32_t` | `in` | `4/4B` | The menu item to be changed, as determined by the uFlags parameter. |
+| 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Specifies how the uPosition parameter is to be interpreted. The uFlags parameter must be one of the following values. |
+| 3 | `hBitmapUnchecked` | `HBITMAP` | `in, opt` | `8/4B` | A handle to the bitmap displayed when the menu item is not selected. |
+| 4 | `hBitmapChecked` | `HBITMAP` | `in, opt` | `8/4B` | A handle to the bitmap displayed when the menu item is selected. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetMenuItemBitmaps(nullptr, 0U, 0U, nullptr, nullptr);
@@ -25499,9 +25499,9 @@ Sets the extra message information for the current thread. Extra message informa
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The value to be associated with the current thread. |
+| 0 | `lParam` | `std::intptr_t` | `in` | `8/4B` | The value to be associated with the current thread. |
 
-- **Returns:** Type: LPARAM The return value is the previous value associated with the current thread.
+- **Returns:** The return value is the previous value associated with the current thread.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetMessageExtraInfo(0LL);
@@ -25566,10 +25566,10 @@ Changes the parent window of the specified child window. In `user32.dll`, it acc
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWndChild` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the child window. |
-| 1 | `hWndNewParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the new parent window. If this parameter is NULL , the desktop window becomes the new parent window. If this parameter is HWND_MESSAGE , the child window becomes a message-only window . |
+| 0 | `hWndChild` | `HWND` | `in` | `8/4B` | A handle to the child window. |
+| 1 | `hWndNewParent` | `HWND` | `in, opt` | `8/4B` | A handle to the new parent window. If this parameter is NULL , the desktop window becomes the new parent window. If this parameter is HWND_MESSAGE , the child window becomes a message-only window . |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is a handle to the previous parent window. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is a handle to the previous parent window. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_INVALID_STATE`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetParent(nullptr, nullptr);
@@ -25590,10 +25590,10 @@ Sets the position of the cursor in physical coordinates. In `user32.dll`, it acc
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `x` | `std::int32_t` | `in` | `4/4B` | Type: int The new x-coordinate of the cursor, in physical coordinates. |
-| 1 | `y` | `std::int32_t` | `in` | `4/4B` | Type: int The new y-coordinate of the cursor, in physical coordinates. |
+| 0 | `x` | `std::int32_t` | `in` | `4/4B` | The new x-coordinate of the cursor, in physical coordinates. |
+| 1 | `y` | `std::int32_t` | `in` | `4/4B` | The new y-coordinate of the cursor, in physical coordinates. |
 
-- **Returns:** Type: BOOL TRUE if successful; otherwise FALSE .
+- **Returns:** TRUE if successful; otherwise FALSE .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetPhysicalCursorPos(0, 0);
@@ -25637,8 +25637,8 @@ Sets the process-default DPI awareness to system-DPI awareness. This is equivale
 - **Callers (33 across corpus):** `cscui!CPlApplet`, `devmgr!DeviceProperties_RunDLL`, `display!ShowAdapterSettings`, `dmocx!sub_180002990`, `dtsh!CDetectionAndSharing::_TurnOnOrOff`, `hgcpl!CAdvancedSettingsWriter::CommitNewValuesWithUI`
 - **Signature:** `std::int32_t CBNT_WINAPI SetProcessDPIAware()`
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. Otherwise, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is nonzero. Otherwise, the return value is zero.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetProcessDPIAware();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25658,9 +25658,9 @@ Changes the default layout when windows are created with no parent or owner only
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `dwDefaultLayout` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The default process layout. This parameter can be 0 or the following value. |
+| 0 | `dwDefaultLayout` | `std::uint32_t` | `in` | `4/4B` | The default process layout. This parameter can be 0 or the following value. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetProcessDefaultLayout(0U);
@@ -25684,7 +25684,7 @@ Sets the current process to a specified dots per inch (dpi) awareness context. T
 | 0 | `value` | `DPI_AWARENESS_CONTEXT` | `in` | `8/4B` | A DPI_AWARENESS_CONTEXT handle to set. |
 
 - **Returns:** This function returns TRUE if the operation was successful, and FALSE otherwise. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25707,7 +25707,7 @@ Routine `SetProcessDpiAwarenessInternal` in the USER windowing and input subsyst
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetProcessDpiAwarenessInternal(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26036,7 +26036,7 @@ Routine `SetShellWindow` in the USER windowing and input subsystem (`user32.dll`
 - **Direct Callees:** `win32u!NtUserSetShellWindowEx`
 - **Syscall Reach:** `NtUserSetShellWindowEx`
 - **Callers (2 across corpus):** `shell32!CBasicWallpaperWindow::_Init`, `shell32!CDesktopBrowser::_OnCreate`
-- **Signature:** `std::uintptr_t CBNT_WINAPI SetShellWindow(std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI SetShellWindow(std::uintptr_t windowTarget)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -26058,7 +26058,7 @@ Routine `SetShellWindowEx` in the USER windowing and input subsystem (`user32.dl
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetShellWindowEx`
 - **Syscall Reach:** `NtUserSetShellWindowEx`
-- **Signature:** `std::int32_t CBNT_WINAPI SetShellWindowEx(HWND windowHandle, std::uintptr_t unusedArg2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetShellWindowEx(HWND windowHandle, std::uintptr_t reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -26086,11 +26086,11 @@ Sets the colors for the specified display elements. Display elements are the var
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `cElements` | `std::int32_t` | `in` | `4/4B` | Type: int The number of display elements in the lpaElements array. |
-| 1 | `elements` | `const std::int32_t*` | `in` | `8/4B` | Type: const INT* An array of integers that specify the display elements to be changed. For a list of display elements, see GetSysColor . |
-| 2 | `rgbValues` | `const std::uint32_t*` | `in` | `8/4B` | Type: const COLORREF* An array of COLORREF values that contain the new red, green, blue (RGB) color values for the display elements in the array pointed to by the lpaElements parameter. To generate a COLORREF , use the RGB macro. |
+| 0 | `cElements` | `std::int32_t` | `in` | `4/4B` | The number of display elements in the lpaElements array. |
+| 1 | `elements` | `const std::int32_t*` | `in` | `8/4B` | An array of integers that specify the display elements to be changed. For a list of display elements, see GetSysColor . |
+| 2 | `rgbValues` | `const std::uint32_t*` | `in` | `8/4B` | An array of COLORREF values that contain the new red, green, blue (RGB) color values for the display elements in the array pointed to by the lpaElements parameter. To generate a COLORREF , use the RGB macro. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is a nonzero value. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is a nonzero value. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetSysColors(0, nullptr, nullptr);
@@ -26106,7 +26106,7 @@ Routine `SetSysColorsTemp` in the USER windowing and input subsystem (`user32.dl
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!memset`, `win32u!NtUserSetSysColors`, `ntdll!RtlFreeHeap`, `ntdll!RtlSetLastWin32Error`, `ntdll!RtlAllocateHeap`, `ntdll!memmove`
 - **Syscall Reach:** `NtUserSetSysColors`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
-- **Signature:** `std::int32_t CBNT_WINAPI SetSysColorsTemp(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetSysColorsTemp(std::uintptr_t LpaRgbValues, std::uintptr_t reservedAbiField, std::uintptr_t Elements)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -26115,7 +26115,7 @@ Routine `SetSysColorsTemp` in the USER windowing and input subsystem (`user32.dl
 | 2 | `Elements` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `SetSysColorsTemp` directly into `NtUserSetSysColors` (slot 0) during USER windowing processing. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetSysColorsTemp(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26134,10 +26134,10 @@ Enables an application to customize the system cursors. It replaces the contents
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hcur` | `HCURSOR` | `in` | `8/4B` | Type: HCURSOR A handle to the cursor. The function replaces the contents of the system cursor specified by id with the contents of the cursor handled by hcur . |
-| 1 | `id` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The system cursor to replace with the contents of hcur . This parameter can be one of the following values. |
+| 0 | `hcur` | `HCURSOR` | `in` | `8/4B` | A handle to the cursor. The function replaces the contents of the system cursor specified by id with the contents of the cursor handled by hcur . |
+| 1 | `id` | `std::uint32_t` | `in` | `4/4B` | The system cursor to replace with the contents of hcur . This parameter can be one of the following values. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetSystemCursor(nullptr, 0U);
@@ -26206,7 +26206,7 @@ Sets the DPI scale for which the cursors being created on this thread are intend
 | 0 | `cursorDpi` | `std::uint32_t` | `in` | `4/4B` | The 96-based DPI scale of the cursors that the application will be creating. For example, a 96 DPI value corresponds to 100% monitor scale factor, 144 DPI corresponds to 150%, and so on. |
 
 - **Returns:** The previous value set for the thread before calling this API.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetThreadCursorCreationScaling(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -26252,7 +26252,7 @@ Set the DPI awareness for the current thread to the provided value. In `user32.d
 | 0 | `dpiContext` | `DPI_AWARENESS_CONTEXT` | `in` | `8/4B` | The new DPI_AWARENESS_CONTEXT for the current thread. This context includes the DPI_AWARENESS value. |
 
 - **Returns:** The old DPI_AWARENESS_CONTEXT for the thread. If the dpiContext is invalid, the thread will not be updated and the return value will be NULL . You can use this value to restore the old DPI_AWARENESS_CONTEXT after overriding it with a predefined value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT{});
 if (res.has_value()) { /* consume *res */ }
@@ -26274,7 +26274,7 @@ Sets the thread's DPI_HOSTING_BEHAVIOR . This behavior allows windows created in
 | 0 | `value` | `std::uint32_t` | `in` | `4/4B` | The new DPI_HOSTING_BEHAVIOR value for the current thread. |
 
 - **Returns:** The previous DPI_HOSTING_BEHAVIOR for the thread. If the hosting behavior passed in is invalid, the thread will not be updated and the return value will be DPI_HOSTING_BEHAVIOR_INVALID . You can use this value to restore the old DPI_HOSTING_BEHAVIOR after overriding it with a predefined value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetThreadDpiHostingBehavior(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -26318,12 +26318,12 @@ Creates a timer with the specified time-out value. In `user32.dll`, it accepts 4
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window to be associated with the timer. This window must be owned by the calling thread. |
-| 1 | `nIDEvent` | `std::uintptr_t` | `in` | `8/4B` | Type: UINT_PTR A nonzero timer identifier. If the hWnd parameter is NULL , and the nIDEvent does not match an existing timer then it is ignored and a new timer ID is generated. |
-| 2 | `uElapse` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The time-out value, in milliseconds. If uElapse is less than USER_TIMER_MINIMUM (0x0000000A), the timeout is set to USER_TIMER_MINIMUM . If uElapse is greater than USER_TIMER_MAXIMUM (0x7FFFFFFF), the timeout is set to USER_TIMER_MAXIMUM . |
-| 3 | `timerFunc` | `void*` | `in, opt` | `8/4B` | Type: TIMERPROC A pointer to the function to be notified when the time-out value elapses. |
+| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the window to be associated with the timer. This window must be owned by the calling thread. |
+| 1 | `nIDEvent` | `std::uintptr_t` | `in` | `8/4B` | A nonzero timer identifier. If the hWnd parameter is NULL , and the nIDEvent does not match an existing timer then it is ignored and a new timer ID is generated. |
+| 2 | `uElapse` | `std::uint32_t` | `in` | `4/4B` | The time-out value, in milliseconds. If uElapse is less than USER_TIMER_MINIMUM (0x0000000A), the timeout is set to USER_TIMER_MINIMUM . If uElapse is greater than USER_TIMER_MAXIMUM (0x7FFFFFFF), the timeout is set to USER_TIMER_MAXIMUM . |
+| 3 | `timerFunc` | `void*` | `in, opt` | `8/4B` | A pointer to the function to be notified when the time-out value elapses. |
 
-- **Returns:** Type: UINT_PTR If the function succeeds and the hWnd parameter is NULL , the return value is an integer identifying the new timer.
+- **Returns:** If the function succeeds and the hWnd parameter is NULL , the return value is an integer identifying the new timer.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetTimer(nullptr, 0ULL, 0U, nullptr);
@@ -26340,7 +26340,7 @@ Routine `SetUserObjectCapability` in the USER windowing and input subsystem (`us
 - **Direct Callees:** `win32u!NtUserSetUserObjectCapability`
 - **Syscall Reach:** `NtUserSetUserObjectCapability`
 - **Callers (1 across corpus):** `shell32!CDefView::SetContextMenuCapability`
-- **Signature:** `std::int32_t CBNT_WINAPI SetUserObjectCapability(HANDLE objectHandle, std::uint32_t value, std::uintptr_t parameter, std::uintptr_t enabled)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetUserObjectCapability(HANDLE objectHandle, std::uint32_t value, std::uintptr_t windowControl, std::uintptr_t enabled)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -26377,7 +26377,7 @@ Sets information about the specified window station or desktop object.
 | 3 | `nLength` | `std::uint32_t` | `in` | `4/4B` | The size of the information contained in the buffer pointed to by pvInfo , in bytes. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetUserObjectInformationA(nullptr, 0, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26404,7 +26404,7 @@ Sets information about the specified window station or desktop object.
 | 3 | `nLength` | `std::uint32_t` | `in` | `4/4B` | The size of the information contained in the buffer pointed to by pvInfo , in bytes. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetUserObjectInformationW(nullptr, 0, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26429,7 +26429,7 @@ The SetUserObjectSecurity function sets the security of a user object. This can 
 | 2 | `pSID` | `void*` | `in` | `8/4B` | A pointer to a SECURITY_DESCRIPTOR structure that contains the new security information. This buffer must be aligned on a 4-byte boundary. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_VIOLATION`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_UNKNOWN_REVISION`, `STATUS_INVALID_ACL`, `STATUS_INVALID_SID`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_VIOLATION`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_UNKNOWN_REVISION`, `STATUS_INVALID_ACL`, `STATUS_INVALID_SID`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetUserObjectSecurity(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26449,16 +26449,16 @@ Sets an event hook function for a range of events. In `user32.dll`, it accepts 7
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `eventMin` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies the event constant for the lowest event value in the range of events that are handled by the hook function. This parameter can be set to EVENT_MIN to indicate the lowest possible event value. |
-| 1 | `eventMax` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies the event constant for the highest event value in the range of events that are handled by the hook function. This parameter can be set to EVENT_MAX to indicate the highest possible event value. |
-| 2 | `hmodWinEventProc` | `HMODULE` | `in` | `8/4B` | Type: HMODULE Handle to the DLL that contains the hook function at lpfnWinEventProc , if the WINEVENT_INCONTEXT flag is specified in the dwFlags parameter. |
-| 3 | `pfnWinEventProc` | `void*` | `in` | `8/4B` | Type: WINEVENTPROC Pointer to the event hook function. For more information about this function, see WinEventProc . |
-| 4 | `idProcess` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Specifies the ID of the process from which the hook function receives events. Specify zero (0) to receive events from all processes on the current desktop. |
-| 5 | `idThread` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Specifies the ID of the thread from which the hook function receives events. If this parameter is zero, the hook function is associated with all existing threads on the current desktop. |
-| 6 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Flag values that specify the location of the hook function and of the events to be skipped. |
+| 0 | `eventMin` | `std::uint32_t` | `in` | `4/4B` | Specifies the event constant for the lowest event value in the range of events that are handled by the hook function. This parameter can be set to EVENT_MIN to indicate the lowest possible event value. |
+| 1 | `eventMax` | `std::uint32_t` | `in` | `4/4B` | Specifies the event constant for the highest event value in the range of events that are handled by the hook function. This parameter can be set to EVENT_MAX to indicate the highest possible event value. |
+| 2 | `hmodWinEventProc` | `HMODULE` | `in` | `8/4B` | Handle to the DLL that contains the hook function at lpfnWinEventProc , if the WINEVENT_INCONTEXT flag is specified in the dwFlags parameter. |
+| 3 | `pfnWinEventProc` | `void*` | `in` | `8/4B` | Pointer to the event hook function. For more information about this function, see WinEventProc . |
+| 4 | `idProcess` | `std::uint32_t` | `in` | `4/4B` | Specifies the ID of the process from which the hook function receives events. Specify zero (0) to receive events from all processes on the current desktop. |
+| 5 | `idThread` | `std::uint32_t` | `in` | `4/4B` | Specifies the ID of the thread from which the hook function receives events. If this parameter is zero, the hook function is associated with all existing threads on the current desktop. |
+| 6 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flag values that specify the location of the hook function and of the events to be skipped. |
 
-- **Returns:** Type: HWINEVENTHOOK If successful, returns an HWINEVENTHOOK value that identifies this event hook instance. Applications save this return value to use it with the UnhookWinEvent function. If unsuccessful, returns zero.
-- **Possible Error / Status Codes:** `S_OK`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_SUCCESS`, `ERROR_MOD_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`
+- **Returns:** If successful, returns an HWINEVENTHOOK value that identifies this event hook instance. Applications save this return value to use it with the UnhookWinEvent function. If unsuccessful, returns zero.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_MOD_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWinEventHook(0U, 0U, nullptr, nullptr, 0U, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -26523,7 +26523,7 @@ Routine `SetWindowCompositionTransition` in the USER windowing and input subsyst
 - **Direct Callees:** `win32u!NtUserSetWindowCompositionTransition`
 - **Syscall Reach:** `NtUserSetWindowCompositionTransition`
 - **Callers (1 across corpus):** `dwmapi!DwmpTransitionWindowWithRects`
-- **Signature:** `std::int32_t CBNT_WINAPI SetWindowCompositionTransition(HWND windowHandle, std::uintptr_t parameter, std::uintptr_t inputData, std::uintptr_t inputData2, std::uintptr_t length, std::uintptr_t parameter2, std::uintptr_t parameter3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetWindowCompositionTransition(HWND windowHandle, std::uintptr_t Target, std::uintptr_t inputData, std::uintptr_t inputData2, std::uintptr_t length, std::uintptr_t windowAuxData, std::uintptr_t windowTag)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -26584,10 +26584,10 @@ Specifies where the content of the window can be displayed. In `user32.dll`, it 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the top-level window. The window must belong to the current process. |
-| 1 | `dwAffinity` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The display affinity setting that specifies where the content of the window can be displayed. This parameter can be one of the following values. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the top-level window. The window must belong to the current process. |
+| 1 | `dwAffinity` | `std::uint32_t` | `in` | `4/4B` | The display affinity setting that specifies where the content of the window can be displayed. This parameter can be one of the following values. |
 
-- **Returns:** Type: BOOL If the function succeeds, it returns TRUE ; otherwise, it returns FALSE when, for example, the function call is made on a non top-level window. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, it returns TRUE ; otherwise, it returns FALSE when, for example, the function call is made on a non top-level window. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowDisplayAffinity(nullptr, 0U);
@@ -26662,11 +26662,11 @@ Changes an attribute of the specified window. The function also sets a value at 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The zero-based offset to the value to be set. Valid values are in the range zero through the number of bytes of extra window memory, minus the size of a LONG_PTR . |
-| 2 | `dwNewLong` | `std::intptr_t` | `in` | `8/4B` | Type: LONG_PTR The replacement value. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window and, indirectly, the class to which the window belongs. |
+| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | The zero-based offset to the value to be set. Valid values are in the range zero through the number of bytes of extra window memory, minus the size of a LONG_PTR . |
+| 2 | `dwNewLong` | `std::intptr_t` | `in` | `8/4B` | The replacement value. |
 
-- **Returns:** Type: LONG_PTR If the function succeeds, the return value is the previous value of the specified offset.
+- **Returns:** If the function succeeds, the return value is the previous value of the specified offset.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowLongPtrA(nullptr, 0, 0LL);
@@ -26686,11 +26686,11 @@ Changes an attribute of the specified window. The function also sets a value at 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The zero-based offset to the value to be set. Valid values are in the range zero through the number of bytes of extra window memory, minus the size of a LONG_PTR . |
-| 2 | `dwNewLong` | `std::intptr_t` | `in` | `8/4B` | Type: LONG_PTR The replacement value. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window and, indirectly, the class to which the window belongs. |
+| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | The zero-based offset to the value to be set. Valid values are in the range zero through the number of bytes of extra window memory, minus the size of a LONG_PTR . |
+| 2 | `dwNewLong` | `std::intptr_t` | `in` | `8/4B` | The replacement value. |
 
-- **Returns:** Type: LONG_PTR If the function succeeds, the return value is the previous value of the specified offset.
+- **Returns:** If the function succeeds, the return value is the previous value of the specified offset.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowLongPtrW(nullptr, 0, 0LL);
@@ -26735,7 +26735,7 @@ Routine `SetWindowMessageCapability` in the USER windowing and input subsystem (
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetWindowMessageCapability`
 - **Syscall Reach:** `NtUserSetWindowMessageCapability`
-- **Signature:** `std::int32_t CBNT_WINAPI SetWindowMessageCapability(HWND windowHandle, std::uint32_t value, std::uintptr_t parameter, std::uintptr_t enabled)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetWindowMessageCapability(HWND windowHandle, std::uint32_t value, std::uintptr_t windowControl, std::uintptr_t enabled)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -27019,13 +27019,13 @@ Installs an application-defined hook procedure into a hook chain. You would inst
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idHook` | `std::int32_t` | `in` | `4/4B` | Type: int The type of hook procedure to be installed. This parameter can be one of the following values. |
-| 1 | `callback` | `void*` | `in` | `8/4B` | Type: HOOKPROC A pointer to the hook procedure. If the dwThreadId parameter is zero or specifies the identifier of a thread created by a different process, the lpfn parameter must point to a hook procedure in a DLL. |
-| 2 | `hmod` | `HINSTANCE` | `in` | `8/4B` | Type: HINSTANCE A handle to the DLL containing the hook procedure pointed to by the lpfn parameter. |
-| 3 | `dwThreadId` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The identifier of the thread with which the hook procedure is to be associated. |
+| 0 | `idHook` | `std::int32_t` | `in` | `4/4B` | The type of hook procedure to be installed. This parameter can be one of the following values. |
+| 1 | `callback` | `void*` | `in` | `8/4B` | A pointer to the hook procedure. If the dwThreadId parameter is zero or specifies the identifier of a thread created by a different process, the lpfn parameter must point to a hook procedure in a DLL. |
+| 2 | `hmod` | `HINSTANCE` | `in` | `8/4B` | A handle to the DLL containing the hook procedure pointed to by the lpfn parameter. |
+| 3 | `dwThreadId` | `std::uint32_t` | `in` | `4/4B` | The identifier of the thread with which the hook procedure is to be associated. |
 
-- **Returns:** Type: HHOOK If the function succeeds, the return value is the handle to the hook procedure. If the function fails, the return value is NULL . To get extended error information, call GetLastError.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_SUCCESS`, `ERROR_MOD_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`
+- **Returns:** If the function succeeds, the return value is the handle to the hook procedure. If the function fails, the return value is NULL . To get extended error information, call GetLastError.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_MOD_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowsHookExA(0, nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -27052,7 +27052,7 @@ Routine `SetWindowsHookExAW` in the USER windowing and input subsystem (`user32.
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_SUCCESS`, `ERROR_MOD_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_MOD_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowsHookExAW(0U, nullptr, nullptr, 0U, 0);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -27072,13 +27072,13 @@ Installs an application-defined hook procedure into a hook chain. You would inst
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idHook` | `std::int32_t` | `in` | `4/4B` | Type: int The type of hook procedure to be installed. This parameter can be one of the following values. |
-| 1 | `callback` | `void*` | `in` | `8/4B` | Type: HOOKPROC A pointer to the hook procedure. If the dwThreadId parameter is zero or specifies the identifier of a thread created by a different process, the lpfn parameter must point to a hook procedure in a DLL. |
-| 2 | `hmod` | `HINSTANCE` | `in` | `8/4B` | Type: HINSTANCE A handle to the DLL containing the hook procedure pointed to by the lpfn parameter. |
-| 3 | `dwThreadId` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The identifier of the thread with which the hook procedure is to be associated. |
+| 0 | `idHook` | `std::int32_t` | `in` | `4/4B` | The type of hook procedure to be installed. This parameter can be one of the following values. |
+| 1 | `callback` | `void*` | `in` | `8/4B` | A pointer to the hook procedure. If the dwThreadId parameter is zero or specifies the identifier of a thread created by a different process, the lpfn parameter must point to a hook procedure in a DLL. |
+| 2 | `hmod` | `HINSTANCE` | `in` | `8/4B` | A handle to the DLL containing the hook procedure pointed to by the lpfn parameter. |
+| 3 | `dwThreadId` | `std::uint32_t` | `in` | `4/4B` | The identifier of the thread with which the hook procedure is to be associated. |
 
-- **Returns:** Type: HHOOK If the function succeeds, the return value is the handle to the hook procedure. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_SUCCESS`, `ERROR_MOD_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`
+- **Returns:** If the function succeeds, the return value is the handle to the hook procedure. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_MOD_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowsHookExW(0, nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -27141,7 +27141,7 @@ Routine `ShellHandwritingDelegateInput` in the USER windowing and input subsyste
 - **Direct Callees:** `win32u!NtUserShellHandwritingDelegateInput`
 - **Syscall Reach:** `NtUserShellHandwritingDelegateInput`
 - **Callers (1 across corpus):** `msctf!ShellHandwriting::DelegationManager::StartDelegation`
-- **Signature:** `std::uintptr_t CBNT_WINAPI ShellHandwritingDelegateInput(std::uintptr_t enabled, std::uintptr_t parameter, std::uintptr_t parameter2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI ShellHandwritingDelegateInput(std::uintptr_t enabled, std::uintptr_t shellAttribute, std::uintptr_t shellControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -27297,9 +27297,9 @@ Makes the caret visible on the screen at the caret's current position. When the 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window that owns the caret. If this parameter is NULL , ShowCaret searches the current task for the window that owns the caret. |
+| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the window that owns the caret. If this parameter is NULL , ShowCaret searches the current task for the window that owns the caret. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeShowCaret(nullptr);
@@ -27320,9 +27320,9 @@ Displays or hides the cursor. In `user32.dll`, it accepts 1 parameter(s) (`bShow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `bShow` | `std::int32_t` | `in` | `4/4B` | Type: BOOL If bShow is TRUE , the display count is incremented by one. If bShow is FALSE , the display count is decremented by one. |
+| 0 | `bShow` | `std::int32_t` | `in` | `4/4B` | If bShow is TRUE , the display count is incremented by one. If bShow is FALSE , the display count is decremented by one. |
 
-- **Returns:** Type: int The return value specifies the new display counter.
+- **Returns:** The return value specifies the new display counter.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeShowCursor(0);
@@ -27343,10 +27343,10 @@ Shows or hides all pop-up windows owned by the specified window. In `user32.dll`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window that owns the pop-up windows to be shown or hidden. |
-| 1 | `fShow` | `std::int32_t` | `in` | `4/4B` | Type: BOOL If this parameter is TRUE , all hidden pop-up windows are shown. If this parameter is FALSE , all visible pop-up windows are hidden. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window that owns the pop-up windows to be shown or hidden. |
+| 1 | `fShow` | `std::int32_t` | `in` | `4/4B` | If this parameter is TRUE , all hidden pop-up windows are shown. If this parameter is FALSE , all visible pop-up windows are hidden. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeShowOwnedPopups(nullptr, 0);
@@ -27441,10 +27441,10 @@ Sets the specified window's show state. In `user32.dll`, it accepts 2 parameter(
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window. |
-| 1 | `nCmdShow` | `std::int32_t` | `in` | `4/4B` | Type: int Controls how the window is to be shown. This parameter is ignored the first time an application calls ShowWindow , if the program that launched the application provides a STARTUPINFO structure. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window. |
+| 1 | `nCmdShow` | `std::int32_t` | `in` | `4/4B` | Controls how the window is to be shown. This parameter is ignored the first time an application calls ShowWindow , if the program that launched the application provides a STARTUPINFO structure. |
 
-- **Returns:** Type: BOOL If the window was previously visible, the return value is nonzero. If the window was previously hidden, the return value is zero.
+- **Returns:** If the window was previously visible, the return value is nonzero. If the window was previously hidden, the return value is zero.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeShowWindow(nullptr, 0);
@@ -27465,10 +27465,10 @@ Sets the show state of a window without waiting for the operation to complete.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window. |
-| 1 | `nCmdShow` | `std::int32_t` | `in` | `4/4B` | Type: int Controls how the window is to be shown. For a list of possible values, see the description of the ShowWindow function. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window. |
+| 1 | `nCmdShow` | `std::int32_t` | `in` | `4/4B` | Controls how the window is to be shown. For a list of possible values, see the description of the ShowWindow function. |
 
-- **Returns:** Type: BOOL If the operation was successfully started, the return value is nonzero.
+- **Returns:** If the operation was successfully started, the return value is nonzero.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeShowWindowAsync(nullptr, 0);
@@ -27493,7 +27493,7 @@ Indicates that the system cannot be shut down and sets a reason string to be dis
 | 1 | `pwszReason` | `const wchar_t*` | `in` | `8/4B` | The reason the application must block system shutdown. This string will be truncated for display purposes after MAX_STR_BLOCKREASON characters. |
 
 - **Returns:** If the call succeeds, the return value is nonzero. If the call fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeShutdownBlockReasonCreate(nullptr, L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27607,7 +27607,7 @@ Routine `SoftModalMessageBox` in the USER windowing and input subsystem (`user32
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSoftModalMessageBox(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -27625,7 +27625,7 @@ Triggers a visual signal to indicate that a sound is playing. In `user32.dll`, i
 - **Callers (2 across corpus):** `mfcore!sub_18025C720`, `winmm!sndMessage`
 - **Signature:** `std::int32_t CBNT_WINAPI SoundSentry()`
 
-- **Returns:** Type: BOOL This function returns one of the following values.
+- **Returns:** This function returns one of the documented status/error codes listed below.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSoundSentry();
@@ -27692,9 +27692,9 @@ Reverses or restores the meaning of the left and right mouse buttons.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `fSwap` | `std::int32_t` | `in` | `4/4B` | Type: BOOL If this parameter is TRUE , the left button generates right-button messages and the right button generates left-button messages. If this parameter is FALSE , the buttons are restored to their original meanings. |
+| 0 | `fSwap` | `std::int32_t` | `in` | `4/4B` | If this parameter is TRUE , the left button generates right-button messages and the right button generates left-button messages. If this parameter is FALSE , the buttons are restored to their original meanings. |
 
-- **Returns:** Type: BOOL If the meaning of the mouse buttons was reversed previously, before the function was called, the return value is nonzero. If the meaning of the mouse buttons was not reversed, the return value is zero.
+- **Returns:** If the meaning of the mouse buttons was reversed previously, before the function was called, the return value is nonzero. If the meaning of the mouse buttons was not reversed, the return value is zero.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSwapMouseButton(0);
@@ -27752,7 +27752,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2433` | **RVA:** `0x63560` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-switchtothiswindow)
 
-[This function is not intended for general use. It may be altered or unavailable in subsequent versions of Windows.] Switches focus to the specified window and brings it to the foreground.
+Switches focus to the specified window and brings it to the foreground.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSwitchToThisWindow`
@@ -27762,8 +27762,8 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window. |
-| 1 | `fUnknown` | `std::int32_t` | `in` | `4/4B` | Type: BOOL A TRUE for this parameter indicates that the window is being switched to using the Alt/Ctl+Tab key sequence. This parameter should be FALSE otherwise. |
+| 0 | `hwnd` | `HWND` | `in` | `8/4B` | A handle to the window. |
+| 1 | `fUnknown` | `std::int32_t` | `in` | `4/4B` | A TRUE for this parameter indicates that the window is being switched to using the Alt/Ctl+Tab key sequence. This parameter should be FALSE otherwise. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -27785,12 +27785,12 @@ Retrieves or sets the value of one of the system-wide parameters. This function 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `uiAction` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The system-wide parameter to be retrieved or set. The possible values are organized in the following tables of related parameters: Accessibility parameters Desktop parameters Icon parameters Input parameters Menu parameters Power parameters Screen... |
-| 1 | `uiParam` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A parameter whose usage and format depends on the system parameter being queried or set. For more information about system-wide parameters, see the uiAction parameter. If not otherwise indicated, you must specify zero for this parameter. |
-| 2 | `pvParam` | `void*` | `inout` | `8/4B` | Type: PVOID A parameter whose usage and format depends on the system parameter being queried or set. |
-| 3 | `fWinIni` | `std::uint32_t` | `in` | `4/4B` | Type: UINT If a system parameter is being set, specifies whether the user profile is to be updated, and if so, whether the WM_SETTINGCHANGE message is to be broadcast to all top-level windows to notify them of the change. |
+| 0 | `uiAction` | `std::uint32_t` | `in` | `4/4B` | The system-wide parameter to be retrieved or set. The possible values are organized in the following tables of related parameters: Accessibility parameters Desktop parameters Icon parameters Input parameters Menu parameters Power parameters Screen... |
+| 1 | `uiParam` | `std::uint32_t` | `in` | `4/4B` | A parameter whose usage and format depends on the system parameter being queried or set. For more information about system-wide parameters, see the uiAction parameter. If not otherwise indicated, you must specify zero for this parameter. |
+| 2 | `pvParam` | `void*` | `inout` | `8/4B` | A parameter whose usage and format depends on the system parameter being queried or set. |
+| 3 | `fWinIni` | `std::uint32_t` | `in` | `4/4B` | If a system parameter is being set, specifies whether the user profile is to be updated, and if so, whether the WM_SETTINGCHANGE message is to be broadcast to all top-level windows to notify them of the change. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is a nonzero value. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is a nonzero value. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSystemParametersInfoA(0U, 0U, nullptr, 0U);
@@ -27838,12 +27838,12 @@ Retrieves or sets the value of one of the system-wide parameters. This function 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `uiAction` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The system-wide parameter to be retrieved or set. The possible values are organized in the following tables of related parameters: Accessibility parameters Desktop parameters Icon parameters Input parameters Menu parameters Power parameters Screen... |
-| 1 | `uiParam` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A parameter whose usage and format depends on the system parameter being queried or set. For more information about system-wide parameters, see the uiAction parameter. If not otherwise indicated, you must specify zero for this parameter. |
-| 2 | `pvParam` | `void*` | `inout` | `8/4B` | Type: PVOID A parameter whose usage and format depends on the system parameter being queried or set. |
-| 3 | `fWinIni` | `std::uint32_t` | `in` | `4/4B` | Type: UINT If a system parameter is being set, specifies whether the user profile is to be updated, and if so, whether the WM_SETTINGCHANGE message is to be broadcast to all top-level windows to notify them of the change. |
+| 0 | `uiAction` | `std::uint32_t` | `in` | `4/4B` | The system-wide parameter to be retrieved or set. The possible values are organized in the following tables of related parameters: Accessibility parameters Desktop parameters Icon parameters Input parameters Menu parameters Power parameters Screen... |
+| 1 | `uiParam` | `std::uint32_t` | `in` | `4/4B` | A parameter whose usage and format depends on the system parameter being queried or set. For more information about system-wide parameters, see the uiAction parameter. If not otherwise indicated, you must specify zero for this parameter. |
+| 2 | `pvParam` | `void*` | `inout` | `8/4B` | A parameter whose usage and format depends on the system parameter being queried or set. |
+| 3 | `fWinIni` | `std::uint32_t` | `in` | `4/4B` | If a system parameter is being set, specifies whether the user profile is to be updated, and if so, whether the WM_SETTINGCHANGE message is to be broadcast to all top-level windows to notify them of the change. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is a nonzero value. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is a nonzero value. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSystemParametersInfoW(0U, 0U, nullptr, 0U);
@@ -27874,7 +27874,7 @@ The TabbedTextOut function writes a character string at a specified location, ex
 | 7 | `nTabOrigin` | `std::int32_t` | `in` | `4/4B` | The x-coordinate of the starting position from which tabs are expanded, in logical units. |
 
 - **Returns:** If the function succeeds, the return value is the dimensions, in logical units, of the string. The height is in the high-order word and the width is in the low-order word. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeTabbedTextOutA(nullptr, 0, 0, "", 0, 0, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27944,13 +27944,13 @@ Tiles the specified child windows of the specified parent window. In `user32.dll
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the parent window. If this parameter is NULL , the desktop window is assumed. |
-| 1 | `wHow` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The tiling flags. This parameter can be one of the following values—optionally combined with MDITILE_SKIPDISABLED to prevent disabled MDI child windows from being tiled. |
-| 2 | `rect` | `const RECT*` | `in, opt` | `8/4B` | Type: const RECT * A pointer to a structure that specifies the rectangular area, in client coordinates, within which the windows are arranged. If this parameter is NULL , the client area of the parent window is used. |
-| 3 | `cKids` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The number of elements in the array specified by the lpKids parameter. This parameter is ignored if lpKids is NULL . |
-| 4 | `kids` | `const HWND*` | `in, opt` | `8/4B` | Type: const HWND* An array of handles to the child windows to arrange. If a specified child window is a top-level window with the style WS_EX_TOPMOST or WS_EX_TOOLWINDOW , the child window is not arranged. |
+| 0 | `hwndParent` | `HWND` | `in, opt` | `8/4B` | A handle to the parent window. If this parameter is NULL , the desktop window is assumed. |
+| 1 | `wHow` | `std::uint32_t` | `in` | `4/4B` | The tiling flags. This parameter can be one of the following values—optionally combined with MDITILE_SKIPDISABLED to prevent disabled MDI child windows from being tiled. |
+| 2 | `rect` | `const RECT*` | `in, opt` | `8/4B` | A pointer to a structure that specifies the rectangular area, in client coordinates, within which the windows are arranged. If this parameter is NULL , the client area of the parent window is used. |
+| 3 | `cKids` | `std::uint32_t` | `in` | `4/4B` | The number of elements in the array specified by the lpKids parameter. This parameter is ignored if lpKids is NULL . |
+| 4 | `kids` | `const HWND*` | `in, opt` | `8/4B` | An array of handles to the child windows to arrange. If a specified child window is a top-level window with the style WS_EX_TOPMOST or WS_EX_TOOLWINDOW , the child window is not arranged. |
 
-- **Returns:** Type: WORD If the function succeeds, the return value is the number of windows arranged. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the number of windows arranged. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeTileWindows(nullptr, 0U, nullptr, 0U, nullptr);
@@ -27971,14 +27971,14 @@ Translates the specified virtual-key code and keyboard state to the correspondin
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `uVirtKey` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The virtual-key code to be translated. See Virtual-Key Codes . |
-| 1 | `uScanCode` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The hardware scan code of the key to be translated. The high-order bit of this value is set if the key is up (not pressed). |
-| 2 | `keyState` | `const std::uint8_t*` | `in, opt` | `8/4B` | Type: const BYTE* A pointer to a 256-byte array that contains the current keyboard state. |
-| 3 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Type: LPWORD A pointer to the buffer that receives the translated character (or two characters packed into a single WORD value, where the low-order byte contains the first character and the high-order byte contains the second character). |
-| 4 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT This parameter must be 1 if a menu is active, or 0 otherwise. |
+| 0 | `uVirtKey` | `std::uint32_t` | `in` | `4/4B` | The virtual-key code to be translated. See Virtual-Key Codes . |
+| 1 | `uScanCode` | `std::uint32_t` | `in` | `4/4B` | The hardware scan code of the key to be translated. The high-order bit of this value is set if the key is up (not pressed). |
+| 2 | `keyState` | `const std::uint8_t*` | `in, opt` | `8/4B` | A pointer to a 256-byte array that contains the current keyboard state. |
+| 3 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | A pointer to the buffer that receives the translated character (or two characters packed into a single WORD value, where the low-order byte contains the first character and the high-order byte contains the second character). |
+| 4 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter must be 1 if a menu is active, or 0 otherwise. |
 
-- **Returns:** Type: int The return value is one of the following values.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Returns:** The return value is one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeToAscii(0U, 0U, nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27998,15 +27998,15 @@ Translates the specified virtual-key code and keyboard state to the correspondin
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `uVirtKey` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The virtual-key code to be translated. See Virtual-Key Codes . |
-| 1 | `uScanCode` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The hardware scan code of the key to be translated. The high-order bit of this value is set if the key is up (not pressed). |
-| 2 | `keyState` | `const std::uint8_t*` | `in, opt` | `8/4B` | Type: const BYTE* A pointer to a 256-byte array that contains the current keyboard state. |
-| 3 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Type: LPWORD A pointer to the buffer that receives the translated character (or two characters packed into a single WORD value, where the low-order byte contains the first character and the high-order byte contains the second character). |
-| 4 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT This parameter must be 1 if a menu is active, zero otherwise. |
-| 5 | `dwhkl` | `HKL` | `in, opt` | `8/4B` | Type: HKL Input locale identifier to use to translate the code. This parameter can be any input locale identifier previously returned by the LoadKeyboardLayout function. |
+| 0 | `uVirtKey` | `std::uint32_t` | `in` | `4/4B` | The virtual-key code to be translated. See Virtual-Key Codes . |
+| 1 | `uScanCode` | `std::uint32_t` | `in` | `4/4B` | The hardware scan code of the key to be translated. The high-order bit of this value is set if the key is up (not pressed). |
+| 2 | `keyState` | `const std::uint8_t*` | `in, opt` | `8/4B` | A pointer to a 256-byte array that contains the current keyboard state. |
+| 3 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | A pointer to the buffer that receives the translated character (or two characters packed into a single WORD value, where the low-order byte contains the first character and the high-order byte contains the second character). |
+| 4 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter must be 1 if a menu is active, zero otherwise. |
+| 5 | `dwhkl` | `HKL` | `in, opt` | `8/4B` | Input locale identifier to use to translate the code. This parameter can be any input locale identifier previously returned by the LoadKeyboardLayout function. |
 
-- **Returns:** Type: int The return value is one of the following values.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** The return value is one of the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeToAsciiEx(0U, 0U, nullptr, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28026,14 +28026,14 @@ Translates the specified virtual-key code and keyboard state to the correspondin
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `wVirtKey` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The virtual-key code to be translated. See Virtual-Key Codes . |
-| 1 | `wScanCode` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The hardware scan code of the key to be translated. The high-order bit of this value is set if the key is up. |
-| 2 | `keyState` | `const std::uint8_t*` | `in, opt` | `8/4B` | Type: const BYTE* A pointer to a 256-byte array that contains the current keyboard state. |
-| 3 | `pwszBuff` | `wchar_t*` | `out` | `8/4B` | Type: LPWSTR The buffer that receives the translated character or characters as array of UTF-16 code units. |
-| 4 | `cchBuff` | `std::int32_t` | `in` | `4/4B` | Type: int The size, in characters, of the buffer pointed to by the pwszBuff parameter. |
-| 5 | `wFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The behavior of the function. If bit 0 is set, a menu is active. In this mode Alt+Numeric keypad key combinations are not handled. |
+| 0 | `wVirtKey` | `std::uint32_t` | `in` | `4/4B` | The virtual-key code to be translated. See Virtual-Key Codes . |
+| 1 | `wScanCode` | `std::uint32_t` | `in` | `4/4B` | The hardware scan code of the key to be translated. The high-order bit of this value is set if the key is up. |
+| 2 | `keyState` | `const std::uint8_t*` | `in, opt` | `8/4B` | A pointer to a 256-byte array that contains the current keyboard state. |
+| 3 | `pwszBuff` | `wchar_t*` | `out` | `8/4B` | The buffer that receives the translated character or characters as array of UTF-16 code units. |
+| 4 | `cchBuff` | `std::int32_t` | `in` | `4/4B` | The size, in characters, of the buffer pointed to by the pwszBuff parameter. |
+| 5 | `wFlags` | `std::uint32_t` | `in` | `4/4B` | The behavior of the function. If bit 0 is set, a menu is active. In this mode Alt+Numeric keypad key combinations are not handled. |
 
-- **Returns:** Type: int The function returns one of the following values.
+- **Returns:** The function returns one of the documented status/error codes listed below.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`
 ```cpp
 wchar_t pwszBuffBuf[64]{};
@@ -28055,15 +28055,15 @@ Translates the specified virtual-key code and keyboard state to the correspondin
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `wVirtKey` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The virtual-key code to be translated. See Virtual-Key Codes . |
-| 1 | `wScanCode` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The hardware scan code of the key to be translated. The high-order bit of this value is set if the key is up. |
-| 2 | `keyState` | `const std::uint8_t*` | `in` | `8/4B` | Type: const BYTE* A pointer to a 256-byte array that contains the current keyboard state. |
-| 3 | `pwszBuff` | `wchar_t*` | `out` | `8/4B` | Type: LPWSTR The buffer that receives the translated character or characters as array of UTF-16 code units. |
-| 4 | `cchBuff` | `std::int32_t` | `in` | `4/4B` | Type: int The size, in characters, of the buffer pointed to by the pwszBuff parameter. |
-| 5 | `wFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The behavior of the function. If bit 0 is set, a menu is active. In this mode Alt+Numeric keypad key combinations are not handled. |
-| 6 | `dwhkl` | `HKL` | `in, opt` | `8/4B` | Type: HKL The input locale identifier used to translate the specified code. This parameter can be any input locale identifier previously returned by the LoadKeyboardLayout function. |
+| 0 | `wVirtKey` | `std::uint32_t` | `in` | `4/4B` | The virtual-key code to be translated. See Virtual-Key Codes . |
+| 1 | `wScanCode` | `std::uint32_t` | `in` | `4/4B` | The hardware scan code of the key to be translated. The high-order bit of this value is set if the key is up. |
+| 2 | `keyState` | `const std::uint8_t*` | `in` | `8/4B` | A pointer to a 256-byte array that contains the current keyboard state. |
+| 3 | `pwszBuff` | `wchar_t*` | `out` | `8/4B` | The buffer that receives the translated character or characters as array of UTF-16 code units. |
+| 4 | `cchBuff` | `std::int32_t` | `in` | `4/4B` | The size, in characters, of the buffer pointed to by the pwszBuff parameter. |
+| 5 | `wFlags` | `std::uint32_t` | `in` | `4/4B` | The behavior of the function. If bit 0 is set, a menu is active. In this mode Alt+Numeric keypad key combinations are not handled. |
+| 6 | `dwhkl` | `HKL` | `in, opt` | `8/4B` | The input locale identifier used to translate the specified code. This parameter can be any input locale identifier previously returned by the LoadKeyboardLayout function. |
 
-- **Returns:** Type: int The function returns one of the following values.
+- **Returns:** The function returns one of the documented status/error codes listed below.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`
 ```cpp
 wchar_t pwszBuffBuf[64]{};
@@ -28085,9 +28085,9 @@ Posts messages when the mouse pointer leaves a window or hovers over a window fo
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `eventTrack` | `TRACKMOUSEEVENT*` | `inout` | `8/4B` | Type: LPTRACKMOUSEEVENT A pointer to a TRACKMOUSEEVENT structure that contains tracking information. |
+| 0 | `eventTrack` | `TRACKMOUSEEVENT*` | `inout` | `8/4B` | A pointer to a TRACKMOUSEEVENT structure that contains tracking information. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero . If the function fails, return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero . If the function fails, return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeTrackMouseEvent(nullptr);
@@ -28108,15 +28108,15 @@ Displays a shortcut menu at the specified location and tracks the selection of i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the shortcut menu to be displayed. The handle can be obtained by calling CreatePopupMenu to create a new shortcut menu, or by calling GetSubMenu to retrieve a handle to a submenu associated with an existing menu item. |
-| 1 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Use zero of more of these flags to specify function options. Use one of the following flags to specify how the function positions the shortcut menu horizontally. |
-| 2 | `x` | `std::int32_t` | `in` | `4/4B` | Type: int The horizontal location of the shortcut menu, in screen coordinates. |
-| 3 | `y` | `std::int32_t` | `in` | `4/4B` | Type: int The vertical location of the shortcut menu, in screen coordinates. |
-| 4 | `nReserved` | `std::int32_t` | `in` | `4/4B` | Type: int Reserved; must be zero. |
-| 5 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window that owns the shortcut menu. This window receives all messages from the menu. |
-| 6 | `prcRect` | `const RECT*` | `in, opt` | `8/4B` | Type: const RECT* Ignored. |
+| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | A handle to the shortcut menu to be displayed. The handle can be obtained by calling CreatePopupMenu to create a new shortcut menu, or by calling GetSubMenu to retrieve a handle to a submenu associated with an existing menu item. |
+| 1 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Use zero of more of these flags to specify function options. Use one of the following flags to specify how the function positions the shortcut menu horizontally. |
+| 2 | `x` | `std::int32_t` | `in` | `4/4B` | The horizontal location of the shortcut menu, in screen coordinates. |
+| 3 | `y` | `std::int32_t` | `in` | `4/4B` | The vertical location of the shortcut menu, in screen coordinates. |
+| 4 | `nReserved` | `std::int32_t` | `in` | `4/4B` | Reserved; must be zero. |
+| 5 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window that owns the shortcut menu. This window receives all messages from the menu. |
+| 6 | `prcRect` | `const RECT*` | `in, opt` | `8/4B` | Ignored. |
 
-- **Returns:** Type: BOOL If you specify TPM_RETURNCMD in the uFlags parameter, the return value is the menu-item identifier of the item that the user selected.
+- **Returns:** If you specify TPM_RETURNCMD in the uFlags parameter, the return value is the menu-item identifier of the item that the user selected.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeTrackPopupMenu(nullptr, 0U, 0, 0, 0, nullptr, nullptr);
@@ -28137,14 +28137,14 @@ Displays a shortcut menu at the specified location and tracks the selection of i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the shortcut menu to be displayed. This handle can be obtained by calling the CreatePopupMenu function to create a new shortcut menu or by calling the GetSubMenu function to retrieve a handle to a submenu associated with an existing... |
-| 1 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies function options. Use one of the following flags to specify how the function positions the shortcut menu horizontally. |
-| 2 | `x` | `std::int32_t` | `in` | `4/4B` | Type: int The horizontal location of the shortcut menu, in screen coordinates. |
-| 3 | `y` | `std::int32_t` | `in` | `4/4B` | Type: int The vertical location of the shortcut menu, in screen coordinates. |
-| 4 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window that owns the shortcut menu. This window receives all messages from the menu. |
-| 5 | `trackPopupParams` | `void*` | `in, opt` | `8/4B` | Type: LPTPMPARAMS A pointer to a TPMPARAMS structure that specifies an area of the screen the menu should not overlap. This parameter can be NULL . |
+| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | A handle to the shortcut menu to be displayed. This handle can be obtained by calling the CreatePopupMenu function to create a new shortcut menu or by calling the GetSubMenu function to retrieve a handle to a submenu associated with an existing... |
+| 1 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Specifies function options. Use one of the following flags to specify how the function positions the shortcut menu horizontally. |
+| 2 | `x` | `std::int32_t` | `in` | `4/4B` | The horizontal location of the shortcut menu, in screen coordinates. |
+| 3 | `y` | `std::int32_t` | `in` | `4/4B` | The vertical location of the shortcut menu, in screen coordinates. |
+| 4 | `hwnd` | `HWND` | `in` | `8/4B` | A handle to the window that owns the shortcut menu. This window receives all messages from the menu. |
+| 5 | `trackPopupParams` | `void*` | `in, opt` | `8/4B` | A pointer to a TPMPARAMS structure that specifies an area of the screen the menu should not overlap. This parameter can be NULL . |
 
-- **Returns:** Type: BOOL If you specify TPM_RETURNCMD in the fuFlags parameter, the return value is the menu-item identifier of the item that the user selected.
+- **Returns:** If you specify TPM_RETURNCMD in the fuFlags parameter, the return value is the menu-item identifier of the item that the user selected.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeTrackPopupMenuEx(nullptr, 0U, 0, 0, nullptr, nullptr);
@@ -28190,11 +28190,11 @@ Processes accelerator keys for menu commands. The function translates a WM_KEYDO
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose messages are to be translated. |
-| 1 | `hAccTable` | `HACCEL` | `in` | `8/4B` | Type: HACCEL A handle to the accelerator table. The accelerator table must have been loaded by a call to the LoadAccelerators function or created by a call to the CreateAcceleratorTable function. |
-| 2 | `msg` | `MSG*` | `in` | `8/4B` | Type: LPMSG A pointer to an MSG structure that contains message information retrieved from the calling thread's message queue using the GetMessage or PeekMessage function. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose messages are to be translated. |
+| 1 | `hAccTable` | `HACCEL` | `in` | `8/4B` | A handle to the accelerator table. The accelerator table must have been loaded by a call to the LoadAccelerators function or created by a call to the CreateAcceleratorTable function. |
+| 2 | `msg` | `MSG*` | `in` | `8/4B` | A pointer to an MSG structure that contains message information retrieved from the calling thread's message queue using the GetMessage or PeekMessage function. |
 
-- **Returns:** Type: int If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeTranslateAcceleratorA(nullptr, nullptr, nullptr);
@@ -28215,11 +28215,11 @@ Processes accelerator keys for menu commands. The function translates a WM_KEYDO
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose messages are to be translated. |
-| 1 | `hAccTable` | `HACCEL` | `in` | `8/4B` | Type: HACCEL A handle to the accelerator table. The accelerator table must have been loaded by a call to the LoadAccelerators function or created by a call to the CreateAcceleratorTable function. |
-| 2 | `msg` | `MSG*` | `in` | `8/4B` | Type: LPMSG A pointer to an MSG structure that contains message information retrieved from the calling thread's message queue using the GetMessage or PeekMessage function. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose messages are to be translated. |
+| 1 | `hAccTable` | `HACCEL` | `in` | `8/4B` | A handle to the accelerator table. The accelerator table must have been loaded by a call to the LoadAccelerators function or created by a call to the CreateAcceleratorTable function. |
+| 2 | `msg` | `MSG*` | `in` | `8/4B` | A pointer to an MSG structure that contains message information retrieved from the calling thread's message queue using the GetMessage or PeekMessage function. |
 
-- **Returns:** Type: int If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeTranslateAcceleratorW(nullptr, nullptr, nullptr);
@@ -28240,11 +28240,11 @@ Processes accelerator keystrokes for window menu commands of the multiple-docume
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWndClient` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the MDI client window. |
-| 1 | `msg` | `MSG*` | `in` | `8/4B` | Type: LPMSG A pointer to a message retrieved by using the GetMessage or PeekMessage function. The message must be an MSG structure and contain message information from the application's message queue. |
+| 0 | `hWndClient` | `HWND` | `in` | `8/4B` | A handle to the MDI client window. |
+| 1 | `msg` | `MSG*` | `in` | `8/4B` | A pointer to a message retrieved by using the GetMessage or PeekMessage function. The message must be an MSG structure and contain message information from the application's message queue. |
 
-- **Returns:** Type: BOOL If the message is translated into a system command, the return value is nonzero. If the message is not translated into a system command, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the message is translated into a system command, the return value is nonzero. If the message is not translated into a system command, the return value is zero.
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeTranslateMDISysAccel(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28264,10 +28264,10 @@ Translates virtual-key messages into character messages. The character messages 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `msg` | `const MSG*` | `in` | `8/4B` | Type: const MSG * A pointer to an MSG structure that contains message information retrieved from the calling thread's message queue by using the GetMessage or PeekMessage function. |
+| 0 | `msg` | `const MSG*` | `in` | `8/4B` | A pointer to an MSG structure that contains message information retrieved from the calling thread's message queue by using the GetMessage or PeekMessage function. |
 
-- **Returns:** Type: BOOL If the message is translated (that is, a character message is posted to the thread's message queue), the return value is nonzero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the message is translated (that is, a character message is posted to the thread's message queue), the return value is nonzero.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeTranslateMessage(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28282,15 +28282,15 @@ Routine `TranslateMessageEx` in the USER windowing and input subsystem (`user32.
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `win32u!NtUserTranslateMessage`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtUserTranslateMessage`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
-- **Signature:** `std::int32_t CBNT_WINAPI TranslateMessageEx(std::uintptr_t contextValue, std::uintptr_t contextValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI TranslateMessageEx(std::uintptr_t Msg, std::uintptr_t messageAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `TranslateMessageEx` directly into `NtUserTranslateMessage` (slot 0) during USER windowing processing. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `TranslateMessageEx` directly into `NtUserTranslateMessage` (slot 1) during USER windowing processing. |
+| 0 | `Msg` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `TranslateMessageEx` directly into `NtUserTranslateMessage` (slot 0) during USER windowing processing. |
+| 1 | `messageAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `TranslateMessageEx` directly into `NtUserTranslateMessage` (slot 1) during USER windowing processing. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeTranslateMessageEx(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28334,9 +28334,9 @@ Removes an event hook function created by a previous call to SetWinEventHook .
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWinEventHook` | `HWINEVENTHOOK` | `in` | `8/4B` | Type: HWINEVENTHOOK Handle to the event hook returned in the previous call to SetWinEventHook . |
+| 0 | `hWinEventHook` | `HWINEVENTHOOK` | `in` | `8/4B` | Handle to the event hook returned in the previous call to SetWinEventHook . |
 
-- **Returns:** Type: BOOL If successful, returns TRUE ; otherwise, returns FALSE . Three common errors cause this function to fail: The hWinEventHook parameter is NULL or not valid.
+- **Returns:** If successful, returns TRUE ; otherwise, returns FALSE . Three common errors cause this function to fail: The hWinEventHook parameter is NULL or not valid.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUnhookWinEvent(HWINEVENTHOOK{});
@@ -28380,9 +28380,9 @@ Removes a hook procedure installed in a hook chain by the SetWindowsHookEx funct
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hhk` | `HHOOK` | `in` | `8/4B` | Type: HHOOK A handle to the hook to be removed. This parameter is a hook handle obtained by a previous call to SetWindowsHookEx . |
+| 0 | `hhk` | `HHOOK` | `in` | `8/4B` | A handle to the hook to be removed. This parameter is a hook handle obtained by a previous call to SetWindowsHookEx . |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUnhookWindowsHookEx(nullptr);
@@ -28426,9 +28426,9 @@ Unloads an input locale identifier (formerly called a keyboard layout).
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkl` | `HKL` | `in` | `8/4B` | Type: HKL The input locale identifier to be unloaded. |
+| 0 | `hkl` | `HKL` | `in` | `8/4B` | The input locale identifier to be unloaded. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUnloadKeyboardLayout(nullptr);
@@ -28470,12 +28470,12 @@ Unpacks a Dynamic Data Exchange (DDE) lParam value received from a posted DDE me
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The posted DDE message. |
-| 1 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The lParam parameter of the posted DDE message that was received. The application must free the memory object specified by the lParam parameter by calling the FreeDDElParam function. |
-| 2 | `puiLo` | `std::uintptr_t*` | `out` | `8/4B` | Type: PUINT_PTR A pointer to a variable that receives the low-order word of lParam . |
-| 3 | `puiHi` | `std::uintptr_t*` | `out` | `8/4B` | Type: PUINT_PTR A pointer to a variable that receives the high-order word of lParam . |
+| 0 | `msg` | `std::uint32_t` | `in` | `4/4B` | The posted DDE message. |
+| 1 | `lParam` | `std::intptr_t` | `in` | `8/4B` | The lParam parameter of the posted DDE message that was received. The application must free the memory object specified by the lParam parameter by calling the FreeDDElParam function. |
+| 2 | `puiLo` | `std::uintptr_t*` | `out` | `8/4B` | A pointer to a variable that receives the low-order word of lParam . |
+| 3 | `puiHi` | `std::uintptr_t*` | `out` | `8/4B` | A pointer to a variable that receives the high-order word of lParam . |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUnpackDDElParam(0U, 0LL, nullptr, nullptr);
@@ -28492,7 +28492,7 @@ Remove a class identified by name or atom from the registering module. All windo
 - **Internal Behavior / Modes:** class still in use; remove ordinary class; remove extended class.
 - **Direct Callees:** `user32!ClassNameToVersion`, `user32!RtlCaptureAnsiString`, `win32u!NtUserUnregisterClass`, `ntdll!RtlFreeHeap`, `ntdll!RtlReleaseActivationContext`
 - **Syscall Reach:** `NtUserUnregisterClass`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
-- **Callers (202 across corpus):** `aadwamextension!ATL::AtlWinModuleTerm`, `accessibilitycpl!ATL::AtlWinModuleTerm`, `aclui!ATL::`dynamic atexit destructor for '_AtlWinModule''`, `adprovider!ATL::CAtlWinModule::~CAtlWinModule`, `apds!sub_1800128AC`, `appidpolicyengineapi!sub_180007CFC`
+- **Callers (202 across corpus):** `aadwamextension!ATL::AtlWinModuleTerm`, `accessibilitycpl!ATL::AtlWinModuleTerm`, `` aclui!ATL::`dynamic atexit destructor for '_AtlWinModule'' ``, `adprovider!ATL::CAtlWinModule::~CAtlWinModule`, `apds!sub_1800128AC`, `appidpolicyengineapi!sub_180007CFC`
 - **Signature:** `std::int32_t CBNT_WINAPI UnregisterClassA(const char* className, HINSTANCE instance)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -28555,7 +28555,7 @@ Closes the specified device notification handle. In `user32.dll`, it accepts 1 p
 | 0 | `handle` | `HDEVNOTIFY` | `in` | `8/4B` | Device notification handle returned by the RegisterDeviceNotification function. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUnregisterDeviceNotification(HDEVNOTIFY{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28575,10 +28575,10 @@ Frees a hot key previously registered by the calling thread. In `user32.dll`, it
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window associated with the hot key to be freed. This parameter should be NULL if the hot key is not associated with a window. |
-| 1 | `id` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of the hot key to be freed. |
+| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the window associated with the hot key to be freed. This parameter should be NULL if the hot key is not associated with a window. |
+| 1 | `id` | `std::int32_t` | `in` | `4/4B` | The identifier of the hot key to be freed. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUnregisterHotKey(nullptr, 0);
@@ -28598,7 +28598,7 @@ Routine `UnregisterMessagePumpHook` in the USER windowing and input subsystem (`
 - **Signature:** `std::uintptr_t CBNT_WINAPI UnregisterMessagePumpHook()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUnregisterMessagePumpHook();
 if (res.has_value()) { /* consume *res */ }
@@ -28646,7 +28646,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 1 | `pointerType` | `std::uint32_t` | `in` | `4/4B` | Not supported. |
 
 - **Returns:** Not supported.
-- **Possible Error / Status Codes:** `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUnregisterPointerInputTargetEx(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28669,7 +28669,7 @@ Unregisters the power setting notification. In `user32.dll`, it accepts 1 parame
 | 0 | `handle` | `HPOWERNOTIFY` | `in` | `8/4B` | The handle returned from the RegisterPowerSettingNotification function. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUnregisterPowerSettingNotification(HPOWERNOTIFY{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28710,7 +28710,7 @@ Cancels a registration to receive notification when the system is suspended or r
 | 0 | `handle` | `HPOWERNOTIFY` | `inout` | `8/4B` | A handle to a registration obtained by calling the RegisterSuspendResumeNotification function. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUnregisterSuspendResumeNotification(HPOWERNOTIFY{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28766,7 +28766,7 @@ Routine `UpdateDefaultDesktopThumbnail` in the USER windowing and input subsyste
 - **Direct Callees:** `win32u!NtUserUpdateDefaultDesktopThumbnail`
 - **Syscall Reach:** `NtUserUpdateDefaultDesktopThumbnail`
 - **Callers (1 across corpus):** `dwmapi!DwmpUpdateDesktopThumbnail`
-- **Signature:** `std::int32_t CBNT_WINAPI UpdateDefaultDesktopThumbnail(HWND windowHandle, std::uintptr_t inputData, std::uintptr_t inputData2, std::uintptr_t length, std::uintptr_t parameter)`
+- **Signature:** `std::int32_t CBNT_WINAPI UpdateDefaultDesktopThumbnail(HWND windowHandle, std::uintptr_t inputData, std::uintptr_t inputData2, std::uintptr_t length, std::uintptr_t windowContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -28797,17 +28797,17 @@ Updates the position, size, shape, content, and translucency of a layered window
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to a layered window. A layered window is created by specifying WS_EX_LAYERED when creating the window with the CreateWindowEx function. |
-| 1 | `hdcDst` | `HDC` | `in, opt` | `8/4B` | Type: HDC A handle to a DC for the screen. This handle is obtained by specifying NULL when calling the GetDC function. |
-| 2 | `pptDst` | `POINT*` | `in, opt` | `8/4B` | Type: POINT * A pointer to a structure that specifies the new screen position of the layered window. If the current position is not changing, pptDst can be NULL . |
-| 3 | `psize` | `SIZE*` | `in, opt` | `8/4B` | Type: SIZE * A pointer to a structure that specifies the new size of the layered window. If the size of the window is not changing, psize can be NULL . If hdcSrc is NULL , psize must be NULL . |
-| 4 | `hdcSrc` | `HDC` | `in, opt` | `8/4B` | Type: HDC A handle to a DC for the surface that defines the layered window. This handle can be obtained by calling the CreateCompatibleDC function. If the shape and visual context of the window are not changing, hdcSrc can be NULL . |
-| 5 | `pptSrc` | `POINT*` | `in, opt` | `8/4B` | Type: POINT * A pointer to a structure that specifies the location of the layer in the device context. If hdcSrc is NULL , pptSrc should be NULL . |
-| 6 | `crKey` | `std::uint32_t` | `in` | `4/4B` | Type: COLORREF A structure that specifies the color key to be used when composing the layered window. To generate a COLORREF , use the RGB macro. |
-| 7 | `pblend` | `std::uint32_t*` | `in, opt` | `8/4B` | Type: BLENDFUNCTION * A pointer to a structure that specifies the transparency value to be used when composing the layered window. |
-| 8 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD This parameter can be one of the following values. If hdcSrc is NULL , dwFlags should be zero. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to a layered window. A layered window is created by specifying WS_EX_LAYERED when creating the window with the CreateWindowEx function. |
+| 1 | `hdcDst` | `HDC` | `in, opt` | `8/4B` | A handle to a DC for the screen. This handle is obtained by specifying NULL when calling the GetDC function. |
+| 2 | `pptDst` | `POINT*` | `in, opt` | `8/4B` | A pointer to a structure that specifies the new screen position of the layered window. If the current position is not changing, pptDst can be NULL . |
+| 3 | `psize` | `SIZE*` | `in, opt` | `8/4B` | A pointer to a structure that specifies the new size of the layered window. If the size of the window is not changing, psize can be NULL . If hdcSrc is NULL , psize must be NULL . |
+| 4 | `hdcSrc` | `HDC` | `in, opt` | `8/4B` | A handle to a DC for the surface that defines the layered window. This handle can be obtained by calling the CreateCompatibleDC function. If the shape and visual context of the window are not changing, hdcSrc can be NULL . |
+| 5 | `pptSrc` | `POINT*` | `in, opt` | `8/4B` | A pointer to a structure that specifies the location of the layer in the device context. If hdcSrc is NULL , pptSrc should be NULL . |
+| 6 | `crKey` | `std::uint32_t` | `in` | `4/4B` | A structure that specifies the color key to be used when composing the layered window. To generate a COLORREF , use the RGB macro. |
+| 7 | `pblend` | `std::uint32_t*` | `in, opt` | `8/4B` | A pointer to a structure that specifies the transparency value to be used when composing the layered window. |
+| 8 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter can be one of the following values. If hdcSrc is NULL , dwFlags should be zero. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pblendVal{};
@@ -28833,7 +28833,7 @@ Routine `UpdateLayeredWindowIndirect` in the USER windowing and input subsystem 
 | 1 | `pULWInfo` | `const void*` | `in, opt` | `8/4B` | Read-only pointer (`const void*`) supplying ulw info input data. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUpdateLayeredWindowIndirect(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28856,7 +28856,7 @@ Routine `UpdatePerUserSystemParameters` in the USER windowing and input subsyste
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_NOT_MAPPED_VIEW`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `STATUS_NOT_MAPPED_VIEW`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUpdatePerUserSystemParameters(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -29004,7 +29004,7 @@ Routine `UserLpkPSMTextOut` in the USER windowing and input subsystem (`user32.d
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUserLpkPSMTextOut(nullptr, 0, 0, nullptr, 0U, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -29185,10 +29185,10 @@ bool ExampleValidateRgn(HWND ownedWindow)
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ch` | `char` | `in` | `1/1B` | Type: TCHAR The character to be translated into a virtual-key code. |
+| 0 | `ch` | `char` | `in` | `1/1B` | The character to be translated into a virtual-key code. |
 
-- **Returns:** Type: SHORT If the function succeeds, the low-order byte of the return value contains the virtual-key code and the high-order byte contains the shift state, which can be a combination of the following flag bits.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the low-order byte of the return value contains the virtual-key code and the high-order byte contains the shift state, which can be a combination of the following flag bits.
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeVkKeyScanA(char{});
 if (res.has_value()) { /* consume *res */ }
@@ -29207,11 +29207,11 @@ Translates a character to the corresponding virtual-key code and shift state. Th
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ch` | `char` | `in` | `1/1B` | Type: TCHAR The character to be translated into a virtual-key code. |
-| 1 | `dwhkl` | `HKL` | `in` | `8/4B` | Type: HKL Input locale identifier used to translate the character. This parameter can be any input locale identifier previously returned by the LoadKeyboardLayout function. |
+| 0 | `ch` | `char` | `in` | `1/1B` | The character to be translated into a virtual-key code. |
+| 1 | `dwhkl` | `HKL` | `in` | `8/4B` | Input locale identifier used to translate the character. This parameter can be any input locale identifier previously returned by the LoadKeyboardLayout function. |
 
-- **Returns:** Type: SHORT If the function succeeds, the low-order byte of the return value contains the virtual-key code and the high-order byte contains the shift state, which can be a combination of the following flag bits.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Returns:** If the function succeeds, the low-order byte of the return value contains the virtual-key code and the high-order byte contains the shift state, which can be a combination of the following flag bits.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeVkKeyScanExA(char{}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -29231,10 +29231,10 @@ Translates a character to the corresponding virtual-key code and shift state. Th
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR The character to be translated into a virtual-key code. |
-| 1 | `dwhkl` | `HKL` | `in` | `8/4B` | Type: HKL Input locale identifier used to translate the character. This parameter can be any input locale identifier previously returned by the LoadKeyboardLayout function. |
+| 0 | `ch` | `wchar_t` | `in` | `2/2B` | The character to be translated into a virtual-key code. |
+| 1 | `dwhkl` | `HKL` | `in` | `8/4B` | Input locale identifier used to translate the character. This parameter can be any input locale identifier previously returned by the LoadKeyboardLayout function. |
 
-- **Returns:** Type: SHORT If the function succeeds, the low-order byte of the return value contains the virtual-key code and the high-order byte contains the shift state, which can be a combination of the following flag bits.
+- **Returns:** If the function succeeds, the low-order byte of the return value contains the virtual-key code and the high-order byte contains the shift state, which can be a combination of the following flag bits.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeVkKeyScanExW(wchar_t{}, nullptr);
@@ -29255,9 +29255,9 @@ if (res.has_value()) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR The character to be translated into a virtual-key code. |
+| 0 | `ch` | `wchar_t` | `in` | `2/2B` | The character to be translated into a virtual-key code. |
 
-- **Returns:** Type: SHORT If the function succeeds, the low-order byte of the return value contains the virtual-key code and the high-order byte contains the shift state, which can be a combination of the following flag bits.
+- **Returns:** If the function succeeds, the low-order byte of the return value contains the virtual-key code and the high-order byte contains the shift state, which can be a combination of the following flag bits.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeVkKeyScanW(wchar_t{});
@@ -29286,7 +29286,7 @@ Routine `WCSToMBEx` in the USER windowing and input subsystem (`user32.dll`) imp
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeWCSToMBEx(0U, L"", 0U, nullptr, 0ULL, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -29371,7 +29371,7 @@ Waits until the specified process has finished processing its initial input and 
 | 1 | `dwMilliseconds` | `std::uint32_t` | `in` | `4/4B` | The time-out interval, in milliseconds. If dwMilliseconds is INFINITE, the function does not return until the process is idle. |
 
 - **Returns:** The following table shows the possible return values for this function.
-- **Possible Error / Status Codes:** `WAIT_TIMEOUT`, `WAIT_FAILED`, `ERROR_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `WAIT_TIMEOUT`, `WAIT_FAILED`, `ERROR_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeWaitForInputIdle(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -29407,7 +29407,7 @@ Blocks thread execution until the thread needs to process a new message. The new
 - **Callers (39 across corpus):** `comctl32!COMCTL32_383`, `comctl32!sub_18000C93C`, `comctl32!sub_18003C688`, `comctl32!sub_1800405E0`, `comctl32!sub_18004AD74`, `duser!WaitMessageEx`
 - **Signature:** `std::int32_t CBNT_WINAPI WaitMessage()`
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeWaitMessage();
@@ -29428,13 +29428,13 @@ Launches Windows Help (Winhelp.exe) and passes additional data that indicates th
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWndMain` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window requesting help. The WinHelp function uses this handle to keep track of which applications have requested help. |
-| 1 | `help` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The address of a null-terminated string containing the path, if necessary, and the name of the Help file that WinHelp is to display. |
-| 2 | `uCommand` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The type of help requested. For a list of possible values and how they affect the value to place in the dwData parameter, see the Remarks section. |
-| 3 | `dwData` | `std::uintptr_t` | `in` | `8/4B` | Type: ULONG_PTR Additional data. The value used depends on the value of the uCommand parameter. For a list of possible dwData values, see the Remarks section. |
+| 0 | `hWndMain` | `HWND` | `in` | `8/4B` | A handle to the window requesting help. The WinHelp function uses this handle to keep track of which applications have requested help. |
+| 1 | `help` | `const char*` | `in` | `8/4B` | The address of a null-terminated string containing the path, if necessary, and the name of the Help file that WinHelp is to display. |
+| 2 | `uCommand` | `std::uint32_t` | `in` | `4/4B` | The type of help requested. For a list of possible values and how they affect the value to place in the dwData parameter, see the Remarks section. |
+| 3 | `dwData` | `std::uintptr_t` | `in` | `8/4B` | Additional data. The value used depends on the value of the uCommand parameter. For a list of possible dwData values, see the Remarks section. |
 
-- **Returns:** Type: BOOL Returns nonzero if successful, or zero otherwise. To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns nonzero if successful, or zero otherwise. To retrieve extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeWinHelpA(nullptr, "", 0U, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -29454,13 +29454,13 @@ Launches Windows Help (Winhelp.exe) and passes additional data that indicates th
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWndMain` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window requesting help. The WinHelp function uses this handle to keep track of which applications have requested help. |
-| 1 | `help` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The address of a null-terminated string containing the path, if necessary, and the name of the Help file that WinHelp is to display. |
-| 2 | `uCommand` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The type of help requested. For a list of possible values and how they affect the value to place in the dwData parameter, see the Remarks section. |
-| 3 | `dwData` | `std::uintptr_t` | `in` | `8/4B` | Type: ULONG_PTR Additional data. The value used depends on the value of the uCommand parameter. For a list of possible dwData values, see the Remarks section. |
+| 0 | `hWndMain` | `HWND` | `in` | `8/4B` | A handle to the window requesting help. The WinHelp function uses this handle to keep track of which applications have requested help. |
+| 1 | `help` | `const wchar_t*` | `in` | `8/4B` | The address of a null-terminated string containing the path, if necessary, and the name of the Help file that WinHelp is to display. |
+| 2 | `uCommand` | `std::uint32_t` | `in` | `4/4B` | The type of help requested. For a list of possible values and how they affect the value to place in the dwData parameter, see the Remarks section. |
+| 3 | `dwData` | `std::uintptr_t` | `in` | `8/4B` | Additional data. The value used depends on the value of the uCommand parameter. For a list of possible dwData values, see the Remarks section. |
 
-- **Returns:** Type: BOOL Returns nonzero if successful, or zero otherwise. To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** Returns nonzero if successful, or zero otherwise. To retrieve extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeWinHelpW(nullptr, L"", 0U, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -29507,9 +29507,9 @@ Retrieves a handle to the window that contains the specified physical point.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `point` | `POINT` | `in` | `8/8B` | Type: POINT The physical coordinates of the point. |
+| 0 | `point` | `POINT` | `in` | `8/8B` | The physical coordinates of the point. |
 
-- **Returns:** Type: HWND A handle to the window that contains the given physical point. If no window exists at the point, this value is NULL .
+- **Returns:** A handle to the window that contains the given physical point. If no window exists at the point, this value is NULL .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeWindowFromPhysicalPoint(POINT{});
@@ -29530,9 +29530,9 @@ Retrieves a handle to the window that contains the specified point. In `user32.d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `point` | `POINT` | `in` | `8/8B` | Type: POINT The point to be checked. |
+| 0 | `point` | `POINT` | `in` | `8/8B` | The point to be checked. |
 
-- **Returns:** Type: HWND The return value is a handle to the window that contains the point. If no window exists at the given point, the return value is NULL . If the point is over a static text control, the return value is a handle to the window under the static text control.
+- **Returns:** The return value is a handle to the window that contains the point. If no window exists at the given point, the return value is NULL . If the point is over a static text control, the return value is a handle to the window under the static text control.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeWindowFromPoint(POINT{});
@@ -29556,7 +29556,7 @@ Routine `_UserTestTokenForInteractive` in the USER windowing and input subsystem
 | 1 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_NOT_FOUND`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_NO_TOKEN`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_NO_TOKEN`
 ```cpp
 std::uint64_t outQwordVal{};
 const auto res = CbNt::Layers::User32::Invoke_UserTestTokenForInteractive(nullptr, &outQwordVal);
@@ -29605,13 +29605,13 @@ Synthesizes a keystroke. The system can use such a synthesized keystroke to gene
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `bVk` | `std::uint8_t` | `in` | `1/1B` | Type: BYTE A virtual-key code. The code must be a value in the range 1 to 254. For a complete list, see Virtual Key Codes . |
-| 1 | `bScan` | `std::uint8_t` | `in` | `1/1B` | Type: BYTE A hardware scan code for the key. |
-| 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Controls various aspects of function operation. This parameter can be one or more of the following values. |
-| 3 | `dwExtraInfo` | `std::uintptr_t` | `in` | `8/4B` | Type: ULONG_PTR An additional value associated with the key stroke. |
+| 0 | `bVk` | `std::uint8_t` | `in` | `1/1B` | A virtual-key code. The code must be a value in the range 1 to 254. For a complete list, see Virtual Key Codes . |
+| 1 | `bScan` | `std::uint8_t` | `in` | `1/1B` | A hardware scan code for the key. |
+| 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Controls various aspects of function operation. This parameter can be one or more of the following values. |
+| 3 | `dwExtraInfo` | `std::uintptr_t` | `in` | `8/4B` | An additional value associated with the key stroke. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::User32::Invokekeybd_event(0U, 0U, 0U, 0ULL); !res.has_value()) { /* handle load error */ }
 ```
@@ -29630,14 +29630,14 @@ The mouse_event function synthesizes mouse motion and button clicks. Note This f
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Controls various aspects of mouse motion and button clicking. This parameter can be certain combinations of the following values. |
-| 1 | `dx` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The mouse's absolute position along the x-axis or its amount of motion since the last mouse event was generated, depending on the setting of MOUSEEVENTF_ABSOLUTE . |
-| 2 | `dy` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The mouse's absolute position along the y-axis or its amount of motion since the last mouse event was generated, depending on the setting of MOUSEEVENTF_ABSOLUTE . |
-| 3 | `dwData` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD If dwFlags contains MOUSEEVENTF_WHEEL , then dwData specifies the amount of wheel movement. |
-| 4 | `dwExtraInfo` | `std::uintptr_t` | `in` | `8/4B` | Type: ULONG_PTR An additional value associated with the mouse event. An application calls GetMessageExtraInfo to obtain this extra information. |
+| 0 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Controls various aspects of mouse motion and button clicking. This parameter can be certain combinations of the following values. |
+| 1 | `dx` | `std::uint32_t` | `in` | `4/4B` | The mouse's absolute position along the x-axis or its amount of motion since the last mouse event was generated, depending on the setting of MOUSEEVENTF_ABSOLUTE . |
+| 2 | `dy` | `std::uint32_t` | `in` | `4/4B` | The mouse's absolute position along the y-axis or its amount of motion since the last mouse event was generated, depending on the setting of MOUSEEVENTF_ABSOLUTE . |
+| 3 | `dwData` | `std::uint32_t` | `in` | `4/4B` | If dwFlags contains MOUSEEVENTF_WHEEL , then dwData specifies the amount of wheel movement. |
+| 4 | `dwExtraInfo` | `std::uintptr_t` | `in` | `8/4B` | An additional value associated with the mouse event. An application calls GetMessageExtraInfo to obtain this extra information. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::User32::Invokemouse_event(0U, 0U, 0U, 0U, 0ULL); !res.has_value()) { /* handle load error */ }
 ```
@@ -29659,8 +29659,8 @@ Writes formatted data to the specified buffer. Any arguments are converted and c
 | 0 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
 | 1 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the number of characters stored in the output buffer, not counting the terminating null character. If the function fails, the return value is less than the length of the expected output. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`
+- **Returns:** If the function succeeds, the return value is the number of characters stored in the output buffer, not counting the terminating null character. If the function fails, the return value is less than the length of the expected output. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 if (auto fn = CbNt::Layers::User32::ResolvewsprintfA(); fn.has_value())
 {
@@ -29686,8 +29686,8 @@ Writes formatted data to the specified buffer. Any arguments are converted and c
 | 0 | `wideBuffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wide buffer. |
 | 1 | `wideText` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide text. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the number of characters stored in the output buffer, not counting the terminating null character. If the function fails, the return value is less than the length of the expected output. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** If the function succeeds, the return value is the number of characters stored in the output buffer, not counting the terminating null character. If the function fails, the return value is less than the length of the expected output. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 if (auto fn = CbNt::Layers::User32::ResolvewsprintfW(); fn.has_value())
 {
@@ -29710,12 +29710,12 @@ Writes formatted data to the specified buffer using a pointer to a list of argum
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `buffer` | `char*` | `out` | `8/4B` | Type: LPTSTR The buffer that is to receive the formatted output. The maximum size of the buffer is 1025 bytes (1024 characters and space for a null-terminator). |
-| 1 | `text` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The format-control specifications. In addition to ordinary ASCII characters, a format specification for each argument appears in this string. For more information about the format specification, see the wsprintf function. |
-| 2 | `arglist` | `char*` | `in` | `8/4B` | Type: va_list Each element of this list specifies an argument for the format-control string. The number, type, and interpretation of the arguments depend on the corresponding format-control specifications in the lpFmt parameter. |
+| 0 | `buffer` | `char*` | `out` | `8/4B` | The buffer that is to receive the formatted output. The maximum size of the buffer is 1025 bytes (1024 characters and space for a null-terminator). |
+| 1 | `text` | `const char*` | `in` | `8/4B` | The format-control specifications. In addition to ordinary ASCII characters, a format specification for each argument appears in this string. For more information about the format specification, see the wsprintf function. |
+| 2 | `arglist` | `char*` | `in` | `8/4B` | Each element of this list specifies an argument for the format-control string. The number, type, and interpretation of the arguments depend on the corresponding format-control specifications in the lpFmt parameter. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the number of characters stored in the buffer, not counting the terminating null character. If the function fails, the return value is less than the length of the expected output. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** If the function succeeds, the return value is the number of characters stored in the buffer, not counting the terminating null character. If the function fails, the return value is less than the length of the expected output. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 char bufferBuf[64]{};
 char arglistBuf[64]{};
@@ -29737,12 +29737,12 @@ Writes formatted data to the specified buffer using a pointer to a list of argum
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `wideBuffer` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The buffer that is to receive the formatted output. The maximum size of the buffer is 1025 bytes (1024 characters and space for a null-terminator). |
-| 1 | `wideText` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The format-control specifications. In addition to ordinary ASCII characters, a format specification for each argument appears in this string. For more information about the format specification, see the wsprintf function. |
-| 2 | `arglist` | `char*` | `in` | `8/4B` | Type: va_list Each element of this list specifies an argument for the format-control string. The number, type, and interpretation of the arguments depend on the corresponding format-control specifications in the lpFmt parameter. |
+| 0 | `wideBuffer` | `wchar_t*` | `out` | `8/4B` | The buffer that is to receive the formatted output. The maximum size of the buffer is 1025 bytes (1024 characters and space for a null-terminator). |
+| 1 | `wideText` | `const wchar_t*` | `in` | `8/4B` | The format-control specifications. In addition to ordinary ASCII characters, a format specification for each argument appears in this string. For more information about the format specification, see the wsprintf function. |
+| 2 | `arglist` | `char*` | `in` | `8/4B` | Each element of this list specifies an argument for the format-control string. The number, type, and interpretation of the arguments depend on the corresponding format-control specifications in the lpFmt parameter. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the number of characters stored in the buffer, not counting the terminating null character. If the function fails, the return value is less than the length of the expected output. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** If the function succeeds, the return value is the number of characters stored in the buffer, not counting the terminating null character. If the function fails, the return value is less than the length of the expected output. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 wchar_t wideBufferBuf[64]{};
 char arglistBuf[64]{};

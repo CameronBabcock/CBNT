@@ -26,6 +26,24 @@
     <ClCompile Include="CoexistenceAndAbiTests.cpp">
       <Filter>Source Files\Family Tests</Filter>
     </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_NtDll_LdrRtlStringsAndCrt.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_NtDll_RtlSecurityMemProc.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_NtDll_Syscalls_Nt.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_NtDll_Syscalls_Zw.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_Win32u_GdiCoreFontEngAndPrint.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_Win32u_UserCompositionAndDxgk.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="Functional\Func_Arguments_RtlSid.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -91,8 +109,6 @@
     <ClCompile Include="Functional\FuncMulti_Wave5_Win32u_DxgkDComp.cpp"><Filter>Functional</Filter></ClCompile>
     <ClCompile Include="Functional\FuncMulti_Wave5_Win32u_UserB.cpp"><Filter>Functional</Filter></ClCompile>
     <ClCompile Include="Functional\FuncMulti_Wave5_Win32u_GdiUserA.cpp"><Filter>Functional</Filter></ClCompile>
-    <ClCompile Include="Functional\FuncMulti_NtDll.cpp"><Filter>Functional</Filter></ClCompile>
-    <ClCompile Include="Functional\FuncMulti_Win32u.cpp"><Filter>Functional</Filter></ClCompile>
     <ClCompile Include="Functional\FuncBatch3_NtDll_SyscallsAndZwTwins.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -116,12 +132,6 @@
     </ClCompile>
     <ClCompile Include="Functional\FuncCap2_Wave5_NtDll.cpp">
       <Filter>Source Files\Functional</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\Func_Cap3_NtDll.cpp">
-      <Filter>Functional</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\Func_Cap3_Win32u.cpp">
-      <Filter>Functional</Filter>
     </ClCompile>
     <ClCompile Include="Functional\Func_Cap3_ChildRepeats.cpp">
       <Filter>Functional</Filter>

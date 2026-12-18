@@ -222,9 +222,9 @@ TEST(Func_NetworkRpc, Ws2_32LoopbackTcpUdpEventsResolutionAndOptions)
     ASSERT_EQ(WS::InvokeWSAStartup(0x0202U, wsaData.data()).value(), 0);
 
     // Error state round-trip
-    static_cast<void>(WS::InvokeWSASetLastError(kWsaEInval));
+    T::ExpectVoidOk(WS::InvokeWSASetLastError(kWsaEInval), "WSASetLastError[inval]");
     EXPECT_EQ(WS::InvokeWSAGetLastError().value(), kWsaEInval);
-    static_cast<void>(WS::InvokeWSASetLastError(0));
+    T::ExpectVoidOk(WS::InvokeWSASetLastError(0), "WSASetLastError[zero]");
     EXPECT_EQ(WS::InvokeWSAGetLastError().value(), 0);
 
     // Byte order conversion
@@ -292,8 +292,9 @@ TEST(Func_NetworkRpc, Ws2_32LoopbackTcpUdpEventsResolutionAndOptions)
     LocalAddrInfoA hintsA{};
     hintsA.aiFamily = kAfInet;
     hintsA.aiSockType = kSockStream;
-    LocalAddrInfoA* resA = nullptr;
-    ASSERT_EQ(WS::Invokegetaddrinfo("127.0.0.1", "80", &hintsA, &resA).value(), 0);
+    void* resARaw = nullptr;
+    ASSERT_EQ(WS::Invokegetaddrinfo("127.0.0.1", "80", &hintsA, &resARaw).value(), 0);
+    auto* resA = static_cast<LocalAddrInfoA*>(resARaw);
     ASSERT_NE(resA, nullptr);
     EXPECT_EQ(resA->aiFamily, kAfInet);
     char niHostA[64]{};
@@ -308,8 +309,9 @@ TEST(Func_NetworkRpc, Ws2_32LoopbackTcpUdpEventsResolutionAndOptions)
     LocalAddrInfoW hintsW{};
     hintsW.aiFamily = kAfInet;
     hintsW.aiSockType = kSockStream;
-    LocalAddrInfoW* resW = nullptr;
-    ASSERT_EQ(WS::InvokeGetAddrInfoW(L"127.0.0.1", L"443", &hintsW, &resW).value(), 0);
+    void* resWRaw = nullptr;
+    ASSERT_EQ(WS::InvokeGetAddrInfoW(L"127.0.0.1", L"443", &hintsW, &resWRaw).value(), 0);
+    auto* resW = static_cast<LocalAddrInfoW*>(resWRaw);
     ASSERT_NE(resW, nullptr);
     wchar_t niHostW[64]{};
     wchar_t niServW[16]{};
@@ -591,8 +593,8 @@ TEST(Func_NetworkRpc, DnsApiOfflineValidationRecordsWireFormatAndConfig)
     void* detachedTail = DNS::InvokeDnsRecordSetDetach(setCopy).value();
     EXPECT_EQ(detachedTail, nullptr);
 
-    static_cast<void>(DNS::InvokeDnsRecordListFree(copy1, 1U));
-    static_cast<void>(DNS::InvokeDnsRecordListFree(setCopy, 1U));
+    T::ExpectVoidOk(DNS::InvokeDnsRecordListFree(copy1, 1U), "DnsRecordListFree[copy1]");
+    T::ExpectVoidOk(DNS::InvokeDnsRecordListFree(setCopy, 1U), "DnsRecordListFree[setCopy]");
 
     // Read-only local DNS config query (DnsConfigHostName_W = 1)
     std::uint32_t hostCfgBytes = 0U;

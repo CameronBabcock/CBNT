@@ -43,7 +43,7 @@ int ExitUserThreadChild()
         {
             const auto unexpected = InvokeRtlExitUserThread(Code);
             if (!unexpected) return 1U;
-            ADD_FAILURE() << "RtlExitUserThread returned status " << *unexpected;
+            ADD_FAILURE() << "RtlExitUserThread returned unexpectedly";
             return 2U;
         }, nullptr, 0U, nullptr) };
     if (!worker.Valid()) return 3;
@@ -1611,10 +1611,10 @@ TEST(Func_InstrumentedNativeEnumDrift, SetAndDirectoryNtInfoClassUpperBounds)
         EXPECT_EQ(s.probedCount, 6U);
     }
 
-    // 40. TokenInformationClass (NtSetInformationToken, max = 53)
+    // 40. TokenInformationClass (NtSetInformationToken, max = 58 / MaxTokenInfoClass = 59)
     {
         const auto s = SweepNtEnumUpperBound(
-            "TokenInformationClass_Set", "ntdll!NtSetInformationToken", 56U, 6U,
+            "TokenInformationClass_Set", "ntdll!NtSetInformationToken", 59U, 6U,
             [](const std::uint32_t cls, void* const buf, const std::uint32_t sz, std::uint32_t*, void* const ctx) noexcept -> std::uint32_t
             {
                 const auto r = InvokeNtSetInformationToken(std::bit_cast<NtHandle>(ctx), static_cast<TokenInformationClass>(cls), buf, sz);

@@ -732,24 +732,24 @@ using TFnTpDisassociateCallback = void(CBNT_NTAPI*)(void* objectPointer);
 }
 
 /// @brief Exported ntdll routine `TpIsTimerSet` (clean-room binary inference, ordinal 1786, RVA 0x75D40).
-/// @param objectPointer [in] Source type `PVOID`.
-/// @return `ULongPtr`.
+/// @param timer [in] Source type `PVOID`.
+/// @return `std::int32_t`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
-using TFnTpIsTimerSet = ULongPtr(CBNT_NTAPI*)(void* objectPointer);
+using TFnTpIsTimerSet = std::int32_t(CBNT_NTAPI*)(void* timer);
 /// @brief Dynamically resolves `TpIsTimerSet` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnTpIsTimerSet, NativeError> ResolveTpIsTimerSet() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnTpIsTimerSet>(s_cache, ModuleNames::NtDll, "TpIsTimerSet");
 }
-[[nodiscard]] inline std::expected<ULongPtr, NativeError> InvokeTpIsTimerSet(void* objectPointer) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, NativeError> InvokeTpIsTimerSet(void* timer) noexcept
 {
     const auto fn = ResolveTpIsTimerSet();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(objectPointer);
+    return (*fn)(timer);
 }
 
 /// @brief Exported ntdll routine `TpPostWork` (clean-room binary inference, ordinal 1787, RVA 0xE0A30).
@@ -846,26 +846,32 @@ using TFnTpReleaseCleanupGroup = void(CBNT_NTAPI*)(void* baseAddress);
 }
 
 /// @brief Exported ntdll routine `TpReleaseCleanupGroupMembers` (clean-room binary inference, ordinal 1791, RVA 0xC2430).
-/// @param objectPointer [in,optional] Source type `PVOID`.
-/// @param enabled [in,optional] Source type `ULONG_PTR`.
-/// @param parameter [in] Source type `ULONG_PTR`.
+/// @param cleanupGroup [in,out] Source type `PVOID`.
+/// @param cancelPendingCallbacks [in] Source type `LONG`.
+/// @param cleanupParameter [in,optional] Source type `PVOID`.
 /// @return `void`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=NoneB, callconv=NTAPI).
-using TFnTpReleaseCleanupGroupMembers = void(CBNT_NTAPI*)(void* objectPointer, ULongPtr enabled, ULongPtr parameter);
+using TFnTpReleaseCleanupGroupMembers = void(CBNT_NTAPI*)(
+    void* cleanupGroup,
+    std::int32_t cancelPendingCallbacks,
+    void* cleanupParameter);
 /// @brief Dynamically resolves `TpReleaseCleanupGroupMembers` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnTpReleaseCleanupGroupMembers, NativeError> ResolveTpReleaseCleanupGroupMembers() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnTpReleaseCleanupGroupMembers>(s_cache, ModuleNames::NtDll, "TpReleaseCleanupGroupMembers");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeTpReleaseCleanupGroupMembers(void* objectPointer, ULongPtr enabled, ULongPtr parameter) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeTpReleaseCleanupGroupMembers(
+    void* cleanupGroup,
+    std::int32_t cancelPendingCallbacks,
+    void* cleanupParameter) noexcept
 {
     const auto fn = ResolveTpReleaseCleanupGroupMembers();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(objectPointer, enabled, parameter);
+    (*fn)(cleanupGroup, cancelPendingCallbacks, cleanupParameter);
     return {};
 }
 
@@ -1050,50 +1056,50 @@ using TFnTpSetDefaultPoolStackInformation = NtStatus(CBNT_NTAPI*)(void* inputBuf
 }
 
 /// @brief Exported ntdll routine `TpSetPoolMaxThreads` (clean-room binary inference, ordinal 1800, RVA 0xE4570).
-/// @param objectPointer [in] Source type `PVOID`.
-/// @param workerFactoryInformation [in] Source type `PVOID`.
+/// @param pool [in,out] Source type `PVOID`.
+/// @param maxThreads [in] Source type `ULONG`.
 /// @return `void`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
 /// @note Kernel path: `NtSetInformationWorkerFactory`, `NtTraceEvent`
-using TFnTpSetPoolMaxThreads = void(CBNT_NTAPI*)(void* objectPointer, void* workerFactoryInformation);
+using TFnTpSetPoolMaxThreads = void(CBNT_NTAPI*)(void* pool, std::uint32_t maxThreads);
 /// @brief Dynamically resolves `TpSetPoolMaxThreads` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnTpSetPoolMaxThreads, NativeError> ResolveTpSetPoolMaxThreads() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnTpSetPoolMaxThreads>(s_cache, ModuleNames::NtDll, "TpSetPoolMaxThreads");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeTpSetPoolMaxThreads(void* objectPointer, void* workerFactoryInformation) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeTpSetPoolMaxThreads(void* pool, std::uint32_t maxThreads) noexcept
 {
     const auto fn = ResolveTpSetPoolMaxThreads();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(objectPointer, workerFactoryInformation);
+    (*fn)(pool, maxThreads);
     return {};
 }
 
 /// @brief Exported ntdll routine `TpSetPoolMaxThreadsSoftLimit` (clean-room binary inference, ordinal 1801, RVA 0xFDC70).
-/// @param objectPointer [in] Source type `PVOID`.
-/// @param workerFactoryInformation [in] Source type `PVOID`.
+/// @param pool [in,out] Source type `PVOID`.
+/// @param maxThreads [in] Source type `ULONG`.
 /// @return `void`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
 /// @note Kernel path: `NtSetInformationWorkerFactory`
-using TFnTpSetPoolMaxThreadsSoftLimit = void(CBNT_NTAPI*)(void* objectPointer, void* workerFactoryInformation);
+using TFnTpSetPoolMaxThreadsSoftLimit = void(CBNT_NTAPI*)(void* pool, std::uint32_t maxThreads);
 /// @brief Dynamically resolves `TpSetPoolMaxThreadsSoftLimit` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnTpSetPoolMaxThreadsSoftLimit, NativeError> ResolveTpSetPoolMaxThreadsSoftLimit() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnTpSetPoolMaxThreadsSoftLimit>(s_cache, ModuleNames::NtDll, "TpSetPoolMaxThreadsSoftLimit");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeTpSetPoolMaxThreadsSoftLimit(void* objectPointer, void* workerFactoryInformation) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeTpSetPoolMaxThreadsSoftLimit(void* pool, std::uint32_t maxThreads) noexcept
 {
     const auto fn = ResolveTpSetPoolMaxThreadsSoftLimit();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(objectPointer, workerFactoryInformation);
+    (*fn)(pool, maxThreads);
     return {};
 }
 
@@ -1414,7 +1420,7 @@ using TFnTpTimerOutstandingCallbackCount = ULongPtr(CBNT_NTAPI*)(void* contextSt
 }
 
 /// @brief Exported ntdll routine `TpTrimPools` (clean-room binary inference, ordinal 1814, RVA 0x5FEE0).
-/// @return `NtStatus`.
+/// @return `void`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=0B, callconv=NTAPI).
 /// @note Kernel path: `NtClose`, `NtSetInformationWorkerFactory`, `NtWaitForMultipleObjects`
 using TFnTpTrimPools = void(CBNT_NTAPI*)();
@@ -1459,26 +1465,26 @@ using TFnTpWaitForAlpcCompletion = void(CBNT_NTAPI*)(TpAlpc* alpc);
 }
 
 /// @brief Exported ntdll routine `TpWaitForIoCompletion` (clean-room binary inference, ordinal 1816, RVA 0xF87E0).
-/// @param objectPointer [in] Source type `PVOID`.
-/// @param wait [in,optional] Source type `ULONG_PTR`.
+/// @param io [in,out] Source type `PVOID`.
+/// @param cancelPendingCallbacks [in] Source type `LONG`.
 /// @return `void`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
 /// @note Kernel path: `NtAlertThreadByThreadId`, `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`
-using TFnTpWaitForIoCompletion = void(CBNT_NTAPI*)(void* objectPointer, ULongPtr wait);
+using TFnTpWaitForIoCompletion = void(CBNT_NTAPI*)(void* io, std::int32_t cancelPendingCallbacks);
 /// @brief Dynamically resolves `TpWaitForIoCompletion` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnTpWaitForIoCompletion, NativeError> ResolveTpWaitForIoCompletion() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnTpWaitForIoCompletion>(s_cache, ModuleNames::NtDll, "TpWaitForIoCompletion");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeTpWaitForIoCompletion(void* objectPointer, ULongPtr wait) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeTpWaitForIoCompletion(void* io, std::int32_t cancelPendingCallbacks) noexcept
 {
     const auto fn = ResolveTpWaitForIoCompletion();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(objectPointer, wait);
+    (*fn)(io, cancelPendingCallbacks);
     return {};
 }
 
@@ -1505,49 +1511,49 @@ using TFnTpWaitForJobNotification = ULongPtr(CBNT_NTAPI*)(void* outputStruct);
 }
 
 /// @brief Exported ntdll routine `TpWaitForTimer` (PDB-IPI-verified, ordinal 1818, RVA 0x77490).
-/// @param tpTimer [in,out] Source type `PVOID`.
-/// @param unsignedlong [in] Source type `ULONG`.
+/// @param timer [in,out] Source type `PVOID`.
+/// @param cancelPendingCallbacks [in] Source type `LONG`.
 /// @return `void`.
 /// @note Kernel path: `NtAlertThreadByThreadId`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-using TFnTpWaitForTimer = void(CBNT_NTAPI*)(void* tpTimer, std::uint32_t unsignedlong);
+using TFnTpWaitForTimer = void(CBNT_NTAPI*)(void* timer, std::int32_t cancelPendingCallbacks);
 /// @brief Dynamically resolves `TpWaitForTimer` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnTpWaitForTimer, NativeError> ResolveTpWaitForTimer() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnTpWaitForTimer>(s_cache, ModuleNames::NtDll, "TpWaitForTimer");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeTpWaitForTimer(void* tpTimer, std::uint32_t unsignedlong) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeTpWaitForTimer(void* timer, std::int32_t cancelPendingCallbacks) noexcept
 {
     const auto fn = ResolveTpWaitForTimer();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(tpTimer, unsignedlong);
+    (*fn)(timer, cancelPendingCallbacks);
     return {};
 }
 
 /// @brief Exported ntdll routine `TpWaitForWait` (clean-room binary inference, ordinal 1819, RVA 0x7B730).
-/// @param objectPointer [in] Source type `PVOID`.
-/// @param wait [in,optional] Source type `ULONG_PTR`.
+/// @param wait [in,out] Source type `PVOID`.
+/// @param cancelPendingCallbacks [in] Source type `LONG`.
 /// @return `void`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtCancelWaitCompletionPacket`, `NtClose`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-using TFnTpWaitForWait = void(CBNT_NTAPI*)(void* objectPointer, ULongPtr wait);
+using TFnTpWaitForWait = void(CBNT_NTAPI*)(void* wait, std::int32_t cancelPendingCallbacks);
 /// @brief Dynamically resolves `TpWaitForWait` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnTpWaitForWait, NativeError> ResolveTpWaitForWait() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnTpWaitForWait>(s_cache, ModuleNames::NtDll, "TpWaitForWait");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeTpWaitForWait(void* objectPointer, ULongPtr wait) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeTpWaitForWait(void* wait, std::int32_t cancelPendingCallbacks) noexcept
 {
     const auto fn = ResolveTpWaitForWait();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(objectPointer, wait);
+    (*fn)(wait, cancelPendingCallbacks);
     return {};
 }
 

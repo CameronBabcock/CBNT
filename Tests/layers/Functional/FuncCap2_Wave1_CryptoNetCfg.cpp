@@ -521,8 +521,11 @@ TEST(Func_Cap2_Wave1, Crypt32CompleteRemaining)
     const void* pRealCert = (hRootStore != nullptr) ? C32::InvokeCertEnumCertificatesInStore(hRootStore, nullptr).value_or(nullptr) : nullptr;
     ASSERT_NE(pRealCert, nullptr);
 
-    const std::uint32_t firstProp = C32::InvokeCertEnumCertificateContextProperties(pRealCert, 0U).value_or(0U);
-    EXPECT_GE(firstProp, 0U);
+    ::SetLastError(0U);
+    const auto firstProp = C32::InvokeCertEnumCertificateContextProperties(pRealCert, 0U);
+    ASSERT_TRUE(firstProp.has_value());
+    EXPECT_TRUE(*firstProp != 0U || ::GetLastError() == 0U);
+    EXPECT_LE(*firstProp, 0xFFFFU);
     std::uint32_t cbCtlEntry = 0U;
     EXPECT_NE(C32::InvokeCertCreateCTLEntryFromCertificateContextProperties(pRealCert, 0U, nullptr, 0U, nullptr, nullptr, &cbCtlEntry).value_or(0), 0);
     EXPECT_GT(cbCtlEntry, 0U);
@@ -622,7 +625,7 @@ TEST(Func_Cap2_Wave1, Crypt32CompleteRemaining)
     EXPECT_EQ(selCnt, 0U);
     if (selChains != nullptr)
     {
-        static_cast<void>(C32::InvokeCertFreeCertificateChainList(selChains));
+        static_cast<void>(C32::InvokeCertFreeCertificateChainList(static_cast<void**>(selChains)));
     }
     struct LocalRevStatus { std::uint32_t cbSize; std::uint32_t dwIndex; std::uint32_t dwError; std::uint32_t dwReason; std::int32_t fHasFreshnessTime; std::uint32_t dwFreshnessTime; };
     LocalRevStatus revSt{};
@@ -801,7 +804,7 @@ TEST(Func_Cap2_Wave1, Ws2_32CompleteRemaining)
 
     // F. Restricted-token WSC catalog mutators (all 19 WSC* APIs, valid strings + Low-IL token -> zero catalog mutation!)
     //    Collect results inside restricted token scope and assert AFTER reverting token (so GTest never tries to create a thread under Low-IL!)
-    bool wscAllFailed = true;
+    CbNt::Testing::ChildOutcomeTracker wscVerify;
     {
         Fix::ScopedRestrictedThreadToken restr;
         ASSERT_TRUE(restr.Active());
@@ -810,40 +813,36 @@ TEST(Func_Cap2_Wave1, Ws2_32CompleteRemaining)
         std::uint32_t prevCat = 0U;
         wchar_t nsIdent[] = L"CbntRestrictedNs";
         wchar_t nsPath[] = L"Z:\\cbnt_nonexistent_nsp.dll";
-        auto checkNeg = [&](const auto& r, bool isX64Only) {
-            if (!r.has_value())
-            {
-#if defined(_M_X64)
-                static_cast<void>(isX64Only);
-                wscAllFailed = false;
-#else
-                if (!isX64Only) wscAllFailed = false;
-#endif
-                return;
-            }
-            if (*r == 0) wscAllFailed = false;
-        };
-        checkNeg(WS::InvokeWSCDeinstallProvider(&bogusGuid, &errOut), false);
-        checkNeg(WS::InvokeWSCDeinstallProvider32(&bogusGuid, &errOut), true);
-        checkNeg(WS::InvokeWSCDeinstallProviderEx(&bogusGuid, &errOut, 0U), false);
-        checkNeg(WS::InvokeWSCInstallNameSpace(nsIdent, nsPath, 12U, 1U, &bogusGuid), false);
-        checkNeg(WS::InvokeWSCInstallNameSpace32(nsIdent, nsPath, 12U, 1U, &bogusGuid), true);
-        checkNeg(WS::InvokeWSCInstallNameSpaceEx(nsIdent, nsPath, 12U, 1U, &bogusGuid, nullptr), false);
-        checkNeg(WS::InvokeWSCInstallNameSpaceEx2(nsIdent, nsPath, 12U, 1U, &bogusGuid, nullptr, 0U), false);
-        checkNeg(WS::InvokeWSCInstallNameSpaceEx32(nsIdent, nsPath, 12U, 1U, &bogusGuid, nullptr), true);
-        checkNeg(WS::InvokeWSCInstallProvider(&bogusGuid, nsPath, nullptr, 0U, &errOut), false);
-        checkNeg(WS::InvokeWSCInstallProvider64_32(&bogusGuid, nsPath, nullptr, 0U, &errOut), true);
-        checkNeg(WS::InvokeWSCInstallProviderAndChains64_32(&bogusGuid, nsPath, nullptr, nullptr, 0U, nullptr, 0U, &catId, &errOut), true);
-        checkNeg(WS::InvokeWSCInstallProviderEx(&bogusGuid, nsPath, nullptr, 0U, &catId, 0U, nullptr), false);
-        checkNeg(WS::InvokeWSCSetApplicationCategory(nsPath, 27U, nullptr, 0U, 0U, &prevCat, &errOut), false);
-        checkNeg(WS::InvokeWSCSetApplicationCategoryEx(nsPath, 27U, nullptr, 0U, 0U, &prevCat, &errOut, 0U), false);
-        checkNeg(WS::InvokeWSCUnInstallNameSpace(&bogusGuid), false);
-        checkNeg(WS::InvokeWSCUnInstallNameSpace32(&bogusGuid), true);
-        checkNeg(WS::InvokeWSCUnInstallNameSpaceEx2(&bogusGuid, 0U), false);
+        wscVerify.VerifyWin32Err(WS::InvokeWSCDeinstallProvider(&bogusGuid, &errOut), "WSCDeinstallProvider[restricted]");
+        wscVerify.VerifyWin32Err(WS::InvokeWSCDeinstallProviderEx(&bogusGuid, &errOut, 0U), "WSCDeinstallProviderEx[restricted]");
+        wscVerify.VerifyWin32Err(WS::InvokeWSCInstallNameSpace(nsIdent, nsPath, 12U, 1U, &bogusGuid), "WSCInstallNameSpace[restricted]");
+        wscVerify.VerifyWin32Err(WS::InvokeWSCInstallNameSpaceEx(nsIdent, nsPath, 12U, 1U, &bogusGuid, nullptr), "WSCInstallNameSpaceEx[restricted]");
+        wscVerify.VerifyWin32Err(WS::InvokeWSCInstallNameSpaceEx2(nsIdent, nsPath, 12U, 1U, &bogusGuid, nullptr, 0U), "WSCInstallNameSpaceEx2[restricted]");
+        wscVerify.VerifyWin32Err(WS::InvokeWSCInstallProvider(&bogusGuid, nsPath, nullptr, 0U, &errOut), "WSCInstallProvider[restricted]");
+        wscVerify.VerifyWin32Err(WS::InvokeWSCInstallProviderEx(&bogusGuid, nsPath, nullptr, 0U, &catId, 0U, nullptr), "WSCInstallProviderEx[restricted]");
+        wscVerify.VerifyWin32Err(WS::InvokeWSCSetApplicationCategory(nsPath, 27U, nullptr, 0U, 0U, &prevCat, &errOut), "WSCSetApplicationCategory[restricted]");
+        wscVerify.VerifyWin32Err(WS::InvokeWSCSetApplicationCategoryEx(nsPath, 27U, nullptr, 0U, 0U, &prevCat, &errOut, 0U), "WSCSetApplicationCategoryEx[restricted]");
+        wscVerify.VerifyWin32Err(WS::InvokeWSCUnInstallNameSpace(&bogusGuid), "WSCUnInstallNameSpace[restricted]");
+        wscVerify.VerifyWin32Err(WS::InvokeWSCUnInstallNameSpaceEx2(&bogusGuid, 0U), "WSCUnInstallNameSpaceEx2[restricted]");
         std::array<std::uint16_t, 32> wscExStruct{};
-        checkNeg(WS::InvokeWSCUpdateProviderEx(&bogusGuid, nsPath, nullptr, 0U, &catId, wscExStruct.data()), false);
+        wscVerify.VerifyWin32Err(WS::InvokeWSCUpdateProviderEx(&bogusGuid, nsPath, nullptr, 0U, &catId, wscExStruct.data()), "WSCUpdateProviderEx[restricted]");
+#if defined(_M_X64)
+        wscVerify.VerifyWin32Err(WS::InvokeWSCDeinstallProvider32(&bogusGuid, &errOut), "WSCDeinstallProvider32[restricted]");
+        wscVerify.VerifyWin32Err(WS::InvokeWSCInstallNameSpace32(nsIdent, nsPath, 12U, 1U, &bogusGuid), "WSCInstallNameSpace32[restricted]");
+        wscVerify.VerifyWin32Err(WS::InvokeWSCInstallNameSpaceEx32(nsIdent, nsPath, 12U, 1U, &bogusGuid, nullptr), "WSCInstallNameSpaceEx32[restricted]");
+        wscVerify.VerifyWin32Err(WS::InvokeWSCInstallProvider64_32(&bogusGuid, nsPath, nullptr, 0U, &errOut), "WSCInstallProvider64_32[restricted]");
+        wscVerify.VerifyWin32Err(WS::InvokeWSCInstallProviderAndChains64_32(&bogusGuid, nsPath, nullptr, nullptr, 0U, nullptr, 0U, &catId, &errOut), "WSCInstallProviderAndChains64_32[restricted]");
+        wscVerify.VerifyWin32Err(WS::InvokeWSCUnInstallNameSpace32(&bogusGuid), "WSCUnInstallNameSpace32[restricted]");
+#else
+        wscVerify.VerifyCond(!WS::ResolveWSCDeinstallProvider32().has_value(), "WSCDeinstallProvider32[wow64_absent]");
+        wscVerify.VerifyCond(!WS::ResolveWSCInstallNameSpace32().has_value(), "WSCInstallNameSpace32[wow64_absent]");
+        wscVerify.VerifyCond(!WS::ResolveWSCInstallNameSpaceEx32().has_value(), "WSCInstallNameSpaceEx32[wow64_absent]");
+        wscVerify.VerifyCond(!WS::ResolveWSCInstallProvider64_32().has_value(), "WSCInstallProvider64_32[wow64_absent]");
+        wscVerify.VerifyCond(!WS::ResolveWSCInstallProviderAndChains64_32().has_value(), "WSCInstallProviderAndChains64_32[wow64_absent]");
+        wscVerify.VerifyCond(!WS::ResolveWSCUnInstallNameSpace32().has_value(), "WSCUnInstallNameSpace32[wow64_absent]");
+#endif
     }
-    EXPECT_TRUE(wscAllFailed);
+    EXPECT_EQ(wscVerify.FailCount(), 0U);
 
     // G. WahQueueUserApc / WahWaitForNotification / WahWriteLSPEvent
     EXPECT_NE(WS::InvokeWahQueueUserApc(0U, nullptr, nullptr, 0U).value_or(0U), 0U);

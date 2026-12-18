@@ -718,17 +718,17 @@ TEST(Func_CapNet_DnsApi, HeapReverseIp6QueriesInstancesConfigAndData)
     {
         std::int32_t isFlat = -1;
         CbNt::Testing::ExpectValEq(DNS::InvokeDnsIsFlatRecord(recA, 0ULL, &isFlat), 0ULL, "InvokeDnsIsFlatRecord");
-        static_cast<void>(DNS::InvokeDnsRecordListFree(recA, 1U /*DnsFreeRecordList*/));
+        CbNt::Testing::ExpectVoidOk(DNS::InvokeDnsRecordListFree(recA, 1U /*DnsFreeRecordList*/), "DnsRecordListFree[A]");
     }
     void* recW = nullptr;
     if (DNS::InvokeDnsQuery_W(L"localhost", 1U, 0x00000010U, nullptr, &recW, nullptr).value_or(-1) == 0 && recW != nullptr)
     {
-        static_cast<void>(DNS::InvokeDnsRecordListFree(recW, 1U));
+        CbNt::Testing::ExpectVoidOk(DNS::InvokeDnsRecordListFree(recW, 1U), "DnsRecordListFree[W]");
     }
     void* recU = nullptr;
     if (DNS::InvokeDnsQuery_UTF8("localhost", 1U, 0x00000010U, nullptr, &recU, nullptr).value_or(-1) == 0 && recU != nullptr)
     {
-        static_cast<void>(DNS::InvokeDnsRecordListFree(recU, 1U));
+        CbNt::Testing::ExpectVoidOk(DNS::InvokeDnsRecordListFree(recU, 1U), "DnsRecordListFree[UTF8]");
     }
 
     // E. Service instance Construct -> Copy -> Free
@@ -746,9 +746,13 @@ TEST(Func_CapNet_DnsApi, HeapReverseIp6QueriesInstancesConfigAndData)
     {
         static_cast<void>(DNS::InvokeDnsFree(std::bit_cast<void*>(cfgAlloc), 0U));
     }
-    if (const auto pdn = DNS::InvokeDnsGetPrimaryDomainName_A().value_or(0U); pdn != 0U)
+    const auto pdnRes = DNS::InvokeDnsGetPrimaryDomainName_A();
+    ASSERT_TRUE(pdnRes.has_value());
+    const std::uintptr_t pdnPtr = *pdnRes;
+    EXPECT_TRUE(*pdnRes == 0U || std::strlen(std::bit_cast<const char*>(*pdnRes)) > 0U);
+    if (pdnPtr != 0U)
     {
-        static_cast<void>(DNS::InvokeDnsApiFree(std::bit_cast<void*>(pdn)));
+        CbNt::Testing::ExpectVoidOk(DNS::InvokeDnsApiFree(std::bit_cast<void*>(pdnPtr)), "DnsApiFree[PrimaryDomainName]");
     }
     struct LocalDnsCacheEntry
     {
@@ -759,7 +763,10 @@ TEST(Func_CapNet_DnsApi, HeapReverseIp6QueriesInstancesConfigAndData)
         std::uint32_t dwFlags;
     };
     std::uint64_t cacheHead = 0U;
-    if (DNS::InvokeDnsGetCacheDataTable(&cacheHead).value_or(0U) != 0U && cacheHead != 0U)
+    const auto cacheRes = DNS::InvokeDnsGetCacheDataTable(&cacheHead);
+    ASSERT_TRUE(cacheRes.has_value());
+    EXPECT_LE(*cacheRes, 1U);
+    if (*cacheRes != 0U && cacheHead != 0U)
     {
         auto* cur = std::bit_cast<LocalDnsCacheEntry*>(static_cast<std::uintptr_t>(cacheHead));
         while (cur != nullptr)

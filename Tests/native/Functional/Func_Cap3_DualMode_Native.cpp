@@ -33,12 +33,11 @@ struct TpLeaveCtx
 {
     CRITICAL_SECTION* cs{ nullptr };
     HANDLE mutex{ nullptr };
-    HANDLE done{ nullptr };
     bool leftOk{ false };
     bool releasedOk{ false };
 };
 
-void CALLBACK TpLeaveAndReleaseCb(PTP_CALLBACK_INSTANCE inst, PVOID ctx)
+void CALLBACK TpLeaveAndReleaseWorkCb(PTP_CALLBACK_INSTANCE inst, PVOID ctx, PTP_WORK)
 {
     auto* const st = static_cast<TpLeaveCtx*>(ctx);
     ::EnterCriticalSection(st->cs);
@@ -49,7 +48,6 @@ void CALLBACK TpLeaveAndReleaseCb(PTP_CALLBACK_INSTANCE inst, PVOID ctx)
         st->releasedOk = NT::InvokeTpCallbackReleaseMutexOnCompletion(
             std::bit_cast<ULongPtr>(inst), st->mutex).has_value();
     }
-    ::SetEvent(st->done);
 }
 } // namespace
 
@@ -92,7 +90,7 @@ TEST(Func_Cap3_DualMode_Native, NtDllIdempotenceAndSecondBoundaryModes)
     ExpectValNe(NT::InvokeRtlAllocateWnfSerializationGroup(), 0ULL, "RtlAllocateWnfSerializationGroup[2]");
     ExpectValEq(NT::InvokeRtlDllShutdownInProgress(), 0ULL, "RtlDllShutdownInProgress[2]");
     ExpectVoidOk(NT::InvokeRtlLogStackBackTrace(), "RtlLogStackBackTrace[2]");
-    ExpectValNe(NT::InvokeRtlQueryFeatureConfigurationChangeStamp(), 0xFFFFFFFFFFFFFFFFULL, "RtlQueryFeatureConfigurationChangeStamp[2]");
+    { const auto cs = NT::InvokeRtlQueryFeatureConfigurationChangeStamp(); ASSERT_TRUE(cs.has_value()) << "RtlQueryFeatureConfigurationChangeStamp[2]"; EXPECT_LT(*cs, 0xFFFFFFFFULL); }
     ExpectStatusZeroOrNeg(NT::InvokeRtlRestoreSystemBootStatusDefaults(), "RtlRestoreSystemBootStatusDefaults[2]");
     ExpectValNe(NT::InvokeRtlpMuiRegCreateRegistryInfo(), 0ULL, "RtlpMuiRegCreateRegistryInfo[2]");
     ExpectVoidOk(NT::InvokeRtlpWow64GetContextOnAmd64(), "RtlpWow64GetContextOnAmd64[2]");
@@ -132,18 +130,36 @@ TEST(Func_Cap3_DualMode_Native, NtDllIdempotenceAndSecondBoundaryModes)
         EXPECT_TRUE(*rVu == nullptr || std::bit_cast<std::uintptr_t>(*rVu) >= 0x10000U);
     }
     {
+        // Use PTP_WORK + WaitForThreadpoolWorkCallbacks so TppCallbackEpilog finishes both
+        // LeaveCriticalSection (bit 0) and NtReleaseMutant (bit 1) BEFORE mtx/cs are closed/deleted
+        // (avoids 0xC000070D STATUS_THREADPOOL_RELEASE_MUTEX_ON_COMPLETION_FAILED on worker thread).
         CRITICAL_SECTION cs{};
         ::InitializeCriticalSection(&cs);
         HANDLE mtx = ::CreateMutexW(nullptr, FALSE, nullptr);
-        HANDLE ev = ::CreateEventW(nullptr, TRUE, FALSE, nullptr);
         ASSERT_NE(mtx, nullptr);
-        ASSERT_NE(ev, nullptr);
-        TpLeaveCtx st{ &cs, mtx, ev, false, false };
-        ASSERT_NE(::TrySubmitThreadpoolCallback(&TpLeaveAndReleaseCb, &st, nullptr), 0);
-        EXPECT_EQ(::WaitForSingleObject(ev, 5000U), WAIT_OBJECT_0);
+        TpLeaveCtx st{ &cs, mtx, false, false };
+        PTP_WORK work = ::CreateThreadpoolWork(&TpLeaveAndReleaseWorkCb, &st, nullptr);
+        if (work != nullptr)
+        {
+            ::SubmitThreadpoolWork(work);
+            ::WaitForThreadpoolWorkCallbacks(work, FALSE);
+            ::CloseThreadpoolWork(work);
+        }
+        EXPECT_NE(work, nullptr);
         EXPECT_TRUE(st.leftOk);
         EXPECT_TRUE(st.releasedOk);
-        ::CloseHandle(ev);
+        const BOOL csEntered = ::TryEnterCriticalSection(&cs);
+        EXPECT_NE(csEntered, 0);
+        if (csEntered != 0)
+        {
+            ::LeaveCriticalSection(&cs);
+        }
+        const DWORD mtxWait = ::WaitForSingleObject(mtx, 5000U);
+        EXPECT_EQ(mtxWait, WAIT_OBJECT_0);
+        if (mtxWait == WAIT_OBJECT_0)
+        {
+            ::ReleaseMutex(mtx);
+        }
         ::CloseHandle(mtx);
         ::DeleteCriticalSection(&cs);
     }
@@ -156,10 +172,10 @@ TEST(Func_Cap3_DualMode_Native, Win32uIdempotenceAndSecondBoundaryModes)
     // 33 0-param balanced & idempotent queries
     ExpectNtErr(NT::InvokeNtDxgkVailConnect(), "NtDxgkVailConnect[2]");
     ExpectNtErr(NT::InvokeNtDxgkVailDisconnect(), "NtDxgkVailDisconnect[2]");
-    ExpectValNe(NT::InvokeNtGdiDdQueryVisRgnUniqueness(), 0xFFFFFFFFFFFFFFFFULL, "NtGdiDdQueryVisRgnUniqueness[2]");
+    { const auto vu = NT::InvokeNtGdiDdQueryVisRgnUniqueness(); ASSERT_TRUE(vu.has_value()) << "NtGdiDdQueryVisRgnUniqueness[2]"; EXPECT_EQ(*vu & ~0xFFFFFFFFULL, 0ULL); }
     ExpectBoolFlag(NT::InvokeNtGdiDwmCreatedBitmapRemotingOutput(), "NtGdiDwmCreatedBitmapRemotingOutput[2]");
-    ExpectValNe(NT::InvokeNtGdiInit(), 0xFFFFFFFFFFFFFFFFULL, "NtGdiInit[2]");
-    ExpectValNe(NT::InvokeNtGdiInit2(), 0xFFFFFFFFFFFFFFFFULL, "NtGdiInit2[2]");
+    { const auto gi = NT::InvokeNtGdiInit(); ASSERT_TRUE(gi.has_value()) << "NtGdiInit[2]"; EXPECT_LE(*gi, 1ULL); }
+    { const auto gi2 = NT::InvokeNtGdiInit2(); ASSERT_TRUE(gi2.has_value()) << "NtGdiInit2[2]"; EXPECT_NE(*gi2, 0ULL); }
     ExpectBoolFalse(NT::InvokeNtMITDeactivateInputProcessing(), "NtMITDeactivateInputProcessing[2]");
     ExpectBoolFalse(NT::InvokeNtMITDisableMouseIntercept(), "NtMITDisableMouseIntercept[2]");
     ExpectNtErr(NT::InvokeNtMITGetCursorUpdateHandle(), "NtMITGetCursorUpdateHandle[2]");
@@ -190,7 +206,7 @@ TEST(Func_Cap3_DualMode_Native, Win32uIdempotenceAndSecondBoundaryModes)
     }
     ExpectBoolFlag(NT::InvokeNtUserCreateSystemThreads(), "NtUserCreateSystemThreads[2]");
     ExpectBoolFlag(NT::InvokeNtUserDestroyCaret(), "NtUserDestroyCaret[2]");
-    ExpectValNe(NT::InvokeNtUserDwmGetRemoteSessionOcclusionEvent(), 0xFFFFFFFFFFFFFFFFULL, "NtUserDwmGetRemoteSessionOcclusionEvent[2]");
+    { const auto ev = NT::InvokeNtUserDwmGetRemoteSessionOcclusionEvent(); ASSERT_TRUE(ev.has_value()) << "NtUserDwmGetRemoteSessionOcclusionEvent[2]"; EXPECT_EQ(*ev & 3ULL, 0ULL); }
     ExpectBoolFlag(NT::InvokeNtUserDwmGetRemoteSessionOcclusionState(), "NtUserDwmGetRemoteSessionOcclusionState[2]");
     ExpectStatusZeroOrNeg(NT::InvokeNtUserDwmKernelShutdown(), "NtUserDwmKernelShutdown[2]");
     ExpectStatusZeroOrNeg(NT::InvokeNtUserDwmKernelStartup(), "NtUserDwmKernelStartup[2]");
@@ -223,7 +239,7 @@ TEST(Func_Cap3_DualMode_Native, Win32uIdempotenceAndSecondBoundaryModes)
     {
         const auto mp = NT::InvokeNtUserGetMessagePos();
         ASSERT_TRUE(mp.has_value());
-        EXPECT_NE(*mp, 0xDEADBEEFU);
+        EXPECT_EQ(*mp, ::GetMessagePos());
     }
     {
         const auto oc = NT::InvokeNtUserGetOpenClipboardWindow();

@@ -174,7 +174,7 @@ Graphics and windowing entry `NtBindCompositionSurface` (Win32k syscall handled 
 - **Direct Callees:** `dxgkrnl!memset`, `dxgkrnl!RtlCopyFromUser`, `dxgkrnl!memmove`, `dxgkrnl!RtlCopyToUser`, `dxgkrnl!DxgkGetWin32kImportTable`, `dxgkrnl!_guard_dispatch_icall`, `dxgkrnl!?ResolveHandle@CompositionSurfaceObject@@KAJPEAXKDPEAPEAV1@@Z`, `dxgkrnl!?LockForWrite@CompositionSurfaceObject@@QEAAJPEAPEAVCCompositionSurface@@@Z`
 - **Syscall Reach:** `win32u!NtBindCompositionSurface`
 - **Callers (3 across corpus):** `d3d11!NDXGI::CResource::CCompositionBufferInfo::CCompositi`, `d3d9!CSwapChain::BindToDwm`, `dxgi!CDXGISwapChain::BindToDwm`
-- **Signature:** `NTSTATUS NTAPI NtBindCompositionSurface(HANDLE ObjectHandle, ULONG_PTR Enabled, ULONG_PTR Parameter, ULONG_PTR Enabled2, const void* InputBuffer, PVOID OutputBuffer)`
+- **Signature:** `NTSTATUS NTAPI NtBindCompositionSurface(HANDLE ObjectHandle, ULONG_PTR Enabled, ULONG_PTR win32kControl, ULONG_PTR Enabled2, const void* InputBuffer, PVOID OutputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -183,7 +183,7 @@ Graphics and windowing entry `NtBindCompositionSurface` (Win32k syscall handled 
 | 2 | `win32kControl` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` Win32k syscall argument consumed by `NtBindCompositionSurface` when dispatching through `memset`. |
 | 3 | `Enabled2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled2. |
 | 4 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 5 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 5 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ALREADY_INITIALIZED`, `STATUS_ACCESS_DENIED`
@@ -207,7 +207,7 @@ Graphics and windowing entry `NtCloseCompositionInputSink` (Win32k syscall handl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `InputSink` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying input sink. |
+| 0 | `InputSink` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying input sink. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -247,7 +247,7 @@ Graphics and windowing entry `NtCompositionSetDropTarget` (Win32k syscall handle
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -269,7 +269,7 @@ Graphics and windowing entry `NtCompositorNotifyExitWindows` (Win32k syscall han
 - **Signature:** `NTSTATUS NTAPI NtCompositorNotifyExitWindows()`
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtCompositorNotifyExitWindows();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -283,10 +283,10 @@ Graphics and windowing entry `NtConfigureInputSpace` (Win32k syscall handled by 
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtConfigureInputSpace` (`W32pServiceTable` SSN `0x110E`). Executes `mov r10, rcx; mov eax, 0x110E; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtConfigureInputSpace` (`12B` stack cleanup).
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!??0CInputSpace@@QEAA@_N@Z`, `win32kbase!?Win32AllocPoolWithQuotaZInitImpl@@YAPEAX_K0K@Z`, `win32kbase!UserSetLastError`, `win32kbase!RtlCopyFromUser`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!??0CInputSpace@@QEAA@_N@Z`, `win32kbase!?Win32AllocPoolWithQuotaZInitImpl@@YAPEAX_K0K@Z`, `win32kbase!UserSetLastError`, `win32kbase!RtlCopyFromUser`
 - **Syscall Reach:** `win32u!NtConfigureInputSpace`
 - **Callers (1 across corpus):** `user32!NtConfigureInputSpace_0`
-- **Signature:** `ULONG_PTR NTAPI NtConfigureInputSpace(const void* InputBuffer, const void* InputBuffer2, ULONG OptionValue)`
+- **Signature:** `ULONG_PTR NTAPI NtConfigureInputSpace(const void* InputBuffer, const void* InputBuffer2, ULONG win32kOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -313,7 +313,7 @@ Graphics and windowing entry `NtConfirmCompositionSurfaceIndependentFlipEntry` (
 - **Direct Callees:** `dxgkrnl!RtlCopyFromUser`, `dxgkrnl!DxgkGetWin32kImportTable`, `dxgkrnl!_guard_dispatch_icall`, `dxgkrnl!?ResolveHandle@CompositionSurfaceObject@@KAJPEAXKDPEAPEAV1@@Z`, `dxgkrnl!?LockForWrite@CompositionSurfaceObject@@QEAAJPEAPEAVCCompositionSurface@@@Z`, `dxgkrnl!?FindBuffer@CCompositionSurface@@IEBAJ_KPEAPEAVCCompositionBuffer@@@Z`, `dxgkrnl!?UnlockAndRelease@CCompositionSurface@@QEBA_NXZ`
 - **Syscall Reach:** `win32u!NtConfirmCompositionSurfaceIndependentFlipEntry`
 - **Callers (1 across corpus):** `dwmcore!CGlobalCompositionSurfaceInfo::CBindInfo::ConfirmInd`
-- **Signature:** `ULONG_PTR NTAPI NtConfirmCompositionSurfaceIndependentFlipEntry(HANDLE ObjectHandle, const void* InputBuffer, ULONG_PTR Length, ULONG_PTR Parameter, ULONG_PTR Parameter2)`
+- **Signature:** `ULONG_PTR NTAPI NtConfirmCompositionSurfaceIndependentFlipEntry(HANDLE ObjectHandle, const void* InputBuffer, ULONG_PTR Length, ULONG_PTR win32kExtent, ULONG_PTR win32kContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -346,7 +346,7 @@ Graphics and windowing entry `NtCreateCompositionInputSink` (Win32k syscall hand
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `CompositionInputSink` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying composition input sink input data. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -373,7 +373,7 @@ Graphics and windowing entry `NtCreateCompositionSurfaceHandle` (Win32k syscall 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectAttributes` | `POBJECT_ATTRIBUTES` | `in` | `8/4B` | Pointer to `OBJECT_ATTRIBUTES` specifying the object name, root directory handle, attributes (`OBJ_*`), and optional security descriptor. |
 | 1 | `DesiredAccess` | `ULONG` | `in` | `4/4B` | Bitmask of `ACCESS_MASK` rights requested for the operation. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -398,7 +398,7 @@ Graphics and windowing entry `NtCreateImplicitCompositionInputSink` (Win32k sysc
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `CompositionInputSink` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying composition input sink input data. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -431,7 +431,7 @@ Graphics and windowing entry `NtDCompositionAddCrossDeviceVisualChild` (Win32k s
 | 6 | `Value4` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value4. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDCompositionAddCrossDeviceVisualChild(nullptr, 0U, nullptr, 0U, 0, nullptr, 0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -449,7 +449,7 @@ Graphics and windowing entry `NtDCompositionBeginFrame` (Win32k syscall handled 
 - **Direct Callees:** `win32kbase!memset`, `win32kbase!UserIsCurrentProcessDwm`, `win32kbase!RtlCopyFromUser`, `win32kbase!RtlCopyToUser`, `win32kbase!__security_check_cookie`, `win32kbase!?ReferenceHandle@CConnection@DirectComposition@@SAJPEAUHDCOMPOSITIONCONNECTION__@@PEAPEAV12@@Z`, `win32kbase!EtwTraceDCompBeginFrameEvent`, `win32kbase!?BeginFrame@CConnection@DirectComposition@@QEAAJAEBUCOMPOSITION_FRAME_INFO@@PEA_K@Z`
 - **Syscall Reach:** `win32u!NtDCompositionBeginFrame`
 - **Callers (1 across corpus):** `dwmcore!CKernelTransport::BeginFrame`
-- **Signature:** `NTSTATUS NTAPI NtDCompositionBeginFrame(HANDLE ConnectionHandle, const void* CompositionFrameInfo, PULONG64 OutputValue64)`
+- **Signature:** `NTSTATUS NTAPI NtDCompositionBeginFrame(HANDLE ConnectionHandle, const void* CompositionFrameInfo, PULONG64 Dst)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -500,13 +500,13 @@ Graphics and windowing entry `NtDCompositionCommitChannel` (Win32k syscall handl
 - **Direct Callees:** `win32kbase!UserIsCurrentProcessDwm`, `win32kbase!__security_check_cookie`, `win32kbase!RtlCopyFromUser`, `win32kbase!?ReferenceHandleAndLock@CApplicationChannel@DirectComposition@@SAJIPEAPEAV12@@Z`, `win32kbase!?Commit@CApplicationChannel@DirectComposition@@QEAAJPEA_N_N1PEBUSynchronizationObject@2@PEAVCMilProtocolBlock@@PEAII@Z`, `win32kbase!_guard_dispatch_icall`, `win32kbase!?GetBatchId@CApplicationChannel@DirectComposition@@QEBAKW4DCOMPOSITIONBATCHSELECTOR@@@Z`, `win32kbase!?Win32AllocPoolWithQuotaImpl@@YAPEAX_K0K@Z`
 - **Syscall Reach:** `win32u!NtDCompositionCommitChannel`
 - **Callers (2 across corpus):** `dcomp!DirectComposition::KernelChannel::CommitChannel`, `dcomp!DirectComposition::CDevice::CommitToKernel`
-- **Signature:** `NTSTATUS NTAPI NtDCompositionCommitChannel(ULONG ChannelHandle, PVOID OutputPointer, PVOID OutputPointer2, BOOLEAN Enabled, HANDLE ObjectHandle, const void* InputBuffer, const void* InputBuffer2, ULONG ChannelData)`
+- **Signature:** `NTSTATUS NTAPI NtDCompositionCommitChannel(ULONG ChannelHandle, PVOID win32kResultPtr, PVOID win32kResultPtrPrimary, BOOLEAN Enabled, HANDLE ObjectHandle, const void* InputBuffer, const void* InputBuffer2, ULONG ChannelData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ChannelHandle` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying channel handle. |
-| 1 | `win32kResultPtr` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtDCompositionCommitChannel` with Win32k syscall output data. |
-| 2 | `win32kResultPtrPrimary` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtDCompositionCommitChannel` with Win32k syscall output data. |
+| 1 | `win32kResultPtr` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtDCompositionCommitChannel` with Win32k syscall output data. |
+| 2 | `win32kResultPtrPrimary` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtDCompositionCommitChannel` with Win32k syscall output data. |
 | 3 | `Enabled` | `BOOLEAN` | `in` | `1/1B` | Value parameter (`BOOLEAN`) specifying enabled. |
 | 4 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 5 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
@@ -561,7 +561,7 @@ Graphics and windowing entry `NtDCompositionConfirmFrame` (Win32k syscall handle
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 0 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 1 | `CompositionConfirmFrameInfo` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying composition confirm frame info input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
@@ -606,7 +606,7 @@ Graphics and windowing entry `NtDCompositionCreateAndBindSharedSection` (Win32k 
 - **Direct Callees:** `win32kbase!?ReferenceHandleAndLock@CApplicationChannel@DirectComposition@@SAJIPEAPEAV12@@Z`, `win32kbase!?CreateAndBindSharedSection@CApplicationChannel@DirectComposition@@QEAAJI_KPEAPEAX@Z`, `win32kbase!_guard_dispatch_icall`, `win32kbase!RtlWriteULong64ToUser`
 - **Syscall Reach:** `win32u!NtDCompositionCreateAndBindSharedSection`
 - **Callers (1 across corpus):** `dcomp!DirectComposition::KernelChannel::CreateAndBindShare`
-- **Signature:** `NTSTATUS NTAPI NtDCompositionCreateAndBindSharedSection(HANDLE ChannelHandle, ULONG Value, ULONG_PTR Parameter, PULONG64 OutputValue64)`
+- **Signature:** `NTSTATUS NTAPI NtDCompositionCreateAndBindSharedSection(HANDLE ChannelHandle, ULONG Value, ULONG_PTR win32kControl, PULONG64 win32kOutput64)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -616,7 +616,7 @@ Graphics and windowing entry `NtDCompositionCreateAndBindSharedSection` (Win32k 
 | 3 | `win32kOutput64` | `PULONG64` | `out` | `8/4B` | Writable `PULONG64` destination populated by `NtDCompositionCreateAndBindSharedSection` with Win32k syscall output data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDCompositionCreateAndBindSharedSection(nullptr, 0U, 0ULL, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -661,13 +661,13 @@ Graphics and windowing entry `NtDCompositionCreateChannel` (Win32k syscall handl
 - **Direct Callees:** `win32kbase!RtlCopyFromUser`, `win32kbase!?Create@CApplicationChannel@DirectComposition@@SAJPEAI0PEAPEAX@Z`, `win32kbase!RtlCopyToUser`, `win32kbase!?DestroyHandle@CChannel@DirectComposition@@SAJI@Z`
 - **Syscall Reach:** `win32u!NtDCompositionCreateChannel`
 - **Callers (1 across corpus):** `dcomp!DirectComposition::CDevice::Initialize`
-- **Signature:** `NTSTATUS NTAPI NtDCompositionCreateChannel(PVOID OutputBuffer, const void* InputBuffer, PVOID OutputPointer)`
+- **Signature:** `NTSTATUS NTAPI NtDCompositionCreateChannel(PVOID OutputBuffer, const void* InputBuffer, PVOID win32kResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 0 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 2 | `win32kResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` Win32k syscall argument consumed by `NtDCompositionCreateChannel` when dispatching through `RtlCopyFromUser`. |
+| 2 | `win32kResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` Win32k syscall argument consumed by `NtDCompositionCreateChannel` when dispatching through `RtlCopyFromUser`. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -687,13 +687,13 @@ Graphics and windowing entry `NtDCompositionCreateConnection` (Win32k syscall ha
 - **Direct Callees:** `win32kbase!?Create@CConnection@DirectComposition@@SAJ_NPEAXPEAPEAUHDCOMPOSITIONCONNECTION__@@@Z`, `win32kbase!RtlCopyToUser`, `win32kbase!?DestroyHandle@CConnection@DirectComposition@@SAJPEAUHDCOMPOSITIONCONNECTION__@@@Z`
 - **Syscall Reach:** `win32u!NtDCompositionCreateConnection`
 - **Callers (1 across corpus):** `dwmcore!CKernelTransport::Initialize`
-- **Signature:** `NTSTATUS NTAPI NtDCompositionCreateConnection(ULONG OptionValue, HANDLE ObjectHandle, PVOID OutputBuffer)`
+- **Signature:** `NTSTATUS NTAPI NtDCompositionCreateConnection(ULONG win32kOptions, HANDLE ObjectHandle, PVOID OutputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `win32kOptions` | `ULONG` | `in, opt` | `4/4B` | `ULONG` argument forwarded by `NtDCompositionCreateConnection` directly into `Create` (slot 0) during Win32k syscall processing. |
 | 1 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -713,12 +713,12 @@ Graphics and windowing entry `NtDCompositionCreateSharedResourceHandle` (Win32k 
 - **Direct Callees:** `win32kbase!CreateSharedResourceObject`, `win32kbase!?OpenSharedHandle@CSharedSystemResource@DirectComposition@@QEBAJKPEAPEAX@Z`
 - **Syscall Reach:** `win32u!NtDCompositionCreateSharedResourceHandle`
 - **Callers (4 across corpus):** `dcomp!DirectComposition::KernelChannel::CreateSharedResour`, `dcomp!Windows::UI::Composition::VisualTarget::RuntimeClass`, `dcomp!DCompositionCreateSharedResourceHandle`, `dcomp!DCompositionCreateSharedVisualHandle`
-- **Signature:** `NTSTATUS NTAPI NtDCompositionCreateSharedResourceHandle(ULONG OptionValue, PVOID OutputPointer)`
+- **Signature:** `NTSTATUS NTAPI NtDCompositionCreateSharedResourceHandle(ULONG win32kOptions, PVOID win32kResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `win32kOptions` | `ULONG` | `in, opt` | `4/4B` | `ULONG` argument forwarded by `NtDCompositionCreateSharedResourceHandle` directly into `CreateSharedResourceObject` (slot 0) during Win32k syscall processing. |
-| 1 | `win32kResultPtr` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtDCompositionCreateSharedResourceHandle` with Win32k syscall output data. |
+| 1 | `win32kResultPtr` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtDCompositionCreateSharedResourceHandle` with Win32k syscall output data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -739,11 +739,11 @@ Graphics and windowing entry `NtDCompositionCreateSynchronizationObject` (Win32k
 - **Direct Callees:** `win32kbase!DCompositionCreateSynchronizationObject`, `win32kbase!?GetDefaultConnection@CConnection@DirectComposition@@SAPEAV12@XZ`, `win32kbase!?AcquireExclusive@CCriticalSection@DirectComposition@@QEAAXXZ`, `win32kbase!OpenDwmHandle`, `win32kbase!?Release@CConnection@DirectComposition@@QEAAKXZ`
 - **Syscall Reach:** `win32u!NtDCompositionCreateSynchronizationObject`
 - **Callers (2 across corpus):** `udwm!CDesktopManager::CreateMonitorRenderTargets`, `udwm!CAnimationClock::GetCommitHandle`
-- **Signature:** `NTSTATUS NTAPI NtDCompositionCreateSynchronizationObject(PVOID OutputPointer)`
+- **Signature:** `NTSTATUS NTAPI NtDCompositionCreateSynchronizationObject(PVOID win32kResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `win32kResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` Win32k syscall argument consumed by `NtDCompositionCreateSynchronizationObject` when dispatching through `DCompositionCreateSynchronizationObject`. |
+| 0 | `win32kResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` Win32k syscall argument consumed by `NtDCompositionCreateSynchronizationObject` when dispatching through `DCompositionCreateSynchronizationObject`. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`
@@ -770,7 +770,7 @@ Graphics and windowing entry `NtDCompositionDestroyChannel` (Win32k syscall hand
 | 0 | `ChannelHandle` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying channel handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDCompositionDestroyChannel(0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -794,7 +794,7 @@ Graphics and windowing entry `NtDCompositionDestroyConnection` (Win32k syscall h
 | 0 | `ConnectionHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target connection handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDCompositionDestroyConnection(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -811,13 +811,13 @@ Graphics and windowing entry `NtDCompositionDuplicateHandleToProcess` (Win32k sy
 - **Direct Callees:** `win32kbase!UserIsCurrentProcessDwm`, `win32kbase!memset`, `win32kbase!RtlCopyFromUser`, `win32kbase!?ResolveHandle@CompositionObject@@SAJPEAXKDW4CompositionObjectType@@PEAPEAU1@@Z`, `win32kbase!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtDCompositionDuplicateHandleToProcess`
 - **Callers (4 across corpus):** `ism!DWMCursor::DuplicateHandleForProcess`, `ism!SystemCursors::SharedTargetWithHandle::Initialize`, `udwm!CAnimationClock::GetCommitHandle`, `udwm!CWindowList::ProcessSyncDwmMessage`
-- **Signature:** `NTSTATUS NTAPI NtDCompositionDuplicateHandleToProcess(HANDLE SourceHandle, ULONG ProcessId, PVOID OutputPointer)`
+- **Signature:** `NTSTATUS NTAPI NtDCompositionDuplicateHandleToProcess(HANDLE SourceHandle, ULONG ProcessId, PVOID win32kResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `SourceHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target source handle. |
 | 1 | `ProcessId` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying process id. |
-| 2 | `win32kResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` Win32k syscall argument consumed by `NtDCompositionDuplicateHandleToProcess` when dispatching through `UserIsCurrentProcessDwm`. |
+| 2 | `win32kResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` Win32k syscall argument consumed by `NtDCompositionDuplicateHandleToProcess` when dispatching through `UserIsCurrentProcessDwm`. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_NO_MEMORY`
@@ -887,13 +887,13 @@ Graphics and windowing entry `NtDCompositionGetBatchId` (Win32k syscall handled 
 - **Direct Callees:** `win32kbase!_guard_dispatch_icall`, `win32kbase!?Unlock@CChannel@DirectComposition@@QEAAXXZ`, `win32kbase!?Release@CChannel@DirectComposition@@QEAAKXZ`, `win32kbase!?ReleaseCrossChannelVisuals@CApplicationChannel@DirectComposition@@KAXPEAVCConnection@2@PEAUCrossChannelVisualData@2@@Z`
 - **Syscall Reach:** `win32u!NtDCompositionGetBatchId`
 - **Callers (4 across corpus):** `dcomp!DirectComposition::CDevice::Commit`, `dcomp!DirectComposition::KernelChannel::GetBatchId`, `dcomp!DirectComposition::CDevice::ShouldBlockForExcessiveP`, `dcomp!DirectComposition::CDevice::UpdateLastConfirmedBatch`
-- **Signature:** `NTSTATUS NTAPI NtDCompositionGetBatchId(ULONG_PTR ChannelHandle, ULONG Dcompositionbatchselector, PVOID OutputPointer)`
+- **Signature:** `NTSTATUS NTAPI NtDCompositionGetBatchId(ULONG_PTR ChannelHandle, ULONG Dcompositionbatchselector, PVOID win32kResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ChannelHandle` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying channel handle. |
 | 1 | `Dcompositionbatchselector` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying dcompositionbatchselector. |
-| 2 | `win32kResultPtr` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtDCompositionGetBatchId` with Win32k syscall output data. |
+| 2 | `win32kResultPtr` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtDCompositionGetBatchId` with Win32k syscall output data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_UNSUCCESSFUL`
@@ -940,13 +940,13 @@ Graphics and windowing entry `NtDCompositionGetConnectionBatch` (Win32k syscall 
 - **Direct Callees:** `win32kbase!RtlCopyFromUser`, `win32kbase!_guard_dispatch_icall`, `win32kbase!?GetRDPHeaderUserMode@CBatch@DirectComposition@@QEAAPEAUUCE_RDP_HEADER@@XZ`, `win32kbase!McTemplateK0p_EtwWriteTransfer`, `win32kbase!?AcquireExclusive@CCriticalSection@DirectComposition@@QEAAXXZ`, `win32kbase!?GetBatches@CConnection@DirectComposition@@QEAAJPEAPEBUUCE_RDP_HEADER@@@Z`, `win32kbase!??_GCConnection@DirectComposition@@AEAAPEAXI@Z`
 - **Syscall Reach:** `win32u!NtDCompositionGetConnectionBatch`
 - **Callers (1 across corpus):** `dwmcore!CKernelTransport::DispatchBatches`
-- **Signature:** `NTSTATUS NTAPI NtDCompositionGetConnectionBatch(PVOID Kevent, const void* InputBuffer, PVOID OutputPointer)`
+- **Signature:** `NTSTATUS NTAPI NtDCompositionGetConnectionBatch(PVOID Kevent, const void* InputBuffer, PVOID win32kResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Kevent` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying kevent. |
+| 0 | `Kevent` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying kevent. |
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 2 | `win32kResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` Win32k syscall argument consumed by `NtDCompositionGetConnectionBatch` when dispatching through `RtlCopyFromUser`. |
+| 2 | `win32kResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` Win32k syscall argument consumed by `NtDCompositionGetConnectionBatch` when dispatching through `RtlCopyFromUser`. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_UNSUCCESSFUL`, `STATUS_NOT_FOUND`, `STATUS_RESOURCE_IN_USE`, `STATUS_CONNECTION_DISCONNECTED`
@@ -971,9 +971,9 @@ Graphics and windowing entry `NtDCompositionGetDeletedResources` (Win32k syscall
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ChannelHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target channel handle. |
-| 1 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
-| 2 | `Destination2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination2. |
-| 3 | `Destination3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination3. |
+| 1 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
+| 2 | `Destination2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination2. |
+| 3 | `Destination3` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination3. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -999,7 +999,7 @@ Graphics and windowing entry `NtDCompositionGetFrameId` (Win32k syscall handled 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `CompositionFrameIdType` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying composition frame id type. |
-| 1 | `FrameId` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying frame id. |
+| 1 | `FrameId` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying frame id. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`, `STATUS_ACCESS_DENIED`
@@ -1019,7 +1019,7 @@ Graphics and windowing entry `NtDCompositionGetFrameIdFromBatchId` (Win32k sysca
 - **Direct Callees:** `win32kbase!?ReferenceHandleAndLock@CApplicationChannel@DirectComposition@@SAJIPEAPEAV12@@Z`, `win32kbase!?GetFrameIdFromBatchId@CApplicationChannel@DirectComposition@@QEBA_KK@Z`, `win32kbase!_guard_dispatch_icall`, `win32kbase!RtlCopyToUser`
 - **Syscall Reach:** `win32u!NtDCompositionGetFrameIdFromBatchId`
 - **Callers (1 across corpus):** `dcomp!DirectComposition::KernelChannel::GetFrameIdFromBatc`
-- **Signature:** `NTSTATUS NTAPI NtDCompositionGetFrameIdFromBatchId(HANDLE ChannelHandle, ULONG Identifier, PULONG64 OutputValue64)`
+- **Signature:** `NTSTATUS NTAPI NtDCompositionGetFrameIdFromBatchId(HANDLE ChannelHandle, ULONG Identifier, PULONG64 dst)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1050,9 +1050,9 @@ Graphics and windowing entry `NtDCompositionGetFrameLegacyTokens` (Win32k syscal
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 2 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 0 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`
@@ -1077,8 +1077,8 @@ Graphics and windowing entry `NtDCompositionGetFrameStatistics` (Win32k syscall 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `FrameStatistics` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying frame statistics. |
-| 1 | `CompositionCapabilityInfo` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying composition capability info. |
+| 0 | `FrameStatistics` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying frame statistics. |
+| 1 | `CompositionCapabilityInfo` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying composition capability info. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
@@ -1104,8 +1104,8 @@ Graphics and windowing entry `NtDCompositionGetFrameSurfaceUpdates` (Win32k sysc
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 2 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`
@@ -1146,10 +1146,10 @@ Graphics and windowing entry `NtDCompositionGetStatistics` (Win32k syscall handl
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `FrameId` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying frame id. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 2 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
-| 3 | `OutputBuffer3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer3. |
-| 4 | `OutputBuffer4` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer4. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 3 | `OutputBuffer3` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer3. |
+| 4 | `OutputBuffer4` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer4. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`
@@ -1176,7 +1176,7 @@ Graphics and windowing entry `NtDCompositionGetTargetStatistics` (Win32k syscall
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `FrameId` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying frame id. |
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`
@@ -1204,7 +1204,7 @@ Graphics and windowing entry `NtDCompositionNotifySuperWetInkWork` (Win32k sysca
 | 0 | `ChannelHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target channel handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDCompositionNotifySuperWetInkWork(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -1222,7 +1222,7 @@ Graphics and windowing entry `NtDCompositionProcessChannelBatchBuffer` (Win32k s
 - **Direct Callees:** `win32kbase!_guard_dispatch_icall`, `win32kbase!?ProcessCommandBufferIterator@CApplicationChannel@DirectComposition@@IEAAJPEAXI_NPEAK@Z`, `win32kbase!?UnlockAndUnreference@CApplicationChannel@DirectComposition@@UEAAXXZ`, `win32kbase!RtlCopyToUser`
 - **Syscall Reach:** `win32u!NtDCompositionProcessChannelBatchBuffer`
 - **Callers (1 across corpus):** `dcomp!DirectComposition::KernelChannel::ProcessChannelBatc`
-- **Signature:** `NTSTATUS NTAPI NtDCompositionProcessChannelBatchBuffer(ULONG_PTR ChannelHandle, ULONG Value, PULONG OutputValue, PUCHAR ByteBuffer)`
+- **Signature:** `NTSTATUS NTAPI NtDCompositionProcessChannelBatchBuffer(ULONG_PTR ChannelHandle, ULONG Value, PULONG Dst, PUCHAR ByteBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1249,12 +1249,12 @@ Graphics and windowing entry `NtDCompositionRegisterThumbnailVisual` (Win32k sys
 - **Direct Callees:** `win32kbase!RtlCopyFromUser`, `win32kbase!?ResolveHandle@ResourceObject@DirectComposition@@KAJPEAXKDPEAPEAU12@@Z`, `win32kbase!GreLockDwmState`, `win32kbase!OpenDwmHandle`, `win32kbase!UserReferenceDwmApiPort`, `win32kbase!DwmAsyncRegisterSharedThumbnailVisualApiExt`, `win32kbase!GreUnlockDwmState`, `win32kbase!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtDCompositionRegisterThumbnailVisual`
 - **Callers (1 across corpus):** `dwmapi!DwmpCreateSharedThumbnailVisual`
-- **Signature:** `NTSTATUS NTAPI NtDCompositionRegisterThumbnailVisual(PVOID OutputBuffer, PVOID OutputBuffer2, ULONG_PTR Flags, ULONG_PTR Parameter, const void* CommandParam, const void* InputBuffer, ULONG_PTR Length, const void* InputBuffer2, HANDLE ObjectHandle)`
+- **Signature:** `NTSTATUS NTAPI NtDCompositionRegisterThumbnailVisual(PVOID OutputBuffer, PVOID OutputBuffer2, ULONG_PTR Flags, ULONG_PTR win32kExtent, const void* CommandParam, const void* InputBuffer, ULONG_PTR Length, const void* InputBuffer2, HANDLE ObjectHandle)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 1 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 0 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 | 2 | `Flags` | `ULONG_PTR` | `in` | `8/4B` | Bitmask or mode selector (`ULONG_PTR`) controlling flags behavior. |
 | 3 | `win32kExtent` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` Win32k syscall argument consumed by `NtDCompositionRegisterThumbnailVisual` when dispatching through `RtlCopyFromUser`. |
 | 4 | `CommandParam` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying command param input data. |
@@ -1342,7 +1342,7 @@ Graphics and windowing entry `NtDCompositionRemoveCrossDeviceVisualChild` (Win32
 | 3 | `Value4` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value4. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDCompositionRemoveCrossDeviceVisualChild(0U, 0U, 0U, 0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -1388,7 +1388,7 @@ Graphics and windowing entry `NtDCompositionSetBlurredWallpaperSurface` (Win32k 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 0 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
@@ -1435,7 +1435,7 @@ Graphics and windowing entry `NtDCompositionSetChannelConnectionId` (Win32k sysc
 - **Direct Callees:** `win32kbase!?ReferenceHandleAndLock@CApplicationChannel@DirectComposition@@SAJIPEAPEAV12@@Z`, `win32kbase!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtDCompositionSetChannelConnectionId`
 - **Callers (1 across corpus):** `dcomp!DirectComposition::KernelChannel::SetChannelConnecti`
-- **Signature:** `NTSTATUS NTAPI NtDCompositionSetChannelConnectionId(ULONG ChannelHandle, ULONG_PTR Enabled, ULONG_PTR Enabled2, ULONG_PTR UnusedArg4)`
+- **Signature:** `NTSTATUS NTAPI NtDCompositionSetChannelConnectionId(ULONG ChannelHandle, ULONG_PTR Enabled, ULONG_PTR Enabled2, ULONG_PTR reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1574,7 +1574,7 @@ Synchronizes the target DirectComposition state or object; delegates to `win32kb
 - **Direct Callees:** `win32kbase!?ReferenceHandleAndLock@CApplicationChannel@DirectComposition@@SAJIPEAPEAV12@@Z`, `win32kbase!?Synchronize@CSynchronizationManager@DirectComposition@@QEAAJPEAVCBatch@2@@Z`, `win32kbase!?UnlockAndUnreference@CApplicationChannel@DirectComposition@@UEAAXXZ`, `win32kbase!RtlCopyToUser`, `win32kbase!?GetBatchFragment@CApplicationChannel@DirectComposition@@QEAAPEAVCBatch@2@K_N00@Z`, `win32kbase!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtDCompositionSynchronize`
 - **Callers (1 across corpus):** `dcomp!DirectComposition::KernelChannel::Synchronize`
-- **Signature:** `NTSTATUS NTAPI NtDCompositionSynchronize(HANDLE ChannelHandle, PULONG64 OutputValue64)`
+- **Signature:** `NTSTATUS NTAPI NtDCompositionSynchronize(HANDLE ChannelHandle, PULONG64 dst)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1677,7 +1677,7 @@ Graphics and windowing entry `NtDCompositionWaitForCompositorClock` (Win32k sysc
 - **Direct Callees:** `win32kbase!memset`, `win32kbase!?GetDefaultConnection@CConnection@DirectComposition@@SAPEAV12@XZ`, `win32kbase!?EnsureVBlankEvent@CCompClockInfo@DirectComposition@@AEBA_NXZ`, `dxgkrnl!DxgkModifyVSyncWaiterInternal`, `win32kbase!memmove`, `win32kbase!__security_check_cookie`, `win32kbase!RtlCopyFromUser`, `win32kbase!??_GCCompClockInfo@DirectComposition@@AEAAPEAXI@Z`
 - **Syscall Reach:** `win32u!NtDCompositionWaitForCompositorClock`
 - **Callers (2 across corpus):** `dcomp!DCompositionWaitForCompositorClock`, `dwmcore!CDDisplayRenderTarget::WaitForVBlank`
-- **Signature:** `NTSTATUS NTAPI NtDCompositionWaitForCompositorClock(SIZE_T Length, const void* InputBuffer, ULONG_PTR UnusedArg3)`
+- **Signature:** `NTSTATUS NTAPI NtDCompositionWaitForCompositorClock(SIZE_T Length, const void* InputBuffer, ULONG_PTR reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1733,7 +1733,7 @@ Graphics and windowing entry `NtDuplicateCompositionInputSink` (Win32k syscall h
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
 - **Direct Callees:** `win32kbase!MicrosoftTelemetryAssertTriggeredMsgKM`
 - **Syscall Reach:** `win32u!NtDuplicateCompositionInputSink`
-- **Signature:** `ULONG_PTR NTAPI NtDuplicateCompositionInputSink(ULONG_PTR CompositionInputSinkContext, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtDuplicateCompositionInputSink(ULONG_PTR CompositionInputSinkContext, ULONG_PTR win32kAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1830,7 +1830,7 @@ Graphics and windowing entry `NtDxgkCheckSinglePlaneForMultiPlaneOverlaySupport`
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `dxgkrnl!DXGETWPROFILER_BASE_PushProfilerEntry`, `dxgkrnl!?GetCurrent@DXGPROCESS@@SAPEAV1@XZ`, `dxgkrnl!RtlCopyVolatileMemory`, `dxgkrnl!DxgkLogInternalTriageEvent`, `dxgkrnl!?PopProfilerEntry@DXGETWPROFILER_BASE@@QEAAXXZ`, `dxgkrnl!McTemplateK0q_EtwWriteTransfer`, `dxgkrnl!memset`, `dxgkrnl!??0DXGDEVICEBYHANDLE@@QEAA@IPEAVDXGPROCESS@@PEAPEAVDXGDEVICE@@@Z`
 - **Syscall Reach:** `win32u!NtDxgkCheckSinglePlaneForMultiPlaneOverlaySupport`
-- **Signature:** `NTSTATUS NTAPI NtDxgkCheckSinglePlaneForMultiPlaneOverlaySupport(ULONG_PTR Parameter)`
+- **Signature:** `NTSTATUS NTAPI NtDxgkCheckSinglePlaneForMultiPlaneOverlaySupport(ULONG_PTR win32kSubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1860,7 +1860,7 @@ Graphics and windowing entry `NtDxgkConnectDoorbell` (Win32k syscall handled by 
 | 0 | `ConnectDoorbellData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying connect doorbell data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkConnectDoorbell(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -1883,7 +1883,7 @@ Graphics and windowing entry `NtDxgkCreateDoorbell` (Win32k syscall handled by `
 | 0 | `CreateDoorbellData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying create doorbell data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkCreateDoorbell(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -1906,7 +1906,7 @@ Graphics and windowing entry `NtDxgkCreateNativeFence` (Win32k syscall handled b
 | 0 | `CreateNativeFenceData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying create native fence data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkCreateNativeFence(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -1952,7 +1952,7 @@ Graphics and windowing entry `NtDxgkDDisplayEnum2` (Win32k syscall handled by `d
 | 0 | `DDisplayEnum2Data` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying d display enum2 data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkDDisplayEnum2(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -1975,7 +1975,7 @@ Graphics and windowing entry `NtDxgkDestroyDoorbell` (Win32k syscall handled by 
 | 0 | `DestroyDoorbellData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying destroy doorbell data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkDestroyDoorbell(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -2067,7 +2067,7 @@ Graphics and windowing entry `NtDxgkDisplayMuxSwitchExecute` (Win32k syscall han
 | 0 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkDisplayMuxSwitchExecute(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -2090,7 +2090,7 @@ Graphics and windowing entry `NtDxgkDisplayMuxSwitchFinish` (Win32k syscall hand
 | 0 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkDisplayMuxSwitchFinish(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -2200,10 +2200,10 @@ Graphics and windowing entry `NtDxgkEnumAdapters3` (Win32k syscall handled by `d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Enumadapters3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying enumadapters3. |
+| 0 | `Enumadapters3` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying enumadapters3. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkEnumAdapters3({});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -2298,7 +2298,7 @@ Graphics and windowing entry `NtDxgkGetNativeFenceLogDetail` (Win32k syscall han
 | 0 | `GetNativeFenceLogDetailData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying get native fence log detail data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkGetNativeFenceLogDetail(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -2364,7 +2364,7 @@ Graphics and windowing entry `NtDxgkGetTrackedWorkloadStatistics` (Win32k syscal
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Dxgdevice` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying dxgdevice. |
+| 0 | `Dxgdevice` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying dxgdevice. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -2415,7 +2415,7 @@ Graphics and windowing entry `NtDxgkMapProcessDebugBlob` (Win32k syscall handled
 | 0 | `MapProcessDebugBlobData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying map process debug blob data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkMapProcessDebugBlob(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -2438,7 +2438,7 @@ Graphics and windowing entry `NtDxgkNotifyWorkSubmission` (Win32k syscall handle
 | 0 | `NotifyWorkSubmissionData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying notify work submission data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkNotifyWorkSubmission(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -2461,7 +2461,7 @@ Graphics and windowing entry `NtDxgkOpenNativeFenceFromNtHandle` (Win32k syscall
 | 0 | `OpenNativeFenceFromNtHandleData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying open native fence from nt handle data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkOpenNativeFenceFromNtHandle(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -2552,7 +2552,7 @@ Graphics and windowing entry `NtDxgkResetTrackedWorkloadStatistics` (Win32k sysc
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Dxgdevice` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying dxgdevice. |
+| 0 | `Dxgdevice` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying dxgdevice. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -2624,7 +2624,7 @@ Graphics and windowing entry `NtDxgkSubmitPresentBltToHwQueue` (Win32k syscall h
 | 0 | `Reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying reserved1. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkSubmitPresentBltToHwQueue(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -2777,12 +2777,12 @@ Graphics and windowing entry `NtDxgkVailPromoteCompositionSurface` (Win32k sysca
 - **Synchronization / Locks:** `KeEnterCriticalRegion`
 - **Direct Callees:** `dxgkrnl!McTemplateK0q_EtwWriteTransfer`, `dxgkrnl!DXGETWPROFILER_BASE_PushProfilerEntry`, `dxgkrnl!?GetCurrent@DXGPROCESS@@SAPEAV1@XZ`, `dxgkrnl!??0DXGPROCESSMUTEX@@QEAA@PEAVDXGPROCESS@@@Z`, `dxgkrnl!?Acquire@DXGAUTOMUTEX@@QEAAXXZ`, `dxgkrnl!?Release@DXGAUTOMUTEX@@QEAAXXZ`, `dxgkrnl!??1DXGPROCESSCOPYPROTECTIONMUTEX@@QEAA@XZ`, `dxgkrnl!?GetGlobal@DXGGLOBAL@@SAPEAV1@XZ`
 - **Syscall Reach:** `win32u!NtDxgkVailPromoteCompositionSurface`
-- **Signature:** `NTSTATUS NTAPI NtDxgkVailPromoteCompositionSurface(HANDLE ObjectHandle, PVOID OutputPointer)`
+- **Signature:** `NTSTATUS NTAPI NtDxgkVailPromoteCompositionSurface(HANDLE ObjectHandle, PVOID win32kResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
-| 1 | `win32kResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` Win32k syscall argument consumed by `NtDxgkVailPromoteCompositionSurface` when dispatching through `McTemplateK0q_EtwWriteTransfer`. |
+| 1 | `win32kResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` Win32k syscall argument consumed by `NtDxgkVailPromoteCompositionSurface` when dispatching through `McTemplateK0q_EtwWriteTransfer`. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_ALREADY_INITIALIZED`, `STATUS_UNSUCCESSFUL`
@@ -2829,7 +2829,7 @@ Graphics and windowing entry `NtFlipObjectAddContent` (Win32k syscall handled by
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 2 | `NumberOfBytes` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of number of bytes. |
-| 3 | `FlipPropertyItem` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying flip property item. |
+| 3 | `FlipPropertyItem` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying flip property item. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -2857,9 +2857,9 @@ Graphics and windowing entry `NtFlipObjectAddPoolBuffer` (Win32k syscall handled
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 2 | `ObjectHandle2` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle2. |
-| 3 | `Luid` | `PLUID` | `in` | `4/4B` | Value parameter (`PLUID`) specifying luid. |
+| 3 | `Luid` | `PLUID` | `in` | `8/4B` | Value parameter (`PLUID`) specifying luid. |
 | 4 | `NumberOfBytes` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of number of bytes. |
-| 5 | `FlipPropertyItem` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying flip property item. |
+| 5 | `FlipPropertyItem` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying flip property item. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -2887,8 +2887,8 @@ Graphics and windowing entry `NtFlipObjectConsumerAcquirePresent` (Win32k syscal
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 | 2 | `Enabled2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled2. |
-| 3 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 4 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 3 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 4 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -2941,8 +2941,8 @@ Graphics and windowing entry `NtFlipObjectConsumerBeginProcessPresent` (Win32k s
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ProcessHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target process handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 2 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -2970,7 +2970,7 @@ Graphics and windowing entry `NtFlipObjectConsumerEndProcessPresent` (Win32k sys
 | 0 | `ProcessHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target process handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtFlipObjectConsumerEndProcessPresent(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -2994,7 +2994,7 @@ Graphics and windowing entry `NtFlipObjectConsumerPostMessage` (Win32k syscall h
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `NumberOfBytes` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of number of bytes. |
-| 2 | `FlipPropertyItem` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying flip property item. |
+| 2 | `FlipPropertyItem` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying flip property item. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -3015,13 +3015,13 @@ Graphics and windowing entry `NtFlipObjectConsumerQueryBufferInfo` (Win32k sysca
 - **Direct Callees:** `dxgkrnl!RtlCopyFromUser`, `dxgkrnl!?ResolveHandle@FlipManagerObject@@KAJPEAXKDPEAPEAU1@@Z`, `dxgkrnl!?ConsumerQueryBufferInfo@FlipManagerObject@@QEAAJ_KPEAU_LUID@@PEAPEAX@Z`, `dxgkrnl!RtlCopyToUser`, `dxgkrnl!RtlWriteULong64ToUser`
 - **Syscall Reach:** `win32u!NtFlipObjectConsumerQueryBufferInfo`
 - **Callers (1 across corpus):** `dcomp!Flip::CFlipConsumer::ProcessAddBuffer`
-- **Signature:** `NTSTATUS NTAPI NtFlipObjectConsumerQueryBufferInfo(HANDLE ObjectHandle, const void* InputBuffer, PVOID OutputBuffer, PULONG64 OutputValue64)`
+- **Signature:** `NTSTATUS NTAPI NtFlipObjectConsumerQueryBufferInfo(HANDLE ObjectHandle, const void* InputBuffer, PVOID OutputBuffer, PULONG64 win32kOutput64)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 3 | `win32kOutput64` | `PULONG64` | `out` | `8/4B` | Writable `PULONG64` destination populated by `NtFlipObjectConsumerQueryBufferInfo` with Win32k syscall output data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
@@ -3127,8 +3127,8 @@ Opens a handle or reference to the target DWM Flip Object state or object; deleg
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 3 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 3 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -3149,7 +3149,7 @@ Graphics and windowing entry `NtFlipObjectPresentCancel` (Win32k syscall handled
 - **Direct Callees:** `dxgkrnl!RtlCopyFromUser`, `dxgkrnl!?ResolveHandle@FlipManagerObject@@KAJPEAXKDPEAPEAU1@@Z`, `dxgkrnl!?AcquireLockExclusive@CPushLock@@QEAAJXZ`, `dxgkrnl!?PresentCancel@CFlipManager@@QEAAJ_K@Z`, `dxgkrnl!?ReleaseLock@CPushLock@@QEBAXXZ`
 - **Syscall Reach:** `win32u!NtFlipObjectPresentCancel`
 - **Callers (2 across corpus):** `dcomp!CPresentationManager::CancelPresentsFrom`, `dcomp!Flip::CFlipProducer::PresentCancel`
-- **Signature:** `NTSTATUS NTAPI NtFlipObjectPresentCancel(HANDLE ObjectHandle, PULONG64 OutputValue64)`
+- **Signature:** `NTSTATUS NTAPI NtFlipObjectPresentCancel(HANDLE ObjectHandle, PULONG64 win32kOutput64)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3157,7 +3157,7 @@ Graphics and windowing entry `NtFlipObjectPresentCancel` (Win32k syscall handled
 | 1 | `win32kOutput64` | `PULONG64` | `out` | `8/4B` | Writable `PULONG64` destination populated by `NtFlipObjectPresentCancel` with Win32k syscall output data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtFlipObjectPresentCancel(nullptr, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -3175,7 +3175,7 @@ Graphics and windowing entry `NtFlipObjectQueryBufferAvailableEvent` (Win32k sys
 - **Direct Callees:** `dxgkrnl!RtlCopyFromUser`, `dxgkrnl!?ResolveHandle@FlipManagerObject@@KAJPEAXKDPEAPEAU1@@Z`, `dxgkrnl!?QueryBufferAvailableEvent@FlipManagerObject@@QEAAJ_KPEAPEAX@Z`, `dxgkrnl!RtlWriteULong64ToUser`
 - **Syscall Reach:** `win32u!NtFlipObjectQueryBufferAvailableEvent`
 - **Callers (2 across corpus):** `dcomp!Flip::CFlipProducer::GetPoolBufferAvailableEvent`, `dcomp!CPresentationBuffer::Initialize`
-- **Signature:** `NTSTATUS NTAPI NtFlipObjectQueryBufferAvailableEvent(HANDLE EventHandle, const void* InputBuffer, PULONG64 OutputValue64)`
+- **Signature:** `NTSTATUS NTAPI NtFlipObjectQueryBufferAvailableEvent(HANDLE EventHandle, const void* InputBuffer, PULONG64 win32kOutput64)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3208,7 +3208,7 @@ Graphics and windowing entry `NtFlipObjectQueryEndpointConnected` (Win32k syscal
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`
@@ -3260,7 +3260,7 @@ Graphics and windowing entry `NtFlipObjectQueryNextMessageToProducer` (Win32k sy
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`
@@ -3286,8 +3286,8 @@ Graphics and windowing entry `NtFlipObjectReadNextMessageToProducer` (Win32k sys
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
-| 1 | `ExPushLock` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying ex push lock. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `ExPushLock` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying ex push lock. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`
@@ -3368,7 +3368,7 @@ Graphics and windowing entry `NtFlipObjectSetContent` (Win32k syscall handled by
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 2 | `InputBuffer2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer2 input data. |
 | 3 | `NumberOfBytes` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of number of bytes. |
-| 4 | `FlipPropertyItem` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying flip property item. |
+| 4 | `FlipPropertyItem` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying flip property item. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -3465,11 +3465,11 @@ Graphics and windowing entry `NtGdiAddFontMemResourceEx` (Win32k syscall handled
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `FileView` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying file view. |
+| 0 | `FileView` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying file view. |
 | 1 | `CjSize` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of cj size. |
-| 2 | `DesignVector` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying design vector. |
+| 2 | `DesignVector` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying design vector. |
 | 3 | `NumFonts` | `PULONG` | `in` | `8/4B` | Pointer (`PULONG`) referencing num fonts storage. |
-| 4 | `NumFonts2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying num fonts2. |
+| 4 | `NumFonts2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying num fonts2. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -3498,7 +3498,7 @@ Graphics and windowing entry `NtGdiAddFontResourceW` (Win32k syscall handled by 
 | 2 | `Fl2` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying fl2. |
 | 3 | `Fl3` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying fl3. |
 | 4 | `Fl4` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying fl4. |
-| 5 | `DesignVector` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying design vector. |
+| 5 | `DesignVector` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying design vector. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -3545,7 +3545,7 @@ Graphics and windowing entry `NtGdiAddRemoteFontToDC` (Win32k syscall handled by
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `PageNumber` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying page number. |
 | 2 | `PageNumber2` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying page number2. |
-| 3 | `UniversalFontId` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying universal font id. |
+| 3 | `UniversalFontId` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying universal font id. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -3707,7 +3707,7 @@ Graphics and windowing entry `NtGdiBRUSHOBJ_DeleteRbrush` (Win32k syscall handle
 - **Direct Callees:** `win32kfull!?GreGetCurrentThread@@YAPEAU_GRETHREAD@@XZ`, `win32kfull!??0UMPDENGCALL@UMPDOBJ@@QEAA@PEAU_GRETHREAD@@@Z`, `win32kfull!??$GetDDIOBJ@U_BRUSHOBJ@@@UMPDOBJ@@QEAAPEAU_BRUSHOBJ@@PEAU1@@Z`, `win32kfull!??1UMPDENGCALL@UMPDOBJ@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtGdiBRUSHOBJ_DeleteRbrush`
 - **Callers (2 across corpus):** `gdi32full!GdiPrinterThunk`, `gdi32full!NtGdiBRUSHOBJ_DeleteRbrush`
-- **Signature:** `ULONG_PTR NTAPI NtGdiBRUSHOBJ_DeleteRbrush(ULONG_PTR BRUSHOBJ_DeleteRbrushObject, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiBRUSHOBJ_DeleteRbrush(ULONG_PTR BRUSHOBJ_DeleteRbrushObject, ULONG_PTR win32kAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3829,7 +3829,7 @@ Graphics and windowing entry `NtGdiBeginGdiRendering` (Win32k syscall handled by
 - **Direct Callees:** `win32kfull!GreBeginGdiRenderingToDxSurface`
 - **Syscall Reach:** `win32u!NtGdiBeginGdiRendering`
 - **Callers (2 across corpus):** `gdi32!NtGdiBeginGdiRendering_0`, `gdi32full!NtGdiBeginGdiRendering`
-- **Signature:** `ULONG_PTR NTAPI NtGdiBeginGdiRendering(ULONG_PTR GdiRenderingContext, ULONG_PTR Parameter, ULONG_PTR Parameter2)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiBeginGdiRendering(ULONG_PTR GdiRenderingContext, ULONG_PTR win32kAttribute, ULONG_PTR win32kControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4041,18 +4041,18 @@ Graphics and windowing entry `NtGdiCheckBitmapBits` (Win32k syscall handled by `
 - **Direct Callees:** `win32kfull!??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!?GrepCheckBitmapBits@@YAHAEAVXDCOBJ@@PEAXPEAU_DEVBITMAPINFO@@1PEAE@Z`, `win32kfull!??1APIDCOBJ@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtGdiCheckBitmapBits`
 - **Callers (2 across corpus):** `gdi32full!CheckColorsInGamut`, `gdi32full!NtGdiCheckBitmapBits`
-- **Signature:** `ULONG_PTR NTAPI NtGdiCheckBitmapBits(HDC DcHandle, PVOID RGBTriple, PVOID RGBTriple2, ULONG_PTR Parameter, ULONG Count, ULONG_PTR Parameter2, ULONG Count2, PVOID DlpBuffer)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiCheckBitmapBits(HDC DcHandle, PVOID RGBTriple, PVOID RGBTriple2, ULONG_PTR surfaceExtent, ULONG Count, ULONG_PTR surfaceAuxData, ULONG Count2, PVOID DlpBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `RGBTriple` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying rgb triple. |
-| 2 | `RGBTriple2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying rgb triple2. |
-| 3 | `__int64` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument (`__int64`) recovered from cross-module export declaration for bitmap or surface routine `NtGdiCheckBitmapBits`. |
+| 1 | `RGBTriple` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying rgb triple. |
+| 2 | `RGBTriple2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying rgb triple2. |
+| 3 | `surfaceExtent` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` bitmap or surface argument consumed by `NtGdiCheckBitmapBits` when dispatching through `??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`. |
 | 4 | `Count` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of count. |
 | 5 | `surfaceAuxData` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` bitmap or surface argument consumed by `NtGdiCheckBitmapBits` when dispatching through `??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`. |
 | 6 | `Count2` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of count2. |
-| 7 | `DlpBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying dlp buffer. |
+| 7 | `DlpBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying dlp buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -4153,7 +4153,7 @@ Graphics and windowing entry `NtGdiColorCorrectPalette` (Win32k syscall handled 
 | 1 | `PaletteHandle` | `HPALETTE` | `in` | `8/4B` | Value parameter (`HPALETTE`) specifying palette handle. |
 | 2 | `DeFirst` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying de first. |
 | 3 | `OutputBufferLength` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of output buffer length. |
-| 4 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 4 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 5 | `OutputBufferLength2` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of output buffer length2. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -4255,7 +4255,7 @@ Graphics and windowing entry `NtGdiConfigureOPMProtectedOutput` (Win32k syscall 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 0 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 1 | `Source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
 | 2 | `NumberOfBytes` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of number of bytes. |
 | 3 | `Source2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source2 input data. |
@@ -4339,7 +4339,7 @@ Graphics and windowing entry `NtGdiCreateBitmapFromDxSurface` (Win32k syscall ha
 | 1 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 | 2 | `Value2` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value2. |
 | 3 | `Value3` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value3. |
-| 4 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 4 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -4369,7 +4369,7 @@ Graphics and windowing entry `NtGdiCreateBitmapFromDxSurface2` (Win32k syscall h
 | 3 | `Value3` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value3. |
 | 4 | `Value4` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value4. |
 | 5 | `Value5` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value5. |
-| 6 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 6 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -4436,17 +4436,17 @@ Graphics and windowing entry `NtGdiCreateColorTransform` (Win32k syscall handled
 - **Direct Callees:** `win32kfull!memset_0`, `win32kfull!??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!?GrepCreateColorTransform@@YAPEAXAEAVXDCOBJ@@PEAUtagLOGCOLORSPACEW@@PEAXK2K2K@Z`, `win32kfull!??1APIDCOBJ@@QEAA@XZ`, `win32kfull!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtGdiCreateColorTransform`
 - **Callers (2 across corpus):** `gdi32full!IcmCreateColorTransform`, `gdi32full!NtGdiCreateColorTransform`
-- **Signature:** `ULONG_PTR NTAPI NtGdiCreateColorTransform(HDC DcHandle, const void* InputBlock16, PVOID OutputBuffer, ULONG OptionValue, PVOID OutputBuffer2, ULONG_PTR Enabled, PVOID OutputBuffer3, ULONG_PTR Enabled2)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiCreateColorTransform(HDC DcHandle, const void* InputBlock16, PVOID OutputBuffer, ULONG paintOptions, PVOID OutputBuffer2, ULONG_PTR Enabled, PVOID OutputBuffer3, ULONG_PTR Enabled2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `InputBlock16` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input block16 input data. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 3 | `paintOptions` | `ULONG` | `in, opt` | `4/4B` | `ULONG` argument forwarded by `NtGdiCreateColorTransform` directly into `GrepSecureVirtualMemory` (slot 1) during brush, pen, or color state processing. |
-| 4 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 4 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 | 5 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
-| 6 | `OutputBuffer3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer3. |
+| 6 | `OutputBuffer3` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer3. |
 | 7 | `Enabled2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled2. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -4551,8 +4551,8 @@ Graphics and windowing entry `NtGdiCreateDIBSection` (Win32k syscall handled by 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `SectionHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target section handle. |
-| 2 | `Bits` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying bits. |
-| 3 | `BitmapInfo` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying bitmap info. |
+| 2 | `Bits` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying bits. |
+| 3 | `BitmapInfo` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying bitmap info. |
 | 4 | `Usage` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying usage. |
 | 5 | `Usage2` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying usage2. |
 | 6 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
@@ -4577,7 +4577,7 @@ Graphics and windowing entry `NtGdiCreateDIBitmapInternal` (Win32k syscall handl
 - **Direct Callees:** `win32kfull!?bCaptureBitmapInfo@@YAHPEAUtagBITMAPINFO@@KIPEAPEAU1@@Z`, `win32kfull!??0OPTAPIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!?GrepCreateDIBitmapReal@@YAPEAUHBITMAP__@@AEAVOPTAPIDCOBJ@@KAEAV?$umptr_r@E@@PEAUtagBITMAPINFO@@KIPEAXK3K_KPEAPEAX@Z`, `win32kfull!??1OPTAPIDCOBJ@@QEAA@XZ`, `win32kfull!?GrepCreateDIBitmapComp@@YAPEAUHBITMAP__@@AEAVOPTAPIDCOBJ@@HHKAEAV?$umptr_r@E@@PEAUtagBITMAPINFO@@KIPEAX@Z`, `win32kfull!?init_probe@?$umptr_r@E@@SA?AV1@PEAE_K1@Z`
 - **Syscall Reach:** `win32u!NtGdiCreateDIBitmapInternal`
 - **Callers (2 across corpus):** `gdi32full!CreateDIBitmap`, `gdi32full!NtGdiCreateDIBitmapInternal`
-- **Signature:** `ULONG_PTR NTAPI NtGdiCreateDIBitmapInternal(HDC DcHandle, LONG Value, LONG Value2, ULONG Init, const void* PjBits, PVOID BitmapInfo, ULONG Usage, const void* Pbmi, ULONG_PTR Parameter, ULONG_PTR UnusedArg10, PVOID OutputBuffer)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiCreateDIBitmapInternal(HDC DcHandle, LONG Value, LONG Value2, ULONG Init, const void* PjBits, PVOID BitmapInfo, ULONG Usage, const void* Pbmi, ULONG_PTR surfaceSubject, ULONG_PTR reservedAbiField, PVOID OutputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4586,12 +4586,12 @@ Graphics and windowing entry `NtGdiCreateDIBitmapInternal` (Win32k syscall handl
 | 2 | `Value2` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value2. |
 | 3 | `Init` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying init. |
 | 4 | `PjBits` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying pj bits input data. |
-| 5 | `BitmapInfo` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying bitmap info. |
+| 5 | `BitmapInfo` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying bitmap info. |
 | 6 | `Usage` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying usage. |
 | 7 | `Pbmi` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying pbmi input data. |
 | 8 | `surfaceSubject` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` bitmap or surface argument consumed by `NtGdiCreateDIBitmapInternal` when dispatching through `?bCaptureBitmapInfo@@YAHPEAUtagBITMAPINFO@@KIPEAPEAU1@@Z`. |
 | 9 | `reservedAbiField` | `ULONG_PTR` | `in` | `8/4B` | Reserved `ULONG_PTR` ABI slot not read by `NtGdiCreateDIBitmapInternal` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
-| 10 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 10 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -4711,12 +4711,12 @@ Graphics and windowing entry `NtGdiCreateOPMProtectedOutput` (Win32k syscall han
 - **Direct Callees:** `win32kbase!AcquireCriticalSectionCheckStateAndUpdateGraphicsDeviceList`, `win32kbase!?CreateProtectedOutput@COPM@@QEAAJW4_DXGKMDT_OPM_VIDEO_OUTPUT_SEMANTICS@@AEAU_LUID@@KPEAPEAXPEAH@Z`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`, `win32kbase!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtGdiCreateOPMProtectedOutput`
 - **Callers (2 across corpus):** `gdi32!NtGdiCreateOPMProtectedOutput_0`, `gdi32full!NtGdiCreateOPMProtectedOutput`
-- **Signature:** `ULONG_PTR NTAPI NtGdiCreateOPMProtectedOutput(PVOID InputBuffer, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiCreateOPMProtectedOutput(PVOID InputBuffer, PVOID Address)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `InputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying input buffer. |
-| 1 | `Address` | `PVOID` | `out` | `4/4B` | `PVOID` argument forwarded by `NtGdiCreateOPMProtectedOutput` directly into `AcquireCriticalSectionCheckStateAndUpdateGraphicsDeviceList` (slot 1) during Win32k syscall processing. |
+| 0 | `InputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying input buffer. |
+| 1 | `Address` | `PVOID` | `out` | `8/4B` | `PVOID` argument forwarded by `NtGdiCreateOPMProtectedOutput` directly into `AcquireCriticalSectionCheckStateAndUpdateGraphicsDeviceList` (slot 1) during Win32k syscall processing. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_NO_MATCH`
@@ -4744,7 +4744,7 @@ Graphics and windowing entry `NtGdiCreateOPMProtectedOutputs` (Win32k syscall ha
 | 1 | `String1Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of string1 length. |
 | 2 | `Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of length. |
 | 3 | `ResultLength` | `PULONG` | `inout` | `8/4B` | Pointer (`PULONG`) to caller-supplied storage receiving result length on output. |
-| 4 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 4 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -4767,7 +4767,7 @@ Graphics and windowing entry `NtGdiCreatePaletteInternal` (Win32k syscall handle
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Plpal` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying plpal. |
+| 0 | `Plpal` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying plpal. |
 | 1 | `BufferSize` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of buffer size. |
 
 - **Returns:** Returns `ULONG_PTR`.
@@ -4787,7 +4787,7 @@ Graphics and windowing entry `NtGdiCreatePatternBrushInternal` (Win32k syscall h
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Syscall Reach:** `win32u!NtGdiCreatePatternBrushInternal`
 - **Callers (3 across corpus):** `gdi32full!CreateBrush`, `gdi32full!CreatePatternBrush`, `gdi32full!NtGdiCreatePatternBrushInternal`
-- **Signature:** `ULONG_PTR NTAPI NtGdiCreatePatternBrushInternal(HBITMAP BitmapHandle, ULONG_PTR Parameter, ULONG_PTR Parameter2)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiCreatePatternBrushInternal(HBITMAP BitmapHandle, ULONG_PTR paintAttribute, ULONG_PTR paintControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4813,14 +4813,14 @@ Graphics and windowing entry `NtGdiCreatePen` (Win32k syscall handled by `win32k
 - **Direct Callees:** `win32kfull!GreExtCreatePen`
 - **Syscall Reach:** `win32u!NtGdiCreatePen`
 - **Callers (2 across corpus):** `gdi32full!CreatePen`, `gdi32full!NtGdiCreatePen`
-- **Signature:** `ULONG_PTR NTAPI NtGdiCreatePen(ULONG_PTR Style, ULONG_PTR Width, ULONG_PTR Color, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiCreatePen(ULONG_PTR Style, ULONG_PTR Width, ULONG_PTR Color, ULONG_PTR paintExtent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Style` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying style. |
 | 1 | `Width` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying width. |
 | 2 | `Color` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying color. |
-| 3 | `__int64` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument (`__int64`) recovered from cross-module export declaration for brush, pen, or color state routine `NtGdiCreatePen`. |
+| 3 | `paintExtent` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` brush, pen, or color state argument consumed by `NtGdiCreatePen` when dispatching through `GreExtCreatePen`. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -4896,7 +4896,7 @@ Graphics and windowing entry `NtGdiCreateServerMetaFile` (Win32k syscall handled
 - **Direct Callees:** `win32kfull!?InterlockedDecrementExclusiveLockCount@OBJECT@@QEAAXXZ`
 - **Syscall Reach:** `win32u!NtGdiCreateServerMetaFile`
 - **Callers (3 across corpus):** `gdi32full!GdiConvertEnhMetaFile`, `gdi32full!GdiConvertMetaFilePict`, `gdi32full!NtGdiCreateServerMetaFile`
-- **Signature:** `ULONG_PTR NTAPI NtGdiCreateServerMetaFile(ULONG_PTR ServerMetaFileContext, ULONG OptionValue, const void* InputBuffer, ULONG_PTR Length, ULONG_PTR Parameter, ULONG_PTR Parameter2)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiCreateServerMetaFile(ULONG_PTR ServerMetaFileContext, ULONG deviceLength, const void* InputBuffer, ULONG_PTR Length, ULONG_PTR deviceContext, ULONG_PTR deviceAuxData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4925,14 +4925,14 @@ Graphics and windowing entry `NtGdiCreateSessionMappedDIBSection` (Win32k syscal
 - **Direct Callees:** `win32kfull!?bCaptureBitmapInfo@@YAHPEAUtagBITMAPINFO@@KIPEAPEAU1@@Z`, `win32kfull!GreGetBitmapBitsSize`, `win32kfull!GreCreateDIBitmapReal`
 - **Syscall Reach:** `win32u!NtGdiCreateSessionMappedDIBSection`
 - **Callers (2 across corpus):** `gdi32full!CreateDIBSectionInternal`, `gdi32full!NtGdiCreateSessionMappedDIBSection`
-- **Signature:** `ULONG_PTR NTAPI NtGdiCreateSessionMappedDIBSection(HDC DcHandle, ULONG_PTR Parameter, PVOID Bits, PVOID BitmapInfo, ULONG Usage, ULONG Usage2, ULONG_PTR Flags, const void* Pbmi)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiCreateSessionMappedDIBSection(HDC DcHandle, ULONG_PTR Handle, PVOID Bits, PVOID BitmapInfo, ULONG Usage, ULONG Usage2, ULONG_PTR Flags, const void* Pbmi)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `__int64` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument forwarded by `NtGdiCreateSessionMappedDIBSection` directly into `GreCreateDIBitmapReal` (slot 7) during Win32k syscall processing. |
-| 2 | `Bits` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying bits. |
-| 3 | `BitmapInfo` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying bitmap info. |
+| 1 | `Handle` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument forwarded by `NtGdiCreateSessionMappedDIBSection` directly into `GreCreateDIBitmapReal` (slot 7) during Win32k syscall processing. |
+| 2 | `Bits` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying bits. |
+| 3 | `BitmapInfo` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying bitmap info. |
 | 4 | `Usage` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying usage. |
 | 5 | `Usage2` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying usage2. |
 | 6 | `Flags` | `ULONG_PTR` | `in` | `8/4B` | Bitmask or mode selector (`ULONG_PTR`) controlling flags behavior. |
@@ -4980,7 +4980,7 @@ Graphics and windowing entry `NtGdiDDCCIGetCapabilitiesString` (Win32k syscall h
 - **Direct Callees:** `win32kfull!?GetHandleObject@?$CMonitorHandleTable@VCPhysicalMonitorHandle@@PEAX@OPM@@QEAAJPEAXPEAPEAVCPhysicalMonitorHandle@@@Z`, `win32kfull!?DdcciGetCapabilitiesString@CPhysicalMonitorHandle@@QEAAJPEADK@Z`
 - **Syscall Reach:** `win32u!NtGdiDDCCIGetCapabilitiesString`
 - **Callers (2 across corpus):** `gdi32!NtGdiDDCCIGetCapabilitiesString_0`, `gdi32full!NtGdiDDCCIGetCapabilitiesString`
-- **Signature:** `ULONG_PTR NTAPI NtGdiDDCCIGetCapabilitiesString(ULONG OptionValue, ULONG OptionValue2, ULONG Enabled)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiDDCCIGetCapabilitiesString(ULONG deviceOptions, ULONG deviceOptionsPrimary, ULONG Enabled)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5006,12 +5006,12 @@ Graphics and windowing entry `NtGdiDDCCIGetCapabilitiesStringLength` (Win32k sys
 - **Direct Callees:** `win32kfull!?DdcciGetCapabilitiesStringLength@CMonitorAPI@@QEAAJPEAXPEAK@Z`
 - **Syscall Reach:** `win32u!NtGdiDDCCIGetCapabilitiesStringLength`
 - **Callers (2 across corpus):** `gdi32!NtGdiDDCCIGetCapabilitiesStringLength_0`, `gdi32full!NtGdiDDCCIGetCapabilitiesStringLength`
-- **Signature:** `ULONG_PTR NTAPI NtGdiDDCCIGetCapabilitiesStringLength(ULONG OptionValue, PVOID OutputBuffer)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiDDCCIGetCapabilitiesStringLength(ULONG deviceOptions, PVOID OutputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `deviceOptions` | `ULONG` | `in, opt` | `4/4B` | `ULONG` argument forwarded by `NtGdiDDCCIGetCapabilitiesStringLength` directly into `W32GetSessionState` (slot 0) during GDI device context or spool processing. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -5031,12 +5031,12 @@ Graphics and windowing entry `NtGdiDDCCIGetTimingReport` (Win32k syscall handled
 - **Direct Callees:** `win32kfull!?DdcciGetTimingReport@CMonitorAPI@@QEAAJPEAXPEAU_MC_TIMING_REPORT@@@Z`
 - **Syscall Reach:** `win32u!NtGdiDDCCIGetTimingReport`
 - **Callers (2 across corpus):** `gdi32!NtGdiDDCCIGetTimingReport_0`, `gdi32full!NtGdiDDCCIGetTimingReport`
-- **Signature:** `ULONG_PTR NTAPI NtGdiDDCCIGetTimingReport(ULONG OptionValue, PVOID OutputBuffer)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiDDCCIGetTimingReport(ULONG deviceOptions, PVOID OutputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `deviceOptions` | `ULONG` | `in, opt` | `4/4B` | `ULONG` argument forwarded by `NtGdiDDCCIGetTimingReport` directly into `W32GetSessionState` (slot 0) during GDI device context or spool processing. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -5056,15 +5056,15 @@ Graphics and windowing entry `NtGdiDDCCIGetVCPFeature` (Win32k syscall handled b
 - **Direct Callees:** `win32kfull!?DdcciGetVCPFeature@CMonitorAPI@@QEAAJPEAXKPEAW4_MC_VCP_CODE_TYPE@@PEAK2@Z`
 - **Syscall Reach:** `win32u!NtGdiDDCCIGetVCPFeature`
 - **Callers (2 across corpus):** `gdi32!NtGdiDDCCIGetVCPFeature_0`, `gdi32full!NtGdiDDCCIGetVCPFeature`
-- **Signature:** `ULONG_PTR NTAPI NtGdiDDCCIGetVCPFeature(ULONG OptionValue, ULONG Value, PVOID OutputBuffer, PVOID OutputBuffer2, PVOID OutputBuffer3)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiDDCCIGetVCPFeature(ULONG deviceOptions, ULONG Value, PVOID OutputBuffer, PVOID OutputBuffer2, PVOID OutputBuffer3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `deviceOptions` | `ULONG` | `in, opt` | `4/4B` | `ULONG` GDI device context or spool argument consumed by `NtGdiDDCCIGetVCPFeature` when dispatching through `?DdcciGetVCPFeature@CMonitorAPI@@QEAAJPEAXKPEAW4_MC_VCP_CODE_TYPE@@PEAK2@Z`. |
 | 1 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 3 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
-| 4 | `OutputBuffer3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer3. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 3 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 4 | `OutputBuffer3` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer3. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -5084,7 +5084,7 @@ Graphics and windowing entry `NtGdiDDCCISaveCurrentSettings` (Win32k syscall han
 - **Direct Callees:** `win32kfull!?DdcciSaveCurrentSettings@CMonitorAPI@@QEAAJPEAX@Z`
 - **Syscall Reach:** `win32u!NtGdiDDCCISaveCurrentSettings`
 - **Callers (2 across corpus):** `gdi32!NtGdiDDCCISaveCurrentSettings_0`, `gdi32full!NtGdiDDCCISaveCurrentSettings`
-- **Signature:** `ULONG_PTR NTAPI NtGdiDDCCISaveCurrentSettings(ULONG OptionValue)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiDDCCISaveCurrentSettings(ULONG deviceOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5108,7 +5108,7 @@ Graphics and windowing entry `NtGdiDDCCISetVCPFeature` (Win32k syscall handled b
 - **Direct Callees:** `win32kfull!?GetHandleObject@?$CMonitorHandleTable@VCPhysicalMonitorHandle@@PEAX@OPM@@QEAAJPEAXPEAPEAVCPhysicalMonitorHandle@@@Z`, `win32kfull!?DdcciSetVCPFeature@CPhysicalMonitorHandle@@QEAAJKK@Z`
 - **Syscall Reach:** `win32u!NtGdiDDCCISetVCPFeature`
 - **Callers (2 across corpus):** `gdi32!NtGdiDDCCISetVCPFeature_0`, `gdi32full!NtGdiDDCCISetVCPFeature`
-- **Signature:** `ULONG_PTR NTAPI NtGdiDDCCISetVCPFeature(ULONG OptionValue, ULONG Value, ULONG Flags)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiDDCCISetVCPFeature(ULONG deviceOptions, ULONG Value, ULONG Flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5140,7 +5140,7 @@ Graphics and windowing entry `NtGdiDdCreateFullscreenSprite` (Win32k syscall han
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 3 | `DcHandle2` | `PHDC` | `inout` | `8/4B` | Pointer (`PHDC`) referencing dc handle2 storage. |
 
 - **Returns:** Returns `ULONG_PTR`.
@@ -5167,7 +5167,7 @@ Graphics and windowing entry `NtGdiDdDDIAbandonSwapChain` (Win32k syscall handle
 | 0 | `AbandonSwapChainData` | `const void*` | `in, opt` | `8/4B` | Read-only pointer (`const void*`) supplying abandon swap chain data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIAbandonSwapChain(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5190,7 +5190,7 @@ The D3DKMTAcquireKeyedMutex function acquires a keyed mutex object. In `win32u.d
 | 0 | `AcquireKeyedMutexData` | `D3DKMT_ACQUIREKEYEDMUTEX*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_ACQUIREKEYEDMUTEX structure that specifies the keyed mutex object to acquire. |
 
 - **Returns:** D3DKMTAcquireKeyedMutex returns one of the following values: | Return code | Description | |:--|:--| | STATUS_SUCCESS | The keyed mutex object was successfully acquired.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIAcquireKeyedMutex(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5213,7 +5213,7 @@ Acquires a keyed mutex object that includes private data. In `win32u.dll`, it ac
 | 0 | `AcquireKeyedMutexData` | `D3DKMT_ACQUIREKEYEDMUTEX*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_ACQUIREKEYEDMUTEX2 structure that specifies the keyed mutex object to acquire. |
 
 - **Returns:** Returns one of the following values: | Return code | Description | |:--|:--| | STATUS_SUCCESS | The keyed mutex object was successfully acquired.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIAcquireKeyedMutex2(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5236,7 +5236,7 @@ Graphics and windowing entry `NtGdiDdDDIAcquireSwapChain` (Win32k syscall handle
 | 0 | `AcquireSwapChainData` | `const void*` | `in, opt` | `8/4B` | Read-only pointer (`const void*`) supplying acquire swap chain data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `STATUS_PENDING`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIAcquireSwapChain(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5259,7 +5259,7 @@ Graphics and windowing entry `NtGdiDdDDIAddSurfaceToSwapChain` (Win32k syscall h
 | 0 | `AddSurfaceToSwapChainData` | `const void*` | `in, opt` | `8/4B` | Read-only pointer (`const void*`) supplying add surface to swap chain data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_RESOURCEMANAGER_READ_ONLY`, `STATUS_INTERRUPT_STILL_CONNECTED`, `STATUS_ABANDONED`, `STATUS_NOT_SUPPORTED`, `STATUS_RING_PREVIOUSLY_ABOVE_QUOTA`, `STATUS_TRANSLATION_COMPLETE`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_RESOURCEMANAGER_READ_ONLY`, `STATUS_INTERRUPT_STILL_CONNECTED`, `STATUS_ABANDONED`, `STATUS_NOT_SUPPORTED`, `STATUS_RING_PREVIOUSLY_ABOVE_QUOTA`, `STATUS_TRANSLATION_COMPLETE`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIAddSurfaceToSwapChain(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5282,7 +5282,7 @@ Adjusts full screen gamma. In `win32u.dll`, it accepts 1 parameter(s) (`AdjustFu
 | 0 | `AdjustFullscreenGammaData` | `D3DKMT_ADJUSTFULLSCREENGAMMA*` | `in` | `8/4B` | Pointer to a D3DKMT_ADJUSTFULLSCREENGAMMA structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OPLOCK_HANDLE_CLOSED`, `STATUS_KERNEL_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_OPLOCK_HANDLE_CLOSED`, `STATUS_KERNEL_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIAdjustFullscreenGamma(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5303,10 +5303,10 @@ Graphics and windowing entry `NtGdiDdDDICacheHybridQueryValue` (Win32k syscall h
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `CacheHybridQueryValueData` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying cache hybrid query value data. |
+| 0 | `CacheHybridQueryValueData` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying cache hybrid query value data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICacheHybridQueryValue({});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5330,7 +5330,7 @@ Changes video memory reservation. In `win32u.dll`, it accepts 1 parameter(s) (`C
 | 0 | `ChangeVideoMemoryReservationData` | `CONST D3DKMT_CHANGEVIDEOMEMORYRESERVATION*` | `in` | `8/4B` | Pointer to a D3DKMT_CHANGEVIDEOMEMORYRESERVATION structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIChangeVideoMemoryReservation(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5349,7 +5349,7 @@ The D3DKMTCheckExclusiveOwnership function checks whether any kernel device obje
 - **Signature:** `BOOLEAN NTAPI NtGdiDdDDICheckExclusiveOwnership()`
 
 - **Returns:** D3DKMTCheckExclusiveOwnership returns a Boolean value that indicates TRUE if any kernel device object in the operating system has an exclusive level of ownership of any video present sources and FALSE otherwise.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICheckExclusiveOwnership();
 if (res.has_value()) { /* consume *res */ }
@@ -5372,7 +5372,7 @@ The D3DKMTCheckMonitorPowerState function verifies the power state of a monitor.
 | 0 | `CheckMonitorPowerStateData` | `CONST D3DKMT_CHECKMONITORPOWERSTATE*` | `in` | `8/4B` | A pointer to a D3DKMT_CHECKMONITORPOWERSTATE structure that describes the connection to the monitor for which to check the power state. |
 
 - **Returns:** D3DKMTCheckMonitorPowerState returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The power state of the monitor was successfully verified.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_GRAPHICS_PRESENT_OCCLUDED`, `STATUS_NOT_SUPPORTED`, `STATUS_GRAPHICS_PRESENT_MODE_CHANGED`, `STATUS_DEVICE_REMOVED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_GRAPHICS_PRESENT_OCCLUDED`, `STATUS_NOT_SUPPORTED`, `STATUS_GRAPHICS_PRESENT_MODE_CHANGED`, `STATUS_DEVICE_REMOVED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICheckMonitorPowerState(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5395,7 +5395,7 @@ Checks multiplane overlay support. In `win32u.dll`, it accepts 1 parameter(s) (`
 | 0 | `CheckMultiPlaneOverlaySupportData` | `D3DKMT_CHECKMULTIPLANEOVERLAYSUPPORT*` | `in` | `8/4B` | Pointer to a D3DKMT_CHECKMULTIPLANEOVERLAYSUPPORT structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICheckMultiPlaneOverlaySupport(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5418,7 +5418,7 @@ The D3DKMTCheckMultiPlaneOverlaySupport2 function checks details on support for 
 | 0 | `CheckMultiPlaneOverlaySupportData` | `D3DKMT_CHECKMULTIPLANEOVERLAYSUPPORT*` | `in` | `8/4B` | Pointer to a D3DKMT_CHECKMULTIPLANEOVERLAYSUPPORT2 structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICheckMultiPlaneOverlaySupport2(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5442,7 +5442,7 @@ The D3DKMTCheckMultiPlaneOverlaySupport3 function checks details on support for 
 | 0 | `CheckMultiPlaneOverlaySupportData` | `D3DKMT_CHECKMULTIPLANEOVERLAYSUPPORT*` | `in` | `8/4B` | Pointer to a D3DKMT_CHECKMULTIPLANEOVERLAYSUPPORT3 structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICheckMultiPlaneOverlaySupport3(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5465,7 +5465,7 @@ The D3DKMTCheckOcclusion function verifies whether the client area of a window i
 | 0 | `CheckOcclusionData` | `CONST D3DKMT_CHECKOCCLUSION*` | `in` | `8/4B` | A pointer to a D3DKMT_CHECKOCCLUSION structure that describes parameters for checking occlusion. |
 
 - **Returns:** D3DKMTCheckOcclusion returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The client area of the window is not occluded.
-- **Possible Error / Status Codes:** `STATUS_GRAPHICS_PRESENT_OCCLUDED`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_GRAPHICS_PRESENT_OCCLUDED`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICheckOcclusion(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5488,7 +5488,7 @@ The D3DKMTCheckSharedResourceAccess function determines if a process can access 
 | 0 | `CheckSharedResourceAccessData` | `CONST D3DKMT_CHECKSHAREDRESOURCEACCESS*` | `in` | `8/4B` | A pointer to a D3DKMT_CHECKSHAREDRESOURCEACCESS structure that specifies parameters to determine if a process can access a shared resource. |
 
 - **Returns:** D3DKMTCheckSharedResourceAccess returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The shared resource can be accessed by the process.
-- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICheckSharedResourceAccess(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5511,7 +5511,7 @@ The D3DKMTCheckVidPnExclusiveOwnership function determines the video present sou
 | 0 | `CheckVidPnExclusiveOwnershipData` | `CONST D3DKMT_CHECKVIDPNEXCLUSIVEOWNERSHIP*` | `in` | `8/4B` | A pointer to a D3DKMT_CHECKVIDPNEXCLUSIVEOWNERSHIP structure that describes the parameters to determine exclusive VidPN ownership. |
 
 - **Returns:** D3DKMTCheckVidPnExclusiveOwnership returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | Exclusive ownership of the VidPN was successfully determined.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_GRAPHICS_PRESENT_OCCLUDED`, `STATUS_GRAPHICS_PRESENT_MODE_CHANGED`, `STATUS_DEVICE_REMOVED`, `STATUS_GRAPHICS_PRESENT_UNOCCLUDED`, `STATUS_SUCCESS`, `STATUS_GRAPHICS_VIDPN_SOURCE_IN_USE`, `STATUS_GRAPHICS_INVALID_VIDEO_PRESENT_SOURCE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_GRAPHICS_PRESENT_OCCLUDED`, `STATUS_GRAPHICS_PRESENT_MODE_CHANGED`, `STATUS_DEVICE_REMOVED`, `STATUS_GRAPHICS_PRESENT_UNOCCLUDED`, `STATUS_GRAPHICS_VIDPN_SOURCE_IN_USE`, `STATUS_GRAPHICS_INVALID_VIDEO_PRESENT_SOURCE`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICheckVidPnExclusiveOwnership(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5535,7 +5535,7 @@ The D3DKMTCloseAdapter function closes an adapter that was previously opened by 
 | 0 | `CloseAdapterData` | `CONST D3DKMT_CLOSEADAPTER*` | `in` | `8/4B` | Pointer to a D3DKMT_CLOSEADAPTER structure that specifies the adapter to close. |
 
 - **Returns:** D3DKMTCloseAdapter returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The adapter was closed successfully.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICloseAdapter(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5559,7 +5559,7 @@ The D3DKMTConfigureSharedResource function configures a shared resource.
 | 0 | `ConfigureSharedResourceData` | `CONST D3DKMT_CONFIGURESHAREDRESOURCE*` | `in` | `8/4B` | A pointer to a D3DKMT_CONFIGURESHAREDRESOURCE structure that specifies parameters to configure the shared resource. |
 
 - **Returns:** D3DKMTConfigureSharedResource returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The shared resource was successfully configured.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIConfigureSharedResource(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5583,7 +5583,7 @@ The D3DKMTCreateAllocation function creates or adds allocations of system or vid
 | 0 | `CreateAllocationData` | `D3DKMT_CREATEALLOCATION*` | `in` | `8/4B` | [in, out] pData: A pointer to a D3DKMT_CREATEALLOCATION structure that contains information for creating allocations. |
 
 - **Returns:** D3DKMTCreateAllocation returns STATUS_SUCCESS if the operation succeeds. Otherwise, it might return an NTSTATUS code such as one of the following values: | Return code | Description | | ----------- | ----------- | | STATUS_DEVICE_REMOVED | The graphics adapter was stopped or the display device was...
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NO_VIDEO_MEMORY`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NO_VIDEO_MEMORY`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICreateAllocation(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5606,7 +5606,7 @@ Graphics and windowing entry `NtGdiDdDDICreateBundleObject` (Win32k syscall hand
 | 0 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICreateBundleObject(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5629,7 +5629,7 @@ The D3DKMTCreateContext function creates a kernel-mode device context.
 | 0 | `CreateContextData` | `D3DKMT_CREATECONTEXT*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_CREATECONTEXT structure that describes the kernel-mode device context. |
 
 - **Returns:** D3DKMTCreateContext returns one of the following values: | Return code | Description | |:--|:--| | STATUS_SUCCESS | The device context was successfully created.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_DEVICE_REMOVED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICreateContext(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5652,7 +5652,7 @@ The D3DKMTCreateContextVirtual function creates a kernel mode device context tha
 | 0 | `CreateContextVirtualData` | `D3DKMT_CREATECONTEXTVIRTUAL*` | `in` | `8/4B` | pData* [in] A pointer to a D3DKMT_CREATECONTEXTVIRTUAL structure that describes the kernel-mode device context. |
 
 - **Returns:** |Return code|Description| |--- |--- | |STATUS_SUCCESS|The device context was successfully created.| |STATUS_DEVICE_REMOVED|The graphics adapter was stopped or the display device was reset.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined to be incorrect.|...
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICreateContextVirtual(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5676,7 +5676,7 @@ The D3DKMTCreateDCFromMemory function creates a display context from a specified
 | 0 | `CreateDCFromMemoryData` | `D3DKMT_CREATEDCFROMMEMORY*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_CREATEDCFROMMEMORY structure that describes parameters for creating a display context. |
 
 - **Returns:** D3DKMTCreateDCFromMemory returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The display context was successfully created.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined to be incorrect.| This function might also return other NTSTATUS...
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICreateDCFromMemory(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5699,7 +5699,7 @@ The D3DKMTCreateDevice function creates a kernel-mode device context.
 | 0 | `CreateDeviceData` | `D3DKMT_CREATEDEVICE*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_CREATEDEVICE structure that describes the kernel-mode device context. |
 
 - **Returns:** D3DKMTCreateDevice returns one of the following values: | Return code | Description | |:--|:--| | STATUS_SUCCESS | The device context was successfully created.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICreateDevice(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5721,7 +5721,7 @@ Used to create a new hardware context. In `win32u.dll`, it accepts 1 parameter(s
 | 0 | `CreateHwContextData` | `D3DKMT_CREATEHWCONTEXT*` | `in` | `8/4B` | createHwContext* [in, out] A structure holding the information needed to create a new hardware context. |
 
 - **Returns:** Returns STATUS_SUCCESS if called successfully.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICreateHwContext(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5744,7 +5744,7 @@ Dxgkrnl* calls D3DKMTCreateHwQueue to create a new hardware queue. In `win32u.dl
 | 0 | `CreateHwQueueData` | `D3DKMT_CREATEHWQUEUE*` | `in` | `8/4B` | [in/out] Pointer to a D3DKMT_CREATEHWQUEUE structure that describes the hardware queue to create. |
 
 - **Returns:** D3DKMTCreateHwQueue returns STATUS_SUCCESS upon successful completion. Otherwise, it returns an appropriate NSTATUS code.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICreateHwQueue(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5767,7 +5767,7 @@ The D3DKMTCreateKeyedMutex function creates a keyed mutex object. In `win32u.dll
 | 0 | `CreateKeyedMutexData` | `D3DKMT_CREATEKEYEDMUTEX*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_CREATEKEYEDMUTEX structure that describes a keyed mutex object to create. |
 
 - **Returns:** D3DKMTCreateKeyedMutex returns one of the following values: | Return code | Description | |:--|:--| | STATUS_SUCCESS | The keyed mutex object was successfully created.
-- **Possible Error / Status Codes:** `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICreateKeyedMutex(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5790,7 +5790,7 @@ Creates a keyed mutex object that includes private data. In `win32u.dll`, it acc
 | 0 | `CreateKeyedMutexData` | `D3DKMT_CREATEKEYEDMUTEX*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_CREATEKEYEDMUTEX2 structure that describes a keyed mutex object to create. |
 
 - **Returns:** Returns one of the following values: | Return code | Description | |:--|:--| | STATUS_SUCCESS | The keyed mutex object was successfully created.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_USER_APC`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_USER_APC`, `STATUS_DEVICE_REMOVED`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICreateKeyedMutex2(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5813,7 +5813,7 @@ Reserved for system use. Do not use in your driver. In `win32u.dll`, it accepts 
 | 0 | `CreateOutputDuplData` | `CONST D3DKMT_CREATE_OUTPUTDUPL*` | `out` | `8/4B` | Pointer (`CONST D3DKMT_CREATE_OUTPUTDUPL*`) to caller-supplied storage receiving create output dupl data on output. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICreateOutputDupl(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5836,7 +5836,7 @@ The D3DKMTCreateOverlay function creates a kernel-mode overlay object.
 | 0 | `CreateOverlayData` | `D3DKMT_CREATEOVERLAY*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_CREATEOVERLAY structure that describes overlay hardware. |
 
 - **Returns:** D3DKMTCreateOverlay returns one of the following values: | Return code | Description | |:--|:--| | STATUS_SUCCESS | The kernel-mode overlay object was successfully created.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_OPLOCK_HANDLE_CLOSED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_OPLOCK_HANDLE_CLOSED`, `STATUS_NO_MEMORY`, `STATUS_DEVICE_REMOVED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICreateOverlay(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5859,7 +5859,7 @@ D3DKMTCreatePagingQueue is used to create a device paging queue that can be used
 | 0 | `CreatePagingQueueData` | `D3DKMT_CREATEPAGINGQUEUE*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_CREATEPAGINGQUEUE structure that describes the operation. |
 
 - **Returns:** Returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The operation was performed successfully.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined to be incorrect.| This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICreatePagingQueue(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5883,7 +5883,7 @@ Used to create a protected session. In `win32u.dll`, it accepts 1 parameter(s) (
 | 0 | `CreateProtectedSessionData` | `D3DKMT_CREATEPROTECTEDSESSION*` | `in` | `8/4B` | D3dkmt_createprotectedsession* [in, out] Holds information to create a protected session. |
 
 - **Returns:** Returns STATUS_SUCCESS if completed successfully.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_VALID_STRONG_CODE_HASH`, `STATUS_WAIT_1`, `STATUS_WAIT_3`, `STATUS_OPLOCK_BREAK_IN_PROGRESS`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_USER_APC`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_VALID_STRONG_CODE_HASH`, `STATUS_WAIT_1`, `STATUS_WAIT_3`, `STATUS_OPLOCK_BREAK_IN_PROGRESS`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_USER_APC`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICreateProtectedSession(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5906,7 +5906,7 @@ Graphics and windowing entry `NtGdiDdDDICreateSwapChain` (Win32k syscall handled
 | 0 | `CreateSwapChainData` | `const void*` | `in, opt` | `8/4B` | Read-only pointer (`const void*`) supplying create swap chain data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_FILE_LOCKED_WITH_ONLY_READERS`, `STATUS_ABANDONED`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_OPLOCK_BREAK_IN_PROGRESS`, `STATUS_INVALID_PARAMETER`, `STATUS_CRASH_DUMP`, `STATUS_NOTHING_TO_TERMINATE`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_FILE_LOCKED_WITH_ONLY_READERS`, `STATUS_ABANDONED`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_OPLOCK_BREAK_IN_PROGRESS`, `STATUS_INVALID_PARAMETER`, `STATUS_CRASH_DUMP`, `STATUS_NOTHING_TO_TERMINATE`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICreateSwapChain(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5930,7 +5930,7 @@ The D3DKMTCreateSynchronizationObject function creates a kernel-mode synchroniza
 | 0 | `CreateSynchronizationObjectData` | `D3DKMT_CREATESYNCHRONIZATIONOBJECT*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_CREATESYNCHRONIZATIONOBJECT structure that describes a synchronization object. |
 
 - **Returns:** D3DKMTCreateSynchronizationObject returns one of the following values: | Return code | Description | |:--|:--| | STATUS_SUCCESS | The kernel-mode synchronization object was successfully created.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDICreateSynchronizationObject(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5950,10 +5950,10 @@ Graphics and windowing entry `NtGdiDdDDIDDisplayEnum` (Win32k syscall handled by
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `DdisplayEnum` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying ddisplay enum. |
+| 0 | `DdisplayEnum` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying ddisplay enum. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIDDisplayEnum({});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5976,7 +5976,7 @@ The D3DKMTDestroyAllocation function releases a resource, a list of allocations,
 | 0 | `DestroyAllocationData` | `CONST D3DKMT_DESTROYALLOCATION*` | `in` | `8/4B` | A pointer to a D3DKMT_DESTROYALLOCATION structure that contains information for releasing allocations. |
 
 - **Returns:** D3DKMTDestroyAllocation returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | Allocations were successfully released.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIDestroyAllocation(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5999,7 +5999,7 @@ The D3DKMTDestroyAllocation2 function releases a resource, a list of allocations
 | 0 | `DestroyAllocationData` | `CONST D3DKMT_DESTROYALLOCATION*` | `in` | `8/4B` | A pointer to a D3DKMT_DESTROYALLOCATION2 structure that contains information for releasing allocations. |
 
 - **Returns:** D3DKMTDestroyAllocation2 returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | Allocations were successfully released.
-- **Possible Error / Status Codes:** `STATUS_REPARSE`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_REPARSE`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIDestroyAllocation2(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6022,7 +6022,7 @@ The D3DKMTDestroyContext function releases a kernel-mode device context.
 | 0 | `DestroyContextData` | `CONST D3DKMT_DESTROYCONTEXT*` | `in` | `8/4B` | A pointer to a D3DKMT_DESTROYCONTEXT structure that contains the handle to the kernel-mode device context. |
 
 - **Returns:** D3DKMTDestroyContext returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The device context was successfully released.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIDestroyContext(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6046,7 +6046,7 @@ The D3DKMTDestroyDCFromMemory function releases the display context.
 | 0 | `DestroyDCFromMemoryData` | `CONST D3DKMT_DESTROYDCFROMMEMORY*` | `in` | `8/4B` | A pointer to a D3DKMT_DESTROYDCFROMMEMORY structure that contains handles to the display context and bitmap. |
 
 - **Returns:** D3DKMTDestroyDCFromMemory returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The device context was successfully released.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIDestroyDCFromMemory(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6069,7 +6069,7 @@ The D3DKMTDestroyDevice function releases a kernel-mode device context.
 | 0 | `DestroyDeviceData` | `CONST D3DKMT_DESTROYDEVICE*` | `in` | `8/4B` | A pointer to a D3DKMT_DESTROYDEVICE structure that contains the handle to the kernel-mode device context. |
 
 - **Returns:** D3DKMTDestroyDevice returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The device context was successfully released.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIDestroyDevice(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6091,7 +6091,7 @@ Used to destroy a hardware context. In `win32u.dll`, it accepts 1 parameter(s) (
 | 0 | `DestroyHwContextData` | `CONST D3DKMT_DESTROYHWCONTEXT*` | `in` | `8/4B` | A pointer to a D3DKMT_DESTROYHWCONTEXT structure holding the information needed to destroy a hardware context. |
 
 - **Returns:** The method returns STATUS_SUCCESS if the operation succeeds. Otherwise, this method might return an appropriate NTSTATUS error code.
-- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIDestroyHwContext(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6114,7 +6114,7 @@ Used to destroy a hardware queue. In `win32u.dll`, it accepts 1 parameter(s) (`D
 | 0 | `DestroyHwQueueData` | `CONST D3DKMT_DESTROYHWQUEUE*` | `in` | `8/4B` | A pointer to a D3DKMT_DESTROYHWQUEUE structure holding the information needed to destroy a hardware queue. |
 
 - **Returns:** The method returns STATUS_SUCCESS if the operation succeeds. Otherwise, this method might return an appropriate NTSTATUS error code.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIDestroyHwQueue(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6137,7 +6137,7 @@ The D3DKMTDestroyKeyedMutex function destroys a keyed mutex object. In `win32u.d
 | 0 | `DestroyKeyedMutexData` | `CONST D3DKMT_DESTROYKEYEDMUTEX*` | `in` | `8/4B` | A pointer to a D3DKMT_DESTROYKEYEDMUTEX structure that specifies the keyed mutex object to destroy. |
 
 - **Returns:** D3DKMTDestroyKeyedMutex returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The keyed mutex object was successfully destroyed.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIDestroyKeyedMutex(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6160,7 +6160,7 @@ Destroys output duplicate. In `win32u.dll`, it accepts 1 parameter(s) (`DestroyO
 | 0 | `DestroyOutputDuplData` | `CONST D3DKMT_DESTROY_OUTPUTDUPL*` | `in` | `8/4B` | _\_In_\_ _pData_ Pointer to a D3DKMT_DESTROY_OUTPUTDUPL structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIDestroyOutputDupl(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6183,7 +6183,7 @@ The D3DKMTDestroyOverlay function destroys a kernel-mode overlay object.
 | 0 | `DestroyOverlayData` | `CONST D3DKMT_DESTROYOVERLAY*` | `in` | `8/4B` | A pointer to a D3DKMT_DESTROYOVERLAY structure that contains the handle to the overlay to destroy. |
 
 - **Returns:** D3DKMTDestroyOverlay returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The kernel-mode overlay object was successfully destroyed.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RING_PREVIOUSLY_EMPTY`, `STATUS_OPLOCK_BREAK_IN_PROGRESS`, `STATUS_USER_APC`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RING_PREVIOUSLY_EMPTY`, `STATUS_OPLOCK_BREAK_IN_PROGRESS`, `STATUS_USER_APC`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIDestroyOverlay(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6206,7 +6206,7 @@ D3DKMTDestroyPagingQueue waits for a paging queue to finish all operations queue
 | 0 | `DestroyPagingQueueData` | `D3DDDI_DESTROYPAGINGQUEUE*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DDDI_DESTROYPAGINGQUEUE structure that describes the operation. |
 
 - **Returns:** Returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The operation was performed successfully.| This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIDestroyPagingQueue(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6230,7 +6230,7 @@ Used to destroy a protected session. In `win32u.dll`, it accepts 1 parameter(s) 
 | 0 | `DestroyProtectedSessionData` | `D3DKMT_DESTROYPROTECTEDSESSION*` | `in` | `8/4B` | D3dkmt_destroyprotectedsession* [in, out] Holds information to destroy a protected session. |
 
 - **Returns:** Returns STATUS_SUCCESS if completed successfully.
-- **Possible Error / Status Codes:** `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_ABANDONED`, `STATUS_WAIT_1`, `STATUS_INVALID_PARAMETER`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_ABANDONED`, `STATUS_WAIT_1`, `STATUS_INVALID_PARAMETER`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIDestroyProtectedSession(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6253,7 +6253,7 @@ The D3DKMTDestroySynchronizationObject function destroys a kernel-mode synchroni
 | 0 | `DestroySynchronizationObjectData` | `CONST D3DKMT_DESTROYSYNCHRONIZATIONOBJECT*` | `in` | `8/4B` | Pointer to a D3DKMT_DESTROYSYNCHRONIZATIONOBJECT structure that contains the handle to the synchronization object to destroy. |
 
 - **Returns:** D3DKMTDestroySynchronizationObject returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The kernel-mode overlay object was successfully destroyed.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIDestroySynchronizationObject(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6276,7 +6276,7 @@ Graphics and windowing entry `NtGdiDdDDIDispMgrCreate` (Win32k syscall handled b
 | 0 | `InputBlock16` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input block16 input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_RING_PREVIOUSLY_ABOVE_QUOTA`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_RING_PREVIOUSLY_ABOVE_QUOTA`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIDispMgrCreate(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6296,10 +6296,10 @@ Graphics and windowing entry `NtGdiDdDDIDispMgrSourceOperation` (Win32k syscall 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `InputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying input buffer. |
+| 0 | `InputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying input buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIDispMgrSourceOperation({});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6322,7 +6322,7 @@ Graphics and windowing entry `NtGdiDdDDIDispMgrTargetOperation` (Win32k syscall 
 | 0 | `InputBlock16` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input block16 input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`, `STATUS_DEVICE_REMOVED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`, `STATUS_DEVICE_REMOVED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIDispMgrTargetOperation(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6345,7 +6345,7 @@ Enumerates all graphics adapters on the system. In `win32u.dll`, it accepts 1 pa
 | 0 | `EnumAdaptersData` | `CONST D3DKMT_ENUMADAPTERS*` | `inout` | `8/4B` | A pointer to a D3DKMT_ENUMADAPTERS structure that lists all graphics adapters and their characteristics. |
 
 - **Returns:** Returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The enumeration was successful. | | STATUS_INVALID_PARAMETER | The pEnumAdapters parameter was validated and determined to be incorrect. | This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIEnumAdapters(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6368,7 +6368,7 @@ The D3DKMTEnumAdapters2 function supplies information for enumerating all graphi
 | 0 | `EnumAdaptersData` | `CONST D3DKMT_ENUMADAPTERS*` | `in` | `8/4B` | [in, out] Pointer to a D3DKMT_ENUMADAPTERS2 structure in which to supply information about adapters on the system. See Remarks. |
 
 - **Returns:** D3DKMTEnumAdapters2 returns STATUS_SUCCESS upon success or an error such as one of the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIEnumAdapters2(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6392,7 +6392,7 @@ The D3DKMTEscape function exchanges information between the user-mode display dr
 | 0 | `EscapeData` | `CONST D3DKMT_ESCAPE*` | `in` | `8/4B` | Pointer to a D3DKMT_ESCAPE structure that describes the exchanged information. |
 
 - **Returns:** D3DKMTEscape returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | Information was successfully shared.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_PRIVILEGED_INSTRUCTION`, `STATUS_ILLEGAL_INSTRUCTION`
+- **Possible Error / Status Codes:** `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_PRIVILEGED_INSTRUCTION`, `STATUS_ILLEGAL_INSTRUCTION`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIEscape(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6415,7 +6415,7 @@ D3DKMTEvict is used to decrement the allocation residency reference count. Once 
 | 0 | `EvictData` | `D3DKMT_EVICT*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_EVICT structure that describes the operation. |
 
 - **Returns:** Returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The operation was performed successfully.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined to be incorrect.| This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIEvict(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6435,10 +6435,10 @@ Graphics and windowing entry `NtGdiDdDDIExtractBundleObject` (Win32k syscall han
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputStruct` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output struct. |
+| 0 | `OutputStruct` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output struct. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_VOLUME_MOUNTED`, `STATUS_USER_APC`
+- **Possible Error / Status Codes:** `STATUS_VOLUME_MOUNTED`, `STATUS_USER_APC`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIExtractBundleObject({});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6461,7 +6461,7 @@ The D3DKMTFlipOverlay function changes the allocation to display on the overlay.
 | 0 | `FlipOverlayData` | `CONST D3DKMT_FLIPOVERLAY*` | `in` | `8/4B` | A pointer to a D3DKMT_FLIPOVERLAY structure that describes how to change the display on the overlay. |
 
 - **Returns:** D3DKMTFlipOverlay returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The kernel-mode overlay object was successfully flipped.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_PAGE_FAULT_RETRY`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_PAGE_FAULT_RETRY`, `STATUS_DEVICE_REMOVED`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIFlipOverlay(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6484,7 +6484,7 @@ Flushes heap transitions. In `win32u.dll`, it accepts 1 parameter(s) (`FlushHeap
 | 0 | `FlushHeapTransitionsData` | `D3DKMT_FLUSHHEAPTRANSITIONS*` | `in` | `8/4B` | Pointer to a D3DKMT_FLUSHHEAPTRANSITIONS structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIFlushHeapTransitions(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6508,7 +6508,7 @@ D3DKMTFreeGpuVirtualAddress releases a range of graphics processing unit (GPU) v
 | 0 | `FreeGpuVirtualAddressData` | `CONST D3DKMT_FREEGPUVIRTUALADDRESS*` | `in` | `8/4B` | A pointer to a D3DKMT_FREEGPUVIRTUALADDRESS structure that describes the operation. |
 
 - **Returns:** | Return code | Description | |--|--| | STATUS_SUCCESS | The device context was successfully created. | | STATUS_INVALID_PARAMETER | Parameters were validated and determined to be incorrect. | This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIFreeGpuVirtualAddress(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6531,7 +6531,7 @@ Gets allocation priority. In `win32u.dll`, it accepts 1 parameter(s) (`GetAlloca
 | 0 | `GetAllocationPriorityData` | `CONST D3DKMT_GETALLOCATIONPRIORITY*` | `in` | `8/4B` | Pointer to a D3DKMT_GETALLOCATIONPRIORITY structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetAllocationPriority(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6552,10 +6552,10 @@ Graphics and windowing entry `NtGdiDdDDIGetCachedHybridQueryValue` (Win32k sysca
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `GetCachedHybridQueryValueData` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying get cached hybrid query value data. |
+| 0 | `GetCachedHybridQueryValueData` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying get cached hybrid query value data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_RESOURCEMANAGER_READ_ONLY`, `STATUS_PROCESS_IN_JOB`, `STATUS_ABANDONED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_RESOURCEMANAGER_READ_ONLY`, `STATUS_PROCESS_IN_JOB`, `STATUS_ABANDONED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetCachedHybridQueryValue({});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6578,7 +6578,7 @@ Called by an in-process (in-proc) Microsoft Direct3D composition device to retri
 | 0 | `SchedulingPriority` | `D3DKMT_GETCONTEXTINPROCESSSCHEDULINGPRIORITY*` | `in` | `8/4B` | pContextPriority* [in, out] A pointer to a D3DKMT_GETCONTEXTINPROCESSSCHEDULINGPRIORITY structure that describes information that is required to retrieve the scheduling priority for a device context. |
 
 - **Returns:** Returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The scheduling priority was successfully retrieved.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined to be incorrect.| This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetContextInProcessSchedulingPriority(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6601,7 +6601,7 @@ The D3DKMTGetContextSchedulingPriority function retrieves the scheduling priorit
 | 0 | `GetContextSchedulingPriorityData` | `D3DKMT_GETCONTEXTSCHEDULINGPRIORITY*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_GETCONTEXTSCHEDULINGPRIORITY structure that describes parameters for retrieving the scheduling priority for a device context. |
 
 - **Returns:** D3DKMTGetContextSchedulingPriority returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The scheduling priority was successfully retrieved.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined to be incorrect.| This function might also return...
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetContextSchedulingPriority(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6624,7 +6624,7 @@ Get DWM (desktop windows manager) vertical blank event. In `win32u.dll`, it acce
 | 0 | `GetDWMVerticalBlankEventData` | `CONST D3DKMT_GETVERTICALBLANKEVENT*` | `in` | `8/4B` | Pointer to a D3DKMT_GETVERTICALBLANKEVENT structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetDWMVerticalBlankEvent(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6647,7 +6647,7 @@ The D3DKMTGetDeviceState function retrieves the state of a device. In `win32u.dl
 | 0 | `GetDeviceStateData` | `D3DKMT_GETDEVICESTATE*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_GETDEVICESTATE structure that describes parameters for retrieving the state of a device. |
 
 - **Returns:** D3DKMTGetDeviceState returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The state of the device was successfully retrieved.| |STATUS_DEVICE_REMOVED|The graphics adapter was stopped or the display device was reset.| |STATUS_INVALID_PARAMETER|Parameters were...
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetDeviceState(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6670,7 +6670,7 @@ The D3DKMTGetDisplayModeList function retrieves a list of available display mode
 | 0 | `GetDisplayModeListData` | `D3DKMT_GETDISPLAYMODELIST*` | `in` | `8/4B` | [in/out] pData is a pointer to a D3DKMT_GETDISPLAYMODELIST structure that contains the arguments for this function. |
 
 - **Returns:** D3DKMTGetDisplayModeList returns an NTSTATUS value such as one of the following. | Return code | Description | |:--|:--| | STATUS_SUCCESS | The list of available display modes was successfully retrieved, or the number of display modes was returned in pData->ModeCount if pData->pModeList was NULL...
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_OPLOCK_HANDLE_CLOSED`, `STATUS_USER_APC`, `STATUS_WAIT_1`, `STATUS_GRAPHICS_INVALID_VIDEO_PRESENT_SOURCE`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_GRAPHICS_NO_AVAILABLE_VIDPN_TARGET`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_OPLOCK_HANDLE_CLOSED`, `STATUS_USER_APC`, `STATUS_WAIT_1`, `STATUS_GRAPHICS_INVALID_VIDEO_PRESENT_SOURCE`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_DEVICE_REMOVED`, `STATUS_GRAPHICS_NO_AVAILABLE_VIDPN_TARGET`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetDisplayModeList(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6693,7 +6693,7 @@ Graphics and windowing entry `NtGdiDdDDIGetMemoryBudgetTarget` (Win32k syscall h
 | 0 | `GetMemoryBudgetTargetData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying get memory budget target data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetMemoryBudgetTarget(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6716,7 +6716,7 @@ Retrieves multiplane overlay capabilities. In `win32u.dll`, it accepts 1 paramet
 | 0 | `GetMultiPlaneOverlayCapsData` | `D3DKMT_GET_MULTIPLANE_OVERLAY_CAPS*` | `in` | `8/4B` | Pointer to a D3DKMT_GET_MULTIPLANE_OVERLAY_CAPS structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_RING_PREVIOUSLY_EMPTY`, `STATUS_USER_APC`, `STATUS_RING_PREVIOUSLY_ABOVE_QUOTA`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_RING_PREVIOUSLY_EMPTY`, `STATUS_USER_APC`, `STATUS_RING_PREVIOUSLY_ABOVE_QUOTA`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetMultiPlaneOverlayCaps(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6739,7 +6739,7 @@ The D3DKMTGetMultisampleMethodList function retrieves a list of multiple-sample 
 | 0 | `GetMultisampleMethodListData` | `D3DKMT_GETMULTISAMPLEMETHODLIST*` | `inout` | `8/4B` | pData* A pointer to a D3DKMT_GETMULTISAMPLEMETHODLIST structure that describes the list of multiple-sample methods for an allocation. |
 
 - **Returns:** D3DKMTGetMultisampleMethodList returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The list of multiple-sample methods was successfully retrieved.| |STATUS_DEVICE_REMOVED|The graphics adapter was stopped.| |STATUS_INVALID_PARAMETER|Parameters were validated...
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `STATUS_DEVICE_REMOVED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetMultisampleMethodList(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6762,7 +6762,7 @@ The D3DKMTGetOverlayState function retrieves the status about an overlay.
 | 0 | `GetOverlayStateData` | `D3DKMT_GETOVERLAYSTATE*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_GETOVERLAYSTATE structure that describes parameters to retrieve status about an overlay. |
 
 - **Returns:** D3DKMTGetOverlayState returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The status about an overlay was successfully retrieved.| |STATUS_DEVICE_REMOVED|The graphics adapter was stopped or the display device was reset.| |STATUS_INVALID_PARAMETER|Parameters...
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_DEVICE_REMOVED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetOverlayState(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6785,7 +6785,7 @@ Retrieves post composition capabilities. In `win32u.dll`, it accepts 1 parameter
 | 0 | `GetPostCompositionCapsData` | `D3DKMT_GET_POST_COMPOSITION_CAPS*` | `in` | `8/4B` | Pointer to a D3DKMT_GET_POST_COMPOSITION_CAPS structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_PAGE_FAULT_RETRY`, `STATUS_WAIT_2`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_PAGE_FAULT_RETRY`, `STATUS_WAIT_2`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetPostCompositionCaps(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6808,7 +6808,7 @@ The D3DKMTGetPresentHistory function retrieves copying history. In `win32u.dll`,
 | 0 | `GetPresentHistoryData` | `D3DKMT_GETPRESENTHISTORY*` | `in` | `8/4B` | pData* [in, out] Supplies a pointer to a D3DKMT_GETPRESENTHISTORY structure that describes the copying history. |
 
 - **Returns:** Returns STATUS_SUCCESS if copying history is successfully retrieved; otherwise an appropriate error code.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetPresentHistory(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6832,7 +6832,7 @@ Get present queue event. In `win32u.dll`, it accepts 2 parameter(s) (`Adapter`, 
 | 1 | `EventHandleOut` | `HANDLE*` | `inout` | `8/4B` | Pointer to a handle that contains the events. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`
 ```cpp
 HANDLE EventHandleOutVal{};
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetPresentQueueEvent({}, &EventHandleOutVal);
@@ -6856,7 +6856,7 @@ Used to get process device removal support. In `win32u.dll`, it accepts 1 parame
 | 0 | `GetProcessDeviceRemovalSupportData` | `D3DKMT_GETPROCESSDEVICEREMOVALSUPPORT*` | `in` | `8/4B` | Pointer to a D3DKMT_GETPROCESSDEVICEREMOVALSUPPORT structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetProcessDeviceRemovalSupport(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6879,7 +6879,7 @@ Graphics and windowing entry `NtGdiDdDDIGetProcessSchedulingPriorityBand` (Win32
 | 0 | `GetProcessSchedulingPriorityBandData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying get process scheduling priority band data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_UNSUCCESSFUL`, `STATUS_INTERNAL_ERROR`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_UNSUCCESSFUL`, `STATUS_INTERNAL_ERROR`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetProcessSchedulingPriorityBand(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6903,7 +6903,7 @@ The D3DKMTGetProcessSchedulingPriorityClass function retrieves the scheduling pr
 | 1 | `PriorityClassOut` | `D3DKMT_SCHEDULINGPRIORITYCLASS*` | `out` | `8/4B` | A pointer to a variable that receives a D3DKMT_SCHEDULINGPRIORITYCLASS enum value that indicates the priority level for the process. |
 
 - **Returns:** D3DKMTGetProcessSchedulingPriorityClass returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The scheduling priority was successfully retrieved.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetProcessSchedulingPriorityClass(nullptr, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6927,7 +6927,7 @@ Queries the resource private data, which is associated with the resource during 
 | 0 | `PrivateDriverData` | `D3DDDI_GETRESOURCEPRESENTPRIVATEDRIVERDATA*` | `in` | `8/4B` | Pointer to a D3DDDI_GETRESOURCEPRESENTPRIVATEDRIVERDATA structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetResourcePresentPrivateDriverData(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6950,7 +6950,7 @@ The D3DKMTGetRuntimeData function is for system use only. In `win32u.dll`, it ac
 | 0 | `GetRuntimeDataData` | `CONST D3DKMT_GETRUNTIMEDATA*` | `inout` | `8/4B` | Reserved for system use. |
 
 - **Returns:** This function returns an NTSTATUS value.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetRuntimeData(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6974,7 +6974,7 @@ The D3DKMTGetScanLine function determines whether the given video present source
 | 0 | `GetScanLineData` | `D3DKMT_GETSCANLINE*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_GETSCANLINE structure that contains the vertical blanking status of a video present source. |
 
 - **Returns:** D3DKMTGetScanLine returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The vertical blanking status and scan line were successfully retrieved.| |STATUS_DEVICE_REMOVED|The graphics adapter was stopped.| |STATUS_INVALID_PARAMETER|Parameters were validated and...
-- **Possible Error / Status Codes:** `STATUS_REPARSE`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`, `STATUS_REPARSE_OBJECT`, `STATUS_ABANDONED`, `STATUS_GRAPHICS_TARGET_NOT_IN_TOPOLOGY`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_REPARSE`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`, `STATUS_REPARSE_OBJECT`, `STATUS_ABANDONED`, `STATUS_GRAPHICS_TARGET_NOT_IN_TOPOLOGY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetScanLine(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6997,7 +6997,7 @@ Graphics and windowing entry `NtGdiDdDDIGetSetSwapChainMetadata` (Win32k syscall
 | 0 | `GetSetSwapChainMetadataData` | `const void*` | `in, opt` | `8/4B` | Read-only pointer (`const void*`) supplying get set swap chain metadata data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetSetSwapChainMetadata(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7021,7 +7021,7 @@ The D3DKMTGetSharedPrimaryHandle function retrieves the global shared handle for
 | 0 | `GetSharedPrimaryHandleData` | `D3DKMT_GETSHAREDPRIMARYHANDLE*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_GETSHAREDPRIMARYHANDLE structure that describes the parameters that are required to retrieve the shared handle. |
 
 - **Returns:** D3DKMTGetSharedPrimaryHandle returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The handle was successfully retrieved.| |STATUS_DEVICE_REMOVED|The graphics adapter was stopped or the display device was reset.| |STATUS_INVALID_PARAMETER|Parameters were...
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_PAGE_FAULT_COPY_ON_WRITE`, `STATUS_USER_APC`, `STATUS_OPLOCK_HANDLE_CLOSED`, `STATUS_WAIT_1`, `STATUS_WAIT_3`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `E_FAIL`, `S_OK`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_PAGE_FAULT_COPY_ON_WRITE`, `STATUS_USER_APC`, `STATUS_OPLOCK_HANDLE_CLOSED`, `STATUS_WAIT_1`, `STATUS_WAIT_3`, `STATUS_DEVICE_REMOVED`, `E_FAIL`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetSharedPrimaryHandle(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7044,7 +7044,7 @@ Maps a shared resource to a locally unique identifier (LUID) that identifies the
 | 0 | `GetSharedResourceAdapterLuidData` | `D3DKMT_GETSHAREDRESOURCEADAPTERLUID*` | `in` | `8/4B` | pLuid* [in, out] A pointer to a D3DKMT_GETSHAREDRESOURCEADAPTERLUID structure that describes a shared resource and the graphics adapter that the resource was created on. |
 
 - **Returns:** Returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The mapping was performed successfully.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined to be incorrect.| This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetSharedResourceAdapterLuid(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7067,7 +7067,7 @@ Graphics and windowing entry `NtGdiDdDDIGetSharedResourceAdapterLuidFlipManager`
 | 0 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetSharedResourceAdapterLuidFlipManager(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7090,7 +7090,7 @@ Graphics and windowing entry `NtGdiDdDDIGetSwapChainSurfacePhysicalAddress` (Win
 | 0 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetSwapChainSurfacePhysicalAddress(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7113,7 +7113,7 @@ Graphics and windowing entry `NtGdiDdDDIGetYieldPercentage` (Win32k syscall hand
 | 0 | `GetYieldPercentageData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying get yield percentage data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIGetYieldPercentage(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7136,7 +7136,7 @@ The D3DKMTInvalidateActiveVidPn function invalidates the active video present ne
 | 0 | `InvalidateActiveVidPnData` | `CONST D3DKMT_INVALIDATEACTIVEVIDPN*` | `in` | `8/4B` | A pointer to a D3DKMT_INVALIDATEACTIVEVIDPN structure that describes parameters that invalidate the active VidPN currently in use. |
 
 - **Returns:** D3DKMTInvalidateActiveVidPn returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The VidPN currently in use was successfully invalidated.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_GRAPHICS_INVALID_DISPLAY_ADAPTER`, `STATUS_NOT_SUPPORTED`, `STATUS_DEVICE_REMOVED`, `STATUS_GRAPHICS_NO_RECOMMENDED_FUNCTIONAL_VIDPN`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_GRAPHICS_INVALID_DISPLAY_ADAPTER`, `STATUS_NOT_SUPPORTED`, `STATUS_DEVICE_REMOVED`, `STATUS_GRAPHICS_NO_RECOMMENDED_FUNCTIONAL_VIDPN`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIInvalidateActiveVidPn(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7159,7 +7159,7 @@ Invalidates cache. In `win32u.dll`, it accepts 1 parameter(s) (`InvalidateCacheD
 | 0 | `InvalidateCacheData` | `CONST D3DKMT_INVALIDATECACHE*` | `in` | `8/4B` | Pointer to a D3DKMT_INVALIDATECACHE structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIInvalidateCache(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7183,7 +7183,7 @@ The D3DKMTLock function locks an entire allocation or specific pages across an a
 | 0 | `LockData` | `D3DKMT_LOCK*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_LOCK structure that describes parameters for locking an allocation. |
 
 - **Returns:** D3DKMTLock returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The allocation was successfully locked.| |STATUS_DEVICE_REMOVED|The graphics adapter was stopped or the display device was reset.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined...
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`, `STATUS_SUCCESS`, `STATUS_GRAPHICS_ALLOCATION_BUSY`, `STATUS_GRAPHICS_TOO_MANY_REFERENCES`, `STATUS_GRAPHICS_CANT_EVICT_PINNED_ALLOCATION`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`, `STATUS_GRAPHICS_ALLOCATION_BUSY`, `STATUS_GRAPHICS_TOO_MANY_REFERENCES`, `STATUS_GRAPHICS_CANT_EVICT_PINNED_ALLOCATION`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDILock(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7207,7 +7207,7 @@ The D3DKMTLock2 function locks an entire allocation or specific pages across an 
 | 0 | `LockData` | `D3DKMT_LOCK*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_LOCK2 structure that describes parameters for locking an allocation. |
 
 - **Returns:** |Return code|Description| |--- |--- | |STATUS_SUCCESS|The allocation was successfully locked.| |STATUS_DEVICE_REMOVED|The graphics adapter was stopped or the display device was reset.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined to be incorrect.|...
-- **Possible Error / Status Codes:** `STATUS_REPARSE`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`, `STATUS_SUCCESS`, `STATUS_GRAPHICS_ALLOCATION_BUSY`, `STATUS_GRAPHICS_TOO_MANY_REFERENCES`
+- **Possible Error / Status Codes:** `STATUS_REPARSE`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`, `STATUS_GRAPHICS_ALLOCATION_BUSY`, `STATUS_GRAPHICS_TOO_MANY_REFERENCES`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDILock2(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7230,7 +7230,7 @@ D3DKMTMakeResident is used to add a resource to the device residency list and in
 | 0 | `MakeResidentData` | `D3DDDI_MAKERESIDENT*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DDDI_MAKERESIDENT structure that describes the operation. |
 
 - **Returns:** Returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The operation was performed successfully.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined to be incorrect.| This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIMakeResident(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7254,7 +7254,7 @@ D3DKMTMapGpuVirtualAddress maps a GPU virtual address range to a specific alloca
 | 0 | `MapGpuVirtualAddressData` | `D3DDDI_MAPGPUVIRTUALADDRESS*` | `in` | `8/4B` | [in/out] pData is a pointer to a D3DDDI_MAPGPUVIRTUALADDRESS structure that describes the operation. |
 
 - **Returns:** |Return code|Description| |--- |--- | |STATUS_SUCCESS|The device context was successfully created.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined to be incorrect.| This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_REPARSE`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_REPARSE`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIMapGpuVirtualAddress(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7277,7 +7277,7 @@ Marks a device as error. In `win32u.dll`, it accepts 1 parameter(s) (`MarkDevice
 | 0 | `MarkDeviceAsErrorData` | `D3DKMT_MARKDEVICEASERROR*` | `in` | `8/4B` | Pointer to a D3DKMT_MARKDEVICEASERROR structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIMarkDeviceAsError(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7293,20 +7293,20 @@ Graphics and windowing entry `NtGdiDdDDINetDispGetNextChunkInfo` (Win32k syscall
 - **Internal Behavior / Modes:** Resolves and access-checks object handle via `ObReferenceObjectByHandle*`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dxgkrnl!memset`, `dxgkrnl!RtlCopyVolatileMemory`, `dxgkrnl!??_U@YAPEAX_KIW4DXGK_POOL_FLAGS@@@Z`, `dxgkrnl!DxgkMiracastGetNextChunkInfo`, `dxgkrnl!memmove`, `dxgkrnl!??3?$DXGQUOTAALLOCATOR@$0BAA@$0GNGCEDEG@@@SAXPEAX@Z`, `dxgkrnl!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtGdiDdDDINetDispGetNextChunkInfo`
-- **Signature:** `NTSTATUS NTAPI NtGdiDdDDINetDispGetNextChunkInfo(const void* InputBuffer, ULONG OptionValue, SIZE_T Length, PVOID ContextStruct, const void* InputBuffer2, PVOID Destination, PVOID OutputBuffer)`
+- **Signature:** `NTSTATUS NTAPI NtGdiDdDDINetDispGetNextChunkInfo(const void* InputBuffer, ULONG surfaceOptions, SIZE_T Length, PVOID ContextStruct, const void* InputBuffer2, PVOID Destination, PVOID OutputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 1 | `surfaceOptions` | `ULONG` | `in, opt` | `4/4B` | `ULONG` bitmap or surface argument consumed by `NtGdiDdDDINetDispGetNextChunkInfo` when dispatching through `memset`. |
 | 2 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
-| 3 | `ContextStruct` | `PVOID` | `in, opt` | `4/4B` | Value parameter (`PVOID`) specifying context struct. |
+| 3 | `ContextStruct` | `PVOID` | `in, opt` | `8/4B` | Value parameter (`PVOID`) specifying context struct. |
 | 4 | `InputBuffer2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer2 input data. |
-| 5 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
-| 6 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 5 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
+| 6 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDINetDispGetNextChunkInfo(nullptr, 0U, 0ULL, {}, nullptr, {}, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7327,10 +7327,10 @@ Graphics and windowing entry `NtGdiDdDDINetDispQueryMiracastDisplayDeviceStatus`
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_HANDLES_CLOSED`, `STATUS_BUFFER_OVERFLOW`
+- **Possible Error / Status Codes:** `STATUS_HANDLES_CLOSED`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDINetDispQueryMiracastDisplayDeviceStatus(nullptr, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7350,10 +7350,10 @@ Graphics and windowing entry `NtGdiDdDDINetDispQueryMiracastDisplayDeviceSupport
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 0 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDINetDispQueryMiracastDisplayDeviceSupport({});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7377,7 +7377,7 @@ Graphics and windowing entry `NtGdiDdDDINetDispStartMiracastDisplayDevice` (Win3
 | 0 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_BUFFER_OVERFLOW`
+- **Possible Error / Status Codes:** `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDINetDispStartMiracastDisplayDevice(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7401,7 +7401,7 @@ Graphics and windowing entry `NtGdiDdDDINetDispStopMiracastDisplayDevice` (Win32
 | 1 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_HANDLES_CLOSED`, `STATUS_BUFFER_OVERFLOW`
+- **Possible Error / Status Codes:** `STATUS_HANDLES_CLOSED`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDINetDispStopMiracastDisplayDevice(nullptr, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7425,7 +7425,7 @@ Offers video memory allocations for reuse. In `win32u.dll`, it accepts 1 paramet
 | 0 | `OfferAllocationsData` | `CONST D3DKMT_OFFERALLOCATIONS*` | `in` | `8/4B` | A pointer to a D3DKMT_OFFERALLOCATIONS structure that defines memory allocations that the driver offers for reuse. |
 
 - **Returns:** Returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The allocations were successfully offered.
-- **Possible Error / Status Codes:** `STATUS_REPARSE`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_REPARSE`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIOfferAllocations(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7448,7 +7448,7 @@ The D3DKMTOpenAdapterFromDeviceName function maps a device name to a graphics ad
 | 0 | `OpenAdapterFromDeviceNameData` | `D3DKMT_OPENADAPTERFROMDEVICENAME*` | `inout` | `8/4B` | A pointer to a D3DKMT_OPENADAPTERFROMDEVICENAME structure that describes the parameters that are required to perform the mapping. |
 
 - **Returns:** D3DKMTOpenAdapterFromDeviceName returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The mapping was performed successfully.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIOpenAdapterFromDeviceName(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7472,7 +7472,7 @@ The D3DKMTOpenAdapterFromHdc function maps a device context handle (HDC) to a gr
 | 0 | `OpenAdapterFromHdcData` | `D3DKMT_OPENADAPTERFROMHDC*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_OPENADAPTERFROMHDC structure that describes the parameters that are required to perform the mapping. |
 
 - **Returns:** D3DKMTOpenAdapterFromHdc returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The mapping was performed successfully.| |STATUS_NO_MEMORY|The kernel ran out of the resources that would enable it to open another handle.| |STATUS_INVALID_PARAMETER|Parameters were...
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `E_FAIL`, `S_OK`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `E_FAIL`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIOpenAdapterFromHdc(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7495,7 +7495,7 @@ Maps a locally unique identifier (LUID) to a graphics adapter handle.
 | 0 | `OpenAdapterFromLuidData` | `CONST D3DKMT_OPENADAPTERFROMLUID*` | `inout` | `8/4B` | A pointer to a D3DKMT_OPENADAPTERFROMLUID structure that describes information that is required to perform the mapping. |
 
 - **Returns:** Returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The mapping was performed successfully. | | STATUS_INVALID_PARAMETER | Parameters were validated and determined to be incorrect. | This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIOpenAdapterFromLuid(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7518,7 +7518,7 @@ Graphics and windowing entry `NtGdiDdDDIOpenBundleObjectNtHandleFromName` (Win32
 | 0 | `OpenBundleObjectNtHandleFromNameData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying open bundle object nt handle from name data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIOpenBundleObjectNtHandleFromName(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7541,7 +7541,7 @@ The D3DKMTOpenKeyedMutex function opens a keyed mutex object. In `win32u.dll`, i
 | 0 | `OpenKeyedMutexData` | `D3DKMT_OPENKEYEDMUTEX*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_OPENKEYEDMUTEX structure that describes a keyed mutex object. |
 
 - **Returns:** D3DKMTOpenKeyedMutex returns one of the following values: | Return code | Description | |:--|:--| | STATUS_SUCCESS | The keyed mutex object was successfully opened.
-- **Possible Error / Status Codes:** `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIOpenKeyedMutex(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7564,7 +7564,7 @@ Opens a keyed mutex object that includes private data. In `win32u.dll`, it accep
 | 0 | `OpenKeyedMutexData` | `D3DKMT_OPENKEYEDMUTEX*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_OPENKEYEDMUTEX2 structure that describes a keyed mutex object that includes private data. |
 
 - **Returns:** Returns one of the following values: | Return code | Description | |:--|:--| | STATUS_SUCCESS | The keyed mutex object was successfully opened.
-- **Possible Error / Status Codes:** `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIOpenKeyedMutex2(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7587,7 +7587,7 @@ Opens a keyed mutex from an NT handle to the process. In `win32u.dll`, it accept
 | 0 | `OpenKeyedMutexFromNtHandleData` | `D3DKMT_OPENKEYEDMUTEXFROMNTHANDLE*` | `in` | `8/4B` | D3DKMT_OPENKEYEDMUTEXFROMNTHANDLE* [in, out] Pointer to a D3DKMT_OPENKEYEDMUTEXFROMNTHANDLE structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIOpenKeyedMutexFromNtHandle(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7610,7 +7610,7 @@ From a given graphics adapter name, opens an NT handle to the process.
 | 0 | `OpenNtHandleFromNameData` | `D3DKMT_OPENNTHANDLEFROMNAME*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_OPENNTHANDLEFROMNAME structure that describes information required to open an NT handle. |
 
 - **Returns:** Returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The function completed successfully.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined to be incorrect.| This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIOpenNtHandleFromName(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7633,7 +7633,7 @@ Used to open a protected session from the NT handle. In `win32u.dll`, it accepts
 | 0 | `OpenProtectedSessionFromNtHandleData` | `D3DKMT_OPENPROTECTEDSESSIONFROMNTHANDLE*` | `in` | `8/4B` | D3dkmt_openprotectedsessionfromnthandle* [in, out] Holds information to open the protected session. |
 
 - **Returns:** Returns STATUS_SUCCESS if completed successfully.
-- **Possible Error / Status Codes:** `STATUS_OPLOCK_HANDLE_CLOSED`, `STATUS_USER_APC`, `STATUS_WAIT_1`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_OPLOCK_SWITCHED_TO_NEW_HANDLE`, `STATUS_KERNEL_APC`, `STATUS_OPLOCK_BREAK_IN_PROGRESS`, `STATUS_PROCESS_IN_JOB`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_OPLOCK_HANDLE_CLOSED`, `STATUS_USER_APC`, `STATUS_WAIT_1`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_OPLOCK_SWITCHED_TO_NEW_HANDLE`, `STATUS_KERNEL_APC`, `STATUS_OPLOCK_BREAK_IN_PROGRESS`, `STATUS_PROCESS_IN_JOB`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIOpenProtectedSessionFromNtHandle(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7657,7 +7657,7 @@ The D3DKMTOpenResource function opens a shared resource. In `win32u.dll`, it acc
 | 0 | `OpenResourceData` | `D3DKMT_OPENRESOURCE*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_OPENRESOURCE structure that contains parameters for opening a shared resource. |
 
 - **Returns:** D3DKMTOpenResource returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The resource was successfully opened.| |STATUS_DEVICE_REMOVED|The graphics adapter was stopped or the display device was reset.| |STATUS_INVALID_PARAMETER|Parameters were validated and...
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIOpenResource(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7680,7 +7680,7 @@ Opens a shared resource from an NT handle. In `win32u.dll`, it accepts 1 paramet
 | 0 | `OpenResourceFromNtHandleData` | `D3DKMT_OPENRESOURCEFROMNTHANDLE*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_OPENRESOURCEFROMNTHANDLE structure that describes information required to open a shared resource. |
 
 - **Returns:** Returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The function completed successfully.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined to be incorrect.| This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIOpenResourceFromNtHandle(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7704,7 +7704,7 @@ Graphics and windowing entry `NtGdiDdDDIOpenSwapChain` (Win32k syscall handled b
 | 0 | `OpenSwapChainData` | `const void*` | `in, opt` | `8/4B` | Read-only pointer (`const void*`) supplying open swap chain data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_RESOURCEMANAGER_READ_ONLY`, `STATUS_ABANDONED`, `STATUS_WAIT_1`, `STATUS_INVALID_PARAMETER`, `STATUS_USER_APC`, `STATUS_NO_MEMORY`, `STATUS_REPARSE`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_RESOURCEMANAGER_READ_ONLY`, `STATUS_ABANDONED`, `STATUS_WAIT_1`, `STATUS_INVALID_PARAMETER`, `STATUS_USER_APC`, `STATUS_NO_MEMORY`, `STATUS_REPARSE`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIOpenSwapChain(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7727,7 +7727,7 @@ Maps an NT process handle to a graphics processing unit (GPU) synchronization ob
 | 0 | `OpenSyncObjectFromNtHandleData` | `D3DKMT_OPENSYNCOBJECTFROMNTHANDLE*` | `in` | `8/4B` | pObject* [in, out] A pointer to a D3DKMT_OPENSYNCOBJECTFROMNTHANDLE structure that describes information that is required to perform the mapping. |
 
 - **Returns:** Returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The mapping was performed successfully.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined to be incorrect.| This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_USER_APC`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_USER_APC`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIOpenSyncObjectFromNtHandle(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7750,7 +7750,7 @@ D3DKMTOpenSyncObjectFromNtHandle2 opens a monitored fence object from an NT hand
 | 0 | `OpenSyncObjectFromNtHandleData` | `D3DKMT_OPENSYNCOBJECTFROMNTHANDLE*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_OPENSYNCOBJECTFROMNTHANDLE2 structure that describes the operation. |
 
 - **Returns:** Returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The operation was performed successfully.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined to be incorrect.| This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIOpenSyncObjectFromNtHandle2(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7773,7 +7773,7 @@ D3DKMTOpenSyncObjectNtHandleFromName opens an NT handle for a named shared monit
 | 0 | `OpenSyncObjectNtHandleFromNameData` | `D3DKMT_OPENSYNCOBJECTNTHANDLEFROMNAME*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_OPENSYNCOBJECTNTHANDLEFROMNAME structure that describes the operation. |
 
 - **Returns:** Returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The operation was performed successfully.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined to be incorrect.| This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIOpenSyncObjectNtHandleFromName(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7796,7 +7796,7 @@ The D3DKMTOpenSynchronizationObject function opens a kernel-mode synchronization
 | 0 | `OpenSynchronizationObjectData` | `D3DKMT_OPENSYNCHRONIZATIONOBJECT*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_OPENSYNCHRONIZATIONOBJECT structure that describes a shared synchronization object to open. |
 
 - **Returns:** D3DKMTOpenSynchronizationObject returns one of the following values: | Return code | Description | |:--|:--| | STATUS_SUCCESS | The kernel-mode synchronization object was successfully opened.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIOpenSynchronizationObject(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7819,7 +7819,7 @@ Gets output duplicate frame info. In `win32u.dll`, it accepts 1 parameter(s) (`O
 | 0 | `OutputDuplGetFrameInfoData` | `D3DKMT_OUTPUTDUPL_GET_FRAMEINFO*` | `in` | `8/4B` | \_Inout\_* *pData* Pointer to a D3DKMT_OUTPUTDUPL_GET_FRAMEINFO structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIOutputDuplGetFrameInfo(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7842,7 +7842,7 @@ Gets output duplicate metadata. In `win32u.dll`, it accepts 1 parameter(s) (`Out
 | 0 | `OutputDuplGetMetaDataData` | `D3DKMT_OUTPUTDUPL_METADATA*` | `in` | `8/4B` | \_Inout\_* *pData* Pointer to a D3DKMT_OUTPUTDUPL_METADATA structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIOutputDuplGetMetaData(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7865,7 +7865,7 @@ Gets output duplicate pointer shape data. In `win32u.dll`, it accepts 1 paramete
 | 0 | `OutputDuplGetPointerShapeDataData` | `D3DKMT_OUTPUTDUPL_GET_POINTER_SHAPE_DATA*` | `in` | `8/4B` | \_Inout\_* *pData* Pointer to a D3DKMT_OUTPUTDUPL_GET_POINTER_SHAPE_DATA structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIOutputDuplGetPointerShapeData(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7888,7 +7888,7 @@ Submits a present command from the Desktop Duplication API swapchain of the Desk
 | 0 | `OutputDuplPresentData` | `CONST D3DKMT_OUTPUTDUPLPRESENT*` | `in` | `8/4B` | A pointer to a D3DKMT_OUTPUTDUPLPRESENT structure that describes parameters for the present operation. |
 
 - **Returns:** Returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The present operation was successfully performed.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_GRAPHICS_ALLOCATION_INVALID`, `STATUS_GRAPHICS_GPU_EXCEPTION_ON_DEVICE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_DEVICE_REMOVED`, `STATUS_GRAPHICS_ALLOCATION_INVALID`, `STATUS_GRAPHICS_GPU_EXCEPTION_ON_DEVICE`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIOutputDuplPresent(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7911,7 +7911,7 @@ Indicates that the driver has finished processing the duplicated desktop image.
 | 0 | `OutputDuplReleaseFrameData` | `D3DKMT_OUTPUTDUPL_RELEASE_FRAME*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_OUTPUTDUPL_RELEASE_FRAME structure that defines the duplicated desktop image that is to be released. |
 
 - **Returns:** Returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The function performed successfully.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined to be incorrect.| |STATUS_NOT_FOUND|The context of the process could not be found.| This function might...
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIOutputDuplReleaseFrame(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7934,7 +7934,7 @@ The D3DKMTPollDisplayChildren function queries for connectivity status of all ch
 | 0 | `PollDisplayChildrenData` | `CONST D3DKMT_POLLDISPLAYCHILDREN*` | `in` | `8/4B` | A pointer to a D3DKMT_POLLDISPLAYCHILDREN structure that describes the parameters for querying for connectivity status of the adapter's child devices. |
 
 - **Returns:** D3DKMTPollDisplayChildren returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | Connectivity status was successfully retrieved. | | STATUS_DEVICE_REMOVED | The graphics adapter was stopped. | This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`
+- **Possible Error / Status Codes:** `STATUS_DEVICE_REMOVED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIPollDisplayChildren(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7957,7 +7957,7 @@ The D3DKMTPresent function submits a present command to the Microsoft DirectX gr
 | 0 | `PresentData` | `D3DKMT_PRESENT*` | `in` | `8/4B` | pData: A pointer to a D3DKMT_PRESENT structure that describes parameters for presenting. |
 
 - **Returns:** D3DKMTPresent returns an NTSTATUS value, such as one of the following values: | Return code | Description | |:--|:--| | STATUS_SUCCESS | The present was successfully performed.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_GRAPHICS_ALLOCATION_INVALID`, `STATUS_GRAPHICS_GPU_EXCEPTION_ON_DEVICE`, `STATUS_INVALID`
+- **Possible Error / Status Codes:** `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_GRAPHICS_ALLOCATION_INVALID`, `STATUS_GRAPHICS_GPU_EXCEPTION_ON_DEVICE`, `STATUS_INVALID`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIPresent(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7980,7 +7980,7 @@ Copies content from a source multiplane overlay allocation to a destination allo
 | 0 | `PresentMultiPlaneOverlayData` | `CONST D3DKMT_PRESENT_MULTIPLANE_OVERLAY*` | `in` | `8/4B` | \_In\_* *pPresent* Pointer to a D3DKMT_PRESENT_MULTIPLANE_OVERLAY structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_ACCESS_DENIED`, `STATUS_GRAPHICS_ALLOCATION_INVALID`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_ACCESS_DENIED`, `STATUS_GRAPHICS_ALLOCATION_INVALID`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIPresentMultiPlaneOverlay(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8003,7 +8003,7 @@ Copies content from a source multiplane overlay allocation to a destination allo
 | 0 | `PresentMultiPlaneOverlayData` | `CONST D3DKMT_PRESENT_MULTIPLANE_OVERLAY*` | `in` | `8/4B` | Pointer to a D3DKMT_PRESENT_MULTIPLANE_OVERLAY2 structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_ACCESS_DENIED`, `STATUS_GRAPHICS_ALLOCATION_INVALID`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_ACCESS_DENIED`, `STATUS_GRAPHICS_ALLOCATION_INVALID`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIPresentMultiPlaneOverlay2(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8027,7 +8027,7 @@ Copies content from a source multiplane overlay allocation to a destination allo
 | 0 | `PresentMultiPlaneOverlayData` | `CONST D3DKMT_PRESENT_MULTIPLANE_OVERLAY*` | `in` | `8/4B` | Pointer to a D3DKMT_PRESENT_MULTIPLANE_OVERLAY3 structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_PAGE_FAULT_RETRY`, `STATUS_REPARSE_GLOBAL`, `STATUS_WAIT_2`, `STATUS_GRAPHICS_ALLOCATION_INVALID`, `STATUS_ACCESS_DENIED`, `STATUS_DATA_OVERWRITTEN`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_PAGE_FAULT_RETRY`, `STATUS_REPARSE_GLOBAL`, `STATUS_WAIT_2`, `STATUS_GRAPHICS_ALLOCATION_INVALID`, `STATUS_ACCESS_DENIED`, `STATUS_DATA_OVERWRITTEN`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIPresentMultiPlaneOverlay3(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8051,7 +8051,7 @@ Redirects the present command. In `win32u.dll`, it accepts 1 parameter(s) (`Pres
 | 0 | `PresentRedirectedData` | `D3DKMT_PRESENT_REDIRECTED*` | `in` | `8/4B` | Pointer to a D3DKMT_PRESENT_REDIRECTED structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_USER_APC`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_USER_APC`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIPresentRedirected(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8075,7 +8075,7 @@ The D3DKMTQueryAdapterInfo function retrieves adapter information from an adapte
 | 0 | `QueryAdapterInfoData` | `CONST D3DKMT_QUERYADAPTERINFO*` | `in` | `8/4B` | Pointer to a D3DKMT_QUERYADAPTERINFO structure that describes the adapter information to retrieve. |
 
 - **Returns:** D3DKMTQueryAdapterInfo returns an NTSTATUS code such as one of the following: | Return code | Description | |--|--| | STATUS_SUCCESS | Adapter information was successfully retrieved.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIQueryAdapterInfo(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8098,7 +8098,7 @@ The D3DKMTQueryAllocationResidency function retrieves the residency status of a 
 | 0 | `QueryAllocationResidencyData` | `CONST D3DKMT_QUERYALLOCATIONRESIDENCY*` | `in` | `8/4B` | A pointer to a D3DKMT_QUERYALLOCATIONRESIDENCY structure that contains information for retrieving the residency status of a resource or list of allocations. |
 
 - **Returns:** D3DKMTQueryAllocationResidency returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | Residency status for allocations was successfully retrieved.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIQueryAllocationResidency(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8121,7 +8121,7 @@ Queries clock calibration. In `win32u.dll`, it accepts 1 parameter(s) (`QueryClo
 | 0 | `QueryClockCalibrationData` | `D3DKMT_QUERYCLOCKCALIBRATION*` | `in` | `8/4B` | Pointer to a D3DKMT_QUERYCLOCKCALIBRATION structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_3`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_3`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIQueryClockCalibration(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8143,7 +8143,7 @@ Query FSE block. In `win32u.dll`, it accepts 1 parameter(s) (`QueryFSEBlockData`
 | 0 | `QueryFSEBlockData` | `D3DKMT_QUERYFSEBLOCK*` | `in` | `8/4B` | Pointer to a D3DKMT_QUERYFSEBLOCK structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIQueryFSEBlock(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8166,7 +8166,7 @@ Queries the process offer info. In `win32u.dll`, it accepts 1 parameter(s) (`Que
 | 0 | `QueryProcessOfferInfoData` | `D3DKMT_QUERYPROCESSOFFERINFO*` | `in` | `8/4B` | Pointer to a D3DKMT_QUERYPROCESSOFFERINFO structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIQueryProcessOfferInfo(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8189,7 +8189,7 @@ Used to get information on the protected session. In `win32u.dll`, it accepts 1 
 | 0 | `ProtectedSessionInfo` | `D3DKMT_QUERYPROTECTEDSESSIONINFOFROMNTHANDLE*` | `in` | `8/4B` | D3dkmt_queryprotectedsessioninfofromnthandle* Holds session information from the NT handle. |
 
 - **Returns:** Returns STATUS_SUCCESS when completed successfully.
-- **Possible Error / Status Codes:** `STATUS_OPLOCK_HANDLE_CLOSED`, `STATUS_WAIT_1`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_OPLOCK_HANDLE_CLOSED`, `STATUS_WAIT_1`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIQueryProtectedSessionInfoFromNtHandle(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8213,7 +8213,7 @@ Used to query the status of the protected session. In `win32u.dll`, it accepts 1
 | 0 | `QueryProtectedSessionStatusData` | `D3DKMT_QUERYPROTECTEDSESSIONSTATUS*` | `in` | `8/4B` | D3dkmt_queryprotectedsessionstatus* Holds the information for the status of the protected session. |
 
 - **Returns:** Returns STATUS_SUCCESS if completed successfully.
-- **Possible Error / Status Codes:** `STATUS_NOTIFY_CLEANUP`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_NOTIFY_CLEANUP`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIQueryProtectedSessionStatus(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8236,7 +8236,7 @@ Maps a GDI display name to a remote video present network (VidPN) source ID that
 | 0 | `RemoteVidPnSourceInfo` | `D3DKMT_QUERYREMOTEVIDPNSOURCEFROMGDIDISPLAYNAME*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_QUERYREMOTEVIDPNSOURCEFROMGDIDISPLAYNAME structure that describes information that is required to perform the mapping. |
 
 - **Returns:** Returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The mapping was performed successfully.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined to be incorrect.| This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIQueryRemoteVidPnSourceFromGdiDisplayName(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8260,7 +8260,7 @@ The D3DKMTQueryResourceInfo function retrieves information about a shared resour
 | 0 | `QueryResourceInfoData` | `D3DKMT_QUERYRESOURCEINFO*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_QUERYRESOURCEINFO structure that contains parameters for retrieving information about a shared resource. |
 
 - **Returns:** D3DKMTQueryResourceInfo returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|Information about a shared resource was successfully retrieved.| |STATUS_DEVICE_REMOVED|The graphics adapter was stopped or the display device was reset.|...
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_INTEGER_OVERFLOW`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`, `STATUS_INTEGER_OVERFLOW`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIQueryResourceInfo(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8284,7 +8284,7 @@ Maps a global NT handle to resource information that is needed for a call to the
 | 0 | `QueryResourceInfoFromNtHandleData` | `D3DKMT_QUERYRESOURCEINFOFROMNTHANDLE*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_QUERYRESOURCEINFOFROMNTHANDLE structure that describes information that is required to perform the mapping. |
 
 - **Returns:** Returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The mapping was performed successfully.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined to be incorrect.| This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIQueryResourceInfoFromNtHandle(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8308,7 +8308,7 @@ Graphics and windowing entry `NtGdiDdDDIQueryStatistics` (Win32k syscall handled
 | 0 | `QueryStatisticsData` | `CONST D3DKMT_QUERYSTATISTICS*` | `inout` | `8/4B` | Pointer (`CONST D3DKMT_QUERYSTATISTICS*`) referencing query statistics data storage. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIQueryStatistics(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8331,7 +8331,7 @@ Queries for VidPn exclusive ownership. In `win32u.dll`, it accepts 1 parameter(s
 | 0 | `QueryVidPnExclusiveOwnershipData` | `D3DKMT_QUERYVIDPNEXCLUSIVEOWNERSHIP*` | `in` | `8/4B` | Pointer to a D3DKMT_QUERYVIDPNEXCLUSIVEOWNERSHIP structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_OPLOCK_HANDLE_CLOSED`, `STATUS_VOLUME_MOUNTED`, `STATUS_RING_NEWLY_EMPTY`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_OPLOCK_HANDLE_CLOSED`, `STATUS_VOLUME_MOUNTED`, `STATUS_RING_NEWLY_EMPTY`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIQueryVidPnExclusiveOwnership(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8356,7 +8356,7 @@ Queries for video memory info. In `win32u.dll`, it accepts 1 parameter(s) (`Quer
 | 0 | `QueryVideoMemoryInfoData` | `D3DKMT_QUERYVIDEOMEMORYINFO*` | `in` | `8/4B` | Pointer to a D3DKMT_QUERYVIDEOMEMORYINFO structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIQueryVideoMemoryInfo(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8380,7 +8380,7 @@ The D3DKMTReclaimAllocations function reclaims the video memory allocations spec
 | 0 | `ReclaimAllocationsData` | `CONST D3DKMT_RECLAIMALLOCATIONS*` | `inout` | `8/4B` | A pointer to a D3DKMT_RECLAIMALLOCATIONS structure that defines memory allocations to reclaim. |
 
 - **Returns:** Returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The allocations were successfully reclaimed.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIReclaimAllocations(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8404,7 +8404,7 @@ D3DKMTReclaimAllocations2 reclaims video memory allocations. In `win32u.dll`, it
 | 0 | `ReclaimAllocationsData` | `CONST D3DKMT_RECLAIMALLOCATIONS*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_RECLAIMALLOCATIONS2 structure that defines memory allocations to reclaim. |
 
 - **Returns:** Returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The allocations were successfully reclaimed.| |STATUS_DEVICE_REMOVED|The graphics adapter was stopped or the display device was reset.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined to be...
-- **Possible Error / Status Codes:** `STATUS_REPARSE`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_REPARSE`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIReclaimAllocations2(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8427,7 +8427,7 @@ The D3DKMTReleaseKeyedMutex function releases a keyed mutex object. In `win32u.d
 | 0 | `ReleaseKeyedMutexData` | `D3DKMT_RELEASEKEYEDMUTEX*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_RELEASEKEYEDMUTEX structure that specifies the keyed mutex object to release. |
 
 - **Returns:** D3DKMTReleaseKeyedMutex returns one of the following values: | Return code | Description | |:--|:--| | STATUS_SUCCESS | The keyed mutex object was successfully released.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIReleaseKeyedMutex(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8450,7 +8450,7 @@ Releases a keyed mutex object that includes private data. In `win32u.dll`, it ac
 | 0 | `ReleaseKeyedMutexData` | `D3DKMT_RELEASEKEYEDMUTEX*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_RELEASEKEYEDMUTEX2 structure that specifies the keyed mutex object to release. |
 
 - **Returns:** Returns one of the following values. | Return code | Description | |:--|:--| | STATUS_SUCCESS | The keyed mutex object was successfully released.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIReleaseKeyedMutex2(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8473,7 +8473,7 @@ The D3DKMTReleaseProcessVidPnSourceOwners function releases the video present ne
 | 0 | `ProcessHandle` | `HANDLE` | `in` | `8/4B` | hProcess* A handle to the process that video present network source owners are released from. |
 
 - **Returns:** D3DKMTReleaseProcessVidPnSourceOwners returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The video present network source owners for a process were successfully released.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined to be incorrect.|...
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIReleaseProcessVidPnSourceOwners(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8496,7 +8496,7 @@ Graphics and windowing entry `NtGdiDdDDIReleaseSwapChain` (Win32k syscall handle
 | 0 | `ReleaseSwapChainData` | `const void*` | `in, opt` | `8/4B` | Read-only pointer (`const void*`) supplying release swap chain data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_3`, `STATUS_INVALID_PARAMETER`, `STATUS_WAIT_2`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_3`, `STATUS_INVALID_PARAMETER`, `STATUS_WAIT_2`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIReleaseSwapChain(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8519,7 +8519,7 @@ Graphics and windowing entry `NtGdiDdDDIRemoveSurfaceFromSwapChain` (Win32k sysc
 | 0 | `RemoveSurfaceFromSwapChainData` | `const void*` | `in, opt` | `8/4B` | Read-only pointer (`const void*`) supplying remove surface from swap chain data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_RING_NEWLY_EMPTY`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_RING_NEWLY_EMPTY`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIRemoveSurfaceFromSwapChain(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8543,7 +8543,7 @@ The D3DKMTRender function submits the current command buffer to the Microsoft Di
 | 0 | `RenderData` | `D3DKMT_RENDER*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DKMT_RENDER structure that describes parameters for submitting the current command buffer to the graphics kernel subsystem. |
 
 - **Returns:** D3DKMTRender returns one of the following values: | Return code | Description | |:--|:--| | STATUS_SUCCESS | The command buffer was successfully submitted.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_DEVICE_REMOVED`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_ABANDONED`, `STATUS_WAIT_3`, `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_PRIVILEGED_INSTRUCTION`, `STATUS_GRAPHICS_ALLOCATION_INVALID`, `S_OK`, `E_FAIL`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_DEVICE_REMOVED`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_ABANDONED`, `STATUS_WAIT_3`, `STATUS_INVALID_HANDLE`, `STATUS_PRIVILEGED_INSTRUCTION`, `STATUS_GRAPHICS_ALLOCATION_INVALID`, `E_FAIL`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIRender(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8567,7 +8567,7 @@ D3DKMTReserveGpuVirtualAddress reserves an address range in the current process 
 | 0 | `ReserveGpuVirtualAddressData` | `D3DDDI_RESERVEGPUVIRTUALADDRESS*` | `in` | `8/4B` | pData* [in, out] A pointer to a D3DDDI_RESERVEGPUVIRTUALADDRESS structure that describes the operation. |
 
 - **Returns:** |Return code|Description| |--- |--- | |STATUS_SUCCESS|The device context was successfully created.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined to be incorrect.| This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIReserveGpuVirtualAddress(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8591,7 +8591,7 @@ The D3DKMTSetAllocationPriority function sets the priority level of a resource o
 | 0 | `SetAllocationPriorityData` | `CONST D3DKMT_SETALLOCATIONPRIORITY*` | `in` | `8/4B` | A pointer to a D3DKMT_SETALLOCATIONPRIORITY structure that contains information for setting the priority level of a resource or list of allocations. |
 
 - **Returns:** D3DKMTSetAllocationPriority returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | Priority level for allocations was successfully set.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISetAllocationPriority(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8614,7 +8614,7 @@ Called by an in-process (in-proc) Microsoft Direct3D composition device to set t
 | 0 | `SchedulingPriority` | `CONST D3DKMT_SETCONTEXTINPROCESSSCHEDULINGPRIORITY*` | `in` | `8/4B` | A pointer to a D3DKMT_SETCONTEXTINPROCESSSCHEDULINGPRIORITY structure that describes parameters for setting the scheduling priority for a device context. |
 
 - **Returns:** Returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The scheduling priority was successfully set. | | STATUS_INVALID_PARAMETER | Parameters were validated and determined to be incorrect. |
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISetContextInProcessSchedulingPriority(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8637,7 +8637,7 @@ The D3DKMTSetContextSchedulingPriority function sets the scheduling priority for
 | 0 | `SetContextSchedulingPriorityData` | `CONST D3DKMT_SETCONTEXTSCHEDULINGPRIORITY*` | `in` | `8/4B` | A pointer to a D3DKMT_SETCONTEXTSCHEDULINGPRIORITY structure that describes parameters for setting the scheduling priority for a device context. |
 
 - **Returns:** D3DKMTSetContextSchedulingPriority returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The scheduling priority was successfully set.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISetContextSchedulingPriority(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8661,7 +8661,7 @@ The D3DKMTSetDisplayMode function sets the allocation that is used to scan out t
 | 0 | `SetDisplayModeData` | `CONST D3DKMT_SETDISPLAYMODE*` | `inout` | `8/4B` | A pointer to a D3DKMT_SETDISPLAYMODE structure that describes the allocation that is used to scan out. |
 
 - **Returns:** D3DKMTSetDisplayMode returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The display mode was successfully set.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_GRAPHICS_INVALID_ALLOCATION_HANDLE`, `STATUS_GRAPHICS_WRONG_ALLOCATION_DEVICE`, `STATUS_GRAPHICS_ALLOCATION_INVALID`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_3`, `STATUS_GRAPHICS_INVALID_SCANLINE_ORDERING`, `STATUS_GRAPHICS_INVALID_PATH_CONTENT_GEOMETRY_TRANSFORMATION`, `STATUS_GRAPHICS_NOT_EXCLUSIVE_MODE_OWNER`, `STATUS_GRAPHICS_VIDPN_SOURCE_IN_USE`, `STATUS_GRAPHICS_INVALID_VIDEO_PRESENT_SOURCE`, `STATUS_GRAPHICS_INCOMPATIBLE_PRIVATE_FORMAT`, `STATUS_GRAPHICS_MONITOR_NOT_CONNECTED`, `STATUS_GRAPHICS_RESOURCES_NOT_RELATED`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_GRAPHICS_INVALID_ALLOCATION_HANDLE`, `STATUS_GRAPHICS_WRONG_ALLOCATION_DEVICE`, `STATUS_GRAPHICS_ALLOCATION_INVALID`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_3`, `STATUS_GRAPHICS_INVALID_SCANLINE_ORDERING`, `STATUS_GRAPHICS_INVALID_PATH_CONTENT_GEOMETRY_TRANSFORMATION`, `STATUS_GRAPHICS_NOT_EXCLUSIVE_MODE_OWNER`, `STATUS_GRAPHICS_VIDPN_SOURCE_IN_USE`, `STATUS_GRAPHICS_INVALID_VIDEO_PRESENT_SOURCE`, `STATUS_GRAPHICS_INCOMPATIBLE_PRIVATE_FORMAT`, `STATUS_GRAPHICS_MONITOR_NOT_CONNECTED`, `STATUS_GRAPHICS_RESOURCES_NOT_RELATED`, `STATUS_DEVICE_REMOVED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISetDisplayMode(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8684,7 +8684,7 @@ Graphics and windowing entry `NtGdiDdDDISetDodIndirectSwapchain` (Win32k syscall
 | 0 | `SetDodIndirectSwapchainData` | `const void*` | `in, opt` | `8/4B` | Read-only pointer (`const void*`) supplying set dod indirect swapchain data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_REPARSE_GLOBAL`, `STATUS_WAIT_2`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_REPARSE_GLOBAL`, `STATUS_WAIT_2`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISetDodIndirectSwapchain(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8706,7 +8706,7 @@ Sets FSE block. In `win32u.dll`, it accepts 1 parameter(s) (`SetFSEBlockData`); 
 | 0 | `SetFSEBlockData` | `CONST D3DKMT_SETFSEBLOCK*` | `in` | `8/4B` | Pointer to a D3DKMT_SETFSEBLOCK structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISetFSEBlock(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8729,7 +8729,7 @@ The D3DKMTSetGammaRamp function sets the gamma ramp. In `win32u.dll`, it accepts
 | 0 | `SetGammaRampData` | `CONST D3DKMT_SETGAMMARAMP*` | `in` | `8/4B` | A pointer to a D3DKMT_SETGAMMARAMP structure that describes parameters for setting the gamma ramp. |
 
 - **Returns:** D3DKMTSetGammaRamp returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The gamma ramp was successfully set.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_MEMORY`, `STATUS_DEVICE_REMOVED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISetGammaRamp(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8752,7 +8752,7 @@ Sets the hardware protection tear down recovery. In `win32u.dll`, it accepts 1 p
 | 0 | `SetHwProtectionTeardownRecoveryData` | `D3DKMT_SETHWPROTECTIONTEARDOWNRECOVERY*` | `in` | `8/4B` | Pointer to a D3DKMT_SETHWPROTECTIONTEARDOWNRECOVERY structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISetHwProtectionTeardownRecovery(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8775,7 +8775,7 @@ Graphics and windowing entry `NtGdiDdDDISetMemoryBudgetTarget` (Win32k syscall h
 | 0 | `SetMemoryBudgetTargetData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying set memory budget target data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISetMemoryBudgetTarget(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8797,7 +8797,7 @@ Used to set the color space transform for the selected monitor. In `win32u.dll`,
 | 0 | `SetMonitorColorSpaceTransformData` | `D3DKMT_SET_COLORSPACE_TRANSFORM*` | `in` | `8/4B` | D3dkmt_set_colorspace_transform* Used to set the color space transform. |
 
 - **Returns:** Returns STATUS_SUCCESS if completed successfully.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISetMonitorColorSpaceTransform(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8821,7 +8821,7 @@ Graphics and windowing entry `NtGdiDdDDISetProcessDeviceRemovalSupport` (Win32k 
 | 0 | `SetProcessDeviceRemovalSupportData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying set process device removal support data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`, `STATUS_ALREADY_INITIALIZED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`, `STATUS_ALREADY_INITIALIZED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISetProcessDeviceRemovalSupport(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8844,7 +8844,7 @@ Graphics and windowing entry `NtGdiDdDDISetProcessSchedulingPriorityBand` (Win32
 | 0 | `SetProcessSchedulingPriorityBandData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying set process scheduling priority band data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISetProcessSchedulingPriorityBand(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8868,7 +8868,7 @@ The D3DKMTSetProcessSchedulingPriorityClass function sets the scheduling priorit
 | 1 | `PriorityClass` | `D3DKMT_SCHEDULINGPRIORITYCLASS` | `in` | `4/4B` | A D3DKMT_SCHEDULINGPRIORITYCLASS enum value that indicates the priority level to set for the process. |
 
 - **Returns:** D3DKMTSetProcessSchedulingPriorityClass returns one of the following values: | Return code | Description | | ----------- | ----------- | | STATUS_SUCCESS | The scheduling priority was successfully set.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISetProcessSchedulingPriorityClass(nullptr, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8892,7 +8892,7 @@ The D3DKMTSetQueuedLimit function sets or retrieves the limit for the number of 
 | 0 | `SetQueuedLimitData` | `CONST D3DKMT_SETQUEUEDLIMIT*` | `in` | `8/4B` | A pointer to a D3DKMT_SETQUEUEDLIMIT structure that describes parameters for setting or retrieving the limit of queued operations. |
 
 - **Returns:** D3DKMTSetQueuedLimit returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The limit of queued operations was successfully set or retrieved.
-- **Possible Error / Status Codes:** `STATUS_REPARSE`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_REPARSE`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISetQueuedLimit(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8916,7 +8916,7 @@ Sets stable power state. In `win32u.dll`, it accepts 1 parameter(s) (`SetStableP
 | 0 | `SetStablePowerStateData` | `CONST D3DKMT_SETSTABLEPOWERSTATE*` | `in` | `8/4B` | Pointer to a D3DKMT_SETSTABLEPOWERSTATE structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISetStablePowerState(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8939,7 +8939,7 @@ Graphics and windowing entry `NtGdiDdDDISetStereoEnabled` (Win32k syscall handle
 | 0 | `SetStereoEnabledData` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying set stereo enabled data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISetStereoEnabled(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8962,7 +8962,7 @@ Sets sync refresh count for wait target. In `win32u.dll`, it accepts 1 parameter
 | 0 | `SetSyncRefreshCountWaitTargetData` | `CONST D3DKMT_SETSYNCREFRESHCOUNTWAITTARGET*` | `in` | `8/4B` | Pointer to a D3DKMT_SETSYNCREFRESHCOUNTWAITTARGET structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISetSyncRefreshCountWaitTarget(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8985,7 +8985,7 @@ Sets VidPn source hardware protection. In `win32u.dll`, it accepts 1 parameter(s
 | 0 | `SetVidPnSourceHwProtectionData` | `D3DKMT_SETVIDPNSOURCEHWPROTECTION*` | `in` | `8/4B` | Pointer to a D3DKMT_SETVIDPNSOURCEHWPROTECTION structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISetVidPnSourceHwProtection(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9009,7 +9009,7 @@ The D3DKMTSetVidPnSourceOwner function sets and releases the video present sourc
 | 0 | `SetVidPnSourceOwnerData` | `CONST D3DKMT_SETVIDPNSOURCEOWNER*` | `in` | `8/4B` | A pointer to a D3DKMT_SETVIDPNSOURCEOWNER structure that describes the parameters for setting or releasing. |
 
 - **Returns:** D3DKMTSetVidPnSourceOwner returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The video present source was successfully set or released.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_GRAPHICS_VIDPN_SOURCE_IN_USE`, `STATUS_GRAPHICS_INVALID_VIDEO_PRESENT_SOURCE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`, `STATUS_GRAPHICS_VIDPN_SOURCE_IN_USE`, `STATUS_GRAPHICS_INVALID_VIDEO_PRESENT_SOURCE`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISetVidPnSourceOwner(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9032,7 +9032,7 @@ Graphics and windowing entry `NtGdiDdDDISetYieldPercentage` (Win32k syscall hand
 | 0 | `SetYieldPercentageData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying set yield percentage data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISetYieldPercentage(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9059,7 +9059,7 @@ D3DKMTShareObjects shares resource objects that were created with the D3KMTCreat
 | 4 | `SharedNtHandle` | `HANDLE*` | `out` | `8/4B` | A pointer to a shared NT handle that specifies the resource objects. This parameter will be NULL if the NtSecuritySharing flag value is not set. For more information, see Remarks. |
 
 - **Returns:** The method returns STATUS_SUCCESS if the operation succeeds. Otherwise, this method might return an appropriate NTSTATUS error code.
-- **Possible Error / Status Codes:** `STATUS_OPLOCK_HANDLE_CLOSED`, `STATUS_TRANSLATION_COMPLETE`, `STATUS_USER_APC`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_OPLOCK_HANDLE_CLOSED`, `STATUS_TRANSLATION_COMPLETE`, `STATUS_USER_APC`
 ```cpp
 HANDLE SharedNtHandleVal{};
 const auto res = CbNt::Native::InvokeNtGdiDdDDIShareObjects(0U, nullptr, nullptr, 0U, &SharedNtHandleVal);
@@ -9083,7 +9083,7 @@ The D3DKMTSharedPrimaryLockNotification function notifies the operating system a
 | 0 | `SharedPrimaryLockNotificationData` | `CONST D3DKMT_SHAREDPRIMARYLOCKNOTIFICATION*` | `in` | `8/4B` | A pointer to a D3DKMT_SHAREDPRIMARYLOCKNOTIFICATION structure that describes the shared primary surface that an application will lock. |
 
 - **Returns:** D3DKMTSharedPrimaryLockNotification returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | Notification about an upcoming lock to a shared primary surface was successfully performed.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISharedPrimaryLockNotification(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9106,7 +9106,7 @@ The D3DKMTSharedPrimaryUnLockNotification function notifies the operating system
 | 0 | `SharedPrimaryUnLockNotificationData` | `CONST D3DKMT_SHAREDPRIMARYUNLOCKNOTIFICATION*` | `in` | `8/4B` | A pointer to a D3DKMT_SHAREDPRIMARYUNLOCKNOTIFICATION structure that describes the shared primary surface that was unlocked. |
 
 - **Returns:** D3DKMTSharedPrimaryUnLockNotification returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | Notification about unlocking a shared primary surface was successfully performed.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISharedPrimaryUnLockNotification(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9130,7 +9130,7 @@ The D3DKMTSignalSynchronizationObject function inserts a signal for the specifie
 | 0 | `SignalSynchronizationObjectData` | `CONST D3DKMT_SIGNALSYNCHRONIZATIONOBJECT*` | `in` | `8/4B` | A pointer to a D3DKMT_SIGNALSYNCHRONIZATIONOBJECT structure that describes the synchronization objects and context stream that signaling is set up for. |
 
 - **Returns:** D3DKMTSignalSynchronizationObject returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The signaling was successfully set up.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISignalSynchronizationObject(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9154,7 +9154,7 @@ D3DKMTSignalSynchronizationObjectFromCpu enables a driver to signal a monitored 
 | 0 | `SignalSyncInfo` | `CONST D3DKMT_SIGNALSYNCHRONIZATIONOBJECTFROMCPU*` | `in` | `8/4B` | A pointer to a D3DKMT_SIGNALSYNCHRONIZATIONOBJECTFROMCPU structure that provides the details of the requested operation.. |
 
 - **Returns:** D3DKMTSignalSynchronizationObjectFromCpu returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The operation was successful. | This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISignalSynchronizationObjectFromCpu(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9177,7 +9177,7 @@ D3DKMTSignalSynchronizationObjectFromGpu is used to signal a monitored fence. Wh
 | 0 | `SignalSyncInfo` | `CONST D3DKMT_SIGNALSYNCHRONIZATIONOBJECTFROMGPU*` | `in` | `8/4B` | A D3DKMT_SIGNALSYNCHRONIZATIONOBJECTFROMGPU structure that provides the details of the requested operation. |
 
 - **Returns:** Returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The operation was performed successfully. | | STATUS_INVALID_PARAMETER | Parameters were validated and determined to be incorrect. | This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISignalSynchronizationObjectFromGpu(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9200,7 +9200,7 @@ D3DKMTSignalSynchronizationObjectFromGpu2 is used to signal a monitored fence.Wh
 | 0 | `SignalSyncInfo` | `CONST D3DKMT_SIGNALSYNCHRONIZATIONOBJECTFROMGPU2*` | `in` | `8/4B` | A D3DKMT_SIGNALSYNCHRONIZATIONOBJECTFROMGPU2 structure that provides the details of the requested operation. |
 
 - **Returns:** Returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The operation was performed successfully. | | STATUS_INVALID_PARAMETER | Parameters were validated and determined to be incorrect. | This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISignalSynchronizationObjectFromGpu2(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9223,7 +9223,7 @@ D3DKMTSubmitCommand is used to submit command buffers on contexts that support g
 | 0 | `SubmitCommandData` | `CONST D3DKMT_SUBMITCOMMAND*` | `in` | `8/4B` | A pointer to a D3DKMT_SUBMITCOMMAND structure that describes the operation. |
 
 - **Returns:** | Return code | Description | |--|--| | STATUS_SUCCESS | The device context was successfully created. | | STATUS_INVALID_PARAMETER | Parameters were validated and determined to be incorrect. | This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_REPARSE`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_REPARSE`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISubmitCommand(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9246,7 +9246,7 @@ Used to submit a command to the hardware queue. In `win32u.dll`, it accepts 1 pa
 | 0 | `SubmitCommandToHwQueueData` | `CONST D3DKMT_SUBMITCOMMANDTOHWQUEUE*` | `in` | `8/4B` | A D3DKMT_SUBMITCOMMANDTOHWQUEUE structure holding the information needed to submit a command to the hardware queue. |
 
 - **Returns:** | Return code | Description | |--|--| | STATUS_SUCCESS | The device context was called successfully. | | STATUS_INVALID_PARAMETER | Parameters were validated and determined to be incorrect. | This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISubmitCommandToHwQueue(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9269,7 +9269,7 @@ Used to submit a signal to the hardware queue. In `win32u.dll`, it accepts 1 par
 | 0 | `SubmitSignalSyncObjectsToHwQueueData` | `CONST D3DKMT_SUBMITSIGNALSYNCOBJECTSTOHWQUEUE*` | `in` | `8/4B` | A D3DKMT_SUBMITSIGNALSYNCOBJECTSTOHWQUEUE structure holding the information needed to submit a signal to the hardware queue. |
 
 - **Returns:** | Return code | Description | |--|--| | STATUS_SUCCESS | The device context was called successfully. | | STATUS_INVALID_PARAMETER | Parameters were validated and determined to be incorrect. | This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISubmitSignalSyncObjectsToHwQueue(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9292,7 +9292,7 @@ Used to submit a wait to the hardware queue. In `win32u.dll`, it accepts 1 param
 | 0 | `SubmitWaitInfo` | `CONST D3DKMT_SUBMITWAITFORSYNCOBJECTSTOHWQUEUE*` | `in` | `8/4B` | A D3DKMT_SUBMITWAITFORSYNCOBJECTSTOHWQUEUE structure holding the information needed to submit a wait to the hardware queue. |
 
 - **Returns:** | Return code | Description | |--|--| | STATUS_SUCCESS | The device context was called successfully. | | STATUS_INVALID_PARAMETER | Parameters were validated and determined to be incorrect. | This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDISubmitWaitForSyncObjectsToHwQueue(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9315,7 +9315,7 @@ Trim process commitment. In `win32u.dll`, it accepts 1 parameter(s) (`TrimProces
 | 0 | `TrimProcessCommitmentData` | `D3DKMT_TRIMPROCESSCOMMITMENT*` | `in` | `8/4B` | Pointer to a D3DKMT_TRIMPROCESSCOMMITMENT structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDITrimProcessCommitment(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9338,7 +9338,7 @@ Graphics and windowing entry `NtGdiDdDDIUnOrderedPresentSwapChain` (Win32k sysca
 | 0 | `UnOrderedPresentSwapChainData` | `const void*` | `in, opt` | `8/4B` | Read-only pointer (`const void*`) supplying un ordered present swap chain data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIUnOrderedPresentSwapChain(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9362,7 +9362,7 @@ The D3DKMTUnlock function unlocks a list of allocations. In `win32u.dll`, it acc
 | 0 | `UnlockData` | `CONST D3DKMT_UNLOCK*` | `in` | `8/4B` | A pointer to a D3DKMT_UNLOCK structure that describes a list of allocations to unlock. |
 
 - **Returns:** D3DKMTUnlock returns one of the following values; | Return code | Description | |--|--| | STATUS_SUCCESS | The allocations were successfully unlocked. | | STATUS_INVALID_PARAMETER | Parameters were validated and determined to be incorrect. | This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `S_OK`, `E_FAIL`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `E_FAIL`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIUnlock(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9386,7 +9386,7 @@ The D3DKMTUnlock2 function unlocks a list of allocations. In `win32u.dll`, it ac
 | 0 | `UnlockData` | `CONST D3DKMT_UNLOCK*` | `in` | `8/4B` | A pointer to a D3DKMT_UNLOCK2 structure that describes a list of allocations to unlock. |
 
 - **Returns:** | Return code | Description | |--|--| | STATUS_SUCCESS | The allocations were successfully unlocked. | | STATUS_INVALID_PARAMETER | Parameters were validated and determined to be incorrect. | This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_REPARSE`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_REPARSE`, `STATUS_USER_APC`, `STATUS_INVALID_PARAMETER`, `STATUS_DEVICE_REMOVED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIUnlock2(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9409,7 +9409,7 @@ Updates allocation property of a context. In `win32u.dll`, it accepts 1 paramete
 | 0 | `UpdateAllocationPropertyData` | `D3DDDI_UPDATEALLOCPROPERTY*` | `in` | `8/4B` | Pointer to a D3DDDI_UPDATEALLOCPROPERTY structure. |
 
 - **Returns:** This function returns NTSTATUS.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIUpdateAllocationProperty(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9433,7 +9433,7 @@ D3DKMTUpdateGpuVirtualAddress is a special operation used in the context of tile
 | 0 | `UpdateGpuVirtualAddressData` | `CONST D3DKMT_UPDATEGPUVIRTUALADDRESS*` | `in` | `8/4B` | A pointer to a D3DKMT_UPDATEGPUVIRTUALADDRESS structure that describes the operation. |
 
 - **Returns:** | Return code | Description | |--|--| | STATUS_SUCCESS | The device context was successfully created. | | STATUS_INVALID_PARAMETER | Parameters were validated and determined to be incorrect. | This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_GRAPHICS_ALLOCATION_BUSY`, `STATUS_DEVICE_REMOVED`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_GRAPHICS_ALLOCATION_BUSY`, `STATUS_DEVICE_REMOVED`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIUpdateGpuVirtualAddress(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9456,7 +9456,7 @@ The D3DKMTUpdateOverlay function modifies a kernel-mode overlay object.
 | 0 | `UpdateOverlayData` | `CONST D3DKMT_UPDATEOVERLAY*` | `in` | `8/4B` | A pointer to a D3DKMT_UPDATEOVERLAY structure that describes how to modify the overlay. |
 
 - **Returns:** D3DKMTUpdateOverlay returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The kernel-mode overlay object was successfully modified.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_MORE_ENTRIES`, `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_DATA_OVERWRITTEN`, `STATUS_WAIT_2`, `STATUS_MORE_ENTRIES`, `STATUS_DEVICE_REMOVED`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIUpdateOverlay(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9480,7 +9480,7 @@ The D3DKMTWaitForIdle function waits for a display device to be idle.
 | 0 | `WaitForIdleData` | `CONST D3DKMT_WAITFORIDLE*` | `in` | `8/4B` | pData* [in] A pointer to a D3DKMT_WAITFORIDLE structure that specifies the display device to wait for. |
 
 - **Returns:** D3DKMTWaitForIdle returns one of the following values: |Return code|Description| |--- |--- | |STATUS_SUCCESS|The wait for the display device successfully occurred.| |STATUS_INVALID_PARAMETER|Parameters were validated and determined to be incorrect.| This function might also return other NTSTATUS...
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIWaitForIdle(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9504,7 +9504,7 @@ The D3DKMTWaitForSynchronizationObject function inserts a wait for the specified
 | 0 | `WaitForSynchronizationObjectData` | `CONST D3DKMT_WAITFORSYNCHRONIZATIONOBJECT*` | `in` | `8/4B` | A pointer to a D3DKMT_WAITFORSYNCHRONIZATIONOBJECT structure that describes the synchronization objects and context stream that the wait is set up for. |
 
 - **Returns:** D3DKMTWaitForSynchronizationObject returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The wait was successfully set up.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIWaitForSynchronizationObject(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9527,7 +9527,7 @@ D3DKMTWaitForSynchronizationObjectFromCpu waits for a monitored fence to reach a
 | 0 | `WaitSyncInfo` | `CONST D3DKMT_WAITFORSYNCHRONIZATIONOBJECTFROMCPU*` | `in` | `8/4B` | A pointer to a D3DKMT_WAITFORSYNCHRONIZATIONOBJECTFROMCPU structure that describes the operation. |
 
 - **Returns:** Returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The operation was performed successfully. | | STATUS_INVALID_PARAMETER | Parameters were validated and determined to be incorrect. | This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIWaitForSynchronizationObjectFromCpu(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9550,7 +9550,7 @@ D3DKMTWaitForSynchronizationObjectFromGpu waits for a monitored fence to reach a
 | 0 | `WaitSyncInfo` | `CONST D3DKMT_WAITFORSYNCHRONIZATIONOBJECTFROMGPU*` | `in` | `8/4B` | A pointer to a D3DKMT_WAITFORSYNCHRONIZATIONOBJECTFROMGPU structure that describes the operation. |
 
 - **Returns:** Returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The operation was performed successfully. | | STATUS_INVALID_PARAMETER | Parameters were validated and determined to be incorrect. | This function might also return other NTSTATUS values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIWaitForSynchronizationObjectFromGpu(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9573,7 +9573,7 @@ The D3DKMTWaitForVerticalBlankEvent function waits for the vertical blanking int
 | 0 | `WaitForVerticalBlankEventData` | `CONST D3DKMT_WAITFORVERTICALBLANKEVENT*` | `in` | `8/4B` | A pointer to a D3DKMT_WAITFORVERTICALBLANKEVENT structure that describes parameters for waiting for the vertical blank to occur. |
 
 - **Returns:** D3DKMTWaitForVerticalBlankEvent returns one of the following values: | Return code | Description | |--|--| | STATUS_SUCCESS | The vertical blanking interval successfully occurred.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_DEVICE_REMOVED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIWaitForVerticalBlankEvent(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9596,7 +9596,7 @@ Waits for specified wait objects, including a vertical blank event, to occur and
 | 0 | `WaitForVerticalBlankEventData` | `CONST D3DKMT_WAITFORVERTICALBLANKEVENT*` | `in` | `8/4B` | A D3DKMT_WAITFORVERTICALBLANKEVENT2 structure that specifies parameters for waiting on multiple wait objects, including a vertical blank event. |
 
 - **Returns:** Returns one of the following values: | Return code | Description | |--|--| | STATUS_WAIT_0 | The vertical blank event caused the wait object to return.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_WAIT_0`, `STATUS_WAIT_1`, `STATUS_WAIT_8`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_WAIT_0`, `STATUS_WAIT_1`, `STATUS_WAIT_8`
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdDDIWaitForVerticalBlankEvent2(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9618,7 +9618,7 @@ Graphics and windowing entry `NtGdiDdDestroyFullscreenSprite` (Win32k syscall ha
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -9643,7 +9643,7 @@ Graphics and windowing entry `NtGdiDdNotifyFullscreenSpriteUpdate` (Win32k sysca
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -9734,7 +9734,7 @@ Graphics and windowing entry `NtGdiDeleteColorTransform` (Win32k syscall handled
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -9809,7 +9809,7 @@ Graphics and windowing entry `NtGdiDestroyOPMProtectedOutput` (Win32k syscall ha
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OPMProtectedOutput` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying opm protected output. |
+| 0 | `OPMProtectedOutput` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying opm protected output. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -9872,14 +9872,14 @@ Graphics and windowing entry `NtGdiDoBanding` (Win32k syscall handled by `win32k
 - **Direct Callees:** `win32kfull!??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!?GrepDoBanding@@YAHAEAVXDCOBJ@@HPEAU_POINTL@@PEAUtagSIZE@@@Z`, `win32kfull!??1APIDCOBJ@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtGdiDoBanding`
 - **Callers (4 across corpus):** `gdi32full!MFP_InternalEndPage`, `gdi32full!NextBand`, `gdi32full!GdiEndPageEMF`, `gdi32full!NtGdiDoBanding`
-- **Signature:** `ULONG_PTR NTAPI NtGdiDoBanding(HDC DcHandle, LONG Value, POINTL* Point, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiDoBanding(HDC DcHandle, LONG Value, POINTL* Point, PVOID win32kResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `Value` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value. |
 | 2 | `Point` | `POINTL*` | `in` | `8/4B` | Pointer (`POINTL*`) referencing point storage. |
-| 3 | `win32kResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` Win32k syscall argument consumed by `NtGdiDoBanding` when dispatching through `??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`. |
+| 3 | `win32kResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` Win32k syscall argument consumed by `NtGdiDoBanding` when dispatching through `??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -9906,7 +9906,7 @@ Graphics and windowing entry `NtGdiDoPalette` (Win32k syscall handled by `win32k
 | 0 | `hpal` | `HPALETTE` | `in` | `8/4B` | Value parameter (`HPALETTE`) specifying hpal. |
 | 1 | `Start` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying start. |
 | 2 | `Entries` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying entries. |
-| 3 | `PalEntries` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying pal entries. |
+| 3 | `PalEntries` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying pal entries. |
 | 4 | `Func` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying func. |
 | 5 | `Inbound` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying inbound. |
 
@@ -10077,13 +10077,13 @@ Graphics and windowing entry `NtGdiEndGdiRendering` (Win32k syscall handled by `
 - **Direct Callees:** `win32kfull!GreEndGdiRenderingToDxSurface`
 - **Syscall Reach:** `win32u!NtGdiEndGdiRendering`
 - **Callers (2 across corpus):** `gdi32!NtGdiEndGdiRendering_0`, `gdi32full!NtGdiEndGdiRendering`
-- **Signature:** `ULONG_PTR NTAPI NtGdiEndGdiRendering(ULONG OptionValue, ULONG_PTR Parameter, PVOID OutputPointer, ULONG OptionValue2)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiEndGdiRendering(ULONG win32kOptions, ULONG_PTR win32kAttribute, PVOID win32kResultPtr, ULONG win32kOptionsPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `win32kOptions` | `ULONG` | `in, opt` | `4/4B` | `ULONG` Win32k syscall argument consumed by `NtGdiEndGdiRendering` when dispatching through `GreEndGdiRenderingToDxSurface`. |
 | 1 | `win32kAttribute` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` Win32k syscall argument consumed by `NtGdiEndGdiRendering` when dispatching through `GreEndGdiRenderingToDxSurface`. |
-| 2 | `win32kResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` Win32k syscall argument consumed by `NtGdiEndGdiRendering` when dispatching through `GreEndGdiRenderingToDxSurface`. |
+| 2 | `win32kResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` Win32k syscall argument consumed by `NtGdiEndGdiRendering` when dispatching through `GreEndGdiRenderingToDxSurface`. |
 | 3 | `win32kOptionsPrimary` | `ULONG` | `in, opt` | `4/4B` | `ULONG` Win32k syscall argument consumed by `NtGdiEndGdiRendering` when dispatching through `GreEndGdiRenderingToDxSurface`. |
 
 - **Returns:** Returns `ULONG_PTR`.
@@ -10186,8 +10186,8 @@ Graphics and windowing entry `NtGdiEngAssociateSurface` (Win32k syscall handled 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hsurf` | `HSURF` | `in` | `4/4B` | Value parameter (`HSURF`) specifying hsurf. |
-| 1 | `hdev` | `HDEV` | `in` | `4/4B` | Value parameter (`HDEV`) specifying hdev. |
+| 0 | `hsurf` | `HSURF` | `in` | `8/4B` | Value parameter (`HSURF`) specifying hsurf. |
+| 1 | `hdev` | `HDEV` | `in` | `8/4B` | Value parameter (`HDEV`) specifying hdev. |
 | 2 | `Hooks` | `FLONG` | `in` | `4/4B` | Value parameter (`FLONG`) specifying hooks. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
@@ -10329,7 +10329,7 @@ Graphics and windowing entry `NtGdiEngCreateBitmap` (Win32k syscall handled by `
 | 1 | `widthBytes` | `LONG` | `in` | `4/4B` | Count or size value (`LONG`) specifying the extent of width bytes. |
 | 2 | `format` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying format. |
 | 3 | `flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
-| 4 | `bits` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying bits. |
+| 4 | `bits` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying bits. |
 
 - **Returns:** Returns `HBITMAP`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -10527,7 +10527,7 @@ Graphics and windowing entry `NtGdiEngDeleteSurface` (Win32k syscall handled by 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hsurf` | `HSURF` | `in` | `4/4B` | Value parameter (`HSURF`) specifying hsurf. |
+| 0 | `hsurf` | `HSURF` | `in` | `8/4B` | Value parameter (`HSURF`) specifying hsurf. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -10612,7 +10612,7 @@ Graphics and windowing entry `NtGdiEngGradientFill` (Win32k syscall handled by `
 | 2 | `pxlo` | `XLATEOBJ*` | `in` | `8/4B` | Pointer (`XLATEOBJ*`) referencing pxlo storage. |
 | 3 | `Vertex` | `TRIVERTEX*` | `in` | `8/4B` | Pointer (`TRIVERTEX*`) referencing vertex storage. |
 | 4 | `Vertex2` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying vertex2. |
-| 5 | `Mesh` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying mesh. |
+| 5 | `Mesh` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying mesh. |
 | 6 | `Mesh2` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying mesh2. |
 | 7 | `prclExtents` | `RECTL*` | `in` | `8/4B` | Pointer (`RECTL*`) referencing prcl extents storage. |
 | 8 | `pptlDitherOrg` | `POINTL*` | `in` | `8/4B` | Pointer (`POINTL*`) referencing pptl dither org storage. |
@@ -10672,7 +10672,7 @@ Graphics and windowing entry `NtGdiEngLockSurface` (Win32k syscall handled by `w
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hsurf` | `HSURF` | `in` | `4/4B` | Value parameter (`HSURF`) specifying hsurf. |
+| 0 | `hsurf` | `HSURF` | `in` | `8/4B` | Value parameter (`HSURF`) specifying hsurf. |
 
 - **Returns:** `ENGAPI SURFOBJ*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -10696,7 +10696,7 @@ Graphics and windowing entry `NtGdiEngMarkBandingSurface` (Win32k syscall handle
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hsurf` | `HSURF` | `in` | `4/4B` | Value parameter (`HSURF`) specifying hsurf. |
+| 0 | `hsurf` | `HSURF` | `in` | `8/4B` | Value parameter (`HSURF`) specifying hsurf. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11024,7 +11024,7 @@ Graphics and windowing entry `NtGdiEnumFonts` (Win32k syscall handled by `win32k
 - **Direct Callees:** `win32kfull!memmove`, `win32kfull!??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!?GrepEnumFonts@@YAHAEAVXDCOBJ@@KKPEBGKPEAKPEAX@Z`, `win32kfull!??1APIDCOBJ@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtGdiEnumFonts`
 - **Callers (2 across corpus):** `gdi32full!EnumFontsInternalW`, `gdi32full!NtGdiEnumFonts`
-- **Signature:** `ULONG_PTR NTAPI NtGdiEnumFonts(HDC DcHandle, ULONG Value, ULONG Value2, PCWSTR Logfont, const void* Source, PVOID Logfont2, PVOID OutputPointer, PVOID OutputBuffer)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiEnumFonts(HDC DcHandle, ULONG Value, ULONG Value2, PCWSTR Logfont, const void* Source, PVOID Logfont2, PVOID fontResultPtr, PVOID OutputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11033,9 +11033,9 @@ Graphics and windowing entry `NtGdiEnumFonts` (Win32k syscall handled by `win32k
 | 2 | `Value2` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value2. |
 | 3 | `Logfont` | `PCWSTR` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying logfont. |
 | 4 | `Source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
-| 5 | `Logfont2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying logfont2. |
-| 6 | `fontResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` font or glyph state argument consumed by `NtGdiEnumFonts` when dispatching through `memmove`. |
-| 7 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 5 | `Logfont2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying logfont2. |
+| 6 | `fontResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` font or glyph state argument consumed by `NtGdiEnumFonts` when dispatching through `memmove`. |
+| 7 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -11107,7 +11107,7 @@ Graphics and windowing entry `NtGdiEudcLoadUnloadLink` (Win32k syscall handled b
 - **Direct Callees:** `win32kfull!Feature_2831827257__private_IsEnabledDeviceUsageNoInline`, `win32kfull!GreEudcLoadLinkW`, `win32kfull!GreEudcUnloadLinkW`, `win32kfull!__security_check_cookie`, `win32kfull!__report_rangecheckfailure`
 - **Syscall Reach:** `win32u!NtGdiEudcLoadUnloadLink`
 - **Callers (3 across corpus):** `gdi32full!EudcLoadLinkW`, `gdi32full!EudcUnloadLinkW`, `gdi32full!NtGdiEudcLoadUnloadLink`
-- **Signature:** `ULONG_PTR NTAPI NtGdiEudcLoadUnloadLink(PCWSTR String2, ULONG_PTR String2Length, const void* InputBuffer, ULONG_PTR Count, ULONG_PTR Parameter, ULONG_PTR Parameter2, ULONG_PTR Enabled)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiEudcLoadUnloadLink(PCWSTR String2, ULONG_PTR String2Length, const void* InputBuffer, ULONG_PTR Count, ULONG_PTR win32kContext, ULONG_PTR win32kAuxData, ULONG_PTR Enabled)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11165,21 +11165,21 @@ Graphics and windowing entry `NtGdiExtCreatePen` (Win32k syscall handled by `win
 - **Direct Callees:** `win32kfull!memmove`, `win32kfull!GreExtCreatePen`
 - **Syscall Reach:** `win32u!NtGdiExtCreatePen`
 - **Callers (2 across corpus):** `gdi32full!ExtCreatePen`, `gdi32full!NtGdiExtCreatePen`
-- **Signature:** `ULONG_PTR NTAPI NtGdiExtCreatePen(ULONG PenStyle, ULONG Width, ULONG OperationClass, PVOID Destination, ULONG_PTR Parameter, HBITMAP BitmapHandle, ULONG Style, const void* Pstyle, SIZE_T Length, ULONG_PTR Parameter2, ULONG_PTR Parameter3)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiExtCreatePen(ULONG PenStyle, ULONG Width, ULONG OperationClass, PVOID Destination, ULONG_PTR paintContext, HBITMAP BitmapHandle, ULONG Style, const void* Pstyle, SIZE_T Length, ULONG_PTR paintAttribute, ULONG_PTR paintControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `PenStyle` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying pen style. |
 | 1 | `Width` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying width. |
 | 2 | `OperationClass` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying operation class. |
-| 3 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
-| 4 | `__int64` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument (`__int64`) recovered from cross-module export declaration for brush, pen, or color state routine `NtGdiExtCreatePen`. |
+| 3 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
+| 4 | `paintContext` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` brush, pen, or color state argument consumed by `NtGdiExtCreatePen` when dispatching through `memmove`. |
 | 5 | `BitmapHandle` | `HBITMAP` | `in` | `8/4B` | Handle (`HBITMAP`) identifying the target bitmap handle. |
 | 6 | `Style` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying style. |
 | 7 | `Pstyle` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying pstyle input data. |
 | 8 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
 | 9 | `paintAttribute` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` brush, pen, or color state argument consumed by `NtGdiExtCreatePen` when dispatching through `memmove`. |
-| 10 | `__int64Primary` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument (`__int64Primary`) recovered from cross-module export declaration for brush, pen, or color state routine `NtGdiExtCreatePen`. |
+| 10 | `paintControl` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` brush, pen, or color state argument consumed by `NtGdiExtCreatePen` when dispatching through `memmove`. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11234,9 +11234,9 @@ Graphics and windowing entry `NtGdiExtEscape` (Win32k syscall handled by `win32k
 | 2 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
 | 3 | `Source2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source2 input data. |
 | 4 | `Length2` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length2. |
-| 5 | `UmfdWinlogonEscapeArgument` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying umfd winlogon escape argument. |
+| 5 | `UmfdWinlogonEscapeArgument` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying umfd winlogon escape argument. |
 | 6 | `OutputBufferLength` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of output buffer length. |
-| 7 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 7 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_AAD_CLOUDAP_E_CALLER_MISMATCH`, `STATUS_RTPM_CONTEXT_CONTINUE`, `STATUS_ABANDONED`
@@ -11290,7 +11290,7 @@ Graphics and windowing entry `NtGdiExtGetObjectW` (Win32k syscall handled by `wi
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `BitmapHandle` | `HBITMAP` | `in` | `8/4B` | Handle (`HBITMAP`) identifying the target bitmap handle. |
 | 1 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
-| 2 | `Pv` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying pv. |
+| 2 | `Pv` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying pv. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11336,17 +11336,17 @@ Graphics and windowing entry `NtGdiExtTextOutW` (Win32k syscall handled by `win3
 - **Direct Callees:** `win32kfull!??0?$ReturnValueTracer@K@@QEAA@K@Z`, `win32kfull!memmove`, `win32kfull!__security_check_cookie`, `win32kfull!??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!??0EUDCCountRegion@@QEAA@AEAUGLOBALS@Font@Gre@@@Z`, `win32kfull!?GrepExtTextOutW@@YA?AV?$ReturnValueTracer@H@@AEAVXDCOBJ@@HHIPEBUtagRECT@@PEBGHPEBHPEAXKW4EntryPoint@RFONTOBJ@@@Z`, `win32kfull!??1EUDCCountRegion@@QEAA@XZ`, `win32kfull!??1APIDCOBJ@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtGdiExtTextOutW`
 - **Callers (4 across corpus):** `gdi32full!ExtTextOutInternalA`, `gdi32full!ExtTextOutWImpl`, `gdi32full!NtGdiExtTextOutW`, `gdi32full!TextOutW`
-- **Signature:** `ULONG_PTR NTAPI NtGdiExtTextOutW(HDC DcHandle, LONG x, LONG y, PVOID Destination, PVOID Region, PCWSTR String, PVOID Destination2, const void* Source, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiExtTextOutW(HDC DcHandle, LONG x, LONG y, PVOID Destination, PVOID Region, PCWSTR String, PVOID Destination2, const void* Source, ULONG_PTR fontSubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `x` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying x. |
 | 2 | `y` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying y. |
-| 3 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
-| 4 | `Region` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying region. |
+| 3 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
+| 4 | `Region` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying region. |
 | 5 | `String` | `PCWSTR` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
-| 6 | `Destination2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination2. |
+| 6 | `Destination2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination2. |
 | 7 | `Source` | `const void*` | `in, opt` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
 | 8 | `fontSubject` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` font or glyph state argument consumed by `NtGdiExtTextOutW` when dispatching through `??0?$ReturnValueTracer@K@@QEAA@K@Z`. |
 
@@ -11553,7 +11553,7 @@ Graphics and windowing entry `NtGdiFONTOBJ_vGetInfo` (Win32k syscall handled by 
 | 2 | `pfi` | `FONTINFO*` | `in` | `8/4B` | Pointer (`FONTINFO*`) referencing pfi storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Native::InvokeNtGdiFONTOBJ_vGetInfo(nullptr, 0U, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -11745,9 +11745,9 @@ Graphics and windowing entry `NtGdiFullscreenControl` (Win32k syscall handled by
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `controlCode` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying control code. |
-| 1 | `inputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying input buffer. |
+| 1 | `inputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying input buffer. |
 | 2 | `inputBufferLength` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of input buffer length. |
-| 3 | `outputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 3 | `outputBuffer` | `PVOID` | `out` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 4 | `outputBufferLength` | `PULONG` | `inout` | `8/4B` | Pointer (`PULONG`) to caller-supplied storage receiving output buffer length on output. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
@@ -11768,14 +11768,14 @@ Graphics and windowing entry `NtGdiGetAndSetDCDword` (Win32k syscall handled by 
 - **Direct Callees:** `win32kfull!??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!?iSetMapMode@DC@@QEAAHH@Z`, `win32kfull!??1APIDCOBJ@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtGdiGetAndSetDCDword`
 - **Callers (7 across corpus):** `gdi32full!GetAndSetDCDWord`, `gdi32full!LpkCharsetDraw`, `gdi32full!MFP_StartPage`, `gdi32full!NtGdiGetAndSetDCDword`, `gdi32full!SetArcDirection`, `gdi32full!SetMapMode`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetAndSetDCDword(HDC DcHandle, ULONG OperationClass, ULONG_PTR Mode, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetAndSetDCDword(HDC DcHandle, ULONG OperationClass, ULONG_PTR Mode, PVOID ModePrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `OperationClass` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying operation class. |
 | 2 | `Mode` | `ULONG_PTR` | `in` | `8/4B` | Bitmask or mode selector (`ULONG_PTR`) controlling mode behavior. |
-| 3 | `ModePrimary` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtGdiGetAndSetDCDword` with GDI device context or spool output data. |
+| 3 | `ModePrimary` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtGdiGetAndSetDCDword` with GDI device context or spool output data. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -11850,8 +11850,8 @@ Graphics and windowing entry `NtGdiGetBitmapDimension` (Win32k syscall handled b
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 1 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 0 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11921,13 +11921,13 @@ Graphics and windowing entry `NtGdiGetCOPPCompatibleOPMInformation` (Win32k sysc
 - **Direct Callees:** `win32kbase!?AcquireBufferSafe@?$COPMSimpleBufferPool@U_DXGKMDT_OPM_REQUESTED_INFORMATION@@@@QEAA?AVCAutoUnlockBuffer@1@XZ`, `win32kbase!SafelyCopyUserModeDataToKernelModeData<_DXGKMDT_OPM_COPP_COMPATIBLE_GET_INFO_PARAMETERS>`, `win32kbase!?Lock@CMutex@OPM@@QEAAXXZ`, `win32kbase!?GetHandleObject@?$CMonitorHandleTable@VCOPMProtectedOutput@@PEAX@OPM@@QEAAJPEAXPEAPEAVCOPMProtectedOutput@@@Z`, `win32kbase!?GetCOPPCompatibleInformation@COPMProtectedOutput@@QEAAJQEAU_DXGKMDT_OPM_COPP_COMPATIBLE_GET_INFO_PARAMETERS@@PEAU_DXGKMDT_OPM_REQUESTED_INFORMATION@@@Z`, `win32kbase!?Unlock@CMutex@OPM@@QEAAXXZ`, `win32kbase!SafelyCopyKernelModeDataToUserModeData<_DXGKMDT_OPM_REQUESTED_INFORMATION>`, `win32kbase!??1CAutoUnlockBuffer@?$COPMSimpleBufferPool@U_DXGKMDT_OPM_REQUESTED_INFORMATION@@@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtGdiGetCOPPCompatibleOPMInformation`
 - **Callers (2 across corpus):** `gdi32!NtGdiGetCOPPCompatibleOPMInformation_0`, `gdi32full!NtGdiGetCOPPCompatibleOPMInformation`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetCOPPCompatibleOPMInformation(ULONG_PTR Parameter, const void* Source, PVOID Destination)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetCOPPCompatibleOPMInformation(ULONG_PTR win32kTarget, const void* Source, PVOID Destination)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `win32kTarget` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument forwarded by `NtGdiGetCOPPCompatibleOPMInformation` directly into `GetHandleObject` (slot 1) during Win32k syscall processing. |
 | 1 | `Source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
-| 2 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
+| 2 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`
@@ -11947,13 +11947,13 @@ Graphics and windowing entry `NtGdiGetCertificate` (Win32k syscall handled by `w
 - **Direct Callees:** `win32kbase!AcquireCriticalSectionCheckStateAndUpdateGraphicsDeviceList`, `win32kbase!GetCertificateLengthAndMonitorPDO`, `win32kbase!CallMonitor`, `win32kbase!memmove`, `win32kbase!?OPMFreeMemory@OPM@@YAXPEAX@Z`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
 - **Syscall Reach:** `win32u!NtGdiGetCertificate`
 - **Callers (2 across corpus):** `gdi32!NtGdiGetCertificate_0`, `gdi32full!NtGdiGetCertificate`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetCertificate(PCUNICODE_STRING String1, ULONG OptionValue, PVOID OutputBuffer, ULONG_PTR OutputBufferLength)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetCertificate(PCUNICODE_STRING String1, ULONG InputBuffer, PVOID OutputBuffer, ULONG_PTR OutputBufferLength)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `String1` | `PCUNICODE_STRING` | `in` | `8/4B` | Read-only pointer (`PCUNICODE_STRING`) supplying string1 input data. |
 | 1 | `InputBuffer` | `ULONG` | `in, opt` | `4/4B` | `ULONG` argument forwarded by `NtGdiGetCertificate` directly into `AcquireCriticalSectionCheckStateAndUpdateGraphicsDeviceList` (slot 1) during Win32k syscall processing. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 3 | `OutputBufferLength` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of output buffer length. |
 
 - **Returns:** Returns `ULONG_PTR`.
@@ -11980,7 +11980,7 @@ Graphics and windowing entry `NtGdiGetCertificateByHandle` (Win32k syscall handl
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `String1` | `PCUNICODE_STRING` | `in` | `8/4B` | Read-only pointer (`PCUNICODE_STRING`) supplying string1 input data. |
 | 1 | `DxgkmdtCertificateType` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying dxgkmdt certificate type. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 3 | `OutputBufferLength` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of output buffer length. |
 
 - **Returns:** Returns `ULONG_PTR`.
@@ -12001,13 +12001,13 @@ Graphics and windowing entry `NtGdiGetCertificateSize` (Win32k syscall handled b
 - **Direct Callees:** `win32kbase!AcquireCriticalSectionCheckStateAndUpdateGraphicsDeviceList`, `win32kbase!GetCertificateLengthAndMonitorPDO`, `win32kbase!SafelyCopyKernelModeDataToUserModeData<unsigned long>`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
 - **Syscall Reach:** `win32u!NtGdiGetCertificateSize`
 - **Callers (2 across corpus):** `gdi32!NtGdiGetCertificateSize_0`, `gdi32full!NtGdiGetCertificateSize`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetCertificateSize(PCUNICODE_STRING String1, ULONG OptionValue, PVOID OutputBuffer)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetCertificateSize(PCUNICODE_STRING String1, ULONG InputBuffer, PVOID OutputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `String1` | `PCUNICODE_STRING` | `in` | `8/4B` | Read-only pointer (`PCUNICODE_STRING`) supplying string1 input data. |
 | 1 | `InputBuffer` | `ULONG` | `in, opt` | `4/4B` | `ULONG` argument forwarded by `NtGdiGetCertificateSize` directly into `AcquireCriticalSectionCheckStateAndUpdateGraphicsDeviceList` (slot 1) during Win32k syscall processing. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -12033,7 +12033,7 @@ Graphics and windowing entry `NtGdiGetCertificateSizeByHandle` (Win32k syscall h
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `String1` | `PCUNICODE_STRING` | `in` | `8/4B` | Read-only pointer (`PCUNICODE_STRING`) supplying string1 input data. |
 | 1 | `DxgkmdtCertificateType` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying dxgkmdt certificate type. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -12053,7 +12053,7 @@ Graphics and windowing entry `NtGdiGetCharABCWidthsW` (Win32k syscall handled by
 - **Direct Callees:** `win32kfull!PALLOCNOZ`, `win32kfull!memmove`, `win32kfull!??0EUDCCountRegion@@QEAA@AEAUGLOBALS@Font@Gre@@@Z`, `win32kfull!??0UAPIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!?GrepGetCharABCWidthsW@@YAHAEAVUDCOBJ@@IKPEAGKPEAXW4EntryPoint@RFONTOBJ@@@Z`, `win32kfull!??1DCOBJ@@QEAA@XZ`, `win32kfull!??1EUDCCountRegion@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtGdiGetCharABCWidthsW`
 - **Callers (7 across corpus):** `gdi32full!LoadGlyphMetricsWithGetCharABCWidthsI`, `gdi32full!bGetCharABCWidthsA`, `gdi32full!bGetCharABCWidthsW`, `gdi32full!EditCreateCaretFromFont`, `gdi32full!GetCharABCWidthsFloatI`, `gdi32full!GetCharABCWidthsI`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetCharABCWidthsW(HDC DcHandle, ULONG GiFirst, SIZE_T Length, const void* Source, ULONG_PTR Parameter, PVOID Destination)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetCharABCWidthsW(HDC DcHandle, ULONG GiFirst, SIZE_T Length, const void* Source, ULONG_PTR ch, PVOID Destination)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12062,7 +12062,7 @@ Graphics and windowing entry `NtGdiGetCharABCWidthsW` (Win32k syscall handled by
 | 2 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
 | 3 | `Source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
 | 4 | `ch` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument forwarded by `NtGdiGetCharABCWidthsW` directly into `GrepGetCharABCWidthsW` (slot 4) during font or glyph state processing. |
-| 5 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
+| 5 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -12106,7 +12106,7 @@ Graphics and windowing entry `NtGdiGetCharWidthInfo` (Win32k syscall handled by 
 - **Direct Callees:** `win32kfull!??0EUDCCountRegion@@QEAA@AEAUGLOBALS@Font@Gre@@@Z`, `win32kfull!??0UAPIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!?GrepGetCharWidthInfo@@YAHAEAVUDCOBJ@@PEAU_CHWIDTHINFO@@W4EntryPoint@RFONTOBJ@@@Z`, `win32kfull!??1DCOBJ@@QEAA@XZ`, `win32kfull!??1EUDCCountRegion@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtGdiGetCharWidthInfo`
 - **Callers (2 across corpus):** `gdi32!NtGdiGetCharWidthInfo_0`, `gdi32full!NtGdiGetCharWidthInfo`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetCharWidthInfo(HDC DcHandle, PULONG64 OutputValue64)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetCharWidthInfo(HDC DcHandle, PULONG64 fontOutput64)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12131,7 +12131,7 @@ Graphics and windowing entry `NtGdiGetCharWidthW` (Win32k syscall handled by `wi
 - **Direct Callees:** `win32kfull!PALLOCNOZ`, `win32kfull!memmove`, `win32kfull!??0EUDCCountRegion@@QEAA@AEAUGLOBALS@Font@Gre@@@Z`, `win32kfull!??1EUDCCountRegion@@QEAA@XZ`, `win32kfull!??0UAPIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!?GrepGetCharWidthW@@YAHAEAVUDCOBJ@@IIPEAGKPEAXW4EntryPoint@RFONTOBJ@@@Z`, `win32kfull!??1DCOBJ@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtGdiGetCharWidthW`
 - **Callers (4 across corpus):** `gdi32full!bGetCharWidthA`, `gdi32full!bGetCharWidthW`, `gdi32full!GetCharWidthI`, `gdi32full!NtGdiGetCharWidthW`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetCharWidthW(HDC DcHandle, ULONG GiFirst, SIZE_T Length, const void* Source, ULONG_PTR Parameter, PVOID Destination)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetCharWidthW(HDC DcHandle, ULONG GiFirst, SIZE_T Length, const void* Source, ULONG_PTR fontContext, PVOID Destination)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12140,7 +12140,7 @@ Graphics and windowing entry `NtGdiGetCharWidthW` (Win32k syscall handled by `wi
 | 2 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
 | 3 | `Source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
 | 4 | `fontContext` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` font or glyph state argument consumed by `NtGdiGetCharWidthW` when dispatching through `PALLOCNOZ`. |
-| 5 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
+| 5 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -12243,7 +12243,7 @@ Graphics and windowing entry `NtGdiGetCurrentDpiInfo` (Win32k syscall handled by
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `CurrentDpiInfoContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying current dpi info context. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -12287,13 +12287,13 @@ Graphics and windowing entry `NtGdiGetDCDword` (Win32k syscall handled by `win32
 - **Direct Callees:** `win32kfull!??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!??1APIDCOBJ@@QEAA@XZ`, `win32kfull!?dwGetFontLanguageInfo@@YAKAEAVUDCOBJ@@@Z`
 - **Syscall Reach:** `win32u!NtGdiGetDCDword`
 - **Callers (5 across corpus):** `gdi32full!GetDCDWord`, `gdi32full!GetObjectType`, `gdi32full!IcmSaveDC`, `gdi32full!LpkCharsetDraw`, `gdi32full!NtGdiGetDCDword`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetDCDword(HDC DcHandle, ULONG_PTR Enabled, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetDCDword(HDC DcHandle, ULONG_PTR Enabled, PVOID userProbeAddress)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
-| 2 | `userProbeAddress` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtGdiGetDCDword` with GDI device context or spool output data. |
+| 2 | `userProbeAddress` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtGdiGetDCDword` with GDI device context or spool output data. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -12344,7 +12344,7 @@ Graphics and windowing entry `NtGdiGetDCPoint` (Win32k syscall handled by `win32
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `X` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying x. |
-| 2 | `Lpsize` | `PVOID` | `in` | `4/4B` | Count or size value (`PVOID`) specifying the extent of lpsize. |
+| 2 | `Lpsize` | `PVOID` | `in` | `8/4B` | Count or size value (`PVOID`) specifying the extent of lpsize. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -12395,8 +12395,8 @@ Graphics and windowing entry `NtGdiGetDIBitsInternal` (Win32k syscall handled by
 | 1 | `hbm` | `HBITMAP` | `in` | `8/4B` | Handle (`HBITMAP`) identifying the target hbm. |
 | 2 | `StartScan` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying start scan. |
 | 3 | `Scans` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying scans. |
-| 4 | `Bits` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying bits. |
-| 5 | `Bmi` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying bmi. |
+| 4 | `Bits` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying bits. |
+| 5 | `Bmi` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying bmi. |
 | 6 | `Usage` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying usage. |
 | 7 | `cjMaxBits` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying cj max bits. |
 | 8 | `cjMaxInfo` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying cj max info. |
@@ -12449,7 +12449,7 @@ Graphics and windowing entry `NtGdiGetDeviceCapsAll` (Win32k syscall handled by 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `Devcaps` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying devcaps. |
+| 1 | `Devcaps` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying devcaps. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -12522,7 +12522,7 @@ Graphics and windowing entry `NtGdiGetETM` (Win32k syscall handled by `win32kful
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -12542,17 +12542,17 @@ Graphics and windowing entry `NtGdiGetEmbUFI` (Win32k syscall handled by `win32k
 - **Direct Callees:** `win32kfull!memset_0`, `win32kfull!??0EUDCCountRegion@@QEAA@AEAUGLOBALS@Font@Gre@@@Z`, `win32kfull!??0UAPIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!?GrepGetUFI@@YAHAEAVUDCOBJ@@PEAU_UNIVERSAL_FONT_ID@@PEAUtagDESIGNVECTOR@@PEAK33PEAPEAXW4EntryPoint@RFONTOBJ@@@Z`, `win32kfull!??1DCOBJ@@QEAA@XZ`, `win32kfull!RtlCopyVolatileMemory`, `win32kfull!memmove`, `win32kfull!??1EUDCCountRegion@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtGdiGetEmbUFI`
 - **Callers (2 across corpus):** `gdi32full!NtGdiGetEmbUFI`, `gdi32full!bRecordEmbedFonts`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetEmbUFI(HDC DcHandle, PVOID OutputBuffer, PVOID Destination, ULONG_PTR Parameter, PVOID OutputPointer, PVOID OutputPointer2, PVOID OutputPointer3)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetEmbUFI(HDC DcHandle, PVOID OutputBuffer, PVOID Destination, ULONG_PTR fontExtent, PVOID fontResultPtr, PVOID fontResultPtrPrimary, PVOID fontResultPtrSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 2 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
 | 3 | `fontExtent` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` font or glyph state argument consumed by `NtGdiGetEmbUFI` when dispatching through `memset_0`. |
-| 4 | `fontResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` font or glyph state argument consumed by `NtGdiGetEmbUFI` when dispatching through `memset_0`. |
-| 5 | `fontResultPtrPrimary` | `PVOID` | `in` | `4/4B` | `PVOID` font or glyph state argument consumed by `NtGdiGetEmbUFI` when dispatching through `memset_0`. |
-| 6 | `fontResultPtrSecondary` | `PVOID` | `in` | `4/4B` | `PVOID` font or glyph state argument consumed by `NtGdiGetEmbUFI` when dispatching through `memset_0`. |
+| 4 | `fontResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` font or glyph state argument consumed by `NtGdiGetEmbUFI` when dispatching through `memset_0`. |
+| 5 | `fontResultPtrPrimary` | `PVOID` | `in` | `8/4B` | `PVOID` font or glyph state argument consumed by `NtGdiGetEmbUFI` when dispatching through `memset_0`. |
+| 6 | `fontResultPtrSecondary` | `PVOID` | `in` | `8/4B` | `PVOID` font or glyph state argument consumed by `NtGdiGetEmbUFI` when dispatching through `memset_0`. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -12597,7 +12597,7 @@ Graphics and windowing entry `NtGdiGetEntry` (Win32k syscall handled by `win32kb
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `EntryFromIndex` | `ULONG` | `in, opt` | `4/4B` | Value parameter (`ULONG`) specifying entry from index. |
-| 1 | `OutputStruct` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output struct. |
+| 1 | `OutputStruct` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output struct. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`
@@ -12617,7 +12617,7 @@ Graphics and windowing entry `NtGdiGetEudcTimeStampEx` (Win32k syscall handled b
 - **Direct Callees:** `win32kfull!__report_rangecheckfailure`, `win32kfull!??$GreAcquirePushLockExclusive2@$0BA@$00@@YAXAEAUGLOBALS@Font@Gre@@@Z`, `win32kfull!?FindBaseFontEntry@@YAPEAU_FLENTRY@@PEBG@Z`, `win32kfull!??$GreReleasePushLockExclusive2@$0BA@$00@@YAXAEAUGLOBALS@Font@Gre@@@Z`, `win32kfull!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtGdiGetEudcTimeStampEx`
 - **Callers (3 across corpus):** `gdi32full!GetEUDCTimeStamp`, `gdi32full!GetEUDCTimeStampExW`, `gdi32full!NtGdiGetEudcTimeStampEx`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetEudcTimeStampEx(ULONG OptionValue, ULONG OptionValue2, ULONG_PTR Enabled)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetEudcTimeStampEx(ULONG win32kOptions, ULONG win32kLength, ULONG_PTR Enabled)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12650,7 +12650,7 @@ Graphics and windowing entry `NtGdiGetFontData` (Win32k syscall handled by `win3
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 | 1 | `Table` | `DWORD` | `in` | `4/4B` | Value parameter (`DWORD`) specifying table. |
 | 2 | `Offset` | `DWORD` | `in` | `4/4B` | Value parameter (`DWORD`) specifying offset. |
-| 3 | `Buffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying buffer. |
+| 3 | `Buffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying buffer. |
 | 4 | `cjBuffer` | `DWORD` | `in` | `4/4B` | Value parameter (`DWORD`) specifying cj buffer. |
 
 - **Returns:** `DWORD`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -12671,14 +12671,14 @@ Graphics and windowing entry `NtGdiGetFontFileData` (Win32k syscall handled by `
 - **Direct Callees:** `win32kfull!??0CFixPred@Prediction@@QEAA@XZ`, `win32kfull!??0?$SEMOBJ@$0BB@@@QEAA@AEAUGLOBALS@Font@Gre@@@Z`, `win32kfull!?GetPFFFromId@@YAPEAVPFF@@PEAVPFT@@IPEAPEAPEAV1@@Z`, `win32kfull!?vUnlock@?$SEMOBJ@$0BB@@@QEAAXXZ`, `win32kfull!??1PFFREFOBJ@@QEAA@XZ`, `win32kfull!EngMapFontFileFDInternal`, `win32kfull!?MapFontFileInKernel@@YA_NPEAXPEAPEAX@Z`, `win32kfull!?vUnmapFontFileInKernel@@YAXPEAX@Z`
 - **Syscall Reach:** `win32u!NtGdiGetFontFileData`
 - **Callers (2 across corpus):** `gdi32full!GetFontFileData`, `gdi32full!NtGdiGetFontFileData`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetFontFileData(ULONG Value, ULONG OptionValue, const void* InputBuffer, PVOID OutputBuffer, ULONG_PTR Length)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetFontFileData(ULONG Value, ULONG fontOptions, const void* InputBuffer, PVOID OutputBuffer, ULONG_PTR Length)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 | 1 | `fontOptions` | `ULONG` | `in, opt` | `4/4B` | `ULONG` font or glyph state argument consumed by `NtGdiGetFontFileData` when dispatching through `??0CFixPred@Prediction@@QEAA@XZ`. |
 | 2 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 3 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 3 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 4 | `Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of length. |
 
 - **Returns:** Returns `ULONG_PTR`.
@@ -12699,15 +12699,15 @@ Graphics and windowing entry `NtGdiGetFontFileInfo` (Win32k syscall handled by `
 - **Direct Callees:** `win32kfull!??0CFixPred@Prediction@@QEAA@XZ`, `win32kfull!??0?$SEMOBJ@$0BB@@@QEAA@AEAUGLOBALS@Font@Gre@@@Z`, `win32kfull!?GetPFFFromId@@YAPEAVPFF@@PEAVPFT@@IPEAPEAPEAV1@@Z`, `win32kfull!?vUnlock@?$SEMOBJ@$0BB@@@QEAAXXZ`, `win32kfull!??1PFFREFOBJ@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtGdiGetFontFileInfo`
 - **Callers (2 across corpus):** `gdi32full!GetFontFileInfo`, `gdi32full!NtGdiGetFontFileInfo`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetFontFileInfo(ULONG Value, ULONG OptionValue, PVOID OutputBuffer, ULONG_PTR Length, PVOID OutputBuffer2)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetFontFileInfo(ULONG Value, ULONG fontOptions, PVOID OutputBuffer, ULONG_PTR Length, PVOID OutputBuffer2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 | 1 | `fontOptions` | `ULONG` | `in, opt` | `4/4B` | `ULONG` font or glyph state argument consumed by `NtGdiGetFontFileInfo` when dispatching through `??0CFixPred@Prediction@@QEAA@XZ`. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 3 | `Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of length. |
-| 4 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 4 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -12727,7 +12727,7 @@ Graphics and windowing entry `NtGdiGetFontResourceInfoInternalW` (Win32k syscall
 - **Direct Callees:** `win32kfull!memset_0`, `win32kfull!?bCheckAndCapThePath@@YAHPEAGPEBGKK@Z`, `win32kfull!PALLOCMEM`, `win32kfull!?GetFontResourceInfoInternalW@@YAHPEBGKKIPEA_KPEAXK@Z`, `win32kfull!memmove`, `win32kfull!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtGdiGetFontResourceInfoInternalW`
 - **Callers (2 across corpus):** `gdi32full!GetFontResourceInfoW`, `gdi32full!NtGdiGetFontResourceInfoInternalW`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetFontResourceInfoInternalW(PCWSTR String, SIZE_T Length, ULONG Value, SIZE_T Length2, PVOID OutputPointer, PVOID Destination, ULONG Value2)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetFontResourceInfoInternalW(PCWSTR String, SIZE_T Length, ULONG Value, SIZE_T Length2, PVOID fontResultPtr, PVOID Destination, ULONG Value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12735,8 +12735,8 @@ Graphics and windowing entry `NtGdiGetFontResourceInfoInternalW` (Win32k syscall
 | 1 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
 | 2 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 | 3 | `Length2` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length2. |
-| 4 | `fontResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` font or glyph state argument consumed by `NtGdiGetFontResourceInfoInternalW` when dispatching through `memset_0`. |
-| 5 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
+| 4 | `fontResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` font or glyph state argument consumed by `NtGdiGetFontResourceInfoInternalW` when dispatching through `memset_0`. |
+| 5 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
 | 6 | `Value2` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value2. |
 
 - **Returns:** Returns `ULONG_PTR`.
@@ -12810,14 +12810,14 @@ Graphics and windowing entry `NtGdiGetGlyphIndicesWInternal` (Win32k syscall han
 - **Direct Callees:** `win32kfull!??0EUDCCountRegion@@QEAA@AEAUGLOBALS@Font@Gre@@@Z`, `win32kfull!??0?$ReturnValueTracer@K@@QEAA@K@Z`, `win32kfull!??0UAPIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!?GrepGetGlyphIndicesW@@YA?AV?$ReturnValueTracer@K@@AEAVUDCOBJ@@PEBGKPEAGKHW4EntryPoint@RFONTOBJ@@@Z`, `win32kfull!??1DCOBJ@@QEAA@XZ`, `win32kfull!??1EUDCCountRegion@@QEAA@XZ`, `win32kfull!memmove`, `win32kfull!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtGdiGetGlyphIndicesWInternal`
 - **Callers (2 across corpus):** `gdi32full!NtGdiGetGlyphIndicesWInternal`, `gdi32full!bAddGlyphIndices`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetGlyphIndicesWInternal(HDC DcHandle, PCWSTR String, PVOID Destination, PVOID Destination2, DWORD fl, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetGlyphIndicesWInternal(HDC DcHandle, PCWSTR String, PVOID Destination, PVOID Destination2, DWORD fl, ULONG_PTR fontAuxData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `String` | `PCWSTR` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
-| 2 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
-| 3 | `Destination2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination2. |
+| 2 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
+| 3 | `Destination2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination2. |
 | 4 | `fl` | `DWORD` | `in` | `4/4B` | Value parameter (`DWORD`) specifying fl. |
 | 5 | `fontAuxData` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` font or glyph state argument consumed by `NtGdiGetGlyphIndicesWInternal` when dispatching through `??0EUDCCountRegion@@QEAA@AEAUGLOBALS@Font@Gre@@@Z`. |
 
@@ -12839,7 +12839,7 @@ Graphics and windowing entry `NtGdiGetGlyphOutline` (Win32k syscall handled by `
 - **Direct Callees:** `win32kfull!RtlCopyVolatileMemory`, `win32kfull!memset_0`, `win32kfull!??0EUDCCountRegion@@QEAA@AEAUGLOBALS@Font@Gre@@@Z`, `win32kfull!??0UAPIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!?GrepGetGlyphOutline@@YAKAEAVUDCOBJ@@GIPEAU_GLYPHMETRICS@@KPEAXPEAU_MAT2@@HW4EntryPoint@RFONTOBJ@@@Z`, `win32kfull!??1DCOBJ@@QEAA@XZ`, `win32kfull!memmove`, `win32kfull!??1EUDCCountRegion@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtGdiGetGlyphOutline`
 - **Callers (3 across corpus):** `gdi32full!GetGlyphOutlineInternalW`, `gdi32full!GetGlyphOutlineW`, `gdi32full!NtGdiGetGlyphOutline`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetGlyphOutline(HDC DcHandle, ULONG CharValue, ULONG FuFormat, ULONG_PTR Lpgm, SIZE_T Length, PVOID Destination, const void* Lpmat2, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetGlyphOutline(HDC DcHandle, ULONG CharValue, ULONG FuFormat, ULONG_PTR Lpgm, SIZE_T Length, PVOID Destination, const void* Lpmat2, ULONG_PTR fontExtra)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12848,7 +12848,7 @@ Graphics and windowing entry `NtGdiGetGlyphOutline` (Win32k syscall handled by `
 | 2 | `FuFormat` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying fu format. |
 | 3 | `Lpgm` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying lpgm. |
 | 4 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
-| 5 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
+| 5 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
 | 6 | `Lpmat2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying lpmat2 input data. |
 | 7 | `fontExtra` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument forwarded by `NtGdiGetGlyphOutline` directly into `GrepGetGlyphOutline` (slot 7) during font or glyph state processing. |
 
@@ -12901,7 +12901,7 @@ Graphics and windowing entry `NtGdiGetLinkedUFIs` (Win32k syscall handled by `wi
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 2 | `OutputBufferLength` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of output buffer length. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -12954,7 +12954,7 @@ Graphics and windowing entry `NtGdiGetMonitorID` (Win32k syscall handled by `win
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `OutputBufferLength` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of output buffer length. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -13021,7 +13021,7 @@ Graphics and windowing entry `NtGdiGetNumberOfPhysicalMonitors` (Win32k syscall 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Syscall Reach:** `win32u!NtGdiGetNumberOfPhysicalMonitors`
 - **Callers (2 across corpus):** `gdi32!NtGdiGetNumberOfPhysicalMonitors_0`, `gdi32full!NtGdiGetNumberOfPhysicalMonitors`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetNumberOfPhysicalMonitors(ULONG_PTR Parameter, ULONG_PTR Parameter2)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetNumberOfPhysicalMonitors(ULONG_PTR win32kTarget, ULONG_PTR win32kAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13050,9 +13050,9 @@ Graphics and windowing entry `NtGdiGetOPMInformation` (Win32k syscall handled by
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 0 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 1 | `Source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
-| 2 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
+| 2 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`
@@ -13076,8 +13076,8 @@ Graphics and windowing entry `NtGdiGetOPMRandomNumber` (Win32k syscall handled b
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 1 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 0 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -13097,12 +13097,12 @@ Graphics and windowing entry `NtGdiGetObjectBitmapHandle` (Win32k syscall handle
 - **Direct Callees:** `win32kfull!GreGetObjectBitmapHandle`
 - **Syscall Reach:** `win32u!NtGdiGetObjectBitmapHandle`
 - **Callers (3 across corpus):** `gdi32full!MF_InternalCreateObject`, `gdi32full!NtGdiGetObjectBitmapHandle`, `gdi32full!RecordObject`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetObjectBitmapHandle(HBRUSH BrushHandle, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetObjectBitmapHandle(HBRUSH BrushHandle, PVOID Pal)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `BrushHandle` | `HBRUSH` | `in` | `8/4B` | Handle (`HBRUSH`) identifying the target brush handle. |
-| 1 | `Pal` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtGdiGetObjectBitmapHandle` with bitmap or surface output data. |
+| 1 | `Pal` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtGdiGetObjectBitmapHandle` with bitmap or surface output data. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -13122,13 +13122,13 @@ Graphics and windowing entry `NtGdiGetOutlineTextMetricsInternalW` (Win32k sysca
 - **Direct Callees:** `win32kfull!memset_0`, `win32kfull!??0EUDCCountRegion@@QEAA@AEAUGLOBALS@Font@Gre@@@Z`, `win32kfull!??1EUDCCountRegion@@QEAA@XZ`, `win32kfull!??0UAPIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!?GrepGetOutlineTextMetrics@@YAKAEAVUDCOBJ@@KPEAU_OUTLINETEXTMETRICW@@PEAU_TMDIFF@@W4EntryPoint@RFONTOBJ@@@Z`, `win32kfull!memmove`, `win32kfull!??1DCOBJ@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtGdiGetOutlineTextMetricsInternalW`
 - **Callers (5 across corpus):** `gdi32full!GetFaceAndSizeMetrics`, `gdi32full!GetOutlineTextMetricsInternalA`, `gdi32full!GetOutlineTextMetricsWInternal`, `gdi32full!GetOutlineTextMetricsW`, `gdi32full!NtGdiGetOutlineTextMetricsInternalW`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetOutlineTextMetricsInternalW(HDC DcHandle, SIZE_T Length, PVOID Destination, PULONG64 OutputValue64)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetOutlineTextMetricsInternalW(HDC DcHandle, SIZE_T Length, PVOID Destination, PULONG64 fontOutput64)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
-| 2 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
+| 2 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
 | 3 | `fontOutput64` | `PULONG64` | `out` | `8/4B` | Writable `PULONG64` destination populated by `NtGdiGetOutlineTextMetricsInternalW` with font or glyph state output data. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -13176,12 +13176,12 @@ Graphics and windowing entry `NtGdiGetPerBandInfo` (Win32k syscall handled by `w
 - **Direct Callees:** `win32kfull!??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!?GrepGetPerBandInfo@@YAKAEAVXDCOBJ@@PEAU_PERBANDINFO@@@Z`, `win32kfull!??1APIDCOBJ@@QEAA@XZ`, `win32kfull!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtGdiGetPerBandInfo`
 - **Callers (3 across corpus):** `gdi32full!InternalGdiPlayPageEMF`, `gdi32full!PrintBand`, `gdi32full!NtGdiGetPerBandInfo`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetPerBandInfo(HDC DcHandle, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetPerBandInfo(HDC DcHandle, PVOID win32kResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `win32kResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` Win32k syscall argument consumed by `NtGdiGetPerBandInfo` when dispatching through `??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`. |
+| 1 | `win32kResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` Win32k syscall argument consumed by `NtGdiGetPerBandInfo` when dispatching through `??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -13201,13 +13201,13 @@ Graphics and windowing entry `NtGdiGetPhysicalMonitorDescription` (Win32k syscal
 - **Direct Callees:** `win32kfull!memset_0`, `win32kfull!?GetMonitorDescription@CMonitorAPI@@QEAAJPEAXKPEAG@Z`, `win32kfull!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtGdiGetPhysicalMonitorDescription`
 - **Callers (2 across corpus):** `gdi32!NtGdiGetPhysicalMonitorDescription_0`, `gdi32full!NtGdiGetPhysicalMonitorDescription`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetPhysicalMonitorDescription(ULONG OptionValue, ULONG_PTR Parameter, PVOID OutputBuffer)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetPhysicalMonitorDescription(ULONG win32kOptions, ULONG_PTR win32kAttribute, PVOID OutputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `win32kOptions` | `ULONG` | `in, opt` | `4/4B` | `ULONG` Win32k syscall argument consumed by `NtGdiGetPhysicalMonitorDescription` when dispatching through `memset_0`. |
 | 1 | `win32kAttribute` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` Win32k syscall argument consumed by `NtGdiGetPhysicalMonitorDescription` when dispatching through `memset_0`. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -13252,7 +13252,7 @@ Graphics and windowing entry `NtGdiGetPhysicalMonitors` (Win32k syscall handled 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~19 decompiled lines.
 - **Syscall Reach:** `win32u!NtGdiGetPhysicalMonitors`
 - **Callers (2 across corpus):** `gdi32!NtGdiGetPhysicalMonitors_0`, `gdi32full!NtGdiGetPhysicalMonitors`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetPhysicalMonitors(ULONG_PTR PhysicalMonitorsContext, ULONG_PTR Parameter, ULONG_PTR Parameter2, ULONG_PTR Parameter3)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetPhysicalMonitors(ULONG_PTR PhysicalMonitorsContext, ULONG_PTR win32kAttribute, ULONG_PTR win32kControl, ULONG_PTR win32kExtent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13310,9 +13310,9 @@ Graphics and windowing entry `NtGdiGetProcessSessionFonts` (Win32k syscall handl
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ProcessHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target process handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 2 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 3 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 3 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 | 4 | `InputBuffer2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer2 input data. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -13409,7 +13409,7 @@ Graphics and windowing entry `NtGdiGetRealizationInfo` (Win32k syscall handled b
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -13486,11 +13486,11 @@ Graphics and windowing entry `NtGdiGetServerMetaFileBits` (Win32k syscall handle
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ServerMetaFileBitsContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying server meta file bits context. |
 | 1 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 3 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
-| 4 | `OutputBuffer3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer3. |
-| 5 | `OutputBuffer4` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer4. |
-| 6 | `OutputBuffer5` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer5. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 3 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 4 | `OutputBuffer3` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer3. |
+| 5 | `OutputBuffer4` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer4. |
+| 6 | `OutputBuffer5` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer5. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -13514,7 +13514,7 @@ Graphics and windowing entry `NtGdiGetSpoolMessage` (Win32k syscall handled by `
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `msg` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying msg. |
+| 0 | `msg` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying msg. |
 | 1 | `msgType` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying msg type. |
 | 2 | `reserved` | `PULONG` | `in, opt` | `8/4B` | Reserved ABI parameter (`PULONG`); ignored by the retired stub. |
 | 3 | `size` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of size. |
@@ -13543,11 +13543,11 @@ Graphics and windowing entry `NtGdiGetStats` (Win32k syscall handled by `win32kf
 | 0 | `hSpool` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target spool. |
 | 1 | `index` | `INT` | `in` | `4/4B` | Value parameter (`INT`) specifying index. |
 | 2 | `pidType` | `INT` | `in` | `4/4B` | Value parameter (`INT`) specifying pid type. |
-| 3 | `results` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying results. |
+| 3 | `results` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying results. |
 | 4 | `resultSize` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of result size. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetStats(nullptr, 0, 0, {}, 0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -13572,7 +13572,7 @@ Graphics and windowing entry `NtGdiGetStringBitmapW` (Win32k syscall handled by 
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 2 | `Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of length. |
 | 3 | `BufferSize` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of buffer size. |
-| 4 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 4 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -13703,9 +13703,9 @@ Graphics and windowing entry `NtGdiGetTextExtentExW` (Win32k syscall handled by 
 | 1 | `String` | `PCWSTR` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
 | 2 | `String2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying string2. |
 | 3 | `MaxExtent` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying max extent. |
-| 4 | `LpnFit` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying lpn fit. |
-| 5 | `LpnDx` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying lpn dx. |
-| 6 | `Size` | `PVOID` | `in` | `4/4B` | Count or size value (`PVOID`) specifying the extent of size. |
+| 4 | `LpnFit` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying lpn fit. |
+| 5 | `LpnDx` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying lpn dx. |
+| 6 | `Size` | `PVOID` | `in` | `8/4B` | Count or size value (`PVOID`) specifying the extent of size. |
 | 7 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -13758,7 +13758,7 @@ Graphics and windowing entry `NtGdiGetTextMetricsW` (Win32k syscall handled by `
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `InputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying input buffer. |
+| 1 | `InputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying input buffer. |
 | 2 | `InputBufferLength` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of input buffer length. |
 
 - **Returns:** Returns `ULONG_PTR`.
@@ -13779,13 +13779,13 @@ Graphics and windowing entry `NtGdiGetTransform` (Win32k syscall handled by `win
 - **Direct Callees:** `win32kfull!??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!RtlCopyVolatileMemory`, `win32kfull!??1APIDCOBJ@@QEAA@XZ`, `win32kfull!__security_check_cookie`, `win32kfull!?vInitPageToDevice@DC@@QEAAXPEAUMATRIX@@@Z`
 - **Syscall Reach:** `win32u!NtGdiGetTransform`
 - **Callers (12 across corpus):** `gdi32full!ExtEscapeImpl`, `gdi32full!InternalGdiPlayPageEMF`, `gdi32full!MFP_InternalEndPage`, `gdi32full!MREXTTEXTOUT::bInit`, `gdi32full!MF::bSetTransform`, `gdi32full!MRSMALLTEXTOUT::vInit`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetTransform(HDC DcHandle, ULONG_PTR Parameter, PVOID Lpxf)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetTransform(HDC DcHandle, ULONG_PTR win32kAttribute, PVOID Lpxf)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `win32kAttribute` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` Win32k syscall argument consumed by `NtGdiGetTransform` when dispatching through `??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`. |
-| 2 | `Lpxf` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying lpxf. |
+| 2 | `Lpxf` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying lpxf. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -13805,16 +13805,16 @@ Graphics and windowing entry `NtGdiGetUFI` (Win32k syscall handled by `win32kful
 - **Direct Callees:** `win32kfull!memset_0`, `win32kfull!??0EUDCCountRegion@@QEAA@AEAUGLOBALS@Font@Gre@@@Z`, `win32kfull!??0UAPIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!?GrepGetUFI@@YAHAEAVUDCOBJ@@PEAU_UNIVERSAL_FONT_ID@@PEAUtagDESIGNVECTOR@@PEAK33PEAPEAXW4EntryPoint@RFONTOBJ@@@Z`, `win32kfull!??1DCOBJ@@QEAA@XZ`, `win32kfull!RtlCopyVolatileMemory`, `win32kfull!memmove`, `win32kfull!??1EUDCCountRegion@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtGdiGetUFI`
 - **Callers (2 across corpus):** `gdi32full!NtGdiGetUFI`, `gdi32full!bDoFontChange`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetUFI(HDC DcHandle, PVOID OutputBuffer, PVOID Destination, PVOID OutputPointer, PVOID OutputPointer2, PVOID OutputPointer3)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetUFI(HDC DcHandle, PVOID OutputBuffer, PVOID Destination, PVOID userProbeAddress, PVOID fontResultPtr, PVOID fontResultPtrPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 2 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
-| 3 | `userProbeAddress` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtGdiGetUFI` with font or glyph state output data. |
-| 4 | `fontResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` font or glyph state argument consumed by `NtGdiGetUFI` when dispatching through `memset_0`. |
-| 5 | `fontResultPtrPrimary` | `PVOID` | `in` | `4/4B` | `PVOID` font or glyph state argument consumed by `NtGdiGetUFI` when dispatching through `memset_0`. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
+| 3 | `userProbeAddress` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtGdiGetUFI` with font or glyph state output data. |
+| 4 | `fontResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` font or glyph state argument consumed by `NtGdiGetUFI` when dispatching through `memset_0`. |
+| 5 | `fontResultPtrPrimary` | `PVOID` | `in` | `8/4B` | `PVOID` font or glyph state argument consumed by `NtGdiGetUFI` when dispatching through `memset_0`. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -13834,20 +13834,20 @@ Graphics and windowing entry `NtGdiGetUFIPathname` (Win32k syscall handled by `w
 - **Direct Callees:** `win32kfull!RtlCopyVolatileMemory`, `win32kfull!??0?$SEMOBJ@$0BB@@@QEAA@AEAUGLOBALS@Font@Gre@@@Z`, `win32kfull!?GreGetUFIPathname@@YAHPEAU_UNIVERSAL_FONT_ID@@PEAKPEAGK1KPEAH1PEAX31@Z`, `win32kfull!?vUnlock@?$SEMOBJ@$0BB@@@QEAAXXZ`, `win32kfull!memset_0`, `win32kfull!memmove`, `win32kfull!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtGdiGetUFIPathname`
 - **Callers (3 across corpus):** `gdi32full!NtGdiGetUFIPathname`, `gdi32full!WriteFontToSpoolFile`, `gdi32full!bDoFontSubset`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetUFIPathname(const void* InputBuffer, PVOID OutputBuffer, PVOID Destination, PVOID OutputBuffer2, ULONG Length, PVOID OutputBuffer3, PVOID OutputPointer, PVOID Destination2, PVOID OutputBuffer4, PVOID OutputPointer2)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetUFIPathname(const void* InputBuffer, PVOID OutputBuffer, PVOID Destination, PVOID OutputBuffer2, ULONG Length, PVOID OutputBuffer3, PVOID fontResultPtr, PVOID Destination2, PVOID OutputBuffer4, PVOID fontResultPtrPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 2 | `Destination` | `PVOID` | `in, opt` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
-| 3 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `Destination` | `PVOID` | `in, opt` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
+| 3 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 | 4 | `Length` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of length. |
-| 5 | `OutputBuffer3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer3. |
-| 6 | `fontResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` font or glyph state argument consumed by `NtGdiGetUFIPathname` when dispatching through `RtlCopyVolatileMemory`. |
-| 7 | `Destination2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination2. |
-| 8 | `OutputBuffer4` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer4. |
-| 9 | `fontResultPtrPrimary` | `PVOID` | `in` | `4/4B` | `PVOID` font or glyph state argument consumed by `NtGdiGetUFIPathname` when dispatching through `RtlCopyVolatileMemory`. |
+| 5 | `OutputBuffer3` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer3. |
+| 6 | `fontResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` font or glyph state argument consumed by `NtGdiGetUFIPathname` when dispatching through `RtlCopyVolatileMemory`. |
+| 7 | `Destination2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination2. |
+| 8 | `OutputBuffer4` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer4. |
+| 9 | `fontResultPtrPrimary` | `PVOID` | `in` | `8/4B` | `PVOID` font or glyph state argument consumed by `NtGdiGetUFIPathname` when dispatching through `RtlCopyVolatileMemory`. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -13867,17 +13867,17 @@ Graphics and windowing entry `NtGdiGetWidthTable` (Win32k syscall handled by `wi
 - **Direct Callees:** `win32kfull!??0UAPIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!??0EUDCCountRegion@@QEAA@AEAUGLOBALS@Font@Gre@@@Z`, `win32kfull!?vInit@RFONTOBJ@@QEAAXAEAVUDCOBJ@@HKAEBUTag@1@@Z`, `win32kfull!?bGetWidthTable@RFONTOBJ@@QEAAHAEAVUDCOBJ@@KPEAGK1@Z`, `win32kfull!??1RFONTOBJ@@QEAA@XZ`, `win32kfull!??1EUDCCountRegion@@QEAA@XZ`, `win32kfull!??1DCOBJ@@QEAA@XZ`, `win32kfull!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtGdiGetWidthTable`
 - **Callers (3 across corpus):** `gdi32full!bFillWidthTableForGCW`, `gdi32full!bFillWidthTableForGTE`, `gdi32full!NtGdiGetWidthTable`
-- **Signature:** `ULONG_PTR NTAPI NtGdiGetWidthTable(HDC DcHandle, ULONG Value, const void* InputBuffer, ULONG OptionValue, PVOID OutputBuffer, PVOID OutputBuffer2, PVOID OutputBuffer3)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiGetWidthTable(HDC DcHandle, ULONG Value, const void* InputBuffer, ULONG win32kLength, PVOID OutputBuffer, PVOID OutputBuffer2, PVOID OutputBuffer3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 | 2 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 3 | `__int64` | `ULONG` | `in, opt` | `4/4B` | `ULONG` argument forwarded by `NtGdiGetWidthTable` directly into `bGetWidthTable` (slot 3) during Win32k syscall processing. |
-| 4 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 5 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
-| 6 | `OutputBuffer3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer3. |
+| 3 | `win32kLength` | `ULONG` | `in, opt` | `4/4B` | `ULONG` argument forwarded by `NtGdiGetWidthTable` directly into `bGetWidthTable` (slot 3) during Win32k syscall processing. |
+| 4 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 5 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 6 | `OutputBuffer3` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer3. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -13904,7 +13904,7 @@ Graphics and windowing entry `NtGdiGradientFill` (Win32k syscall handled by `win
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 | 1 | `Vertex` | `PTRIVERTEX` | `in` | `8/4B` | Pointer (`PTRIVERTEX`) referencing vertex storage. |
 | 2 | `Vertex2` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying vertex2. |
-| 3 | `Mesh` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying mesh. |
+| 3 | `Mesh` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying mesh. |
 | 4 | `Mesh2` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying mesh2. |
 | 5 | `Mode` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling mode behavior. |
 
@@ -13926,14 +13926,14 @@ Graphics and windowing entry `NtGdiHLSurfGetInformation` (Win32k syscall handled
 - **Direct Callees:** `win32kfull!RtlCopyVolatileMemory`, `win32kfull!GreSfmGetDirtyRgn`, `win32kfull!GreDwmGetSurfaceData`, `win32kfull!GreDwmGetRedirectionStyle`
 - **Syscall Reach:** `win32u!NtGdiHLSurfGetInformation`
 - **Callers (4 across corpus):** `gdi32full!DwmGetRedirectionStyle`, `gdi32full!DwmGetSurfaceData`, `gdi32full!DwmHLSurfGetDirtyRgn`, `gdi32full!NtGdiHLSurfGetInformation`
-- **Signature:** `ULONG_PTR NTAPI NtGdiHLSurfGetInformation(HANDLE LogicalSurfaceHandle, ULONG OperationClass, const void* InputBuffer, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiHLSurfGetInformation(HANDLE LogicalSurfaceHandle, ULONG OperationClass, const void* InputBuffer, PVOID surfaceResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `LogicalSurfaceHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target logical surface handle. |
 | 1 | `OperationClass` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying operation class. |
 | 2 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 3 | `surfaceResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` bitmap or surface argument consumed by `NtGdiHLSurfGetInformation` when dispatching through `RtlCopyVolatileMemory`. |
+| 3 | `surfaceResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` bitmap or surface argument consumed by `NtGdiHLSurfGetInformation` when dispatching through `RtlCopyVolatileMemory`. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_INFO_CLASS`
@@ -14044,7 +14044,7 @@ Graphics and windowing entry `NtGdiHfontCreate` (Win32k syscall handled by `win3
 | 1 | `length` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of length. |
 | 2 | `lft` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying lft. |
 | 3 | `flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
-| 4 | `CliData` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying cli data. |
+| 4 | `CliData` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying cli data. |
 
 - **Returns:** Returns `HFONT`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -14064,17 +14064,17 @@ Graphics and windowing entry `NtGdiIcmBrushInfo` (Win32k syscall handled by `win
 - **Direct Callees:** `win32kfull!PALLOCNOZ`, `win32kfull!GreGetBitmapBitsSize`, `win32kfull!??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!?GrepIcmSetBrushBitmap@@YAHAEAVXDCOBJ@@PEAUHBRUSH__@@PEAUtagBITMAPINFO@@PEAX@Z`, `win32kfull!?GrepIcmQueryBrushBitmap@@YAHAEAVXDCOBJ@@PEAUHBRUSH__@@PEAUtagBITMAPINFO@@PEAXPEAK4PEAH@Z`, `win32kfull!??1APIDCOBJ@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtGdiIcmBrushInfo`
 - **Callers (3 across corpus):** `gdi32full!IcmTranslateBrushColor`, `gdi32full!IcmTranslateExtPenColor`, `gdi32full!NtGdiIcmBrushInfo`
-- **Signature:** `ULONG_PTR NTAPI NtGdiIcmBrushInfo(HDC DcHandle, HBRUSH BrushHandle, PVOID OutputBuffer, PVOID OutputBuffer2, PVOID OutputPointer, PVOID OutputPointer2, PVOID OutputPointer3, ULONG_PTR Enabled)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiIcmBrushInfo(HDC DcHandle, HBRUSH BrushHandle, PVOID OutputBuffer, PVOID OutputBuffer2, PVOID paintResultPtr, PVOID paintResultPtrPrimary, PVOID paintResultPtrSecondary, ULONG_PTR Enabled)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `BrushHandle` | `HBRUSH` | `in` | `8/4B` | Handle (`HBRUSH`) identifying the target brush handle. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 3 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
-| 4 | `paintResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` brush, pen, or color state argument consumed by `NtGdiIcmBrushInfo` when dispatching through `PALLOCNOZ`. |
-| 5 | `paintResultPtrPrimary` | `PVOID` | `in` | `4/4B` | `PVOID` brush, pen, or color state argument consumed by `NtGdiIcmBrushInfo` when dispatching through `PALLOCNOZ`. |
-| 6 | `paintResultPtrSecondary` | `PVOID` | `in` | `4/4B` | `PVOID` brush, pen, or color state argument consumed by `NtGdiIcmBrushInfo` when dispatching through `PALLOCNOZ`. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 3 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 4 | `paintResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` brush, pen, or color state argument consumed by `NtGdiIcmBrushInfo` when dispatching through `PALLOCNOZ`. |
+| 5 | `paintResultPtrPrimary` | `PVOID` | `in` | `8/4B` | `PVOID` brush, pen, or color state argument consumed by `NtGdiIcmBrushInfo` when dispatching through `PALLOCNOZ`. |
+| 6 | `paintResultPtrSecondary` | `PVOID` | `in` | `8/4B` | `PVOID` brush, pen, or color state argument consumed by `NtGdiIcmBrushInfo` when dispatching through `PALLOCNOZ`. |
 | 7 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -14232,12 +14232,12 @@ Graphics and windowing entry `NtGdiMakeFontDir` (Win32k syscall handled by `win3
 - **Direct Callees:** `win32kfull!memset_0`, `win32kfull!memmove`, `win32kfull!?GreMakeFontDir@@YAKKPEAEPEAG@Z`, `win32kfull!__report_rangecheckfailure`, `win32kfull!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtGdiMakeFontDir`
 - **Callers (2 across corpus):** `gdi32full!CreateScalableFontResourceInternalW`, `gdi32full!NtGdiMakeFontDir`
-- **Signature:** `ULONG_PTR NTAPI NtGdiMakeFontDir(ULONG Value, PVOID OutputPointer, ULONG_PTR BufferSize, const void* Source, SIZE_T Length)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiMakeFontDir(ULONG Value, PVOID m128, ULONG_PTR BufferSize, const void* Source, SIZE_T Length)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
-| 1 | `m128` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtGdiMakeFontDir` with font or glyph state output data. |
+| 1 | `m128` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtGdiMakeFontDir` with font or glyph state output data. |
 | 2 | `BufferSize` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of buffer size. |
 | 3 | `Source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
 | 4 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
@@ -14424,7 +14424,7 @@ Graphics and windowing entry `NtGdiMonoBitmap` (Win32k syscall handled by `win32
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 0 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -14451,7 +14451,7 @@ Graphics and windowing entry `NtGdiMoveTo` (Win32k syscall handled by `win32kful
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `X` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying x. |
 | 2 | `Y` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying y. |
-| 3 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 3 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -14523,19 +14523,19 @@ Graphics and windowing entry `NtGdiOpenDCW` (Win32k syscall handled by `win32kba
 - **Direct Callees:** `win32kbase!AllocFreeTmpBuffer`, `win32kbase!memmove`, `win32kbase!?CaptureDriverInfo2W@@YAPEAU_DRIVER_INFO_2W@@PEAU1@@Z`, `win32kbase!?CaptureDEVMODEW@@YAPEAU_devicemodeW@@REAU1@@Z`, `win32kbase!hdcOpenDCW`, `win32kbase!FreeTmpBuffer`, `win32kbase!?vFreeDriverInfo2@@YAXPEAU_DRIVER_INFO_2W@@@Z`, `win32kbase!UserGetDesktopDC`
 - **Syscall Reach:** `win32u!NtGdiOpenDCW`
 - **Callers (2 across corpus):** `gdi32full!hdcCreateDCW`, `gdi32full!NtGdiOpenDCW`
-- **Signature:** `ULONG_PTR NTAPI NtGdiOpenDCW(UNICODE_STRING* UnicodeString, PVOID DevicemodeW, ULONG_PTR UnusedArg3, ULONG_PTR Parameter, PCSTR Device, ULONG_PTR DeviceLength, ULONG_PTR Parameter2, PVOID DriverInfo2w, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiOpenDCW(UNICODE_STRING* UnicodeString, PVOID DevicemodeW, ULONG_PTR reservedAbiField, ULONG_PTR deviceExtent, PCSTR Device, ULONG_PTR DeviceLength, ULONG_PTR deviceTag, PVOID DriverInfo2w, PVOID deviceResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `UnicodeString` | `UNICODE_STRING*` | `inout` | `8/4B` | Pointer to `UNICODE_STRING` describing the unicode string. |
-| 1 | `DevicemodeW` | `PVOID` | `in` | `4/4B` | Bitmask or mode selector (`PVOID`) controlling devicemode w behavior. |
+| 1 | `DevicemodeW` | `PVOID` | `in` | `8/4B` | Bitmask or mode selector (`PVOID`) controlling devicemode w behavior. |
 | 2 | `reservedAbiField` | `ULONG_PTR` | `in` | `8/4B` | Reserved `ULONG_PTR` ABI slot not read by `NtGdiOpenDCW` in GDI device context or spool; callers should pass zero for calling-convention compatibility. |
 | 3 | `deviceExtent` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` GDI device context or spool argument consumed by `NtGdiOpenDCW` when dispatching through `AllocFreeTmpBuffer`. |
 | 4 | `Device` | `PCSTR` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying device. |
 | 5 | `DeviceLength` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of device length. |
 | 6 | `deviceTag` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` GDI device context or spool argument consumed by `NtGdiOpenDCW` when dispatching through `AllocFreeTmpBuffer`. |
-| 7 | `DriverInfo2w` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying driver info2w. |
-| 8 | `deviceResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` GDI device context or spool argument consumed by `NtGdiOpenDCW` when dispatching through `AllocFreeTmpBuffer`. |
+| 7 | `DriverInfo2w` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying driver info2w. |
+| 8 | `deviceResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` GDI device context or spool argument consumed by `NtGdiOpenDCW` when dispatching through `AllocFreeTmpBuffer`. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -14796,14 +14796,14 @@ Graphics and windowing entry `NtGdiPolyPatBlt` (Win32k syscall handled by `win32
 - **Direct Callees:** `win32kfull!??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!??0DWMSCREENREADMODIFYWRITEASSIST@@QEAA@AEAVXDCOBJ@@@Z`, `win32kfull!?GrepPolyPatBlt@@YAHAEAVXDCOBJ@@KPEAU_POLYPATBLT@@KKKKKK@Z`, `win32kfull!??1APIDCOBJ@@QEAA@XZ`, `win32kfull!?vOrder@ERECTL@@QEAAXXZ`, `win32kfull!??_5ERECTL@@QEAAXAEBU_RECTL@@@Z`, `win32kfull!?bEmpty@ERECTL@@QEBAHXZ`, `win32kfull!?bReadBackRect@DWMSCREENREADMODIFYWRITEASSIST@@QEAAHPEBU_RECTL@@@Z`
 - **Syscall Reach:** `win32u!NtGdiPolyPatBlt`
 - **Callers (2 across corpus):** `gdi32full!NtGdiPolyPatBlt`, `gdi32full!PolyPatBlt`
-- **Signature:** `ULONG_PTR NTAPI NtGdiPolyPatBlt(HDC DcHandle, ULONG X, PVOID Polypatblt, ULONG OptionValue, ULONG Value)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiPolyPatBlt(HDC DcHandle, ULONG X, PVOID Polypatblt, ULONG surfaceLength, ULONG Value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `X` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying x. |
-| 2 | `Polypatblt` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying polypatblt. |
-| 3 | `__int64` | `ULONG` | `in, opt` | `4/4B` | `ULONG` argument forwarded by `NtGdiPolyPatBlt` directly into `GreProbeUntrustedVaRange` (slot 2) during bitmap or surface processing. |
+| 2 | `Polypatblt` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying polypatblt. |
+| 3 | `surfaceLength` | `ULONG` | `in, opt` | `4/4B` | `ULONG` argument forwarded by `NtGdiPolyPatBlt` directly into `GreProbeUntrustedVaRange` (slot 2) during bitmap or surface processing. |
 | 4 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -14852,7 +14852,7 @@ Graphics and windowing entry `NtGdiPolyTextOutW` (Win32k syscall handled by `win
 - **Direct Callees:** `win32kfull!memmove`, `win32kfull!??0EUDCCountRegion@@QEAA@AEAUGLOBALS@Font@Gre@@@Z`, `win32kfull!??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!?GrepPolyTextOutW@@YAHAEAVXDCOBJ@@PEAUtagPOLYTEXTW@@IKW4EntryPoint@RFONTOBJ@@@Z`, `win32kfull!??1APIDCOBJ@@QEAA@XZ`, `win32kfull!??1EUDCCountRegion@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtGdiPolyTextOutW`
 - **Callers (3 across corpus):** `gdi32full!NtGdiPolyTextOutW`, `gdi32full!PolyTextOutA`, `gdi32full!PolyTextOutW`
-- **Signature:** `ULONG_PTR NTAPI NtGdiPolyTextOutW(HDC DcHandle, const void* Ppt, ULONG_PTR Nstrings, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiPolyTextOutW(HDC DcHandle, const void* Ppt, ULONG_PTR Nstrings, ULONG_PTR fontExtent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14958,9 +14958,9 @@ Graphics and windowing entry `NtGdiQueryFonts` (Win32k syscall handled by `win32
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
+| 0 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
 | 1 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -15091,7 +15091,7 @@ Graphics and windowing entry `NtGdiRemoveFontResourceW` (Win32k syscall handled 
 | 2 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 | 3 | `Fl` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying fl. |
 | 4 | `Value2` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value2. |
-| 5 | `DesignVector` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying design vector. |
+| 5 | `DesignVector` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying design vector. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -15136,15 +15136,15 @@ Graphics and windowing entry `NtGdiResetDC` (Win32k syscall handled by `win32kfu
 - **Direct Callees:** `win32kfull!??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!?GrepResetDC@@YAHAEAVXDCOBJ@@PEAU_devicemodeW@@PEAHPEAU_DRIVER_INFO_2W@@PEAX@Z`, `win32kfull!??1APIDCOBJ@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtGdiResetDC`
 - **Callers (2 across corpus):** `gdi32full!NtGdiResetDC`, `gdi32full!ResetDCWInternal`
-- **Signature:** `ULONG_PTR NTAPI NtGdiResetDC(HDC DcHandle, PVOID DevicemodeW, PVOID OutputPointer, PVOID DriverInfo2w, PVOID OutputBuffer)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiResetDC(HDC DcHandle, PVOID DevicemodeW, PVOID deviceBuffer, PVOID DriverInfo2w, PVOID OutputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `DevicemodeW` | `PVOID` | `in` | `4/4B` | Bitmask or mode selector (`PVOID`) controlling devicemode w behavior. |
-| 2 | `__int64` | `PVOID` | `in` | `4/4B` | `PVOID` argument (`__int64`) recovered from cross-module export declaration for GDI device context or spool routine `NtGdiResetDC`. |
-| 3 | `DriverInfo2w` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying driver info2w. |
-| 4 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `DevicemodeW` | `PVOID` | `in` | `8/4B` | Bitmask or mode selector (`PVOID`) controlling devicemode w behavior. |
+| 2 | `deviceBuffer` | `PVOID` | `in` | `8/4B` | `PVOID` GDI device context or spool argument consumed by `NtGdiResetDC` when dispatching through `??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`. |
+| 3 | `DriverInfo2w` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying driver info2w. |
+| 4 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -15427,8 +15427,8 @@ Graphics and windowing entry `NtGdiScaleValues` (Win32k syscall handled by `win3
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 2 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -15511,7 +15511,7 @@ Graphics and windowing entry `NtGdiSelectBitmap` (Win32k syscall handled by `win
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -15586,7 +15586,7 @@ Graphics and windowing entry `NtGdiSelectFont` (Win32k syscall handled by `win32
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -15682,14 +15682,14 @@ Graphics and windowing entry `NtGdiSetBitmapDimension` (Win32k syscall handled b
 - **Direct Callees:** `win32kfull!GreSetBitmapDimension`, `win32kfull!RtlCopyVolatileMemory`
 - **Syscall Reach:** `win32u!NtGdiSetBitmapDimension`
 - **Callers (2 across corpus):** `gdi32full!NtGdiSetBitmapDimension`, `gdi32full!SetBitmapDimensionEx`
-- **Signature:** `ULONG_PTR NTAPI NtGdiSetBitmapDimension(PVOID OutputBuffer, ULONG_PTR Length, ULONG_PTR Parameter, PVOID OutputBuffer2)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiSetBitmapDimension(PVOID OutputBuffer, ULONG_PTR Length, ULONG_PTR surfaceControl, PVOID OutputBuffer2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 0 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 1 | `Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of length. |
 | 2 | `surfaceControl` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument forwarded by `NtGdiSetBitmapDimension` directly into `GreSetBitmapDimension` (slot 2) during bitmap or surface processing. |
-| 3 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 3 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -15760,14 +15760,14 @@ Graphics and windowing entry `NtGdiSetBrushOrg` (Win32k syscall handled by `win3
 - **Direct Callees:** `win32kfull!GreSetBrushOrg`, `win32kfull!RtlCopyVolatileMemory`
 - **Syscall Reach:** `win32u!NtGdiSetBrushOrg`
 - **Callers (2 across corpus):** `gdi32full!NtGdiSetBrushOrg`, `gdi32full!SetBrushOrgEx`
-- **Signature:** `ULONG_PTR NTAPI NtGdiSetBrushOrg(HDC DcHandle, ULONG_PTR Parameter, ULONG_PTR Parameter2, PVOID Lppt)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiSetBrushOrg(HDC DcHandle, ULONG_PTR paintAttribute, ULONG_PTR paintControl, PVOID Lppt)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `__int64` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument (`__int64`) recovered from cross-module export declaration for brush, pen, or color state routine `NtGdiSetBrushOrg`. |
-| 2 | `__int64Primary` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument (`__int64Primary`) recovered from cross-module export declaration for brush, pen, or color state routine `NtGdiSetBrushOrg`. |
-| 3 | `Lppt` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying lppt. |
+| 1 | `paintAttribute` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` brush, pen, or color state argument consumed by `NtGdiSetBrushOrg` when dispatching through `GreSetBrushOrg`. |
+| 2 | `paintControl` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` brush, pen, or color state argument consumed by `NtGdiSetBrushOrg` when dispatching through `GreSetBrushOrg`. |
+| 3 | `Lppt` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying lppt. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -15837,7 +15837,7 @@ Graphics and windowing entry `NtGdiSetDIBitsToDeviceInternal` (Win32k syscall ha
 - **Direct Callees:** `win32kfull!memmove`, `win32kfull!?GreGetBitmapSizeInternal@@YAKPEBUtagBITMAPINFO@@KI@Z`, `win32kfull!?init_probe@?$umptr_r@E@@SA?AV1@PEAE_K1@Z`, `win32kfull!?GreSetDIBitsToDeviceInternalImpl@@YAHPEAUHDC__@@HHKKHHKKAEAV?$umptr_r@E@@PEAUtagBITMAPINFO@@KIHPEAX@Z`
 - **Syscall Reach:** `win32u!NtGdiSetDIBitsToDeviceInternal`
 - **Callers (2 across corpus):** `gdi32full!NtGdiSetDIBitsToDeviceInternal`, `gdi32full!SetDIBitsToDevice`
-- **Signature:** `ULONG_PTR NTAPI NtGdiSetDIBitsToDeviceInternal(HDC DcHandle, ULONG_PTR XDest, ULONG_PTR YDest, ULONG w, ULONG h, ULONG_PTR XSrc, ULONG_PTR YSrc, ULONG StartScan, ULONG Lines, ULONG Lines2, const void* Lpbmi, SIZE_T Length, ULONG_PTR Parameter, ULONG ColorUse, LONG Value, PVOID OutputBuffer)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiSetDIBitsToDeviceInternal(HDC DcHandle, ULONG_PTR XDest, ULONG_PTR YDest, ULONG w, ULONG h, ULONG_PTR XSrc, ULONG_PTR YSrc, ULONG StartScan, ULONG Lines, ULONG Lines2, const void* Lpbmi, SIZE_T Length, ULONG_PTR surfaceContext, ULONG ColorUse, LONG Value, PVOID OutputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -15853,10 +15853,10 @@ Graphics and windowing entry `NtGdiSetDIBitsToDeviceInternal` (Win32k syscall ha
 | 9 | `Lines2` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying lines2. |
 | 10 | `Lpbmi` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying lpbmi input data. |
 | 11 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
-| 12 | `__int64` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument forwarded by `NtGdiSetDIBitsToDeviceInternal` directly into `init_probe` (slot 2) during bitmap or surface processing. |
+| 12 | `surfaceContext` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument forwarded by `NtGdiSetDIBitsToDeviceInternal` directly into `init_probe` (slot 2) during bitmap or surface processing. |
 | 13 | `ColorUse` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying color use. |
 | 14 | `Value` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value. |
-| 15 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 15 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -15950,12 +15950,12 @@ Graphics and windowing entry `NtGdiSetLayout` (Win32k syscall handled by `win32k
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Syscall Reach:** `win32u!NtGdiSetLayout`
 - **Callers (3 across corpus):** `gdi32full!NtGdiSetLayout`, `gdi32full!SetLayout`, `gdi32full!SetLayoutWidth`
-- **Signature:** `ULONG_PTR NTAPI NtGdiSetLayout(HDC DcHandle, ULONG_PTR Parameter, ULONG Flags)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiSetLayout(HDC DcHandle, ULONG_PTR win32kAttribute, ULONG Flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `__int64` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument (`__int64`) recovered from cross-module export declaration for Win32k syscall routine `NtGdiSetLayout`. |
+| 1 | `win32kAttribute` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` Win32k syscall argument supplied to `NtGdiSetLayout` (slot 1). |
 | 2 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `ULONG_PTR`.
@@ -16001,7 +16001,7 @@ Graphics and windowing entry `NtGdiSetMagicColors` (Win32k syscall handled by `w
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Syscall Reach:** `win32u!NtGdiSetMagicColors`
 - **Callers (2 across corpus):** `gdi32!NtGdiSetMagicColors_0`, `gdi32full!NtGdiSetMagicColors`
-- **Signature:** `ULONG_PTR NTAPI NtGdiSetMagicColors(HDC DcHandle, ULONG_PTR Parameter, ULONG_PTR Parameter2)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiSetMagicColors(HDC DcHandle, ULONG_PTR paintAttribute, ULONG_PTR paintControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16081,7 +16081,7 @@ Graphics and windowing entry `NtGdiSetOPMSigningKeyAndSequenceNumbers` (Win32k s
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 0 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 1 | `Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of length. |
 
 - **Returns:** Returns `ULONG_PTR`.
@@ -16099,17 +16099,17 @@ Graphics and windowing entry `NtGdiSetPUMPDOBJ` (Win32k syscall handled by `win3
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kfull.sys!NtGdiSetPUMPDOBJ` (`W32pServiceTable` SSN `0x1320`). Executes `mov r10, rcx; mov eax, 0x1320; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtGdiSetPUMPDOBJ` (`16B` stack cleanup).
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kfull!wil::scope_exit<`NtGdiSetPUMPDOBJ'::`2'::<lambda_1> >`, `win32kfull!?GreGetCurrentThread@@YAPEAU_GRETHREAD@@XZ`, `win32kfull!?bIsProcessLocalSystem@@YAHPEAU_EPROCESS@@@Z`, `win32kfull!?bIsProcessLocalSystem@@YAHXZ`, `win32kfull!?bSandboxedCurrentProcess@@YAEXZ`, `win32kfull!?bTryAcquireExclussiveAccess@UMPDOBJ@@QEAA_NXZ`, `win32kfull!?Dereference@UMPDOBJ@@QEAAXXZ`, `win32kfull!?ReferenceServerProcess@UMPDOBJ@@QEAAXPEAU_EPROCESS@@@Z`
+- **Direct Callees:** `` win32kfull!wil::scope_exit<`NtGdiSetPUMPDOBJ'::`2'::<lambda_1> > ``, `win32kfull!?GreGetCurrentThread@@YAPEAU_GRETHREAD@@XZ`, `win32kfull!?bIsProcessLocalSystem@@YAHPEAU_EPROCESS@@@Z`, `win32kfull!?bIsProcessLocalSystem@@YAHXZ`, `win32kfull!?bSandboxedCurrentProcess@@YAEXZ`, `win32kfull!?bTryAcquireExclussiveAccess@UMPDOBJ@@QEAA_NXZ`, `win32kfull!?Dereference@UMPDOBJ@@QEAAXXZ`, `win32kfull!?ReferenceServerProcess@UMPDOBJ@@QEAAXPEAU_EPROCESS@@@Z`
 - **Syscall Reach:** `win32u!NtGdiSetPUMPDOBJ`
 - **Callers (2 across corpus):** `gdi32full!GdiPrinterThunk`, `gdi32full!NtGdiSetPUMPDOBJ`
-- **Signature:** `ULONG_PTR NTAPI NtGdiSetPUMPDOBJ(PULONG64 OutputValue64, ULONG_PTR Enabled, PVOID OutputPointer, PVOID OutputPointer2)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiSetPUMPDOBJ(PULONG64 win32kOutput64, ULONG_PTR Enabled, PVOID win32kResultPtr, PVOID win32kResultPtrPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `win32kOutput64` | `PULONG64` | `out` | `8/4B` | Writable `PULONG64` destination populated by `NtGdiSetPUMPDOBJ` with Win32k syscall output data. |
 | 1 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
-| 2 | `win32kResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` Win32k syscall argument consumed by `NtGdiSetPUMPDOBJ` when dispatching through `wil::scope_exit<`NtGdiSetPUMPDOBJ'::`2'::<lambda_1> >`. |
-| 3 | `win32kResultPtrPrimary` | `PVOID` | `in` | `4/4B` | `PVOID` Win32k syscall argument consumed by `NtGdiSetPUMPDOBJ` when dispatching through `wil::scope_exit<`NtGdiSetPUMPDOBJ'::`2'::<lambda_1> >`. |
+| 2 | `win32kResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` Win32k syscall argument consumed by `NtGdiSetPUMPDOBJ` when dispatching through `wil::scope_exit<`NtGdiSetPUMPDOBJ'::`2'::<lambda_1> >`. |
+| 3 | `win32kResultPtrPrimary` | `PVOID` | `in` | `8/4B` | `PVOID` Win32k syscall argument consumed by `NtGdiSetPUMPDOBJ` when dispatching through `wil::scope_exit<`NtGdiSetPUMPDOBJ'::`2'::<lambda_1> >`. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -16156,7 +16156,7 @@ Graphics and windowing entry `NtGdiSetPixelFormat` (Win32k syscall handled by `w
 - **Direct Callees:** `win32kfull!??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!?ipfdDevMax@XDCOBJ@@QEAAHXZ`, `win32kfull!??0DEVLOCKOBJ@@QEAA@XZ`, `win32kfull!??1DEVLOCKOBJ@@QEAA@XZ`, `win32kfull!UserGetHwnd`, `win32kfull!??1APIDCOBJ@@QEAA@XZ`, `win32kfull!?hdevFindDeviceHdev@@YAPEAUHDEV__@@PEAU1@U_RECTL@@PEAVEWNDOBJ@@@Z`, `win32kfull!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtGdiSetPixelFormat`
 - **Callers (2 across corpus):** `gdi32full!GdiSetPixelFormat`, `gdi32full!NtGdiSetPixelFormat`
-- **Signature:** `ULONG_PTR NTAPI NtGdiSetPixelFormat(HDC DcHandle, ULONG OptionValue)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiSetPixelFormat(HDC DcHandle, ULONG surfaceLength)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16337,13 +16337,13 @@ Graphics and windowing entry `NtGdiStartDoc` (Win32k syscall handled by `win32kf
 - **Direct Callees:** `win32kfull!?ULongLongMult@@YAJ_K0PEA_K@Z`, `win32kfull!memmove`, `win32kfull!??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z`, `win32kfull!??0EUDCCountRegion@@QEAA@AEAUGLOBALS@Font@Gre@@@Z`, `win32kfull!?GrepStartDoc@@YAHAEAVXDCOBJ@@PEAU_DOCINFOW@@PEAHHW4EntryPoint@RFONTOBJ@@@Z`, `win32kfull!??1EUDCCountRegion@@QEAA@XZ`, `win32kfull!??1APIDCOBJ@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtGdiStartDoc`
 - **Callers (3 across corpus):** `gdi32full!StartDocEMF`, `gdi32full!StartDocWImpl`, `gdi32full!NtGdiStartDoc`
-- **Signature:** `ULONG_PTR NTAPI NtGdiStartDoc(HDC DcHandle, PVOID DocInfo, PVOID OutputPointer, LONG Value)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiStartDoc(HDC DcHandle, PVOID DocInfo, PVOID deviceResultPtr, LONG Value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `DocInfo` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying doc info. |
-| 2 | `deviceResultPtr` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtGdiStartDoc` with GDI device context or spool output data. |
+| 1 | `DocInfo` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying doc info. |
+| 2 | `deviceResultPtr` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtGdiStartDoc` with GDI device context or spool output data. |
 | 3 | `Value` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value. |
 
 - **Returns:** Returns `ULONG_PTR`.
@@ -16423,7 +16423,7 @@ Graphics and windowing entry `NtGdiStretchDIBitsInternal` (Win32k syscall handle
 - **Direct Callees:** `win32kfull!?bCaptureBitmapInfo@@YAHPEAUtagBITMAPINFO@@KIPEAPEAU1@@Z`, `win32kfull!?init_probe@?$umptr_r@E@@SA?AV1@PEAE_K1@Z`, `win32kfull!?GreStretchDIBitsInternalImpl@@YAHPEAUHDC__@@HHHHHHHHAEAV?$umptr_r@E@@PEAUtagBITMAPINFO@@KKIPEAX@Z`
 - **Syscall Reach:** `win32u!NtGdiStretchDIBitsInternal`
 - **Callers (2 across corpus):** `gdi32full!NtGdiStretchDIBitsInternal`, `gdi32full!StretchDIBitsImpl`
-- **Signature:** `ULONG_PTR NTAPI NtGdiStretchDIBitsInternal(HDC DcHandle, LONG XDest, LONG YDest, LONG DestWidth, LONG DestHeight, LONG XSrc, LONG YSrc, LONG SrcWidth, LONG SrcHeight, const void* Bits, PVOID BitmapInfo, SIZE_T Length, ULONG Rop, SIZE_T Length2, ULONG_PTR Parameter, PVOID OutputBuffer)`
+- **Signature:** `ULONG_PTR NTAPI NtGdiStretchDIBitsInternal(HDC DcHandle, LONG XDest, LONG YDest, LONG DestWidth, LONG DestHeight, LONG XSrc, LONG YSrc, LONG SrcWidth, LONG SrcHeight, const void* Bits, PVOID BitmapInfo, SIZE_T Length, ULONG Rop, SIZE_T Length2, ULONG_PTR surfaceTag, PVOID OutputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16437,12 +16437,12 @@ Graphics and windowing entry `NtGdiStretchDIBitsInternal` (Win32k syscall handle
 | 7 | `SrcWidth` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying src width. |
 | 8 | `SrcHeight` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying src height. |
 | 9 | `Bits` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying bits input data. |
-| 10 | `BitmapInfo` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying bitmap info. |
+| 10 | `BitmapInfo` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying bitmap info. |
 | 11 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
 | 12 | `Rop` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying rop. |
 | 13 | `Length2` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length2. |
 | 14 | `surfaceTag` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` bitmap or surface argument consumed by `NtGdiStretchDIBitsInternal` when dispatching through `?bCaptureBitmapInfo@@YAHPEAUtagBITMAPINFO@@KIPEAPEAU1@@Z`. |
-| 15 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 15 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -16541,7 +16541,7 @@ Graphics and windowing entry `NtGdiTransformPoints` (Win32k syscall handled by `
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `Point` | `POINT*` | `in` | `8/4B` | Pointer (`POINT*`) referencing point storage. |
 | 2 | `Point2` | `POINT*` | `in` | `8/4B` | Pointer (`POINT*`) referencing point2 storage. |
-| 3 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
+| 3 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
 | 4 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `ULONG_PTR`.
@@ -16648,7 +16648,7 @@ Graphics and windowing entry `NtGdiUnmapMemFont` (Win32k syscall handled by `win
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `fileView` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying file view. |
+| 0 | `fileView` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying file view. |
 
 - **Returns:** Returns `BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_SYSTEM_SERVICE`
@@ -16784,15 +16784,15 @@ Graphics and windowing entry `NtGdiXFORMOBJ_bApplyXform` (Win32k syscall handled
 - **Direct Callees:** `win32kfull!?GreGetCurrentThread@@YAPEAU_GRETHREAD@@XZ`, `win32kfull!??0UMPDENGCALL@UMPDOBJ@@QEAA@PEAU_GRETHREAD@@@Z`, `win32kfull!??$GetDDIOBJ@U_XFORMOBJ@@@UMPDOBJ@@QEAAPEAU_XFORMOBJ@@PEAU1@@Z`, `win32kfull!?bSafeReadBits@@YAHPEAX0K@Z`, `win32kfull!XFORMOBJ_bApplyXform`, `win32kfull!?bSafeCopyBits@@YAHPEAX0K@Z`, `win32kfull!??1UMPDENGCALL@UMPDOBJ@@QEAA@XZ`, `win32kfull!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtGdiXFORMOBJ_bApplyXform`
 - **Callers (2 across corpus):** `gdi32!NtGdiXFORMOBJ_bApplyXform_0`, `gdi32full!NtGdiXFORMOBJ_bApplyXform`
-- **Signature:** `ENGAPI BOOL NTAPI NtGdiXFORMOBJ_bApplyXform(XFORMOBJ* pxo, ULONG Mode, ULONG Points, PVOID InValue, PVOID OutValue)`
+- **Signature:** `ENGAPI BOOL NTAPI NtGdiXFORMOBJ_bApplyXform(XFORMOBJ* pxo, ULONG Mode, ULONG Points, PVOID InValue, PVOID win32kResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pxo` | `XFORMOBJ*` | `in, opt` | `8/4B` | Pointer (`XFORMOBJ*`) referencing pxo storage. |
 | 1 | `Mode` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling mode behavior. |
 | 2 | `Points` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying points. |
-| 3 | `InValue` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying in value. |
-| 4 | `win32kResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` Win32k syscall argument consumed by `NtGdiXFORMOBJ_bApplyXform` when dispatching through `?GreGetCurrentThread@@YAPEAU_GRETHREAD@@XZ`. |
+| 3 | `InValue` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying in value. |
+| 4 | `win32kResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` Win32k syscall argument consumed by `NtGdiXFORMOBJ_bApplyXform` when dispatching through `?GreGetCurrentThread@@YAPEAU_GRETHREAD@@XZ`. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -16913,7 +16913,7 @@ Graphics and windowing entry `NtHWCursorUpdatePointer` (Win32k syscall handled b
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Syscall Reach:** `win32u!NtHWCursorUpdatePointer`
 - **Callers (5 across corpus):** `dwmcore!COverlaySwapChain::COverlaySwapChain`, `dwmcore!CCursorState::HideHardwareShape`, `dwmcore!CCursorState::InputThread_UpdateDDACursor`, `dwmcore!CCursorState::SetHardwareShapeAndPosition`, `dwmcore!CCursorState::UpdateDDACursor`
-- **Signature:** `ULONG_PTR NTAPI NtHWCursorUpdatePointer(ULONG_PTR HWCursorUpdatePointerContext, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtHWCursorUpdatePointer(ULONG_PTR HWCursorUpdatePointerContext, ULONG_PTR win32kAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16944,7 +16944,7 @@ Graphics and windowing entry `NtInputSpaceRegionFromPoint` (Win32k syscall handl
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `inputSpaceId` | `LUID` | `in` | `8/8B` | Value parameter (`LUID`) specifying input space id. |
 | 1 | `point` | `POINT` | `in` | `8/8B` | By-value 2D integer screen/client coordinate (`POINT`, `point`, 8 bytes). |
-| 2 | `regionOut` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying region out. |
+| 2 | `regionOut` | `PVOID` | `out` | `8/4B` | Value parameter (`PVOID`) specifying region out. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -16980,7 +16980,7 @@ Graphics and windowing entry `NtKSTInitialize` (Win32k syscall handled by `win32
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtKSTInitialize` (`W32pServiceTable` SSN `0x133D`). Executes `mov r10, rcx; mov eax, 0x133D; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtKSTInitialize` (`8B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?IsCurrentProcessDwm@@YAHXZ`, `win32kbase!UserSetLastError`, `win32kbase!IsKSTThread`, `win32kbase!UserKSTInitialize`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?IsCurrentProcessDwm@@YAHXZ`, `win32kbase!UserSetLastError`, `win32kbase!IsKSTThread`, `win32kbase!UserKSTInitialize`
 - **Syscall Reach:** `win32u!NtKSTInitialize`
 - **Callers (2 across corpus):** `dwmcore!CKstBase::Run`, `dwminit!CKstBase::RunKernelThreadStatic`
 - **Signature:** `ULONG_PTR NTAPI NtKSTInitialize(HANDLE ObjectHandle, HANDLE ObjectHandle2)`
@@ -17025,7 +17025,7 @@ Graphics and windowing entry `NtMITAccessibilityTimerNotification` (Win32k sysca
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtMITAccessibilityTimerNotification` (`W32pServiceTable` SSN `0x133F`). Executes `mov r10, rcx; mov eax, 0x133F; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtMITAccessibilityTimerNotification` (`4B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!IsInputThread`, `win32kbase!UserSetLastError`, `win32kbase!?ExecuteTimer@CAccessibilityTimer@@SAXW4_ACCESSIBILITY_TIMERS@@@Z`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!IsInputThread`, `win32kbase!UserSetLastError`, `win32kbase!?ExecuteTimer@CAccessibilityTimer@@SAXW4_ACCESSIBILITY_TIMERS@@@Z`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
 - **Syscall Reach:** `win32u!NtMITAccessibilityTimerNotification`
 - **Callers (1 across corpus):** `ism!<lambda_dc6b4baf3ce8e698d0113e7b0a7480ab>::<lambda_i`
 - **Signature:** `NTSTATUS NTAPI NtMITAccessibilityTimerNotification(ULONG AccessibilityTimers)`
@@ -17035,7 +17035,7 @@ Graphics and windowing entry `NtMITAccessibilityTimerNotification` (Win32k sysca
 | 0 | `AccessibilityTimers` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying accessibility timers. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITAccessibilityTimerNotification(0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17049,18 +17049,18 @@ Graphics and windowing entry `NtMITActivateInputProcessing` (Win32k syscall hand
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtMITActivateInputProcessing` (`W32pServiceTable` SSN `0x1340`). Executes `mov r10, rcx; mov eax, 0x1340; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtMITActivateInputProcessing` (`8B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!IsInputThread`, `win32kbase!UserSetLastError`, `win32kbase!UserActivateMITInputProcessing`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!IsInputThread`, `win32kbase!UserSetLastError`, `win32kbase!UserActivateMITInputProcessing`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
 - **Syscall Reach:** `win32u!NtMITActivateInputProcessing`
 - **Callers (1 across corpus):** `dwmcore!CGlobalMit::Run`
-- **Signature:** `NTSTATUS NTAPI NtMITActivateInputProcessing(ULONG_PTR Parameter, PVOID OutputPointer)`
+- **Signature:** `NTSTATUS NTAPI NtMITActivateInputProcessing(ULONG_PTR win32kSubject, PVOID win32kResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `win32kSubject` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument forwarded by `NtMITActivateInputProcessing` directly into `W32GetUserSessionState` (slot 0) during Win32k syscall processing. |
-| 1 | `win32kResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` argument forwarded by `NtMITActivateInputProcessing` directly into `W32GetUserSessionState` (slot 1) during Win32k syscall processing. |
+| 1 | `win32kResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` argument forwarded by `NtMITActivateInputProcessing` directly into `W32GetUserSessionState` (slot 1) during Win32k syscall processing. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITActivateInputProcessing(0ULL, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17074,7 +17074,7 @@ Graphics and windowing entry `NtMITConfigureVirtualTouchpad` (Win32k syscall han
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtMITConfigureVirtualTouchpad` (`W32pServiceTable` SSN `0x1341`). Executes `mov r10, rcx; mov eax, 0x1341; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtMITConfigureVirtualTouchpad` (`8B` stack cleanup).
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!memset`, `win32kbase!IsInputThread`, `win32kbase!UserSetLastError`, `win32kbase!RtlCopyFromUser`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!memset`, `win32kbase!IsInputThread`, `win32kbase!UserSetLastError`, `win32kbase!RtlCopyFromUser`
 - **Syscall Reach:** `win32u!NtMITConfigureVirtualTouchpad`
 - **Callers (1 across corpus):** `ism!VirtualTouchpadControllerProxy::ConfigureVirtualTouc`
 - **Signature:** `NTSTATUS NTAPI NtMITConfigureVirtualTouchpad(const void* InputData, const void* InputData2)`
@@ -17099,7 +17099,7 @@ Graphics and windowing entry `NtMITCoreMsgKOpenConnectionTo` (Win32k syscall han
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtMITCoreMsgKOpenConnectionTo` (`W32pServiceTable` SSN `0x1342`). Executes `mov r10, rcx; mov eax, 0x1342; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtMITCoreMsgKOpenConnectionTo` (`8B` stack cleanup).
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!?IsCurrentProcessDwm@@YAHXZ`, `win32kbase!RtlCopyFromUser`, `win32kbase!?CoreMsgOpenDestinationHandle@InputExtensibilityCallout@@QEAAJW4_MIT_ENDPOINT@@AEBUtagMsgRoutingInfo@@@Z`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`, `win32kbase!__security_check_cookie`, `win32kbase!UserCritInternal::`anonymous namespace'::IsValidGuiContext`, `win32kbase!DestroySharedUserCritDeferredUnlockList`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!?IsCurrentProcessDwm@@YAHXZ`, `win32kbase!RtlCopyFromUser`, `win32kbase!?CoreMsgOpenDestinationHandle@InputExtensibilityCallout@@QEAAJW4_MIT_ENDPOINT@@AEBUtagMsgRoutingInfo@@@Z`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`, `win32kbase!__security_check_cookie`, `` win32kbase!UserCritInternal::`anonymous namespace'::IsValidGuiContext ``, `win32kbase!DestroySharedUserCritDeferredUnlockList`
 - **Syscall Reach:** `win32u!NtMITCoreMsgKOpenConnectionTo`
 - **Callers (22 across corpus):** `ism!KernelInputConnection<...>::Initialize`
 - **Signature:** `NTSTATUS NTAPI NtMITCoreMsgKOpenConnectionTo(ULONG MitEndpoint, const void* InputData)`
@@ -17124,13 +17124,13 @@ Graphics and windowing entry `NtMITDeactivateInputProcessing` (Win32k syscall ha
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtMITDeactivateInputProcessing` (`W32pServiceTable` SSN `0x1343`). Executes `mov r10, rcx; mov eax, 0x1343; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtMITDeactivateInputProcessing` (`0B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!IsInputThread`, `win32kbase!UserSetLastError`, `win32kbase!UserDeactivateMITInputProcessing`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!IsInputThread`, `win32kbase!UserSetLastError`, `win32kbase!UserDeactivateMITInputProcessing`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
 - **Syscall Reach:** `win32u!NtMITDeactivateInputProcessing`
 - **Callers (1 across corpus):** `dwmcore!CGlobalMit::Run`
 - **Signature:** `NTSTATUS NTAPI NtMITDeactivateInputProcessing()`
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITDeactivateInputProcessing();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17144,13 +17144,13 @@ Graphics and windowing entry `NtMITDisableMouseIntercept` (Win32k syscall handle
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtMITDisableMouseIntercept` (`W32pServiceTable` SSN `0x1344`). Executes `mov r10, rcx; mov eax, 0x1344; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtMITDisableMouseIntercept` (`0B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!IsInputThread`, `win32kbase!`anonymous namespace'::GetMouseProcessor`, `win32kbase!?Disable@MouseInterceptState@CMouseProcessor@@QEAA_NW4DisableReason@12@@Z`, `win32kbase!UserSetLastError`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!IsInputThread`, `` win32kbase!`anonymous namespace'::GetMouseProcessor ``, `win32kbase!?Disable@MouseInterceptState@CMouseProcessor@@QEAA_NW4DisableReason@12@@Z`, `win32kbase!UserSetLastError`
 - **Syscall Reach:** `win32u!NtMITDisableMouseIntercept`
 - **Callers (3 across corpus):** `ism!MPCCursorManager::~MPCCursorManager`, `ism!MouseProcessor::UpdateMouseAsTouchMode`, `ism!MPCCursorManager::UpdateMouseBinding`
 - **Signature:** `NTSTATUS NTAPI NtMITDisableMouseIntercept()`
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITDisableMouseIntercept();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17172,8 +17172,8 @@ Graphics and windowing entry `NtMITDispatchCompletion` (Win32k syscall handled b
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputData` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output data. |
-| 1 | `KeyContext` | `PVOID` | `in, opt` | `4/4B` | Value parameter (`PVOID`) specifying key context. |
+| 0 | `OutputData` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output data. |
+| 1 | `KeyContext` | `PVOID` | `in, opt` | `8/4B` | Value parameter (`PVOID`) specifying key context. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_GUARD_PAGE_VIOLATION`
@@ -17190,7 +17190,7 @@ Graphics and windowing entry `NtMITEnableMouseIntercept` (Win32k syscall handled
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtMITEnableMouseIntercept` (`W32pServiceTable` SSN `0x1346`). Executes `mov r10, rcx; mov eax, 0x1346; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtMITEnableMouseIntercept` (`4B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!IsInputThread`, `win32kbase!`anonymous namespace'::GetMouseProcessor`, `win32kbase!?Enable@MouseInterceptState@CMouseProcessor@@QEAA_NW4_MOUSE_PREINTERCEPT_BEHAVIOR@@@Z`, `win32kbase!UserSetLastError`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!IsInputThread`, `` win32kbase!`anonymous namespace'::GetMouseProcessor ``, `win32kbase!?Enable@MouseInterceptState@CMouseProcessor@@QEAA_NW4_MOUSE_PREINTERCEPT_BEHAVIOR@@@Z`, `win32kbase!UserSetLastError`
 - **Syscall Reach:** `win32u!NtMITEnableMouseIntercept`
 - **Callers (3 across corpus):** `ism!MPCCursorManager::MPCCursorManager`, `ism!MouseProcessor::UpdateMouseAsTouchMode`, `ism!MPCCursorManager::UpdateMouseBinding`
 - **Signature:** `NTSTATUS NTAPI NtMITEnableMouseIntercept(ULONG MousePreinterceptBehavior)`
@@ -17200,7 +17200,7 @@ Graphics and windowing entry `NtMITEnableMouseIntercept` (Win32k syscall handled
 | 0 | `MousePreinterceptBehavior` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying mouse preintercept behavior. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITEnableMouseIntercept(0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17221,7 +17221,7 @@ Graphics and windowing entry `NtMITGetCursorUpdateHandle` (Win32k syscall handle
 - **Signature:** `NTSTATUS NTAPI NtMITGetCursorUpdateHandle()`
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITGetCursorUpdateHandle();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17236,7 +17236,7 @@ Graphics and windowing entry `NtMITInitMinuserThread` (Win32k syscall handled by
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtMITInitMinuserThread` (`W32pServiceTable` SSN `0x1348`). Executes `mov r10, rcx; mov eax, 0x1348; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtMITInitMinuserThread` (`4B` stack cleanup).
 - **Internal Behavior / Modes:** Resolves and access-checks object handle via `ObReferenceObjectByHandle*`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!ProtectHandle`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!ProtectHandle`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
 - **Syscall Reach:** `win32u!NtMITInitMinuserThread`
 - **Signature:** `NTSTATUS NTAPI NtMITInitMinuserThread(HANDLE EventHandle)`
 
@@ -17245,7 +17245,7 @@ Graphics and windowing entry `NtMITInitMinuserThread` (Win32k syscall handled by
 | 0 | `EventHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target event handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITInitMinuserThread(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17261,7 +17261,7 @@ Graphics and windowing entry `NtMITMinuserSetInputTransformOffset` (Win32k sysca
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtMITMinuserSetInputTransformOffset`
-- **Signature:** `NTSTATUS NTAPI NtMITMinuserSetInputTransformOffset(ULONG_PTR Parameter, ULONG_PTR UnusedArg2, ULONG_PTR UnusedArg3)`
+- **Signature:** `NTSTATUS NTAPI NtMITMinuserSetInputTransformOffset(ULONG_PTR win32kTarget, ULONG_PTR reservedAbiField, ULONG_PTR reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17270,7 +17270,7 @@ Graphics and windowing entry `NtMITMinuserSetInputTransformOffset` (Win32k sysca
 | 2 | `reservedAbiFieldPrimary` | `ULONG_PTR` | `in` | `8/4B` | Reserved `ULONG_PTR` ABI slot not read by `NtMITMinuserSetInputTransformOffset` in Win32k syscall; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITMinuserSetInputTransformOffset(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17285,7 +17285,7 @@ Graphics and windowing entry `NtMITMinuserWindowDestroyed` (Win32k syscall handl
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtMITMinuserWindowDestroyed` (`W32pServiceTable` SSN `0x134A`). Executes `mov r10, rcx; mov eax, 0x134A; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtMITMinuserWindowDestroyed` (`4B` stack cleanup).
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!UserDeleteBaseWindowHandle`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!UserDeleteBaseWindowHandle`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
 - **Syscall Reach:** `win32u!NtMITMinuserWindowDestroyed`
 - **Signature:** `NTSTATUS NTAPI NtMITMinuserWindowDestroyed(HANDLE ObjectHandle)`
 
@@ -17294,7 +17294,7 @@ Graphics and windowing entry `NtMITMinuserWindowDestroyed` (Win32k syscall handl
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITMinuserWindowDestroyed(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17308,10 +17308,10 @@ Graphics and windowing entry `NtMITPostMouseInputMessage` (Win32k syscall handle
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtMITPostMouseInputMessage` (`W32pServiceTable` SSN `0x134B`). Executes `mov r10, rcx; mov eax, 0x134B; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtMITPostMouseInputMessage` (`16B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!IsInputThread`, `win32kbase!UserSetLastError`, `win32kbase!RtlCopyFromUser`, `win32kbase!PostMouseInputMessage`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!IsInputThread`, `win32kbase!UserSetLastError`, `win32kbase!RtlCopyFromUser`, `win32kbase!PostMouseInputMessage`
 - **Syscall Reach:** `win32u!NtMITPostMouseInputMessage`
 - **Callers (3 across corpus):** `ism!Win32kInterop::DeliverInputToTarget`, `ism!Win32kInterop::ProcessInputMessage`, `ism!Win32kInterop::ProcessMouseInputMessage`
-- **Signature:** `NTSTATUS NTAPI NtMITPostMouseInputMessage(const void* InputData, ULONG_PTR Parameter, HANDLE ObjectHandle, const void* InputData2)`
+- **Signature:** `NTSTATUS NTAPI NtMITPostMouseInputMessage(const void* InputData, ULONG_PTR win32kAttribute, HANDLE ObjectHandle, const void* InputData2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17335,10 +17335,10 @@ Graphics and windowing entry `NtMITPostThreadEventMessage` (Win32k syscall handl
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtMITPostThreadEventMessage` (`W32pServiceTable` SSN `0x134C`). Executes `mov r10, rcx; mov eax, 0x134C; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtMITPostThreadEventMessage` (`20B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!IsInputThread`, `win32kbase!UserSetLastError`, `win32kbase!RtlCopyFromUser`, `win32kbase!PtiFromThreadId`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!IsInputThread`, `win32kbase!UserSetLastError`, `win32kbase!RtlCopyFromUser`, `win32kbase!PtiFromThreadId`
 - **Syscall Reach:** `win32u!NtMITPostThreadEventMessage`
 - **Callers (2 across corpus):** `ism!CursorProcessor::CheckAndUpdateCursorOwnerForContext`, `ism!CursorProcessor::GenerateCursorOwnerMessage`
-- **Signature:** `NTSTATUS NTAPI NtMITPostThreadEventMessage(HANDLE ThreadId, const void* InputData, ULONG_PTR Parameter, ULONG_PTR CursorId, ULONG_PTR Option)`
+- **Signature:** `NTSTATUS NTAPI NtMITPostThreadEventMessage(HANDLE ThreadId, const void* InputData, ULONG_PTR win32kControl, ULONG_PTR CursorId, ULONG_PTR Option)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17349,7 +17349,7 @@ Graphics and windowing entry `NtMITPostThreadEventMessage` (Win32k syscall handl
 | 4 | `Option` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying option. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITPostThreadEventMessage(nullptr, nullptr, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17363,9 +17363,9 @@ Graphics and windowing entry `NtMITPostWindowEventMessage` (Win32k syscall handl
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtMITPostWindowEventMessage` (`W32pServiceTable` SSN `0x134D`). Executes `mov r10, rcx; mov eax, 0x134D; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtMITPostWindowEventMessage` (`20B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!IsInputThread`, `win32kbase!UserSetLastError`, `win32kbase!RtlCopyFromUser`, `win32kbase!HMValidateHandleNoSecure`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!IsInputThread`, `win32kbase!UserSetLastError`, `win32kbase!RtlCopyFromUser`, `win32kbase!HMValidateHandleNoSecure`
 - **Syscall Reach:** `win32u!NtMITPostWindowEventMessage`
-- **Signature:** `NTSTATUS NTAPI NtMITPostWindowEventMessage(HANDLE ObjectHandle, const void* InputData, ULONG_PTR Parameter, ULONG_PTR Parameter2, ULONG_PTR Option)`
+- **Signature:** `NTSTATUS NTAPI NtMITPostWindowEventMessage(HANDLE ObjectHandle, const void* InputData, ULONG_PTR win32kControl, ULONG_PTR win32kExtent, ULONG_PTR Option)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17376,7 +17376,7 @@ Graphics and windowing entry `NtMITPostWindowEventMessage` (Win32k syscall handl
 | 4 | `Option` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying option. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITPostWindowEventMessage(nullptr, nullptr, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17392,7 +17392,7 @@ Graphics and windowing entry `NtMITPrepareReceiveInputMessage` (Win32k syscall h
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtMITPrepareReceiveInputMessage`
-- **Signature:** `NTSTATUS NTAPI NtMITPrepareReceiveInputMessage(ULONG_PTR Parameter, ULONG_PTR Parameter2, ULONG_PTR Parameter3, ULONG_PTR Parameter4, ULONG_PTR Parameter5, ULONG_PTR Option)`
+- **Signature:** `NTSTATUS NTAPI NtMITPrepareReceiveInputMessage(ULONG_PTR win32kSubject, ULONG_PTR win32kAttribute, ULONG_PTR win32kControl, ULONG_PTR win32kExtent, ULONG_PTR win32kContext, ULONG_PTR Option)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17420,7 +17420,7 @@ Graphics and windowing entry `NtMITPrepareSendInputMessage` (Win32k syscall hand
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtMITPrepareSendInputMessage`
-- **Signature:** `NTSTATUS NTAPI NtMITPrepareSendInputMessage(ULONG_PTR Parameter, ULONG_PTR Parameter2, ULONG_PTR Option)`
+- **Signature:** `NTSTATUS NTAPI NtMITPrepareSendInputMessage(ULONG_PTR win32kSubject, ULONG_PTR win32kAttribute, ULONG_PTR Option)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17452,7 +17452,7 @@ Graphics and windowing entry `NtMITProcessDelegateCapturedPointers` (Win32k sysc
 | 0 | `UnusedParam1` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused param1. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITProcessDelegateCapturedPointers(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17466,17 +17466,17 @@ Graphics and windowing entry `NtMITSetInputCallbacks` (Win32k syscall handled by
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtMITSetInputCallbacks` (`W32pServiceTable` SSN `0x1351`). Executes `mov r10, rcx; mov eax, 0x1351; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtMITSetInputCallbacks` (`4B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?IsCurrentProcessDwm@@YAHXZ`, `win32kbase!UserSetLastError`, `win32kbase!IsInputThread`, `win32kbase!UserSetMITInputCallbacks`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?IsCurrentProcessDwm@@YAHXZ`, `win32kbase!UserSetLastError`, `win32kbase!IsInputThread`, `win32kbase!UserSetMITInputCallbacks`
 - **Syscall Reach:** `win32u!NtMITSetInputCallbacks`
 - **Callers (1 across corpus):** `ism!OneCoreUAPInputHost::Initialize`
-- **Signature:** `NTSTATUS NTAPI NtMITSetInputCallbacks(PVOID OutputPointer)`
+- **Signature:** `NTSTATUS NTAPI NtMITSetInputCallbacks(PVOID win32kResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `win32kResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` Win32k syscall argument consumed by `NtMITSetInputCallbacks` when dispatching through `UserCritInternal::`anonymous namespace'::EnterCritInternal`. |
+| 0 | `win32kResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` Win32k syscall argument consumed by `NtMITSetInputCallbacks` when dispatching through `UserCritInternal::`anonymous namespace'::EnterCritInternal`. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITSetInputCallbacks({});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17490,10 +17490,10 @@ Graphics and windowing entry `NtMITSetInputDelegationMode` (Win32k syscall handl
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtMITSetInputDelegationMode` (`W32pServiceTable` SSN `0x1352`). Executes `mov r10, rcx; mov eax, 0x1352; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtMITSetInputDelegationMode` (`16B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!IsInputThread`, `win32kbase!UserSetLastError`, `win32kbase!SetInputDelegationModeImpl`, `win32kbase!??0CLockProcessByPid@@QEAA@PEAXKKW4LockProcessOptions@@_K@Z`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!IsInputThread`, `win32kbase!UserSetLastError`, `win32kbase!SetInputDelegationModeImpl`, `win32kbase!??0CLockProcessByPid@@QEAA@PEAXKKW4LockProcessOptions@@_K@Z`
 - **Syscall Reach:** `win32u!NtMITSetInputDelegationMode`
 - **Callers (1 across corpus):** `ism!DWMInputRouter::UpdateFocusedInputTarget`
-- **Signature:** `NTSTATUS NTAPI NtMITSetInputDelegationMode(ULONG OptionValue, ULONG OptionValue2, ULONG_PTR Enabled, ULONG Flags)`
+- **Signature:** `NTSTATUS NTAPI NtMITSetInputDelegationMode(ULONG win32kOptions, ULONG win32kOptionsPrimary, ULONG_PTR Enabled, ULONG Flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17503,7 +17503,7 @@ Graphics and windowing entry `NtMITSetInputDelegationMode` (Win32k syscall handl
 | 3 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITSetInputDelegationMode(0U, 0U, 0ULL, 0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17520,7 +17520,7 @@ Graphics and windowing entry `NtMITSetInputObservationState` (Win32k syscall han
 - **Direct Callees:** `win32kbase!IsInputThread`, `win32kbase!SetUMInputObservationState`
 - **Syscall Reach:** `win32u!NtMITSetInputObservationState`
 - **Callers (1 across corpus):** `ism!CBaseInputObserverServer<11>::UpdateObservationState`
-- **Signature:** `NTSTATUS NTAPI NtMITSetInputObservationState(ULONG OptionValue, ULONG OptionValue2, ULONG OptionValue3)`
+- **Signature:** `NTSTATUS NTAPI NtMITSetInputObservationState(ULONG pTime, ULONG extensibilityMouseInputData, ULONG inputDest)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17568,7 +17568,7 @@ Graphics and windowing entry `NtMITSetKeyboardOverriderState` (Win32k syscall ha
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtMITSetKeyboardOverriderState` (`W32pServiceTable` SSN `0x1355`). Executes `mov r10, rcx; mov eax, 0x1355; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtMITSetKeyboardOverriderState` (`4B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
-- **Direct Callees:** `win32kbase!IsInputThread`, `win32kbase!UserSetLastError`, `win32kbase!`anonymous namespace'::GetKeyboardProcessor`
+- **Direct Callees:** `win32kbase!IsInputThread`, `win32kbase!UserSetLastError`, `` win32kbase!`anonymous namespace'::GetKeyboardProcessor ``
 - **Syscall Reach:** `win32u!NtMITSetKeyboardOverriderState`
 - **Callers (2 across corpus):** `ism!KeyboardOverriderDispatcher::DestroyOverriderProxy`, `ism!KeyboardOverriderDispatcher::SetOverriderState`
 - **Signature:** `NTSTATUS NTAPI NtMITSetKeyboardOverriderState(ULONG_PTR KeyboardOverriderState)`
@@ -17578,7 +17578,7 @@ Graphics and windowing entry `NtMITSetKeyboardOverriderState` (Win32k syscall ha
 | 0 | `KeyboardOverriderState` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying keyboard overrider state. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITSetKeyboardOverriderState(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17603,7 +17603,7 @@ Graphics and windowing entry `NtMITSetLastInputRecipient` (Win32k syscall handle
 | 0 | `ThreadId` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target thread id. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITSetLastInputRecipient(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17627,10 +17627,10 @@ Graphics and windowing entry `NtMITSynthesizeKeyboardInput` (Win32k syscall hand
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `SynthesizeKeyboardOptions` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling synthesize keyboard options behavior. |
 | 1 | `InputData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input data input data. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITSynthesizeKeyboardInput(0U, nullptr, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17644,7 +17644,7 @@ Graphics and windowing entry `NtMITSynthesizeMouseInput` (Win32k syscall handled
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtMITSynthesizeMouseInput` (`W32pServiceTable` SSN `0x1358`). Executes `mov r10, rcx; mov eax, 0x1358; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtMITSynthesizeMouseInput` (`12B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!??0ThreadLockedPerfRegion@InputTraceLogging@@QEAA@PEBDPEBU01@@Z`, `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!IsInputThread`, `win32kbase!UserSetLastError`, `win32kbase!RtlCopyFromUser`
+- **Direct Callees:** `win32kbase!??0ThreadLockedPerfRegion@InputTraceLogging@@QEAA@PEBDPEBU01@@Z`, `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!IsInputThread`, `win32kbase!UserSetLastError`, `win32kbase!RtlCopyFromUser`
 - **Syscall Reach:** `win32u!NtMITSynthesizeMouseInput`
 - **Callers (1 across corpus):** `ism!MouseProcessor::SynthesizeMouseInput`
 - **Signature:** `NTSTATUS NTAPI NtMITSynthesizeMouseInput(const void* InputData, ULONG MouseprocessorProcessingOptions, const void* InputData2)`
@@ -17656,7 +17656,7 @@ Graphics and windowing entry `NtMITSynthesizeMouseInput` (Win32k syscall handled
 | 2 | `InputData2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input data2 input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITSynthesizeMouseInput(nullptr, 0U, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17670,7 +17670,7 @@ Graphics and windowing entry `NtMITSynthesizeTouchInput` (Win32k syscall handled
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtMITSynthesizeTouchInput` (`W32pServiceTable` SSN `0x1359`). Executes `mov r10, rcx; mov eax, 0x1359; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtMITSynthesizeTouchInput` (`4B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!??0ThreadLockedPerfRegion@InputTraceLogging@@QEAA@PEBDPEBU01@@Z`, `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!memset`, `win32kbase!IsInputThread`, `win32kbase!UserSetLastError`
+- **Direct Callees:** `win32kbase!??0ThreadLockedPerfRegion@InputTraceLogging@@QEAA@PEBDPEBU01@@Z`, `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!memset`, `win32kbase!IsInputThread`, `win32kbase!UserSetLastError`
 - **Syscall Reach:** `win32u!NtMITSynthesizeTouchInput`
 - **Callers (1 across corpus):** `user32!MITSynthesizeTouchInput`
 - **Signature:** `NTSTATUS NTAPI NtMITSynthesizeTouchInput(const void* InputData)`
@@ -17680,7 +17680,7 @@ Graphics and windowing entry `NtMITSynthesizeTouchInput` (Win32k syscall handled
 | 0 | `InputData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITSynthesizeTouchInput(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17695,12 +17695,12 @@ Graphics and windowing entry `NtMITUninitMinuserThread` (Win32k syscall handled 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtMITUninitMinuserThread` (`W32pServiceTable` SSN `0x135A`). Executes `mov r10, rcx; mov eax, 0x135A; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtMITUninitMinuserThread` (`0B` stack cleanup).
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!ProtectHandle`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!ProtectHandle`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
 - **Syscall Reach:** `win32u!NtMITUninitMinuserThread`
 - **Signature:** `NTSTATUS NTAPI NtMITUninitMinuserThread()`
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITUninitMinuserThread();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17718,7 +17718,7 @@ Graphics and windowing entry `NtMITUpdateInputGlobals` (Win32k syscall handled b
 - **Direct Callees:** `win32kbase!?<lambda_invoker_cdecl>@<lambda_63b61c2369133a205197eda5bd671ee7>@@CAXPEAU_FAST_ERESOURCE@@PEAU_W32THREADNONPAGED@@@Z`, `win32kbase!IsInputThread`, `win32kbase!UpconvertTime`, `win32kbase!?UpdateInputGlobals@CInputGlobals@@QEAA_N_KW4_LINP_SOURCE@@GKK@Z`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`
 - **Syscall Reach:** `win32u!NtMITUpdateInputGlobals`
 - **Callers (3 across corpus):** `ism!<lambda_7a2173e1a2d288d2e50916eaa0d31ebd>::<lambda_i`, `ism!InputStateManager::Initialize`, `ism!InputStateManager::OnInputReport`
-- **Signature:** `NTSTATUS NTAPI NtMITUpdateInputGlobals(ULONG_PTR Parameter, ULONG LinpSource, USHORT Parameter2, ULONG Parameter3, ULONG Option)`
+- **Signature:** `NTSTATUS NTAPI NtMITUpdateInputGlobals(ULONG_PTR win32kTarget, ULONG LinpSource, USHORT win32kControl, ULONG win32kExtent, ULONG Option)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17729,7 +17729,7 @@ Graphics and windowing entry `NtMITUpdateInputGlobals` (Win32k syscall handled b
 | 4 | `Option` | `ULONG` | `in, opt` | `4/4B` | Value parameter (`ULONG`) specifying option. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITUpdateInputGlobals(0ULL, 0U, {}, 0U, 0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17743,7 +17743,7 @@ Graphics and windowing entry `NtMapVisualRelativePoints` (Win32k syscall handled
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtMapVisualRelativePoints` (`W32pServiceTable` SSN `0x135C`). Executes `mov r10, rcx; mov eax, 0x135C; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtMapVisualRelativePoints` (`28B` stack cleanup).
 - **Internal Behavior / Modes:** Validates writable user-mode buffer via `ProbeForWrite`; Contains WoW64 / 32-bit compatibility path; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!WPP_RECORDER_AND_TRACE_SF_ii`, `win32kbase!?KernelMapVisualRelativePoint@@YAJ_J0PEBUVisualPoint@@PEAU1@@Z`, `win32kbase!UserSetLastError`, `win32kbase!UserGetLastError`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!WPP_RECORDER_AND_TRACE_SF_ii`, `win32kbase!?KernelMapVisualRelativePoint@@YAJ_J0PEBUVisualPoint@@PEAU1@@Z`, `win32kbase!UserSetLastError`, `win32kbase!UserGetLastError`
 - **Syscall Reach:** `win32u!NtMapVisualRelativePoints`
 - **Callers (1 across corpus):** `user32!NtMapVisualRelativePoints_0`
 - **Signature:** `BOOL NTAPI NtMapVisualRelativePoints(const void* fromVisual, const void* toVisual, ULONG pointCount, const void* pointsIn, PVOID pointsOut, ULONG_PTR reserved1, ULONG_PTR reserved2)`
@@ -17754,7 +17754,7 @@ Graphics and windowing entry `NtMapVisualRelativePoints` (Win32k syscall handled
 | 1 | `toVisual` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying to visual input data. |
 | 2 | `pointCount` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of point count. |
 | 3 | `pointsIn` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying points in input data. |
-| 4 | `pointsOut` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying points out. |
+| 4 | `pointsOut` | `PVOID` | `out` | `8/4B` | Value parameter (`PVOID`) specifying points out. |
 | 5 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved ABI parameter (`ULONG_PTR`); ignored by the retired stub. |
 | 6 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved ABI parameter (`ULONG_PTR`); ignored by the retired stub. |
 
@@ -17775,7 +17775,7 @@ Graphics and windowing entry `NtMinGetInputTransform` (Win32k syscall handled by
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtMinGetInputTransform`
-- **Signature:** `ULONG_PTR NTAPI NtMinGetInputTransform(ULONG_PTR UnusedParam1, ULONG_PTR UnusedArg2, ULONG_PTR UnusedArg3)`
+- **Signature:** `ULONG_PTR NTAPI NtMinGetInputTransform(ULONG_PTR UnusedParam1, ULONG_PTR reservedAbiField, ULONG_PTR reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17823,7 +17823,7 @@ Graphics and windowing entry `NtMinQPeekForInput` (Win32k syscall handled by `wi
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtMinQPeekForInput`
-- **Signature:** `ULONG_PTR NTAPI NtMinQPeekForInput(ULONG_PTR UnusedParam1, ULONG_PTR UnusedArg2, ULONG_PTR UnusedArg3, ULONG_PTR UnusedArg4, ULONG_PTR UnusedArg5, ULONG_PTR UnusedArg6, ULONG_PTR UnusedArg7, ULONG_PTR UnusedArg8, ULONG_PTR UnusedArg9)`
+- **Signature:** `ULONG_PTR NTAPI NtMinQPeekForInput(ULONG_PTR UnusedParam1, ULONG_PTR reservedAbiField, ULONG_PTR reservedAbiFieldPrimary, ULONG_PTR reservedAbiFieldSecondary, ULONG_PTR reservedAbiFieldTertiary, ULONG_PTR reservedAbiFieldQuaternary, ULONG_PTR reservedAbiFieldExtra, ULONG_PTR reservedAbiFieldAux, ULONG_PTR reservedAbiFieldAlt)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17901,7 +17901,7 @@ Graphics and windowing entry `NtModerncoreBeginLayoutUpdate` (Win32k syscall han
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtModerncoreBeginLayoutUpdate`
-- **Signature:** `ULONG_PTR NTAPI NtModerncoreBeginLayoutUpdate(ULONG_PTR Parameter, ULONG_PTR UnusedArg2)`
+- **Signature:** `ULONG_PTR NTAPI NtModerncoreBeginLayoutUpdate(ULONG_PTR win32kOptions, ULONG_PTR reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17925,7 +17925,7 @@ Graphics and windowing entry `NtModerncoreCreateDCompositionHwndTarget` (Win32k 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtModerncoreCreateDCompositionHwndTarget`
-- **Signature:** `ULONG_PTR NTAPI NtModerncoreCreateDCompositionHwndTarget(ULONG_PTR UnusedParam1, ULONG_PTR UnusedArg2, ULONG_PTR UnusedArg3, ULONG_PTR UnusedArg4)`
+- **Signature:** `ULONG_PTR NTAPI NtModerncoreCreateDCompositionHwndTarget(ULONG_PTR UnusedParam1, ULONG_PTR reservedAbiField, ULONG_PTR reservedAbiFieldPrimary, ULONG_PTR reservedAbiFieldSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17951,7 +17951,7 @@ Graphics and windowing entry `NtModerncoreCreateGDIHwndTarget` (Win32k syscall h
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtModerncoreCreateGDIHwndTarget`
-- **Signature:** `ULONG_PTR NTAPI NtModerncoreCreateGDIHwndTarget(ULONG_PTR UnusedParam1, ULONG_PTR UnusedArg2, ULONG_PTR UnusedArg3)`
+- **Signature:** `ULONG_PTR NTAPI NtModerncoreCreateGDIHwndTarget(ULONG_PTR UnusedParam1, ULONG_PTR reservedAbiField, ULONG_PTR reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17976,7 +17976,7 @@ Graphics and windowing entry `NtModerncoreDestroyDCompositionHwndTarget` (Win32k
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtModerncoreDestroyDCompositionHwndTarget`
-- **Signature:** `ULONG_PTR NTAPI NtModerncoreDestroyDCompositionHwndTarget(ULONG_PTR WindowHandle, ULONG_PTR UnusedArg2, ULONG_PTR UnusedArg3)`
+- **Signature:** `ULONG_PTR NTAPI NtModerncoreDestroyDCompositionHwndTarget(ULONG_PTR WindowHandle, ULONG_PTR reservedAbiField, ULONG_PTR reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18001,7 +18001,7 @@ Graphics and windowing entry `NtModerncoreDestroyGDIHwndTarget` (Win32k syscall 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtModerncoreDestroyGDIHwndTarget`
-- **Signature:** `ULONG_PTR NTAPI NtModerncoreDestroyGDIHwndTarget(ULONG_PTR WindowHandle, ULONG_PTR UnusedArg2)`
+- **Signature:** `ULONG_PTR NTAPI NtModerncoreDestroyGDIHwndTarget(ULONG_PTR WindowHandle, ULONG_PTR reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18025,7 +18025,7 @@ Graphics and windowing entry `NtModerncoreEnableResizeLayoutSynchronization` (Wi
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtModerncoreEnableResizeLayoutSynchronization`
-- **Signature:** `ULONG_PTR NTAPI NtModerncoreEnableResizeLayoutSynchronization(ULONG_PTR Parameter, ULONG_PTR UnusedArg2, ULONG_PTR UnusedArg3)`
+- **Signature:** `ULONG_PTR NTAPI NtModerncoreEnableResizeLayoutSynchronization(ULONG_PTR win32kOptions, ULONG_PTR reservedAbiField, ULONG_PTR reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18050,7 +18050,7 @@ Graphics and windowing entry `NtModerncoreGetNavigationWindowVisual` (Win32k sys
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtModerncoreGetNavigationWindowVisual`
-- **Signature:** `ULONG_PTR NTAPI NtModerncoreGetNavigationWindowVisual(ULONG_PTR UnusedParam1, ULONG_PTR UnusedArg2, ULONG_PTR UnusedArg3)`
+- **Signature:** `ULONG_PTR NTAPI NtModerncoreGetNavigationWindowVisual(ULONG_PTR UnusedParam1, ULONG_PTR reservedAbiField, ULONG_PTR reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18075,7 +18075,7 @@ Graphics and windowing entry `NtModerncoreGetResizeDCompositionSynchronizationOb
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtModerncoreGetResizeDCompositionSynchronizationObject`
-- **Signature:** `ULONG_PTR NTAPI NtModerncoreGetResizeDCompositionSynchronizationObject(ULONG_PTR UnusedParam1, ULONG_PTR UnusedArg2, ULONG_PTR UnusedArg3)`
+- **Signature:** `ULONG_PTR NTAPI NtModerncoreGetResizeDCompositionSynchronizationObject(ULONG_PTR UnusedParam1, ULONG_PTR reservedAbiField, ULONG_PTR reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18100,7 +18100,7 @@ Graphics and windowing entry `NtModerncoreGetWindowContentVisual` (Win32k syscal
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtModerncoreGetWindowContentVisual`
-- **Signature:** `ULONG_PTR NTAPI NtModerncoreGetWindowContentVisual(ULONG_PTR UnusedParam1, ULONG_PTR UnusedArg2, ULONG_PTR UnusedArg3, ULONG_PTR UnusedArg4)`
+- **Signature:** `ULONG_PTR NTAPI NtModerncoreGetWindowContentVisual(ULONG_PTR UnusedParam1, ULONG_PTR reservedAbiField, ULONG_PTR reservedAbiFieldPrimary, ULONG_PTR reservedAbiFieldSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18129,7 +18129,7 @@ Graphics and windowing entry `NtModerncoreIdleTimerThread` (Win32k syscall handl
 - **Signature:** `NTSTATUS NTAPI NtModerncoreIdleTimerThread()`
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtModerncoreIdleTimerThread();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -18145,7 +18145,7 @@ Graphics and windowing entry `NtModerncoreIsResizeLayoutSynchronizationEnabled` 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtModerncoreIsResizeLayoutSynchronizationEnabled`
-- **Signature:** `ULONG_PTR NTAPI NtModerncoreIsResizeLayoutSynchronizationEnabled(ULONG_PTR Parameter, ULONG_PTR UnusedArg2)`
+- **Signature:** `ULONG_PTR NTAPI NtModerncoreIsResizeLayoutSynchronizationEnabled(ULONG_PTR win32kOptions, ULONG_PTR reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18169,7 +18169,7 @@ Graphics and windowing entry `NtModerncoreProcessConnect` (Win32k syscall handle
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtModerncoreProcessConnect`
-- **Signature:** `ULONG_PTR NTAPI NtModerncoreProcessConnect(ULONG_PTR Parameter, ULONG_PTR Option)`
+- **Signature:** `ULONG_PTR NTAPI NtModerncoreProcessConnect(ULONG_PTR win32kOptions, ULONG_PTR Option)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18193,7 +18193,7 @@ Graphics and windowing entry `NtModerncoreRegisterEnhancedNavigationWindowHandle
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtModerncoreRegisterEnhancedNavigationWindowHandle`
-- **Signature:** `ULONG_PTR NTAPI NtModerncoreRegisterEnhancedNavigationWindowHandle(ULONG_PTR WindowHandle, ULONG_PTR UnusedArg2)`
+- **Signature:** `ULONG_PTR NTAPI NtModerncoreRegisterEnhancedNavigationWindowHandle(ULONG_PTR WindowHandle, ULONG_PTR reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18217,7 +18217,7 @@ Graphics and windowing entry `NtModerncoreRegisterNavigationWindowHandle` (Win32
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtModerncoreRegisterNavigationWindowHandle`
-- **Signature:** `ULONG_PTR NTAPI NtModerncoreRegisterNavigationWindowHandle(ULONG_PTR WindowHandle, ULONG_PTR UnusedArg2)`
+- **Signature:** `ULONG_PTR NTAPI NtModerncoreRegisterNavigationWindowHandle(ULONG_PTR WindowHandle, ULONG_PTR reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18264,7 +18264,7 @@ Graphics and windowing entry `NtModerncoreUnregisterNavigationWindowHandle` (Win
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtModerncoreUnregisterNavigationWindowHandle`
-- **Signature:** `ULONG_PTR NTAPI NtModerncoreUnregisterNavigationWindowHandle(ULONG_PTR WindowHandle, ULONG_PTR UnusedArg2)`
+- **Signature:** `ULONG_PTR NTAPI NtModerncoreUnregisterNavigationWindowHandle(ULONG_PTR WindowHandle, ULONG_PTR reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18290,12 +18290,12 @@ Graphics and windowing entry `NtNotifyPresentToCompositionSurface` (Win32k sysca
 - **Direct Callees:** `dxgkrnl!memset`, `dxgkrnl!RtlCopyFromUser`, `dxgkrnl!?GetSessionData@DXGGLOBAL@@QEAAPEAVDXGSESSIONDATA@@XZ`, `dxgkrnl!_guard_dispatch_icall`, `dxgkrnl!__security_check_cookie`, `dxgkrnl!?UpdatePendingFlipValues@CFlipExBuffer@@QEAAX_K0@Z`, `dxgkrnl!?AcquireTokenManagerLock@CTokenManager@@AEAAXXZ`, `dxgkrnl!?EnsureTokenQueue@CTokenManager@@IEAAJPEAVCompositionSurfaceObject@@PEAPEAUTokenQueueTableEntry@1@@Z`
 - **Syscall Reach:** `win32u!NtNotifyPresentToCompositionSurface`
 - **Callers (1 across corpus):** `d3d9!DdBltLH`
-- **Signature:** `ULONG_PTR NTAPI NtNotifyPresentToCompositionSurface(HANDLE ObjectHandle, PVOID OutputValue)`
+- **Signature:** `ULONG_PTR NTAPI NtNotifyPresentToCompositionSurface(HANDLE ObjectHandle, PVOID win32kResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
-| 1 | `win32kResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` Win32k syscall argument consumed by `NtNotifyPresentToCompositionSurface` when dispatching through `memset`. |
+| 1 | `win32kResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` Win32k syscall argument consumed by `NtNotifyPresentToCompositionSurface` when dispatching through `memset`. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_GRAPHICS_WINDOWLESS_PRESENT_DISABLED`, `STATUS_GRAPHICS_PRESENT_REDIRECTION_DISABLED`
@@ -18323,7 +18323,7 @@ Graphics and windowing entry `NtOpenCompositionSurfaceDirtyRegion` (Win32k sysca
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 2 | `CsmRealizationInfo` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying csm realization info input data. |
-| 3 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 3 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`
@@ -18378,7 +18378,7 @@ Graphics and windowing entry `NtOpenCompositionSurfaceSectionInfo` (Win32k sysca
 | 0 | `SectionHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target section handle. |
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 2 | `InputBuffer2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer2 input data. |
-| 3 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 3 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_ACCESS_DENIED`
@@ -18403,7 +18403,7 @@ Graphics and windowing entry `NtQueryCompositionInputIsImplicit` (Win32k syscall
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -18429,8 +18429,8 @@ Graphics and windowing entry `NtQueryCompositionInputQueueAndTransform` (Win32k 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `OperationClass` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying operation class. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 3 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 3 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`
@@ -18455,7 +18455,7 @@ Graphics and windowing entry `NtQueryCompositionInputSink` (Win32k syscall handl
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `InputSinkHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target input sink handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -18480,7 +18480,7 @@ Graphics and windowing entry `NtQueryCompositionInputSinkLuid` (Win32k syscall h
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_HANDLE`
@@ -18505,7 +18505,7 @@ Graphics and windowing entry `NtQueryCompositionInputSinkViewId` (Win32k syscall
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -18532,7 +18532,7 @@ Graphics and windowing entry `NtQueryCompositionSurfaceBinding` (Win32k syscall 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_NOT_FOUND`, `STATUS_INVALID_PARAMETER`
@@ -18558,7 +18558,7 @@ Graphics and windowing entry `NtQueryCompositionSurfaceFrameRate` (Win32k syscal
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
-| 1 | `ExPushLock` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying ex push lock. |
+| 1 | `ExPushLock` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying ex push lock. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_PARAMETER`
@@ -18585,9 +18585,9 @@ Graphics and windowing entry `NtQueryCompositionSurfaceHDRMetaData` (Win32k sysc
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying object handle input data. |
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 3 | `Mode` | `ULONG_PTR` | `in` | `8/4B` | Bitmask or mode selector (`ULONG_PTR`) controlling mode behavior. |
-| 4 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 4 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`
@@ -18613,7 +18613,7 @@ Graphics and windowing entry `NtQueryCompositionSurfaceRenderingRealization` (Wi
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
-| 1 | `ExPushLock` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying ex push lock. |
+| 1 | `ExPushLock` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying ex push lock. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -18639,7 +18639,7 @@ Graphics and windowing entry `NtQueryCompositionSurfaceStatistics` (Win32k sysca
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
-| 1 | `ExPushLock` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying ex push lock. |
+| 1 | `ExPushLock` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying ex push lock. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_UNSUCCESSFUL`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`
@@ -18659,7 +18659,7 @@ Graphics and windowing entry `NtRIMAddInputObserver` (Win32k syscall handled by 
 - **Direct Callees:** `win32kbase!WPP_RECORDER_AND_TRACE_SF_`, `win32kbase!WPP_RECORDER_AND_TRACE_SF_D`, `win32kbase!rimObsCheckForObservationPermissions`, `win32kbase!rimObsAddInputObserver`, `win32kbase!WPP_RECORDER_AND_TRACE_SF_d`
 - **Syscall Reach:** `win32u!NtRIMAddInputObserver`
 - **Callers (1 across corpus):** `user32!NtRIMAddInputObserver_0`
-- **Signature:** `NTSTATUS NTAPI NtRIMAddInputObserver(ULONG_PTR RimHandle, ULONG_PTR Parameter, HANDLE ObjectHandle, ULONG_PTR Parameter2, ULONG_PTR Parameter3, ULONG_PTR Parameter4, ULONG_PTR Enabled, PVOID OutputPointer)`
+- **Signature:** `NTSTATUS NTAPI NtRIMAddInputObserver(ULONG_PTR RimHandle, ULONG_PTR win32kAttribute, HANDLE ObjectHandle, ULONG_PTR win32kExtent, ULONG_PTR win32kContext, ULONG_PTR win32kAuxData, ULONG_PTR Enabled, PVOID win32kResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18670,7 +18670,7 @@ Graphics and windowing entry `NtRIMAddInputObserver` (Win32k syscall handled by 
 | 4 | `win32kContext` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` Win32k syscall argument consumed by `NtRIMAddInputObserver` when dispatching through `WPP_RECORDER_AND_TRACE_SF_`. |
 | 5 | `win32kAuxData` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` Win32k syscall argument consumed by `NtRIMAddInputObserver` when dispatching through `WPP_RECORDER_AND_TRACE_SF_`. |
 | 6 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
-| 7 | `win32kResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` Win32k syscall argument consumed by `NtRIMAddInputObserver` when dispatching through `WPP_RECORDER_AND_TRACE_SF_`. |
+| 7 | `win32kResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` Win32k syscall argument consumed by `NtRIMAddInputObserver` when dispatching through `WPP_RECORDER_AND_TRACE_SF_`. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -18696,7 +18696,7 @@ Graphics and windowing entry `NtRIMAreSiblingDevices` (Win32k syscall handled by
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `ObjectHandle2` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle2. |
-| 2 | `DataBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying data buffer. |
+| 2 | `DataBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying data buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`
@@ -18723,9 +18723,9 @@ Graphics and windowing entry `NtRIMDeviceIoControl` (Win32k syscall handled by `
 | 0 | `rimHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target rim handle. |
 | 1 | `rimDeviceHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target rim device handle. |
 | 2 | `ioControlCode` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying io control code. |
-| 3 | `inBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying in buffer. |
+| 3 | `inBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying in buffer. |
 | 4 | `inBufferSize` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of in buffer size. |
-| 5 | `outBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying out buffer. |
+| 5 | `outBuffer` | `PVOID` | `out` | `8/4B` | Value parameter (`PVOID`) specifying out buffer. |
 | 6 | `outBufferSize` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of out buffer size. |
 | 7 | `bytesReturned` | `PULONG` | `out` | `8/4B` | Pointer (`PULONG`) to caller-supplied storage receiving bytes returned on output. |
 | 8 | `internal` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying internal. |
@@ -18746,10 +18746,10 @@ Graphics and windowing entry `NtRIMEnableMonitorMappingForDevice` (Win32k syscal
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtRIMEnableMonitorMappingForDevice` (`W32pServiceTable` SSN `0x1383`). Executes `mov r10, rcx; mov eax, 0x1383; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtRIMEnableMonitorMappingForDevice` (`12B` stack cleanup).
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!RIMEnableMonitorMappingForDevice`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!RIMEnableMonitorMappingForDevice`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
 - **Syscall Reach:** `win32u!NtRIMEnableMonitorMappingForDevice`
 - **Callers (2 across corpus):** `ism!HeatDeviceCollection::OnDeviceAttach`, `user32!NtRIMEnableMonitorMappingForDevice_0`
-- **Signature:** `NTSTATUS NTAPI NtRIMEnableMonitorMappingForDevice(HANDLE ObjectHandle, HANDLE ObjectHandle2, ULONG_PTR UnusedArg3)`
+- **Signature:** `NTSTATUS NTAPI NtRIMEnableMonitorMappingForDevice(HANDLE ObjectHandle, HANDLE ObjectHandle2, ULONG_PTR reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18758,7 +18758,7 @@ Graphics and windowing entry `NtRIMEnableMonitorMappingForDevice` (Win32k syscal
 | 2 | `reservedAbiField` | `ULONG_PTR` | `in` | `8/4B` | Reserved `ULONG_PTR` ABI slot not read by `NtRIMEnableMonitorMappingForDevice` in Win32k syscall; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMEnableMonitorMappingForDevice(nullptr, nullptr, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -18780,10 +18780,10 @@ Graphics and windowing entry `NtRIMFreeInputBuffer` (Win32k syscall handled by `
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
-| 1 | `Address` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying address. |
+| 1 | `Address` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying address. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMFreeInputBuffer(nullptr, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -18806,11 +18806,11 @@ Graphics and windowing entry `NtRIMGetDevicePreparsedData` (Win32k syscall handl
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `ObjectHandle2` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle2. |
-| 2 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
+| 2 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
 | 3 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMGetDevicePreparsedData(nullptr, nullptr, {}, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -18832,11 +18832,11 @@ Graphics and windowing entry `NtRIMGetDevicePreparsedDataLockfree` (Win32k sysca
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
-| 1 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
+| 1 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
 | 2 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMGetDevicePreparsedDataLockfree(nullptr, {}, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -18862,7 +18862,7 @@ Graphics and windowing entry `NtRIMGetDeviceProperties` (Win32k syscall handled 
 | 2 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMGetDeviceProperties(nullptr, nullptr, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -18887,7 +18887,7 @@ Graphics and windowing entry `NtRIMGetDevicePropertiesLockfree` (Win32k syscall 
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMGetDevicePropertiesLockfree(nullptr, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -18910,7 +18910,7 @@ Graphics and windowing entry `NtRIMGetPhysicalDeviceRect` (Win32k syscall handle
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `ObjectHandle2` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle2. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`
@@ -18936,10 +18936,10 @@ Graphics and windowing entry `NtRIMGetSourceProcessId` (Win32k syscall handled b
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ProcessHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target process handle. |
 | 1 | `ProcessHandle2` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target process handle2. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMGetSourceProcessId(nullptr, nullptr, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -18963,7 +18963,7 @@ Graphics and windowing entry `NtRIMObserveNextInput` (Win32k syscall handled by 
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMObserveNextInput(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -18987,7 +18987,7 @@ Graphics and windowing entry `NtRIMOnAsyncPnpWorkNotification` (Win32k syscall h
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMOnAsyncPnpWorkNotification(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -19001,7 +19001,7 @@ Graphics and windowing entry `NtRIMOnPnpNotification` (Win32k syscall handled by
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtRIMOnPnpNotification` (`W32pServiceTable` SSN `0x138D`). Executes `mov r10, rcx; mov eax, 0x138D; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtRIMOnPnpNotification` (`4B` stack cleanup).
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!RIMOnPnpNotification`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`, `win32kbase!UserCritInternal::`anonymous namespace'::IsValidGuiContext`, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!RIMOnPnpNotification`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`, `` win32kbase!UserCritInternal::`anonymous namespace'::IsValidGuiContext ``, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`
 - **Syscall Reach:** `win32u!NtRIMOnPnpNotification`
 - **Callers (1 across corpus):** `user32!NtRIMOnPnpNotification_0`
 - **Signature:** `NTSTATUS NTAPI NtRIMOnPnpNotification(HANDLE ObjectHandle)`
@@ -19011,7 +19011,7 @@ Graphics and windowing entry `NtRIMOnPnpNotification` (Win32k syscall handled by
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMOnPnpNotification(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -19026,7 +19026,7 @@ Graphics and windowing entry `NtRIMOnTimerNotification` (Win32k syscall handled 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtRIMOnTimerNotification` (`W32pServiceTable` SSN `0x138E`). Executes `mov r10, rcx; mov eax, 0x138E; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtRIMOnTimerNotification` (`4B` stack cleanup).
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!RIMOnTimerNotification`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!RIMOnTimerNotification`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
 - **Syscall Reach:** `win32u!NtRIMOnTimerNotification`
 - **Callers (2 across corpus):** `ism!RIMDeviceCollection::OnRIMTimerEventStatic`, `user32!NtRIMOnTimerNotification_0`
 - **Signature:** `NTSTATUS NTAPI NtRIMOnTimerNotification(HANDLE RawInputManagerHandle)`
@@ -19036,7 +19036,7 @@ Graphics and windowing entry `NtRIMOnTimerNotification` (Win32k syscall handled 
 | 0 | `RawInputManagerHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target raw input manager handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMOnTimerNotification(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -19053,12 +19053,12 @@ Graphics and windowing entry `NtRIMQueryDevicePath` (Win32k syscall handled by `
 - **Direct Callees:** `win32kbase!?Win32AllocPoolZInitImpl@@YAPEAX_K0K@Z`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!RIMLockShared`, `win32kbase!?W32ReleasePushLockShared@@YAXPEAVW32_PUSH_LOCK@@@Z`, `win32kbase!GreDeleteFastMutex`
 - **Syscall Reach:** `win32u!NtRIMQueryDevicePath`
 - **Callers (1 across corpus):** `user32!NtRIMQueryDevicePath_0`
-- **Signature:** `NTSTATUS NTAPI NtRIMQueryDevicePath(const ULONG* InputBuffer, PVOID OutputPointer)`
+- **Signature:** `NTSTATUS NTAPI NtRIMQueryDevicePath(const ULONG* InputBuffer, PVOID win32kResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `InputBuffer` | `const ULONG*` | `in` | `8/4B` | Read-only pointer (`const ULONG*`) supplying input buffer input data. |
-| 1 | `win32kResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` Win32k syscall argument consumed by `NtRIMQueryDevicePath` when dispatching through `?Win32AllocPoolZInitImpl@@YAPEAX_K0K@Z`. |
+| 1 | `win32kResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` Win32k syscall argument consumed by `NtRIMQueryDevicePath` when dispatching through `?Win32AllocPoolZInitImpl@@YAPEAX_K0K@Z`. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`
@@ -19091,7 +19091,7 @@ Graphics and windowing entry `NtRIMReadInput` (Win32k syscall handled by `win32k
 | 6 | `reserved` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved ABI parameter (`ULONG_PTR`); ignored by the retired stub. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMReadInput(nullptr, nullptr, 0U, nullptr, nullptr, nullptr, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -19123,7 +19123,7 @@ Graphics and windowing entry `NtRIMRegisterForInputEx` (Win32k syscall handled b
 - **Synchronization / Locks:** `EnterCrit`
 - **Syscall Reach:** `win32u!NtRIMRegisterForInputEx`
 - **Callers (1 across corpus):** `user32!NtRIMRegisterForInputEx_0`
-- **Signature:** `NTSTATUS NTAPI NtRIMRegisterForInputEx(ULONG_PTR ForInputContext, ULONG_PTR Parameter, ULONG_PTR Parameter2, ULONG_PTR Parameter3, ULONG_PTR Parameter4, ULONG_PTR Parameter5, ULONG_PTR Parameter6, ULONG_PTR Parameter7, ULONG_PTR Parameter8, ULONG_PTR Parameter9)`
+- **Signature:** `NTSTATUS NTAPI NtRIMRegisterForInputEx(ULONG_PTR ForInputContext, ULONG_PTR win32kAttribute, ULONG_PTR win32kControl, ULONG_PTR win32kExtent, ULONG_PTR win32kContext, ULONG_PTR win32kAuxData, ULONG_PTR win32kTag, ULONG_PTR win32kExtra, ULONG_PTR win32kSubject, ULONG_PTR win32kAttributePrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19162,7 +19162,7 @@ Graphics and windowing entry `NtRIMRemoveInputObserver` (Win32k syscall handled 
 | 0 | `Handle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMRemoveInputObserver(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -19186,7 +19186,7 @@ Graphics and windowing entry `NtRIMSetDeadzoneRotation` (Win32k syscall handled 
 | 0 | `RimHandle` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying rim handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMSetDeadzoneRotation(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -19251,7 +19251,7 @@ Graphics and windowing entry `NtRIMUnregisterForInput` (Win32k syscall handled b
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtRIMUnregisterForInput` (`W32pServiceTable` SSN `0x1396`). Executes `mov r10, rcx; mov eax, 0x1396; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtRIMUnregisterForInput` (`4B` stack cleanup).
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!RIMUnregisterForInput`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!RIMUnregisterForInput`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
 - **Syscall Reach:** `win32u!NtRIMUnregisterForInput`
 - **Callers (1 across corpus):** `user32!NtRIMUnregisterForInput_0`
 - **Signature:** `NTSTATUS NTAPI NtRIMUnregisterForInput(HANDLE ObjectHandle)`
@@ -19261,7 +19261,7 @@ Graphics and windowing entry `NtRIMUnregisterForInput` (Win32k syscall handled b
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMUnregisterForInput(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -19278,14 +19278,14 @@ Graphics and windowing entry `NtRIMUpdateInputObserverRegistration` (Win32k sysc
 - **Direct Callees:** `win32kbase!WPP_RECORDER_AND_TRACE_SF_`, `win32kbase!WPP_RECORDER_AND_TRACE_SF_D`, `win32kbase!rimObsCheckForObservationPermissions`, `win32kbase!rimObsUpdateInputObserverRegistration`, `win32kbase!WPP_RECORDER_AND_TRACE_SF_d`
 - **Syscall Reach:** `win32u!NtRIMUpdateInputObserverRegistration`
 - **Callers (1 across corpus):** `user32!NtRIMUpdateInputObserverRegistration_0`
-- **Signature:** `NTSTATUS NTAPI NtRIMUpdateInputObserverRegistration(HANDLE RawInputManagerHandle, ULONG_PTR Parameter, ULONG_PTR Parameter2, PVOID OutputBuffer)`
+- **Signature:** `NTSTATUS NTAPI NtRIMUpdateInputObserverRegistration(HANDLE RawInputManagerHandle, ULONG_PTR win32kAttribute, ULONG_PTR win32kControl, PVOID OutputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `RawInputManagerHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target raw input manager handle. |
 | 1 | `win32kAttribute` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` Win32k syscall argument consumed by `NtRIMUpdateInputObserverRegistration` when dispatching through `WPP_RECORDER_AND_TRACE_SF_`. |
 | 2 | `win32kControl` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` Win32k syscall argument consumed by `NtRIMUpdateInputObserverRegistration` when dispatching through `WPP_RECORDER_AND_TRACE_SF_`. |
-| 3 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 3 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -19332,13 +19332,13 @@ Graphics and windowing entry `NtSetCompositionSurfaceBufferUsage` (Win32k syscal
 - **Direct Callees:** `dxgkrnl!RtlCopyFromUser`, `dxgkrnl!DxgkGetWin32kImportTable`, `dxgkrnl!_guard_dispatch_icall`, `dxgkrnl!?ResolveHandle@CompositionSurfaceObject@@KAJPEAXKDPEAPEAV1@@Z`, `dxgkrnl!?LockForWrite@CompositionSurfaceObject@@QEAAJPEAPEAVCCompositionSurface@@@Z`, `dxgkrnl!?UnlockAndRelease@CCompositionSurface@@QEBA_NXZ`
 - **Syscall Reach:** `win32u!NtSetCompositionSurfaceBufferUsage`
 - **Callers (1 across corpus):** `dwmcore!CFlipExSwapchainStatistics::CommitRecordedStatistics`
-- **Signature:** `ULONG_PTR NTAPI NtSetCompositionSurfaceBufferUsage(HANDLE ObjectHandle, const void* InputBuffer, PVOID OutputBuffer, ULONG_PTR Enabled, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtSetCompositionSurfaceBufferUsage(HANDLE ObjectHandle, const void* InputBuffer, PVOID OutputBuffer, ULONG_PTR Enabled, ULONG_PTR win32kContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 3 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 | 4 | `win32kContext` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` Win32k syscall argument consumed by `NtSetCompositionSurfaceBufferUsage` when dispatching through `RtlCopyFromUser`. |
 
@@ -19426,9 +19426,9 @@ Graphics and windowing entry `NtSetCompositionSurfaceIndependentFlipInfo` (Win32
 | 2 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 | 3 | `IndependentFlipNotify` | `BOOLEAN` | `in` | `1/1B` | Value parameter (`BOOLEAN`) specifying independent flip notify. |
 | 4 | `IndependentFlipDuration` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying independent flip duration. |
-| 5 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 6 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
-| 7 | `OutputBuffer3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer3. |
+| 5 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 6 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 7 | `OutputBuffer3` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer3. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`
@@ -19472,10 +19472,10 @@ Graphics and windowing entry `NtSetCursorInputSpace` (Win32k syscall handled by 
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtSetCursorInputSpace` (`W32pServiceTable` SSN `0x139E`). Executes `mov r10, rcx; mov eax, 0x139E; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtSetCursorInputSpace` (`8B` stack cleanup).
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?IsCurrentProcessDwm@@YAHXZ`, `win32kbase!?CheckCapability@UIPrivilegeIsolation@@YAJPEBG@Z`, `win32kbase!UserSetLastError`, `win32kbase!?BindMouse@CInputConfig@@QEAAJU_LUID@@@Z`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?IsCurrentProcessDwm@@YAHXZ`, `win32kbase!?CheckCapability@UIPrivilegeIsolation@@YAJPEBG@Z`, `win32kbase!UserSetLastError`, `win32kbase!?BindMouse@CInputConfig@@QEAAJU_LUID@@@Z`
 - **Syscall Reach:** `win32u!NtSetCursorInputSpace`
 - **Callers (1 across corpus):** `user32!NtSetCursorInputSpace_0`
-- **Signature:** `ULONG_PTR NTAPI NtSetCursorInputSpace(ULONG_PTR Luid, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtSetCursorInputSpace(ULONG_PTR Luid, ULONG_PTR win32kAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19497,7 +19497,7 @@ Graphics and windowing entry `NtSetPointerDeviceInputSpace` (Win32k syscall hand
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtSetPointerDeviceInputSpace` (`W32pServiceTable` SSN `0x139F`). Executes `mov r10, rcx; mov eax, 0x139F; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtSetPointerDeviceInputSpace` (`12B` stack cleanup).
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!RawInputManagerDeviceObjectResolveHandle`, `win32kbase!UserSetLastError`, `win32kbase!RtlCopyFromUser`, `win32kbase!RIMSetPointerDeviceInputSpace`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!RawInputManagerDeviceObjectResolveHandle`, `win32kbase!UserSetLastError`, `win32kbase!RtlCopyFromUser`, `win32kbase!RIMSetPointerDeviceInputSpace`
 - **Syscall Reach:** `win32u!NtSetPointerDeviceInputSpace`
 - **Callers (1 across corpus):** `user32!NtSetPointerDeviceInputSpace_0`
 - **Signature:** `ULONG_PTR NTAPI NtSetPointerDeviceInputSpace(HANDLE ObjectHandle, const void* InputBuffer, const void* InputBuffer2)`
@@ -19523,10 +19523,10 @@ Graphics and windowing entry `NtSetShellCursorState` (Win32k syscall handled by 
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtSetShellCursorState` (`W32pServiceTable` SSN `0x13A0`). Executes `mov r10, rcx; mov eax, 0x13A0; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtSetShellCursorState` (`12B` stack cleanup).
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
-- **Direct Callees:** `win32kbase!?CheckCapability@UIPrivilegeIsolation@@YAJPEBG@Z`, `win32kbase!IsShellProcess`, `win32kbase!?Win32AllocPoolWithQuotaZInitImpl@@YAPEAX_K0K@Z`, `win32kbase!memmove`, `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!UserCritInternal::`anonymous namespace'::IsValidGuiContext`, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`
+- **Direct Callees:** `win32kbase!?CheckCapability@UIPrivilegeIsolation@@YAJPEBG@Z`, `win32kbase!IsShellProcess`, `win32kbase!?Win32AllocPoolWithQuotaZInitImpl@@YAPEAX_K0K@Z`, `win32kbase!memmove`, `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `` win32kbase!UserCritInternal::`anonymous namespace'::IsValidGuiContext ``, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`
 - **Syscall Reach:** `win32u!NtSetShellCursorState`
 - **Callers (1 across corpus):** `user32!NtSetShellCursorState_0`
-- **Signature:** `ULONG_PTR NTAPI NtSetShellCursorState(ULONG DisplayconfigRotation, const void* Source, ULONG OptionValue)`
+- **Signature:** `ULONG_PTR NTAPI NtSetShellCursorState(ULONG DisplayconfigRotation, const void* Source, ULONG win32kOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19574,7 +19574,7 @@ Graphics and windowing entry `NtTokenManagerCreateCompositionTokenHandle` (Win32
 - **Direct Callees:** `dxgkrnl!??_U@YAPEAX_KIW4DXGK_POOL_FLAGS@@@Z`, `dxgkrnl!RtlCopyFromUser`, `dxgkrnl!DxgkGetWin32kImportTable`, `dxgkrnl!_guard_dispatch_icall`, `dxgkrnl!?Create@DxgkCompositionObject@@KAJDPEAU_OBJECT_ATTRIBUTES@@KDW4DxgkCompositionObjectType@@KP6AJPEAV1@PEAXPEAPEAVIDxgkCompositionObject@@@Z3PEAPEAX@Z`, `dxgkrnl!??3?$DXGQUOTAALLOCATOR@$0BAA@$0GNGCEDEG@@@SAXPEAX@Z`, `dxgkrnl!RtlCopyToUser`
 - **Syscall Reach:** `win32u!NtTokenManagerCreateCompositionTokenHandle`
 - **Callers (1 across corpus):** `dcomp!DirectComposition::CSurfaceFactory::Present`
-- **Signature:** `NTSTATUS NTAPI NtTokenManagerCreateCompositionTokenHandle(const void* InputBuffer, ULONG OptionValue, const void* InputBuffer2, const void* InputBuffer3, const void* InputBuffer4, PVOID OutputBuffer)`
+- **Signature:** `NTSTATUS NTAPI NtTokenManagerCreateCompositionTokenHandle(const void* InputBuffer, ULONG win32kOptions, const void* InputBuffer2, const void* InputBuffer3, const void* InputBuffer4, PVOID OutputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19583,7 +19583,7 @@ Graphics and windowing entry `NtTokenManagerCreateCompositionTokenHandle` (Win32
 | 2 | `InputBuffer2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer2 input data. |
 | 3 | `InputBuffer3` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer3 input data. |
 | 4 | `InputBuffer4` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer4 input data. |
-| 5 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 5 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`
@@ -19609,8 +19609,8 @@ Graphics and windowing entry `NtTokenManagerCreateFlipObjectReturnTokenHandle` (
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `TokenHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target token handle. |
-| 1 | `Luid` | `PLUID` | `in` | `4/4B` | Value parameter (`PLUID`) specifying luid. |
-| 2 | `DxgkCompositionObject` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying dxgk composition object. |
+| 1 | `Luid` | `PLUID` | `in` | `8/4B` | Value parameter (`PLUID`) specifying luid. |
+| 2 | `DxgkCompositionObject` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying dxgk composition object. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -19631,7 +19631,7 @@ Graphics and windowing entry `NtTokenManagerCreateFlipObjectTokenHandle` (Win32k
 - **Direct Callees:** `dxgkrnl!RtlCopyFromUser`, `dxgkrnl!DxgkGetWin32kImportTable`, `dxgkrnl!_guard_dispatch_icall`, `dxgkrnl!?FlipManagerCreateProducerTokenInitInfo@@YAJPEAXU_LUID@@_N_KIPEAUFlipPropertyItem@@PEAUFlipManagerTokenInitInfo@@@Z`, `dxgkrnl!?Create@DxgkCompositionObject@@KAJDPEAU_OBJECT_ATTRIBUTES@@KDW4DxgkCompositionObjectType@@KP6AJPEAV1@PEAXPEAPEAVIDxgkCompositionObject@@@Z3PEAPEAX@Z`, `dxgkrnl!RtlCopyToUser`, `dxgkrnl!??1FlipManagerTokenInitInfo@@QEAA@XZ`, `dxgkrnl!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtTokenManagerCreateFlipObjectTokenHandle`
 - **Callers (3 across corpus):** `dcomp!CPresentationManager::ForceCompositionTexturesLost`, `dcomp!Flip::CFlipProducer::Present`, `dcomp!CPresentationManager::PresentInternal`
-- **Signature:** `NTSTATUS NTAPI NtTokenManagerCreateFlipObjectTokenHandle(HANDLE TokenHandle, HANDLE TokenHandle2, PULONG64 OutputValue64, BOOLEAN Enabled, SIZE_T NumberOfBytes, PVOID FlipPropertyItem, HANDLE TokenHandle3, PVOID OutputBuffer, PVOID OutputBuffer2)`
+- **Signature:** `NTSTATUS NTAPI NtTokenManagerCreateFlipObjectTokenHandle(HANDLE TokenHandle, HANDLE TokenHandle2, PULONG64 win32kOutput64, BOOLEAN Enabled, SIZE_T NumberOfBytes, PVOID FlipPropertyItem, HANDLE TokenHandle3, PVOID OutputBuffer, PVOID OutputBuffer2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19640,10 +19640,10 @@ Graphics and windowing entry `NtTokenManagerCreateFlipObjectTokenHandle` (Win32k
 | 2 | `win32kOutput64` | `PULONG64` | `out` | `8/4B` | Writable `PULONG64` destination populated by `NtTokenManagerCreateFlipObjectTokenHandle` with Win32k syscall output data. |
 | 3 | `Enabled` | `BOOLEAN` | `in` | `1/1B` | Value parameter (`BOOLEAN`) specifying enabled. |
 | 4 | `NumberOfBytes` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of number of bytes. |
-| 5 | `FlipPropertyItem` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying flip property item. |
+| 5 | `FlipPropertyItem` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying flip property item. |
 | 6 | `TokenHandle3` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target token handle3. |
-| 7 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 8 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 7 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 8 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -19669,10 +19669,10 @@ Graphics and windowing entry `NtTokenManagerGetAnalogExclusiveSurfaceUpdates` (W
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 2 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 3 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
-| 4 | `OutputBuffer3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer3. |
+| 3 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 4 | `OutputBuffer3` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer3. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`
@@ -19697,7 +19697,7 @@ Graphics and windowing entry `NtTokenManagerGetAnalogExclusiveTokenEvent` (Win32
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 0 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -19722,10 +19722,10 @@ Graphics and windowing entry `NtTokenManagerOpenSectionAndEvents` (Win32k syscal
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 1 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
-| 2 | `OutputBuffer3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer3. |
-| 3 | `OutputBuffer4` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer4. |
+| 0 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 2 | `OutputBuffer3` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer3. |
+| 3 | `OutputBuffer4` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer4. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -19779,7 +19779,7 @@ Graphics and windowing entry `NtUnBindCompositionSurface` (Win32k syscall handle
 | 1 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUnBindCompositionSurface(nullptr, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -19826,7 +19826,7 @@ Graphics and windowing entry `NtUserAcquireIAMKey` (Win32k syscall handled by `w
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 0 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -19870,7 +19870,7 @@ Graphics and windowing entry `NtUserActivateKeyboardLayout` (Win32k syscall hand
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserActivateKeyboardLayout` (`W32pServiceTable` SSN `0x1109`). Executes `mov r10, rcx; mov eax, 0x1109; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserActivateKeyboardLayout` (`8B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?CanPerformUIOperation@tagPROCESSINFO@@QEBA_NW4UIOperation@@@Z`, `win32kbase!UserSetLastError`, `win32kbase!ApiSetEditionGetProcessWindowStation`, `win32kbase!xxxActivateKeyboardLayout`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?CanPerformUIOperation@tagPROCESSINFO@@QEBA_NW4UIOperation@@@Z`, `win32kbase!UserSetLastError`, `win32kbase!ApiSetEditionGetProcessWindowStation`, `win32kbase!xxxActivateKeyboardLayout`
 - **Syscall Reach:** `win32u!NtUserActivateKeyboardLayout`
 - **Callers (1 across corpus):** `user32!ActivateKeyboardLayoutStub`
 - **Signature:** `HKL NTAPI NtUserActivateKeyboardLayout(HKL hkl, UINT Flags)`
@@ -19989,7 +19989,7 @@ Graphics and windowing entry `NtUserAlterWindowStyle` (Win32k syscall handled by
 - **Direct Callees:** `win32kfull!?ValidateReceivingHwnd@@YAPEAUtagWND@@PEAUHWND__@@W4ValidateHwndCheck@@@Z`
 - **Syscall Reach:** `win32u!NtUserAlterWindowStyle`
 - **Callers (3 across corpus):** `user32!ButtonWndProcWorker`, `user32!ListBoxWndProcWorker`, `user32!StaticWndProcWorker`
-- **Signature:** `ULONG_PTR NTAPI NtUserAlterWindowStyle(HWND WindowHandle, ULONG_PTR Flags, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserAlterWindowStyle(HWND WindowHandle, ULONG_PTR Flags, ULONG_PTR windowControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20327,7 +20327,7 @@ Graphics and windowing entry `NtUserBroadcastThemeChangeEvent` (Win32k syscall h
 - **Direct Callees:** `win32kfull!?Arm@AtomicExecutionCheck@@QEAAXXZ`, `win32kfull!?PostEventMessageEx@@YAHPEAUtagTHREADINFO@@PEAUtagQ@@KPEAUtagWND@@I_K_JPEAUtagINPUT_MESSAGE_SOURCE@@@Z`
 - **Syscall Reach:** `win32u!NtUserBroadcastThemeChangeEvent`
 - **Callers (1 across corpus):** `user32!NtUserBroadcastThemeChangeEvent_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserBroadcastThemeChangeEvent(ULONG_PTR ThemeChangeEventContext, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserBroadcastThemeChangeEvent(ULONG_PTR ThemeChangeEventContext, ULONG_PTR notify)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20352,14 +20352,14 @@ Graphics and windowing entry `NtUserBuildHimcList` (Win32k syscall handled by `w
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!??0AtomicExecutionCheck@@QEAA@XZ`, `win32kfull!UserSetLastError`, `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!?_BuildHimcList@@YAIPEBUtagTHREADINFO@@IPECREAUHIMC__@@@Z`
 - **Syscall Reach:** `win32u!NtUserBuildHimcList`
 - **Callers (1 across corpus):** `imm32!BuildHimcList`
-- **Signature:** `ULONG_PTR NTAPI NtUserBuildHimcList(ULONG_PTR OutputBuffer, ULONG OutputBufferLength, PVOID OutputBuffer2, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserBuildHimcList(ULONG_PTR OutputBuffer, ULONG OutputBufferLength, PVOID OutputBuffer2, PVOID win32kResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `OutputBuffer` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying output buffer. |
 | 1 | `OutputBufferLength` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of output buffer length. |
-| 2 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
-| 3 | `win32kResultPtr` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtUserBuildHimcList` with Win32k syscall output data. |
+| 2 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 3 | `win32kResultPtr` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtUserBuildHimcList` with Win32k syscall output data. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`
@@ -20379,7 +20379,7 @@ Graphics and windowing entry `NtUserBuildHwndList` (Win32k syscall handled by `w
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!??0AtomicExecutionCheck@@QEAA@XZ`, `win32kfull!BuildHwndList`, `win32kfull!UserSetLastError`, `win32kfull!RtlCopyVolatileMemory`, `win32kfull!GetThreadDesktopWindow`, `win32kfull!CallerCanSeeImmersiveWindows`, `win32kfull!MapDesktop`
 - **Syscall Reach:** `win32u!NtUserBuildHwndList`
 - **Callers (4 across corpus):** `user32!BuildHwndList`, `user32!EnumWindowsWorker`, `user32!EnumChildWindows`, `user32!EnumWindows`
-- **Signature:** `ULONG_PTR NTAPI NtUserBuildHwndList(HDESK DesktopHandle, HWND WindowHandle, LONG Value, LONG Value2, ULONG ThreadId, ULONG OutputBufferLength, PVOID OutputBuffer, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserBuildHwndList(HDESK DesktopHandle, HWND WindowHandle, LONG Value, LONG Value2, ULONG ThreadId, ULONG OutputBufferLength, PVOID OutputBuffer, PVOID ReturnLength)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20389,8 +20389,8 @@ Graphics and windowing entry `NtUserBuildHwndList` (Win32k syscall handled by `w
 | 3 | `Value2` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value2. |
 | 4 | `ThreadId` | `ULONG` | `in, opt` | `4/4B` | Value parameter (`ULONG`) specifying thread id. |
 | 5 | `OutputBufferLength` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of output buffer length. |
-| 6 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 7 | `ReturnLength` | `PVOID` | `in` | `4/4B` | Reserved `PVOID` ABI slot not read by `NtUserBuildHwndList` in Win32k syscall; callers should pass zero for calling-convention compatibility. |
+| 6 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 7 | `ReturnLength` | `PVOID` | `out` | `8/4B` | Reserved `PVOID` ABI slot not read by `NtUserBuildHwndList` in Win32k syscall; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_BUFFER_TOO_SMALL`
@@ -20410,14 +20410,14 @@ Graphics and windowing entry `NtUserBuildNameList` (Win32k syscall handled by `w
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!_BuildNameList`
 - **Syscall Reach:** `win32u!NtUserBuildNameList`
 - **Callers (1 across corpus):** `user32!InternalEnumObjects`
-- **Signature:** `ULONG_PTR NTAPI NtUserBuildNameList(HWINSTA WindowStationHandle, SIZE_T OutputBufferLength, PVOID OutputBuffer, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserBuildNameList(HWINSTA WindowStationHandle, SIZE_T OutputBufferLength, PVOID OutputBuffer, PVOID ReturnLength)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowStationHandle` | `HWINSTA` | `in, opt` | `8/4B` | Value parameter (`HWINSTA`) specifying window station handle. |
 | 1 | `OutputBufferLength` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of output buffer length. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 3 | `ReturnLength` | `PVOID` | `in` | `4/4B` | Reserved `PVOID` ABI slot not read by `NtUserBuildNameList` in Win32k syscall; callers should pass zero for calling-convention compatibility. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 3 | `ReturnLength` | `PVOID` | `out` | `8/4B` | Reserved `PVOID` ABI slot not read by `NtUserBuildNameList` in Win32k syscall; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
@@ -20444,7 +20444,7 @@ Graphics and windowing entry `NtUserBuildPropList` (Win32k syscall handled by `w
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 | 1 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 3 | `Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of length. |
 
 - **Returns:** Returns `ULONG_PTR`.
@@ -20466,7 +20466,7 @@ Graphics and windowing entry `NtUserCalcMenuBar` (Win32k syscall handled by `win
 - **Direct Callees:** `win32kfull!??0?$Win32HMThreadLockAlways@UtagHOOK@@@@QEAA@PEAUtagTHREADINFO@@PEAUtagHOOK@@@Z`, `win32kfull!AreUserModeMenusEnabled`, `win32kfull!xxxCalcMenuBar`, `win32kfull!??1?$Win32HMThreadLockAlways@UtagWND@@@@QEAA@XZ`, `win32kfull!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserCalcMenuBar`
 - **Callers (1 across corpus):** `user32!CalcMenuBar`
-- **Signature:** `ULONG_PTR NTAPI NtUserCalcMenuBar(HWND WindowHandle, ULONG_PTR Parameter, ULONG_PTR Parameter2, ULONG_PTR Parameter3, ULONG_PTR Parameter4)`
+- **Signature:** `ULONG_PTR NTAPI NtUserCalcMenuBar(HWND WindowHandle, ULONG_PTR WindowBordersForDpi, ULONG_PTR menuLength, ULONG_PTR menuLengthPrimary, ULONG_PTR m128i)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20820,17 +20820,17 @@ Graphics and windowing entry `NtUserChangeDisplaySettings` (Win32k syscall handl
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserChangeDisplaySettings` (`W32pServiceTable` SSN `0x13BF`). Executes `mov r10, rcx; mov eax, 0x13BF; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserChangeDisplaySettings` (`16B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
-- **Direct Callees:** `win32kbase!?ContextScopeConstructor@CDisplayScenarioContextScope@@QEAAXPEBU_GUID@@II@Z`, `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!Feature_UIPIModernization__private_IsEnabledDeviceUsageNoInline`, `win32kbase!?MeetsUIPIThreshold@UIPrivilegeIsolation@@YA_NPEBUUIPIAccessor@@K@Z`, `win32kbase!?CheckAccess@UIPrivilegeIsolation@@YA_NAEBUtagUIPI_INFO@@0W4AccessCheckOptions@1@@Z`
+- **Direct Callees:** `win32kbase!?ContextScopeConstructor@CDisplayScenarioContextScope@@QEAAXPEBU_GUID@@II@Z`, `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!Feature_UIPIModernization__private_IsEnabledDeviceUsageNoInline`, `win32kbase!?MeetsUIPIThreshold@UIPrivilegeIsolation@@YA_NPEBUUIPIAccessor@@K@Z`, `win32kbase!?CheckAccess@UIPrivilegeIsolation@@YA_NAEBUtagUIPI_INFO@@0W4AccessCheckOptions@1@@Z`
 - **Syscall Reach:** `win32u!NtUserChangeDisplaySettings`
 - **Callers (2 across corpus):** `user32!ChangeDisplaySettingsExA`, `user32!ChangeDisplaySettingsExW`
-- **Signature:** `ULONG_PTR NTAPI NtUserChangeDisplaySettings(PCSTR DeviceName, const void* Source, ULONG Dwflags, PVOID Param)`
+- **Signature:** `ULONG_PTR NTAPI NtUserChangeDisplaySettings(PCSTR DeviceName, const void* Source, ULONG Dwflags, PVOID displayBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DeviceName` | `PCSTR` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying device name. |
 | 1 | `Source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
 | 2 | `Dwflags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling dwflags behavior. |
-| 3 | `displayBuffer` | `PVOID` | `in` | `4/4B` | `PVOID` display, cursor, or DPI argument consumed by `NtUserChangeDisplaySettings` when dispatching through `?ContextScopeConstructor@CDisplayScenarioContextScope@@QEAAXPEBU_GUID@@II@Z`. |
+| 3 | `displayBuffer` | `PVOID` | `in` | `8/4B` | `PVOID` display, cursor, or DPI argument consumed by `NtUserChangeDisplaySettings` when dispatching through `?ContextScopeConstructor@CDisplayScenarioContextScope@@QEAAXPEBU_GUID@@II@Z`. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_AAD_CLOUDAP_E_CALLER_MISMATCH`, `STATUS_RTPM_CONTEXT_CONTINUE`, `STATUS_ABANDONED`
@@ -20971,12 +20971,12 @@ Graphics and windowing entry `NtUserCheckProcessForClipboardAccess` (Win32k sysc
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!??0CLockProcessByPid@@QEAA@PEAXKKW4LockProcessOptions@@_K@Z`, `win32kfull!UserSetLastError`, `win32kfull!??1CLockProcessByPid@@QEAA@XZ`, `win32kfull!?GetProcessInfo@CLockProcessByPid@@QEBAPEAUtagPROCESSINFO@@XZ`, `win32kfull!?InForegroundQueue@@YAHPEBUtagTHREADINFO@@H@Z`, `win32kfull!_tlgKeywordOn`, `win32kfull!??$Write@U?$_tlgWrapperByVal@$07@@U?$_tlgWrapperByVal@$03@@U?$_tlgWrapSz@G@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBX1IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteAgg@@YAJ011I2@ZPEBX@@SAJPEBU_tlgProvider_t@@PEBX1AEBU?$_tlgWrapperByVal@$07@@AEBU?$_tlgWrapperByVal@$03@@AEBU?$_tlgWrapSz@G@@@Z`
 - **Syscall Reach:** `win32u!NtUserCheckProcessForClipboardAccess`
 - **Callers (1 across corpus):** `user32!NtUserCheckProcessForClipboardAccess_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserCheckProcessForClipboardAccess(ULONG Value, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserCheckProcessForClipboardAccess(ULONG Value, PVOID GrantedAccess)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
-| 1 | `GrantedAccess` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtUserCheckProcessForClipboardAccess` with clipboard or DDE transfer output data. |
+| 1 | `GrantedAccess` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtUserCheckProcessForClipboardAccess` with clipboard or DDE transfer output data. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_WAIT_1`
@@ -21000,7 +21000,7 @@ Graphics and windowing entry `NtUserCheckProcessSession` (Win32k syscall handled
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 0 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -21260,15 +21260,15 @@ Graphics and windowing entry `NtUserCompositionInputSinkLuidFromPoint` (Win32k s
 - **Direct Callees:** `win32kfull!EnterDitCompositionInputSinkQueryCrit_`, `win32kfull!memset_0`, `win32kfull!?IsCurrentProcessDwm@@YAHXZ`, `win32kfull!RtlCopyFromUser`, `win32kfull!UserSetLastError`, `win32kfull!RequestInputSinkInfoFromPoint`, `win32kfull!LeaveDitCompositionInputSinkQueryCrit_`, `win32kfull!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtUserCompositionInputSinkLuidFromPoint`
 - **Callers (1 across corpus):** `user32!NtUserCompositionInputSinkLuidFromPoint_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserCompositionInputSinkLuidFromPoint(ULONG_PTR Parameter, const void* InputBuffer, PVOID OutputBuffer, PVOID OutputBuffer2, PVOID OutputBuffer3)`
+- **Signature:** `ULONG_PTR NTAPI NtUserCompositionInputSinkLuidFromPoint(ULONG_PTR src, const void* InputBuffer, PVOID OutputBuffer, PVOID OutputBuffer2, PVOID OutputBuffer3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `src` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument forwarded by `NtUserCompositionInputSinkLuidFromPoint` directly into `EnterDitCompositionInputSinkQueryCrit_` (slot 0) during input event or device processing. |
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 3 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
-| 4 | `OutputBuffer3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer3. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 3 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 4 | `OutputBuffer3` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer3. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -21294,7 +21294,7 @@ Graphics and windowing entry `NtUserCompositionInputSinkViewInstanceIdFromPoint`
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -21374,7 +21374,7 @@ Graphics and windowing entry `NtUserConsoleControl` (Win32k syscall handled by `
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `OperationClass` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying operation class. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 2 | `OutputBufferLength` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of output buffer length. |
 
 - **Returns:** Returns `ULONG_PTR`.
@@ -21546,7 +21546,7 @@ Graphics and windowing entry `NtUserCreateActivationObject` (Win32k syscall hand
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -21564,9 +21564,9 @@ Graphics and windowing entry `NtUserCreateBaseWindow` (Win32k syscall handled by
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserCreateBaseWindow` (`W32pServiceTable` SSN `0x13D3`). Executes `mov r10, rcx; mov eax, 0x13D3; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserCreateBaseWindow` (`12B` stack cleanup).
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!UserCreateBaseWindowHandle`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!UserCreateBaseWindowHandle`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
 - **Syscall Reach:** `win32u!NtUserCreateBaseWindow`
-- **Signature:** `ULONG_PTR NTAPI NtUserCreateBaseWindow(ULONG_PTR BaseWindowContext, SIZE_T NumberOfBytes, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserCreateBaseWindow(ULONG_PTR BaseWindowContext, SIZE_T NumberOfBytes, ULONG_PTR windowControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21621,13 +21621,13 @@ Graphics and windowing entry `NtUserCreateDCompositionHwndTarget` (Win32k syscal
 - **Direct Callees:** `win32kfull!?TestWindowForCompositionTarget@@YAJPEAUHWND__@@K@Z`, `win32kfull!?AttachWindowCompositionTarget@@YAJPEAUHWND__@@KPEAUCompositionObject@@@Z`, `win32kfull!NtUserDestroyDCompositionHwndTarget`, `win32kfull!UserSetLastStatus`
 - **Syscall Reach:** `win32u!NtUserCreateDCompositionHwndTarget`
 - **Callers (1 across corpus):** `user32!NtUserCreateDCompositionHwndTarget_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserCreateDCompositionHwndTarget(HWND WindowHandle, ULONG OptionValue, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserCreateDCompositionHwndTarget(HWND WindowHandle, ULONG win32kLength, PVOID userProbeAddress)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 | 1 | `win32kLength` | `ULONG` | `in, opt` | `4/4B` | `ULONG` argument forwarded by `NtUserCreateDCompositionHwndTarget` directly into `TestWindowForCompositionTarget` (slot 1) during Win32k syscall processing. |
-| 2 | `userProbeAddress` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtUserCreateDCompositionHwndTarget` with Win32k syscall output data. |
+| 2 | `userProbeAddress` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtUserCreateDCompositionHwndTarget` with Win32k syscall output data. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -21653,7 +21653,7 @@ Graphics and windowing entry `NtUserCreateDesktopEx` (Win32k syscall handled by 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectAttributes` | `POBJECT_ATTRIBUTES` | `in` | `8/4B` | Pointer to `OBJECT_ATTRIBUTES` specifying the object name, root directory handle, attributes (`OBJ_*`), and optional security descriptor. |
 | 1 | `Device` | `PCWSTR` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying device. |
-| 2 | `Devmode` | `PVOID` | `in` | `4/4B` | Bitmask or mode selector (`PVOID`) controlling devmode behavior. |
+| 2 | `Devmode` | `PVOID` | `in` | `8/4B` | Bitmask or mode selector (`PVOID`) controlling devmode behavior. |
 | 3 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 | 4 | `DesiredAccess` | `ACCESS_MASK` | `in` | `4/4B` | Bitmask of `ACCESS_MASK` rights requested for the operation. |
 | 5 | `HeapSize` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of heap size. |
@@ -21727,12 +21727,12 @@ Graphics and windowing entry `NtUserCreateLayoutSyncForHwnd` (Win32k syscall han
 - **Direct Callees:** `win32kfull!Feature_SynchronizedLayoutPublicApi__private_IsEnabledDeviceUsageNoInline`, `win32kfull!UserSetLastError`, `win32kfull!??0?$Win32HMThreadLockAlways@UtagHOOK@@@@QEAA@PEAUtagTHREADINFO@@PEAUtagHOOK@@@Z`, `win32kfull!_IsTopLevelWindow`, `win32kfull!GreGetOrCreateLayoutSyncHandle`, `win32kfull!??1?$Win32HMThreadLockAlways@UtagWND@@@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtUserCreateLayoutSyncForHwnd`
 - **Callers (1 across corpus):** `user32!NtUserCreateLayoutSyncForHwnd_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserCreateLayoutSyncForHwnd(HWND WindowHandle, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserCreateLayoutSyncForHwnd(HWND WindowHandle, PVOID userProbeAddress)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `userProbeAddress` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtUserCreateLayoutSyncForHwnd` with Win32k syscall output data. |
+| 1 | `userProbeAddress` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtUserCreateLayoutSyncForHwnd` with Win32k syscall output data. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -21753,14 +21753,14 @@ Graphics and windowing entry `NtUserCreateLocalMemHandle` (Win32k syscall handle
 - **Direct Callees:** `win32kfull!HMValidateHandleWithDescriptor`, `win32kfull!memmove`
 - **Syscall Reach:** `win32u!NtUserCreateLocalMemHandle`
 - **Callers (1 across corpus):** `user32!CreateLocalMemHandle`
-- **Signature:** `ULONG_PTR NTAPI NtUserCreateLocalMemHandle(HANDLE ObjectHandle, PVOID OutputBuffer, ULONG OutputBufferLength, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserCreateLocalMemHandle(HANDLE ObjectHandle, PVOID OutputBuffer, ULONG OutputBufferLength, PVOID win32kResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 2 | `OutputBufferLength` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of output buffer length. |
-| 3 | `win32kResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` Win32k syscall argument consumed by `NtUserCreateLocalMemHandle` when dispatching through `HMValidateHandleWithDescriptor`. |
+| 3 | `win32kResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` Win32k syscall argument consumed by `NtUserCreateLocalMemHandle` when dispatching through `HMValidateHandleWithDescriptor`. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`
@@ -21798,7 +21798,7 @@ Graphics and windowing entry `NtUserCreatePalmRejectionDelayZone` (Win32k syscal
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserCreatePalmRejectionDelayZone` (`W32pServiceTable` SSN `0x13DA`). Executes `mov r10, rcx; mov eax, 0x13DA; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserCreatePalmRejectionDelayZone` (`20B` stack cleanup).
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!UserSetLastError`, `win32kbase!AddPalmRejectionDelayZone`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!UserSetLastError`, `win32kbase!AddPalmRejectionDelayZone`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
 - **Syscall Reach:** `win32u!NtUserCreatePalmRejectionDelayZone`
 - **Callers (1 across corpus):** `user32!CreatePalmRejectionDelayZoneInternal`
 - **Signature:** `ULONG_PTR NTAPI NtUserCreatePalmRejectionDelayZone(HANDLE ObjectHandle, const RECT* Rect, HANDLE ObjectHandle2, const RECT* Rect2, LONG Value)`
@@ -21847,15 +21847,15 @@ Graphics and windowing entry `NtUserCreateSyntheticPointerDevice2` (Win32k sysca
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserCreateSyntheticPointerDevice2` (`W32pServiceTable` SSN `0x13DC`). Executes `mov r10, rcx; mov eax, 0x13DC; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserCreateSyntheticPointerDevice2` (`8B` stack cleanup).
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!RIMIDECheckInjectionCapability`, `win32kbase!WPP_RECORDER_AND_TRACE_SF_`, `win32kbase!UserSetLastError`, `win32kbase!RtlCopyFromUser`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!RIMIDECheckInjectionCapability`, `win32kbase!WPP_RECORDER_AND_TRACE_SF_`, `win32kbase!UserSetLastError`, `win32kbase!RtlCopyFromUser`
 - **Syscall Reach:** `win32u!NtUserCreateSyntheticPointerDevice2`
 - **Callers (3 across corpus):** `user32!CreateSyntheticPointerDevice`, `user32!CreateSyntheticPointerDevice2`, `user32!InitializePointerDeviceInjection`
-- **Signature:** `ULONG_PTR NTAPI NtUserCreateSyntheticPointerDevice2(PVOID Params, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserCreateSyntheticPointerDevice2(PVOID Params, PVOID CurrentThread)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Params` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying params. |
-| 1 | `CurrentThread` | `PVOID` | `out` | `4/4B` | `PVOID` argument forwarded by `NtUserCreateSyntheticPointerDevice2` directly into `W32GetUserSessionState` (slot 1) during input event or device processing. |
+| 0 | `Params` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying params. |
+| 1 | `CurrentThread` | `PVOID` | `out` | `8/4B` | `PVOID` argument forwarded by `NtUserCreateSyntheticPointerDevice2` directly into `W32GetUserSessionState` (slot 1) during input event or device processing. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_DEVICE_BUSY`
@@ -21897,14 +21897,14 @@ Graphics and windowing entry `NtUserCreateWindowEx` (Win32k syscall handled by `
 - **Direct Callees:** `win32kfull!??0?$Win32HMOptionalThreadLockAlways@UtagMENU@@@@QEAA@XZ`, `win32kfull!??0<unnamed-type-list>@tagTLBLOCK@@QEAA@XZ`, `win32kfull!??0?$SmartObjStackRef@UtagMENU@@@@QEAA@XZ`, `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!AreUserModeMenusEnabled`, `win32kfull!?IsValidHandle@Menus@@YA_NPEAX@Z`, `win32kfull!??4?$SmartObjStackRefBase@UtagMENU@@@@IEAAAEAV0@QEAUtagMENU@@@Z`, `win32kfull!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserCreateWindowEx`
 - **Callers (1 across corpus):** `user32!VerNtUserCreateWindowEx`
-- **Signature:** `HANDLE NTAPI NtUserCreateWindowEx(ULONG ExStyle, PVOID LargeString, PVOID LargeString2, PVOID LargeString3, ULONG Style, PCWSTR String, LONG StringLength, ULONG_PTR Width, ULONG_PTR Height, HWND WindowHandle, HMENU MenuHandle, PVOID Instance, PVOID Param, ULONG Zbid, ULONG_PTR Parameter, ULONG Flags, ULONG_PTR Parameter2)`
+- **Signature:** `HANDLE NTAPI NtUserCreateWindowEx(ULONG ExStyle, PVOID LargeString, PVOID LargeString2, PVOID LargeString3, ULONG Style, PCWSTR String, LONG StringLength, ULONG_PTR Width, ULONG_PTR Height, HWND WindowHandle, HMENU MenuHandle, PVOID Instance, PVOID windowBuffer, ULONG Zbid, ULONG_PTR windowTag, ULONG Flags, ULONG_PTR windowSubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ExStyle` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying ex style. |
-| 1 | `LargeString` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying large string. |
-| 2 | `LargeString2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying large string2. |
-| 3 | `LargeString3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying large string3. |
+| 1 | `LargeString` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying large string. |
+| 2 | `LargeString2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying large string2. |
+| 3 | `LargeString3` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying large string3. |
 | 4 | `Style` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying style. |
 | 5 | `String` | `PCWSTR` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
 | 6 | `StringLength` | `LONG` | `in` | `4/4B` | Count or size value (`LONG`) specifying the extent of string length. |
@@ -21912,8 +21912,8 @@ Graphics and windowing entry `NtUserCreateWindowEx` (Win32k syscall handled by `
 | 8 | `Height` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying height. |
 | 9 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 | 10 | `MenuHandle` | `HMENU` | `in` | `8/4B` | Handle (`HMENU`) identifying the target menu handle. |
-| 11 | `Instance` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying instance. |
-| 12 | `windowBuffer` | `PVOID` | `in` | `4/4B` | `PVOID` argument forwarded by `NtUserCreateWindowEx` directly into `xxxCreateWindowEx` (slot 13) during window handle or state processing. |
+| 11 | `Instance` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying instance. |
+| 12 | `windowBuffer` | `PVOID` | `in` | `8/4B` | `PVOID` argument forwarded by `NtUserCreateWindowEx` directly into `xxxCreateWindowEx` (slot 13) during window handle or state processing. |
 | 13 | `Zbid` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying zbid. |
 | 14 | `windowTag` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument forwarded by `NtUserCreateWindowEx` directly into `xxxCreateWindowEx` (slot 15) during window handle or state processing. |
 | 15 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
@@ -21937,7 +21937,7 @@ Graphics and windowing entry `NtUserCreateWindowStation` (Win32k syscall handled
 - **Direct Callees:** `win32kbase!ApiSetEditionCreateWindowStationEntryPoint`
 - **Syscall Reach:** `win32u!NtUserCreateWindowStation`
 - **Callers (1 across corpus):** `user32!CommonCreateWindowStation`
-- **Signature:** `HANDLE NTAPI NtUserCreateWindowStation(POBJECT_ATTRIBUTES ObjectAttributes, ACCESS_MASK DesiredAccess, ULONG_PTR Parameter, ULONG_PTR Parameter2, ULONG_PTR Parameter3, ULONG_PTR Parameter4, ULONG_PTR Parameter5, ULONG_PTR Parameter6)`
+- **Signature:** `HANDLE NTAPI NtUserCreateWindowStation(POBJECT_ATTRIBUTES ObjectAttributes, ACCESS_MASK DesiredAccess, ULONG_PTR KeyboardLayoutHandle, ULONG_PTR KeyboardLayoutOffset, ULONG_PTR NlsTableOffset, ULONG_PTR KeyboardDescriptor, ULONG_PTR LanguageIdString, ULONG_PTR KeyboardLocale)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21968,7 +21968,7 @@ Graphics and windowing entry `NtUserCreateWindowStationEx` (Win32k syscall handl
 - **Direct Callees:** `win32kbase!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtUserCreateWindowStationEx`
 - **Callers (1 across corpus):** `user32!CommonCreateWindowStation`
-- **Signature:** `HANDLE NTAPI NtUserCreateWindowStationEx(POBJECT_ATTRIBUTES ObjectAttributes, ACCESS_MASK DesiredAccess, ULONG_PTR Parameter, ULONG_PTR Parameter2, ULONG_PTR Parameter3, ULONG_PTR Parameter4, ULONG_PTR Parameter5, ULONG_PTR Parameter6, ULONG Flags)`
+- **Signature:** `HANDLE NTAPI NtUserCreateWindowStationEx(POBJECT_ATTRIBUTES ObjectAttributes, ACCESS_MASK DesiredAccess, ULONG_PTR desktopControl, ULONG_PTR desktopExtent, ULONG_PTR desktopContext, ULONG_PTR desktopAuxData, ULONG_PTR desktopTag, ULONG_PTR desktopExtra, ULONG Flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -22078,13 +22078,13 @@ Graphics and windowing entry `NtUserDdeInitialize` (Win32k syscall handled by `w
 - **Direct Callees:** `win32kfull!xxxCsDdeInitialize`, `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!xxxDestroyThreadDDEObject`
 - **Syscall Reach:** `win32u!NtUserDdeInitialize`
 - **Callers (1 across corpus):** `user32!InternalDdeInitialize`
-- **Signature:** `ULONG_PTR NTAPI NtUserDdeInitialize(PVOID OutputPointer, PVOID OutputPointer2, PVOID OutputPointer3, ULONG AfCmd, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserDdeInitialize(PVOID userProbeAddress, PVOID userProbeAddress2, PVOID userProbeAddress3, ULONG AfCmd, ULONG_PTR clipboardContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `userProbeAddress` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtUserDdeInitialize` with clipboard or DDE transfer output data. |
-| 1 | `userProbeAddress2` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtUserDdeInitialize` with clipboard or DDE transfer output data. |
-| 2 | `userProbeAddress3` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtUserDdeInitialize` with clipboard or DDE transfer output data. |
+| 0 | `userProbeAddress` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtUserDdeInitialize` with clipboard or DDE transfer output data. |
+| 1 | `userProbeAddress2` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtUserDdeInitialize` with clipboard or DDE transfer output data. |
+| 2 | `userProbeAddress3` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtUserDdeInitialize` with clipboard or DDE transfer output data. |
 | 3 | `AfCmd` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying af cmd. |
 | 4 | `clipboardContext` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument forwarded by `NtUserDdeInitialize` directly into `xxxCsDdeInitialize` (slot 4) during clipboard or DDE transfer processing. |
 
@@ -22112,7 +22112,7 @@ Graphics and windowing entry `NtUserDefSetText` (Win32k syscall handled by `win3
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `InputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying input buffer. |
+| 1 | `InputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying input buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -22206,7 +22206,7 @@ Graphics and windowing entry `NtUserDelegateCapturePointers` (Win32k syscall han
 - **Direct Callees:** `win32kfull!?DelegateCapturePointersMitOn@@YAHIPEAI0@Z`
 - **Syscall Reach:** `win32u!NtUserDelegateCapturePointers`
 - **Callers (1 across corpus):** `user32!NtUserDelegateCapturePointers_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserDelegateCapturePointers(ULONG Value, PULONG OutputValue, PULONG ReturnLength)`
+- **Signature:** `ULONG_PTR NTAPI NtUserDelegateCapturePointers(ULONG Value, PULONG inputValueOut, PULONG ReturnLength)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -22412,7 +22412,7 @@ Graphics and windowing entry `NtUserDestroyDCompositionHwndTarget` (Win32k sysca
 - **Direct Callees:** `win32kfull!?DetachWindowCompositionTarget@@YAJPEAUHWND__@@K@Z`, `win32kfull!UserSetLastStatus`
 - **Syscall Reach:** `win32u!NtUserDestroyDCompositionHwndTarget`
 - **Callers (1 across corpus):** `user32!NtUserDestroyDCompositionHwndTarget_0`
-- **Signature:** `BOOL NTAPI NtUserDestroyDCompositionHwndTarget(HWND WindowHandle, ULONG OptionValue)`
+- **Signature:** `BOOL NTAPI NtUserDestroyDCompositionHwndTarget(HWND WindowHandle, ULONG win32kOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -22484,7 +22484,7 @@ Graphics and windowing entry `NtUserDestroyPalmRejectionDelayZone` (Win32k sysca
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserDestroyPalmRejectionDelayZone` (`W32pServiceTable` SSN `0x13EC`). Executes `mov r10, rcx; mov eax, 0x13EC; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserDestroyPalmRejectionDelayZone` (`4B` stack cleanup).
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?GetInstance@DelayZonePalmRejection@@SAPEAV1@XZ`, `win32kbase!?RemoveDelayZoneFromList@DelayZonePalmRejection@@QEAA_NK@Z`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?GetInstance@DelayZonePalmRejection@@SAPEAV1@XZ`, `win32kbase!?RemoveDelayZoneFromList@DelayZonePalmRejection@@QEAA_NK@Z`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
 - **Syscall Reach:** `win32u!NtUserDestroyPalmRejectionDelayZone`
 - **Callers (1 across corpus):** `user32!DestroyPalmRejectionDelayZone`
 - **Signature:** `BOOL NTAPI NtUserDestroyPalmRejectionDelayZone(ULONG DelayZoneFromList)`
@@ -22712,7 +22712,7 @@ Graphics and windowing entry `NtUserDisplayConfigSetDeviceInfo` (Win32k syscall 
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserDisplayConfigSetDeviceInfo` (`W32pServiceTable` SSN `0x13F3`). Executes `mov r10, rcx; mov eax, 0x13F3; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserDisplayConfigSetDeviceInfo` (`4B` stack cleanup).
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Consults Windows feature-staging gate (`Feature_*` / WIL).
-- **Direct Callees:** `win32kbase!?ContextScopeConstructor@CDisplayScenarioContextScope@@QEAAXPEBU_GUID@@II@Z`, `win32kbase!??0?$Win32RawLockedNtObject@UtagDESKTOP@@@@QEAA@XZ`, `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!Feature_UIPIModernization__private_IsEnabledDeviceUsageNoInline`, `win32kbase!?MeetsUIPIThreshold@UIPrivilegeIsolation@@YA_NPEBUUIPIAccessor@@K@Z`
+- **Direct Callees:** `win32kbase!?ContextScopeConstructor@CDisplayScenarioContextScope@@QEAAXPEBU_GUID@@II@Z`, `win32kbase!??0?$Win32RawLockedNtObject@UtagDESKTOP@@@@QEAA@XZ`, `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!Feature_UIPIModernization__private_IsEnabledDeviceUsageNoInline`, `win32kbase!?MeetsUIPIThreshold@UIPrivilegeIsolation@@YA_NPEBUUIPIAccessor@@K@Z`
 - **Syscall Reach:** `win32u!NtUserDisplayConfigSetDeviceInfo`
 - **Callers (1 across corpus):** `user32!DisplayConfigSetDeviceInfo`
 - **Signature:** `LONG NTAPI NtUserDisplayConfigSetDeviceInfo(DISPLAYCONFIG_DEVICE_INFO_HEADER* setPacket)`
@@ -22763,7 +22763,7 @@ Graphics and windowing entry `NtUserDoMenuOperation` (Win32k syscall handled by 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputStruct` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output struct. |
+| 0 | `OutputStruct` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output struct. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`
@@ -23072,7 +23072,7 @@ Graphics and windowing entry `NtUserDrawIconEx` (Win32k syscall handled by `win3
 | 7 | `hbrFlickerFreeDraw` | `HBRUSH` | `in` | `8/4B` | Handle (`HBRUSH`) identifying the target hbr flicker free draw. |
 | 8 | `diFlags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling di flags behavior. |
 | 9 | `Meta` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying meta. |
-| 10 | `pdiData` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying pdi data. |
+| 10 | `pdiData` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying pdi data. |
 
 - **Returns:** Returns `BOOL`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -23348,7 +23348,7 @@ Graphics and windowing entry `NtUserEnableChildWindowDpiMessage` (Win32k syscall
 - **Direct Callees:** `win32kfull!?ValidateReceivingHwnd@@YAPEAUtagWND@@PEAUHWND__@@W4ValidateHwndCheck@@@Z`, `win32kfull!??$Win32HM_LockIntoThread@$0A@@@YAXPEAUtagTHREADINFO@@PEAU_HEAD@@PEAU_Win32HMThreadLockItem@@@Z`, `win32kfull!?xxxEnableChildWindowDpiMessageX@@YA_NPEAUtagWND@@H@Z`, `win32kfull!??1?$Win32HMThreadLockAlways@UtagWND@@@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtUserEnableChildWindowDpiMessage`
 - **Callers (1 across corpus):** `user32!NtUserEnableChildWindowDpiMessage_0`
-- **Signature:** `BOOL NTAPI NtUserEnableChildWindowDpiMessage(HWND WindowHandle, ULONG_PTR UnusedArg2)`
+- **Signature:** `BOOL NTAPI NtUserEnableChildWindowDpiMessage(HWND WindowHandle, ULONG_PTR reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -23427,7 +23427,7 @@ Graphics and windowing entry `NtUserEnableModernAppWindowKeyboardIntercept` (Win
 - **Direct Callees:** `win32kfull!?ValidateReceivingHwnd@@YAPEAUtagWND@@PEAUHWND__@@W4ValidateHwndCheck@@@Z`, `win32kfull!??$Win32HM_LockIntoThread@$0A@@@YAXPEAUtagTHREADINFO@@PEAU_HEAD@@PEAU_Win32HMThreadLockItem@@@Z`, `win32kfull!_EnableModernAppWindowKeyboardIntercept`, `win32kfull!??1?$Win32HMThreadLockAlways@UtagWND@@@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtUserEnableModernAppWindowKeyboardIntercept`
 - **Callers (1 across corpus):** `user32!EnableModernAppWindowKeyboardIntercept`
-- **Signature:** `BOOL NTAPI NtUserEnableModernAppWindowKeyboardIntercept(HWND WindowHandle, ULONG_PTR Parameter)`
+- **Signature:** `BOOL NTAPI NtUserEnableModernAppWindowKeyboardIntercept(HWND WindowHandle, ULONG_PTR Enable)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -23693,7 +23693,7 @@ Graphics and windowing entry `NtUserEnableSoftwareCursorForScreenCapture` (Win32
 - **Direct Callees:** `win32kfull!Feature_DesktopDWMCursor__private_IsEnabledDeviceUsageNoInline`, `win32kfull!?IsCurrentProcessDwm@@YAHXZ`, `win32kfull!ChangeComposableCursor`
 - **Syscall Reach:** `win32u!NtUserEnableSoftwareCursorForScreenCapture`
 - **Callers (1 across corpus):** `user32!NtUserEnableSoftwareCursorForScreenCapture_0`
-- **Signature:** `BOOL NTAPI NtUserEnableSoftwareCursorForScreenCapture(ULONG OptionValue)`
+- **Signature:** `BOOL NTAPI NtUserEnableSoftwareCursorForScreenCapture(ULONG displayOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -23739,7 +23739,7 @@ Graphics and windowing entry `NtUserEnableTouchPad` (Win32k syscall handled by `
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserEnableTouchPad` (`W32pServiceTable` SSN `0x1418`). Executes `mov r10, rcx; mov eax, 0x1418; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserEnableTouchPad` (`4B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?Arm@AtomicExecutionCheck@@QEAAXXZ`, `win32kbase!Feature_UIPIModernization__private_IsEnabledDeviceUsageNoInline`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!?MeetsUIPIThreshold@UIPrivilegeIsolation@@YA_NPEBUUIPIAccessor@@K@Z`, `win32kbase!EtwTraceUIPISystemError`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?Arm@AtomicExecutionCheck@@QEAAXXZ`, `win32kbase!Feature_UIPIModernization__private_IsEnabledDeviceUsageNoInline`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!?MeetsUIPIThreshold@UIPrivilegeIsolation@@YA_NPEBUUIPIAccessor@@K@Z`, `win32kbase!EtwTraceUIPISystemError`
 - **Syscall Reach:** `win32u!NtUserEnableTouchPad`
 - **Callers (1 across corpus):** `user32!NtUserEnableTouchPad_0`
 - **Signature:** `BOOL NTAPI NtUserEnableTouchPad(HANDLE Handle)`
@@ -23819,7 +23819,7 @@ Graphics and windowing entry `NtUserEnableWindowResizeOptimization` (Win32k sysc
 - **Direct Callees:** `win32kfull!GreEnableWindowResizeOptimization`
 - **Syscall Reach:** `win32u!NtUserEnableWindowResizeOptimization`
 - **Callers (1 across corpus):** `user32!NtUserEnableWindowResizeOptimization_0`
-- **Signature:** `BOOL NTAPI NtUserEnableWindowResizeOptimization(HWND WindowHandle, ULONG_PTR Parameter, ULONG_PTR Parameter2)`
+- **Signature:** `BOOL NTAPI NtUserEnableWindowResizeOptimization(HWND WindowHandle, ULONG_PTR windowAttribute, ULONG_PTR windowControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -23846,7 +23846,7 @@ Graphics and windowing entry `NtUserEnableWindowShellWindowManagementBehavior` (
 - **Direct Callees:** `win32kfull!?Arm@AtomicExecutionCheck@@QEAAXXZ`, `win32kfull!UserSetLastError`, `win32kfull!?GetThread@ShellWindowManagement@@YAPEBUtagTHREADINFO@@XZ`, `win32kfull!IAMThreadAccessGranted`, `win32kfull!?Disarm@AtomicExecutionCheck@@QEAAXXZ`
 - **Syscall Reach:** `win32u!NtUserEnableWindowShellWindowManagementBehavior`
 - **Callers (1 across corpus):** `user32!NtUserEnableWindowShellWindowManagementBehavior_0`
-- **Signature:** `BOOL NTAPI NtUserEnableWindowShellWindowManagementBehavior(HWND WindowHandle, ULONG_PTR Flags, ULONG_PTR Parameter)`
+- **Signature:** `BOOL NTAPI NtUserEnableWindowShellWindowManagementBehavior(HWND WindowHandle, ULONG_PTR Flags, ULONG_PTR windowControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -23873,7 +23873,7 @@ Graphics and windowing entry `NtUserEndDeferWindowPosEx` (Win32k syscall handled
 - **Direct Callees:** `win32kfull!HMValidateHandleWithDescriptor`, `win32kfull!??$Win32HM_LockIntoThread@$0A@@@YAXPEAUtagTHREADINFO@@PEAU_HEAD@@PEAU_Win32HMThreadLockItem@@@Z`, `win32kfull!xxxEndDeferWindowPosEx`, `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!??$Win32HM_UnlockFromThread@$0A@@@YAPEAU_HEAD@@PEAUtagTHREADINFO@@PEAU_Win32HMThreadLockItem@@@Z`, `win32kfull!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserEndDeferWindowPosEx`
 - **Callers (6 across corpus):** `user32!ArrangeWindows`, `user32!MDIActivateDlgSize`, `user32!OnDpiChanged`, `user32!xxxMDINext`, `user32!EndDeferWindowPos`, `user32!NtUserEndDeferWindowPosEx_0`
-- **Signature:** `BOOL NTAPI NtUserEndDeferWindowPosEx(HANDLE ObjectHandle, ULONG_PTR Parameter)`
+- **Signature:** `BOOL NTAPI NtUserEndDeferWindowPosEx(HANDLE ObjectHandle, ULONG_PTR windowAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -23946,7 +23946,7 @@ Graphics and windowing entry `NtUserEnsureDpiDepSysMetCacheForPlateau` (Win32k s
 - **Direct Callees:** `win32kfull!_EnsureDpiDepSysMetCacheForPlateau`
 - **Syscall Reach:** `win32u!NtUserEnsureDpiDepSysMetCacheForPlateau`
 - **Callers (1 across corpus):** `user32!GetDpiDependentMetric`
-- **Signature:** `ULONG_PTR NTAPI NtUserEnsureDpiDepSysMetCacheForPlateau(ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserEnsureDpiDepSysMetCacheForPlateau(ULONG_PTR Dpi)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -23994,7 +23994,7 @@ Graphics and windowing entry `NtUserEnsureDpiServerInfoForDpi` (Win32k syscall h
 - **Synchronization / Locks:** `EnterCrit`
 - **Direct Callees:** `win32kfull!?Arm@AtomicExecutionCheck@@QEAAXXZ`, `win32kfull!IsDpiValidPlateau`, `win32kfull!GetDpiServerInfoForDpi`, `win32kfull!?Disarm@AtomicExecutionCheck@@QEAAXXZ`
 - **Syscall Reach:** `win32u!NtUserEnsureDpiServerInfoForDpi`
-- **Signature:** `ULONG_PTR NTAPI NtUserEnsureDpiServerInfoForDpi(ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserEnsureDpiServerInfoForDpi(ULONG_PTR displaySubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -24018,7 +24018,7 @@ Graphics and windowing entry `NtUserEnsureOemBitmapInfoForDpi` (Win32k syscall h
 - **Synchronization / Locks:** `EnterCrit`
 - **Direct Callees:** `win32kfull!?Arm@AtomicExecutionCheck@@QEAAXXZ`, `win32kfull!IsDpiValidPlateau`, `win32kfull!GetOemBitmapInfoForDpi`, `win32kfull!?Disarm@AtomicExecutionCheck@@QEAAXXZ`
 - **Syscall Reach:** `win32u!NtUserEnsureOemBitmapInfoForDpi`
-- **Signature:** `ULONG_PTR NTAPI NtUserEnsureOemBitmapInfoForDpi(ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserEnsureOemBitmapInfoForDpi(ULONG_PTR displaySubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -24101,7 +24101,7 @@ Graphics and windowing entry `NtUserEnumDisplayDevices` (Win32k syscall handled 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Device` | `LPCWSTR` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying device. |
 | 1 | `DevNum` | `DWORD` | `in` | `4/4B` | Value parameter (`DWORD`) specifying dev num. |
-| 2 | `DisplayDevice` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying display device. |
+| 2 | `DisplayDevice` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying display device. |
 | 3 | `Flags` | `DWORD` | `in` | `4/4B` | Bitmask or mode selector (`DWORD`) controlling flags behavior. |
 
 - **Returns:** Returns `BOOL`.
@@ -24155,7 +24155,7 @@ Graphics and windowing entry `NtUserEnumDisplaySettings` (Win32k syscall handled
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `UnicodeString` | `UNICODE_STRING*` | `inout` | `8/4B` | Pointer to `UNICODE_STRING` describing the unicode string. |
 | 1 | `ModeNum` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling mode num behavior. |
-| 2 | `DevicemodeW` | `PVOID` | `in` | `4/4B` | Bitmask or mode selector (`PVOID`) controlling devicemode w behavior. |
+| 2 | `DevicemodeW` | `PVOID` | `in` | `8/4B` | Bitmask or mode selector (`PVOID`) controlling devicemode w behavior. |
 | 3 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `ULONG_PTR`.
@@ -24228,7 +24228,7 @@ Graphics and windowing entry `NtUserFillWindow` (Win32k syscall handled by `win3
 - **Direct Callees:** `win32kfull!?ValidateReceivingHwnd@@YAPEAUtagWND@@PEAUHWND__@@W4ValidateHwndCheck@@@Z`, `win32kfull!??$Win32HM_LockIntoThread@$0A@@@YAXPEAUtagTHREADINFO@@PEAU_HEAD@@PEAU_Win32HMThreadLockItem@@@Z`, `win32kfull!??$Win32HM_LockIntoThread@$00@@YAXPEAUtagTHREADINFO@@PEAU_HEAD@@PEAU_Win32HMThreadLockItem@@@Z`, `win32kfull!xxxFillWindow`, `win32kfull!??1?$Win32HMThreadLock@UtagCURSOR@@@@QEAA@XZ`, `win32kfull!??1?$Win32HMThreadLockAlways@UtagWND@@@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtUserFillWindow`
 - **Callers (3 across corpus):** `user32!ListBoxWndProcWorker`, `user32!MLEditWndProc`, `user32!DefDlgProcWorker`
-- **Signature:** `ULONG_PTR NTAPI NtUserFillWindow(HWND WindowHandle, HWND WindowHandle2, ULONG_PTR Parameter, ULONG_PTR Parameter2)`
+- **Signature:** `ULONG_PTR NTAPI NtUserFillWindow(HWND WindowHandle, HWND WindowHandle2, ULONG_PTR windowControl, ULONG_PTR windowExtent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -24261,7 +24261,7 @@ Graphics and windowing entry `NtUserFindExistingCursorIcon` (Win32k syscall hand
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ExistingCursorIconData` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying existing cursor icon data. |
 | 1 | `ExistingCursorIconData2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying existing cursor icon data2. |
-| 2 | `Cursorfind` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying cursorfind. |
+| 2 | `Cursorfind` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying cursorfind. |
 
 - **Returns:** `HANDLE`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`
@@ -24281,13 +24281,13 @@ Graphics and windowing entry `NtUserFindWindowEx` (Win32k syscall handled by `wi
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!??0AtomicExecutionCheck@@QEAA@XZ`, `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kfull!memmove`, `win32kfull!?_FindWindowEx@@YAPEAUtagWND@@PEAU1@0GPEBG@Z`, `win32kfull!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtUserFindWindowEx`
 - **Callers (3 across corpus):** `user32!InternalFindWindowExA`, `user32!FindWindowExW`, `user32!FindWindowW`
-- **Signature:** `ULONG_PTR NTAPI NtUserFindWindowEx(HWND WindowHandle, HWND WindowHandle2, PVOID ObjectPointer, PCSTR WindowName, ULONG_PTR UnusedArg5)`
+- **Signature:** `ULONG_PTR NTAPI NtUserFindWindowEx(HWND WindowHandle, HWND WindowHandle2, PVOID ObjectPointer, PCSTR WindowName, ULONG_PTR Type)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 | 1 | `WindowHandle2` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle2. |
-| 2 | `ObjectPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer. |
+| 2 | `ObjectPointer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying object pointer. |
 | 3 | `WindowName` | `PCSTR` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying window name. |
 | 4 | `Type` | `ULONG_PTR` | `in` | `8/4B` | Reserved `ULONG_PTR` ABI slot not read by `NtUserFindWindowEx` in window handle or state; callers should pass zero for calling-convention compatibility. |
 
@@ -24314,7 +24314,7 @@ Graphics and windowing entry `NtUserFlashWindowEx` (Win32k syscall handled by `w
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pfwi` | `PFLASHWINFO` | `in` | `4/4B` | Value parameter (`PFLASHWINFO`) specifying pfwi. |
+| 0 | `pfwi` | `PFLASHWINFO` | `in` | `8/4B` | Value parameter (`PFLASHWINFO`) specifying pfwi. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -24335,7 +24335,7 @@ Graphics and windowing entry `NtUserForceEnableNumpadTranslation` (Win32k syscal
 - **Direct Callees:** `win32kfull!_ForceEnableNumpadTranslation`
 - **Syscall Reach:** `win32u!NtUserForceEnableNumpadTranslation`
 - **Callers (1 across corpus):** `user32!ForceEnableNumpadTranslation`
-- **Signature:** `ULONG_PTR NTAPI NtUserForceEnableNumpadTranslation(ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserForceEnableNumpadTranslation(ULONG_PTR ForceNumlockTranslation)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -24375,7 +24375,7 @@ Graphics and windowing entry `NtUserForceWindowToDpiForTest` (Win32k syscall han
 - **Direct Callees:** `win32kfull!??$Win32HM_LockIntoThread@$0A@@@YAXPEAUtagTHREADINFO@@PEAU_HEAD@@PEAU_Win32HMThreadLockItem@@@Z`, `win32kfull!_IsTopLevelWindow`, `win32kfull!IsDpiValidPlateau`, `win32kfull!xxxForceWindowToDpiForTest`, `win32kfull!UserSetLastError`, `win32kfull!??1?$Win32HMThreadLockAlways@UtagWND@@@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtUserForceWindowToDpiForTest`
 - **Callers (1 across corpus):** `user32!NtUserForceWindowToDpiForTest_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserForceWindowToDpiForTest(HWND WindowHandle, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserForceWindowToDpiForTest(HWND WindowHandle, ULONG_PTR dpiForSystem)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -24426,16 +24426,16 @@ Graphics and windowing entry `NtUserFunctionalizeDisplayConfig` (Win32k syscall 
 - **Direct Callees:** `win32kbase!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!?Win32AllocPoolWithQuotaZInitImpl@@YAPEAX_K0K@Z`, `win32kbase!RtlCopyVolatileMemory`, `win32kbase!UserIsWddmConnectedSession`, `win32kbase!DrvNeedDisplayStateCheck`, `win32kbase!DrvIsDisplayStateCurrent`, `win32kbase!DrvFunctionalizeDisplayConfig`
 - **Syscall Reach:** `win32u!NtUserFunctionalizeDisplayConfig`
 - **Callers (1 across corpus):** `user32!FunctionalizeDisplayConfig`
-- **Signature:** `ULONG_PTR NTAPI NtUserFunctionalizeDisplayConfig(ULONG Flags, PVOID OutputPointer, PVOID OutputBuffer, const void* InputBlock16, ULONG_PTR InputBlock16Length, PVOID OutputBuffer2)`
+- **Signature:** `ULONG_PTR NTAPI NtUserFunctionalizeDisplayConfig(ULONG Flags, PVOID displayResultPtr, PVOID OutputBuffer, const void* InputBlock16, ULONG_PTR InputBlock16Length, PVOID OutputBuffer2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
-| 1 | `displayResultPtr` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtUserFunctionalizeDisplayConfig` with display, cursor, or DPI output data. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `displayResultPtr` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtUserFunctionalizeDisplayConfig` with display, cursor, or DPI output data. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 3 | `InputBlock16` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input block16 input data. |
 | 4 | `InputBlock16Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of input block16 length. |
-| 5 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 5 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`, `STATUS_GRAPHICS_STALE_VIDPN_TOPOLOGY`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_OVERFLOW`, `STATUS_BUFFER_TOO_SMALL`
@@ -24596,7 +24596,7 @@ Graphics and windowing entry `NtUserGetAutoRotationState` (Win32k syscall handle
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `State` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying state. |
+| 0 | `State` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying state. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -24641,7 +24641,7 @@ Graphics and windowing entry `NtUserGetCPD` (Win32k syscall handled by `win32kfu
 - **Direct Callees:** `win32kfull!?ValidateReceivingHwnd@@YAPEAUtagWND@@PEAUHWND__@@W4ValidateHwndCheck@@@Z`, `win32kfull!GetCPD`
 - **Syscall Reach:** `win32u!NtUserGetCPD`
 - **Callers (1 across corpus):** `user32!GetCPD`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetCPD(HWND WindowHandle, ULONG Flags, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetCPD(HWND WindowHandle, ULONG Flags, ULONG_PTR win32kControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -24739,14 +24739,14 @@ Graphics and windowing entry `NtUserGetClassInfoEx` (Win32k syscall handled by `
 - **Direct Callees:** `win32kfull!memset_0`, `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!RegisterIconTitleClass`, `win32kfull!UserSetLastError`, `win32kfull!??0<unnamed-type-list>@tagTLBLOCK@@QEAA@XZ`, `win32kfull!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kfull!??$ManualLock@X@?$Win32RawLockedItemBase@G$1?Win32FreePool@@YAXPEAX@Z$00$00$00@@QEAAXPEAGP6AXPEAX@Z@Z`, `win32kfull!memmove`
 - **Syscall Reach:** `win32u!NtUserGetClassInfoEx`
 - **Callers (2 across corpus):** `user32!GetClassInfoExA`, `user32!GetClassInfoExW`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetClassInfoEx(PVOID Instance, ULONG_PTR ClassInfoInfo, PVOID Lpwcx, PVOID OutputPointer, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetClassInfoEx(PVOID Instance, ULONG_PTR ClassInfoInfo, PVOID Lpwcx, PVOID windowResultPtr, ULONG_PTR windowContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Instance` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying instance. |
+| 0 | `Instance` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying instance. |
 | 1 | `ClassInfoInfo` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying class info info. |
-| 2 | `Lpwcx` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying lpwcx. |
-| 3 | `windowResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` window handle or state argument consumed by `NtUserGetClassInfoEx` when dispatching through `memset_0`. |
+| 2 | `Lpwcx` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying lpwcx. |
+| 3 | `windowResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` window handle or state argument consumed by `NtUserGetClassInfoEx` when dispatching through `memset_0`. |
 | 4 | `windowContext` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` window handle or state argument consumed by `NtUserGetClassInfoEx` when dispatching through `memset_0`. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -24773,7 +24773,7 @@ Graphics and windowing entry `NtUserGetClassName` (Win32k syscall handled by `wi
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Wnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd. |
 | 1 | `ClassName` | `LPWSTR` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for class name. |
-| 2 | `MaxCount` | `PVOID` | `in` | `4/4B` | Count or size value (`PVOID`) specifying the extent of max count. |
+| 2 | `MaxCount` | `PVOID` | `in` | `8/4B` | Count or size value (`PVOID`) specifying the extent of max count. |
 
 - **Returns:** Returns `int`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -24817,11 +24817,11 @@ Graphics and windowing entry `NtUserGetClipboardAccessToken` (Win32k syscall han
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!Feature_UIPIModernization__private_IsEnabledDeviceUsageNoInline`, `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!UserSetLastError`, `win32kfull!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtUserGetClipboardAccessToken`
 - **Callers (1 across corpus):** `user32!NtUserGetClipboardAccessToken_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetClipboardAccessToken(PVOID OutputPointer, ACCESS_MASK DesiredAccess)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetClipboardAccessToken(PVOID clipboardResultPtr, ACCESS_MASK DesiredAccess)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `clipboardResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` clipboard or DDE transfer argument consumed by `NtUserGetClipboardAccessToken` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
+| 0 | `clipboardResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` clipboard or DDE transfer argument consumed by `NtUserGetClipboardAccessToken` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
 | 1 | `DesiredAccess` | `ACCESS_MASK` | `in` | `4/4B` | Bitmask of `ACCESS_MASK` rights requested for the operation. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -24848,7 +24848,7 @@ Graphics and windowing entry `NtUserGetClipboardData` (Win32k syscall handled by
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Format` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying format. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `E_ACCESSDENIED`
@@ -25015,7 +25015,7 @@ Graphics and windowing entry `NtUserGetControlBrush` (Win32k syscall handled by 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 | 1 | `WindowHandle2` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle2. |
-| 2 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
+| 2 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -25043,7 +25043,7 @@ Graphics and windowing entry `NtUserGetControlColor` (Win32k syscall handled by 
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 | 1 | `WindowHandle2` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle2. |
 | 2 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 3 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
+| 3 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -25068,7 +25068,7 @@ Graphics and windowing entry `NtUserGetCurrentDpiInfoForWindow` (Win32k syscall 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -25133,14 +25133,14 @@ Graphics and windowing entry `NtUserGetCursorFrameInfo` (Win32k syscall handled 
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!HMValidateHandleWithDescriptor`, `win32kfull!?GetVirtualizedDpiCursor@@YAPEAUtagCURSOR@@PEAU1@@Z`, `win32kfull!?GetAnimatedCursorFrame@@YAPEAUtagCURSOR@@QEAUtagACON@@H@Z`
 - **Syscall Reach:** `win32u!NtUserGetCursorFrameInfo`
 - **Callers (1 across corpus):** `user32!GetCursorFrameInfo`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetCursorFrameInfo(HANDLE ObjectHandle, LONG Value, PVOID OutputPointer, PVOID OutputPointer2)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetCursorFrameInfo(HANDLE ObjectHandle, LONG Value, PVOID displayResultPtr, PVOID displayResultPtrPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `Value` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value. |
-| 2 | `displayResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` display, cursor, or DPI argument consumed by `NtUserGetCursorFrameInfo` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
-| 3 | `displayResultPtrPrimary` | `PVOID` | `in` | `4/4B` | `PVOID` display, cursor, or DPI argument consumed by `NtUserGetCursorFrameInfo` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
+| 2 | `displayResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` display, cursor, or DPI argument consumed by `NtUserGetCursorFrameInfo` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
+| 3 | `displayResultPtrPrimary` | `PVOID` | `in` | `8/4B` | `PVOID` display, cursor, or DPI argument consumed by `NtUserGetCursorFrameInfo` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -25263,12 +25263,12 @@ Graphics and windowing entry `NtUserGetDCompositionHwndBitmap` (Win32k syscall h
 - **Direct Callees:** `win32kfull!?GetWindowCompositionVisualBitmap@@YAJPEAUHWND__@@PEAPEAUCompositionObject@@@Z`
 - **Syscall Reach:** `win32u!NtUserGetDCompositionHwndBitmap`
 - **Callers (1 across corpus):** `user32!NtUserGetDCompositionHwndBitmap_0`
-- **Signature:** `HANDLE NTAPI NtUserGetDCompositionHwndBitmap(HWND WindowHandle, PVOID OutputPointer)`
+- **Signature:** `HANDLE NTAPI NtUserGetDCompositionHwndBitmap(HWND WindowHandle, PVOID win32kResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `win32kResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` Win32k syscall argument consumed by `NtUserGetDCompositionHwndBitmap` when dispatching through `?GetWindowCompositionVisualBitmap@@YAJPEAUHWND__@@PEAPEAUCompositionObject@@@Z`. |
+| 1 | `win32kResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` Win32k syscall argument consumed by `NtUserGetDCompositionHwndBitmap` when dispatching through `?GetWindowCompositionVisualBitmap@@YAJPEAUHWND__@@PEAPEAUCompositionObject@@@Z`. |
 
 - **Returns:** `HANDLE`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -25292,8 +25292,8 @@ Graphics and windowing entry `NtUserGetDManipHookInitFunction` (Win32k syscall h
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 1 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 0 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -25318,7 +25318,7 @@ Graphics and windowing entry `NtUserGetDesktopID` (Win32k syscall handled by `wi
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `DesktopHandle` | `HDESK` | `in` | `8/4B` | Handle (`HDESK`) identifying the target desktop handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -25507,7 +25507,7 @@ Graphics and windowing entry `NtUserGetDpiForMonitor` (Win32k syscall handled by
 | 3 | `dpiY` | `UINT*` | `in` | `8/4B` | Pointer (`UINT*`) referencing dpi y storage. |
 
 - **Returns:** `HRESULT`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Status and boundary behavior** S_OK. Propagates HRESULT from invoked COM/Win32 implementation.
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetDpiForMonitor(nullptr, {}, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -25524,14 +25524,14 @@ Graphics and windowing entry `NtUserGetDwmCursorShape` (Win32k syscall handled b
 - **Direct Callees:** `win32kfull!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kfull!UserSetLastError`, `win32kfull!Feature_DesktopDWMCursor__private_IsEnabledDeviceUsageNoInline`, `win32kfull!?GetTelemetryInfo@CursorApiRouter@@QEAAXPEAUCursorTelemetryInfo@@@Z`, `win32kfull!RtlCopyVolatileMemory`, `win32kfull!?FreeTelemetryInfoBitmaps@CursorApiRouter@@QEAAXPEAUCursorTelemetryInfo@@@Z`, `win32kfull!?UserGetDwmCursorShape@CursorApiRouter@@QEAAKKREAXKREAK@Z`, `win32kfull!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtUserGetDwmCursorShape`
 - **Callers (1 across corpus):** `ism!DesktopSystemCursorService::SetShapeForInputType`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetDwmCursorShape(ULONG Value, PVOID OutputBuffer, ULONG OutputBufferLength, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetDwmCursorShape(ULONG Value, PVOID OutputBuffer, ULONG OutputBufferLength, PVOID dwmCursorShape)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 2 | `OutputBufferLength` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of output buffer length. |
-| 3 | `dwmCursorShape` | `PVOID` | `out` | `4/4B` | `PVOID` argument forwarded by `NtUserGetDwmCursorShape` directly into `UserGetDwmCursorShape` (slot 3) during display, cursor, or DPI processing. |
+| 3 | `dwmCursorShape` | `PVOID` | `out` | `8/4B` | `PVOID` argument forwarded by `NtUserGetDwmCursorShape` directly into `UserGetDwmCursorShape` (slot 3) during display, cursor, or DPI processing. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -25602,7 +25602,7 @@ Graphics and windowing entry `NtUserGetGUIThreadInfo` (Win32k syscall handled by
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `idThread` | `DWORD` | `in, opt` | `4/4B` | Value parameter (`DWORD`) specifying id thread. |
-| 1 | `pgui` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying pgui. |
+| 1 | `pgui` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying pgui. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -25622,7 +25622,7 @@ Graphics and windowing entry `NtUserGetGestureConfig` (Win32k syscall handled by
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!??0?$Win32HMThreadLockAlways@UtagHOOK@@@@QEAA@PEAUtagTHREADINFO@@PEAUtagHOOK@@@Z`, `win32kfull!??0AtomicExecutionCheck@@QEAA@XZ`, `win32kfull!UserSetLastError`, `win32kfull!memmove`, `win32kfull!GetGestureConfigSettings`, `win32kfull!?Disarm@AtomicExecutionCheck@@QEAAXXZ`
 - **Syscall Reach:** `win32u!NtUserGetGestureConfig`
 - **Callers (1 across corpus):** `user32!NtUserGetGestureConfig_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetGestureConfig(HWND WindowHandle, ULONG_PTR UnusedArg2, ULONG Flags, ULONG_PTR GestureConfigData, PVOID OutputBuffer, ULONG_PTR OutputBufferLength)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetGestureConfig(HWND WindowHandle, ULONG_PTR reservedAbiField, ULONG Flags, ULONG_PTR GestureConfigData, PVOID OutputBuffer, ULONG_PTR OutputBufferLength)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -25630,7 +25630,7 @@ Graphics and windowing entry `NtUserGetGestureConfig` (Win32k syscall handled by
 | 1 | `reservedAbiField` | `ULONG_PTR` | `in` | `8/4B` | Reserved `ULONG_PTR` ABI slot not read by `NtUserGetGestureConfig` in Win32k syscall; callers should pass zero for calling-convention compatibility. |
 | 2 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 | 3 | `GestureConfigData` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying gesture config data. |
-| 4 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 4 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 5 | `OutputBufferLength` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of output buffer length. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -25652,13 +25652,13 @@ Graphics and windowing entry `NtUserGetGestureExtArgs` (Win32k syscall handled b
 - **Direct Callees:** `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!UserSetLastError`, `win32kfull!HMValidateHandleWithDescriptor`, `win32kfull!memmove`, `win32kfull!_FreeGestureInfo`
 - **Syscall Reach:** `win32u!NtUserGetGestureExtArgs`
 - **Callers (1 across corpus):** `user32!PreprocessGestureMessage`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetGestureExtArgs(HANDLE ObjectHandle, ULONG_PTR Parameter, PVOID OutputBuffer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetGestureExtArgs(HANDLE ObjectHandle, ULONG_PTR win32kAttribute, PVOID OutputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `win32kAttribute` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` Win32k syscall argument consumed by `NtUserGetGestureExtArgs` when dispatching through `?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -25683,8 +25683,8 @@ Graphics and windowing entry `NtUserGetGestureInfo` (Win32k syscall handled by `
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `GestureInfo` | `HGESTUREINFO` | `in` | `4/4B` | Value parameter (`HGESTUREINFO`) specifying gesture info. |
-| 1 | `GestureInfo2` | `PGESTUREINFO` | `in` | `4/4B` | Value parameter (`PGESTUREINFO`) specifying gesture info2. |
+| 0 | `GestureInfo` | `HGESTUREINFO` | `in` | `8/4B` | Value parameter (`HGESTUREINFO`) specifying gesture info. |
+| 1 | `GestureInfo2` | `PGESTUREINFO` | `in` | `8/4B` | Value parameter (`PGESTUREINFO`) specifying gesture info2. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -25730,12 +25730,12 @@ Graphics and windowing entry `NtUserGetHDevName` (Win32k syscall handled by `win
 - **Direct Callees:** `win32kbase!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kbase!DrvGetHdevName`, `win32kbase!UpdateDirtyVisRgnTrackers`, `win32kbase!DestroyExclusiveUserCritDeferredUnlockList`, `win32kbase!?GetCount@AtomicExecutionCheck@@SAIXZ`, `win32kbase!EtwTraceReleaseUserCrit`, `win32kbase!__security_check_cookie`, `win32kbase!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserGetHDevName`
 - **Callers (2 across corpus):** `user32!GetMonitorInfoA`, `user32!GetMonitorInfoW`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetHDevName(HANDLE Monitor, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetHDevName(HANDLE Monitor, PVOID win32kFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Monitor` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target monitor. |
-| 1 | `win32kFlags` | `PVOID` | `in` | `4/4B` | `PVOID` bitmask tested by `NtUserGetHDevName` to select Win32k syscall execution options. |
+| 1 | `win32kFlags` | `PVOID` | `in` | `8/4B` | `PVOID` bitmask tested by `NtUserGetHDevName` to select Win32k syscall execution options. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`
@@ -25805,15 +25805,15 @@ Graphics and windowing entry `NtUserGetIconInfo` (Win32k syscall handled by `win
 - **Direct Callees:** `win32kfull!??0AtomicExecutionCheck@@QEAA@XZ`, `win32kfull!HMValidateHandleWithDescriptor`, `win32kfull!?GetVirtualizedDpiCursor@@YAPEAUtagCURSOR@@PEAU1@@Z`, `win32kfull!?_InternalGetIconInfo@@YA_NPEAUtagCURSOR@@PEAU_ICONINFO@@PEAU_UNICODE_STRING@@2PEAK_N@Z`
 - **Syscall Reach:** `win32u!NtUserGetIconInfo`
 - **Callers (4 across corpus):** `user32!CopyIcoCur`, `user32!CopyIcon`, `user32!GetIconInfo`, `user32!GetIconInfoExW`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetIconInfo(HANDLE ObjectHandle, PVOID Iconinfo, PVOID OutputPointer, PVOID OutputPointer2, PVOID OutputPointer3, ULONG_PTR Enabled)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetIconInfo(HANDLE ObjectHandle, PVOID Iconinfo, PVOID Name, PVOID ResourceId, PVOID ColorBits, ULONG_PTR Enabled)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
-| 1 | `Iconinfo` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying iconinfo. |
-| 2 | `Name` | `PVOID` | `in` | `4/4B` | Reserved `PVOID` ABI slot not read by `NtUserGetIconInfo` in display, cursor, or DPI; callers should pass zero for calling-convention compatibility. |
-| 3 | `ResourceId` | `PVOID` | `in` | `4/4B` | Reserved `PVOID` ABI slot not read by `NtUserGetIconInfo` in display, cursor, or DPI; callers should pass zero for calling-convention compatibility. |
-| 4 | `ColorBits` | `PVOID` | `in` | `4/4B` | Reserved `PVOID` ABI slot not read by `NtUserGetIconInfo` in display, cursor, or DPI; callers should pass zero for calling-convention compatibility. |
+| 1 | `Iconinfo` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying iconinfo. |
+| 2 | `Name` | `PVOID` | `in` | `8/4B` | Reserved `PVOID` ABI slot not read by `NtUserGetIconInfo` in display, cursor, or DPI; callers should pass zero for calling-convention compatibility. |
+| 3 | `ResourceId` | `PVOID` | `in` | `8/4B` | Reserved `PVOID` ABI slot not read by `NtUserGetIconInfo` in display, cursor, or DPI; callers should pass zero for calling-convention compatibility. |
+| 4 | `ColorBits` | `PVOID` | `in` | `8/4B` | Reserved `PVOID` ABI slot not read by `NtUserGetIconInfo` in display, cursor, or DPI; callers should pass zero for calling-convention compatibility. |
 | 5 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** Returns `ULONG_PTR`.
@@ -25834,14 +25834,14 @@ Graphics and windowing entry `NtUserGetIconSize` (Win32k syscall handled by `win
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!HMValidateHandleWithDescriptor`, `win32kfull!?GetVirtualizedDpiCursor@@YAPEAUtagCURSOR@@PEAU1@@Z`, `win32kfull!?GetVirtualizedCursorSize@@YAXPEAUtagCURSOR@@PECH1@Z`, `win32kfull!?GetAnimatedCursorFrame@@YAPEAUtagCURSOR@@QEAUtagACON@@H@Z`
 - **Syscall Reach:** `win32u!NtUserGetIconSize`
 - **Callers (6 across corpus):** `user32!CopyIcoCur`, `user32!CreateDpiCursors`, `user32!xxxBNDrawText`, `user32!xxxSetStaticImage`, `user32!xxxStaticPaint`, `user32!DrawStateW`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetIconSize(HANDLE ObjectHandle, LONG Value, PVOID OutputPointer, PVOID OutputPointer2)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetIconSize(HANDLE ObjectHandle, LONG Value, PVOID Flags, PVOID FlagsPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `Value` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value. |
-| 2 | `Flags` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtUserGetIconSize` with display, cursor, or DPI output data. |
-| 3 | `FlagsPrimary` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtUserGetIconSize` with display, cursor, or DPI output data. |
+| 2 | `Flags` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtUserGetIconSize` with display, cursor, or DPI output data. |
+| 3 | `FlagsPrimary` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtUserGetIconSize` with display, cursor, or DPI output data. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -25861,14 +25861,14 @@ Graphics and windowing entry `NtUserGetImeHotKey` (Win32k syscall handled by `wi
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!?GetImeHotKey@@YAHKPEAI0PEAPEAUHKL__@@@Z`
 - **Syscall Reach:** `win32u!NtUserGetImeHotKey`
 - **Callers (3 across corpus):** `imm32!ImmGetHotKey`, `user32!CliImmInitializeHotKeys`, `user32!CliSetDefaultImeHotKeys`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetImeHotKey(ULONG Value, PVOID OutputPointer, PVOID OutputPointer2, PVOID OutputPointer3)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetImeHotKey(ULONG Value, PVOID inputResultPtr, PVOID inputResultPtrPrimary, PVOID hkl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
-| 1 | `inputResultPtr` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtUserGetImeHotKey` with input event or device output data. |
-| 2 | `inputResultPtrPrimary` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtUserGetImeHotKey` with input event or device output data. |
-| 3 | `hkl` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtUserGetImeHotKey` with input event or device output data. |
+| 1 | `inputResultPtr` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtUserGetImeHotKey` with input event or device output data. |
+| 2 | `inputResultPtrPrimary` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtUserGetImeHotKey` with input event or device output data. |
+| 3 | `hkl` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtUserGetImeHotKey` with input event or device output data. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -25888,11 +25888,11 @@ Graphics and windowing entry `NtUserGetImeInfoEx` (Win32k syscall handled by `wi
 - **Direct Callees:** `win32kfull!memset_0`, `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!_GetProcessWindowStation`, `win32kfull!?GetImeInfoEx@@YAHPEAUtagWINDOWSTATION@@PEAUtagIMEINFOEX@@W4_IMEINFOEXCLASS@@@Z`, `win32kfull!__security_check_cookie`, `win32kfull!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserGetImeInfoEx`
 - **Callers (6 across corpus):** `imm32!ImmGetIMEFileNameW`, `imm32!ImmGetImeInfoEx`, `imm32!ImmGetProperty`, `imm32!ImmIsIME`, `imm32!ImmLoadIME`, `imm32!LoadImeDpi`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetImeInfoEx(PVOID OutputPointer, ULONG Imeinfoexclass)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetImeInfoEx(PVOID win32kResultPtr, ULONG Imeinfoexclass)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `win32kResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` Win32k syscall argument consumed by `NtUserGetImeInfoEx` when dispatching through `memset_0`. |
+| 0 | `win32kResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` Win32k syscall argument consumed by `NtUserGetImeInfoEx` when dispatching through `memset_0`. |
 | 1 | `Imeinfoexclass` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying imeinfoexclass. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -25910,7 +25910,7 @@ Graphics and windowing entry `NtUserGetInputContainerId` (Win32k syscall handled
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserGetInputContainerId` (`W32pServiceTable` SSN `0x1450`). Executes `mov r10, rcx; mov eax, 0x1450; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserGetInputContainerId` (`16B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!isChildPartition`, `win32kbase!UserSetLastError`, `win32kbase!RtlCopyFromUser`, `win32kbase!ResolveContainerId`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!isChildPartition`, `win32kbase!UserSetLastError`, `win32kbase!RtlCopyFromUser`, `win32kbase!ResolveContainerId`
 - **Syscall Reach:** `win32u!NtUserGetInputContainerId`
 - **Callers (1 across corpus):** `user32!NtUserGetInputContainerId_0`
 - **Signature:** `ULONG_PTR NTAPI NtUserGetInputContainerId(const void* InputBuffer, ULONG_PTR Length, ULONG_PTR Enabled, PVOID OutputBuffer)`
@@ -25920,7 +25920,7 @@ Graphics and windowing entry `NtUserGetInputContainerId` (Win32k syscall handled
 | 0 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 1 | `Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of length. |
 | 2 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
-| 3 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 3 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -25990,7 +25990,7 @@ Graphics and windowing entry `NtUserGetInputLocaleInfo` (Win32k syscall handled 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -26010,12 +26010,12 @@ Graphics and windowing entry `NtUserGetInteractiveControlDeviceInfo` (Win32k sys
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!UserSetLastError`, `win32kfull!?Instance@InteractiveControlManager@@SAPEAV1@XZ`, `win32kfull!?GetDeviceInfo@InteractiveControlManager@@QEAAJKPEAUtagINTERACTIVECTRL_DEVICE_INFO@@@Z`, `win32kfull!RtlCopyVolatileMemory`, `win32kfull!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtUserGetInteractiveControlDeviceInfo`
 - **Callers (1 across corpus):** `user32!NtUserGetInteractiveControlDeviceInfo_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetInteractiveControlDeviceInfo(ULONG_PTR Parameter, PVOID OutputBuffer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetInteractiveControlDeviceInfo(ULONG_PTR win32kTarget, PVOID OutputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `win32kTarget` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` Win32k syscall argument consumed by `NtUserGetInteractiveControlDeviceInfo` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -26040,7 +26040,7 @@ Graphics and windowing entry `NtUserGetInteractiveControlInfo` (Win32k syscall h
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Enabled` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying enabled. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -26065,8 +26065,8 @@ Graphics and windowing entry `NtUserGetInteractiveCtrlSupportedWaveforms` (Win32
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 2 | `InputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying input buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `InputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying input buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -26124,7 +26124,7 @@ Graphics and windowing entry `NtUserGetKeyState` (Win32k syscall handled by `win
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserGetKeyState` (`W32pServiceTable` SSN `0x1002`). Executes `mov r10, rcx; mov eax, 0x1002; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserGetKeyState` (`4B` stack cleanup).
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kbase!UpdateDirtyVisRgnTrackers`, `win32kbase!DestroyExclusiveUserCritDeferredUnlockList`, `win32kbase!?GetCount@AtomicExecutionCheck@@SAIXZ`, `win32kbase!EtwTraceReleaseUserCrit`, `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!UserCritInternal::`anonymous namespace'::IsValidGuiContext`, `win32kbase!DestroySharedUserCritDeferredUnlockList`
+- **Direct Callees:** `win32kbase!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kbase!UpdateDirtyVisRgnTrackers`, `win32kbase!DestroyExclusiveUserCritDeferredUnlockList`, `win32kbase!?GetCount@AtomicExecutionCheck@@SAIXZ`, `win32kbase!EtwTraceReleaseUserCrit`, `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `` win32kbase!UserCritInternal::`anonymous namespace'::IsValidGuiContext ``, `win32kbase!DestroySharedUserCritDeferredUnlockList`
 - **Syscall Reach:** `win32u!NtUserGetKeyState`
 - **Callers (1 across corpus):** `user32!GetKeyState`
 - **Signature:** `SHORT NTAPI NtUserGetKeyState(int VirtKey)`
@@ -26378,7 +26378,7 @@ Graphics and windowing entry `NtUserGetMenuBarInfo` (Win32k syscall handled by `
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd. |
 | 1 | `idObject` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying id object. |
 | 2 | `idItem` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying id item. |
-| 3 | `pmbi` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying pmbi. |
+| 3 | `pmbi` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying pmbi. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -26583,7 +26583,7 @@ Graphics and windowing entry `NtUserGetObjectInformation` (Win32k syscall handle
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Obj` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target obj. |
 | 1 | `Index` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying index. |
-| 2 | `Info` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying info. |
+| 2 | `Info` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying info. |
 | 3 | `Length` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of length. |
 | 4 | `LpnLengthNeeded` | `PULONG` | `in` | `8/4B` | Pointer (`PULONG`) referencing lpn length needed storage. |
 
@@ -26606,12 +26606,12 @@ Graphics and windowing entry `NtUserGetOemBitmapSize` (Win32k syscall handled by
 - **Direct Callees:** `win32kfull!UserSetLastError`, `win32kfull!GetOemBitmapInfoForCurrentThread`
 - **Syscall Reach:** `win32u!NtUserGetOemBitmapSize`
 - **Callers (4 across corpus):** `user32!LoadBmp`, `user32!xxxButtonDrawCheck`, `user32!DrawStateW`, `user32!GetOemCheckboxSize`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetOemBitmapSize(LPARAM Data, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetOemBitmapSize(LPARAM Data, PVOID Flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Data` | `LPARAM` | `inout` | `8/4B` | Pointer (`LPARAM`) referencing data storage. |
-| 1 | `Flags` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtUserGetOemBitmapSize` with Win32k syscall output data. |
+| 1 | `Flags` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtUserGetOemBitmapSize` with Win32k syscall output data. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -26652,14 +26652,14 @@ Graphics and windowing entry `NtUserGetOwnerTransformedMonitorRect` (Win32k sysc
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!??0AtomicExecutionCheck@@QEAA@XZ`, `win32kfull!UserSetLastError`, `win32kfull!?_GetOwnerTransformedMonitorRect@@YAXPEAUtagWND@@PEAUtagMONITOR@@HPEAUtagRECT@@@Z`, `win32kfull!?Disarm@AtomicExecutionCheck@@QEAAXXZ`
 - **Syscall Reach:** `win32u!NtUserGetOwnerTransformedMonitorRect`
 - **Callers (1 across corpus):** `user32!NtUserGetOwnerTransformedMonitorRect_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetOwnerTransformedMonitorRect(HWND WindowHandle, HANDLE MonitorHandle, LONG Value, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetOwnerTransformedMonitorRect(HWND WindowHandle, HANDLE MonitorHandle, LONG Value, PVOID displayResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 | 1 | `MonitorHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target monitor handle. |
 | 2 | `Value` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value. |
-| 3 | `displayResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` display, cursor, or DPI argument consumed by `NtUserGetOwnerTransformedMonitorRect` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
+| 3 | `displayResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` display, cursor, or DPI argument consumed by `NtUserGetOwnerTransformedMonitorRect` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -26679,12 +26679,12 @@ Graphics and windowing entry `NtUserGetPhysicalDeviceRect` (Win32k syscall handl
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!??0AtomicExecutionCheck@@QEAA@XZ`, `win32kfull!UserSetLastError`, `win32kfull!?Disarm@AtomicExecutionCheck@@QEAAXXZ`
 - **Syscall Reach:** `win32u!NtUserGetPhysicalDeviceRect`
 - **Callers (1 across corpus):** `user32!NtUserGetPhysicalDeviceRect_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetPhysicalDeviceRect(ULONG_PTR Enabled, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetPhysicalDeviceRect(ULONG_PTR Enabled, PVOID win32kResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
-| 1 | `win32kResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` Win32k syscall argument consumed by `NtUserGetPhysicalDeviceRect` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
+| 1 | `win32kResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` Win32k syscall argument consumed by `NtUserGetPhysicalDeviceRect` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -26754,13 +26754,13 @@ Graphics and windowing entry `NtUserGetPointerDeviceCursors` (Win32k syscall han
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!??0AtomicExecutionCheck@@QEAA@XZ`, `win32kfull!UserSetLastError`, `win32kfull!_GetPointerDeviceCursors`
 - **Syscall Reach:** `win32u!NtUserGetPointerDeviceCursors`
 - **Callers (1 across corpus):** `user32!NtUserGetPointerDeviceCursors_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetPointerDeviceCursors(ULONG_PTR Enabled, PVOID OutputPointer, PVOID OutputBuffer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetPointerDeviceCursors(ULONG_PTR Enabled, PVOID inputResultPtr, PVOID OutputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
-| 1 | `inputResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` input event or device argument consumed by `NtUserGetPointerDeviceCursors` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `inputResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` input event or device argument consumed by `NtUserGetPointerDeviceCursors` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -26785,7 +26785,7 @@ Graphics and windowing entry `NtUserGetPointerDeviceInputSpace` (Win32k syscall 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -26802,7 +26802,7 @@ Graphics and windowing entry `NtUserGetPointerDeviceOrientation` (Win32k syscall
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserGetPointerDeviceOrientation` (`W32pServiceTable` SSN `0x146B`). Executes `mov r10, rcx; mov eax, 0x146B; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserGetPointerDeviceOrientation` (`8B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kbase!`anonymous namespace'::GetMouseProcessor`, `win32kbase!RtlCopyVolatileMemory`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`, `win32kbase!UserSetLastError`, `win32kbase!HMValidateHandleNoSecure`
+- **Direct Callees:** `win32kbase!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `` win32kbase!`anonymous namespace'::GetMouseProcessor ``, `win32kbase!RtlCopyVolatileMemory`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`, `win32kbase!UserSetLastError`, `win32kbase!HMValidateHandleNoSecure`
 - **Syscall Reach:** `win32u!NtUserGetPointerDeviceOrientation`
 - **Callers (1 across corpus):** `user32!NtUserGetPointerDeviceOrientation_0`
 - **Signature:** `ULONG_PTR NTAPI NtUserGetPointerDeviceOrientation(HANDLE ObjectHandle, PVOID OutputBuffer)`
@@ -26810,7 +26810,7 @@ Graphics and windowing entry `NtUserGetPointerDeviceOrientation` (Win32k syscall
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -26830,13 +26830,13 @@ Graphics and windowing entry `NtUserGetPointerDeviceProperties` (Win32k syscall 
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!??0AtomicExecutionCheck@@QEAA@XZ`, `win32kfull!UserSetLastError`, `win32kfull!RtlCopyVolatileMemory`, `win32kfull!?Disarm@AtomicExecutionCheck@@QEAAXXZ`
 - **Syscall Reach:** `win32u!NtUserGetPointerDeviceProperties`
 - **Callers (1 across corpus):** `user32!NtUserGetPointerDeviceProperties_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetPointerDeviceProperties(ULONG_PTR Enabled, PVOID OutputPointer, PVOID OutputBuffer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetPointerDeviceProperties(ULONG_PTR Enabled, PVOID inputResultPtr, PVOID OutputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
-| 1 | `inputResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` input event or device argument consumed by `NtUserGetPointerDeviceProperties` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `inputResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` input event or device argument consumed by `NtUserGetPointerDeviceProperties` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -26883,12 +26883,12 @@ Graphics and windowing entry `NtUserGetPointerDevices` (Win32k syscall handled b
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!??0AtomicExecutionCheck@@QEAA@XZ`, `win32kfull!?W32AcquirePushLockSharedEx@@YAXPEAVW32_PUSH_LOCK@@K@Z`, `win32kfull!?W32ReleasePushLockSharedEx@@YAXPEAVW32_PUSH_LOCK@@K@Z`, `win32kfull!_GetPointerDeviceInfoProperties`, `win32kfull!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserGetPointerDevices`
 - **Callers (1 across corpus):** `user32!NtUserGetPointerDevices_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetPointerDevices(PVOID OutputPointer, PVOID OutputBuffer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetPointerDevices(PVOID inputResultPtr, PVOID OutputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `inputResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` input event or device argument consumed by `NtUserGetPointerDevices` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 0 | `inputResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` input event or device argument consumed by `NtUserGetPointerDevices` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -26914,7 +26914,7 @@ Graphics and windowing entry `NtUserGetPointerFrameTimes` (Win32k syscall handle
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Enabled` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying enabled. |
 | 1 | `OutputBufferLength` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of output buffer length. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -26962,9 +26962,9 @@ Graphics and windowing entry `NtUserGetPointerInfoList` (Win32k syscall handled 
 | 2 | `Enabled` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying enabled. |
 | 3 | `Enabled2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled2. |
 | 4 | `Enabled3` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled3. |
-| 5 | `EntriesCount` | `PVOID` | `in` | `4/4B` | Count or size value (`PVOID`) specifying the extent of entries count. |
-| 6 | `PointerCount` | `PVOID` | `in` | `4/4B` | Count or size value (`PVOID`) specifying the extent of pointer count. |
-| 7 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 5 | `EntriesCount` | `PVOID` | `in` | `8/4B` | Count or size value (`PVOID`) specifying the extent of entries count. |
+| 6 | `PointerCount` | `PVOID` | `in` | `8/4B` | Count or size value (`PVOID`) specifying the extent of pointer count. |
+| 7 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -27015,7 +27015,7 @@ Graphics and windowing entry `NtUserGetPointerProprietaryId` (Win32k syscall han
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Identifier` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying identifier. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -27156,7 +27156,7 @@ Graphics and windowing entry `NtUserGetProcessUIContextInformation` (Win32k sysc
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ProcessHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target process handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -27316,11 +27316,11 @@ Graphics and windowing entry `NtUserGetRawInputBuffer` (Win32k syscall handled b
 - **Direct Callees:** `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!?GetRawInputBuffer_NoUserCrit@@YAIPEAUtagTHREADINFO@@PEAUtagRAWINPUT@@PEAII@Z`, `win32kfull!?GetRawInputBuffer@RawInput@InputTraceLogging@@SAXIH@Z`, `win32kfull!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserGetRawInputBuffer`
 - **Callers (1 across corpus):** `user32!GetRawInputBuffer`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetRawInputBuffer(PVOID Rawinput, PULONG OutputValue, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetRawInputBuffer(PVOID Rawinput, PULONG inputValueOut, ULONG_PTR inputField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Rawinput` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying rawinput. |
+| 0 | `Rawinput` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying rawinput. |
 | 1 | `inputValueOut` | `PULONG` | `out` | `8/4B` | `PULONG` argument forwarded by `NtUserGetRawInputBuffer` directly into `GetRawInputBuffer_NoUserCrit` (slot 2) during input event or device processing. |
 | 2 | `inputField` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` input event or device argument consumed by `NtUserGetRawInputBuffer` when dispatching through `?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`. |
 
@@ -27342,13 +27342,13 @@ Graphics and windowing entry `NtUserGetRawInputData` (Win32k syscall handled by 
 - **Direct Callees:** `win32kfull!?GRID_CopyHidData@@YAIQEAUtagHIDDATA@@IREAXPEAI@Z`, `win32kfull!?GetRawInputData@RawInput@InputTraceLogging@@SAXPEAXIPEAUtagHIDDATA@@@Z`, `win32kfull!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserGetRawInputData`
 - **Callers (1 across corpus):** `user32!NtUserGetRawInputData_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetRawInputData(ULONG_PTR RawInputDataContext, ULONG Length, PVOID Destination, PULONG OutputValue, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetRawInputData(ULONG_PTR RawInputDataContext, ULONG Length, PVOID Destination, PULONG RawInputBufferSize, ULONG_PTR RawInputHeaderSize)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `RawInputDataContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying raw input data context. |
 | 1 | `Length` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of length. |
-| 2 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
+| 2 | `Destination` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying destination. |
 | 3 | `RawInputBufferSize` | `PULONG` | `out` | `8/4B` | Reserved `PULONG` ABI slot not read by `NtUserGetRawInputData` in input event or device; callers should pass zero for calling-convention compatibility. |
 | 4 | `RawInputHeaderSize` | `ULONG_PTR` | `in` | `8/4B` | Reserved `ULONG_PTR` ABI slot not read by `NtUserGetRawInputData` in input event or device; callers should pass zero for calling-convention compatibility. |
 
@@ -27370,14 +27370,14 @@ Graphics and windowing entry `NtUserGetRawInputDeviceInfo` (Win32k syscall handl
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!??0AtomicExecutionCheck@@QEAA@XZ`, `win32kfull!HMValidateHandleWithDescriptor`, `win32kfull!memmove`, `win32kfull!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserGetRawInputDeviceInfo`
 - **Callers (2 across corpus):** `user32!GetRawInputDeviceInfoA`, `user32!GetRawInputDeviceInfoW`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetRawInputDeviceInfo(HANDLE ObjectHandle, ULONG OperationClass, PVOID OutputBuffer, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetRawInputDeviceInfo(HANDLE ObjectHandle, ULONG OperationClass, PVOID OutputBuffer, PVOID userProbeAddress)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `OperationClass` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying operation class. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 3 | `userProbeAddress` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtUserGetRawInputDeviceInfo` with input event or device output data. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 3 | `userProbeAddress` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtUserGetRawInputDeviceInfo` with input event or device output data. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -27397,12 +27397,12 @@ Graphics and windowing entry `NtUserGetRawInputDeviceList` (Win32k syscall handl
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!??0AtomicExecutionCheck@@QEAA@XZ`, `win32kfull!?W32AcquirePushLockSharedEx@@YAXPEAVW32_PUSH_LOCK@@K@Z`, `win32kfull!UserSetLastError`, `win32kfull!?W32ReleasePushLockSharedEx@@YAXPEAVW32_PUSH_LOCK@@K@Z`
 - **Syscall Reach:** `win32u!NtUserGetRawInputDeviceList`
 - **Callers (1 across corpus):** `user32!NtUserGetRawInputDeviceList_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetRawInputDeviceList(PVOID OutputBuffer, PVOID OutputPointer, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetRawInputDeviceList(PVOID OutputBuffer, PVOID RawInputDeviceCount, ULONG_PTR RawInputDeviceSize)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 1 | `RawInputDeviceCount` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtUserGetRawInputDeviceList` with input event or device output data. |
+| 0 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `RawInputDeviceCount` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtUserGetRawInputDeviceList` with input event or device output data. |
 | 2 | `RawInputDeviceSize` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument (`RawInputDeviceSize`) recovered from cross-module export declaration for input event or device routine `NtUserGetRawInputDeviceList`. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -27484,7 +27484,7 @@ Graphics and windowing entry `NtUserGetRequiredCursorSizes` (Win32k syscall hand
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -27505,12 +27505,12 @@ Graphics and windowing entry `NtUserGetResizeDCompositionSynchronizationObject` 
 - **Direct Callees:** `win32kfull!Feature_SynchronizedLayoutPublicApi__private_IsEnabledDeviceUsageNoInline`, `win32kfull!?GetResizeDCompositionSynchronizationObjectForWindow@@YAHPEAUtagWND@@PEAPEAUCompositionObject@@@Z`, `win32kfull!?GetResizeDCompositionSynchronizationObject@@YAHPEAUHWND__@@PEAPEAUCompositionObject@@@Z`, `win32kfull!UserSetLastStatus`
 - **Syscall Reach:** `win32u!NtUserGetResizeDCompositionSynchronizationObject`
 - **Callers (1 across corpus):** `user32!NtUserGetResizeDCompositionSynchronizationObject_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetResizeDCompositionSynchronizationObject(HWND WindowHandle, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetResizeDCompositionSynchronizationObject(HWND WindowHandle, PVOID win32kResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `win32kResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` Win32k syscall argument consumed by `NtUserGetResizeDCompositionSynchronizationObject` when dispatching through `Feature_SynchronizedLayoutPublicApi__private_IsEnabledDeviceUsageNoInline`. |
+| 1 | `win32kResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` Win32k syscall argument consumed by `NtUserGetResizeDCompositionSynchronizationObject` when dispatching through `Feature_SynchronizedLayoutPublicApi__private_IsEnabledDeviceUsageNoInline`. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -27537,7 +27537,7 @@ Graphics and windowing entry `NtUserGetScrollBarInfo` (Win32k syscall handled by
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd. |
 | 1 | `idObject` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying id object. |
-| 2 | `psbi` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying psbi. |
+| 2 | `psbi` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying psbi. |
 
 - **Returns:** Returns `BOOL`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -27581,7 +27581,7 @@ Graphics and windowing entry `NtUserGetSharedWindowData` (Win32k syscall handled
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtUserGetSharedWindowData`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetSharedWindowData(ULONG_PTR SharedWindowDataContext, ULONG_PTR UnusedArg2, ULONG_PTR UnusedArg3, ULONG_PTR UnusedArg4)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetSharedWindowData(ULONG_PTR SharedWindowDataContext, ULONG_PTR reservedAbiField, ULONG_PTR reservedAbiFieldPrimary, ULONG_PTR reservedAbiFieldSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -27647,12 +27647,12 @@ Graphics and windowing entry `NtUserGetSystemContentRects` (Win32k syscall handl
 - **Internal Behavior / Modes:** Validates writable user-mode buffer via `ProbeForWrite`; Contains WoW64 / 32-bit compatibility path; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `win32kbase!UserSetLastError`, `win32kbase!?GetCount@CContentRects@@SAIXZ`, `win32kbase!WPP_RECORDER_AND_TRACE_SF_`, `win32kbase!memset`, `win32kbase!?GetContentRects@CContentRects@@SA_NIPEAUtagRECT@@PEAI@Z`, `win32kbase!RtlCopyVolatileMemory`, `win32kbase!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtUserGetSystemContentRects`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetSystemContentRects(PVOID OutputPointer, PVOID OutputBuffer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetSystemContentRects(PVOID lpPropMv, PVOID OutputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `lpPropMv` | `PVOID` | `in` | `4/4B` | `PVOID` argument forwarded by `NtUserGetSystemContentRects` directly into `GetCount` (slot 0) during Win32k syscall processing. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 0 | `lpPropMv` | `PVOID` | `in` | `8/4B` | `PVOID` argument forwarded by `NtUserGetSystemContentRects` directly into `GetCount` (slot 0) during Win32k syscall processing. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -27778,7 +27778,7 @@ Graphics and windowing entry `NtUserGetTitleBarInfo` (Win32k syscall handled by 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd. |
-| 1 | `pti` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying pti. |
+| 1 | `pti` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying pti. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -27830,7 +27830,7 @@ Graphics and windowing entry `NtUserGetTouchInputInfo` (Win32k syscall handled b
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 3 | `OutputBufferLength` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of output buffer length. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -27876,12 +27876,12 @@ Graphics and windowing entry `NtUserGetUniformSpaceMapping` (Win32k syscall hand
 - **Direct Callees:** `win32kbase!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kbase!HMValidateSharedHandle`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`, `win32kbase!DrvGetUniformSpaceMapping`
 - **Syscall Reach:** `win32u!NtUserGetUniformSpaceMapping`
 - **Callers (1 across corpus):** `user32!NtUserGetUniformSpaceMapping_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetUniformSpaceMapping(ULONG_PTR UniformSpaceMappingContext, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetUniformSpaceMapping(ULONG_PTR UniformSpaceMappingContext, PVOID win32kResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `UniformSpaceMappingContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying uniform space mapping context. |
-| 1 | `win32kResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` Win32k syscall argument consumed by `NtUserGetUniformSpaceMapping` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
+| 1 | `win32kResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` Win32k syscall argument consumed by `NtUserGetUniformSpaceMapping` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -28050,12 +28050,12 @@ Graphics and windowing entry `NtUserGetWindowBand` (Win32k syscall handled by `w
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserGetWindowBand`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetWindowBand(HWND WindowHandle, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetWindowBand(HWND WindowHandle, PVOID windowResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `windowResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` window handle or state argument consumed by `NtUserGetWindowBand` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
+| 1 | `windowResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` window handle or state argument consumed by `NtUserGetWindowBand` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -28207,8 +28207,8 @@ Graphics and windowing entry `NtUserGetWindowFeedbackSetting` (Win32k syscall ha
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 | 1 | `Enabled` | `BOOLEAN` | `in` | `1/1B` | Value parameter (`BOOLEAN`) specifying enabled. |
 | 2 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
-| 3 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 4 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 3 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 4 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -28229,12 +28229,12 @@ Graphics and windowing entry `NtUserGetWindowMinimizeRect` (Win32k syscall handl
 - **Direct Callees:** `win32kfull!__security_check_cookie`, `win32kfull!??0?$Win32HMThreadLockAlways@UtagHOOK@@@@QEAA@PEAUtagTHREADINFO@@PEAUtagHOOK@@@Z`, `win32kfull!?IsTrayWindow@@YA_NPEBUtagWND@@W4TrayCheckOption@@@Z`, `win32kfull!xxxSendMinRectMessages`, `win32kfull!??1?$Win32HMThreadLockAlways@UtagWND@@@@QEAA@XZ`, `win32kfull!UserSetLastError`, `win32kfull!_GetProp`, `win32kfull!ParkIcon`
 - **Syscall Reach:** `win32u!NtUserGetWindowMinimizeRect`
 - **Callers (1 across corpus):** `user32!NtUserGetWindowMinimizeRect_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserGetWindowMinimizeRect(HWND WindowHandle, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserGetWindowMinimizeRect(HWND WindowHandle, PVOID windowResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `windowResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` window handle or state argument consumed by `NtUserGetWindowMinimizeRect` when dispatching through `__security_check_cookie`. |
+| 1 | `windowResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` window handle or state argument consumed by `NtUserGetWindowMinimizeRect` when dispatching through `__security_check_cookie`. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -28469,13 +28469,13 @@ Graphics and windowing entry `NtUserHardErrorControl` (Win32k syscall handled by
 - **Direct Callees:** `win32kfull!xxxHardErrorControl`
 - **Syscall Reach:** `win32u!NtUserHardErrorControl`
 - **Callers (3 across corpus):** `winsrvext!BoostHardError`, `winsrvext!CheckDefaultDesktop`, `winsrvext!HardErrorHandler`
-- **Signature:** `ULONG_PTR NTAPI NtUserHardErrorControl(ULONG OperationClass, ULONG_PTR UnusedArg2, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserHardErrorControl(ULONG OperationClass, ULONG_PTR reservedAbiField, PVOID win32kFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `OperationClass` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying operation class. |
 | 1 | `reservedAbiField` | `ULONG_PTR` | `in` | `8/4B` | Reserved `ULONG_PTR` ABI slot not read by `NtUserHardErrorControl` in Win32k syscall; callers should pass zero for calling-convention compatibility. |
-| 2 | `win32kFlags` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtUserHardErrorControl` with Win32k syscall output data. |
+| 2 | `win32kFlags` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtUserHardErrorControl` with Win32k syscall output data. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`
@@ -28624,7 +28624,7 @@ Graphics and windowing entry `NtUserHwndQueryRedirectionInfo` (Win32k syscall ha
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 2 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 3 | `Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of length. |
 
@@ -28647,7 +28647,7 @@ Graphics and windowing entry `NtUserHwndSetRedirectionInfo` (Win32k syscall hand
 - **Direct Callees:** `win32kfull!GetStyleWindow`, `win32kfull!RtlCopyFromUser`, `win32kfull!GreSetHwndPresentFlags`, `win32kfull!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserHwndSetRedirectionInfo`
 - **Callers (1 across corpus):** `user32!DwmSetRedirSurfacePresentFlags`
-- **Signature:** `ULONG_PTR NTAPI NtUserHwndSetRedirectionInfo(HWND WindowHandle, ULONG_PTR Parameter, const void* InputBuffer, ULONG_PTR InformationClass)`
+- **Signature:** `ULONG_PTR NTAPI NtUserHwndSetRedirectionInfo(HWND WindowHandle, ULONG_PTR win32kAttribute, const void* InputBuffer, ULONG_PTR InformationClass)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -28798,7 +28798,7 @@ Graphics and windowing entry `NtUserInitThreadCoreMessagingIocp2` (Win32k syscal
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -28818,7 +28818,7 @@ Initializes the target USER window manager state or object; delegates to `win32k
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtUserInitialize`
 - **Callers (1 across corpus):** `winsrvext!UserServerDllInitialization`
-- **Signature:** `ULONG_PTR NTAPI NtUserInitialize(ULONG_PTR InitializeContext, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserInitialize(ULONG_PTR InitializeContext, ULONG_PTR win32kAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -28848,9 +28848,9 @@ Graphics and windowing entry `NtUserInitializeClientPfnArrays` (Win32k syscall h
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `InputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying input buffer. |
-| 1 | `InputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying input buffer2. |
-| 2 | `InputBuffer3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying input buffer3. |
+| 0 | `InputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying input buffer. |
+| 1 | `InputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying input buffer2. |
+| 2 | `InputBuffer3` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying input buffer3. |
 | 3 | `InputBuffer3Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of input buffer3 length. |
 
 - **Returns:** Returns `ULONG_PTR`.
@@ -28868,15 +28868,15 @@ Graphics and windowing entry `NtUserInitializeGenericHidInjection` (Win32k sysca
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserInitializeGenericHidInjection` (`W32pServiceTable` SSN `0x14AE`). Executes `mov r10, rcx; mov eax, 0x14AE; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserInitializeGenericHidInjection` (`8B` stack cleanup).
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!memset`, `win32kbase!RIMIDECheckInjectionCapability`, `win32kbase!WPP_RECORDER_AND_TRACE_SF_`, `win32kbase!UserSetLastError`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!memset`, `win32kbase!RIMIDECheckInjectionCapability`, `win32kbase!WPP_RECORDER_AND_TRACE_SF_`, `win32kbase!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserInitializeGenericHidInjection`
 - **Callers (1 across corpus):** `user32!NtUserInitializeGenericHidInjection_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserInitializeGenericHidInjection(ULONG_PTR GenericHidInjectionContext, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserInitializeGenericHidInjection(ULONG_PTR GenericHidInjectionContext, PVOID inputResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `GenericHidInjectionContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying generic hid injection context. |
-| 1 | `inputResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` input event or device argument consumed by `NtUserInitializeGenericHidInjection` when dispatching through `UserCritInternal::`anonymous namespace'::EnterCritInternal`. |
+| 1 | `inputResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` input event or device argument consumed by `NtUserInitializeGenericHidInjection` when dispatching through `UserCritInternal::`anonymous namespace'::EnterCritInternal`. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_DEVICE_BUSY`
@@ -28893,10 +28893,10 @@ Graphics and windowing entry `NtUserInitializeInputDeviceInjection` (Win32k sysc
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserInitializeInputDeviceInjection` (`W32pServiceTable` SSN `0x14AF`). Executes `mov r10, rcx; mov eax, 0x14AF; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserInitializeInputDeviceInjection` (`28B` stack cleanup).
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!RIMIDECheckInjectionCapability`, `win32kbase!WPP_RECORDER_AND_TRACE_SF_`, `win32kbase!HMValidateSharedHandle`, `win32kbase!?Win32AllocPoolWithQuotaZInitImpl@@YAPEAX_K0K@Z`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!RIMIDECheckInjectionCapability`, `win32kbase!WPP_RECORDER_AND_TRACE_SF_`, `win32kbase!HMValidateSharedHandle`, `win32kbase!?Win32AllocPoolWithQuotaZInitImpl@@YAPEAX_K0K@Z`
 - **Syscall Reach:** `win32u!NtUserInitializeInputDeviceInjection`
 - **Callers (1 across corpus):** `user32!NtUserInitializeInputDeviceInjection_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserInitializeInputDeviceInjection(SIZE_T NumberOfBytes, SIZE_T NumberOfBytes2, const void* InputBuffer, ULONG OptionValue, ULONG_PTR Enabled, ULONG_PTR Parameter, PULONG64 OutputValue64)`
+- **Signature:** `ULONG_PTR NTAPI NtUserInitializeInputDeviceInjection(SIZE_T NumberOfBytes, SIZE_T NumberOfBytes2, const void* InputBuffer, ULONG inputOptions, ULONG_PTR Enabled, ULONG_PTR inputAuxData, PULONG64 CurrentThread)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -28999,10 +28999,10 @@ Graphics and windowing entry `NtUserInjectDeviceInput` (Win32k syscall handled b
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserInjectDeviceInput` (`W32pServiceTable` SSN `0x14B2`). Executes `mov r10, rcx; mov eax, 0x14B2; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserInjectDeviceInput` (`12B` stack cleanup).
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
-- **Direct Callees:** `win32kbase!WPP_RECORDER_AND_TRACE_SF_qqd`, `win32kbase!??0ThreadLockedPerfRegion@InputTraceLogging@@QEAA@PEBDPEBU01@@Z`, `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!WPP_RECORDER_AND_TRACE_SF_`, `win32kbase!UserSetLastError`
+- **Direct Callees:** `win32kbase!WPP_RECORDER_AND_TRACE_SF_qqd`, `win32kbase!??0ThreadLockedPerfRegion@InputTraceLogging@@QEAA@PEBDPEBU01@@Z`, `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!WPP_RECORDER_AND_TRACE_SF_`, `win32kbase!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserInjectDeviceInput`
 - **Callers (1 across corpus):** `user32!NtUserInjectDeviceInput_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserInjectDeviceInput(HANDLE ObjectHandle, const void* Source, ULONG OptionValue)`
+- **Signature:** `ULONG_PTR NTAPI NtUserInjectDeviceInput(HANDLE ObjectHandle, const void* Source, ULONG inputOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -29106,7 +29106,7 @@ Graphics and windowing entry `NtUserInjectMouseInput` (Win32k syscall handled by
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserInjectMouseInput` (`W32pServiceTable` SSN `0x14B6`). Executes `mov r10, rcx; mov eax, 0x14B6; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserInjectMouseInput` (`8B` stack cleanup).
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
-- **Direct Callees:** `win32kbase!WPP_RECORDER_AND_TRACE_SF_qd`, `win32kbase!??0ThreadLockedPerfRegion@InputTraceLogging@@QEAA@PEBDPEBU01@@Z`, `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?Win32AllocPoolWithQuotaZInitImpl@@YAPEAX_K0K@Z`, `win32kbase!RtlCopyVolatileMemory`
+- **Direct Callees:** `win32kbase!WPP_RECORDER_AND_TRACE_SF_qd`, `win32kbase!??0ThreadLockedPerfRegion@InputTraceLogging@@QEAA@PEBDPEBU01@@Z`, `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?Win32AllocPoolWithQuotaZInitImpl@@YAPEAX_K0K@Z`, `win32kbase!RtlCopyVolatileMemory`
 - **Syscall Reach:** `win32u!NtUserInjectMouseInput`
 - **Callers (1 across corpus):** `user32!NtUserInjectMouseInput_0`
 - **Signature:** `ULONG_PTR NTAPI NtUserInjectMouseInput(const void* InputBuffer, ULONG_PTR Length)`
@@ -29131,7 +29131,7 @@ Graphics and windowing entry `NtUserInjectPointerInput` (Win32k syscall handled 
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserInjectPointerInput` (`W32pServiceTable` SSN `0x14B7`). Executes `mov r10, rcx; mov eax, 0x14B7; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserInjectPointerInput` (`12B` stack cleanup).
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
-- **Direct Callees:** `win32kbase!WPP_RECORDER_AND_TRACE_SF_qqd`, `win32kbase!??0ThreadLockedPerfRegion@InputTraceLogging@@QEAA@PEBDPEBU01@@Z`, `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!WPP_RECORDER_AND_TRACE_SF_`, `win32kbase!UserSetLastError`
+- **Direct Callees:** `win32kbase!WPP_RECORDER_AND_TRACE_SF_qqd`, `win32kbase!??0ThreadLockedPerfRegion@InputTraceLogging@@QEAA@PEBDPEBU01@@Z`, `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!WPP_RECORDER_AND_TRACE_SF_`, `win32kbase!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserInjectPointerInput`
 - **Callers (1 across corpus):** `user32!NtUserInjectPointerInput_0`
 - **Signature:** `ULONG_PTR NTAPI NtUserInjectPointerInput(HANDLE ObjectHandle, const void* InputBuffer, ULONG_PTR PointerInputData)`
@@ -29191,7 +29191,7 @@ Graphics and windowing entry `NtUserInjectTouchpadAction` (Win32k syscall handle
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Device` | `HSYNTHETICPOINTERDEVICE` | `in` | `4/4B` | Value parameter (`HSYNTHETICPOINTERDEVICE`) specifying device. |
+| 0 | `Device` | `HSYNTHETICPOINTERDEVICE` | `in` | `8/4B` | Value parameter (`HSYNTHETICPOINTERDEVICE`) specifying device. |
 | 1 | `action` | `TOUCHPAD_ACTION` | `in` | `4/4B` | Value parameter (`TOUCHPAD_ACTION`) specifying action. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -29212,7 +29212,7 @@ Graphics and windowing entry `NtUserInteractiveControlQueryUsage` (Win32k syscal
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!?Instance@InteractiveControlManager@@SAPEAV1@XZ`, `win32kfull!?GetReportExtendedUsage@InteractiveControlManager@@QEAAJKKGGGPEAJ@Z`
 - **Syscall Reach:** `win32u!NtUserInteractiveControlQueryUsage`
 - **Callers (1 across corpus):** `user32!NtUserInteractiveControlQueryUsage_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserInteractiveControlQueryUsage(ULONG Value, USHORT WordValue, USHORT WordValue2, USHORT WordValue3, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserInteractiveControlQueryUsage(ULONG Value, USHORT WordValue, USHORT WordValue2, USHORT WordValue3, PVOID win32kResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -29220,7 +29220,7 @@ Graphics and windowing entry `NtUserInteractiveControlQueryUsage` (Win32k syscal
 | 1 | `WordValue` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying word value. |
 | 2 | `WordValue2` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying word value2. |
 | 3 | `WordValue3` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying word value3. |
-| 4 | `win32kResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` Win32k syscall argument consumed by `NtUserInteractiveControlQueryUsage` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
+| 4 | `win32kResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` Win32k syscall argument consumed by `NtUserInteractiveControlQueryUsage` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -29306,7 +29306,7 @@ Graphics and windowing entry `NtUserInternalToUnicode` (Win32k syscall handled b
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtUserInternalToUnicode`
-- **Signature:** `ULONG_PTR NTAPI NtUserInternalToUnicode(ULONG_PTR UnusedParam1, ULONG_PTR UnusedArg2, ULONG_PTR UnusedArg3, ULONG_PTR UnusedArg4, ULONG_PTR UnusedArg5, ULONG_PTR UnusedArg6)`
+- **Signature:** `ULONG_PTR NTAPI NtUserInternalToUnicode(ULONG_PTR UnusedParam1, ULONG_PTR reservedAbiField, ULONG_PTR reservedAbiFieldPrimary, ULONG_PTR reservedAbiFieldSecondary, ULONG_PTR reservedAbiFieldTertiary, ULONG_PTR reservedAbiFieldQuaternary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -29717,7 +29717,7 @@ Graphics and windowing entry `NtUserKillSystemTimer` (Win32k syscall handled by 
 - **Direct Callees:** `win32kfull!?ValidateReceivingHwnd@@YAPEAUtagWND@@PEAUHWND__@@W4ValidateHwndCheck@@@Z`, `win32kfull!??$Win32HM_LockIntoThread@$0A@@@YAXPEAUtagTHREADINFO@@PEAU_HEAD@@PEAU_Win32HMThreadLockItem@@@Z`, `win32kfull!FindTimer`, `win32kfull!??1?$Win32HMThreadLockAlways@UtagWND@@@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtUserKillSystemTimer`
 - **Callers (3 across corpus):** `user32!Scrollbar::EndScroll`, `user32!MLEditWndProc`, `user32!MLMouseMotion`
-- **Signature:** `BOOL NTAPI NtUserKillSystemTimer(HWND WindowHandle, ULONG_PTR Parameter)`
+- **Signature:** `BOOL NTAPI NtUserKillSystemTimer(HWND WindowHandle, ULONG_PTR IDEvent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -29863,7 +29863,7 @@ Graphics and windowing entry `NtUserLoadKeyboardLayoutEx` (Win32k syscall handle
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserLoadKeyboardLayoutEx` (`W32pServiceTable` SSN `0x14CE`). Executes `mov r10, rcx; mov eax, 0x14CE; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserLoadKeyboardLayoutEx` (`32B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!memset`, `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!UserSetLastError`, `win32kbase!ApiSetEditionGetProcessWindowStation`, `win32kbase!?RtlStringCchCopyNW@@YAJPEAG_KPEBG1@Z`
+- **Direct Callees:** `win32kbase!memset`, `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!UserSetLastError`, `win32kbase!ApiSetEditionGetProcessWindowStation`, `win32kbase!?RtlStringCchCopyNW@@YAJPEAG_KPEBG1@Z`
 - **Syscall Reach:** `win32u!NtUserLoadKeyboardLayoutEx`
 - **Callers (1 across corpus):** `user32!_LoadKeyboardLayoutEx`
 - **Signature:** `ULONG_PTR NTAPI NtUserLoadKeyboardLayoutEx(ULONG_PTR Callback, ULONG CallbackContext, ULONG CallbackContext2, PVOID KbdtableMultInternal, HKL KeyboardLayout, const ULONG* InputBuffer, ULONG InputBufferLength, ULONG Flags)`
@@ -29873,7 +29873,7 @@ Graphics and windowing entry `NtUserLoadKeyboardLayoutEx` (Win32k syscall handle
 | 0 | `Callback` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying callback. |
 | 1 | `CallbackContext` | `ULONG` | `in, opt` | `4/4B` | Value parameter (`ULONG`) specifying callback context. |
 | 2 | `CallbackContext2` | `ULONG` | `in, opt` | `4/4B` | Value parameter (`ULONG`) specifying callback context2. |
-| 3 | `KbdtableMultInternal` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying kbdtable mult internal. |
+| 3 | `KbdtableMultInternal` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying kbdtable mult internal. |
 | 4 | `KeyboardLayout` | `HKL` | `in, opt` | `8/4B` | Value parameter (`HKL`) specifying keyboard layout. |
 | 5 | `InputBuffer` | `const ULONG*` | `in` | `8/4B` | Read-only pointer (`const ULONG*`) supplying input buffer input data. |
 | 6 | `InputBufferLength` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of input buffer length. |
@@ -30039,12 +30039,12 @@ Graphics and windowing entry `NtUserLogicalToPerMonitorDPIPhysicalPoint` (Win32k
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!UserSetLastError`, `win32kfull!?DCEPtInRect@@YA_NPEBUtagRECT@@UtagPOINT@@@Z`
 - **Syscall Reach:** `win32u!NtUserLogicalToPerMonitorDPIPhysicalPoint`
 - **Callers (1 across corpus):** `user32!NtUserLogicalToPerMonitorDPIPhysicalPoint_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserLogicalToPerMonitorDPIPhysicalPoint(PVOID WindowHandle, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserLogicalToPerMonitorDPIPhysicalPoint(PVOID WindowHandle, PVOID perMonitorDPIPhysicalPoint)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `WindowHandle` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying window handle. |
-| 1 | `perMonitorDPIPhysicalPoint` | `PVOID` | `out` | `4/4B` | `PVOID` argument forwarded by `NtUserLogicalToPerMonitorDPIPhysicalPoint` directly into `UserSessionSwitchLeaveCrit` (slot 0) during display, cursor, or DPI processing. |
+| 0 | `WindowHandle` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying window handle. |
+| 1 | `perMonitorDPIPhysicalPoint` | `PVOID` | `out` | `8/4B` | `PVOID` argument forwarded by `NtUserLogicalToPerMonitorDPIPhysicalPoint` directly into `UserSessionSwitchLeaveCrit` (slot 0) during display, cursor, or DPI processing. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -30064,12 +30064,12 @@ Graphics and windowing entry `NtUserLogicalToPhysicalDpiPointForWindow` (Win32k 
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!UserSetLastError`, `win32kfull!LogicalToPhysicalInPlaceRectWithSubpixel`
 - **Syscall Reach:** `win32u!NtUserLogicalToPhysicalDpiPointForWindow`
 - **Callers (1 across corpus):** `user32!NtUserLogicalToPhysicalDpiPointForWindow_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserLogicalToPhysicalDpiPointForWindow(HWND WindowHandle, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserLogicalToPhysicalDpiPointForWindow(HWND WindowHandle, PVOID displayResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `displayResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` display, cursor, or DPI argument consumed by `NtUserLogicalToPhysicalDpiPointForWindow` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
+| 1 | `displayResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` display, cursor, or DPI argument consumed by `NtUserLogicalToPhysicalDpiPointForWindow` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -30141,7 +30141,7 @@ Graphics and windowing entry `NtUserMNDragOver` (Win32k syscall handled by `win3
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Point` | `PPOINT` | `in` | `8/4B` | Pointer (`PPOINT`) referencing point storage. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -30188,14 +30188,14 @@ Graphics and windowing entry `NtUserMagGetContextInformation` (Win32k syscall ha
 - **Direct Callees:** `win32kfull!memset_0`, `win32kfull!UserSetLastError`, `win32kfull!__security_check_cookie`, `win32kfull!Feature_MagnifierFeedbackDisplayCoordinates__private_IsEnabledDeviceUsageNoInline`, `win32kfull!RtlCopyFromUser`, `win32kfull!Feature_Magnifier_PerMonitorScale__private_IsEnabledDeviceUsageNoInline`, `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!MagGetLensContextInformation`
 - **Syscall Reach:** `win32u!NtUserMagGetContextInformation`
 - **Callers (7 across corpus):** `user32!GetMagnificationDesktopColorEffect`, `user32!GetMagnificationDesktopMagnification`, `user32!GetMagnificationDesktopMonitorMagnification`, `user32!GetMagnificationDesktopSamplingMode`, `user32!GetMagnificationInputTransform`, `user32!GetMagnificationInputTransformForMonitor`
-- **Signature:** `ULONG_PTR NTAPI NtUserMagGetContextInformation(HWND WindowHandle, ULONG OperationClass, const void* InputBuffer, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserMagGetContextInformation(HWND WindowHandle, ULONG OperationClass, const void* InputBuffer, PVOID userProbeAddress)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 | 1 | `OperationClass` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying operation class. |
 | 2 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 3 | `userProbeAddress` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtUserMagGetContextInformation` with Win32k syscall output data. |
+| 3 | `userProbeAddress` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtUserMagGetContextInformation` with Win32k syscall output data. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_BUFFER_SIZE`
@@ -30276,7 +30276,7 @@ Graphics and windowing entry `NtUserMapPointsByVisualIdentifier` (Win32k syscall
 | 1 | `InputBuffer2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer2 input data. |
 | 2 | `InputData` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying input data. |
 | 3 | `InputBuffer3` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer3 input data. |
-| 4 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 4 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`
@@ -30593,7 +30593,7 @@ Graphics and windowing entry `NtUserNavigateFocus` (Win32k syscall handled by `w
 - **Direct Callees:** `win32kfull!??$Win32HM_LockIntoThread@$0A@@@YAXPEAUtagTHREADINFO@@PEAU_HEAD@@PEAU_Win32HMThreadLockItem@@@Z`, `win32kfull!?CompositeAppHasForeground@CoreWindowProp@@SAHPEBUtagWND@@@Z`, `win32kfull!UserSetLastError`, `win32kfull!??1?$Win32HMThreadLockAlways@UtagWND@@@@QEAA@XZ`, `win32kfull!?GetCompositeAppFrameWindowOrSelf@CoreWindowProp@@SAPEAUtagWND@@PEBU2@@Z`, `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!_GetTopLevelWindow`, `win32kfull!?IsPwndComponentWebview@@YA_NPEBUtagWND@@@Z`
 - **Syscall Reach:** `win32u!NtUserNavigateFocus`
 - **Callers (1 across corpus):** `user32!NtUserNavigateFocus_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserNavigateFocus(HWND WindowHandle, ULONG_PTR UnusedArg2)`
+- **Signature:** `ULONG_PTR NTAPI NtUserNavigateFocus(HWND WindowHandle, ULONG_PTR reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -30618,7 +30618,7 @@ Graphics and windowing entry `NtUserNlsKbdSendIMENotification` (Win32k syscall h
 - **Synchronization / Locks:** `EnterCrit`
 - **Syscall Reach:** `win32u!NtUserNlsKbdSendIMENotification`
 - **Callers (1 across corpus):** `f3ahvoas!FujitsuOyayubiControl`
-- **Signature:** `ULONG_PTR NTAPI NtUserNlsKbdSendIMENotification(ULONG_PTR Parameter, ULONG_PTR Parameter2)`
+- **Signature:** `ULONG_PTR NTAPI NtUserNlsKbdSendIMENotification(ULONG_PTR ImeOpen, ULONG_PTR ImeConversion)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -30671,7 +30671,7 @@ Graphics and windowing entry `NtUserNotifyOverlayWindow` (Win32k syscall handled
 - **Direct Callees:** `win32kfull!?ValidateReceivingHwnd@@YAPEAUtagWND@@PEAUHWND__@@W4ValidateHwndCheck@@@Z`, `win32kfull!??$Win32HM_LockIntoThread@$0A@@@YAXPEAUtagTHREADINFO@@PEAU_HEAD@@PEAU_Win32HMThreadLockItem@@@Z`, `win32kfull!_NotifyOverlayWindow`, `win32kfull!??1?$Win32HMThreadLockAlways@UtagWND@@@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtUserNotifyOverlayWindow`
 - **Callers (1 across corpus):** `user32!NotifyOverlayWindow`
-- **Signature:** `ULONG_PTR NTAPI NtUserNotifyOverlayWindow(HWND WindowHandle, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserNotifyOverlayWindow(HWND WindowHandle, ULONG_PTR Enable)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -30696,7 +30696,7 @@ Graphics and windowing entry `NtUserNotifyProcessCreate` (Win32k syscall handled
 - **Synchronization / Locks:** `EnterCrit`
 - **Direct Callees:** `win32kfull!?Arm@AtomicExecutionCheck@@QEAAXXZ`, `win32kfull!?xxxUserNotifyProcessCreate@@YAJKW4_NotifyProcessCreateHints@@@Z`, `win32kfull!?Disarm@AtomicExecutionCheck@@QEAAXXZ`
 - **Syscall Reach:** `win32u!NtUserNotifyProcessCreate`
-- **Signature:** `ULONG_PTR NTAPI NtUserNotifyProcessCreate(ULONG_PTR ProcessCreateContext, ULONG_PTR UnusedArg2, ULONG_PTR UnusedArg3, ULONG Flags)`
+- **Signature:** `ULONG_PTR NTAPI NtUserNotifyProcessCreate(ULONG_PTR ProcessCreateContext, ULONG_PTR reservedAbiField, ULONG_PTR reservedAbiFieldPrimary, ULONG Flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -30751,7 +30751,7 @@ Graphics and windowing entry `NtUserOpenClipboard` (Win32k syscall handled by `w
 - **Direct Callees:** `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!Feature_OpenClipboardByAc__private_IsEnabledDeviceUsageNoInline`, `win32kfull!?ForegroundInputOwnerMatch@@YAHPEBUtagTHREADINFO@@H@Z`, `win32kfull!_tlgKeywordOn`, `win32kfull!??$Write@U?$_tlgWrapperByVal@$07@@U?$_tlgWrapSz@D@@U?$_tlgWrapperByVal@$03@@U?$_tlgWrapSz@G@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBX1IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteAgg@@YAJ011I2@ZPEBX@@SAJPEBU_tlgProvider_t@@PEBX1AEBU?$_tlgWrapperByVal@$07@@AEBU?$_tlgWrapSz@D@@AEBU?$_tlgWrapperByVal@$03@@AEBU?$_tlgWrapSz@G@@@Z`, `win32kfull!UserSetLastError`, `win32kfull!??$Write@U?$_tlgWrapSz@D@@U?$_tlgWrapperByVal@$03@@U?$_tlgWrapSz@G@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@D@@AEBU?$_tlgWrapperByVal@$03@@AEBU?$_tlgWrapSz@G@@@Z`, `win32kfull!??0?$Win32HMThreadLockBase@UtagWND@@$00$0A@@@QEAA@PEAUtagWND@@@Z`
 - **Syscall Reach:** `win32u!NtUserOpenClipboard`
 - **Callers (1 across corpus):** `user32!OpenClipboard`
-- **Signature:** `BOOL NTAPI NtUserOpenClipboard(HWND WindowHandle, PULONG OutputValue)`
+- **Signature:** `BOOL NTAPI NtUserOpenClipboard(HWND WindowHandle, PULONG tlgWrapperByVal2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -30830,7 +30830,7 @@ Graphics and windowing entry `NtUserOpenThreadDesktop` (Win32k syscall handled b
 - **Direct Callees:** `win32kfull!_OpenThreadDesktop`, `win32kfull!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserOpenThreadDesktop`
 - **Callers (1 across corpus):** `user32!NtUserOpenThreadDesktop_0`
-- **Signature:** `BOOL NTAPI NtUserOpenThreadDesktop(HANDLE ThreadId, ULONG_PTR Parameter, ULONG_PTR Parameter2, ULONG_PTR Parameter3)`
+- **Signature:** `BOOL NTAPI NtUserOpenThreadDesktop(HANDLE ThreadId, ULONG_PTR ch, ULONG_PTR desktopControl, ULONG_PTR desktopExtent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -30909,7 +30909,7 @@ Graphics and windowing entry `NtUserPaintMenuBar` (Win32k syscall handled by `wi
 - **Direct Callees:** `win32kfull!??$Win32HM_LockIntoThread@$0A@@@YAXPEAUtagTHREADINFO@@PEAU_HEAD@@PEAU_Win32HMThreadLockItem@@@Z`, `win32kfull!AreUserModeMenusEnabled`, `win32kfull!xxxPaintMenuBar`, `win32kfull!UserSetLastError`, `win32kfull!??1?$Win32HMThreadLockAlways@UtagWND@@@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtUserPaintMenuBar`
 - **Callers (1 across corpus):** `user32!PaintMenuBar`
-- **Signature:** `ULONG_PTR NTAPI NtUserPaintMenuBar(HWND WindowHandle, HDC DcHandle, ULONG_PTR Parameter, ULONG_PTR Parameter2, ULONG_PTR Parameter3, ULONG Flags)`
+- **Signature:** `ULONG_PTR NTAPI NtUserPaintMenuBar(HWND WindowHandle, HDC DcHandle, ULONG_PTR WindowBordersForDpi, ULONG_PTR menuLength, ULONG_PTR menuLengthPrimary, ULONG Flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -30970,8 +30970,8 @@ Graphics and windowing entry `NtUserPeekMessage` (Win32k syscall handled by `win
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Message` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying message. |
-| 1 | `Window` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying window. |
+| 0 | `Message` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying message. |
+| 1 | `Window` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying window. |
 | 2 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 3 | `ObjectHandle2` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle2. |
 | 4 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
@@ -30995,12 +30995,12 @@ Graphics and windowing entry `NtUserPerMonitorDPIPhysicalToLogicalPoint` (Win32k
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!UserSetLastError`, `win32kfull!?DCEPtInRect@@YA_NPEBUtagRECT@@UtagPOINT@@@Z`
 - **Syscall Reach:** `win32u!NtUserPerMonitorDPIPhysicalToLogicalPoint`
 - **Callers (1 across corpus):** `user32!NtUserPerMonitorDPIPhysicalToLogicalPoint_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserPerMonitorDPIPhysicalToLogicalPoint(PVOID WindowHandle, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserPerMonitorDPIPhysicalToLogicalPoint(PVOID WindowHandle, PVOID displayResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `WindowHandle` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying window handle. |
-| 1 | `displayResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` display, cursor, or DPI argument consumed by `NtUserPerMonitorDPIPhysicalToLogicalPoint` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
+| 0 | `WindowHandle` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying window handle. |
+| 1 | `displayResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` display, cursor, or DPI argument consumed by `NtUserPerMonitorDPIPhysicalToLogicalPoint` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -31020,12 +31020,12 @@ Graphics and windowing entry `NtUserPhysicalToLogicalDpiPointForWindow` (Win32k 
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!UserSetLastError`, `win32kfull!PhysicalToLogicalInPlaceRectWithSubpixel`
 - **Syscall Reach:** `win32u!NtUserPhysicalToLogicalDpiPointForWindow`
 - **Callers (1 across corpus):** `user32!NtUserPhysicalToLogicalDpiPointForWindow_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserPhysicalToLogicalDpiPointForWindow(HWND WindowHandle, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserPhysicalToLogicalDpiPointForWindow(HWND WindowHandle, PVOID displayResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `displayResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` display, cursor, or DPI argument consumed by `NtUserPhysicalToLogicalDpiPointForWindow` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
+| 1 | `displayResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` display, cursor, or DPI argument consumed by `NtUserPhysicalToLogicalDpiPointForWindow` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -31092,7 +31092,7 @@ Graphics and windowing entry `NtUserPostKeyboardInputMessage` (Win32k syscall ha
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserPostKeyboardInputMessage` (`W32pServiceTable` SSN `0x14F0`). Executes `mov r10, rcx; mov eax, 0x14F0; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserPostKeyboardInputMessage` (`12B` stack cleanup).
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?IsCurrentProcessDwm@@YAHXZ`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`, `win32kbase!RtlCopyFromUser`, `win32kbase!?HandleLeftRightVKs@CKeyboardProcessor@@SAEE@Z`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?IsCurrentProcessDwm@@YAHXZ`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`, `win32kbase!RtlCopyFromUser`, `win32kbase!?HandleLeftRightVKs@CKeyboardProcessor@@SAEE@Z`
 - **Syscall Reach:** `win32u!NtUserPostKeyboardInputMessage`
 - **Callers (1 across corpus):** `ism!InputServiceProxy::SendKeyboardEvent`
 - **Signature:** `BOOL NTAPI NtUserPostKeyboardInputMessage(ULONG_PTR KeyboardInputMessageContext, const void* InputBuffer, ULONG_PTR Length)`
@@ -31256,7 +31256,7 @@ Graphics and windowing entry `NtUserProcessConnect` (Win32k syscall handled by `
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ProcessHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target process handle. |
 | 1 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`
@@ -31327,7 +31327,7 @@ Graphics and windowing entry `NtUserPromotePointer` (Win32k syscall handled by `
 - **Direct Callees:** `win32kfull!xxxPromotePointerToMouse`, `win32kfull!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserPromotePointer`
 - **Callers (3 across corpus):** `user32!CallNaturalInputHandler`, `user32!UserCallWinProcCheckWow`, `user32!NtUserPromotePointer_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserPromotePointer(WPARAM Param, ULONG Flags)`
+- **Signature:** `ULONG_PTR NTAPI NtUserPromotePointer(WPARAM inputSubject, ULONG Flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -31387,15 +31387,15 @@ Graphics and windowing entry `NtUserQueryDisplayConfig` (Win32k syscall handled 
 - **Direct Callees:** `win32kbase!??0?$Win32RawLockedNtObject@UtagDESKTOP@@@@QEAA@XZ`, `win32kbase!??0MaybeEnterLeaveCritSharedOnly@@QEAA@_N@Z`, `win32kbase!?CreateWithUserCritHeld@DISPLAYCONFIG_USER_SESSION_STATE@@SA?AV1@XZ`, `win32kbase!UserIsWddmConnectedSession`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!?Win32AllocPoolWithQuotaZInitImpl@@YAPEAX_K0K@Z`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`, `win32kbase!??1?$Win32RawLockedNtObject@UtagDESKTOP@@@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtUserQueryDisplayConfig`
 - **Callers (2 across corpus):** `user32!QueryDisplayConfig`, `user32!QueryDisplayConfig2`
-- **Signature:** `ULONG_PTR NTAPI NtUserQueryDisplayConfig(ULONG Flags, PULONG OutputValue, PVOID OutputBuffer, PVOID OutputBuffer2, PVOID OutputBuffer3)`
+- **Signature:** `ULONG_PTR NTAPI NtUserQueryDisplayConfig(ULONG Flags, PULONG displayValueOut, PVOID OutputBuffer, PVOID OutputBuffer2, PVOID OutputBuffer3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 | 1 | `displayValueOut` | `PULONG` | `out` | `8/4B` | Writable `PULONG` destination populated by `NtUserQueryDisplayConfig` with display, cursor, or DPI output data. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 3 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
-| 4 | `OutputBuffer3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer3. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 3 | `OutputBuffer2` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer2. |
+| 4 | `OutputBuffer3` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer3. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NOT_SUPPORTED`, `STATUS_ACCESS_DENIED`, `STATUS_UNSUCCESSFUL`
@@ -31422,7 +31422,7 @@ Graphics and windowing entry `NtUserQueryInformationThread` (Win32k syscall hand
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ProcessHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target process handle. |
 | 1 | `OperationClass` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying operation class. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 3 | `OutputBufferLength` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of output buffer length. |
 
 - **Returns:** Returns `ULONG_PTR`.
@@ -31511,7 +31511,7 @@ Graphics and windowing entry `NtUserRaiseLowerShellWindow` (Win32k syscall handl
 - **Direct Callees:** `win32kfull!??$Win32HM_LockIntoThread@$0A@@@YAXPEAUtagTHREADINFO@@PEAU_HEAD@@PEAU_Win32HMThreadLockItem@@@Z`, `win32kfull!SetOrClrWF`, `win32kfull!?xxxSetForegroundWindowWithOptions@@YA_NPEAUtagWND@@W4ForegroundChangeAllowPolicy@@W4SetForegroundBehaviors@@W4SetForegroundEffects@@@Z`, `win32kfull!xxxSetWindowPos`, `win32kfull!UserSetLastError`, `win32kfull!??1?$Win32HMThreadLockAlways@UtagWND@@@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtUserRaiseLowerShellWindow`
 - **Callers (1 across corpus):** `user32!NtUserRaiseLowerShellWindow_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserRaiseLowerShellWindow(HWND WindowHandle, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserRaiseLowerShellWindow(HWND WindowHandle, ULONG_PTR SetWithOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -31563,12 +31563,12 @@ Graphics and windowing entry `NtUserRealInternalGetMessage` (Win32k syscall hand
 - **Direct Callees:** `win32kfull!xxxRealInternalGetMessage`, `win32kfull!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserRealInternalGetMessage`
 - **Callers (1 across corpus):** `user32!NtUserRealInternalGetMessage_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserRealInternalGetMessage(PVOID OutputPointer, PVOID Window, HANDLE ObjectHandle, HANDLE ObjectHandle2, ULONG Flags, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserRealInternalGetMessage(PVOID userProbeAddress, PVOID Window, HANDLE ObjectHandle, HANDLE ObjectHandle2, ULONG Flags, ULONG_PTR messageAuxData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `userProbeAddress` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtUserRealInternalGetMessage` with window message or hook output data. |
-| 1 | `Window` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying window. |
+| 0 | `userProbeAddress` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtUserRealInternalGetMessage` with window message or hook output data. |
+| 1 | `Window` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying window. |
 | 2 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 3 | `ObjectHandle2` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle2. |
 | 4 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
@@ -31593,7 +31593,7 @@ Graphics and windowing entry `NtUserRealWaitMessageEx` (Win32k syscall handled b
 - **Direct Callees:** `win32kfull!UserSetLastError`, `win32kfull!?IsInsideMPH@@YAHXZ`, `win32kfull!xxxSleepThread2`
 - **Syscall Reach:** `win32u!NtUserRealWaitMessageEx`
 - **Callers (1 across corpus):** `user32!NtUserRealWaitMessageEx_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserRealWaitMessageEx(ULONG Flags, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserRealWaitMessageEx(ULONG Flags, ULONG_PTR messageAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -31768,7 +31768,7 @@ Graphics and windowing entry `NtUserRegisterBSDRWindow` (Win32k syscall handled 
 - **Direct Callees:** `win32kfull!UserSetLastError`, `win32kfull!?PostEventMessageEx@@YAHPEAUtagTHREADINFO@@PEAUtagQ@@KPEAUtagWND@@I_K_JPEAUtagINPUT_MESSAGE_SOURCE@@@Z`
 - **Syscall Reach:** `win32u!NtUserRegisterBSDRWindow`
 - **Callers (1 across corpus):** `user32!NtUserRegisterBSDRWindow_0`
-- **Signature:** `BOOL NTAPI NtUserRegisterBSDRWindow(HWND WindowHandle, ULONG OptionValue)`
+- **Signature:** `BOOL NTAPI NtUserRegisterBSDRWindow(HWND WindowHandle, ULONG windowOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -31798,10 +31798,10 @@ Graphics and windowing entry `NtUserRegisterClassExWOW` (Win32k syscall handled 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `wndClassEx` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying wnd class ex. |
+| 0 | `wndClassEx` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying wnd class ex. |
 | 1 | `className` | `PUNICODE_STRING` | `in` | `8/4B` | Pointer (`PUNICODE_STRING`) referencing class name storage. |
 | 2 | `versionedClassName` | `PUNICODE_STRING` | `in` | `8/4B` | Pointer (`PUNICODE_STRING`) referencing versioned class name storage. |
-| 3 | `classMenuName` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying class menu name. |
+| 3 | `classMenuName` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying class menu name. |
 | 4 | `fnId` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying fn id. |
 | 5 | `flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 | 6 | `wowWords` | `PULONG` | `in` | `8/4B` | Pointer (`PULONG`) referencing wow words storage. |
@@ -31923,7 +31923,7 @@ Graphics and windowing entry `NtUserRegisterErrorReportingDialog` (Win32k syscal
 - **Direct Callees:** `win32kfull!IsWindowBeingDestroyed`, `win32kfull!?SendAsyncSGHOSTINFO@@YAHQEAU_GHOSTINFO@@@Z`
 - **Syscall Reach:** `win32u!NtUserRegisterErrorReportingDialog`
 - **Callers (1 across corpus):** `user32!NtUserRegisterErrorReportingDialog_0`
-- **Signature:** `BOOL NTAPI NtUserRegisterErrorReportingDialog(HWND WindowHandle, ULONG_PTR Parameter)`
+- **Signature:** `BOOL NTAPI NtUserRegisterErrorReportingDialog(HWND WindowHandle, ULONG_PTR win32kAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -32100,7 +32100,7 @@ Graphics and windowing entry `NtUserRegisterManipulationThread` (Win32k syscall 
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserRegisterManipulationThread` (`W32pServiceTable` SSN `0x150F`). Executes `mov r10, rcx; mov eax, 0x150F; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserRegisterManipulationThread` (`4B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?IsCurrentProcessDwm@@YAHXZ`, `win32kbase!UserSetLastError`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!SetThreadBasePriority`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?IsCurrentProcessDwm@@YAHXZ`, `win32kbase!UserSetLastError`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!SetThreadBasePriority`
 - **Syscall Reach:** `win32u!NtUserRegisterManipulationThread`
 - **Callers (1 across corpus):** `ism!RegisterManipulationThread`
 - **Signature:** `BOOL NTAPI NtUserRegisterManipulationThread(ULONG_PTR ManipulationThreadContext)`
@@ -32154,13 +32154,13 @@ Graphics and windowing entry `NtUserRegisterPointerInputTarget` (Win32k syscall 
 - **Direct Callees:** `win32kfull!?ValidateReceivingHwnd@@YAPEAUtagWND@@PEAUHWND__@@W4ValidateHwndCheck@@@Z`, `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!WPP_RECORDER_AND_TRACE_SF_`, `win32kfull!UserSetLastError`, `win32kfull!_RegisterPointerInputTarget`
 - **Syscall Reach:** `win32u!NtUserRegisterPointerInputTarget`
 - **Callers (2 across corpus):** `user32!RegisterPointerInputTarget`, `user32!UnregisterPointerInputTarget`
-- **Signature:** `BOOL NTAPI NtUserRegisterPointerInputTarget(HWND WindowHandle, ULONG_PTR UnusedArg2, PVOID PointerType, ULONG_PTR Enabled)`
+- **Signature:** `BOOL NTAPI NtUserRegisterPointerInputTarget(HWND WindowHandle, ULONG_PTR reservedAbiField, PVOID PointerType, ULONG_PTR Enabled)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 | 1 | `reservedAbiField` | `ULONG_PTR` | `in` | `8/4B` | Reserved `ULONG_PTR` ABI slot not read by `NtUserRegisterPointerInputTarget` in input event or device; callers should pass zero for calling-convention compatibility. |
-| 2 | `PointerType` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying pointer type. |
+| 2 | `PointerType` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying pointer type. |
 | 3 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -32467,7 +32467,7 @@ Graphics and windowing entry `NtUserRegisterUserApiHook` (Win32k syscall handled
 - **Direct Callees:** `win32kfull!?Arm@AtomicExecutionCheck@@QEAAXXZ`, `win32kfull!_RegisterUserApiHook`
 - **Syscall Reach:** `win32u!NtUserRegisterUserApiHook`
 - **Callers (1 across corpus):** `user32!RegisterUserApiHook`
-- **Signature:** `BOOL NTAPI NtUserRegisterUserApiHook(ULONG_PTR UserApiHookContext, ULONG_PTR Parameter, ULONG_PTR Parameter2, ULONG_PTR Parameter3)`
+- **Signature:** `BOOL NTAPI NtUserRegisterUserApiHook(ULONG_PTR UserApiHookContext, ULONG_PTR userProbeAddress, ULONG_PTR userProbeAddress2, ULONG_PTR userProbeAddress3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -32626,7 +32626,7 @@ Graphics and windowing entry `NtUserRemoteConnect` (Win32k syscall handled by `w
 - **Direct Callees:** `win32kfull!memset_0`, `win32kfull!RtlCopyFromUser`, `win32kfull!__report_rangecheckfailure`, `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!__security_check_cookie`, `win32kfull!??4?$SGRDPgptiTSRequest@PEAUtagTHREADINFO@@@@QEAAAEAPEAUtagTHREADINFO@@AEBQEAU1@@Z`
 - **Syscall Reach:** `win32u!NtUserRemoteConnect`
 - **Callers (1 across corpus):** `winsrvext!W32WinStationDoConnect`
-- **Signature:** `ULONG_PTR NTAPI NtUserRemoteConnect(const void* InputBuffer, ULONG OptionValue, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserRemoteConnect(const void* InputBuffer, ULONG win32kOptions, ULONG_PTR win32kControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -32808,7 +32808,7 @@ Graphics and windowing entry `NtUserRemoteRedrawRectangle` (Win32k syscall handl
 - **Direct Callees:** `win32kfull!RemoteRedrawRectangle`, `win32kfull!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtUserRemoteRedrawRectangle`
 - **Callers (2 across corpus):** `winsrvext!W32WinStationRedrawRectangle`, `winsrvext!Win32CommandChannelThread`
-- **Signature:** `ULONG_PTR NTAPI NtUserRemoteRedrawRectangle(ULONG_PTR RemoteRedrawRectangleContext, ULONG_PTR Parameter, ULONG_PTR Parameter2, ULONG_PTR Parameter3)`
+- **Signature:** `ULONG_PTR NTAPI NtUserRemoteRedrawRectangle(ULONG_PTR RemoteRedrawRectangleContext, ULONG_PTR top2, ULONG_PTR right2, ULONG_PTR bottom2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -32976,7 +32976,7 @@ Graphics and windowing entry `NtUserRemoteThinwireStats` (Win32k syscall handled
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 0 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -33018,7 +33018,7 @@ Graphics and windowing entry `NtUserRemoveInjectionDevice` (Win32k syscall handl
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserRemoveInjectionDevice` (`W32pServiceTable` SSN `0x1532`). Executes `mov r10, rcx; mov eax, 0x1532; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserRemoveInjectionDevice` (`4B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!RawInputManagerDeviceObjectResolveHandle`, `win32kbase!UserSetLastError`, `win32kbase!RIMLockExclusive`, `win32kbase!RIMIDERemoveInjectionDevice`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!RawInputManagerDeviceObjectResolveHandle`, `win32kbase!UserSetLastError`, `win32kbase!RIMLockExclusive`, `win32kbase!RIMIDERemoveInjectionDevice`
 - **Syscall Reach:** `win32u!NtUserRemoveInjectionDevice`
 - **Callers (1 across corpus):** `user32!NtUserRemoveInjectionDevice_0`
 - **Signature:** `ULONG_PTR NTAPI NtUserRemoveInjectionDevice(HANDLE ObjectHandle)`
@@ -33177,7 +33177,7 @@ Graphics and windowing entry `NtUserReportInertia` (Win32k syscall handled by `w
 | 2 | `WindowHandle2` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle2. |
 | 3 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 4 | `Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of length. |
-| 5 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 5 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -33243,11 +33243,11 @@ Graphics and windowing entry `NtUserResolveDesktopForWOW` (Win32k syscall handle
 - **Direct Callees:** `win32kfull!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!??0<unnamed-type-list>@tagTLBLOCK@@QEAA@XZ`, `win32kfull!??$ManualLock@X@?$Win32RawLockedItemBase@G$1?Win32FreePool@@YAXPEAX@Z$00$00$00@@QEAAXPEAGP6AXPEAX@Z@Z`, `win32kfull!memmove`, `win32kfull!xxxResolveDesktopForWOW`, `win32kfull!??1?$Win32RawLockedNtObject@UtagDESKTOP@@@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtUserResolveDesktopForWOW`
 - **Callers (1 across corpus):** `user32!NtUserResolveDesktopForWOW_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserResolveDesktopForWOW(PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserResolveDesktopForWOW(PVOID desktopResultPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `desktopResultPtr` | `PVOID` | `in` | `4/4B` | `PVOID` desktop or window station argument consumed by `NtUserResolveDesktopForWOW` when dispatching through `MicrosoftTelemetryAssertTriggeredArgsKM`. |
+| 0 | `desktopResultPtr` | `PVOID` | `in` | `8/4B` | `PVOID` desktop or window station argument consumed by `NtUserResolveDesktopForWOW` when dispatching through `MicrosoftTelemetryAssertTriggeredArgsKM`. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`
@@ -33299,7 +33299,7 @@ Graphics and windowing entry `NtUserSBGetParms` (Win32k syscall handled by `win3
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 | 1 | `Value` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value. |
 | 2 | `Flags` | `ULONG_PTR` | `in` | `8/4B` | Bitmask or mode selector (`ULONG_PTR`) controlling flags behavior. |
-| 3 | `ScrollInfo` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying scroll info. |
+| 3 | `ScrollInfo` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying scroll info. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -33320,7 +33320,7 @@ Graphics and windowing entry `NtUserScaleSystemMetricForDPIWithoutCache` (Win32k
 - **Direct Callees:** `win32kfull!_ScaleSystemMetricForDPIWithoutCache`
 - **Syscall Reach:** `win32u!NtUserScaleSystemMetricForDPIWithoutCache`
 - **Callers (1 across corpus):** `user32!RealGetSystemMetricsForDpi`
-- **Signature:** `ULONG_PTR NTAPI NtUserScaleSystemMetricForDPIWithoutCache(ULONG_PTR Parameter, ULONG_PTR Parameter2)`
+- **Signature:** `ULONG_PTR NTAPI NtUserScaleSystemMetricForDPIWithoutCache(ULONG_PTR Metric, ULONG_PTR ToDpi)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -33460,7 +33460,7 @@ Graphics and windowing entry `NtUserSendEventMessage` (Win32k syscall handled by
 - **Direct Callees:** `win32kfull!Feature_DeprecateShellAppActivate__private_IsEnabledDeviceUsageNoInline`, `win32kfull!UserSetLastError`, `win32kfull!??$Win32HM_LockIntoThread@$0A@@@YAXPEAUtagTHREADINFO@@PEAU_HEAD@@PEAU_Win32HMThreadLockItem@@@Z`, `win32kfull!IAMThreadAccessGranted`, `win32kfull!Feature_3953553721__private_IsEnabledDeviceUsageNoInline`, `win32kfull!?PostEventMessageEx@@YAHPEAUtagTHREADINFO@@PEAUtagQ@@KPEAUtagWND@@I_K_JPEAUtagINPUT_MESSAGE_SOURCE@@@Z`, `win32kfull!??1?$Win32HMThreadLockAlways@UtagWND@@@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtUserSendEventMessage`
 - **Callers (1 across corpus):** `user32!NtUserSendEventMessage_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserSendEventMessage(HWND WindowHandle, ULONG Flags, ULONG Flags2, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserSendEventMessage(HWND WindowHandle, ULONG Flags, ULONG Flags2, ULONG_PTR messageExtent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -33514,7 +33514,7 @@ Graphics and windowing entry `NtUserSendInteractiveControlHapticsReport` (Win32k
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!UserSetLastError`, `win32kfull!?Instance@InteractiveControlManager@@SAPEAV1@XZ`, `win32kfull!?SendDeviceHapticsOutput@InteractiveControlManager@@QEAAJKAEBU_SIMPLEHAPTICCTRL_FEEDBACK_DATA@@@Z`, `win32kfull!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtUserSendInteractiveControlHapticsReport`
 - **Callers (1 across corpus):** `user32!NtUserSendInteractiveControlHapticsReport_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserSendInteractiveControlHapticsReport(ULONG_PTR Parameter, ULONG_PTR Parameter2, ULONG_PTR Parameter3)`
+- **Signature:** `ULONG_PTR NTAPI NtUserSendInteractiveControlHapticsReport(ULONG_PTR win32kSubject, ULONG_PTR win32kAttribute, ULONG_PTR win32kControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -33541,7 +33541,7 @@ Graphics and windowing entry `NtUserSetActivationFilter` (Win32k syscall handled
 - **Direct Callees:** `win32kfull!?Arm@AtomicExecutionCheck@@QEAAXXZ`, `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!IAMThreadAccessGranted`, `win32kfull!UserSetLastError`, `win32kfull!IsIAMThread`, `win32kfull!_SetActivationFilter`
 - **Syscall Reach:** `win32u!NtUserSetActivationFilter`
 - **Callers (1 across corpus):** `user32!NtUserSetActivationFilter_0`
-- **Signature:** `BOOL NTAPI NtUserSetActivationFilter(HWND WindowHandle, ULONG_PTR Parameter)`
+- **Signature:** `BOOL NTAPI NtUserSetActivationFilter(HWND WindowHandle, ULONG_PTR win32kAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -33567,7 +33567,7 @@ Graphics and windowing entry `NtUserSetActiveProcessForMonitor` (Win32k syscall 
 - **Direct Callees:** `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!IAMThreadAccessGranted`, `win32kfull!UserSetLastError`, `win32kfull!??0CLockProcessByPid@@QEAA@PEAXKKW4LockProcessOptions@@_K@Z`, `win32kfull!?_Cleanup@CLockProcessByPid@@AEAAXXZ`, `win32kfull!?Arm@AtomicExecutionCheck@@QEAAXXZ`, `win32kfull!xxxSetActivePpiForMonitor`, `win32kfull!??1CLockProcessByPid@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtUserSetActiveProcessForMonitor`
 - **Callers (1 across corpus):** `user32!NtUserSetActiveProcessForMonitor_0`
-- **Signature:** `BOOL NTAPI NtUserSetActiveProcessForMonitor(ULONG OptionValue, HANDLE MonitorHandle)`
+- **Signature:** `BOOL NTAPI NtUserSetActiveProcessForMonitor(ULONG displayOptions, HANDLE MonitorHandle)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -33676,7 +33676,7 @@ Graphics and windowing entry `NtUserSetAppImeLevel` (Win32k syscall handled by `
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -33881,7 +33881,7 @@ Graphics and windowing entry `NtUserSetCaretPos` (Win32k syscall handled by `win
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `X` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying x. |
-| 1 | `Y` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying y. |
+| 1 | `Y` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying y. |
 
 - **Returns:** Returns `BOOL`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -33927,7 +33927,7 @@ Graphics and windowing entry `NtUserSetClassLong` (Win32k syscall handled by `wi
 - **Direct Callees:** `win32kfull!?ValidateReceivingHwnd@@YAPEAUtagWND@@PEAUHWND__@@W4ValidateHwndCheck@@@Z`, `win32kfull!??$Win32HM_LockIntoThread@$0A@@@YAXPEAUtagTHREADINFO@@PEAU_HEAD@@PEAU_Win32HMThreadLockItem@@@Z`, `win32kfull!xxxSetClassLong`, `win32kfull!??1?$Win32HMThreadLockAlways@UtagWND@@@@QEAA@XZ`, `win32kfull!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserSetClassLong`
 - **Callers (2 across corpus):** `user32!SetClassLongA`, `user32!SetClassLongW`
-- **Signature:** `BOOL NTAPI NtUserSetClassLong(HWND WindowHandle, ULONG_PTR Index, PHANDLE ObjectHandle, ULONG_PTR Parameter)`
+- **Signature:** `BOOL NTAPI NtUserSetClassLong(HWND WindowHandle, ULONG_PTR Index, PHANDLE ObjectHandle, ULONG_PTR windowExtent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -33961,7 +33961,7 @@ Graphics and windowing entry `NtUserSetClassLongPtr` (Win32k syscall handled by 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Wnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd. |
 | 1 | `Index` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying index. |
-| 2 | `NewLong` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying new long. |
+| 2 | `NewLong` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying new long. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -34066,7 +34066,7 @@ Graphics and windowing entry `NtUserSetCoreWindow` (Win32k syscall handled by `w
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `WindowsNetworkingNetworkOperatorsUiccAppKind` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying windows networking network operators uicc app kind. |
+| 1 | `WindowsNetworkingNetworkOperatorsUiccAppKind` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying windows networking network operators uicc app kind. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -34119,7 +34119,7 @@ Graphics and windowing entry `NtUserSetCoveredWindowStates` (Win32k syscall hand
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 2 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -34179,14 +34179,14 @@ Graphics and windowing entry `NtUserSetCursorIconData` (Win32k syscall handled b
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32kfull!NtUserSetCursorIconDataEx`
 - **Syscall Reach:** `win32u!NtUserSetCursorIconData`
-- **Signature:** `BOOL NTAPI NtUserSetCursorIconData(HANDLE ObjectHandle, ULONG_PTR Parameter, ULONG_PTR Parameter2, PVOID Cursordata)`
+- **Signature:** `BOOL NTAPI NtUserSetCursorIconData(HANDLE ObjectHandle, ULONG_PTR CursorIconDataData, ULONG_PTR CursorIconDataData2, PVOID Cursordata)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `CursorIconDataData` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument forwarded by `NtUserSetCursorIconData` directly into `NtUserSetCursorIconDataEx` (slot 1) during display, cursor, or DPI processing. |
 | 2 | `CursorIconDataData2` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument forwarded by `NtUserSetCursorIconData` directly into `NtUserSetCursorIconDataEx` (slot 2) during display, cursor, or DPI processing. |
-| 3 | `Cursordata` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying cursordata. |
+| 3 | `Cursordata` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying cursordata. |
 
 - **Returns:** Returns `BOOL`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -34214,7 +34214,7 @@ Graphics and windowing entry `NtUserSetCursorIconDataEx` (Win32k syscall handled
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `CursorIconDataData` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying cursor icon data data. |
 | 2 | `CursorIconDataData2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying cursor icon data data2. |
-| 3 | `Cursordata` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying cursordata. |
+| 3 | `Cursordata` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying cursordata. |
 | 4 | `CursordataLength` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of cursordata length. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -34290,7 +34290,7 @@ Graphics and windowing entry `NtUserSetDesktopVisualInputSink` (Win32k syscall h
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `DesktopHandle` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying desktop handle. |
+| 0 | `DesktopHandle` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying desktop handle. |
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -34411,7 +34411,7 @@ Graphics and windowing entry `NtUserSetDisplayConfig` (Win32k syscall handled by
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserSetDisplayConfig` (`W32pServiceTable` SSN `0x1558`). Executes `mov r10, rcx; mov eax, 0x1558; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserSetDisplayConfig` (`20B` stack cleanup).
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Consults Windows feature-staging gate (`Feature_*` / WIL).
-- **Direct Callees:** `win32kbase!??0?$Win32RawLockedNtObject@UtagDESKTOP@@@@QEAA@XZ`, `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!Feature_UIPIModernization__private_IsEnabledDeviceUsageNoInline`, `win32kbase!?MeetsUIPIThreshold@UIPrivilegeIsolation@@YA_NPEBUUIPIAccessor@@K@Z`, `win32kbase!?CheckAccess@UIPrivilegeIsolation@@YA_NAEBUtagUIPI_INFO@@0W4AccessCheckOptions@1@@Z`
+- **Direct Callees:** `win32kbase!??0?$Win32RawLockedNtObject@UtagDESKTOP@@@@QEAA@XZ`, `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!Feature_UIPIModernization__private_IsEnabledDeviceUsageNoInline`, `win32kbase!?MeetsUIPIThreshold@UIPrivilegeIsolation@@YA_NPEBUUIPIAccessor@@K@Z`, `win32kbase!?CheckAccess@UIPrivilegeIsolation@@YA_NAEBUtagUIPI_INFO@@0W4AccessCheckOptions@1@@Z`
 - **Syscall Reach:** `win32u!NtUserSetDisplayConfig`
 - **Callers (2 across corpus):** `user32!SetDisplayConfig`, `user32!SetDisplayConfig2`
 - **Signature:** `LONG NTAPI NtUserSetDisplayConfig(UINT32 numPathArrayElements, DISPLAYCONFIG_PATH_INFO* pathArray, UINT32 numModeInfoArrayElements, DISPLAYCONFIG_MODE_INFO* modeInfoArray, UINT32 flags)`
@@ -34531,10 +34531,10 @@ Graphics and windowing entry `NtUserSetFeatureReportResponse` (Win32k syscall ha
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserSetFeatureReportResponse` (`W32pServiceTable` SSN `0x155C`). Executes `mov r10, rcx; mov eax, 0x155C; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserSetFeatureReportResponse` (`12B` stack cleanup).
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!RIMIDECheckInjectionCapability`, `win32kbase!WPP_RECORDER_AND_TRACE_SF_`, `win32kbase!?Win32AllocPoolWithQuotaZInitImpl@@YAPEAX_K0K@Z`, `win32kbase!memmove`, `win32kbase!RawInputManagerDeviceObjectResolveHandle`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!RIMIDECheckInjectionCapability`, `win32kbase!WPP_RECORDER_AND_TRACE_SF_`, `win32kbase!?Win32AllocPoolWithQuotaZInitImpl@@YAPEAX_K0K@Z`, `win32kbase!memmove`, `win32kbase!RawInputManagerDeviceObjectResolveHandle`
 - **Syscall Reach:** `win32u!NtUserSetFeatureReportResponse`
 - **Callers (1 across corpus):** `user32!NtUserSetFeatureReportResponse_0`
-- **Signature:** `BOOL NTAPI NtUserSetFeatureReportResponse(HANDLE ObjectHandle, const void* Source, ULONG OptionValue)`
+- **Signature:** `BOOL NTAPI NtUserSetFeatureReportResponse(HANDLE ObjectHandle, const void* Source, ULONG win32kOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -34582,7 +34582,7 @@ Graphics and windowing entry `NtUserSetForegroundRedirectionForActivationObject`
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserSetForegroundRedirectionForActivationObject` (`W32pServiceTable` SSN `0x155D`). Executes `mov r10, rcx; mov eax, 0x155D; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserSetForegroundRedirectionForActivationObject` (`8B` stack cleanup).
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!RtlCopyFromUser`, `win32kbase!?SetForegroundRedirectionLuid@CActivationObjectManager@@QEAAJAEBU_LUID@@0@Z`, `win32kbase!UserSetLastError`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!RtlCopyFromUser`, `win32kbase!?SetForegroundRedirectionLuid@CActivationObjectManager@@QEAAJAEBU_LUID@@0@Z`, `win32kbase!UserSetLastError`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
 - **Syscall Reach:** `win32u!NtUserSetForegroundRedirectionForActivationObject`
 - **Callers (1 across corpus):** `user32!NtUserSetForegroundRedirectionForActivationObject_0`
 - **Signature:** `BOOL NTAPI NtUserSetForegroundRedirectionForActivationObject(const void* InputBuffer, const void* InputBuffer2)`
@@ -34660,7 +34660,7 @@ Graphics and windowing entry `NtUserSetFullscreenMagnifierOffsetsDWMUpdated` (Wi
 - **Direct Callees:** `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!DwmAsyncMagnSetFullscreenMagnifierOffsetsDWMUpdated`
 - **Syscall Reach:** `win32u!NtUserSetFullscreenMagnifierOffsetsDWMUpdated`
 - **Callers (1 across corpus):** `user32!NtUserSetFullscreenMagnifierOffsetsDWMUpdated_0`
-- **Signature:** `BOOL NTAPI NtUserSetFullscreenMagnifierOffsetsDWMUpdated(ULONG_PTR Parameter, ULONG_PTR Parameter2, ULONG_PTR Parameter3)`
+- **Signature:** `BOOL NTAPI NtUserSetFullscreenMagnifierOffsetsDWMUpdated(ULONG_PTR win32kTarget, ULONG_PTR win32kAttribute, ULONG_PTR win32kControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -34685,12 +34685,12 @@ Graphics and windowing entry `NtUserSetGUISystemInformation` (Win32k syscall han
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `win32kfull!Feature_CopilotKeyRemap__private_IsEnabledDeviceUsageNoInline`, `win32kfull!?SetCopilotKeyRemap@@YA_NPEAX@Z`, `win32kfull!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserSetGUISystemInformation`
-- **Signature:** `BOOL NTAPI NtUserSetGUISystemInformation(ULONG_PTR Enabled, PVOID CopilotKeyRemap, ULONG_PTR Parameter)`
+- **Signature:** `BOOL NTAPI NtUserSetGUISystemInformation(ULONG_PTR Enabled, PVOID CopilotKeyRemap, ULONG_PTR win32kControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
-| 1 | `CopilotKeyRemap` | `PVOID` | `in, opt` | `4/4B` | Value parameter (`PVOID`) specifying copilot key remap. |
+| 1 | `CopilotKeyRemap` | `PVOID` | `in, opt` | `8/4B` | Value parameter (`PVOID`) specifying copilot key remap. |
 | 2 | `win32kControl` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` Win32k syscall argument consumed by `NtUserSetGUISystemInformation` when dispatching through `Feature_CopilotKeyRemap__private_IsEnabledDeviceUsageNoInline`. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -34719,7 +34719,7 @@ Graphics and windowing entry `NtUserSetGestureConfig` (Win32k syscall handled by
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd. |
 | 1 | `Reserved` | `DWORD` | `in, opt` | `4/4B` | Value parameter (`DWORD`) specifying reserved. |
 | 2 | `IDs` | `UINT` | `in` | `4/4B` | Value parameter (`UINT`) specifying i ds. |
-| 3 | `GestureConfig` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying gesture config. |
+| 3 | `GestureConfig` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying gesture config. |
 | 4 | `Size` | `UINT` | `in` | `4/4B` | Count or size value (`UINT`) specifying the extent of size. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -34774,7 +34774,7 @@ Graphics and windowing entry `NtUserSetImeInfoEx` (Win32k syscall handled by `wi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `InputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying input buffer. |
+| 0 | `InputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying input buffer. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -34827,7 +34827,7 @@ Graphics and windowing entry `NtUserSetInformationThread` (Win32k syscall handle
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ThreadHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target thread handle. |
 | 1 | `OperationClass` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying operation class. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 3 | `OutputBufferLength` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of output buffer length. |
 
 - **Returns:** Returns `BOOL`.
@@ -34845,14 +34845,14 @@ Graphics and windowing entry `NtUserSetInputServiceState` (Win32k syscall handle
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserSetInputServiceState` (`W32pServiceTable` SSN `0x1566`). Executes `mov r10, rcx; mov eax, 0x1566; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserSetInputServiceState` (`8B` stack cleanup).
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!HandleDeferredInput`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`, `win32kbase!UserCritInternal::`anonymous namespace'::IsValidGuiContext`, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!HandleDeferredInput`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`, `` win32kbase!UserCritInternal::`anonymous namespace'::IsValidGuiContext ``, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`
 - **Syscall Reach:** `win32u!NtUserSetInputServiceState`
 - **Callers (1 across corpus):** `user32!NtUserSetInputServiceState_0`
-- **Signature:** `BOOL NTAPI NtUserSetInputServiceState(PVOID InputBuffer, ULONG OptionValue)`
+- **Signature:** `BOOL NTAPI NtUserSetInputServiceState(PVOID InputBuffer, ULONG inputOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `InputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying input buffer. |
+| 0 | `InputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying input buffer. |
 | 1 | `inputOptions` | `ULONG` | `in, opt` | `4/4B` | `ULONG` input event or device argument consumed by `NtUserSetInputServiceState` when dispatching through `UserCritInternal::`anonymous namespace'::EnterCritInternal`. |
 
 - **Returns:** Returns `BOOL`.
@@ -34956,7 +34956,7 @@ Graphics and windowing entry `NtUserSetJobUILimits` (Win32k syscall handled by `
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Resolves and access-checks object handle via `ObReferenceObjectByHandle*`.
 - **Direct Callees:** `win32kfull!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserSetJobUILimits`
-- **Signature:** `BOOL NTAPI NtUserSetJobUILimits(HANDLE JobHandle, ULONG_PTR Parameter)`
+- **Signature:** `BOOL NTAPI NtUserSetJobUILimits(HANDLE JobHandle, ULONG_PTR win32kAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -34978,7 +34978,7 @@ Graphics and windowing entry `NtUserSetKeyboardState` (Win32k syscall handled by
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserSetKeyboardState` (`W32pServiceTable` SSN `0x10DC`). Executes `mov r10, rcx; mov eax, 0x10DC; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserSetKeyboardState` (`4B` stack cleanup).
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!?CheckAccess@UIPrivilegeIsolation@@YA_NAEBUUIPIAccessor@@0W4AccessCheckOptions@1@@Z`, `win32kbase!EtwTraceUIPIInputError`, `win32kbase!_SetKeyboardState`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!?CheckAccess@UIPrivilegeIsolation@@YA_NAEBUUIPIAccessor@@0W4AccessCheckOptions@1@@Z`, `win32kbase!EtwTraceUIPIInputError`, `win32kbase!_SetKeyboardState`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
 - **Syscall Reach:** `win32u!NtUserSetKeyboardState`
 - **Callers (1 across corpus):** `user32!NtUserSetKeyboardState_0`
 - **Signature:** `BOOL NTAPI NtUserSetKeyboardState(LPBYTE KeyState)`
@@ -35058,7 +35058,7 @@ Graphics and windowing entry `NtUserSetManipulationInputTarget` (Win32k syscall 
 - **Direct Callees:** `win32kbase!memset`, `win32kbase!?<lambda_invoker_cdecl>@<lambda_63b61c2369133a205197eda5bd671ee7>@@CAXPEAU_FAST_ERESOURCE@@PEAU_W32THREADNONPAGED@@@Z`, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?IsCurrentProcessDwm@@YAHXZ`, `win32kbase!UserSetLastError`, `win32kbase!??0?$Win32RawLockedNtObject@UtagDESKTOP@@@@QEAA@XZ`, `win32kbase!RtlCopyFromUser`
 - **Syscall Reach:** `win32u!NtUserSetManipulationInputTarget`
 - **Callers (1 across corpus):** `ism!PointerInputMediator::RouteInput`
-- **Signature:** `BOOL NTAPI NtUserSetManipulationInputTarget(ULONG Value, HANDLE ObjectHandle, ULONG OptionValue, const void* InputBuffer, PVOID TelemetryPointerFrameTimes, LONG Count)`
+- **Signature:** `BOOL NTAPI NtUserSetManipulationInputTarget(ULONG Value, HANDLE ObjectHandle, ULONG inputOptions, const void* InputBuffer, PVOID TelemetryPointerFrameTimes, LONG Count)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -35066,7 +35066,7 @@ Graphics and windowing entry `NtUserSetManipulationInputTarget` (Win32k syscall 
 | 1 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 2 | `inputOptions` | `ULONG` | `in, opt` | `4/4B` | `ULONG` input event or device argument consumed by `NtUserSetManipulationInputTarget` when dispatching through `memset`. |
 | 3 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 4 | `TelemetryPointerFrameTimes` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying telemetry pointer frame times. |
+| 4 | `TelemetryPointerFrameTimes` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying telemetry pointer frame times. |
 | 5 | `Count` | `LONG` | `in` | `4/4B` | Count or size value (`LONG`) specifying the extent of count. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -35112,7 +35112,7 @@ Graphics and windowing entry `NtUserSetMenu` (Win32k syscall handled by `win32kf
 - **Direct Callees:** `win32kfull!??$Win32HM_LockIntoThread@$0A@@@YAXPEAUtagTHREADINFO@@PEAU_HEAD@@PEAU_Win32HMThreadLockItem@@@Z`, `win32kfull!AreUserModeMenusEnabled`, `win32kfull!UserSetLastError`, `win32kfull!??0?$SmartObjStackRef@UtagMENU@@@@QEAA@XZ`, `win32kfull!??4?$SmartObjStackRefBase@UtagMENU@@@@IEAAAEAV0@QEAUtagMENU@@@Z`, `win32kfull!??8?$SmartObjStackRef@UtagMENU@@@@QEBA_NH@Z`, `win32kfull!??$Win32HM_LockIntoThread@$00@@YAXPEAUtagTHREADINFO@@PEAU_HEAD@@PEAU_Win32HMThreadLockItem@@@Z`, `win32kfull!xxxSetMenu`
 - **Syscall Reach:** `win32u!NtUserSetMenu`
 - **Callers (2 across corpus):** `user32!MDISetMenu`, `user32!SetMenu`
-- **Signature:** `BOOL NTAPI NtUserSetMenu(HWND WindowHandle, HMENU MenuHandle, ULONG_PTR Parameter)`
+- **Signature:** `BOOL NTAPI NtUserSetMenu(HWND WindowHandle, HMENU MenuHandle, ULONG_PTR menuControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -35292,7 +35292,7 @@ Graphics and windowing entry `NtUserSetMonitorWorkArea` (Win32k syscall handled 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtUserSetMonitorWorkArea`
-- **Signature:** `BOOL NTAPI NtUserSetMonitorWorkArea(ULONG_PTR UnusedParam1, ULONG_PTR UnusedArg2)`
+- **Signature:** `BOOL NTAPI NtUserSetMonitorWorkArea(ULONG_PTR UnusedParam1, ULONG_PTR reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -35343,7 +35343,7 @@ Graphics and windowing entry `NtUserSetObjectInformation` (Win32k syscall handle
 - **Direct Callees:** `win32kfull!??0AtomicExecutionCheck@@QEAA@XZ`, `win32kfull!_SetUserObjectInformation`, `win32kfull!UserSetLastError`, `win32kfull!?Disarm@AtomicExecutionCheck@@QEAAXXZ`
 - **Syscall Reach:** `win32u!NtUserSetObjectInformation`
 - **Callers (1 across corpus):** `user32!SetUserObjectInformationA`
-- **Signature:** `BOOL NTAPI NtUserSetObjectInformation(HANDLE ObjectHandle, PVOID* OutputPointer, const void* InputBuffer, ULONG InputBufferLength)`
+- **Signature:** `BOOL NTAPI NtUserSetObjectInformation(HANDLE ObjectHandle, PVOID* win32kResultPtr, const void* InputBuffer, ULONG InputBufferLength)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -35462,7 +35462,7 @@ Graphics and windowing entry `NtUserSetProcessInteractionFlags` (Win32k syscall 
 - **Synchronization / Locks:** `EnterCrit`
 - **Syscall Reach:** `win32u!NtUserSetProcessInteractionFlags`
 - **Callers (1 across corpus):** `user32!NtUserSetProcessInteractionFlags_0`
-- **Signature:** `BOOL NTAPI NtUserSetProcessInteractionFlags(ULONG_PTR Parameter, ULONG_PTR Parameter2, ULONG_PTR Parameter3)`
+- **Signature:** `BOOL NTAPI NtUserSetProcessInteractionFlags(ULONG_PTR win32kOptions, ULONG_PTR win32kOptionsPrimary, ULONG_PTR win32kOptionsSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -35493,7 +35493,7 @@ Graphics and windowing entry `NtUserSetProcessLaunchForegroundPolicy` (Win32k sy
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 0 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 | 1 | `Flags` | `ULONG_PTR` | `in` | `8/4B` | Bitmask or mode selector (`ULONG_PTR`) controlling flags behavior. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -35511,7 +35511,7 @@ Graphics and windowing entry `NtUserSetProcessMousewheelRoutingMode` (Win32k sys
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserSetProcessMousewheelRoutingMode` (`W32pServiceTable` SSN `0x157C`). Executes `mov r10, rcx; mov eax, 0x157C; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserSetProcessMousewheelRoutingMode` (`4B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!UserSetLastError`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!UserSetLastError`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
 - **Syscall Reach:** `win32u!NtUserSetProcessMousewheelRoutingMode`
 - **Callers (3 across corpus):** `user32!ForceFocusBasedMouseWheelRouting`, `user32!NtUserSetProcessMousewheelRoutingMode_0`, `user32!_UserClientDllInitialize`
 - **Signature:** `BOOL NTAPI NtUserSetProcessMousewheelRoutingMode(ULONG_PTR ProcessMousewheelRoutingMode)`
@@ -35737,7 +35737,7 @@ Graphics and windowing entry `NtUserSetSharedWindowData` (Win32k syscall handled
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32k!W32GetSessionState`, `win32k!_guard_dispatch_icall`
 - **Syscall Reach:** `win32u!NtUserSetSharedWindowData`
-- **Signature:** `BOOL NTAPI NtUserSetSharedWindowData(ULONG_PTR SharedWindowDataContext, ULONG_PTR UnusedArg2, ULONG_PTR UnusedArg3)`
+- **Signature:** `BOOL NTAPI NtUserSetSharedWindowData(ULONG_PTR SharedWindowDataContext, ULONG_PTR reservedAbiField, ULONG_PTR reservedAbiFieldPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -35789,7 +35789,7 @@ Graphics and windowing entry `NtUserSetShellSpecialWindow` (Win32k syscall handl
 - **Direct Callees:** `win32kfull!?Arm@AtomicExecutionCheck@@QEAAXXZ`, `win32kfull!?ValidateReceivingHwnd@@YAPEAUtagWND@@PEAUHWND__@@W4ValidateHwndCheck@@@Z`, `win32kfull!_IsTopLevelWindow`, `win32kfull!IAMThreadAccessGranted`, `win32kfull!UserSetLastError`, `win32kfull!?SetShellSpecialWindow@ShellWindowManagement@@YAXPEAUtagDESKTOP@@PEAUtagWND@@W4SHELL_SPECIAL_WINDOW@@@Z`, `win32kfull!?Disarm@AtomicExecutionCheck@@QEAAXXZ`
 - **Syscall Reach:** `win32u!NtUserSetShellSpecialWindow`
 - **Callers (1 across corpus):** `user32!SetShellSpecialWindow`
-- **Signature:** `BOOL NTAPI NtUserSetShellSpecialWindow(HWND WindowHandle, ULONG OptionValue)`
+- **Signature:** `BOOL NTAPI NtUserSetShellSpecialWindow(HWND WindowHandle, ULONG wnd)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -35815,7 +35815,7 @@ Graphics and windowing entry `NtUserSetShellWindowEx` (Win32k syscall handled by
 - **Direct Callees:** `win32kfull!??$Win32HM_LockIntoThread@$0A@@@YAXPEAUtagTHREADINFO@@PEAU_HEAD@@PEAU_Win32HMThreadLockItem@@@Z`, `win32kfull!Feature_UIPIModernization__private_IsEnabledDeviceUsageNoInline`, `win32kfull!UserSetLastError`, `win32kfull!??1?$Win32HMThreadLockAlways@UtagWND@@@@QEAA@XZ`, `win32kfull!__security_check_cookie`, `win32kfull!?Arm@AtomicExecutionCheck@@QEAAXXZ`, `win32kfull!?RegisterShell@@YA_NPEAUtagWND@@@Z`, `win32kfull!?Disarm@AtomicExecutionCheck@@QEAAXXZ`
 - **Syscall Reach:** `win32u!NtUserSetShellWindowEx`
 - **Callers (2 across corpus):** `user32!NtUserSetShellWindowEx_0`, `user32!SetShellWindow`
-- **Signature:** `BOOL NTAPI NtUserSetShellWindowEx(HWND WindowHandle, ULONG_PTR UnusedArg2)`
+- **Signature:** `BOOL NTAPI NtUserSetShellWindowEx(HWND WindowHandle, ULONG_PTR reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -35837,7 +35837,7 @@ Graphics and windowing entry `NtUserSetSysColors` (Win32k syscall handled by `wi
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserSetSysColors` (`W32pServiceTable` SSN `0x1585`). Executes `mov r10, rcx; mov eax, 0x1585; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserSetSysColors` (`16B` stack cleanup).
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!?CanPerformUIOperation@tagPROCESSINFO@@QEBA_NW4UIOperation@@@Z`, `win32kbase!UserSetLastError`, `win32kbase!Feature_UIPIModernization__private_IsEnabledDeviceUsageNoInline`, `win32kbase!?MeetsUIPIThreshold@UIPrivilegeIsolation@@YA_NPEBUUIPIAccessor@@K@Z`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!?CanPerformUIOperation@tagPROCESSINFO@@QEBA_NW4UIOperation@@@Z`, `win32kbase!UserSetLastError`, `win32kbase!Feature_UIPIModernization__private_IsEnabledDeviceUsageNoInline`, `win32kbase!?MeetsUIPIThreshold@UIPrivilegeIsolation@@YA_NPEBUUIPIAccessor@@K@Z`
 - **Syscall Reach:** `win32u!NtUserSetSysColors`
 - **Callers (2 across corpus):** `user32!SetSysColors`, `user32!SetSysColorsTemp`
 - **Signature:** `BOOL NTAPI NtUserSetSysColors(ULONG_PTR Elements, const void* LpaElements, const void* LpaRgbValues, ULONG_PTR Count)`
@@ -35891,7 +35891,7 @@ Graphics and windowing entry `NtUserSetSystemContentRects` (Win32k syscall handl
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `win32kbase!?CheckCapability@UIPrivilegeIsolation@@YAJPEBG@Z`, `win32kbase!WPP_RECORDER_AND_TRACE_SF_`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!WPP_RECORDER_AND_TRACE_SF_dd`, `win32kbase!memset`, `win32kbase!RtlCopyVolatileMemory`, `win32kbase!?SetContentRects@CContentRects@@SA_NIPEBUtagRECT@@@Z`, `win32kbase!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserSetSystemContentRects`
-- **Signature:** `BOOL NTAPI NtUserSetSystemContentRects(ULONG OptionValue, const void* InputBuffer)`
+- **Signature:** `BOOL NTAPI NtUserSetSystemContentRects(ULONG win32kOptions, const void* InputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -35969,7 +35969,7 @@ Graphics and windowing entry `NtUserSetSystemTimer` (Win32k syscall handled by `
 - **Direct Callees:** `win32kfull!?ValidateReceivingHwnd@@YAPEAUtagWND@@PEAUHWND__@@W4ValidateHwndCheck@@@Z`, `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!UserSetLastError`, `win32kfull!_SetSystemTimer`
 - **Syscall Reach:** `win32u!NtUserSetSystemTimer`
 - **Callers (3 across corpus):** `user32!Scrollbar::ContScroll`, `user32!MLMouseMotion`, `user32!Scrollbar::TrackBox`
-- **Signature:** `BOOL NTAPI NtUserSetSystemTimer(HWND WindowHandle, ULONG_PTR Parameter, ULONG_PTR Parameter2)`
+- **Signature:** `BOOL NTAPI NtUserSetSystemTimer(HWND WindowHandle, ULONG_PTR IDEvent, ULONG_PTR Elapse)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -36148,7 +36148,7 @@ Graphics and windowing entry `NtUserSetThreadQueueMergeSetting` (Win32k syscall 
 - **Direct Callees:** `win32kfull!_SetThreadQueueMergeSetting`
 - **Syscall Reach:** `win32u!NtUserSetThreadQueueMergeSetting`
 - **Callers (1 across corpus):** `user32!SetThreadQueueMergeSetting`
-- **Signature:** `BOOL NTAPI NtUserSetThreadQueueMergeSetting(ULONG_PTR Parameter, ULONG_PTR Parameter2)`
+- **Signature:** `BOOL NTAPI NtUserSetThreadQueueMergeSetting(ULONG_PTR ThreadId, ULONG_PTR Flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -36174,7 +36174,7 @@ Graphics and windowing entry `NtUserSetThreadState` (Win32k syscall handled by `
 - **Direct Callees:** `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserSetThreadState`
 - **Callers (1 across corpus):** `user32!DefDlgProcWorker`
-- **Signature:** `BOOL NTAPI NtUserSetThreadState(ULONG Flags, ULONG_PTR Parameter)`
+- **Signature:** `BOOL NTAPI NtUserSetThreadState(ULONG Flags, ULONG_PTR win32kAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -36229,7 +36229,7 @@ Graphics and windowing entry `NtUserSetUserObjectCapability` (Win32k syscall han
 - **Direct Callees:** `win32kfull!?Arm@AtomicExecutionCheck@@QEAAXXZ`, `win32kfull!HMValidateHandleNoSecure`, `win32kfull!?UserSetUserObjectCapability@@YA_NPEAXK0_N@Z`, `win32kfull!?Disarm@AtomicExecutionCheck@@QEAAXXZ`, `win32kfull!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserSetUserObjectCapability`
 - **Callers (1 across corpus):** `user32!NtUserSetUserObjectCapability_0`
-- **Signature:** `BOOL NTAPI NtUserSetUserObjectCapability(HANDLE ObjectHandle, ULONG Value, ULONG_PTR Parameter, ULONG_PTR Enabled)`
+- **Signature:** `BOOL NTAPI NtUserSetUserObjectCapability(HANDLE ObjectHandle, ULONG Value, ULONG_PTR win32kControl, ULONG_PTR Enabled)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -36257,7 +36257,7 @@ Graphics and windowing entry `NtUserSetVisible` (Win32k syscall handled by `win3
 - **Direct Callees:** `win32kfull!?ValidateReceivingHwnd@@YAPEAUtagWND@@PEAUHWND__@@W4ValidateHwndCheck@@@Z`, `win32kfull!??$Win32HM_LockIntoThread@$0A@@@YAXPEAUtagTHREADINFO@@PEAU_HEAD@@PEAU_Win32HMThreadLockItem@@@Z`, `win32kfull!?SetVisible@@YA_NPEAUtagWND@@W4SetVisibleOptions@@@Z`, `win32kfull!??1?$Win32HMThreadLockAlways@UtagWND@@@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtUserSetVisible`
 - **Callers (1 across corpus):** `user32!xxxMDINext`
-- **Signature:** `BOOL NTAPI NtUserSetVisible(HWND WindowHandle, ULONG_PTR UnusedArg2)`
+- **Signature:** `BOOL NTAPI NtUserSetVisible(HWND WindowHandle, ULONG_PTR Flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -36307,7 +36307,7 @@ Graphics and windowing entry `NtUserSetWatermarkStrings` (Win32k syscall handled
 - **Direct Callees:** `win32kfull!_SetWatermarkStrings`
 - **Syscall Reach:** `win32u!NtUserSetWatermarkStrings`
 - **Callers (1 across corpus):** `user32!LoadAndSendWatermarkStrings`
-- **Signature:** `BOOL NTAPI NtUserSetWatermarkStrings(ULONG OptionValue)`
+- **Signature:** `BOOL NTAPI NtUserSetWatermarkStrings(ULONG StringTable)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -36337,7 +36337,7 @@ Graphics and windowing entry `NtUserSetWinEventHook` (Win32k syscall handled by 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `EventMin` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying event min. |
 | 1 | `EventMax` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying event max. |
-| 2 | `HmodWinEventProc` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying hmod win event proc. |
+| 2 | `HmodWinEventProc` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying hmod win event proc. |
 | 3 | `WinEventProc` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying win event proc. |
 | 4 | `WinEventProc2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying win event proc2. |
 | 5 | `IdProcess` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying id process. |
@@ -36431,7 +36431,7 @@ Graphics and windowing entry `NtUserSetWindowCompositionTransition` (Win32k sysc
 - **Direct Callees:** `win32kfull!?ValidateReceivingHwnd@@YAPEAUtagWND@@PEAUHWND__@@W4ValidateHwndCheck@@@Z`, `win32kfull!__security_check_cookie`, `win32kfull!_IsTopLevelWindow`, `win32kfull!DwmAsyncSetTransition`, `win32kfull!UserSetLastStatus`
 - **Syscall Reach:** `win32u!NtUserSetWindowCompositionTransition`
 - **Callers (1 across corpus):** `user32!NtUserSetWindowCompositionTransition_0`
-- **Signature:** `BOOL NTAPI NtUserSetWindowCompositionTransition(HWND WindowHandle, ULONG_PTR Parameter, ULONG_PTR InputData, ULONG_PTR InputData2, ULONG_PTR Length, ULONG_PTR Parameter2, ULONG_PTR Parameter3)`
+- **Signature:** `BOOL NTAPI NtUserSetWindowCompositionTransition(HWND WindowHandle, ULONG_PTR windowAttribute, ULONG_PTR InputData, ULONG_PTR InputData2, ULONG_PTR Length, ULONG_PTR m128i2, ULONG_PTR m128i3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -36514,7 +36514,7 @@ Graphics and windowing entry `NtUserSetWindowFNID` (Win32k syscall handled by `w
 - **Direct Callees:** `win32kfull!UserSetLastError`, `win32kfull!IsWindowBeingDestroyed`, `win32kfull!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kfull!AreUserModeMenusEnabled`
 - **Syscall Reach:** `win32u!NtUserSetWindowFNID`
 - **Callers (14 across corpus):** `user32!ButtonWndProcWorker`, `user32!ComboBoxWndProcWorker`, `user32!ECNcCreate`, `user32!ECNcDestroyHandler`, `user32!ImeWndProcWorker`, `user32!ListBoxWndProcWorker`
-- **Signature:** `BOOL NTAPI NtUserSetWindowFNID(HWND WindowHandle, ULONG_PTR Parameter)`
+- **Signature:** `BOOL NTAPI NtUserSetWindowFNID(HWND WindowHandle, ULONG_PTR windowAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -36575,7 +36575,7 @@ Graphics and windowing entry `NtUserSetWindowLong` (Win32k syscall handled by `w
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 | 1 | `Index` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying index. |
-| 2 | `NewLong` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying new long. |
+| 2 | `NewLong` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying new long. |
 | 3 | `Value` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -36624,7 +36624,7 @@ Graphics and windowing entry `NtUserSetWindowMessageCapability` (Win32k syscall 
 - **Direct Callees:** `win32kfull!?Arm@AtomicExecutionCheck@@QEAAXXZ`, `win32kfull!?ValidateReceivingHwnd@@YAPEAUtagWND@@PEAUHWND__@@W4ValidateHwndCheck@@@Z`, `win32kfull!UserSetLastError`, `win32kfull!?UserSetWindowMessageCapability@@YA_NPEAUHWND__@@IPEAX_N@Z`, `win32kfull!?Disarm@AtomicExecutionCheck@@QEAAXXZ`
 - **Syscall Reach:** `win32u!NtUserSetWindowMessageCapability`
 - **Callers (1 across corpus):** `user32!NtUserSetWindowMessageCapability_0`
-- **Signature:** `BOOL NTAPI NtUserSetWindowMessageCapability(HWND WindowHandle, ULONG Value, ULONG_PTR Parameter, ULONG_PTR Enabled)`
+- **Signature:** `BOOL NTAPI NtUserSetWindowMessageCapability(HWND WindowHandle, ULONG Value, ULONG_PTR messageControl, ULONG_PTR Enabled)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -36769,7 +36769,7 @@ Graphics and windowing entry `NtUserSetWindowShowState` (Win32k syscall handled 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `XrectfRb` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying xrectf rb. |
+| 1 | `XrectfRb` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying xrectf rb. |
 | 2 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 | 3 | `Rect` | `RECT*` | `in` | `8/4B` | Pointer (`RECT*`) referencing rect storage. |
 
@@ -36878,7 +36878,7 @@ Graphics and windowing entry `NtUserSetWindowsHookAW` (Win32k syscall handled by
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `FilterType` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying filter type. |
-| 1 | `CallbackRoutine` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying callback routine. |
+| 1 | `CallbackRoutine` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying callback routine. |
 | 2 | `HookFlags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling hook flags behavior. |
 
 - **Returns:** Returns `BOOL`.
@@ -36903,11 +36903,11 @@ Graphics and windowing entry `NtUserSetWindowsHookEx` (Win32k syscall handled by
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Hmod` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying hmod. |
+| 0 | `Hmod` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying hmod. |
 | 1 | `InputBuffer` | `const ULONG*` | `in` | `8/4B` | Read-only pointer (`const ULONG*`) supplying input buffer input data. |
 | 2 | `ThreadId` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying thread id. |
 | 3 | `IdHook` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying id hook. |
-| 4 | `CallbackRoutine` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying callback routine. |
+| 4 | `CallbackRoutine` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying callback routine. |
 | 5 | `HookFlags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling hook flags behavior. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -36955,7 +36955,7 @@ Graphics and windowing entry `NtUserShellHandwritingDelegateInput` (Win32k sysca
 - **Direct Callees:** `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!?AreMultipleThreadsAttached@tagQ@@QEBA_NXZ`, `win32kfull!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserShellHandwritingDelegateInput`
 - **Callers (1 across corpus):** `user32!NtUserShellHandwritingDelegateInput_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserShellHandwritingDelegateInput(ULONG_PTR Enabled, ULONG_PTR Parameter, ULONG_PTR Parameter2)`
+- **Signature:** `ULONG_PTR NTAPI NtUserShellHandwritingDelegateInput(ULONG_PTR Enabled, ULONG_PTR inputAttribute, ULONG_PTR inputField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -37351,13 +37351,13 @@ Graphics and windowing entry `NtUserShutdownBlockReasonQuery` (Win32k syscall ha
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!_GetProp`, `win32kfull!UserSetLastError`, `win32kfull!?RtlStringCchCopyW@@YAJPEAG_KPEBG@Z`
 - **Syscall Reach:** `win32u!NtUserShutdownBlockReasonQuery`
 - **Callers (1 across corpus):** `user32!NtUserShutdownBlockReasonQuery_0`
-- **Signature:** `ULONG_PTR NTAPI NtUserShutdownBlockReasonQuery(HWND WindowHandle, PVOID OutputBuffer, PVOID OutputPointer)`
+- **Signature:** `ULONG_PTR NTAPI NtUserShutdownBlockReasonQuery(HWND WindowHandle, PVOID OutputBuffer, PVOID BufferCount)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
-| 2 | `BufferCount` | `PVOID` | `in` | `4/4B` | Reserved `PVOID` ABI slot not read by `NtUserShutdownBlockReasonQuery` in Win32k syscall; callers should pass zero for calling-convention compatibility. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 2 | `BufferCount` | `PVOID` | `in` | `8/4B` | Reserved `PVOID` ABI slot not read by `NtUserShutdownBlockReasonQuery` in Win32k syscall; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -37429,7 +37429,7 @@ Graphics and windowing entry `NtUserSlicerControl` (Win32k syscall handled by `w
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd. |
 | 1 | `command` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying command. |
-| 2 | `data` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying data. |
+| 2 | `data` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying data. |
 | 3 | `dataSize` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of data size. |
 
 - **Returns:** Returns `ULONG`.
@@ -37468,7 +37468,7 @@ Graphics and windowing entry `NtUserStopAndEndInertia` (Win32k syscall handled b
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserStopAndEndInertia` (`W32pServiceTable` SSN `0x15B0`). Executes `mov r10, rcx; mov eax, 0x15B0; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserStopAndEndInertia` (`8B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?IsCurrentProcessDwm@@YAHXZ`, `win32kbase!UserSetLastError`, `win32kbase!?StopAndEndInertia@CTouchProcessor@@QEAAHIPEAX@Z`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?IsCurrentProcessDwm@@YAHXZ`, `win32kbase!UserSetLastError`, `win32kbase!?StopAndEndInertia@CTouchProcessor@@QEAAHIPEAX@Z`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
 - **Syscall Reach:** `win32u!NtUserStopAndEndInertia`
 - **Callers (1 across corpus):** `ism!StopAndEndInertia`
 - **Signature:** `ULONG_PTR NTAPI NtUserStopAndEndInertia(ULONG_PTR AndEndInertiaContext, ULONG Value)`
@@ -37563,7 +37563,7 @@ Graphics and windowing entry `NtUserSwitchDesktop` (Win32k syscall handled by `w
 - **Direct Callees:** `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!UserSetLastError`, `win32kfull!??0?$Win32RawLockedNtObject@UtagDESKTOP@@@@QEAA@PEAUtagDESKTOP@@@Z`, `win32kfull!xxxSwitchDesktop`, `win32kfull!xxxSwitchDesktopWithFade`, `win32kfull!PopAndFreeW32ThreadLock`
 - **Syscall Reach:** `win32u!NtUserSwitchDesktop`
 - **Callers (2 across corpus):** `user32!SwitchDesktop`, `user32!SwitchDesktopWithFade`
-- **Signature:** `ULONG_PTR NTAPI NtUserSwitchDesktop(HANDLE Desktop, ULONG_PTR Enabled, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserSwitchDesktop(HANDLE Desktop, ULONG_PTR Enabled, ULONG_PTR FadeTime)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -37611,16 +37611,16 @@ Graphics and windowing entry `NtUserSystemParametersInfo` (Win32k syscall handle
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserSystemParametersInfo` (`W32pServiceTable` SSN `0x103D`). Executes `mov r10, rcx; mov eax, 0x103D; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserSystemParametersInfo` (`16B` stack cleanup).
 - **Internal Behavior / Modes:** Straight-line execution (~1 decompiled lines, zero internal branches).
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!??0?$Win32RawLockedNtObject@UtagDESKTOP@@@@QEAA@XZ`, `win32kbase!Feature_UIPIModernization__private_IsEnabledDeviceUsageNoInline`, `win32kbase!?MeetsUIPIThreshold@UIPrivilegeIsolation@@YA_NPEBUUIPIAccessor@@K@Z`, `win32kbase!?CheckAccess@UIPrivilegeIsolation@@YA_NAEBUtagUIPI_INFO@@0W4AccessCheckOptions@1@@Z`, `win32kbase!Feature_LearningModeExpansion__private_IsEnabledDeviceUsageNoInline`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!DestroySharedUserCritDeferredUnlockList`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!??0?$Win32RawLockedNtObject@UtagDESKTOP@@@@QEAA@XZ`, `win32kbase!Feature_UIPIModernization__private_IsEnabledDeviceUsageNoInline`, `win32kbase!?MeetsUIPIThreshold@UIPrivilegeIsolation@@YA_NPEBUUIPIAccessor@@K@Z`, `win32kbase!?CheckAccess@UIPrivilegeIsolation@@YA_NAEBUtagUIPI_INFO@@0W4AccessCheckOptions@1@@Z`, `win32kbase!Feature_LearningModeExpansion__private_IsEnabledDeviceUsageNoInline`
 - **Syscall Reach:** `win32u!NtUserSystemParametersInfo`
 - **Callers (2 across corpus):** `user32!RealSystemParametersInfoA`, `user32!RealSystemParametersInfoW`
-- **Signature:** `BOOL NTAPI NtUserSystemParametersInfo(ULONG action, ULONG param, PVOID ParameterValue, ULONG winIni)`
+- **Signature:** `BOOL NTAPI NtUserSystemParametersInfo(ULONG action, ULONG win32kAttribute, PVOID ParameterValue, ULONG winIni)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `action` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying action. |
 | 1 | `win32kAttribute` | `ULONG` | `in` | `4/4B` | `ULONG` Win32k syscall argument consumed by `NtUserSystemParametersInfo` when dispatching through `UserCritInternal::`anonymous namespace'::EnterCritInternal`. |
-| 2 | `ParameterValue` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying parameter value. |
+| 2 | `ParameterValue` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying parameter value. |
 | 3 | `winIni` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying win ini. |
 
 - **Returns:** Returns `BOOL`.
@@ -37642,13 +37642,13 @@ Graphics and windowing entry `NtUserSystemParametersInfoForDpi` (Win32k syscall 
 - **Direct Callees:** `win32kfull!_SystemParametersInfoForDpi`, `win32kfull!memmove`, `win32kfull!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserSystemParametersInfoForDpi`
 - **Callers (1 across corpus):** `user32!RealSystemParametersInfoForDpi`
-- **Signature:** `BOOL NTAPI NtUserSystemParametersInfoForDpi(UINT uiAction, UINT uiParam, PVOID Param, UINT WinIni, UINT dpi)`
+- **Signature:** `BOOL NTAPI NtUserSystemParametersInfoForDpi(UINT uiAction, UINT uiParam, PVOID displayState, UINT WinIni, UINT dpi)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `uiAction` | `UINT` | `in` | `4/4B` | Value parameter (`UINT`) specifying ui action. |
 | 1 | `uiParam` | `UINT` | `in` | `4/4B` | Value parameter (`UINT`) specifying ui param. |
-| 2 | `displayState` | `PVOID` | `inout` | `4/4B` | Read-write `PVOID` display, cursor, or DPI state updated in place by `NtUserSystemParametersInfoForDpi`. |
+| 2 | `displayState` | `PVOID` | `inout` | `8/4B` | Read-write `PVOID` display, cursor, or DPI state updated in place by `NtUserSystemParametersInfoForDpi`. |
 | 3 | `WinIni` | `UINT` | `in` | `4/4B` | Value parameter (`UINT`) specifying win ini. |
 | 4 | `dpi` | `UINT` | `in` | `4/4B` | Value parameter (`UINT`) specifying dpi. |
 
@@ -37746,7 +37746,7 @@ Graphics and windowing entry `NtUserThunkedMenuItemInfo` (Win32k syscall handled
 - **Direct Callees:** `win32kfull!memset_0`, `win32kfull!AreUserModeMenusEnabled`, `win32kfull!UserSetLastError`, `win32kfull!??0?$SmartObjStackRef@UtagMENU@@@@QEAA@XZ`, `win32kfull!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kfull!??1?$SmartObjStackRef@UtagMENU@@@@QEAA@XZ`, `win32kfull!??4?$SmartObjStackRefBase@UtagMENU@@@@IEAAAEAV0@QEAUtagMENU@@@Z`, `win32kfull!??8?$SmartObjStackRef@UtagMENU@@@@QEBA_NH@Z`
 - **Syscall Reach:** `win32u!NtUserThunkedMenuItemInfo`
 - **Callers (3 across corpus):** `user32!CheckMenuRadioItemOld`, `user32!ThunkedMenuItemInfoWorker`, `user32!xxxLoadSysMenu`
-- **Signature:** `ULONG_PTR NTAPI NtUserThunkedMenuItemInfo(HMENU MenuHandle, ULONG Check, ULONG Flags, LONG Enabled, ULONG_PTR Parameter, ULONG_PTR Parameter2)`
+- **Signature:** `ULONG_PTR NTAPI NtUserThunkedMenuItemInfo(HMENU MenuHandle, ULONG Check, ULONG Flags, LONG Enabled, ULONG_PTR menuiteminfow, ULONG_PTR menuAuxData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -37780,7 +37780,7 @@ Graphics and windowing entry `NtUserToUnicodeEx` (Win32k syscall handled by `win
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `VirtKey` | `PVOID` | `in, opt` | `4/4B` | Value parameter (`PVOID`) specifying virt key. |
+| 0 | `VirtKey` | `PVOID` | `in, opt` | `8/4B` | Value parameter (`PVOID`) specifying virt key. |
 | 1 | `ScanCode` | `UINT` | `in` | `4/4B` | Value parameter (`UINT`) specifying scan code. |
 | 2 | `KeyState` | `const BYTE*` | `in, opt` | `8/4B` | Read-only pointer (`const BYTE*`) supplying key state input data. |
 | 3 | `Buff` | `LPWSTR` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buff. |
@@ -37882,11 +37882,11 @@ Graphics and windowing entry `NtUserTransformPoint` (Win32k syscall handled by `
 - **Direct Callees:** `win32kfull!??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`, `win32kfull!IsValidKernelDpiAwarenessContext`, `win32kfull!UserSetLastError`
 - **Syscall Reach:** `win32u!NtUserTransformPoint`
 - **Callers (4 across corpus):** `user32!Menus::MenuItemFromPoint`, `user32!ClientToScreen`, `user32!ScreenToClient`, `user32!TransformPoint`
-- **Signature:** `ULONG_PTR NTAPI NtUserTransformPoint(PVOID PtScreen, ULONG OptionValue, ULONG OptionValue2, HANDLE MonitorHandle)`
+- **Signature:** `ULONG_PTR NTAPI NtUserTransformPoint(PVOID PtScreen, ULONG win32kOptions, ULONG win32kOptionsPrimary, HANDLE MonitorHandle)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `PtScreen` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying pt screen. |
+| 0 | `PtScreen` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying pt screen. |
 | 1 | `win32kOptions` | `ULONG` | `in, opt` | `4/4B` | `ULONG` Win32k syscall argument consumed by `NtUserTransformPoint` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
 | 2 | `win32kOptionsPrimary` | `ULONG` | `in, opt` | `4/4B` | `ULONG` Win32k syscall argument consumed by `NtUserTransformPoint` when dispatching through `??0EnterLeaveCritShared@@QEAA@W4HandleToObjILCheck@@@Z`. |
 | 3 | `MonitorHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target monitor handle. |
@@ -37913,7 +37913,7 @@ Graphics and windowing entry `NtUserTransformRect` (Win32k syscall handled by `w
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Lprc` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying lprc. |
+| 0 | `Lprc` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying lprc. |
 | 1 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 | 2 | `Flags2` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags2 behavior. |
 | 3 | `MonitorHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target monitor handle. |
@@ -37964,7 +37964,7 @@ Graphics and windowing entry `NtUserTranslateMessage` (Win32k syscall handled by
 - **Direct Callees:** `win32kfull!xxxTranslateMessage`
 - **Syscall Reach:** `win32u!NtUserTranslateMessage`
 - **Callers (2 across corpus):** `user32!TranslateMessage`, `user32!TranslateMessageEx`
-- **Signature:** `ULONG_PTR NTAPI NtUserTranslateMessage(const void* Msg, ULONG_PTR Parameter)`
+- **Signature:** `ULONG_PTR NTAPI NtUserTranslateMessage(const void* Msg, ULONG_PTR messageAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -38046,7 +38046,7 @@ Graphics and windowing entry `NtUserUnhookWindowsHook` (Win32k syscall handled b
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Code` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying code. |
-| 1 | `FilterProc` | `HOOKPROC` | `in` | `4/4B` | Value parameter (`HOOKPROC`) specifying filter proc. |
+| 1 | `FilterProc` | `HOOKPROC` | `in` | `8/4B` | Value parameter (`HOOKPROC`) specifying filter proc. |
 
 - **Returns:** Returns `BOOL`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -38088,7 +38088,7 @@ Graphics and windowing entry `NtUserUnloadKeyboardLayout` (Win32k syscall handle
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserUnloadKeyboardLayout` (`W32pServiceTable` SSN `0x15BE`). Executes `mov r10, rcx; mov eax, 0x15BE; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserUnloadKeyboardLayout` (`4B` stack cleanup).
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!ApiSetEditionGetProcessWindowStation`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!HKLtoPKL`, `win32kbase!?xxxInternalUnloadKeyboardLayout@@YA_NPEAUtagWINDOWSTATION@@PEAUtagKL@@I@Z`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!ApiSetEditionGetProcessWindowStation`, `win32kbase!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kbase!HKLtoPKL`, `win32kbase!?xxxInternalUnloadKeyboardLayout@@YA_NPEAUtagWINDOWSTATION@@PEAUtagKL@@I@Z`
 - **Syscall Reach:** `win32u!NtUserUnloadKeyboardLayout`
 - **Callers (1 across corpus):** `user32!UnloadKeyboardLayout`
 - **Signature:** `BOOL NTAPI NtUserUnloadKeyboardLayout(HKL hkl)`
@@ -38146,8 +38146,8 @@ Graphics and windowing entry `NtUserUnregisterClass` (Win32k syscall handled by 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ClassData` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying class data. |
-| 1 | `Instance` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying instance. |
-| 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `Instance` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying instance. |
+| 2 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `BOOL`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -38190,7 +38190,7 @@ Graphics and windowing entry `NtUserUnregisterSessionPort` (Win32k syscall handl
 
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kbase.sys!NtUserUnregisterSessionPort` (`W32pServiceTable` SSN `0x15C1`). Executes `mov r10, rcx; mov eax, 0x15C1; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserUnregisterSessionPort` (`0B` stack cleanup).
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal`, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?IsCurrentProcessDwm@@YAHXZ`, `win32kbase!UserSetLastError`, `win32kbase!?xxxDwmProcessShutdown@@YAJH@Z`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
+- **Direct Callees:** `` win32kbase!UserCritInternal::`anonymous namespace'::EnterCritInternal ``, `win32kbase!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kbase!HMUnlockObject`, `win32kbase!DestroyDeferredUnlockObjectAssignmentList`, `win32kbase!?IsCurrentProcessDwm@@YAHXZ`, `win32kbase!UserSetLastError`, `win32kbase!?xxxDwmProcessShutdown@@YAJH@Z`, `win32kbase!UserSessionSwitchLeaveCritWithNonPaged`
 - **Syscall Reach:** `win32u!NtUserUnregisterSessionPort`
 - **Callers (1 across corpus):** `user32!NtUserUnregisterSessionPort_0`
 - **Signature:** `BOOL NTAPI NtUserUnregisterSessionPort()`
@@ -38260,7 +38260,7 @@ Graphics and windowing entry `NtUserUpdateDefaultDesktopThumbnail` (Win32k sysca
 - **Direct Callees:** `win32kfull!_IsTopLevelWindow`, `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!DwmAsyncUpdateDefaultDesktopThumbnail`, `win32kfull!UserSetLastStatus`
 - **Syscall Reach:** `win32u!NtUserUpdateDefaultDesktopThumbnail`
 - **Callers (1 across corpus):** `user32!NtUserUpdateDefaultDesktopThumbnail_0`
-- **Signature:** `BOOL NTAPI NtUserUpdateDefaultDesktopThumbnail(HWND WindowHandle, ULONG_PTR InputData, ULONG_PTR InputData2, ULONG_PTR Length, ULONG_PTR Parameter)`
+- **Signature:** `BOOL NTAPI NtUserUpdateDefaultDesktopThumbnail(HWND WindowHandle, ULONG_PTR InputData, ULONG_PTR InputData2, ULONG_PTR Length, ULONG_PTR desktopContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -38316,12 +38316,12 @@ Graphics and windowing entry `NtUserUpdateInstance` (Win32k syscall handled by `
 - **Direct Callees:** `win32kfull!HMValidateHandleNoRip`, `win32kfull!xxxChangeMonitorFlags`
 - **Syscall Reach:** `win32u!NtUserUpdateInstance`
 - **Callers (2 across corpus):** `user32!InternalDdeInitialize`, `user32!DdeNameService`
-- **Signature:** `BOOL NTAPI NtUserUpdateInstance(HANDLE ObjectHandle, PVOID OutputPointer, ULONG_PTR Parameter)`
+- **Signature:** `BOOL NTAPI NtUserUpdateInstance(HANDLE ObjectHandle, PVOID win32kResultPtr, ULONG_PTR win32kControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
-| 1 | `win32kResultPtr` | `PVOID` | `out` | `4/4B` | Writable `PVOID` destination populated by `NtUserUpdateInstance` with Win32k syscall output data. |
+| 1 | `win32kResultPtr` | `PVOID` | `out` | `8/4B` | Writable `PVOID` destination populated by `NtUserUpdateInstance` with Win32k syscall output data. |
 | 2 | `win32kControl` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` argument forwarded by `NtUserUpdateInstance` directly into `xxxChangeMonitorFlags` (slot 1) during Win32k syscall processing. |
 
 - **Returns:** Returns `BOOL`.
@@ -38343,18 +38343,18 @@ Graphics and windowing entry `NtUserUpdateLayeredWindow` (Win32k syscall handled
 - **Direct Callees:** `win32kfull!?ValidateReceivingHwnd@@YAPEAUtagWND@@PEAUHWND__@@W4ValidateHwndCheck@@@Z`, `win32kfull!??0?$Win32HMThreadLockAlways@UtagHOOK@@@@QEAA@PEAUtagTHREADINFO@@PEAUtagHOOK@@@Z`, `win32kfull!UserSetLastError`, `win32kfull!??1?$Win32HMThreadLockAlways@UtagWND@@@@QEAA@XZ`, `win32kfull!IsTopLevelOrLayeredChildWindow`, `win32kfull!_IsTopLevelWindow`, `win32kfull!zzzUpdateLayeredWindow`, `win32kfull!GetNewMonitor`
 - **Syscall Reach:** `win32u!NtUserUpdateLayeredWindow`
 - **Callers (3 across corpus):** `user32!AnimateBlend`, `user32!UpdateLayeredWindow`, `user32!UpdateLayeredWindowIndirect`
-- **Signature:** `BOOL NTAPI NtUserUpdateLayeredWindow(HWND WindowHandle, HDC HdcDst, PVOID PptDst, PVOID Psize, HDC DcHandle, PVOID Bwl, ULONG_PTR CrKey, PVOID Pblend, ULONG Flags, ULONG_PTR Parameter)`
+- **Signature:** `BOOL NTAPI NtUserUpdateLayeredWindow(HWND WindowHandle, HDC HdcDst, PVOID PptDst, PVOID Psize, HDC DcHandle, PVOID Bwl, ULONG_PTR CrKey, PVOID Pblend, ULONG Flags, ULONG_PTR windowAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 | 1 | `HdcDst` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc dst. |
-| 2 | `PptDst` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying ppt dst. |
-| 3 | `Psize` | `PVOID` | `in` | `4/4B` | Count or size value (`PVOID`) specifying the extent of psize. |
+| 2 | `PptDst` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying ppt dst. |
+| 3 | `Psize` | `PVOID` | `in` | `8/4B` | Count or size value (`PVOID`) specifying the extent of psize. |
 | 4 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 5 | `Bwl` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying bwl. |
+| 5 | `Bwl` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying bwl. |
 | 6 | `CrKey` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying cr key. |
-| 7 | `Pblend` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying pblend. |
+| 7 | `Pblend` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying pblend. |
 | 8 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 | 9 | `windowAttribute` | `ULONG_PTR` | `in` | `8/4B` | `ULONG_PTR` window handle or state argument consumed by `NtUserUpdateLayeredWindow` when dispatching through `?ValidateReceivingHwnd@@YAPEAUtagWND@@PEAUHWND__@@W4ValidateHwndCheck@@@Z`. |
 
@@ -38452,7 +38452,7 @@ Graphics and windowing entry `NtUserUpdateWindowInputSinkHints` (Win32k syscall 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `WindowHandle` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying window handle input data. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `BOOL`.
 - **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`
@@ -38974,7 +38974,7 @@ Graphics and windowing entry `NtValidateCompositionSurfaceHandle` (Win32k syscal
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
-| 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
+| 1 | `OutputBuffer` | `PVOID` | `in` | `8/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
 - **Possible Error / Status Codes:** `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_PARAMETER`

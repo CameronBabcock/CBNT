@@ -184,6 +184,40 @@ inline void ExpectBoolFlagOrNotFound(const std::expected<T, NT::NativeError>& re
 }
 
 template <typename T>
+inline void ExpectBoolFalseOrNotFound(const std::expected<T, NT::NativeError>& res, const char* label)
+{
+    if (!res.has_value())
+    {
+        EXPECT_EQ(res.error().code, NT::NativeErrorCode::ExportNotFound) << label;
+        return;
+    }
+    EXPECT_EQ(static_cast<std::uint64_t>(*res), 0ULL) << label;
+}
+
+template <typename T>
+inline void ExpectPtrNullOrNotFound(const std::expected<T, NT::NativeError>& res, const char* label)
+{
+    if (!res.has_value())
+    {
+        EXPECT_EQ(res.error().code, NT::NativeErrorCode::ExportNotFound) << label;
+        return;
+    }
+    EXPECT_EQ(*res, nullptr) << label;
+}
+
+template <typename T>
+inline void ExpectNtErrOrNotFound(const std::expected<T, NT::NativeError>& res, const char* label)
+{
+    if (!res.has_value())
+    {
+        EXPECT_EQ(res.error().code, NT::NativeErrorCode::ExportNotFound) << label;
+        return;
+    }
+    const auto st = static_cast<std::int32_t>(static_cast<std::uint32_t>(static_cast<std::uint64_t>(*res) & 0xFFFFFFFFULL));
+    EXPECT_LT(st, 0) << label << " expected negative NTSTATUS, got 0x" << std::hex << static_cast<std::uint32_t>(st);
+}
+
+template <typename T>
 inline void ExpectZeroOrNotFound(const std::expected<T, NT::NativeError>& res, const char* label)
 {
     if (!res.has_value())
@@ -311,6 +345,63 @@ public:
         if (v != 0ULL && st >= 0)
         {
             Fail(label, v, "expected_zero_or_neg");
+        }
+    }
+
+    template <typename T>
+    void VerifyNtErr(const std::expected<T, NT::NativeError>& res, const char* label) noexcept
+    {
+        ++m_checked;
+        if (!res.has_value())
+        {
+            if (res.error().code != NT::NativeErrorCode::ExportNotFound)
+            {
+                Fail(label, static_cast<std::uint64_t>(res.error().code), "missing_value");
+            }
+            return;
+        }
+        const std::int32_t st = Fix::Detail::ToSigned32(*res);
+        if (st >= 0)
+        {
+            Fail(label, static_cast<std::uint64_t>(static_cast<std::uint32_t>(st)), "expected_nt_err");
+        }
+    }
+
+    template <typename T>
+    void VerifyBoolFalse(const std::expected<T, NT::NativeError>& res, const char* label) noexcept
+    {
+        ++m_checked;
+        if (!res.has_value())
+        {
+            if (res.error().code != NT::NativeErrorCode::ExportNotFound)
+            {
+                Fail(label, static_cast<std::uint64_t>(res.error().code), "missing_value");
+            }
+            return;
+        }
+        const std::uint64_t v = Fix::Detail::ToUnsigned64(*res);
+        if (v != 0ULL)
+        {
+            Fail(label, v, "expected_bool_false");
+        }
+    }
+
+    template <typename T>
+    void VerifyBoolTrue(const std::expected<T, NT::NativeError>& res, const char* label) noexcept
+    {
+        ++m_checked;
+        if (!res.has_value())
+        {
+            if (res.error().code != NT::NativeErrorCode::ExportNotFound)
+            {
+                Fail(label, static_cast<std::uint64_t>(res.error().code), "missing_value");
+            }
+            return;
+        }
+        const std::uint64_t v = Fix::Detail::ToUnsigned64(*res);
+        if (v == 0ULL)
+        {
+            Fail(label, v, "expected_bool_true");
         }
     }
 
@@ -489,11 +580,11 @@ int ChildWinMsgAndPrivateAttrs() noexcept
         }
     }
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserPostKeyboardInputMessage(0U, nullptr, 0U), "NtUserPostKeyboardInputMessage_null");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserPostKeyboardInputMessage(0U, zeroBuf.data(), 0U), "NtUserPostKeyboardInputMessage_zero");
+    v.VerifyNtErr(NT::InvokeNtUserPostKeyboardInputMessage(0U, nullptr, 0U), "NtUserPostKeyboardInputMessage_null");
+    v.VerifyNtErr(NT::InvokeNtUserPostKeyboardInputMessage(0U, zeroBuf.data(), 0U), "NtUserPostKeyboardInputMessage_zero");
 
-    v.VerifyBoolOrStatus(NT::InvokeNtUserMessageCall(nullptr, WM_NULL, 0U, 0, 0U, nullptr, 0U), "NtUserMessageCall_null");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserMessageCall(InvalidHwndA(), WM_NULL, 0U, 0, 0U, nullptr, 0U), "NtUserMessageCall_bad");
+    v.VerifyBoolFalse(NT::InvokeNtUserMessageCall(nullptr, WM_NULL, 0U, 0, 0U, nullptr, 0U), "NtUserMessageCall_null");
+    v.VerifyBoolFalse(NT::InvokeNtUserMessageCall(InvalidHwndA(), WM_NULL, 0U, 0, 0U, nullptr, 0U), "NtUserMessageCall_bad");
 
     {
         const NT::NtHandle evArr[1]{ sigEv.Get() };
@@ -512,17 +603,17 @@ int ChildWinMsgAndPrivateAttrs() noexcept
     v.VerifyEq(NT::InvokeNtUserWaitForInputIdle(nullptr, 0U, nullptr), 0xFFFFFFFFU, "NtUserWaitForInputIdle_null");
     v.VerifyEq(NT::InvokeNtUserWaitForInputIdle(InvalidHandleA(), 0U, nullptr), 0xFFFFFFFFU, "NtUserWaitForInputIdle_bad");
 
-    v.VerifyBoolOrStatus(NT::InvokeNtUserMNDragLeave(), "NtUserMNDragLeave_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserMNDragLeave(), "NtUserMNDragLeave_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserMNDragLeave(), "NtUserMNDragLeave_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserMNDragLeave(), "NtUserMNDragLeave_2");
 
-    v.VerifyBoolOrStatus(NT::InvokeNtUserReassociateQueueEventCompletionPacket(), "NtUserReassociateQueueEventCompletionPacket_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserReassociateQueueEventCompletionPacket(), "NtUserReassociateQueueEventCompletionPacket_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserReassociateQueueEventCompletionPacket(), "NtUserReassociateQueueEventCompletionPacket_1");
+    v.VerifyBoolTrue(NT::InvokeNtUserReassociateQueueEventCompletionPacket(), "NtUserReassociateQueueEventCompletionPacket_2");
 
-    v.VerifyBoolOrStatus(NT::InvokeNtUserScheduleDispatchNotification(InvalidHwndA()), "NtUserScheduleDispatchNotification_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserScheduleDispatchNotification(InvalidHwndB()), "NtUserScheduleDispatchNotification_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserScheduleDispatchNotification(InvalidHwndA()), "NtUserScheduleDispatchNotification_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserScheduleDispatchNotification(InvalidHwndB()), "NtUserScheduleDispatchNotification_2");
 
-    v.VerifyBoolOrStatus(NT::InvokeNtUserZapActiveAndFocus(), "NtUserZapActiveAndFocus_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserZapActiveAndFocus(), "NtUserZapActiveAndFocus_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserZapActiveAndFocus(), "NtUserZapActiveAndFocus_1");
+    v.VerifyBoolTrue(NT::InvokeNtUserZapActiveAndFocus(), "NtUserZapActiveAndFocus_2");
 
     // 2. Private window extra bytes round-trips (cbWndExtra = 16: Word@0, Long@4, LongPtr@8)
     {
@@ -692,8 +783,8 @@ int ChildWinMsgAndPrivateAttrs() noexcept
         v.VerifyZero(NT::InvokeNtUserSetTimer(InvalidHwndA(), 0U, 0U, 0U, 0U), "NtUserSetTimer_neg");
     }
 
-    v.VerifyBoolFlag(NT::InvokeNtUserSetSystemTimer(nullptr, 0U, 0U), "NtUserSetSystemTimer_null");
-    v.VerifyBoolFlag(NT::InvokeNtUserSetSystemTimer(InvalidHwndA(), 1U, 60000U), "NtUserSetSystemTimer_bad");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetSystemTimer(nullptr, 0U, 0U), "NtUserSetSystemTimer_null");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetSystemTimer(InvalidHwndA(), 1U, 60000U), "NtUserSetSystemTimer_bad");
 
     // 6. Extended window attributes / composition / FNID / band / show state / state / prop2
     v.VerifyZero(NT::InvokeNtUserSetProp2(nullptr, nullptr, nullptr), "NtUserSetProp2_null");
@@ -705,19 +796,19 @@ int ChildWinMsgAndPrivateAttrs() noexcept
         v.VerifyBoolOrStatus(NT::InvokeNtUserSetWindowCompositionAttribute(hwnd, &wcad), "NtUserSetWindowCompositionAttribute_pos");
     }
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserSetWindowCompositionTransition(nullptr, 0U, 0U, 0U, 0U, 0U, 0U), "NtUserSetWindowCompositionTransition_null");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserSetWindowCompositionTransition(InvalidHwndA(), 0U, 0U, 0U, 0U, 0U, 0U), "NtUserSetWindowCompositionTransition_bad");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetWindowCompositionTransition(nullptr, 0U, 0U, 0U, 0U, 0U, 0U), "NtUserSetWindowCompositionTransition_null");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetWindowCompositionTransition(InvalidHwndA(), 0U, 0U, 0U, 0U, 0U, 0U), "NtUserSetWindowCompositionTransition_bad");
 
     v.VerifyZero(NT::InvokeNtUserSetWindowFNID(nullptr, 0U), "NtUserSetWindowFNID_null");
     v.VerifyZero(NT::InvokeNtUserSetWindowFNID(InvalidHwndA(), 0x02A0U), "NtUserSetWindowFNID_bad");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserSetWindowMessageCapability(nullptr, 0U, 0U, 0U), "NtUserSetWindowMessageCapability_null");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetWindowMessageCapability(nullptr, 0U, 0U, 0U), "NtUserSetWindowMessageCapability_null");
     v.VerifyBoolOrStatus(NT::InvokeNtUserSetWindowMessageCapability(hwnd, 0U, 0U, 0U), "NtUserSetWindowMessageCapability_pos");
 
     {
         RECT rc{};
-        v.VerifyZeroOrNeg(NT::InvokeNtUserSetWindowShowState(nullptr, nullptr, 0U, nullptr), "NtUserSetWindowShowState_null");
-        v.VerifyZeroOrNeg(NT::InvokeNtUserSetWindowShowState(InvalidHwndA(), zeroBuf.data(), 0U, &rc), "NtUserSetWindowShowState_bad");
+        v.VerifyBoolFalse(NT::InvokeNtUserSetWindowShowState(nullptr, nullptr, 0U, nullptr), "NtUserSetWindowShowState_null");
+        v.VerifyBoolFalse(NT::InvokeNtUserSetWindowShowState(InvalidHwndA(), zeroBuf.data(), 0U, &rc), "NtUserSetWindowShowState_bad");
     }
 
     v.VerifyZero(NT::InvokeNtUserSetWindowState(nullptr, 0U), "NtUserSetWindowState_null");
@@ -748,20 +839,20 @@ int ChildRegistrationHooksClipboard() noexcept
     Fix::ScopedRestrictedThreadToken restricted;
 
     // 1. All 17 NtUserRegister* syscalls (strictly non-mutating invalid/zero handles under Low-IL)
-    v.VerifyBoolOrStatus(NT::InvokeNtUserRegisterCoreMessagingEndPoint(0U, nullptr), "NtUserRegisterCoreMessagingEndPoint_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserRegisterCoreMessagingEndPoint(0xFFFFU, zeroBuf.data()), "NtUserRegisterCoreMessagingEndPoint_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserRegisterCoreMessagingEndPoint(0U, nullptr), "NtUserRegisterCoreMessagingEndPoint_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserRegisterCoreMessagingEndPoint(0xFFFFU, zeroBuf.data()), "NtUserRegisterCoreMessagingEndPoint_2");
 
-    v.VerifyBoolOrStatus(NT::InvokeNtUserRegisterDManipHook(), "NtUserRegisterDManipHook_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserRegisterDManipHook(), "NtUserRegisterDManipHook_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserRegisterDManipHook(), "NtUserRegisterDManipHook_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserRegisterDManipHook(), "NtUserRegisterDManipHook_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRegisterForCustomDockTargets(InvalidHwndA()), "NtUserRegisterForCustomDockTargets_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRegisterForCustomDockTargets(InvalidHwndB()), "NtUserRegisterForCustomDockTargets_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserRegisterForCustomDockTargets(InvalidHwndA()), "NtUserRegisterForCustomDockTargets_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserRegisterForCustomDockTargets(InvalidHwndB()), "NtUserRegisterForCustomDockTargets_2");
 
     v.VerifyZero(NT::InvokeNtUserRegisterGhostWindow(InvalidHwndA(), InvalidHwndB()), "NtUserRegisterGhostWindow_1");
     v.VerifyZero(NT::InvokeNtUserRegisterGhostWindow(InvalidHwndB(), InvalidHwndA()), "NtUserRegisterGhostWindow_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserRegisterLPK(0U), "NtUserRegisterLPK_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserRegisterLPK(0U), "NtUserRegisterLPK_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserRegisterLPK(0U), "NtUserRegisterLPK_1");
+    v.VerifyBoolTrue(NT::InvokeNtUserRegisterLPK(0U), "NtUserRegisterLPK_2");
 
     v.VerifyZero(NT::InvokeNtUserRegisterPointerDeviceNotifications(InvalidHwndA(), 0), "NtUserRegisterPointerDeviceNotifications_1");
     v.VerifyZero(NT::InvokeNtUserRegisterPointerDeviceNotifications(InvalidHwndB(), 1), "NtUserRegisterPointerDeviceNotifications_2");
@@ -769,11 +860,11 @@ int ChildRegistrationHooksClipboard() noexcept
     v.VerifyZero(NT::InvokeNtUserRegisterPointerInputTarget(InvalidHwndA(), 0U, nullptr, 0U), "NtUserRegisterPointerInputTarget_1");
     v.VerifyZero(NT::InvokeNtUserRegisterPointerInputTarget(InvalidHwndB(), 0U, nullptr, 0U), "NtUserRegisterPointerInputTarget_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserRegisterRawInputDevices(nullptr, 0U, 0U), "NtUserRegisterRawInputDevices_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserRegisterRawInputDevices(zeroBuf.data(), 1U, 0U), "NtUserRegisterRawInputDevices_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserRegisterRawInputDevices(nullptr, 0U, 0U), "NtUserRegisterRawInputDevices_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserRegisterRawInputDevices(zeroBuf.data(), 1U, 0U), "NtUserRegisterRawInputDevices_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRegisterSessionPort(nullptr), "NtUserRegisterSessionPort_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRegisterSessionPort(InvalidHandleA()), "NtUserRegisterSessionPort_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserRegisterSessionPort(nullptr), "NtUserRegisterSessionPort_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserRegisterSessionPort(InvalidHandleA()), "NtUserRegisterSessionPort_2");
 
     v.VerifyZero(NT::InvokeNtUserRegisterShellHookWindow(InvalidHwndA()), "NtUserRegisterShellHookWindow_1");
     v.VerifyZero(NT::InvokeNtUserRegisterShellHookWindow(InvalidHwndB()), "NtUserRegisterShellHookWindow_2");
@@ -781,8 +872,8 @@ int ChildRegistrationHooksClipboard() noexcept
     v.VerifyZero(NT::InvokeNtUserRegisterSiblingFrostWindow(InvalidHwndA(), InvalidHwndB()), "NtUserRegisterSiblingFrostWindow_1");
     v.VerifyZero(NT::InvokeNtUserRegisterSiblingFrostWindow(InvalidHwndB(), InvalidHwndA()), "NtUserRegisterSiblingFrostWindow_2");
 
-    v.VerifyBoolOrStatus(NT::InvokeNtUserRegisterSystemThread(0U), "NtUserRegisterSystemThread_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserRegisterSystemThread(1U), "NtUserRegisterSystemThread_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserRegisterSystemThread(0U), "NtUserRegisterSystemThread_1");
+    v.VerifyBoolTrue(NT::InvokeNtUserRegisterSystemThread(1U), "NtUserRegisterSystemThread_2");
 
     v.VerifyZero(NT::InvokeNtUserRegisterTasklist(InvalidHwndA()), "NtUserRegisterTasklist_1");
     v.VerifyZero(NT::InvokeNtUserRegisterTasklist(InvalidHwndB()), "NtUserRegisterTasklist_2");
@@ -790,14 +881,14 @@ int ChildRegistrationHooksClipboard() noexcept
     v.VerifyZero(NT::InvokeNtUserRegisterTouchHitTestingWindow(InvalidHwndA(), 0U), "NtUserRegisterTouchHitTestingWindow_1");
     v.VerifyZero(NT::InvokeNtUserRegisterTouchHitTestingWindow(InvalidHwndB(), 1U), "NtUserRegisterTouchHitTestingWindow_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserRegisterTouchPadCapable(0U), "NtUserRegisterTouchPadCapable_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserRegisterTouchPadCapable(1U), "NtUserRegisterTouchPadCapable_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserRegisterTouchPadCapable(0U), "NtUserRegisterTouchPadCapable_1");
+    v.VerifyBoolTrue(NT::InvokeNtUserRegisterTouchPadCapable(1U), "NtUserRegisterTouchPadCapable_2");
 
     v.VerifyZero(NT::InvokeNtUserRegisterTouchpadCapableWindow(InvalidHwndA(), 0), "NtUserRegisterTouchpadCapableWindow_1");
     v.VerifyZero(NT::InvokeNtUserRegisterTouchpadCapableWindow(InvalidHwndB(), 1), "NtUserRegisterTouchpadCapableWindow_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserRegisterUserApiHook(0U, 0U, 0U, 0U), "NtUserRegisterUserApiHook_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserRegisterUserApiHook(0U, 1U, 0U, 0U), "NtUserRegisterUserApiHook_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserRegisterUserApiHook(0U, 0U, 0U, 0U), "NtUserRegisterUserApiHook_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserRegisterUserApiHook(0U, 1U, 0U, 0U), "NtUserRegisterUserApiHook_2");
 
     // 2. Hooks & WinEvents (null callbacks fail cleanly; unhook null/invalid fails cleanly)
     v.VerifyZero(NT::InvokeNtUserSetWinEventHook(EVENT_MIN, EVENT_MAX, nullptr, 0U, 0U, curPid, curTid, WINEVENT_OUTOFCONTEXT), "NtUserSetWinEventHook_1");
@@ -907,28 +998,28 @@ int ChildDisplayCursorDesktopShell() noexcept
     v.VerifyBoolFlag(NT::InvokeNtUserLockWindowUpdate(nullptr), "NtUserLockWindowUpdate_unlock");
 
     v.VerifyBoolOrStatus(NT::InvokeNtUserMagControl(0U, nullptr), "NtUserMagControl_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserMagControl(0xFFFFU, InvalidHwndA()), "NtUserMagControl_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserMagControl(0xFFFFU, InvalidHwndA()), "NtUserMagControl_2");
 
     v.VerifyBoolFlag(NT::InvokeNtUserPaintDesktop(dc.Dc()), "NtUserPaintDesktop_dc");
     v.VerifyZero(NT::InvokeNtUserPaintDesktop(nullptr), "NtUserPaintDesktop_null");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserPaintMonitor(nullptr, nullptr, 0U), "NtUserPaintMonitor_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserPaintMonitor(InvalidHandleA(), dc.Dc(), 0U), "NtUserPaintMonitor_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserPaintMonitor(nullptr, nullptr, 0U), "NtUserPaintMonitor_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserPaintMonitor(InvalidHandleA(), dc.Dc(), 0U), "NtUserPaintMonitor_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRestoreWindowDpiChanges(InvalidHwndA()), "NtUserRestoreWindowDpiChanges_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRestoreWindowDpiChanges(InvalidHwndB()), "NtUserRestoreWindowDpiChanges_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserRestoreWindowDpiChanges(InvalidHwndA()), "NtUserRestoreWindowDpiChanges_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserRestoreWindowDpiChanges(InvalidHwndB()), "NtUserRestoreWindowDpiChanges_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserSetAutoRotation(0U), "NtUserSetAutoRotation_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserSetAutoRotation(0U), "NtUserSetAutoRotation_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetAutoRotation(0U), "NtUserSetAutoRotation_1");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetAutoRotation(0U), "NtUserSetAutoRotation_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserSetDesktopColorTransform(nullptr), "NtUserSetDesktopColorTransform_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserSetDesktopColorTransform(nullptr), "NtUserSetDesktopColorTransform_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetDesktopColorTransform(nullptr), "NtUserSetDesktopColorTransform_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetDesktopColorTransform(nullptr), "NtUserSetDesktopColorTransform_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserSetDesktopVisualInputSink(nullptr, nullptr), "NtUserSetDesktopVisualInputSink_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserSetDesktopVisualInputSink(zeroBuf.data(), zeroBuf2.data()), "NtUserSetDesktopVisualInputSink_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetDesktopVisualInputSink(nullptr, nullptr), "NtUserSetDesktopVisualInputSink_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetDesktopVisualInputSink(zeroBuf.data(), zeroBuf2.data()), "NtUserSetDesktopVisualInputSink_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserSetDisplayAutoRotationPreferences(0U), "NtUserSetDisplayAutoRotationPreferences_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserSetDisplayAutoRotationPreferences(0U), "NtUserSetDisplayAutoRotationPreferences_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetDisplayAutoRotationPreferences(0U), "NtUserSetDisplayAutoRotationPreferences_1");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetDisplayAutoRotationPreferences(0U), "NtUserSetDisplayAutoRotationPreferences_2");
 
     v.VerifyNonZero(NT::InvokeNtUserSetDisplayConfig(0U, nullptr, 0U, nullptr, 0x00000040U /*SDC_VALIDATE*/), "NtUserSetDisplayConfig_val");
     v.VerifyNonZero(NT::InvokeNtUserSetDisplayConfig(0U, nullptr, 0U, nullptr, 0U), "NtUserSetDisplayConfig_zero");
@@ -936,20 +1027,20 @@ int ChildDisplayCursorDesktopShell() noexcept
     v.VerifyZero(NT::InvokeNtUserSetDisplayMapping(nullptr, nullptr), "NtUserSetDisplayMapping_1");
     v.VerifyZero(NT::InvokeNtUserSetDisplayMapping(InvalidHandleA(), InvalidHandleB()), "NtUserSetDisplayMapping_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserSetFullscreenMagnifierOffsetsDWMUpdated(0U, 0U, 0U), "NtUserSetFullscreenMagnifierOffsetsDWMUpdated_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserSetFullscreenMagnifierOffsetsDWMUpdated(0U, 0U, 0U), "NtUserSetFullscreenMagnifierOffsetsDWMUpdated_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetFullscreenMagnifierOffsetsDWMUpdated(0U, 0U, 0U), "NtUserSetFullscreenMagnifierOffsetsDWMUpdated_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetFullscreenMagnifierOffsetsDWMUpdated(0U, 0U, 0U), "NtUserSetFullscreenMagnifierOffsetsDWMUpdated_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated(nullptr), "NtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated(nullptr), "NtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated(nullptr), "NtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated(nullptr), "NtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated_2");
 
-    v.VerifyBoolOrStatus(NT::InvokeNtUserSetMonitorWorkArea(0U, 0U), "NtUserSetMonitorWorkArea_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserSetMonitorWorkArea(0U, 1U), "NtUserSetMonitorWorkArea_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetMonitorWorkArea(0U, 0U), "NtUserSetMonitorWorkArea_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetMonitorWorkArea(0U, 1U), "NtUserSetMonitorWorkArea_2");
 
-    v.VerifyBoolOrStatus(NT::InvokeNtUserSetSystemContentRects(0U, nullptr), "NtUserSetSystemContentRects_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserSetSystemContentRects(0xFFFFFFFFU, nullptr), "NtUserSetSystemContentRects_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetSystemContentRects(0U, nullptr), "NtUserSetSystemContentRects_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetSystemContentRects(0xFFFFFFFFU, nullptr), "NtUserSetSystemContentRects_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserSuppressWindowDisplayChange(InvalidHwndA(), 0U), "NtUserSuppressWindowDisplayChange_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserSuppressWindowDisplayChange(InvalidHwndB(), 1U), "NtUserSuppressWindowDisplayChange_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserSuppressWindowDisplayChange(InvalidHwndA(), 0U), "NtUserSuppressWindowDisplayChange_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserSuppressWindowDisplayChange(InvalidHwndB(), 1U), "NtUserSuppressWindowDisplayChange_2");
 
     v.VerifyZero(NT::InvokeNtUserUpdateDefaultDesktopThumbnail(InvalidHwndA(), 0U, 0U, 0U, 0U), "NtUserUpdateDefaultDesktopThumbnail_1");
     v.VerifyZero(NT::InvokeNtUserUpdateDefaultDesktopThumbnail(InvalidHwndB(), 0U, 0U, 0U, 0U), "NtUserUpdateDefaultDesktopThumbnail_2");
@@ -958,28 +1049,27 @@ int ChildDisplayCursorDesktopShell() noexcept
     v.VerifyHandleOrNull(NT::InvokeNtUserSetCursor(nullptr), "NtUserSetCursor_null");
     v.VerifyZero(NT::InvokeNtUserSetCursor(InvalidCursor()), "NtUserSetCursor_bad");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserSetCursorIconData(nullptr, 0U, 0U, nullptr), "NtUserSetCursorIconData_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserSetCursorIconData(InvalidHandleA(), 0U, 0U, nullptr), "NtUserSetCursorIconData_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetCursorIconData(nullptr, 0U, 0U, nullptr), "NtUserSetCursorIconData_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetCursorIconData(InvalidHandleA(), 0U, 0U, nullptr), "NtUserSetCursorIconData_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserSetCursorIconDataEx(nullptr, 0U, 0U, nullptr, 0U), "NtUserSetCursorIconDataEx_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserSetCursorIconDataEx(InvalidHandleA(), 0U, 0U, nullptr, 0U), "NtUserSetCursorIconDataEx_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetCursorIconDataEx(nullptr, 0U, 0U, nullptr, 0U), "NtUserSetCursorIconDataEx_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetCursorIconDataEx(InvalidHandleA(), 0U, 0U, nullptr, 0U), "NtUserSetCursorIconDataEx_2");
 
     v.VerifyZero(NT::InvokeNtUserSetSystemCursor(nullptr, 0U), "NtUserSetSystemCursor_1");
     v.VerifyZero(NT::InvokeNtUserSetSystemCursor(InvalidCursor(), 0xFFFFU), "NtUserSetSystemCursor_2");
 
     // Never pass 0U to NtUserShowSystemCursor (keep cursor visible!)
-    v.VerifyBoolFlag(NT::InvokeNtUserShowSystemCursor(1U), "NtUserShowSystemCursor_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserShowSystemCursor(2U), "NtUserShowSystemCursor_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserShowSystemCursor(1U), "NtUserShowSystemCursor_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserShowSystemCursor(2U), "NtUserShowSystemCursor_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserShowStartGlass(0U), "NtUserShowStartGlass_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserShowStartGlass(0U), "NtUserShowStartGlass_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserShowStartGlass(0U), "NtUserShowStartGlass_1");
+    v.VerifyBoolTrue(NT::InvokeNtUserShowStartGlass(0U), "NtUserShowStartGlass_2");
 
     // Preserve exact current SM_SWAPBUTTON under Low-IL!
-    v.VerifyBoolFlag(NT::InvokeNtUserSwapMouseButton(curSwapMouse), "NtUserSwapMouseButton_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserSwapMouseButton(curSwapMouse), "NtUserSwapMouseButton_2");
+    if (curSwapMouse == 0) { v.VerifyBoolFalse(NT::InvokeNtUserSwapMouseButton(0), "NtUserSwapMouseButton_1"); v.VerifyBoolFalse(NT::InvokeNtUserSwapMouseButton(0), "NtUserSwapMouseButton_2"); } else { v.VerifyBoolTrue(NT::InvokeNtUserSwapMouseButton(curSwapMouse), "NtUserSwapMouseButton_1"); v.VerifyBoolTrue(NT::InvokeNtUserSwapMouseButton(curSwapMouse), "NtUserSwapMouseButton_2"); }
 
-    v.VerifyBoolFlag(NT::InvokeNtUserSetSysColors(0U, nullptr, nullptr, 0U), "NtUserSetSysColors_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserSetSysColors(0U, zeroBuf.data(), zeroBuf2.data(), 0U), "NtUserSetSysColors_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetSysColors(0xFFFFFFFFU, nullptr, nullptr, 0U), "NtUserSetSysColors_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetSysColors(1U, nullptr, nullptr, 0U), "NtUserSetSysColors_2");
 
     {
         BOOL beepEnabled = FALSE;
@@ -1008,14 +1098,14 @@ int ChildDisplayCursorDesktopShell() noexcept
         v.VerifyZero(NT::InvokeNtUserSystemParametersInfoForDpi(0xFFFFFFFFU, 0U, nullptr, 0U, 96U), "NtUserSystemParametersInfoForDpi_bad");
     }
 
-    v.VerifyBoolFlag(NT::InvokeNtUserMessageBeep(0x12345678U), "NtUserMessageBeep_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserMessageBeep(0x87654321U), "NtUserMessageBeep_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserMessageBeep(0x12345678U), "NtUserMessageBeep_1");
+    v.VerifyBoolTrue(NT::InvokeNtUserMessageBeep(0x87654321U), "NtUserMessageBeep_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserPlayEventSound(0U), "NtUserPlayEventSound_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserPlayEventSound(0U), "NtUserPlayEventSound_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserPlayEventSound(0U), "NtUserPlayEventSound_1");
+    v.VerifyBoolTrue(NT::InvokeNtUserPlayEventSound(0U), "NtUserPlayEventSound_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserSetWatermarkStrings(0U), "NtUserSetWatermarkStrings_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserSetWatermarkStrings(1U), "NtUserSetWatermarkStrings_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetWatermarkStrings(0U), "NtUserSetWatermarkStrings_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetWatermarkStrings(1U), "NtUserSetWatermarkStrings_2");
 
     // 3. Desktop & WindowStation syscalls (strictly read-only or invalid attrs; zero leaked handles!)
     {
@@ -1091,13 +1181,13 @@ int ChildDisplayCursorDesktopShell() noexcept
     v.VerifyZeroOrNeg(NT::InvokeNtUserSwitchDesktop(nullptr, 0U, 0U), "NtUserSwitchDesktop_1");
     v.VerifyZeroOrNeg(NT::InvokeNtUserSwitchDesktop(InvalidHandleA(), 0U, 0U), "NtUserSwitchDesktop_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserUnlockWindowStation(nullptr), "NtUserUnlockWindowStation_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserUnlockWindowStation(InvalidHandleA()), "NtUserUnlockWindowStation_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserUnlockWindowStation(nullptr), "NtUserUnlockWindowStation_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserUnlockWindowStation(InvalidHandleA()), "NtUserUnlockWindowStation_2");
 
     {
         NT::UnicodeString emptyUs{};
-        v.VerifyZeroOrNeg(NT::InvokeNtUserResolveDesktopForWOW(nullptr), "NtUserResolveDesktopForWOW_null");
-        v.VerifyZeroOrNeg(NT::InvokeNtUserResolveDesktopForWOW(&emptyUs), "NtUserResolveDesktopForWOW_empty");
+        v.VerifyNtErr(NT::InvokeNtUserResolveDesktopForWOW(nullptr), "NtUserResolveDesktopForWOW_null");
+        v.VerifyNtErr(NT::InvokeNtUserResolveDesktopForWOW(&emptyUs), "NtUserResolveDesktopForWOW_empty");
     }
 
     // 4. Shell / Window Roles / Dialog / SysMenu (NEVER pass nullptr to SetProgman/Taskman/ShellWindowEx!)
@@ -1110,14 +1200,14 @@ int ChildDisplayCursorDesktopShell() noexcept
     v.VerifyZero(NT::InvokeNtUserSetShellWindowEx(InvalidHwndA(), 0U), "NtUserSetShellWindowEx_1");
     v.VerifyZero(NT::InvokeNtUserSetShellWindowEx(InvalidHwndB(), 0U), "NtUserSetShellWindowEx_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserSetShellChangeNotifyHWND(InvalidHwndA()), "NtUserSetShellChangeNotifyHWND_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserSetShellChangeNotifyHWND(InvalidHwndB()), "NtUserSetShellChangeNotifyHWND_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetShellChangeNotifyHWND(InvalidHwndA()), "NtUserSetShellChangeNotifyHWND_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetShellChangeNotifyHWND(InvalidHwndB()), "NtUserSetShellChangeNotifyHWND_2");
 
     v.VerifyZero(NT::InvokeNtUserSetShellSpecialWindow(InvalidHwndA(), 0U), "NtUserSetShellSpecialWindow_1");
     v.VerifyZero(NT::InvokeNtUserSetShellSpecialWindow(InvalidHwndB(), 1U), "NtUserSetShellSpecialWindow_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserShellSetWindowPos(InvalidHwndA(), nullptr, 0U, 0U, 0U, 0U), "NtUserShellSetWindowPos_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserShellSetWindowPos(InvalidHwndB(), nullptr, 0U, 0U, 0U, 0U), "NtUserShellSetWindowPos_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserShellSetWindowPos(InvalidHwndA(), nullptr, 0U, 0U, 0U, 0U), "NtUserShellSetWindowPos_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserShellSetWindowPos(InvalidHwndB(), nullptr, 0U, 0U, 0U, 0U), "NtUserShellSetWindowPos_2");
 
     v.VerifyZero(NT::InvokeNtUserSetDialogPointer(nullptr, 0U), "NtUserSetDialogPointer_1");
     v.VerifyZero(NT::InvokeNtUserSetDialogPointer(InvalidHwndA(), 0U), "NtUserSetDialogPointer_2");
@@ -1152,65 +1242,65 @@ int ChildInputProcessAndThread() noexcept
     v.VerifyZero(NT::InvokeNtUserSendInput(0U, nullptr, static_cast<std::int32_t>(sizeof(INPUT))), "NtUserSendInput_1");
     v.VerifyZero(NT::InvokeNtUserSendInput(0U, nullptr, 0), "NtUserSendInput_2");
 
-    v.VerifyBoolOrStatus(NT::InvokeNtUserMarkWindowForRawMouse(0U), "NtUserMarkWindowForRawMouse_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserMarkWindowForRawMouse(1U), "NtUserMarkWindowForRawMouse_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserMarkWindowForRawMouse(0U), "NtUserMarkWindowForRawMouse_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserMarkWindowForRawMouse(1U), "NtUserMarkWindowForRawMouse_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserModifyWindowTouchCapability(InvalidHwndA(), 0U, 0U), "NtUserModifyWindowTouchCapability_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserModifyWindowTouchCapability(InvalidHwndB(), 0U, 1U), "NtUserModifyWindowTouchCapability_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserModifyWindowTouchCapability(InvalidHwndA(), 0U, 0U), "NtUserModifyWindowTouchCapability_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserModifyWindowTouchCapability(InvalidHwndB(), 0U, 1U), "NtUserModifyWindowTouchCapability_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserNavigateFocus(InvalidHwndA(), 0U), "NtUserNavigateFocus_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserNavigateFocus(InvalidHwndB(), 1U), "NtUserNavigateFocus_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserNavigateFocus(InvalidHwndA(), 0U), "NtUserNavigateFocus_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserNavigateFocus(InvalidHwndB(), 1U), "NtUserNavigateFocus_2");
 
-    v.VerifyBoolOrStatus(NT::InvokeNtUserNlsKbdSendIMENotification(0U, 0U), "NtUserNlsKbdSendIMENotification_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserNlsKbdSendIMENotification(0U, 1U), "NtUserNlsKbdSendIMENotification_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserNlsKbdSendIMENotification(0U, 0U), "NtUserNlsKbdSendIMENotification_1");
+    v.VerifyBoolTrue(NT::InvokeNtUserNlsKbdSendIMENotification(0U, 1U), "NtUserNlsKbdSendIMENotification_2");
 
-    v.VerifyBoolOrStatus(NT::InvokeNtUserPromoteMouseInPointer(0U), "NtUserPromoteMouseInPointer_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserPromoteMouseInPointer(1U), "NtUserPromoteMouseInPointer_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserPromoteMouseInPointer(0U), "NtUserPromoteMouseInPointer_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserPromoteMouseInPointer(1U), "NtUserPromoteMouseInPointer_2");
 
-    v.VerifyBoolOrStatus(NT::InvokeNtUserPromotePointer(0U, 0U), "NtUserPromotePointer_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserPromotePointer(0xFFFFU, 0U), "NtUserPromotePointer_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserPromotePointer(0U, 0U), "NtUserPromotePointer_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserPromotePointer(0xFFFFU, 0U), "NtUserPromotePointer_2");
 
-    v.VerifyBoolOrStatus(NT::InvokeNtUserRemoveInjectionDevice(nullptr), "NtUserRemoveInjectionDevice_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserRemoveInjectionDevice(InvalidHandleA()), "NtUserRemoveInjectionDevice_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserRemoveInjectionDevice(nullptr), "NtUserRemoveInjectionDevice_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserRemoveInjectionDevice(InvalidHandleA()), "NtUserRemoveInjectionDevice_2");
 
-    v.VerifyBoolOrStatus(NT::InvokeNtUserRemoveVisualIdentifier(nullptr), "NtUserRemoveVisualIdentifier_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserRemoveVisualIdentifier(InvalidHandleA()), "NtUserRemoveVisualIdentifier_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserRemoveVisualIdentifier(nullptr), "NtUserRemoveVisualIdentifier_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserRemoveVisualIdentifier(InvalidHandleA()), "NtUserRemoveVisualIdentifier_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserSetInputServiceState(nullptr, 0U), "NtUserSetInputServiceState_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserSetInputServiceState(nullptr, 1U), "NtUserSetInputServiceState_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetInputServiceState(nullptr, 0U), "NtUserSetInputServiceState_1");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetInputServiceState(nullptr, 1U), "NtUserSetInputServiceState_2");
 
-    v.VerifyBoolOrStatus(NT::InvokeNtUserSetInteractiveControlFocus(0U, 0U, nullptr), "NtUserSetInteractiveControlFocus_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserSetInteractiveControlFocus(0U, 0U, InvalidHwndA()), "NtUserSetInteractiveControlFocus_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetInteractiveControlFocus(0U, 0U, nullptr), "NtUserSetInteractiveControlFocus_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetInteractiveControlFocus(0U, 0U, InvalidHwndA()), "NtUserSetInteractiveControlFocus_2");
 
-    v.VerifyBoolOrStatus(NT::InvokeNtUserSetInteractiveCtrlRotationAngle(0U, 0U, 0U, 0U, 0U), "NtUserSetInteractiveCtrlRotationAngle_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserSetInteractiveCtrlRotationAngle(0xFFFFU, 0U, 0U, 0U, 0U), "NtUserSetInteractiveCtrlRotationAngle_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetInteractiveCtrlRotationAngle(0U, 0U, 0U, 0U, 0U), "NtUserSetInteractiveCtrlRotationAngle_1");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetInteractiveCtrlRotationAngle(0xFFFFU, 0U, 0U, 0U, 0U), "NtUserSetInteractiveCtrlRotationAngle_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserSetManipulationInputTarget(0U, nullptr, 0U, nullptr, nullptr, 0), "NtUserSetManipulationInputTarget_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserSetManipulationInputTarget(0U, InvalidHandleA(), 0U, zeroBuf.data(), zeroBuf2.data(), 0), "NtUserSetManipulationInputTarget_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetManipulationInputTarget(0U, nullptr, 0U, nullptr, nullptr, 0), "NtUserSetManipulationInputTarget_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetManipulationInputTarget(0U, InvalidHandleA(), 0U, zeroBuf.data(), zeroBuf2.data(), 0), "NtUserSetManipulationInputTarget_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserSetMaxTouchpadSensitivity(0), "NtUserSetMaxTouchpadSensitivity_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserSetMaxTouchpadSensitivity(1), "NtUserSetMaxTouchpadSensitivity_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetMaxTouchpadSensitivity(0), "NtUserSetMaxTouchpadSensitivity_1");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetMaxTouchpadSensitivity(1), "NtUserSetMaxTouchpadSensitivity_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserSetSensorPresence(0U), "NtUserSetSensorPresence_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserSetSensorPresence(0U), "NtUserSetSensorPresence_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetSensorPresence(0U), "NtUserSetSensorPresence_1");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetSensorPresence(0U), "NtUserSetSensorPresence_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserSetTSFEventState(0U), "NtUserSetTSFEventState_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserSetTSFEventState(0U), "NtUserSetTSFEventState_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetTSFEventState(0U), "NtUserSetTSFEventState_1");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetTSFEventState(0U), "NtUserSetTSFEventState_2");
 
     v.VerifyZero(NT::InvokeNtUserSetImeOwnerWindow(nullptr, nullptr), "NtUserSetImeOwnerWindow_1");
     v.VerifyZero(NT::InvokeNtUserSetImeOwnerWindow(InvalidHwndA(), nullptr), "NtUserSetImeOwnerWindow_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserShellHandwritingDelegateInput(0U, 0U, 0U), "NtUserShellHandwritingDelegateInput_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserShellHandwritingDelegateInput(0U, 1U, 0U), "NtUserShellHandwritingDelegateInput_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserShellHandwritingDelegateInput(0U, 0U, 0U), "NtUserShellHandwritingDelegateInput_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserShellHandwritingDelegateInput(0U, 1U, 0U), "NtUserShellHandwritingDelegateInput_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserShellHandwritingHandleDelegatedInput(0U, 0U), "NtUserShellHandwritingHandleDelegatedInput_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserShellHandwritingHandleDelegatedInput(0U, 1U), "NtUserShellHandwritingHandleDelegatedInput_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserShellHandwritingHandleDelegatedInput(0U, 0U), "NtUserShellHandwritingHandleDelegatedInput_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserShellHandwritingHandleDelegatedInput(0U, 1U), "NtUserShellHandwritingHandleDelegatedInput_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserShellHandwritingUndelegateInput(0U, 0U), "NtUserShellHandwritingUndelegateInput_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserShellHandwritingUndelegateInput(0U, 1U), "NtUserShellHandwritingUndelegateInput_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserShellHandwritingUndelegateInput(0U, 0U), "NtUserShellHandwritingUndelegateInput_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserShellHandwritingUndelegateInput(0U, 1U), "NtUserShellHandwritingUndelegateInput_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserUndelegateInput(InvalidHwndA(), 0U), "NtUserUndelegateInput_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserUndelegateInput(InvalidHwndB(), 1U), "NtUserUndelegateInput_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserUndelegateInput(InvalidHwndA(), 0U), "NtUserUndelegateInput_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserUndelegateInput(InvalidHwndB(), 1U), "NtUserUndelegateInput_2");
 
     v.VerifyZero(NT::InvokeNtUserUnloadKeyboardLayout(nullptr), "NtUserUnloadKeyboardLayout_1");
     v.VerifyZero(NT::InvokeNtUserUnloadKeyboardLayout(InvalidHkl()), "NtUserUnloadKeyboardLayout_2");
@@ -1240,18 +1330,18 @@ int ChildInputProcessAndThread() noexcept
         }
     }
 
-    v.VerifyBoolFlag(NT::InvokeNtUserUpdatePerUserImmEnabling(), "NtUserUpdatePerUserImmEnabling_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserUpdatePerUserImmEnabling(), "NtUserUpdatePerUserImmEnabling_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserUpdatePerUserImmEnabling(), "NtUserUpdatePerUserImmEnabling_1");
+    v.VerifyBoolTrue(NT::InvokeNtUserUpdatePerUserImmEnabling(), "NtUserUpdatePerUserImmEnabling_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserUpdateWindowInputSinkHints(nullptr, nullptr), "NtUserUpdateWindowInputSinkHints_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserUpdateWindowInputSinkHints(zeroBuf.data(), zeroBuf2.data()), "NtUserUpdateWindowInputSinkHints_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserUpdateWindowInputSinkHints(nullptr, nullptr), "NtUserUpdateWindowInputSinkHints_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserUpdateWindowInputSinkHints(zeroBuf.data(), zeroBuf2.data()), "NtUserUpdateWindowInputSinkHints_2");
 
     v.VerifyZero(NT::InvokeNtUserSetThreadInputBlocked(0U, 0U), "NtUserSetThreadInputBlocked_1");
     v.VerifyZero(NT::InvokeNtUserSetThreadInputBlocked(0xFFFFFFFFU, 0U), "NtUserSetThreadInputBlocked_2");
 
     // Always restore wait-for-queue-attach back to 0U!
-    v.VerifyBoolFlag(NT::InvokeNtUserSetWaitForQueueAttach(1U), "NtUserSetWaitForQueueAttach_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserSetWaitForQueueAttach(0U), "NtUserSetWaitForQueueAttach_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetWaitForQueueAttach(1U), "NtUserSetWaitForQueueAttach_1");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetWaitForQueueAttach(0U), "NtUserSetWaitForQueueAttach_2");
 
     // 2. Process / Thread / Activation / Foreground / Brokering / Telemetry
     {
@@ -1268,17 +1358,17 @@ int ChildInputProcessAndThread() noexcept
         }
     }
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserNotifyProcessCreate(0U, 0U, 0U, 0U), "NtUserNotifyProcessCreate_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserNotifyProcessCreate(0U, 0U, 0U, 1U), "NtUserNotifyProcessCreate_2");
+    v.VerifyZero(NT::InvokeNtUserNotifyProcessCreate(0U, 0U, 0U, 0U), "NtUserNotifyProcessCreate_1");
+    v.VerifyNtErr(NT::InvokeNtUserNotifyProcessCreate(0U, 0U, 0U, 1U), "NtUserNotifyProcessCreate_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserSetActiveProcessForMonitor(0U, nullptr), "NtUserSetActiveProcessForMonitor_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserSetActiveProcessForMonitor(0U, InvalidHandleA()), "NtUserSetActiveProcessForMonitor_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetActiveProcessForMonitor(0U, nullptr), "NtUserSetActiveProcessForMonitor_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetActiveProcessForMonitor(0U, InvalidHandleA()), "NtUserSetActiveProcessForMonitor_2");
 
-    v.VerifyBoolOrStatus(NT::InvokeNtUserSetAdditionalForegroundBoostProcesses(InvalidHwndA(), 0U, nullptr), "NtUserSetAdditionalForegroundBoostProcesses_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserSetAdditionalForegroundBoostProcesses(InvalidHwndB(), 0U, nullptr), "NtUserSetAdditionalForegroundBoostProcesses_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetAdditionalForegroundBoostProcesses(InvalidHwndA(), 0U, nullptr), "NtUserSetAdditionalForegroundBoostProcesses_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetAdditionalForegroundBoostProcesses(InvalidHwndB(), 0U, nullptr), "NtUserSetAdditionalForegroundBoostProcesses_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserSetAdditionalPowerThrottlingProcess(InvalidHwndA(), 0U, nullptr), "NtUserSetAdditionalPowerThrottlingProcess_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserSetAdditionalPowerThrottlingProcess(InvalidHwndB(), 0U, nullptr), "NtUserSetAdditionalPowerThrottlingProcess_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetAdditionalPowerThrottlingProcess(InvalidHwndA(), 0U, nullptr), "NtUserSetAdditionalPowerThrottlingProcess_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetAdditionalPowerThrottlingProcess(InvalidHwndB(), 0U, nullptr), "NtUserSetAdditionalPowerThrottlingProcess_2");
 
     v.VerifyZero(NT::InvokeNtUserSetBridgeWindowChild(InvalidHwndA(), InvalidHwndB()), "NtUserSetBridgeWindowChild_1");
     v.VerifyZero(NT::InvokeNtUserSetBridgeWindowChild(InvalidHwndB(), InvalidHwndA()), "NtUserSetBridgeWindowChild_2");
@@ -1292,14 +1382,14 @@ int ChildInputProcessAndThread() noexcept
     v.VerifyZero(NT::InvokeNtUserSetChildWindowNoActivate(nullptr), "NtUserSetChildWindowNoActivate_1");
     v.VerifyZero(NT::InvokeNtUserSetChildWindowNoActivate(InvalidHwndA()), "NtUserSetChildWindowNoActivate_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserSetForegroundRedirectionForActivationObject(nullptr, nullptr), "NtUserSetForegroundRedirectionForActivationObject_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserSetForegroundRedirectionForActivationObject(zeroBuf.data(), zeroBuf2.data()), "NtUserSetForegroundRedirectionForActivationObject_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetForegroundRedirectionForActivationObject(nullptr, nullptr), "NtUserSetForegroundRedirectionForActivationObject_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetForegroundRedirectionForActivationObject(zeroBuf.data(), zeroBuf2.data()), "NtUserSetForegroundRedirectionForActivationObject_2");
 
     v.VerifyBoolFlag(NT::InvokeNtUserSetForegroundWindowForApplication(hwnd), "NtUserSetForegroundWindowForApplication_pos");
     v.VerifyZero(NT::InvokeNtUserSetForegroundWindowForApplication(InvalidHwndA()), "NtUserSetForegroundWindowForApplication_neg");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserSetInformationThread(nullptr, 0U, nullptr, 0U), "NtUserSetInformationThread_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserSetInformationThread(::GetCurrentThread(), 0xFFFFU, zeroBuf.data(), 64U), "NtUserSetInformationThread_2");
+    v.VerifyNtErr(NT::InvokeNtUserSetInformationThread(nullptr, 0U, nullptr, 0U), "NtUserSetInformationThread_1");
+    v.VerifyNtErr(NT::InvokeNtUserSetInformationThread(::GetCurrentThread(), 0xFFFFU, zeroBuf.data(), 64U), "NtUserSetInformationThread_2");
 
     v.VerifyZero(NT::InvokeNtUserSetModernAppWindow(InvalidHwndA(), InvalidHwndB()), "NtUserSetModernAppWindow_1");
     v.VerifyZero(NT::InvokeNtUserSetModernAppWindow(InvalidHwndB(), InvalidHwndA()), "NtUserSetModernAppWindow_2");
@@ -1310,38 +1400,38 @@ int ChildInputProcessAndThread() noexcept
     v.VerifyZero(NT::InvokeNtUserSetProcessDefaultLayout(0xFFFFFFFFU), "NtUserSetProcessDefaultLayout_bad");
     v.VerifyBoolFlag(NT::InvokeNtUserSetProcessDefaultLayout(0U), "NtUserSetProcessDefaultLayout_ltr");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserSetProcessDpiAwarenessContext(nullptr, 0U), "NtUserSetProcessDpiAwarenessContext_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserSetProcessDpiAwarenessContext(InvalidHandleA(), 0U), "NtUserSetProcessDpiAwarenessContext_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetProcessDpiAwarenessContext(nullptr, 0U), "NtUserSetProcessDpiAwarenessContext_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetProcessDpiAwarenessContext(InvalidHandleA(), 0U), "NtUserSetProcessDpiAwarenessContext_2");
 
-    v.VerifyBoolOrStatus(NT::InvokeNtUserSetProcessInteractionFlags(0U, 0U, 0U), "NtUserSetProcessInteractionFlags_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserSetProcessInteractionFlags(0U, 0U, 1U), "NtUserSetProcessInteractionFlags_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetProcessInteractionFlags(0U, 0U, 0U), "NtUserSetProcessInteractionFlags_1");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetProcessInteractionFlags(0U, 0U, 1U), "NtUserSetProcessInteractionFlags_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserSetProcessLaunchForegroundPolicy(nullptr, 0U), "NtUserSetProcessLaunchForegroundPolicy_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserSetProcessLaunchForegroundPolicy(zeroBuf.data(), 0U), "NtUserSetProcessLaunchForegroundPolicy_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetProcessLaunchForegroundPolicy(nullptr, 0U), "NtUserSetProcessLaunchForegroundPolicy_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetProcessLaunchForegroundPolicy(zeroBuf.data(), 0U), "NtUserSetProcessLaunchForegroundPolicy_2");
 
-    v.VerifyBoolOrStatus(NT::InvokeNtUserSetProcessMousewheelRoutingMode(0U), "NtUserSetProcessMousewheelRoutingMode_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserSetProcessMousewheelRoutingMode(0xFFFFU), "NtUserSetProcessMousewheelRoutingMode_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetProcessMousewheelRoutingMode(0U), "NtUserSetProcessMousewheelRoutingMode_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserSetProcessMousewheelRoutingMode(0xFFFFU), "NtUserSetProcessMousewheelRoutingMode_2");
 
-    v.VerifyBoolFlag(NT::InvokeNtUserSetProcessUIAccessZorder(), "NtUserSetProcessUIAccessZorder_1");
-    v.VerifyBoolFlag(NT::InvokeNtUserSetProcessUIAccessZorder(), "NtUserSetProcessUIAccessZorder_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetProcessUIAccessZorder(), "NtUserSetProcessUIAccessZorder_1");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetProcessUIAccessZorder(), "NtUserSetProcessUIAccessZorder_2");
 
     v.VerifyZero(NT::InvokeNtUserSetSystemMenu(nullptr, nullptr), "NtUserSetSystemMenu_1");
     v.VerifyZero(NT::InvokeNtUserSetSystemMenu(hwnd, nullptr), "NtUserSetSystemMenu_2");
 
-    v.VerifyBoolOrStatus(NT::InvokeNtUserSetTargetForResourceBrokering(InvalidHwndA(), 0U), "NtUserSetTargetForResourceBrokering_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserSetTargetForResourceBrokering(InvalidHwndB(), 0xFFFFFFFFU), "NtUserSetTargetForResourceBrokering_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetTargetForResourceBrokering(InvalidHwndA(), 0U), "NtUserSetTargetForResourceBrokering_1");
+    v.VerifyBoolTrue(NT::InvokeNtUserSetTargetForResourceBrokering(InvalidHwndB(), 0xFFFFFFFFU), "NtUserSetTargetForResourceBrokering_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserShellForegroundBoostProcess(nullptr, 0U), "NtUserShellForegroundBoostProcess_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserShellForegroundBoostProcess(InvalidHandleA(), 0U), "NtUserShellForegroundBoostProcess_2");
+    v.VerifyBoolFalse(NT::InvokeNtUserShellForegroundBoostProcess(nullptr, 0U), "NtUserShellForegroundBoostProcess_1");
+    v.VerifyBoolFalse(NT::InvokeNtUserShellForegroundBoostProcess(InvalidHandleA(), 0U), "NtUserShellForegroundBoostProcess_2");
 
     {
-        LUID zeroLuid{ 0U, 0 };
-        v.VerifyZeroOrNeg(NT::InvokeNtUserTestForInteractiveUser(nullptr), "NtUserTestForInteractiveUser_null");
-        v.VerifyZeroOrNeg(NT::InvokeNtUserTestForInteractiveUser(&zeroLuid), "NtUserTestForInteractiveUser_luid");
+        LUID bogusLuid{ 0xDEAD0001U, 0x7FFF0001 };
+        v.VerifyNtErr(NT::InvokeNtUserTestForInteractiveUser(nullptr), "NtUserTestForInteractiveUser_null");
+        v.VerifyNtErr(NT::InvokeNtUserTestForInteractiveUser(&bogusLuid), "NtUserTestForInteractiveUser_luid");
     }
 
-    v.VerifyBoolOrStatus(NT::InvokeNtUserTraceLoggingSendMixedModeTelemetry(), "NtUserTraceLoggingSendMixedModeTelemetry_1");
-    v.VerifyBoolOrStatus(NT::InvokeNtUserTraceLoggingSendMixedModeTelemetry(), "NtUserTraceLoggingSendMixedModeTelemetry_2");
+    v.VerifyBoolTrue(NT::InvokeNtUserTraceLoggingSendMixedModeTelemetry(), "NtUserTraceLoggingSendMixedModeTelemetry_1");
+    v.VerifyBoolTrue(NT::InvokeNtUserTraceLoggingSendMixedModeTelemetry(), "NtUserTraceLoggingSendMixedModeTelemetry_2");
 
     return v.ExitCode();
 }
@@ -1358,8 +1448,8 @@ int ChildRemoteRdpSyscalls() noexcept
 
     Fix::ScopedRestrictedThreadToken restricted;
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteConnect(nullptr, 0U, 0U), "NtUserRemoteConnect_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteConnect(zeroBuf.data(), 0U, 0U), "NtUserRemoteConnect_2");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteConnect(nullptr, 0U, 0U), "NtUserRemoteConnect_1");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteConnect(zeroBuf.data(), 0U, 0U), "NtUserRemoteConnect_2");
 
     {
         const auto rc1 = NT::InvokeNtUserRemoteConnectState();
@@ -1384,47 +1474,47 @@ int ChildRemoteRdpSyscalls() noexcept
         }
     }
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteConsoleShadowStop(), "NtUserRemoteConsoleShadowStop_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteConsoleShadowStop(), "NtUserRemoteConsoleShadowStop_2");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteConsoleShadowStop(), "NtUserRemoteConsoleShadowStop_1");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteConsoleShadowStop(), "NtUserRemoteConsoleShadowStop_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteDisconnect(), "NtUserRemoteDisconnect_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteDisconnect(), "NtUserRemoteDisconnect_2");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteDisconnect(), "NtUserRemoteDisconnect_1");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteDisconnect(), "NtUserRemoteDisconnect_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteNotify(nullptr), "NtUserRemoteNotify_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteNotify(zeroBuf.data()), "NtUserRemoteNotify_2");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteNotify(nullptr), "NtUserRemoteNotify_1");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteNotify(zeroBuf.data()), "NtUserRemoteNotify_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemotePassthruDisable(), "NtUserRemotePassthruDisable_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemotePassthruDisable(), "NtUserRemotePassthruDisable_2");
+    v.VerifyNtErr(NT::InvokeNtUserRemotePassthruDisable(), "NtUserRemotePassthruDisable_1");
+    v.VerifyNtErr(NT::InvokeNtUserRemotePassthruDisable(), "NtUserRemotePassthruDisable_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemotePassthruEnable(), "NtUserRemotePassthruEnable_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemotePassthruEnable(), "NtUserRemotePassthruEnable_2");
+    v.VerifyNtErr(NT::InvokeNtUserRemotePassthruEnable(), "NtUserRemotePassthruEnable_1");
+    v.VerifyNtErr(NT::InvokeNtUserRemotePassthruEnable(), "NtUserRemotePassthruEnable_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteReconnect(nullptr), "NtUserRemoteReconnect_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteReconnect(zeroBuf.data()), "NtUserRemoteReconnect_2");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteReconnect(nullptr), "NtUserRemoteReconnect_1");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteReconnect(zeroBuf.data()), "NtUserRemoteReconnect_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteRedrawRectangle(0U, 0U, 0U, 0U), "NtUserRemoteRedrawRectangle_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteRedrawRectangle(0U, 0U, 1U, 1U), "NtUserRemoteRedrawRectangle_2");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteRedrawRectangle(0U, 0U, 0U, 0U), "NtUserRemoteRedrawRectangle_1");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteRedrawRectangle(0U, 0U, 1U, 1U), "NtUserRemoteRedrawRectangle_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteRedrawScreen(), "NtUserRemoteRedrawScreen_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteRedrawScreen(), "NtUserRemoteRedrawScreen_2");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteRedrawScreen(), "NtUserRemoteRedrawScreen_1");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteRedrawScreen(), "NtUserRemoteRedrawScreen_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteShadowCleanup(nullptr, 0U), "NtUserRemoteShadowCleanup_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteShadowCleanup(zeroBuf.data(), 0U), "NtUserRemoteShadowCleanup_2");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteShadowCleanup(nullptr, 0U), "NtUserRemoteShadowCleanup_1");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteShadowCleanup(zeroBuf.data(), 0U), "NtUserRemoteShadowCleanup_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteShadowSetup(), "NtUserRemoteShadowSetup_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteShadowSetup(), "NtUserRemoteShadowSetup_2");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteShadowSetup(), "NtUserRemoteShadowSetup_1");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteShadowSetup(), "NtUserRemoteShadowSetup_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteShadowStart(nullptr, 0U), "NtUserRemoteShadowStart_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteShadowStart(zeroBuf.data(), 0U), "NtUserRemoteShadowStart_2");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteShadowStart(nullptr, 0U), "NtUserRemoteShadowStart_1");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteShadowStart(zeroBuf.data(), 0U), "NtUserRemoteShadowStart_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteShadowStop(), "NtUserRemoteShadowStop_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteShadowStop(), "NtUserRemoteShadowStop_2");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteShadowStop(), "NtUserRemoteShadowStop_1");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteShadowStop(), "NtUserRemoteShadowStop_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteStopScreenUpdates(), "NtUserRemoteStopScreenUpdates_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteStopScreenUpdates(), "NtUserRemoteStopScreenUpdates_2");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteStopScreenUpdates(), "NtUserRemoteStopScreenUpdates_1");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteStopScreenUpdates(), "NtUserRemoteStopScreenUpdates_2");
 
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteThinwireStats(nullptr), "NtUserRemoteThinwireStats_1");
-    v.VerifyZeroOrNeg(NT::InvokeNtUserRemoteThinwireStats(zeroBuf.data()), "NtUserRemoteThinwireStats_2");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteThinwireStats(nullptr), "NtUserRemoteThinwireStats_1");
+    v.VerifyNtErr(NT::InvokeNtUserRemoteThinwireStats(zeroBuf.data()), "NtUserRemoteThinwireStats_2");
 
     return v.ExitCode();
 }
@@ -1446,8 +1536,8 @@ int ChildRedirectionStartWait() noexcept
     std::thread worker([&]() noexcept {
         PortableChildVerify v;
         Fix::ScopedRestrictedThreadToken restricted;
-        v.VerifyBoolOrStatus(NT::InvokeNtUserWaitForRedirectionStartComplete(), "NtUserWaitForRedirectionStartComplete_1");
-        v.VerifyBoolOrStatus(NT::InvokeNtUserWaitForRedirectionStartComplete(), "NtUserWaitForRedirectionStartComplete_2");
+        v.VerifyBoolTrue(NT::InvokeNtUserWaitForRedirectionStartComplete(), "NtUserWaitForRedirectionStartComplete_1");
+        v.VerifyBoolTrue(NT::InvokeNtUserWaitForRedirectionStartComplete(), "NtUserWaitForRedirectionStartComplete_2");
         workerCode.store(v.ExitCode(), std::memory_order_release);
         ::SetEvent(doneEv.Get());
     });
@@ -1496,12 +1586,12 @@ TEST(Func_Wave5_Win32u_UserB, InProcessQueriesMenuPropAndGeometry)
         POINT pt{ 16, 24 };
         ExpectBoolFlagOrNotFound(NT::InvokeNtUserLogicalToPerMonitorDPIPhysicalPoint(hwnd, &pt), "NtUserLogicalToPerMonitorDPIPhysicalPoint_pos");
         ExpectBoolFlagOrNotFound(NT::InvokeNtUserLogicalToPerMonitorDPIPhysicalPoint(nullptr, &pt), "NtUserLogicalToPerMonitorDPIPhysicalPoint_nullhwnd");
-        ExpectZeroOrNotFound(NT::InvokeNtUserLogicalToPerMonitorDPIPhysicalPoint(InvalidHwndA(), &pt), "NtUserLogicalToPerMonitorDPIPhysicalPoint_badhwnd");
+        ExpectBoolFalseOrNotFound(NT::InvokeNtUserLogicalToPerMonitorDPIPhysicalPoint(InvalidHwndA(), &pt), "NtUserLogicalToPerMonitorDPIPhysicalPoint_badhwnd");
 
         POINT pt2{ 16, 24 };
         ExpectBoolFlagOrNotFound(NT::InvokeNtUserPerMonitorDPIPhysicalToLogicalPoint(hwnd, &pt2), "NtUserPerMonitorDPIPhysicalToLogicalPoint_pos");
         ExpectBoolFlagOrNotFound(NT::InvokeNtUserPerMonitorDPIPhysicalToLogicalPoint(nullptr, &pt2), "NtUserPerMonitorDPIPhysicalToLogicalPoint_nullhwnd");
-        ExpectZeroOrNotFound(NT::InvokeNtUserPerMonitorDPIPhysicalToLogicalPoint(InvalidHwndA(), &pt2), "NtUserPerMonitorDPIPhysicalToLogicalPoint_badhwnd");
+        ExpectBoolFalseOrNotFound(NT::InvokeNtUserPerMonitorDPIPhysicalToLogicalPoint(InvalidHwndA(), &pt2), "NtUserPerMonitorDPIPhysicalToLogicalPoint_badhwnd");
 
         // 2. NtUserMapDesktopObject (read-only)
         {
@@ -1602,23 +1692,23 @@ TEST(Func_Wave5_Win32u_UserB, InProcessQueriesMenuPropAndGeometry)
         // 7. NtUserQueryInformationThread (invalid handle + invalid class on current thread)
         {
             std::array<std::uint8_t, 64> infoBuf{};
-            ExpectZeroOrNegOrNotFound(NT::InvokeNtUserQueryInformationThread(nullptr, 0U, nullptr, 0U), "NtUserQueryInformationThread_null");
-            ExpectZeroOrNegOrNotFound(
+            ExpectNtErrOrNotFound(NT::InvokeNtUserQueryInformationThread(nullptr, 0U, nullptr, 0U), "NtUserQueryInformationThread_null");
+            ExpectNtErrOrNotFound(
                 NT::InvokeNtUserQueryInformationThread(::GetCurrentThread(), 0xFFFFU, infoBuf.data(), static_cast<std::uint32_t>(infoBuf.size())),
                 "NtUserQueryInformationThread_badclass");
         }
 
         // 8. NtUserQueryInputContext (null + invalid handle)
-        ExpectZeroOrNotFound(NT::InvokeNtUserQueryInputContext(nullptr, 0U), "NtUserQueryInputContext_null");
-        ExpectZeroOrNotFound(NT::InvokeNtUserQueryInputContext(InvalidHandleA(), 1U), "NtUserQueryInputContext_bad");
+        ExpectBoolFalseOrNotFound(NT::InvokeNtUserQueryInputContext(nullptr, 0U), "NtUserQueryInputContext_null");
+        ExpectBoolFalseOrNotFound(NT::InvokeNtUserQueryInputContext(InvalidHandleA(), 1U), "NtUserQueryInputContext_bad");
 
         // 9. NtUserRealChildWindowFromPoint (positive + null)
         ExpectHandleOrNullOrNotFound(NT::InvokeNtUserRealChildWindowFromPoint(hwnd, POINT{ 0, 0 }), "NtUserRealChildWindowFromPoint_pos");
-        ExpectZeroOrNotFound(NT::InvokeNtUserRealChildWindowFromPoint(nullptr, POINT{ 0, 0 }), "NtUserRealChildWindowFromPoint_null");
+        ExpectPtrNullOrNotFound(NT::InvokeNtUserRealChildWindowFromPoint(nullptr, POINT{ 0, 0 }), "NtUserRealChildWindowFromPoint_null");
 
         // 10. NtUserRedrawFrameAndHook (positive + null)
         ExpectBoolFlagOrNotFound(NT::InvokeNtUserRedrawFrameAndHook(hwnd), "NtUserRedrawFrameAndHook_pos");
-        ExpectZeroOrNotFound(NT::InvokeNtUserRedrawFrameAndHook(nullptr), "NtUserRedrawFrameAndHook_null");
+        ExpectBoolFalseOrNotFound(NT::InvokeNtUserRedrawFrameAndHook(nullptr), "NtUserRedrawFrameAndHook_null");
 
         // 11. NtUserRemoveMenu (real AppendMenuW -> NtUserRemoveMenu round-trip + invalid)
         {
@@ -1632,8 +1722,8 @@ TEST(Func_Wave5_Win32u_UserB, InProcessQueriesMenuPropAndGeometry)
             {
                 EXPECT_EQ(::GetMenuItemCount(menu.Get()), beforeCount);
             }
-            ExpectZeroOrNotFound(NT::InvokeNtUserRemoveMenu(menu.Get(), 99U, MF_BYPOSITION), "NtUserRemoveMenu_oob");
-            ExpectZeroOrNotFound(NT::InvokeNtUserRemoveMenu(nullptr, 0U, MF_BYPOSITION), "NtUserRemoveMenu_null");
+            ExpectBoolFalseOrNotFound(NT::InvokeNtUserRemoveMenu(menu.Get(), 99U, MF_BYPOSITION), "NtUserRemoveMenu_oob");
+            ExpectBoolFalseOrNotFound(NT::InvokeNtUserRemoveMenu(nullptr, 0U, MF_BYPOSITION), "NtUserRemoveMenu_null");
         }
 
         // 12. NtUserRemoveProp (integer atom SetPropW -> NtUserRemoveProp exact handle match + null)
@@ -1666,19 +1756,19 @@ TEST(Func_Wave5_Win32u_UserB, InProcessQueriesMenuPropAndGeometry)
             TRACKMOUSEEVENT badTme{};
             badTme.cbSize = 0U;
             badTme.dwFlags = TME_QUERY;
-            ExpectZeroOrNotFound(NT::InvokeNtUserTrackMouseEvent(&badTme), "NtUserTrackMouseEvent_badsize");
+            ExpectBoolFalseOrNotFound(NT::InvokeNtUserTrackMouseEvent(&badTme), "NtUserTrackMouseEvent_badsize");
         }
 
         // 14. NtUserValidateTimerCallback (read-only callback registry check)
-        ExpectZeroOrNotFound(NT::InvokeNtUserValidateTimerCallback(0U), "NtUserValidateTimerCallback_0");
-        ExpectZeroOrNotFound(NT::InvokeNtUserValidateTimerCallback(0x1234U), "NtUserValidateTimerCallback_bad");
+        ExpectBoolFalseOrNotFound(NT::InvokeNtUserValidateTimerCallback(0U), "NtUserValidateTimerCallback_0");
+        ExpectBoolFalseOrNotFound(NT::InvokeNtUserValidateTimerCallback(0x1234U), "NtUserValidateTimerCallback_bad");
 
         // 15. NtUserWindowFromPhysicalPoint & NtUserWindowFromPoint (read-only hit-testing)
         ExpectHandleOrNullOrNotFound(NT::InvokeNtUserWindowFromPhysicalPoint(POINT{ 0, 0 }), "NtUserWindowFromPhysicalPoint_origin");
-        ExpectZeroOrNotFound(NT::InvokeNtUserWindowFromPhysicalPoint(POINT{ -32000, -32000 }), "NtUserWindowFromPhysicalPoint_offscreen");
+        ExpectPtrNullOrNotFound(NT::InvokeNtUserWindowFromPhysicalPoint(POINT{ -32000, -32000 }), "NtUserWindowFromPhysicalPoint_offscreen");
 
         ExpectHandleOrNullOrNotFound(NT::InvokeNtUserWindowFromPoint(POINT{ 0, 0 }), "NtUserWindowFromPoint_origin");
-        ExpectZeroOrNotFound(NT::InvokeNtUserWindowFromPoint(POINT{ -32000, -32000 }), "NtUserWindowFromPoint_offscreen");
+        ExpectPtrNullOrNotFound(NT::InvokeNtUserWindowFromPoint(POINT{ -32000, -32000 }), "NtUserWindowFromPoint_offscreen");
     }
 
     EXPECT_EQ(leakGuard.DeltaGdi(), 0);

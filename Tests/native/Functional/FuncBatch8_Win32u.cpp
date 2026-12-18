@@ -169,7 +169,7 @@ TEST(Func_Win32u, NtGdiRegionsDcsBitmapsPixelsDrawingClippingAndTransforms)
         CbNt::Testing::ExpectBoolTrue(InvokeNtGdiGetBoundsRect(srcDc.Dc(), &bnd, 0U), "InvokeNtGdiGetBoundsRect");
         CbNt::Testing::ExpectBoolTrue(InvokeNtGdiComputeXformCoefficients(srcDc.Dc()), "InvokeNtGdiComputeXformCoefficients");
         EXPECT_NE(InvokeNtGdiModifyWorldTransform(srcDc.Dc(), nullptr, MWT_IDENTITY).value(), 0);
-        CbNt::Testing::ExpectValNe(InvokeNtGdiFlush(), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtGdiFlush");
+        { const auto fl = InvokeNtGdiFlush(); ASSERT_TRUE(fl.has_value()) << "InvokeNtGdiFlush"; EXPECT_LE(*fl, 1ULL); }
 
         struct LocalLogPal
         {
@@ -206,12 +206,12 @@ TEST(Func_Win32u, NtUserWindowPropsTimersMenusAccelsWinstaAndStateQueries)
     EXPECT_GT(InvokeNtUserGetDoubleClickTime().value(), 0U);
     EXPECT_GT(InvokeNtUserGetCaretBlinkTime().value(), 0U);
     EXPECT_NE(InvokeNtUserGetKeyboardLayout(0U).value(), nullptr);
-    CbNt::Testing::ExpectValNe(InvokeNtUserGetKeyState(VK_SHIFT), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserGetKeyState");
-    CbNt::Testing::ExpectValNe(InvokeNtUserGetAsyncKeyState(VK_SHIFT), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserGetAsyncKeyState");
-    CbNt::Testing::ExpectValNe(InvokeNtUserGetQueueStatus(QS_ALLINPUT), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserGetQueueStatus");
-    CbNt::Testing::ExpectValNe(InvokeNtUserGetForegroundWindow(), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserGetForegroundWindow");
+    { const auto ks = InvokeNtUserGetKeyState(VK_SHIFT); ASSERT_TRUE(ks.has_value()) << "InvokeNtUserGetKeyState"; EXPECT_EQ(static_cast<std::uint16_t>(*ks) & 0x7FFEU, 0U); }
+    { const auto ks = InvokeNtUserGetAsyncKeyState(VK_SHIFT); ASSERT_TRUE(ks.has_value()) << "InvokeNtUserGetAsyncKeyState"; EXPECT_EQ(static_cast<std::uint16_t>(*ks) & 0x7FFEU, 0U); }
+    { const auto qs = InvokeNtUserGetQueueStatus(QS_ALLINPUT); ASSERT_TRUE(qs.has_value()) << "InvokeNtUserGetQueueStatus"; EXPECT_EQ(*qs & ~0x04FF04FFU, 0U); }
+    { const auto fw = InvokeNtUserGetForegroundWindow(); ASSERT_TRUE(fw.has_value()) << "InvokeNtUserGetForegroundWindow"; EXPECT_TRUE(*fw == nullptr || ::IsWindow(*fw) != FALSE); }
     EXPECT_GE(InvokeNtUserCountClipboardFormats().value(), 0);
-    CbNt::Testing::ExpectValNe(InvokeNtUserGetClipboardSequenceNumber(), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserGetClipboardSequenceNumber");
+    { const auto cs = InvokeNtUserGetClipboardSequenceNumber(); ASSERT_TRUE(cs.has_value()) << "InvokeNtUserGetClipboardSequenceNumber"; EXPECT_EQ(*cs, ::GetClipboardSequenceNumber()); }
     CbNt::Testing::ExpectValNe(InvokeNtUserGetGuiResources(::GetCurrentProcess(), GR_GDIOBJECTS), 0ULL, "InvokeNtUserGetGuiResources");
 
     std::uint32_t defLayout = 0U;
@@ -255,7 +255,7 @@ TEST(Func_Win32u, NtUserWindowPropsTimersMenusAccelsWinstaAndStateQueries)
 
         // QUERY_WINDOW_UNIQUE_PROCESS_ID == 0
         EXPECT_EQ(InvokeNtUserQueryWindow(hwnd, 0U).value(), static_cast<ULongPtr>(::GetCurrentProcessId()));
-        CbNt::Testing::ExpectValNe(InvokeNtUserGetThreadState(0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserGetThreadState");
+        { const auto ts = InvokeNtUserGetThreadState(0U); ASSERT_TRUE(ts.has_value()) << "InvokeNtUserGetThreadState"; EXPECT_TRUE(*ts == 0ULL || ::IsWindow(std::bit_cast<HWND>(*ts)) != FALSE); }
 
         // win32k NtUser*Prop expects a global atom cast to pointer
         const ATOM propAtom = ::GlobalAddAtomW(L"CbNtW32uPropAtom");

@@ -182,48 +182,48 @@ TEST(Func_Crypto_BCrypt, EnumHashPbkdf2AesGcmEcdsaAndEcdhRoundTrips)
         void* algList = nullptr;
         ASSERT_TRUE(NtOk(BC::InvokeBCryptEnumAlgorithms(kBCryptHashOp, &algCnt, &algList, 0U).value()));
         EXPECT_GT(algCnt, 0U);
-        static_cast<void>(BC::InvokeBCryptFreeBuffer(algList));
+        CbNt::Testing::ExpectVoidOk(BC::InvokeBCryptFreeBuffer(algList), "BCryptFreeBuffer[algList]");
 
         std::uint32_t provCnt = 0U;
         void* provList = nullptr;
         ASSERT_TRUE(NtOk(BC::InvokeBCryptEnumProviders(L"SHA256", &provCnt, &provList, 0U).value()));
         EXPECT_GT(provCnt, 0U);
-        static_cast<void>(BC::InvokeBCryptFreeBuffer(provList));
+        CbNt::Testing::ExpectVoidOk(BC::InvokeBCryptFreeBuffer(provList), "BCryptFreeBuffer[provList]");
 
         std::uint32_t cb = 0U;
         void* regBuf = nullptr;
         ASSERT_TRUE(NtOk(BC::InvokeBCryptEnumRegisteredProviders(&cb, &regBuf).value()));
-        static_cast<void>(BC::InvokeBCryptFreeBuffer(regBuf));
+        CbNt::Testing::ExpectVoidOk(BC::InvokeBCryptFreeBuffer(regBuf), "BCryptFreeBuffer[regBuf]");
 
         cb = 0U;
         void* ctxBuf = nullptr;
         ASSERT_TRUE(NtOk(BC::InvokeBCryptEnumContexts(kCryptLocal, &cb, &ctxBuf).value()));
-        static_cast<void>(BC::InvokeBCryptFreeBuffer(ctxBuf));
+        CbNt::Testing::ExpectVoidOk(BC::InvokeBCryptFreeBuffer(ctxBuf), "BCryptFreeBuffer[ctxBuf]");
 
         cb = 0U;
         void* cfBuf = nullptr;
         ASSERT_TRUE(NtOk(BC::InvokeBCryptEnumContextFunctions(kCryptLocal, L"Default", kBCryptHashInterface, &cb, &cfBuf).value()));
-        static_cast<void>(BC::InvokeBCryptFreeBuffer(cfBuf));
+        CbNt::Testing::ExpectVoidOk(BC::InvokeBCryptFreeBuffer(cfBuf), "BCryptFreeBuffer[cfBuf]");
 
         cb = 0U;
         void* cfpBuf = nullptr;
         ASSERT_TRUE(NtOk(BC::InvokeBCryptEnumContextFunctionProviders(kCryptLocal, L"Default", kBCryptHashInterface, L"SHA256", &cb, &cfpBuf).value()));
-        static_cast<void>(BC::InvokeBCryptFreeBuffer(cfpBuf));
+        CbNt::Testing::ExpectVoidOk(BC::InvokeBCryptFreeBuffer(cfpBuf), "BCryptFreeBuffer[cfpBuf]");
 
         cb = 0U;
         void* ccBuf = nullptr;
         ASSERT_TRUE(NtOk(BC::InvokeBCryptQueryContextConfiguration(kCryptLocal, L"Default", &cb, &ccBuf).value()));
-        static_cast<void>(BC::InvokeBCryptFreeBuffer(ccBuf));
+        CbNt::Testing::ExpectVoidOk(BC::InvokeBCryptFreeBuffer(ccBuf), "BCryptFreeBuffer[ccBuf]");
 
         cb = 0U;
         void* prBuf = nullptr;
         ASSERT_TRUE(NtOk(BC::InvokeBCryptQueryProviderRegistration(L"Microsoft Primitive Provider", kCryptUm, kBCryptHashInterface, &cb, &prBuf).value()));
-        static_cast<void>(BC::InvokeBCryptFreeBuffer(prBuf));
+        CbNt::Testing::ExpectVoidOk(BC::InvokeBCryptFreeBuffer(prBuf), "BCryptFreeBuffer[prBuf]");
 
         cb = 0U;
         void* resBuf = nullptr;
         ASSERT_TRUE(NtOk(BC::InvokeBCryptResolveProviders(L"Default", kBCryptHashInterface, L"SHA256", nullptr, kCryptUm, kCryptAllProviders, &cb, &resBuf).value()));
-        static_cast<void>(BC::InvokeBCryptFreeBuffer(resBuf));
+        CbNt::Testing::ExpectVoidOk(BC::InvokeBCryptFreeBuffer(resBuf), "BCryptFreeBuffer[resBuf]");
     }
 
     // 2. RNG, SHA-256 (streaming + duplicate + single-shot), MultiHash, PBKDF2
@@ -505,6 +505,7 @@ TEST(Func_Crypto_NCryptAndCrypt32, EphemeralNCryptKeysAndCrypt32CertsDpapiPfxPkc
         {
             dpapiFlags |= kCryptProtectLocalMachine;
             rProt = C32::InvokeCryptProtectData(&inBlob, L"CbNtTest", nullptr, nullptr, nullptr, dpapiFlags, &encBlob);
+            CbNt::Testing::ExpectBoolTrue(rProt, "CryptProtectData[machine_fallback]");
         }
         ASSERT_NE(rProt.value(), 0);
         wchar_t* descOut = nullptr;
@@ -540,8 +541,10 @@ TEST(Func_Crypto_NCryptAndCrypt32, EphemeralNCryptKeysAndCrypt32CertsDpapiPfxPkc
 
         char rsaSha256Oid[] = "1.2.840.113549.1.1.11";
         LocalAlgId sigAlg{ &rsaSha256Oid[0], LocalCryptoBlob{ 0U, nullptr } };
-        const auto* cert = static_cast<const LocalCertContext*>(C32::InvokeCertCreateSelfSignCertificate(
-            hCertKey, &nameBlob, kCertCreateSelfSignNoKeyInfo, nullptr, &sigAlg, nullptr, nullptr, nullptr).value());
+        const auto rCert = C32::InvokeCertCreateSelfSignCertificate(
+            hCertKey, &nameBlob, kCertCreateSelfSignNoKeyInfo, nullptr, &sigAlg, nullptr, nullptr, nullptr);
+        CbNt::Testing::ExpectPtrNonNull(rCert, "CertCreateSelfSignCertificate");
+        const auto* cert = static_cast<const LocalCertContext*>(rCert.value());
         ASSERT_NE(cert, nullptr);
 
         const auto* memStoreProv = std::bit_cast<const char*>(static_cast<std::uintptr_t>(2U)); // CERT_STORE_PROV_MEMORY
@@ -551,11 +554,15 @@ TEST(Func_Crypto_NCryptAndCrypt32, EphemeralNCryptKeysAndCrypt32CertsDpapiPfxPkc
         ASSERT_NE(hDupStore, nullptr);
         EXPECT_NE(C32::InvokeCertAddCertificateContextToStore(hStore, cert, kCertStoreAddReplaceExisting, nullptr).value(), 0);
 
-        const auto* enumCert = static_cast<const LocalCertContext*>(C32::InvokeCertEnumCertificatesInStore(hStore, nullptr).value());
+        const auto rEnumCert = C32::InvokeCertEnumCertificatesInStore(hStore, nullptr);
+        CbNt::Testing::ExpectPtrNonNull(rEnumCert, "CertEnumCertificatesInStore");
+        const auto* enumCert = static_cast<const LocalCertContext*>(rEnumCert.value());
         ASSERT_NE(enumCert, nullptr);
         EXPECT_NE(C32::InvokeCertSetCertificateContextProperty(
             enumCert, kCertNCryptKeyHandlePropId, kCertStoreNoCryptReleaseFlag, std::bit_cast<const void*>(hCertKey)).value(), 0);
-        const auto* dupCert = static_cast<const LocalCertContext*>(C32::InvokeCertDuplicateCertificateContext(enumCert).value());
+        const auto rDupCert = C32::InvokeCertDuplicateCertificateContext(enumCert);
+        CbNt::Testing::ExpectPtrNonNull(rDupCert, "CertDuplicateCertificateContext");
+        const auto* dupCert = static_cast<const LocalCertContext*>(rDupCert.value());
         ASSERT_NE(dupCert, nullptr);
         EXPECT_NE(C32::InvokeCertCompareCertificate(kX509AsnEncoding, cert->pCertInfo, dupCert->pCertInfo).value(), 0);
         EXPECT_NE(C32::InvokeCertCompareCertificateName(kX509AsnEncoding, &cert->pCertInfo->subject, &dupCert->pCertInfo->subject).value(), 0);

@@ -270,7 +270,7 @@ TEST(Func_CapSecHost, AuditScmCredLsaAccountCapabilityAndTraces)
         EXPECT_TRUE(err == ERROR_NO_SUCH_LOGON_SESSION || err == ERROR_NOT_SUPPORTED || err == ERROR_INVALID_PARAMETER);
     }
     std::uint32_t credCnt = 0U;
-    void* pCreds = nullptr;
+    void** pCreds = nullptr;
     if (SH::InvokeCredEnumerateA(nullptr, 0U, &credCnt, &pCreds).value_or(0) != 0 && pCreds != nullptr)
     {
         EXPECT_TRUE(SH::InvokeCredFree(pCreds).has_value());
@@ -456,10 +456,14 @@ TEST(Func_CapAdvApi32, SidAclSecurityDescriptorTrusteeImpersonationAndFileSec)
     SID_IDENTIFIER_AUTHORITY worldAuth = SECURITY_WORLD_SID_AUTHORITY;
     std::array<std::uint8_t, 32> worldSid{};
     ASSERT_NE(A32::InvokeInitializeSid(worldSid.data(), &worldAuth, 1U).value_or(0), 0);
-    auto* sub0 = static_cast<std::uint32_t*>(A32::InvokeGetSidSubAuthority(worldSid.data(), 0U).value_or(nullptr));
+    const auto rSub0 = A32::InvokeGetSidSubAuthority(worldSid.data(), 0U);
+    CbNt::Testing::ExpectPtrNonNull(rSub0, "GetSidSubAuthority[world]");
+    auto* sub0 = static_cast<std::uint32_t*>(rSub0.value_or(nullptr));
     ASSERT_NE(sub0, nullptr);
     *sub0 = 0U; // S-1-1-0 Everyone
-    const auto* authOut = static_cast<const SID_IDENTIFIER_AUTHORITY*>(A32::InvokeGetSidIdentifierAuthority(worldSid.data()).value_or(nullptr));
+    const auto rAuthOut = A32::InvokeGetSidIdentifierAuthority(worldSid.data());
+    CbNt::Testing::ExpectPtrNonNull(rAuthOut, "GetSidIdentifierAuthority[world]");
+    const auto* authOut = static_cast<const SID_IDENTIFIER_AUTHORITY*>(rAuthOut.value_or(nullptr));
     ASSERT_NE(authOut, nullptr);
     EXPECT_EQ(authOut->Value[5], 1U);
     EXPECT_NE(A32::InvokeEqualPrefixSid(worldSid.data(), worldSid.data()).value_or(0), 0);
@@ -498,7 +502,10 @@ TEST(Func_CapAdvApi32, SidAclSecurityDescriptorTrusteeImpersonationAndFileSec)
     SID_IDENTIFIER_AUTHORITY mlAuth = SECURITY_MANDATORY_LABEL_AUTHORITY;
     std::array<std::uint8_t, 32> mlSid{};
     ASSERT_NE(A32::InvokeInitializeSid(mlSid.data(), &mlAuth, 1U).value_or(0), 0);
-    *static_cast<std::uint32_t*>(A32::InvokeGetSidSubAuthority(mlSid.data(), 0U).value_or(nullptr)) = SECURITY_MANDATORY_MEDIUM_RID;
+    const auto rMlSub0 = A32::InvokeGetSidSubAuthority(mlSid.data(), 0U);
+    CbNt::Testing::ExpectPtrNonNull(rMlSub0, "GetSidSubAuthority[ml]");
+    ASSERT_NE(rMlSub0.value_or(nullptr), nullptr);
+    *static_cast<std::uint32_t*>(*rMlSub0) = SECURITY_MANDATORY_MEDIUM_RID;
     EXPECT_NE(A32::InvokeAddMandatoryAce(pSacl, ACL_REVISION, 0U, 1U /*SYSTEM_MANDATORY_LABEL_NO_WRITE_UP*/, mlSid.data()).value_or(0), 0);
 
     // C. Security Descriptor full property set/get + self-relative validation + MakeAbsoluteSD2

@@ -437,7 +437,7 @@ using TFnRtlDeleteAtomFromAtomTable = NtStatus(CBNT_NTAPI*)(void* contextStruct,
 
 /// @brief Exported ntdll routine `RtlDeleteBarrier` (clean-room binary inference, ordinal 916, RVA 0x1435C0).
 /// @param barrier [in] Source type `PVOID`.
-/// @return `NtStatus`.
+/// @return `void`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`
 /// @note Win32 callers: `kernelbase!DeleteSynchronizationBarrier`
@@ -1576,25 +1576,25 @@ using TFnRtlWaitOnAddress = NtStatus(CBNT_NTAPI*)(
 }
 
 /// @brief Exported ntdll routine `RtlWakeAddressAll` (clean-room binary inference, ordinal 1658, RVA 0x88460).
-/// @param wakeAddressAllContext [in] Source type `ULONG_PTR`.
+/// @param address [in] Source type `PVOID`.
 /// @return `void`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`
-using TFnRtlWakeAddressAll = void(CBNT_NTAPI*)(ULongPtr wakeAddressAllContext);
+using TFnRtlWakeAddressAll = void(CBNT_NTAPI*)(void* address);
 /// @brief Dynamically resolves `RtlWakeAddressAll` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlWakeAddressAll, NativeError> ResolveRtlWakeAddressAll() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlWakeAddressAll>(s_cache, ModuleNames::NtDll, "RtlWakeAddressAll");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlWakeAddressAll(ULongPtr wakeAddressAllContext) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlWakeAddressAll(void* address) noexcept
 {
     const auto fn = ResolveRtlWakeAddressAll();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(wakeAddressAllContext);
+    (*fn)(address);
     return {};
 }
 
@@ -1622,25 +1622,25 @@ using TFnRtlWakeAddressAllNoFence = void(CBNT_NTAPI*)(ULongPtr wakeAddressAllNoF
 }
 
 /// @brief Exported ntdll routine `RtlWakeAddressSingle` (clean-room binary inference, ordinal 1660, RVA 0xEE970).
-/// @param wakeAddressSingleContext [in] Source type `ULONG_PTR`.
+/// @param address [in] Source type `PVOID`.
 /// @return `void`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`
-using TFnRtlWakeAddressSingle = void(CBNT_NTAPI*)(ULongPtr wakeAddressSingleContext);
+using TFnRtlWakeAddressSingle = void(CBNT_NTAPI*)(void* address);
 /// @brief Dynamically resolves `RtlWakeAddressSingle` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlWakeAddressSingle, NativeError> ResolveRtlWakeAddressSingle() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlWakeAddressSingle>(s_cache, ModuleNames::NtDll, "RtlWakeAddressSingle");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlWakeAddressSingle(ULongPtr wakeAddressSingleContext) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlWakeAddressSingle(void* address) noexcept
 {
     const auto fn = ResolveRtlWakeAddressSingle();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(wakeAddressSingleContext);
+    (*fn)(address);
     return {};
 }
 

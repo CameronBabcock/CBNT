@@ -163,7 +163,7 @@ using TFnRtlAvlInsertNodeEx = void(CBNT_NTAPI*)(
 /// @brief Exported ntdll routine `RtlAvlRemoveNode` (clean-room binary inference, ordinal 781, RVA 0xE5070).
 /// @param outputPointer [out] Source type `PVOID`.
 /// @param contextStruct [in] Source type `PVOID`.
-/// @return `NtStatus`.
+/// @return `void`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=NoneB, callconv=NTAPI).
 /// @note Win32 callers: `ntdll!RtlDeleteFunctionTable`, `ntdll!RtlDeleteGrowableFunctionTable`
 using TFnRtlAvlRemoveNode = void(CBNT_NTAPI*)(void* outputPointer, void* contextStruct);
@@ -299,25 +299,25 @@ using TFnRtlCompareMemory = SizeT(CBNT_NTAPI*)(void* source1, const void* source
 }
 
 /// @brief Exported ntdll routine `RtlCompareMemoryUlong` (PDB-IPI-verified, ordinal 822, RVA 0x16A740).
-/// @param heapBase [in,out] Source type `PVOID`.
-/// @param size [in] Source type `SIZE_T`.
-/// @param unsignedlong [in] Source type `ULONG`.
-/// @return `std::uint64_t`.
-using TFnRtlCompareMemoryUlong = std::uint64_t(CBNT_NTAPI*)(void* heapBase, SizeT size, std::uint32_t unsignedlong);
+/// @param source [in] Source type `PVOID`.
+/// @param length [in] Source type `SIZE_T`.
+/// @param pattern [in] Source type `ULONG`.
+/// @return `SizeT`.
+using TFnRtlCompareMemoryUlong = SizeT(CBNT_NTAPI*)(void* source, SizeT length, std::uint32_t pattern);
 /// @brief Dynamically resolves `RtlCompareMemoryUlong` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlCompareMemoryUlong, NativeError> ResolveRtlCompareMemoryUlong() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlCompareMemoryUlong>(s_cache, ModuleNames::NtDll, "RtlCompareMemoryUlong");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, NativeError> InvokeRtlCompareMemoryUlong(void* heapBase, SizeT size, std::uint32_t unsignedlong) noexcept
+[[nodiscard]] inline std::expected<SizeT, NativeError> InvokeRtlCompareMemoryUlong(void* source, SizeT length, std::uint32_t pattern) noexcept
 {
     const auto fn = ResolveRtlCompareMemoryUlong();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(heapBase, size, unsignedlong);
+    return (*fn)(source, length, pattern);
 }
 
 /// @brief Exported ntdll routine `RtlCompressBuffer` (clean-room binary inference, ordinal 827, RVA 0xF88F0).
@@ -4881,7 +4881,7 @@ using TFnRtlZeroHeap = NtStatus(CBNT_NTAPI*)(void* heap, ULongPtr parameter);
 /// @brief Exported ntdll routine `RtlZeroMemory` (SDK-verified, ordinal 1699, RVA 0x100F10).
 /// @param destination [out] Source type `PVOID`.
 /// @param length [in] Source type `SIZE_T`.
-/// @return `NtStatus`.
+/// @return `void`.
 using TFnRtlZeroMemory = void(CBNT_NTAPI*)(void* destination, SizeT length);
 /// @brief Dynamically resolves `RtlZeroMemory` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlZeroMemory, NativeError> ResolveRtlZeroMemory() noexcept
@@ -4946,7 +4946,7 @@ using TFnRtlpUnWaitCriticalSection = NtStatus(CBNT_NTAPI*)(RtlCriticalSection* c
 
 /// @brief Exported ntdll routine `RtlpWaitForCriticalSection` (manual-audited, ordinal 1744, RVA 0xFA5F0).
 /// @param criticalSection [in,out] Source type `PVOID`.
-/// @return `NtStatus`.
+/// @return `void`.
 /// @note ICF-folded 3-byte no-op stub at RVA 0xFA5F0 on native x64 Build 26340.
 using TFnRtlpWaitForCriticalSection = void(CBNT_NTAPI*)(void* criticalSection);
 /// @brief Dynamically resolves `RtlpWaitForCriticalSection` (build-adaptive, lock-free cached).

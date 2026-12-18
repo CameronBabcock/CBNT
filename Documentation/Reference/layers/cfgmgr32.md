@@ -40,13 +40,13 @@ Routine `CMP_GetServerSideDeviceInstallFlags` in the Plug and Play Configuration
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!Local_CMP_GetServerSideDeviceInstallFlags`, `cfgmgr32!CfgMgrExceptionHandler`
 - **Callers (1 across corpus):** `sppnp!IndicateNeedReboot`
-- **Signature:** `std::uint32_t CBNT_WINAPI CMP_GetServerSideDeviceInstallFlags(std::uint32_t* outValue, std::int32_t value, std::uintptr_t contextValue)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CMP_GetServerSideDeviceInstallFlags(std::uint32_t* devValueOut, std::int32_t value, std::uintptr_t devOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `devValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `CMP_GetServerSideDeviceInstallFlags` directly into `Local_CMP_GetServerSideDeviceInstallFlags` (slot 0) during PnP device configuration processing. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for PnP device configuration routine `CMP_GetServerSideDeviceInstallFlags`. |
+| 2 | `devOptions` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` PnP device configuration argument consumed by `CMP_GetServerSideDeviceInstallFlags` when dispatching through `Local_CMP_GetServerSideDeviceInstallFlags`. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
 - **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_INVALID_FLAG`
@@ -136,7 +136,7 @@ if (res.has_value()) { /* consume *res */ }
 Build 26340 `PnP Configuration Manager internal` constant-return stub for `register service notification` in `cfgmgr32.dll` (accepts `4` ABI parameter(s)): returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
-- **Signature:** `std::int32_t CBNT_WINAPI CMP_RegisterServiceNotification(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
+- **Signature:** `std::int32_t CBNT_WINAPI CMP_RegisterServiceNotification(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary, std::uintptr_t reservedAbiFieldTertiary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -174,7 +174,7 @@ Routine `CMP_Register_Notification` in the Plug and Play Configuration Manager (
 | 4 | `pNotifyContext` | `void**` | `out, opt` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned notify context. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_ALERTED`, `WAIT_TIMEOUT`, `ERROR_KERNEL_APC`, `ERROR_USER_APC`, `ERROR_BAD_TOKEN_TYPE`, `ERROR_MOD_NOT_FOUND`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_SUCCESS`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_HANDLE`, `ERROR_CALL_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_ALERTED`, `WAIT_TIMEOUT`, `ERROR_KERNEL_APC`, `ERROR_USER_APC`, `ERROR_BAD_TOKEN_TYPE`, `ERROR_MOD_NOT_FOUND`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_HANDLE`, `ERROR_CALL_NOT_IMPLEMENTED`
 ```cpp
 void* pNotifyContextOut = nullptr;
 const auto res = CbNt::Layers::CfgMgr32::InvokeCMP_Register_Notification(nullptr, 0ULL, nullptr, L"", &pNotifyContextOut);
@@ -220,7 +220,7 @@ Routine `CMP_WaitNoPendingInstallEvents` in the Plug and Play Configuration Mana
 | 0 | `dwTimeout` | `std::uint32_t` | `in, opt` | `4/4B` | Optional pointer/value specifying the timeout interval (NT relative timeouts use negative 100-nanosecond units; null waits indefinitely). |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_PATH_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_PATH_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCMP_WaitNoPendingInstallEvents(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -233,7 +233,7 @@ if (res.has_value()) { /* consume *res */ }
 Waits on services available within the PnP Configuration Manager internal; operates directly in `cfgmgr32.dll` with `1` parameter(s).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
-- **Signature:** `std::uint32_t CBNT_WINAPI CMP_WaitServicesAvailable(std::uintptr_t contextValue)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CMP_WaitServicesAvailable(std::uintptr_t devSubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -342,7 +342,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `14` | **RVA:** `0x27F40` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_add_empty_log_conf_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Add_Empty_Log_Conf instead.] The CM_Add_Empty_Log_Conf_Ex function creates an empty logical configuration , for a specified configuration type and a specified device instance, on either the local or a remote machine.
+The CM_Add_Empty_Log_Conf_Ex function creates an empty logical configuration , for a specified configuration type and a specified device instance, on either the local or a remote machine.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Add_Empty_Log_Conf`
@@ -435,7 +435,7 @@ Routine `CM_Add_ID_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dl
 | 3 | `hMachine` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `S_OK`, `CR_INVALID_POINTER`, `CR_SUCCESS`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_SUCCESS`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 char pszIDBuf[64]{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Add_ID_ExA(0U, pszIDBuf, 0U, nullptr);
@@ -446,7 +446,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `18` | **RVA:** `0x285F0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_add_id_exw)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Add_ID instead.] The CM_Add_ID_Ex function appends a device ID (if not already present) to a device instance's hardware ID list or compatible ID list, on either the local or a remote machine.
+The CM_Add_ID_Ex function appends a device ID (if not already present) to a device instance's hardware ID list or compatible ID list, on either the local or a remote machine.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Add_IDW`
@@ -514,7 +514,7 @@ The CM_Add_Res_Des function adds a resource descriptor to a logical configuratio
 | 5 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Not used, must be zero. |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_CALL_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_CALL_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uintptr_t prdResDesVal{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Add_Res_Des(&prdResDesVal, 0ULL, 0U, nullptr, 0U, 0U);
@@ -525,7 +525,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `21` | **RVA:** `0x2A760` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_add_res_des_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Add_Res_Des instead.] The CM_Add_Res_Des_Ex function adds a resource descriptor to a logical configuration . The logical configuration can be on either the local or a remote machine.
+The CM_Add_Res_Des_Ex function adds a resource descriptor to a logical configuration . The logical configuration can be on either the local or a remote machine.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Add_Res_Des`
@@ -544,7 +544,7 @@ if (res.has_value()) { /* consume *res */ }
 | 6 | `hMachine` | `void*` | `in, opt` | `8/4B` | Caller-supplied machine handle, obtained from a previous call to CM_Connect_Machine , or NULL . Note Using this function to access remote machines is not supported beginning with Windows 8 and Windows Server 2012, as this functionality has been removed. |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_CALL_NOT_IMPLEMENTED`, `CR_INVALID_POINTER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_CALL_NOT_IMPLEMENTED`, `CR_INVALID_POINTER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uintptr_t prdResDesVal{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Add_Res_Des_Ex(&prdResDesVal, 0ULL, 0U, nullptr, 0U, 0U, nullptr);
@@ -584,7 +584,7 @@ Routine `CM_Connect_MachineA` in the Plug and Play Configuration Manager (`cfgmg
 | 1 | `phMachine` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ph machine. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `S_OK`, `CR_INVALID_DATA`, `CR_SUCCESS`, `CR_INVALID_POINTER`, `CR_CALL_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_INVALID_DATA`, `CR_SUCCESS`, `CR_INVALID_POINTER`, `CR_CALL_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 void* phMachineOut = nullptr;
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Connect_MachineA("", &phMachineOut);
@@ -634,7 +634,7 @@ Routine `CM_Create_DevNodeA` in the Plug and Play Configuration Manager (`cfgmgr
 | 3 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `S_OK`, `CR_INVALID_DEVICE_ID`, `CR_INVALID_POINTER`, `E_INVALIDARG`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `CR_NO_SUCH_DEVNODE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_INVALID_DEVICE_ID`, `CR_INVALID_POINTER`, `E_INVALIDARG`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `CR_NO_SUCH_DEVNODE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t pdnDevInstVal{};
 char pDeviceIDBuf[64]{};
@@ -690,7 +690,7 @@ Routine `CM_Create_DevNode_ExA` in the Plug and Play Configuration Manager (`cfg
 | 4 | `hMachine` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `S_OK`, `CR_INVALID_DEVICE_ID`, `CR_INVALID_POINTER`, `E_INVALIDARG`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `CR_NO_SUCH_DEVNODE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_INVALID_DEVICE_ID`, `CR_INVALID_POINTER`, `E_INVALIDARG`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `CR_NO_SUCH_DEVNODE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t pdnDevInstVal{};
 char pDeviceIDBuf[64]{};
@@ -743,7 +743,7 @@ Routine `CM_Create_Range_List` in the Plug and Play Configuration Manager (`cfgm
 | 1 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uintptr_t prlhVal{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Create_Range_List(&prlhVal, 0U);
@@ -863,7 +863,7 @@ Routine `CM_Delete_Device_Interface_KeyA` in the Plug and Play Configuration Man
 | 1 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `S_OK`, `CR_INVALID_POINTER`, `CR_INVALID_DATA`, `CR_INVALID_FLAG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_INVALID_POINTER`, `CR_INVALID_DATA`, `CR_INVALID_FLAG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Delete_Device_Interface_KeyA("", 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -896,7 +896,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `36` | **RVA:** `0x2B110` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_delete_device_interface_key_exa)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Delete_Device_Interface_Key instead.] The CM_Delete_Device_Interface_Key_ExA function deletes the registry subkey that is used by applications and drivers to store interface-specific information.
+The CM_Delete_Device_Interface_Key_ExA function deletes the registry subkey that is used by applications and drivers to store interface-specific information.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Delete_Device_Interface_Key_ExW`, `kernelbase!GetProcessHeap`, `ntdll!RtlFreeHeap`
@@ -911,7 +911,7 @@ if (res.has_value()) { /* consume *res */ }
 | 2 | `hMachine` | `void*` | `in, opt` | `8/4B` | Caller-supplied machine handle, obtained from a previous call to CM_Connect_Machine . Note Using this function to access remote machines is not supported beginning with Windows 8 and Windows Server 2012, as this functionality has been removed. |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `S_OK`, `CR_INVALID_POINTER`, `CR_INVALID_DATA`, `CR_INVALID_FLAG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_INVALID_POINTER`, `CR_INVALID_DATA`, `CR_INVALID_FLAG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Delete_Device_Interface_Key_ExA("", 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -921,7 +921,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `37` | **RVA:** `0x2B190` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_delete_device_interface_key_exw)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Delete_Device_Interface_Key instead.] The CM_Delete_Device_Interface_Key_ExW function deletes the registry subkey that is used by applications and drivers to store interface-specific information.
+The CM_Delete_Device_Interface_Key_ExW function deletes the registry subkey that is used by applications and drivers to store interface-specific information.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Delete_Device_Interface_KeyW`
@@ -1061,7 +1061,7 @@ Routine `CM_Detect_Resource_Conflict` in the Plug and Play Configuration Manager
 | 5 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_CALL_NOT_IMPLEMENTED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_CALL_NOT_IMPLEMENTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::int32_t pbConflictDetectedVal{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Detect_Resource_Conflict(0U, 0U, nullptr, 0U, &pbConflictDetectedVal, 0U);
@@ -1091,7 +1091,7 @@ Routine `CM_Detect_Resource_Conflict_Ex` in the Plug and Play Configuration Mana
 | 6 | `hMachine` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_CALL_NOT_IMPLEMENTED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_CALL_NOT_IMPLEMENTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::int32_t pbConflictDetectedVal{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Detect_Resource_Conflict_Ex(0U, 0U, nullptr, 0U, &pbConflictDetectedVal, 0U, nullptr);
@@ -1195,7 +1195,7 @@ if (res.has_value()) { /* consume *res */ }
 Duplicates power scheme within the PnP Configuration Manager; operates directly in `cfgmgr32.dll` with `3` parameter(s).
 
 - **Internal Behavior / Modes:** Straight-line execution (~20 decompiled lines, zero internal branches).
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Duplicate_PowerScheme(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Duplicate_PowerScheme(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1285,7 +1285,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `52` | **RVA:** `0x51E0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_enumerate_classes_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Enumerate_Classes instead.] The CM_Enumerate_Classes_Ex function, when called repeatedly, enumerates a local or a remote machine's installed device classes , by supplying each class's GUID.
+The CM_Enumerate_Classes_Ex function, when called repeatedly, enumerates a local or a remote machine's installed device classes , by supplying each class's GUID.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Enumerate_Classes`
@@ -1391,7 +1391,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `56` | **RVA:** `0x26ED0` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_enumerate_enumerators_exw)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Enumerate_Enumerators instead.] The CM_Enumerate_Enumerators_Ex function enumerates a local or a remote machine's device enumerators, by supplying each enumerator's name.
+The CM_Enumerate_Enumerators_Ex function enumerates a local or a remote machine's device enumerators, by supplying each enumerator's name.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Enumerate_EnumeratorsW`
@@ -1522,7 +1522,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `61` | **RVA:** `0x280C0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_free_log_conf_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Free_Log_Conf instead.] The CM_Free_Log_Conf_Ex function removes a logical configuration and all associated resource descriptors from either a local or a remote machine.
+The CM_Free_Log_Conf_Ex function removes a logical configuration and all associated resource descriptors from either a local or a remote machine.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Free_Log_Conf`
@@ -1581,7 +1581,7 @@ Routine `CM_Free_Range_List` in the Plug and Play Configuration Manager (`cfgmgr
 | 1 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `CR_INVALID_RANGE_LIST`, `CR_INVALID_FLAG`, `CR_FAILURE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_INVALID_RANGE_LIST`, `CR_INVALID_FLAG`, `CR_FAILURE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Free_Range_List(0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -1616,7 +1616,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `65` | **RVA:** `0x2AB50` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_free_res_des_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Free_Res_Des instead.] The CM_Free_Res_Des_Ex function removes a resource descriptor from a logical configuration on either a local or a remote machine.
+The CM_Free_Res_Des_Ex function removes a resource descriptor from a logical configuration on either a local or a remote machine.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Free_Res_Des`
@@ -1654,7 +1654,7 @@ The CM_Free_Res_Des_Handle function invalidates a resource description handle an
 | 0 | `rdResDes` | `std::uintptr_t` | `in` | `8/4B` | Caller-supplied resource descriptor handle to be freed. This handle must have been previously obtained by calling one of the following functions: CM_Add_Res_Des CM_Add_Res_Des_Ex CM_Get_Next_Res_Des CM_Get_Next_Res_Des_Ex CM_Modify_Res_Des CM_Modify_Res_Des_Ex |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Free_Res_Des_Handle(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1677,7 +1677,7 @@ The CM_Free_Resource_Conflict_Handle function invalidates a handle to a resource
 | 0 | `clConflictList` | `std::uintptr_t` | `in` | `8/4B` | Caller-supplied handle to be freed. This conflict list handle must have been previously obtained by calling CM_Query_Resource_Conflict_List . |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Free_Resource_Conflict_Handle(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1702,7 +1702,7 @@ The CM_Get_Child function is used to retrieve a device instance handle to the fi
 | 2 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Not used, must be zero. |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t pdnDevInstVal{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Child(&pdnDevInstVal, 0U, 0U);
@@ -1713,7 +1713,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `69` | **RVA:** `0x22510` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_child_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Get_Child instead.] The CM_Get_Child_Ex function is used to retrieve a device instance handle to the first child node of a specified device node ( devnode ) in a local or a remote machine's device tree .
+The CM_Get_Child_Ex function is used to retrieve a device instance handle to the first child node of a specified device node ( devnode ) in a local or a remote machine's device tree .
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Child`
@@ -1729,7 +1729,7 @@ if (res.has_value()) { /* consume *res */ }
 | 3 | `hMachine` | `void*` | `in, opt` | `8/4B` | Caller-supplied machine handle to which the caller-supplied device instance handle is bound. Note Using this function to access remote machines is not supported beginning with Windows 8 and Windows Server 2012, as this functionality has been removed. |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_INVALID_POINTER`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_INVALID_POINTER`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t pdnDevInstVal{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Child_Ex(&pdnDevInstVal, 0U, 0U, nullptr);
@@ -1987,7 +1987,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `79` | **RVA:** `0x1E2F0` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_class_property_exw)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Get_Class_Property instead.] The CM_Get_Class_Property_ExW function retrieves a device property that is set for a device interface class or device setup class .
+The CM_Get_Class_Property_ExW function retrieves a device property that is set for a device interface class or device setup class .
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Class_PropertyW`
@@ -2043,7 +2043,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `81` | **RVA:** `0x2D4C0` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_class_property_keys_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Get_Class_Property_Keys instead.] The CM_Get_Class_Property_Keys_Ex function retrieves an array of the device property keys that represent the device properties that are set for a device interface class or device setup class .
+The CM_Get_Class_Property_Keys_Ex function retrieves an array of the device property keys that represent the device properties that are set for a device interface class or device setup class .
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Class_Property_Keys`
@@ -2088,7 +2088,7 @@ Routine `CM_Get_Class_Registry_PropertyA` in the Plug and Play Configuration Man
 | 6 | `hMachine` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_INVALID_PROPERTY`, `CR_OUT_OF_MEMORY`, `CR_SUCCESS`, `CR_BUFFER_SMALL`, `CR_INVALID_FLAG`, `CR_INVALID_DATA`, `ERROR_INVALID_HANDLE`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_INVALID_PROPERTY`, `CR_OUT_OF_MEMORY`, `CR_SUCCESS`, `CR_BUFFER_SMALL`, `CR_INVALID_FLAG`, `CR_INVALID_DATA`, `ERROR_INVALID_HANDLE`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`
 ```cpp
 std::uint32_t pulRegDataTypeVal{};
 std::uint32_t pulLengthVal{};
@@ -2119,7 +2119,7 @@ The CM_Get_Class_Registry_Property function retrieves a device setup class prope
 | 6 | `hMachine` | `void*` | `in, opt` | `8/4B` | A handle to a remote machine from which to retrieve the specified device class property. This parameter is optional, and, if it is set to NULL , the property is retrieved from the local machine. |
 
 - **Returns:** If the operation succeeds, CM_Get_Class_Registry_Property returns CR_SUCCESS. Otherwise, the function returns one of the other CR_ Xxx status codes that are defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_BUFFER_SMALL`, `CR_INVALID_POINTER`, `CR_INVALID_FLAG`, `CR_INVALID_DATA`, `CR_INVALID_PROPERTY`, `ERROR_INVALID_HANDLE`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_BUFFER_SMALL`, `CR_INVALID_POINTER`, `CR_INVALID_FLAG`, `CR_INVALID_DATA`, `CR_INVALID_PROPERTY`, `ERROR_INVALID_HANDLE`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t pulRegDataTypeVal{};
 std::uint32_t pulLengthVal{};
@@ -2156,7 +2156,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `85` | **RVA:** `0x26F10` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_depth_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Get_Depth instead.] The CM_Get_Depth_Ex function is used to obtain the depth of a specified device node ( devnode ) within a local or a remote machine's device tree .
+The CM_Get_Depth_Ex function is used to obtain the depth of a specified device node ( devnode ) in a local or a remote machine's device tree .
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Depth`
@@ -2198,7 +2198,7 @@ Routine `CM_Get_DevNode_Custom_PropertyA` in the Plug and Play Configuration Man
 | 5 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `S_OK`, `CR_INVALID_POINTER`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t pulRegDataTypeVal{};
 std::uint32_t pulLengthVal{};
@@ -2258,7 +2258,7 @@ Routine `CM_Get_DevNode_Custom_Property_ExA` in the Plug and Play Configuration 
 | 6 | `hMachine` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `S_OK`, `CR_INVALID_POINTER`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t pulRegDataTypeVal{};
 std::uint32_t pulLengthVal{};
@@ -2329,7 +2329,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `91` | **RVA:** `0x70C0` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_devnode_property_exw)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Get_DevNode_Property instead.] The CM_Get_DevNode_Property_ExW function retrieves a device instance property.
+The CM_Get_DevNode_Property_ExW function retrieves a device instance property.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_DevNode_PropertyW`
@@ -2385,7 +2385,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `93` | **RVA:** `0x21E20` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_devnode_property_keys_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Get_DevNode_Property_Keys instead.] The CM_Get_DevNode_Property_Keys_Ex function retrieves an array of the device property keys that represent the device properties that are set for a device instance.
+The CM_Get_DevNode_Property_Keys_Ex function retrieves an array of the device property keys that represent the device properties that are set for a device instance.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_DevNode_Property_Keys`
@@ -2429,7 +2429,7 @@ Routine `CM_Get_DevNode_Registry_PropertyA` in the Plug and Play Configuration M
 | 5 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_INVALID_PROPERTY`, `CR_OUT_OF_MEMORY`, `CR_SUCCESS`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_INVALID_PROPERTY`, `CR_OUT_OF_MEMORY`, `CR_SUCCESS`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t pulRegDataTypeVal{};
 std::uint32_t pulLengthVal{};
@@ -2489,7 +2489,7 @@ Routine `CM_Get_DevNode_Registry_Property_ExA` in the Plug and Play Configuratio
 | 6 | `hMachine` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_INVALID_PROPERTY`, `CR_OUT_OF_MEMORY`, `CR_SUCCESS`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_INVALID_PROPERTY`, `CR_OUT_OF_MEMORY`, `CR_SUCCESS`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t pulRegDataTypeVal{};
 std::uint32_t pulLengthVal{};
@@ -2558,7 +2558,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `99` | **RVA:** `0x9490` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_devnode_status_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Get_DevNode_Status instead.] The CM_Get_DevNode_Status_Ex function obtains the status of a device instance from its device node ( devnode ) on a local or a remote machine's device tree .
+The CM_Get_DevNode_Status_Ex function obtains the status of a device instance from its device node ( devnode ) on a local or a remote machine's device tree .
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_DevNode_Status`
@@ -2663,7 +2663,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `103` | **RVA:** `0x6A20` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_device_id_exw)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Get_Device_ID instead.] The CM_Get_Device_ID_Ex function retrieves the device instance ID for a specified device instance on a local or a remote machine.
+The CM_Get_Device_ID_Ex function retrieves the device instance ID for a specified device instance on a local or a remote machine.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `ntdll!memmove`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -2705,7 +2705,7 @@ The CM_Get_Device_ID_List function retrieves a list of device instance IDs for t
 | 3 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | One of the following caller-supplied bit flags that specifies search filters: CM_GETIDLIST_FILTER_BUSRELATIONS If this flag is set, pszFilter must specify a device instance identifier. |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `S_OK`, `CR_INVALID_POINTER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_INVALID_POINTER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char bufferBuf[64]{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Device_ID_ListA("", bufferBuf, 0U, 0U);
@@ -2759,7 +2759,7 @@ Routine `CM_Get_Device_ID_List_ExA` in the Plug and Play Configuration Manager (
 | 4 | `hMachine` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `S_OK`, `CR_SUCCESS`, `CR_INVALID_POINTER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_INVALID_POINTER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char bufferBuf[64]{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Device_ID_List_ExA("", bufferBuf, 0U, 0U, nullptr);
@@ -2770,7 +2770,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `107` | **RVA:** `0x1FAB0` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_device_id_list_exw)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Get_Device_ID_List instead.] The CM_Get_Device_ID_List_Ex function retrieves a list of device instance IDs for the device instances on a local or a remote machine.
+The CM_Get_Device_ID_List_Ex function retrieves a list of device instance IDs for the device instances on a local or a remote machine.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Device_ID_List_Internal`
@@ -2811,7 +2811,7 @@ The CM_Get_Device_ID_List_Size function retrieves the buffer size required to ho
 | 2 | `ulFlags` | `std::uint32_t` | `in, opt` | `4/4B` | One of the optional, caller-supplied bit flags that specify search filters. If no flags are specified, the function supplies the buffer size required to hold all instance identifiers for all device instances. |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `S_OK`, `CR_INVALID_DATA`, `CR_INVALID_POINTER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_INVALID_DATA`, `CR_INVALID_POINTER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t pulLenVal{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Device_ID_List_SizeA(&pulLenVal, "", 0U);
@@ -2863,7 +2863,7 @@ Routine `CM_Get_Device_ID_List_Size_ExA` in the Plug and Play Configuration Mana
 | 3 | `hMachine` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `S_OK`, `CR_INVALID_DATA`, `CR_SUCCESS`, `CR_INVALID_POINTER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_INVALID_DATA`, `CR_SUCCESS`, `CR_INVALID_POINTER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t pulLenVal{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Device_ID_List_Size_ExA(&pulLenVal, "", 0U, nullptr);
@@ -2874,7 +2874,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `111` | **RVA:** `0x2D50` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_device_id_list_size_exw)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Get_Device_ID_List_Size instead.] The CM_Get_Device_ID_List_Size_Ex function retrieves the buffer size required to hold a list of device instance IDs for a local or a remote machine's device instances .
+The CM_Get_Device_ID_List_Size_Ex function retrieves the buffer size required to hold a list of device instance IDs for a local or a remote machine's device instances .
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Device_ID_List_Size_Internal`
@@ -2925,7 +2925,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `113` | **RVA:** `0x94D0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_device_id_size_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Get_Device_ID_Size instead.] The CM_Get_Device_ID_Size_Ex function retrieves the buffer size required to hold a device instance ID for a device instance on a local or a remote machine.
+The CM_Get_Device_ID_Size_Ex function retrieves the buffer size required to hold a device instance ID for a device instance on a local or a remote machine.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -2967,7 +2967,7 @@ Routine `CM_Get_Device_Interface_AliasA` in the Plug and Play Configuration Mana
 | 4 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `S_OK`, `CR_INVALID_POINTER`, `CR_SUCCESS`, `CR_NO_SUCH_DEVICE_INTERFACE`, `CR_OUT_OF_MEMORY`, `CR_BUFFER_SMALL`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_SUCCESS`, `CR_NO_SUCH_DEVICE_INTERFACE`, `CR_OUT_OF_MEMORY`, `CR_BUFFER_SMALL`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char pszAliasDeviceInterfaceBuf[64]{};
 std::uint32_t pulLengthVal{};
@@ -3025,7 +3025,7 @@ Routine `CM_Get_Device_Interface_Alias_ExA` in the Plug and Play Configuration M
 | 5 | `hMachine` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `S_OK`, `CR_INVALID_POINTER`, `CR_SUCCESS`, `CR_NO_SUCH_DEVICE_INTERFACE`, `CR_OUT_OF_MEMORY`, `CR_BUFFER_SMALL`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_SUCCESS`, `CR_NO_SUCH_DEVICE_INTERFACE`, `CR_OUT_OF_MEMORY`, `CR_BUFFER_SMALL`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char pszAliasDeviceInterfaceBuf[64]{};
 std::uint32_t pulLengthVal{};
@@ -3082,7 +3082,7 @@ The CM_Get_Device_Interface_List function retrieves a list of device interface i
 | 4 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Contains one of the following caller-supplied flags: CM_GET_DEVICE_INTERFACE_LIST_ALL_DEVICES The function provides a list containing device interfaces associated with all devices that match the specified GUID and device instance ID, if any. |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the error codes with the CR_ prefix as defined in Cfgmgr32.h . The following table includes some of the more common error codes that this function might return.
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_BUFFER_SMALL`, `CR_OUT_OF_MEMORY`, `S_OK`, `CR_INVALID_POINTER`, `CR_INVALID_DEVICE_ID`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_BUFFER_SMALL`, `CR_OUT_OF_MEMORY`, `CR_INVALID_POINTER`, `CR_INVALID_DEVICE_ID`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char pDeviceIDBuf[64]{};
 char bufferBuf[64]{};
@@ -3140,7 +3140,7 @@ Routine `CM_Get_Device_Interface_List_ExA` in the Plug and Play Configuration Ma
 | 5 | `hMachine` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `S_OK`, `CR_INVALID_POINTER`, `CR_INVALID_DEVICE_ID`, `CR_SUCCESS`, `CR_BUFFER_SMALL`, `CR_OUT_OF_MEMORY`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_INVALID_DEVICE_ID`, `CR_SUCCESS`, `CR_BUFFER_SMALL`, `CR_OUT_OF_MEMORY`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char pDeviceIDBuf[64]{};
 char bufferBuf[64]{};
@@ -3196,7 +3196,7 @@ The CM_Get_Device_Interface_List_Size function retrieves the buffer size that mu
 | 3 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Contains one of the following caller-supplied flags: |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS . Otherwise, it returns one of the error codes with the CR_ prefix as defined in Cfgmgr32.h.
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `S_OK`, `CR_INVALID_POINTER`, `CR_INVALID_DEVICE_ID`, `CR_INVALID_FLAG`, `CR_BUFFER_SMALL`, `CR_OUT_OF_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_INVALID_POINTER`, `CR_INVALID_DEVICE_ID`, `CR_INVALID_FLAG`, `CR_BUFFER_SMALL`, `CR_OUT_OF_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t pulLenVal{};
 char pDeviceIDBuf[64]{};
@@ -3252,7 +3252,7 @@ Routine `CM_Get_Device_Interface_List_Size_ExA` in the Plug and Play Configurati
 | 4 | `hMachine` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `S_OK`, `CR_INVALID_POINTER`, `CR_INVALID_DEVICE_ID`, `CR_SUCCESS`, `CR_INVALID_FLAG`, `CR_BUFFER_SMALL`, `CR_OUT_OF_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_INVALID_DEVICE_ID`, `CR_SUCCESS`, `CR_INVALID_FLAG`, `CR_BUFFER_SMALL`, `CR_OUT_OF_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t pulLenVal{};
 char pDeviceIDBuf[64]{};
@@ -3321,7 +3321,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `127` | **RVA:** `0x48F0` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_device_interface_property_exw)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Get_Device_Interface_Property instead.] The CM_Get_Device_Interface_Property_ExW function retrieves a device property that is set for a device interface.
+The CM_Get_Device_Interface_Property_ExW function retrieves a device property that is set for a device interface.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Device_Interface_PropertyW`
@@ -3377,7 +3377,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `129` | **RVA:** `0x23550` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_device_interface_property_keys_exw)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Get_Device_Interface_Property_Keys instead.] The CM_Get_Device_Interface_Property_Keys_ExW function retrieves an array of device property keys that represent the device properties that are set for a device interface.
+The CM_Get_Device_Interface_Property_Keys_ExW function retrieves an array of device property keys that represent the device properties that are set for a device interface.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Device_Interface_Property_KeysW`
@@ -3499,7 +3499,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `134` | **RVA:** `0x2D640` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_hw_prof_flagsa)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated and should not be used.] The CM_Get_HW_Prof_Flags function retrieves the hardware profile -specific configuration flags for a device instance on a local machine.
+The CM_Get_HW_Prof_Flags function retrieves the hardware profile -specific configuration flags for a device instance on a local machine.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `cfgmgr32!CM_Get_HW_Prof_Flags_ExA`
@@ -3514,7 +3514,7 @@ if (res.has_value()) { /* consume *res */ }
 | 3 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved for internal use. Must be set to zero. |
 
 - **Returns:** If the operation succeeds, CM_Get_HW_Prof_Flags returns CR_SUCCESS. Otherwise, the function returns one of the CR_ Xxx error codes that are defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `S_OK`, `CR_INVALID_POINTER`, `E_INVALIDARG`, `CR_INVALID_FLAG`, `CR_INVALID_DEVICE_ID`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_INVALID_POINTER`, `E_INVALIDARG`, `CR_INVALID_FLAG`, `CR_INVALID_DEVICE_ID`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 char pDeviceIDBuf[64]{};
 std::uint32_t pulValueVal{};
@@ -3526,7 +3526,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `135` | **RVA:** `0x1AD0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_hw_prof_flagsw)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated and should not be used.] The CM_Get_HW_Prof_Flags function retrieves the hardware profile -specific configuration flags for a device instance on a local machine.
+The CM_Get_HW_Prof_Flags function retrieves the hardware profile -specific configuration flags for a device instance on a local machine.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!IsLegalDeviceId`, `cfgmgr32!Local_CM_Get_HW_Prof_Flags`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -3570,7 +3570,7 @@ if (res.has_value()) { /* consume *res */ }
 | 4 | `hMachine` | `void*` | `in, opt` | `8/4B` | A machine handle that is returned by call to CM_Connect_Machine or NULL . If this parameter is set to NULL , CM_Get_HW_Prof_Flags_Ex retrieves the configuration flags on the local machine. |
 
 - **Returns:** If the operation succeeds, CM_Get_HW_Prof_Flags returns CR_SUCCESS. Otherwise, the function returns one of the CR_-prefixed error codes that are defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `S_OK`, `CR_INVALID_POINTER`, `E_INVALIDARG`, `CR_INVALID_FLAG`, `CR_INVALID_DEVICE_ID`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_INVALID_POINTER`, `E_INVALIDARG`, `CR_INVALID_FLAG`, `CR_INVALID_DEVICE_ID`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 char pDeviceIDBuf[64]{};
 std::uint32_t pulValueVal{};
@@ -3732,7 +3732,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `143` | **RVA:** `0x28220` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_log_conf_priority_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Get_Log_Conf_Priority instead.] The CM_Get_Log_Conf_Priority_Ex function obtains the configuration priority of a specified logical configuration on a local or a remote machine.
+The CM_Get_Log_Conf_Priority_Ex function obtains the configuration priority of a specified logical configuration on a local or a remote machine.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Log_Conf_Priority`
@@ -3833,7 +3833,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `147` | **RVA:** `0x9AE0` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_next_res_des_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Get_Next_Res_Des instead.] The CM_Get_Next_Res_Des_Ex function obtains a handle to the next resource descriptor , of a specified resource type, for a logical configuration on a local or a remote machine.
+The CM_Get_Next_Res_Des_Ex function obtains a handle to the next resource descriptor , of a specified resource type, for a logical configuration on a local or a remote machine.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Next_Res_Des`
@@ -3877,7 +3877,7 @@ The CM_Get_Parent function obtains a device instance handle to the parent node o
 | 2 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Not used, must be zero. |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t pdnDevInstVal{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Parent(&pdnDevInstVal, 0U, 0U);
@@ -3888,7 +3888,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `149` | **RVA:** `0x21850` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_parent_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Get_Parent instead.] The CM_Get_Parent_Ex function obtains a device instance handle to the parent node of a specified device node ( devnode ) in a local or a remote machine's device tree .
+The CM_Get_Parent_Ex function obtains a device instance handle to the parent node of a specified device node ( devnode ) in a local or a remote machine's device tree .
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Parent`
@@ -3904,7 +3904,7 @@ if (res.has_value()) { /* consume *res */ }
 | 3 | `hMachine` | `void*` | `in, opt` | `8/4B` | Caller-supplied machine handle to which the caller-supplied device instance handle is bound. Note Using this function to access remote machines is not supported beginning with Windows 8 and Windows Server 2012, as this functionality has been removed. |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_INVALID_POINTER`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_INVALID_POINTER`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t pdnDevInstVal{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Parent_Ex(&pdnDevInstVal, 0U, 0U, nullptr);
@@ -3940,7 +3940,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `151` | **RVA:** `0xB7B0` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_res_des_data_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Get_Res_Des_Data instead.] The CM_Get_Res_Des_Data_Ex function retrieves the information stored in a resource descriptor on a local or a remote machine.
+The CM_Get_Res_Des_Data_Ex function retrieves the information stored in a resource descriptor on a local or a remote machine.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Res_Des_Data`
@@ -3991,7 +3991,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `153` | **RVA:** `0xB5C0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_res_des_data_size_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Get_Res_Des_Data_Size instead.] The CM_Get_Res_Des_Data_Size_Ex function obtains the buffer size required to hold the information contained in a specified resource descriptor on a local or a remote machine.
+The CM_Get_Res_Des_Data_Size_Ex function obtains the buffer size required to hold the information contained in a specified resource descriptor on a local or a remote machine.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Res_Des_Data_Size`
@@ -4103,7 +4103,7 @@ The CM_Get_Sibling function obtains a device instance handle to the next sibling
 | 2 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Not used, must be zero. |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t pdnDevInstVal{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Sibling(&pdnDevInstVal, 0U, 0U);
@@ -4114,7 +4114,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `158` | **RVA:** `0x22D50` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_sibling_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Get_Sibling instead.] The CM_Get_Sibling_Ex function obtains a device instance handle to the next sibling node of a specified device node, in a local or a remote machine's device tree .
+The CM_Get_Sibling_Ex function obtains a device instance handle to the next sibling node of a specified device node, in a local or a remote machine's device tree .
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Sibling`
@@ -4130,7 +4130,7 @@ if (res.has_value()) { /* consume *res */ }
 | 3 | `hMachine` | `void*` | `in, opt` | `8/4B` | Caller-supplied machine handle to which the caller-supplied device instance handle is bound. Note Using this function to access remote machines is not supported beginning with Windows 8 and Windows Server 2012, as this functionality has been removed. |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_INVALID_POINTER`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_INVALID_POINTER`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t pdnDevInstVal{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Sibling_Ex(&pdnDevInstVal, 0U, 0U, nullptr);
@@ -4141,7 +4141,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `159` | **RVA:** `0x26A90` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_version)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated and should not be used.] The CM_Get_Version function returns version 4.0 of the Plug and Play (PnP) Configuration Manager DLL ( Cfgmgr32.dll ) for a local machine.
+The CM_Get_Version function returns version 4.0 of the Plug and Play (PnP) Configuration Manager DLL ( Cfgmgr32.dll ) for a local machine.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `std::uint16_t CBNT_WINAPI CM_Get_Version()`
@@ -4157,7 +4157,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `160` | **RVA:** `0x26AA0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_version_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated and should not be used.] The CM_Get_Version_Ex function returns version 4.0 of the Plug and Play (PnP) Configuration Manager DLL ( Cfgmgr32.dll ) for a local or a remote machine.
+The CM_Get_Version_Ex function returns version 4.0 of the Plug and Play (PnP) Configuration Manager DLL ( Cfgmgr32.dll ) for a local or a remote machine.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Signature:** `std::uint16_t CBNT_WINAPI CM_Get_Version_Ex(void* hMachine)`
@@ -4180,7 +4180,7 @@ if (res.has_value()) { /* consume *res */ }
 Imports power scheme within the PnP Configuration Manager; operates directly in `cfgmgr32.dll` with `3` parameter(s).
 
 - **Internal Behavior / Modes:** Straight-line execution (~20 decompiled lines, zero internal branches).
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Import_PowerScheme(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Import_PowerScheme(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4357,7 +4357,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `168` | **RVA:** `0x2D930` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_is_dock_station_present_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Is_Dock_Station_Present instead.] The CM_Is_Dock_Station_Present_Ex function identifies whether a docking station is present in a local or a remote machine.
+The CM_Is_Dock_Station_Present_Ex function identifies whether a docking station is present in a local or a remote machine.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Is_Dock_Station_Present`
@@ -4381,7 +4381,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `169` | **RVA:** `0xC030` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_is_version_available)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated and should not be used.] The CM_Is_Version_Available function indicates whether a specified version of the Plug and Play (PnP) Configuration Manager DLL ( Cfgmgr32.dll ) is supported by a local machine.
+The CM_Is_Version_Available function indicates whether a specified version of the Plug and Play (PnP) Configuration Manager DLL ( Cfgmgr32.dll ) is supported by a local machine.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
 - **Callers (5 across corpus):** `cfgmgr32!CM_Add_Res_Des`, `cfgmgr32!CM_Get_Res_Des_Data`, `cfgmgr32!CM_Get_Res_Des_Data_Size`, `cfgmgr32!CM_Is_Version_Available_Ex`, `cfgmgr32!CM_Modify_Res_Des`
@@ -4402,7 +4402,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `170` | **RVA:** `0x21B30` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_is_version_available_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated and should not be used.] The CM_Is_Version_Available_Ex function indicates whether a specified version of the Plug and Play (PnP) Configuration Manager DLL ( Cfgmgr32.dll ) is supported by a local or a remote machine.
+The CM_Is_Version_Available_Ex function indicates whether a specified version of the Plug and Play (PnP) Configuration Manager DLL ( Cfgmgr32.dll ) is supported by a local or a remote machine.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `cfgmgr32!CM_Is_Version_Available`
@@ -4438,7 +4438,7 @@ The CM_Locate_DevNode function obtains a device instance handle to the device no
 | 2 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | A variable of ULONG type that supplies one of the following flag values that apply if the caller supplies a device instance identifier: CM_LOCATE_DEVNODE_NORMAL The function retrieves the device instance handle for the specified device only if the device is... |
 
 - **Returns:** If the operation succeeds, CM_Locate_DevNode returns CR_SUCCESS. Otherwise, the function returns one of the CR_ Xxx error codes that are defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `S_OK`, `CR_INVALID_DEVICE_ID`, `CR_INVALID_POINTER`, `E_INVALIDARG`, `CR_INVALID_FLAG`, `CR_FAILURE`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_INVALID_DEVICE_ID`, `CR_INVALID_POINTER`, `E_INVALIDARG`, `CR_INVALID_FLAG`, `CR_FAILURE`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 std::uint32_t pdnDevInstVal{};
 char pDeviceIDBuf[64]{};
@@ -4464,7 +4464,7 @@ The CM_Locate_DevNode function obtains a device instance handle to the device no
 | 2 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | A variable of ULONG type that supplies one of the following flag values that apply if the caller supplies a device instance identifier: CM_LOCATE_DEVNODE_NORMAL The function retrieves the device instance handle for the specified device only if the device is... |
 
 - **Returns:** If the operation succeeds, CM_Locate_DevNode returns CR_SUCCESS. Otherwise, the function returns one of the CR_ Xxx error codes that are defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `E_INVALIDARG`, `CR_INVALID_POINTER`, `CR_INVALID_FLAG`, `CR_INVALID_DEVICE_ID`, `CR_FAILURE`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `E_INVALIDARG`, `CR_INVALID_POINTER`, `CR_INVALID_FLAG`, `CR_INVALID_DEVICE_ID`, `CR_FAILURE`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 std::uint32_t pdnDevInstVal{};
 wchar_t pDeviceIDBuf[64]{};
@@ -4492,7 +4492,7 @@ Routine `CM_Locate_DevNode_ExA` in the Plug and Play Configuration Manager (`cfg
 | 3 | `hMachine` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `S_OK`, `CR_INVALID_DEVICE_ID`, `CR_SUCCESS`, `CR_INVALID_POINTER`, `E_INVALIDARG`, `CR_INVALID_FLAG`, `CR_FAILURE`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `CR_INVALID_DEVICE_ID`, `CR_SUCCESS`, `CR_INVALID_POINTER`, `E_INVALIDARG`, `CR_INVALID_FLAG`, `CR_FAILURE`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 std::uint32_t pdnDevInstVal{};
 char pDeviceIDBuf[64]{};
@@ -4504,7 +4504,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `174` | **RVA:** `0x7660` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_locate_devnode_exw)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Locate_DevNode instead.] The CM_Locate_DevNode_Ex function obtains a device instance handle to the device node that is associated with a specified device instance ID , on a local machine or a remote machine.
+The CM_Locate_DevNode_Ex function obtains a device instance handle to the device node that is associated with a specified device instance ID , on a local machine or a remote machine.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Locate_DevNodeW`
@@ -4519,7 +4519,7 @@ if (res.has_value()) { /* consume *res */ }
 | 3 | `hMachine` | `void*` | `in, opt` | `8/4B` | A machine handle obtained from a call to CM_Connect_Machine , or a machine handle to which a device information set is bound. |
 
 - **Returns:** If the operation succeeds, CM_Locate_DevNode returns CR_SUCCESS. Otherwise, the function returns one of the CR_-prefixed error codes that are defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_INVALID_POINTER`, `E_INVALIDARG`, `CR_INVALID_FLAG`, `CR_INVALID_DEVICE_ID`, `CR_FAILURE`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_INVALID_POINTER`, `E_INVALIDARG`, `CR_INVALID_FLAG`, `CR_INVALID_DEVICE_ID`, `CR_FAILURE`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 std::uint32_t pdnDevInstVal{};
 wchar_t pDeviceIDBuf[64]{};
@@ -4618,7 +4618,7 @@ The CM_Modify_Res_Des function modifies a specified resource descriptor on the l
 | 5 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Not used, must be zero. |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_CALL_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_CALL_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uintptr_t prdResDesVal{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Modify_Res_Des(&prdResDesVal, 0ULL, 0U, nullptr, 0U, 0U);
@@ -4629,7 +4629,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `179` | **RVA:** `0x2AE20` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_modify_res_des_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Modify_Res_Des instead.] The CM_Modify_Res_Des_Ex function modifies a specified resource descriptor on a local or a remote machine.
+The CM_Modify_Res_Des_Ex function modifies a specified resource descriptor on a local or a remote machine.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Modify_Res_Des`
@@ -4647,7 +4647,7 @@ if (res.has_value()) { /* consume *res */ }
 | 6 | `hMachine` | `void*` | `in, opt` | `8/4B` | Caller-supplied machine handle, obtained from a previous call to CM_Connect_Machine . Note Using this function to access remote machines is not supported beginning with Windows 8 and Windows Server 2012, as this functionality has been removed. |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_CALL_NOT_IMPLEMENTED`, `CR_INVALID_POINTER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_CALL_NOT_IMPLEMENTED`, `CR_INVALID_POINTER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uintptr_t prdResDesVal{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Modify_Res_Des_Ex(&prdResDesVal, 0ULL, 0U, nullptr, 0U, 0U, nullptr);
@@ -4745,7 +4745,7 @@ Routine `CM_Open_Class_KeyA` in the Plug and Play Configuration Manager (`cfgmgr
 | 5 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `S_OK`, `CR_INVALID_DATA`, `CR_INVALID_POINTER`, `CR_SUCCESS`, `CR_INVALID_FLAG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_INVALID_DATA`, `CR_INVALID_POINTER`, `CR_SUCCESS`, `CR_INVALID_FLAG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Open_Class_KeyA(nullptr, "", 0U, 0U, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -4801,7 +4801,7 @@ Routine `CM_Open_Class_Key_ExA` in the Plug and Play Configuration Manager (`cfg
 | 6 | `hMachine` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `S_OK`, `CR_INVALID_DATA`, `CR_INVALID_POINTER`, `CR_SUCCESS`, `CR_INVALID_FLAG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_INVALID_DATA`, `CR_INVALID_POINTER`, `CR_SUCCESS`, `CR_INVALID_FLAG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Open_Class_Key_ExA(nullptr, "", 0U, 0U, nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4910,7 +4910,7 @@ The CM_Open_Device_Interface_Key function opens the registry subkey that is used
 | 4 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved. Must be set to zero. |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `S_OK`, `CR_INVALID_POINTER`, `CR_INVALID_DATA`, `CR_INVALID_FLAG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_INVALID_POINTER`, `CR_INVALID_DATA`, `CR_INVALID_FLAG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Open_Device_Interface_KeyA("", 0U, 0U, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -4946,7 +4946,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `191` | **RVA:** `0x2BEF0` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_open_device_interface_key_exa)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Open_Device_Interface_Key instead.] The CM_Open_Device_Interface_Key_ExA function opens the registry subkey that is used by applications and drivers to store information that is specific to a device interface.
+The CM_Open_Device_Interface_Key_ExA function opens the registry subkey that is used by applications and drivers to store information that is specific to a device interface.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Open_Device_Interface_Key_ExW`, `kernelbase!GetProcessHeap`, `ntdll!RtlFreeHeap`
@@ -4964,7 +4964,7 @@ if (res.has_value()) { /* consume *res */ }
 | 5 | `hMachine` | `void*` | `in, opt` | `8/4B` | Caller-supplied machine handle, obtained from a previous call to CM_Connect_Machine . Note Using this function to access remote machines is not supported beginning with Windows 8 and Windows Server 2012, as this functionality has been removed. |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `S_OK`, `CR_INVALID_POINTER`, `CR_INVALID_DATA`, `CR_INVALID_FLAG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_INVALID_POINTER`, `CR_INVALID_DATA`, `CR_INVALID_FLAG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Open_Device_Interface_Key_ExA("", 0U, 0U, nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4974,7 +4974,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `192` | **RVA:** `0x4400` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_open_device_interface_key_exw)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Open_Device_Interface_Key instead.] The CM_Open_Device_Interface_Key_ExW function opens the registry subkey that is used by applications and drivers to store information that is specific to a device interface.
+The CM_Open_Device_Interface_Key_ExW function opens the registry subkey that is used by applications and drivers to store information that is specific to a device interface.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Open_Device_Interface_KeyW`
@@ -5017,7 +5017,7 @@ Routine `CM_Query_And_Remove_SubTreeA` in the Plug and Play Configuration Manage
 | 4 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_OUT_OF_MEMORY`, `CR_SUCCESS`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_OUT_OF_MEMORY`, `CR_SUCCESS`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char pszVetoNameBuf[64]{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Query_And_Remove_SubTreeA(0U, nullptr, pszVetoNameBuf, 0U, 0U);
@@ -5073,7 +5073,7 @@ Routine `CM_Query_And_Remove_SubTree_ExA` in the Plug and Play Configuration Man
 | 5 | `hMachine` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_OUT_OF_MEMORY`, `CR_SUCCESS`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_OUT_OF_MEMORY`, `CR_SUCCESS`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char pszVetoNameBuf[64]{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Query_And_Remove_SubTree_ExA(0U, nullptr, pszVetoNameBuf, 0U, 0U, nullptr);
@@ -5084,7 +5084,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `196` | **RVA:** `0x2100` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_query_and_remove_subtree_exw)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Query_And_Remove_SubTree instead.] The CM_Query_And_Remove_SubTree_Ex function checks whether a device instance and its children can be removed and, if so, it removes them.
+The CM_Query_And_Remove_SubTree_Ex function checks whether a device instance and its children can be removed and, if so, it removes them.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Query_And_Remove_SubTreeW`
@@ -5278,7 +5278,7 @@ The CM_Query_Resource_Conflict_List function identifies device instances having 
 | 6 | `hMachine` | `void*` | `in, opt` | `8/4B` | Caller-supplied machine handle to which the caller-supplied device instance handle is bound. |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_CALL_NOT_IMPLEMENTED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_CALL_NOT_IMPLEMENTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uintptr_t pclConflictListVal{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Query_Resource_Conflict_List(&pclConflictListVal, 0U, 0U, nullptr, 0U, 0U, nullptr);
@@ -5312,7 +5312,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `205` | **RVA:** `0x28740` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_reenumerate_devnode_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Reenumerate_DevNode instead.] The CM_Reenumerate_DevNode_Ex function enumerates the devices identified by a specified device node and all of its children.
+The CM_Reenumerate_DevNode_Ex function enumerates the devices identified by a specified device node and all of its children.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Reenumerate_DevNode`
@@ -5399,7 +5399,7 @@ Routine `CM_Register_Device_InterfaceA` in the Plug and Play Configuration Manag
 | 5 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `S_OK`, `CR_INVALID_POINTER`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char pszDeviceInterfaceBuf[64]{};
 std::uint32_t pulLengthVal{};
@@ -5459,7 +5459,7 @@ Routine `CM_Register_Device_Interface_ExA` in the Plug and Play Configuration Ma
 | 6 | `hMachine` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `S_OK`, `CR_INVALID_POINTER`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char pszDeviceInterfaceBuf[64]{};
 std::uint32_t pulLengthVal{};
@@ -5517,7 +5517,7 @@ The CM_Register_Notification function registers an application callback routine 
 | 3 | `pNotifyContext` | `void**` | `out` | `8/4B` | Pointer to receive the HCMNOTIFICATION handle that corresponds to the registration call. |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `ERROR_SUCCESS`, `ERROR_CANCELLED`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_ALERTED`, `WAIT_TIMEOUT`, `ERROR_KERNEL_APC`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `ERROR_CANCELLED`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_ALERTED`, `WAIT_TIMEOUT`, `ERROR_KERNEL_APC`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* pNotifyContextOut = nullptr;
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Register_Notification(nullptr, nullptr, nullptr, &pNotifyContextOut);
@@ -5587,7 +5587,7 @@ Routine `CM_Request_Device_EjectA` in the Plug and Play Configuration Manager (`
 | 4 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_OUT_OF_MEMORY`, `CR_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_OUT_OF_MEMORY`, `CR_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char pszVetoNameBuf[64]{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Request_Device_EjectA(0U, nullptr, pszVetoNameBuf, 0U, 0U);
@@ -5643,7 +5643,7 @@ Routine `CM_Request_Device_Eject_ExA` in the Plug and Play Configuration Manager
 | 5 | `hMachine` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_OUT_OF_MEMORY`, `CR_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_OUT_OF_MEMORY`, `CR_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char pszVetoNameBuf[64]{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Request_Device_Eject_ExA(0U, nullptr, pszVetoNameBuf, 0U, 0U, nullptr);
@@ -5654,7 +5654,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `218` | **RVA:** `0x28B30` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_request_device_eject_exw)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Request_Device_Eject instead.] The CM_Request_Device_Eject_Ex function prepares a local or a remote device instance for safe removal, if the device is removable. If the device can be physically ejected, it will be.
+The CM_Request_Device_Eject_Ex function prepares a local or a remote device instance for safe removal, if the device is removable. If the device can be physically ejected, it will be.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Request_Device_EjectW`
@@ -5700,7 +5700,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `220` | **RVA:** `0x2DA20` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_request_eject_pc_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Request_Eject_PC instead.] The CM_Request_Eject_PC_Ex function requests that a portable PC, which is inserted in a local or a remote docking station , be ejected.
+The CM_Request_Eject_PC_Ex function requests that a portable PC, which is inserted in a local or a remote docking station , be ejected.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Request_Eject_PC`
@@ -5851,7 +5851,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `227` | **RVA:** `0x2D5F0` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_set_class_property_exw)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Set_Class_Property instead.] The CM_Set_Class_Property_ExW function sets a class property for a device setup class or a device interface class.
+The CM_Set_Class_Property_ExW function sets a class property for a device setup class or a device interface class.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Set_Class_PropertyW`
@@ -5896,7 +5896,7 @@ Routine `CM_Set_Class_Registry_PropertyA` in the Plug and Play Configuration Man
 | 5 | `hMachine` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_INVALID_PROPERTY`, `CR_OUT_OF_MEMORY`, `CR_SUCCESS`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_INVALID_PROPERTY`, `CR_OUT_OF_MEMORY`, `CR_SUCCESS`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Set_Class_Registry_PropertyA(nullptr, 0U, nullptr, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5924,7 +5924,7 @@ The CM_Set_Class_Registry_Property function sets or deletes a property of a devi
 | 5 | `hMachine` | `void*` | `in, opt` | `8/4B` | A handle to a remote machine on which to set the specified device setup class property . This parameter is optional. If set to NULL , the property is set on the local machine. |
 
 - **Returns:** If the operation succeeds, CM_Set_Class_Registry_Property returns CR_SUCCESS. Otherwise, the function returns one of the other CR_ Xxx status codes that are defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Set_Class_Registry_PropertyW(nullptr, 0U, nullptr, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5958,7 +5958,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `231` | **RVA:** `0x28CA0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_set_devnode_problem_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Set_DevNode_Problem instead.] The CM_Set_DevNode_Problem_Ex function sets a problem code for a device that is installed in a local or a remote machine.
+The CM_Set_DevNode_Problem_Ex function sets a problem code for a device that is installed in a local or a remote machine.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Set_DevNode_Problem`
@@ -6010,7 +6010,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `233` | **RVA:** `0x3E70` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_set_devnode_property_exw)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Set_DevNode_Property instead.] The CM_Set_DevNode_Property_ExW function sets a device instance property.
+The CM_Set_DevNode_Property_ExW function sets a device instance property.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Set_DevNode_PropertyW`
@@ -6054,7 +6054,7 @@ Routine `CM_Set_DevNode_Registry_PropertyA` in the Plug and Play Configuration M
 | 4 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_INVALID_PROPERTY`, `CR_OUT_OF_MEMORY`, `CR_SUCCESS`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_INVALID_PROPERTY`, `CR_OUT_OF_MEMORY`, `CR_SUCCESS`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Set_DevNode_Registry_PropertyA(0U, 0U, nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -6081,7 +6081,7 @@ The CM_Set_DevNode_Registry_Property function sets a specified device property i
 | 4 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Not used, must be zero. |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes that are defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Set_DevNode_Registry_PropertyW(0U, 0U, nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -6109,7 +6109,7 @@ Routine `CM_Set_DevNode_Registry_Property_ExA` in the Plug and Play Configuratio
 | 5 | `hMachine` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_INVALID_PROPERTY`, `CR_OUT_OF_MEMORY`, `CR_SUCCESS`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_INVALID_PROPERTY`, `CR_OUT_OF_MEMORY`, `CR_SUCCESS`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Set_DevNode_Registry_Property_ExA(0U, 0U, nullptr, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6137,7 +6137,7 @@ Routine `CM_Set_DevNode_Registry_Property_ExW` in the Plug and Play Configuratio
 | 5 | `hMachine` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_SUCCESS`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_SUCCESS`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Set_DevNode_Registry_Property_ExW(0U, 0U, nullptr, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6174,7 +6174,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `239` | **RVA:** `0x3DA0` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_set_device_interface_property_exw)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Set_Device_Interface_Property instead.] The CM_Set_Device_Interface_Property_ExW function sets a device property of a device interface.
+The CM_Set_Device_Interface_Property_ExW function sets a device property of a device interface.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Set_Device_Interface_PropertyW`
@@ -6260,7 +6260,7 @@ Routine `CM_Set_HW_Prof_FlagsA` in the Plug and Play Configuration Manager (`cfg
 | 3 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `S_OK`, `CR_INVALID_POINTER`, `E_INVALIDARG`, `CR_INVALID_FLAG`, `CR_INVALID_DATA`, `CR_INVALID_DEVICE_ID`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `E_INVALIDARG`, `CR_INVALID_FLAG`, `CR_INVALID_DATA`, `CR_INVALID_DEVICE_ID`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 char pDeviceIDBuf[64]{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Set_HW_Prof_FlagsA(pDeviceIDBuf, 0U, 0U, 0U);
@@ -6314,7 +6314,7 @@ Routine `CM_Set_HW_Prof_Flags_ExA` in the Plug and Play Configuration Manager (`
 | 4 | `hMachine` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `S_OK`, `CR_INVALID_POINTER`, `E_INVALIDARG`, `CR_INVALID_FLAG`, `CR_INVALID_DATA`, `CR_INVALID_DEVICE_ID`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `E_INVALIDARG`, `CR_INVALID_FLAG`, `CR_INVALID_DATA`, `CR_INVALID_DEVICE_ID`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 char pDeviceIDBuf[64]{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Set_HW_Prof_Flags_ExA(pDeviceIDBuf, 0U, 0U, 0U, nullptr);
@@ -6511,7 +6511,7 @@ Routine `CM_Unregister_Device_InterfaceA` in the Plug and Play Configuration Man
 | 1 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `S_OK`, `CR_INVALID_POINTER`, `CR_INVALID_FLAG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_INVALID_FLAG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Unregister_Device_InterfaceA("", 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -6559,7 +6559,7 @@ Routine `CM_Unregister_Device_Interface_ExA` in the Plug and Play Configuration 
 | 2 | `hMachine` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `S_OK`, `CR_INVALID_POINTER`, `CR_INVALID_FLAG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_INVALID_FLAG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Unregister_Device_Interface_ExA("", 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6607,7 +6607,7 @@ Use UnregisterDeviceNotification instead of CM_Unregister_Notification if your c
 | 0 | `notifyContext` | `void*` | `in` | `8/4B` | The HCMNOTIFICATION handle returned by the CM_Register_Notification function. |
 
 - **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `ERROR_SUCCESS`, `S_OK`, `ERROR_TIMEOUT`, `WAIT_TIMEOUT`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_UNSUCCESSFUL`, `STATUS_TOO_LATE`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`
+- **Possible Error / Status Codes:** `CR_SUCCESS`, `ERROR_TIMEOUT`, `WAIT_TIMEOUT`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_UNSUCCESSFUL`, `STATUS_TOO_LATE`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Unregister_Notification(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6620,7 +6620,7 @@ if (res.has_value()) { /* consume *res */ }
 Writes user power key within the PnP Configuration Manager; operates directly in `cfgmgr32.dll` with `8` parameter(s).
 
 - **Internal Behavior / Modes:** Straight-line execution (~20 decompiled lines, zero internal branches).
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Write_UserPowerKey(const GUID* unused1, const GUID* unused2, const GUID* unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7, std::uintptr_t unused8)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Write_UserPowerKey(const GUID* reservedAbiField, const GUID* reservedAbiFieldPrimary, const GUID* reservedAbiFieldSecondary, std::uintptr_t reservedAbiFieldTertiary, std::uintptr_t reservedAbiFieldQuaternary, std::uintptr_t reservedAbiFieldExtra, std::uintptr_t reservedAbiFieldAux, std::uintptr_t reservedAbiFieldAlt)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6681,7 +6681,7 @@ Routine `DevCreateObjectQuery` in the Plug and Play Configuration Manager (`cfgm
 | 5 | `pFilter` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying filter input data. |
 | 6 | `pCallback` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback storage. |
 | 7 | `pContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 8 | `phDevQuery` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ph dev query storage. |
+| 8 | `phDevQuery` | `void*` | `out` | `8/4B` | Pointer (`void*`) referencing ph dev query storage. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -6713,7 +6713,7 @@ Routine `DevCreateObjectQueryEx` in the Plug and Play Configuration Manager (`cf
 | 7 | `pExtendedParameters` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying extended parameters input data. |
 | 8 | `pCallback` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback storage. |
 | 9 | `pContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 10 | `phDevQuery` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ph dev query storage. |
+| 10 | `phDevQuery` | `void*` | `out` | `8/4B` | Pointer (`void*`) referencing ph dev query storage. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -6744,7 +6744,7 @@ Routine `DevCreateObjectQueryFromId` in the Plug and Play Configuration Manager 
 | 6 | `pFilter` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying filter input data. |
 | 7 | `pCallback` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback storage. |
 | 8 | `pContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 9 | `phDevQuery` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ph dev query storage. |
+| 9 | `phDevQuery` | `void*` | `out` | `8/4B` | Pointer (`void*`) referencing ph dev query storage. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -6777,7 +6777,7 @@ Routine `DevCreateObjectQueryFromIdEx` in the Plug and Play Configuration Manage
 | 8 | `pExtendedParameters` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying extended parameters input data. |
 | 9 | `pCallback` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback storage. |
 | 10 | `pContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 11 | `phDevQuery` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ph dev query storage. |
+| 11 | `phDevQuery` | `void*` | `out` | `8/4B` | Pointer (`void*`) referencing ph dev query storage. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -6807,7 +6807,7 @@ Routine `DevCreateObjectQueryFromIds` in the Plug and Play Configuration Manager
 | 6 | `pFilter` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying filter input data. |
 | 7 | `pCallback` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback storage. |
 | 8 | `pContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 9 | `phDevQuery` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ph dev query storage. |
+| 9 | `phDevQuery` | `void*` | `out` | `8/4B` | Pointer (`void*`) referencing ph dev query storage. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -6840,7 +6840,7 @@ Routine `DevCreateObjectQueryFromIdsEx` in the Plug and Play Configuration Manag
 | 8 | `pExtendedParameters` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying extended parameters input data. |
 | 9 | `pCallback` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback storage. |
 | 10 | `pContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 11 | `phDevQuery` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ph dev query storage. |
+| 11 | `phDevQuery` | `void*` | `out` | `8/4B` | Pointer (`void*`) referencing ph dev query storage. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -6942,7 +6942,7 @@ Routine `DevGetObjectProperties` in the Plug and Play Configuration Manager (`cf
 | 6 | `ppProperties` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned properties. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `E_FAIL`, `RPC_E_SERVER_CANTMARSHAL_DATA`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_FAIL`, `RPC_E_SERVER_CANTMARSHAL_DATA`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
 ```cpp
 std::uint32_t pcPropertyCountVal{};
 void* ppPropertiesOut = nullptr;
@@ -6975,7 +6975,7 @@ Routine `DevGetObjectPropertiesEx` in the Plug and Play Configuration Manager (`
 | 8 | `ppProperties` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned properties. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `E_FAIL`, `RPC_E_SERVER_CANTMARSHAL_DATA`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_FAIL`, `RPC_E_SERVER_CANTMARSHAL_DATA`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
 ```cpp
 std::uint32_t pcPropertyCountVal{};
 void* ppPropertiesOut = nullptr;
@@ -7007,7 +7007,7 @@ Routine `DevGetObjects` in the Plug and Play Configuration Manager (`cfgmgr32.dl
 | 7 | `ppObjects` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned objects. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_FAIL`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_FAIL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
 ```cpp
 std::uint32_t pcObjectCountVal{};
 void* ppObjectsOut = nullptr;
@@ -7041,7 +7041,7 @@ Routine `DevGetObjectsEx` in the Plug and Play Configuration Manager (`cfgmgr32.
 | 9 | `ppObjects` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned objects. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_FAIL`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_FAIL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
 ```cpp
 std::uint32_t pcObjectCountVal{};
 void* ppObjectsOut = nullptr;
@@ -7068,7 +7068,7 @@ Routine `DevSetObjectProperties` in the Plug and Play Configuration Manager (`cf
 | 3 | `properties` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying properties input data. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `S_OK`, `E_FAIL`, `RPC_E_SERVER_CANTMARSHAL_DATA`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_FAIL`, `RPC_E_SERVER_CANTMARSHAL_DATA`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeDevSetObjectProperties(0U, L"", 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7091,7 +7091,7 @@ Closes the software device handle. When the handle is closed, if the lifetime of
 | 0 | `hSwDevice` | `void*` | `in` | `8/4B` | The HSWDEVICE handle to close. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::CfgMgr32::InvokeSwDeviceClose(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7120,7 +7120,7 @@ Initiates the enumeration of a software device. In `cfgmgr32.dll`, it accepts 8 
 | 7 | `phSwDevice` | `void*` | `out` | `8/4B` | A pointer to a variable that receives the HSWDEVICE handle that represents the device. Call SwDeviceClose to close this handle after the client app wants PnP to remove the device. |
 
 - **Returns:** S_OK is returned if device enumeration was successfully initiated. This does not mean that the device has been successfully enumerated. Check the CreateResult parameter of the SW_DEVICE_CREATE_CALLBACK callback function to determine if the device was successfully enumerated.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_IO_PENDING`, `RPC_E_SERVER_CANTMARSHAL_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_CANT_ACCESS_FILE`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `RPC_S_OUT_OF_MEMORY`, `ERROR_SUCCESS`, `ERROR_MOD_NOT_FOUND`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_IO_PENDING`, `RPC_E_SERVER_CANTMARSHAL_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_CANT_ACCESS_FILE`, `RPC_S_INVALID_ARG`, `RPC_S_OUT_OF_MEMORY`, `ERROR_MOD_NOT_FOUND`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeSwDeviceCreate(L"", L"", nullptr, 0U, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7142,7 +7142,7 @@ Routine `SwDeviceGetAttributes` in the Plug and Play Configuration Manager (`cfg
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::CfgMgr32::InvokeSwDeviceGetAttributes(&outPointerOut, nullptr);
@@ -7166,7 +7166,7 @@ Gets the lifetime of a software device. In `cfgmgr32.dll`, it accepts 2 paramete
 | 1 | `pLifetime` | `void*` | `in` | `8/4B` | A pointer to a variable that receives a SW_DEVICE_LIFETIME -typed value that indicates the current lifetime value for the software device. Here are possible values: |
 
 - **Returns:** S_OK is returned if SwDeviceSetLifetime successfully retrieved the lifetime.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeSwDeviceGetLifetime(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7192,7 +7192,7 @@ Sets properties on a software device interface. In `cfgmgr32.dll`, it accepts 4 
 | 3 | `pProperties` | `const void*` | `in` | `8/4B` | An array of DEVPROPERTY structures containing the properties to set on the interface. |
 
 - **Returns:** S_OK is returned if SwDeviceInterfacePropertySet successfully set the properties on the interface; otherwise, an appropriate error value.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `RPC_E_SERVER_CANTMARSHAL_DATA`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `RPC_S_OUT_OF_MEMORY`, `ERROR_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `RPC_E_SERVER_CANTMARSHAL_DATA`, `RPC_S_INVALID_ARG`, `RPC_S_OUT_OF_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeSwDeviceInterfacePropertySet(nullptr, L"", 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7221,7 +7221,7 @@ Registers a device interface for a software device and optionally sets propertie
 | 6 | `ppszDeviceInterfaceId` | `wchar_t**` | `out, opt` | `8/4B` | A pointer to a variable that receives a pointer to the device interface ID for the interface. The caller must free this value with SwMemFree . This value can be NULL if the client app doesn't need to retrieve the name. |
 
 - **Returns:** S_OK is returned if SwDeviceInterfaceRegister successfully registered the interface; otherwise, an appropriate error value.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `RPC_E_SERVER_CANTMARSHAL_DATA`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `RPC_S_OUT_OF_MEMORY`, `ERROR_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`, `RPC_E_SERVER_CANTMARSHAL_DATA`, `RPC_S_INVALID_ARG`, `RPC_S_OUT_OF_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeSwDeviceInterfaceRegister(nullptr, nullptr, L"", 0U, nullptr, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7246,7 +7246,7 @@ Enables or disables a device interface for a software device. In `cfgmgr32.dll`,
 | 2 | `fEnabled` | `std::int32_t` | `in` | `4/4B` | A Boolean value that indicates whether to either enable or disable the interface. TRUE to enable; FALSE to disable. |
 
 - **Returns:** S_OK is returned if SwDeviceInterfaceSetState successfully enabled or disabled the interface; otherwise, an appropriate error value.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `RPC_E_SERVER_CANTMARSHAL_DATA`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `RPC_S_OUT_OF_MEMORY`, `ERROR_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `RPC_E_SERVER_CANTMARSHAL_DATA`, `RPC_S_INVALID_ARG`, `RPC_S_OUT_OF_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeSwDeviceInterfaceSetState(nullptr, L"", 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7271,7 +7271,7 @@ Sets properties on a software device. In `cfgmgr32.dll`, it accepts 3 parameter(
 | 2 | `pProperties` | `const void*` | `in` | `8/4B` | An array of DEVPROPERTY structures containing the properties to set. |
 
 - **Returns:** S_OK is returned if SwDevicePropertySet successfully set the properties; otherwise, an appropriate error value.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `RPC_E_SERVER_CANTMARSHAL_DATA`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `RPC_S_OUT_OF_MEMORY`, `ERROR_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `RPC_E_SERVER_CANTMARSHAL_DATA`, `RPC_S_INVALID_ARG`, `RPC_S_OUT_OF_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeSwDevicePropertySet(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7318,7 +7318,7 @@ Manages the lifetime of a software device. In `cfgmgr32.dll`, it accepts 2 param
 | 1 | `lifetime` | `std::uint32_t` | `in` | `4/4B` | A SW_DEVICE_LIFETIME -typed value that indicates the new lifetime value for the software device. Here are possible values: |
 
 - **Returns:** S_OK is returned if SwDeviceSetLifetime successfully updated the lifetime.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeSwDeviceSetLifetime(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7341,7 +7341,7 @@ Frees memory that other Software Device API functions allocated. In `cfgmgr32.dl
 | 0 | `pMem` | `void*` | `in` | `8/4B` | A pointer to the block of memory to free. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::CfgMgr32::InvokeSwMemFree(nullptr); !res.has_value()) { /* handle load error */ }
 ```

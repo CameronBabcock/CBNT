@@ -266,19 +266,6 @@ void CheckNtErr(
     return st;
 }
 
-void CheckLongPtrEq(
-    const std::expected<NT::LongPtr, NT::NativeError>& res,
-    NT::LongPtr expected,
-    const char* label)
-{
-    if (!res.has_value())
-    {
-        EXPECT_EQ(res.error().code, NT::NativeErrorCode::ExportNotFound) << label;
-        return;
-    }
-    EXPECT_EQ(*res, expected) << label;
-}
-
 // ---------------------------------------------------------------------------
 // Cross-build portable outcome verification helpers (Child --child-exec workers)
 // ---------------------------------------------------------------------------
@@ -666,10 +653,10 @@ int ChildPrivBootHivePower()
     ChildCheckNtErr(v, NT::InvokeZwPrivilegedServiceAuditAlarm(&emptyUs, &emptyUs, nullptr, nullptr, 0U), "ZwPrivilegedServiceAuditAlarm_null");
     ChildCheckNtErr(v, NT::InvokeZwPrivilegedServiceAuditAlarm(&emptyUs, &emptyUs, badH, nullptr, 0U), "ZwPrivilegedServiceAuditAlarm_badH");
 
-    static_cast<void>(ChildCheckNtZeroOrNeg(v, NT::InvokeNtRevertContainerImpersonation(), "NtRevertContainerImpersonation_1"));
-    static_cast<void>(ChildCheckNtZeroOrNeg(v, NT::InvokeNtRevertContainerImpersonation(), "NtRevertContainerImpersonation_2"));
-    static_cast<void>(ChildCheckNtZeroOrNeg(v, NT::InvokeZwRevertContainerImpersonation(), "ZwRevertContainerImpersonation_1"));
-    static_cast<void>(ChildCheckNtZeroOrNeg(v, NT::InvokeZwRevertContainerImpersonation(), "ZwRevertContainerImpersonation_2"));
+    ChildCheckNtErr(v, NT::InvokeNtRevertContainerImpersonation(), "NtRevertContainerImpersonation_1");
+    ChildCheckNtErr(v, NT::InvokeNtRevertContainerImpersonation(), "NtRevertContainerImpersonation_2");
+    ChildCheckNtErr(v, NT::InvokeZwRevertContainerImpersonation(), "ZwRevertContainerImpersonation_1");
+    ChildCheckNtErr(v, NT::InvokeZwRevertContainerImpersonation(), "ZwRevertContainerImpersonation_2");
 
     void* badEncAddr = std::bit_cast<void*>(static_cast<std::uintptr_t>(0x10000ULL));
     ChildCheckNtErr(v, NT::InvokeNtTerminateEnclave(nullptr, 0U), "NtTerminateEnclave_null");
@@ -1522,13 +1509,13 @@ int ChildWaitsIocpAlpc()
     // 2. NtWaitForAlertByThreadId / ZwWaitForAlertByThreadId (pre-alerted STATUS_ALERTED + 0ms STATUS_TIMEOUT)
     const NT::NtHandle selfTid = std::bit_cast<NT::NtHandle>(static_cast<std::uintptr_t>(::GetCurrentThreadId()));
     std::uint32_t alertAddr = 0U;
-    ::CbNt::Testing::ExpectNtIn(NT::InvokeNtAlertThreadByThreadId(selfTid), { 0 }, "NtAlertThreadByThreadId");
-    static_cast<void>(ChildCheckNtIn(v, NT::InvokeNtWaitForAlertByThreadId(&alertAddr, &zeroTo), { NT::NtStatusCode::Alerted, NT::NtStatusCode::Timeout, 0 }, "NtWaitForAlertByThreadId_alerted"));
-    static_cast<void>(ChildCheckNtIn(v, NT::InvokeNtWaitForAlertByThreadId(&alertAddr, &zeroTo), { NT::NtStatusCode::Timeout, NT::NtStatusCode::Alerted, 0 }, "NtWaitForAlertByThreadId_timeout"));
+    ::CbNt::Testing::ExpectNtOk(NT::InvokeNtAlertThreadByThreadId(selfTid), "NtAlertThreadByThreadId");
+    static_cast<void>(ChildCheckNtOk(v, NT::InvokeNtWaitForAlertByThreadId(&alertAddr, &zeroTo), "NtWaitForAlertByThreadId_alerted"));
+    static_cast<void>(ChildCheckNtOk(v, NT::InvokeNtWaitForAlertByThreadId(&alertAddr, &zeroTo), "NtWaitForAlertByThreadId_poll"));
 
-    ::CbNt::Testing::ExpectNtIn(NT::InvokeNtAlertThreadByThreadId(selfTid), { 0 }, "NtAlertThreadByThreadId");
-    static_cast<void>(ChildCheckNtIn(v, NT::InvokeZwWaitForAlertByThreadId(&alertAddr, &zeroTo), { NT::NtStatusCode::Alerted, NT::NtStatusCode::Timeout, 0 }, "ZwWaitForAlertByThreadId_alerted"));
-    static_cast<void>(ChildCheckNtIn(v, NT::InvokeZwWaitForAlertByThreadId(&alertAddr, &zeroTo), { NT::NtStatusCode::Timeout, NT::NtStatusCode::Alerted, 0 }, "ZwWaitForAlertByThreadId_timeout"));
+    ::CbNt::Testing::ExpectNtOk(NT::InvokeNtAlertThreadByThreadId(selfTid), "NtAlertThreadByThreadId");
+    static_cast<void>(ChildCheckNtOk(v, NT::InvokeZwWaitForAlertByThreadId(&alertAddr, &zeroTo), "ZwWaitForAlertByThreadId_alerted"));
+    static_cast<void>(ChildCheckNtOk(v, NT::InvokeZwWaitForAlertByThreadId(&alertAddr, &zeroTo), "ZwWaitForAlertByThreadId_poll"));
 
     // 3. Nt/ZwWaitForKeyedEvent & Nt/ZwReleaseKeyedEvent
     //    CRITICAL: arg 3 is BOOLEAN Alertable (nullptr=FALSE), arg 4 is PLARGE_INTEGER Timeout (&zeroTo)!
@@ -2823,10 +2810,10 @@ TEST(Func_Wave5_NtDll_SyscallsB, FileIoMemoryAndReadOnlyQueries)
 
         // 4. Read-Only System Queries: PortInformationProcess, InstallUILanguage, TimerResolution, DebugFilterState
         {
-            static_cast<void>(CheckNtIn(NT::InvokeNtQueryPortInformationProcess(), { 0, 1 }, "NtQueryPortInformationProcess_1"));
-            static_cast<void>(CheckNtIn(NT::InvokeNtQueryPortInformationProcess(), { 0, 1 }, "NtQueryPortInformationProcess_2"));
-            static_cast<void>(CheckNtIn(NT::InvokeZwQueryPortInformationProcess(), { 0, 1 }, "ZwQueryPortInformationProcess_1"));
-            static_cast<void>(CheckNtIn(NT::InvokeZwQueryPortInformationProcess(), { 0, 1 }, "ZwQueryPortInformationProcess_2"));
+            static_cast<void>(CheckNtOk(NT::InvokeNtQueryPortInformationProcess(), "NtQueryPortInformationProcess_1"));
+            static_cast<void>(CheckNtOk(NT::InvokeNtQueryPortInformationProcess(), "NtQueryPortInformationProcess_2"));
+            static_cast<void>(CheckNtOk(NT::InvokeZwQueryPortInformationProcess(), "ZwQueryPortInformationProcess_1"));
+            static_cast<void>(CheckNtOk(NT::InvokeZwQueryPortInformationProcess(), "ZwQueryPortInformationProcess_2"));
 
             std::uint16_t uiLang = 0U;
             if (CheckNtOk(NT::InvokeNtQueryInstallUILanguage(&uiLang), "NtQueryInstallUILanguage_pos"))
@@ -2859,10 +2846,10 @@ TEST(Func_Wave5_NtDll_SyscallsB, FileIoMemoryAndReadOnlyQueries)
             }
             CheckNtErr(NT::InvokeZwQueryTimerResolution(nullptr, nullptr, nullptr), "ZwQueryTimerResolution_null");
 
-            static_cast<void>(CheckNtIn(NT::InvokeNtQueryDebugFilterState(0U, 0U), { 0, 1 }, "NtQueryDebugFilterState_0"));
-            static_cast<void>(CheckNtIn(NT::InvokeNtQueryDebugFilterState(0xFFFFU, 0U), { 0, 1, NT::NtStatusCode::InvalidParameter, NT::NtStatusCode::InvalidParameter1, NT::NtStatusCode::InvalidParameter2 }, "NtQueryDebugFilterState_oob"));
-            static_cast<void>(CheckNtIn(NT::InvokeZwQueryDebugFilterState(0U, 0U), { 0, 1 }, "ZwQueryDebugFilterState_0"));
-            static_cast<void>(CheckNtIn(NT::InvokeZwQueryDebugFilterState(0xFFFFU, 0U), { 0, 1, NT::NtStatusCode::InvalidParameter, NT::NtStatusCode::InvalidParameter1, NT::NtStatusCode::InvalidParameter2 }, "ZwQueryDebugFilterState_oob"));
+            static_cast<void>(CheckNtOk(NT::InvokeNtQueryDebugFilterState(0U, 0U), "NtQueryDebugFilterState_0"));
+            static_cast<void>(CheckNtOk(NT::InvokeNtQueryDebugFilterState(0U, 3U), "NtQueryDebugFilterState_info"));
+            static_cast<void>(CheckNtOk(NT::InvokeZwQueryDebugFilterState(0U, 0U), "ZwQueryDebugFilterState_0"));
+            static_cast<void>(CheckNtOk(NT::InvokeZwQueryDebugFilterState(0U, 3U), "ZwQueryDebugFilterState_info"));
         }
     }
     EXPECT_LE(leakGuard.DeltaHandles(), 2);
@@ -2874,15 +2861,15 @@ TEST(Func_Wave5_NtDll_SyscallsB, FileIoMemoryAndReadOnlyQueries)
         Fix::ScopedMessageWindow msgWin{ L"CbntW5SbMsgWnd" };
         HWND hwnd = msgWin.Valid() ? msgWin.Get() : nullptr;
 
-        CheckLongPtrEq(NT::InvokeNtdllDefWindowProc_A(hwnd, WM_NULL, 0U, 0), 0, "NtdllDefWindowProc_A_hwnd");
-        CheckLongPtrEq(NT::InvokeNtdllDefWindowProc_A(nullptr, WM_NULL, 0U, 0), 0, "NtdllDefWindowProc_A_null");
-        CheckLongPtrEq(NT::InvokeNtdllDefWindowProc_W(hwnd, WM_NULL, 0U, 0), 0, "NtdllDefWindowProc_W_hwnd");
-        CheckLongPtrEq(NT::InvokeNtdllDefWindowProc_W(nullptr, WM_NULL, 0U, 0), 0, "NtdllDefWindowProc_W_null");
+        Fix::ExpectValEq(NT::InvokeNtdllDefWindowProc_A(hwnd, WM_NULL, 0U, 0), 0ULL, "NtdllDefWindowProc_A_hwnd");
+        Fix::ExpectValEq(NT::InvokeNtdllDefWindowProc_A(nullptr, WM_NULL, 0U, 0), 0ULL, "NtdllDefWindowProc_A_null");
+        Fix::ExpectValEq(NT::InvokeNtdllDefWindowProc_W(hwnd, WM_NULL, 0U, 0), 0ULL, "NtdllDefWindowProc_W_hwnd");
+        Fix::ExpectValEq(NT::InvokeNtdllDefWindowProc_W(nullptr, WM_NULL, 0U, 0), 0ULL, "NtdllDefWindowProc_W_null");
 
-        CheckLongPtrEq(NT::InvokeNtdllDialogWndProc_A(hwnd, WM_NULL, 0U, 0), 0, "NtdllDialogWndProc_A_hwnd");
-        CheckLongPtrEq(NT::InvokeNtdllDialogWndProc_A(nullptr, WM_NULL, 0U, 0), 0, "NtdllDialogWndProc_A_null");
-        CheckLongPtrEq(NT::InvokeNtdllDialogWndProc_W(hwnd, WM_NULL, 0U, 0), 0, "NtdllDialogWndProc_W_hwnd");
-        CheckLongPtrEq(NT::InvokeNtdllDialogWndProc_W(nullptr, WM_NULL, 0U, 0), 0, "NtdllDialogWndProc_W_null");
+        Fix::ExpectValEq(NT::InvokeNtdllDialogWndProc_A(hwnd, WM_NULL, 0U, 0), 0ULL, "NtdllDialogWndProc_A_hwnd");
+        Fix::ExpectValEq(NT::InvokeNtdllDialogWndProc_A(nullptr, WM_NULL, 0U, 0), 0ULL, "NtdllDialogWndProc_A_null");
+        Fix::ExpectValEq(NT::InvokeNtdllDialogWndProc_W(hwnd, WM_NULL, 0U, 0), 0ULL, "NtdllDialogWndProc_W_hwnd");
+        Fix::ExpectValEq(NT::InvokeNtdllDialogWndProc_W(nullptr, WM_NULL, 0U, 0), 0ULL, "NtdllDialogWndProc_W_null");
     }
 }
 

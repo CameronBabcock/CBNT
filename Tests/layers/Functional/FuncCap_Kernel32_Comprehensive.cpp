@@ -546,7 +546,7 @@ TEST(Func_CapKernel32, SyncFibersTimerQueueJobsMemIsBadActCtxPrivateNsWerAppPoli
     HANDLE ph = ::HeapCreate(0U, 4096U, 0U);
     ASSERT_NE(ph, nullptr);
     EXPECT_NE(K32::InvokeHeapValidate(ph, 0U, nullptr).value_or(0), 0);
-    CbNt::Testing::ExpectValNe(K32::InvokeHeapCompact(ph, 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeHeapCompact");
+    { ::SetLastError(0U); const auto hc = K32::InvokeHeapCompact(ph, 0U); ASSERT_TRUE(hc.has_value()) << "InvokeHeapCompact"; EXPECT_TRUE(*hc != 0U || ::GetLastError() == 0U); EXPECT_EQ(*hc & 7U, 0U); }
     PROCESS_HEAP_ENTRY phe{};
     CbNt::Testing::ExpectBoolFlag(K32::InvokeHeapWalk(ph, &phe), "InvokeHeapWalk");
     EXPECT_NE(K32::InvokeHeapDestroy(ph).value_or(0), 0);
@@ -564,7 +564,7 @@ TEST(Func_CapKernel32, SyncFibersTimerQueueJobsMemIsBadActCtxPrivateNsWerAppPoli
     acA.cbSize = sizeof(acA);
     acA.lpSource = mfA.c_str();
     HANDLE hAcA = K32::InvokeCreateActCtxA(&acA).value_or(INVALID_HANDLE_VALUE);
-    if (hAcA != INVALID_HANDLE_VALUE) static_cast<void>(K32::InvokeReleaseActCtx(hAcA));
+    if (hAcA != INVALID_HANDLE_VALUE) CbNt::Testing::ExpectVoidOk(K32::InvokeReleaseActCtx(hAcA), "ReleaseActCtx[ansi]");
 
     ACTCTXW acW{};
     acW.cbSize = sizeof(acW);
@@ -576,13 +576,13 @@ TEST(Func_CapKernel32, SyncFibersTimerQueueJobsMemIsBadActCtxPrivateNsWerAppPoli
     ASSERT_NE(K32::InvokeActivateActCtx(hAcW, &cookie).value_or(0), 0);
     HANDLE curAc = nullptr;
     EXPECT_NE(K32::InvokeGetCurrentActCtx(&curAc).value_or(0), 0);
-    if (curAc != nullptr) static_cast<void>(K32::InvokeReleaseActCtx(curAc));
+    if (curAc != nullptr) CbNt::Testing::ExpectVoidOk(K32::InvokeReleaseActCtx(curAc), "ReleaseActCtx[current]");
     ACTIVATION_CONTEXT_BASIC_INFORMATION acbi{};
     std::size_t wrAc = 0U;
     EXPECT_NE(K32::InvokeQueryActCtxW(0U, hAcW, nullptr, ActivationContextBasicInformation, &acbi, sizeof(acbi), &wrAc).value_or(0), 0);
     EXPECT_NE(K32::InvokeDeactivateActCtx(0U, cookie).value_or(0), 0);
-    static_cast<void>(K32::InvokeReleaseActCtx(hAcW));
-    static_cast<void>(K32::InvokeReleaseActCtx(hAcW));
+    CbNt::Testing::ExpectVoidOk(K32::InvokeReleaseActCtx(hAcW), "ReleaseActCtx[wide_1]");
+    CbNt::Testing::ExpectVoidOk(K32::InvokeReleaseActCtx(hAcW), "ReleaseActCtx[wide_2]");
 
     HANDLE hBdA = K32::InvokeCreateBoundaryDescriptorA(("CbntBdA_" + std::to_string(::GetCurrentProcessId())).c_str(), 0U).value_or(nullptr);
     if (hBdA != nullptr) static_cast<void>(K32::InvokeDeleteBoundaryDescriptor(hBdA));
@@ -654,16 +654,17 @@ TEST(Func_CapKernel32, SyncFibersTimerQueueJobsMemIsBadActCtxPrivateNsWerAppPoli
     if (cLen > 0U)
     {
         std::vector<std::uint8_t> cb(cLen + 64U);
-        PCONTEXT pc = nullptr;
-        if (K32::InvokeInitializeContext(cb.data(), CONTEXT_ALL, &pc, &cLen).value_or(0) != 0 && pc != nullptr)
+        void* pcRaw = nullptr;
+        if (K32::InvokeInitializeContext(cb.data(), CONTEXT_ALL, &pcRaw, &cLen).value_or(0) != 0 && pcRaw != nullptr)
         {
+            auto* pc = static_cast<PCONTEXT>(pcRaw);
             std::uint64_t fm = 0ULL;
             CbNt::Testing::ExpectBoolTrue(K32::InvokeGetXStateFeaturesMask(pc, &fm), "InvokeGetXStateFeaturesMask");
             std::uint32_t fl = 0U;
             CbNt::Testing::ExpectValNe(K32::InvokeLocateXStateFeature(pc, 0U, &fl), 0ULL, "InvokeLocateXStateFeature");
         }
         std::uint32_t cLen2 = static_cast<std::uint32_t>(cb.size());
-        PCONTEXT pc2 = nullptr;
+        void* pc2 = nullptr;
         CbNt::Testing::ExpectBoolTrue(K32::InvokeInitializeContext2(cb.data(), CONTEXT_ALL, &pc2, &cLen2, 0ULL), "InvokeInitializeContext2");
     }
 

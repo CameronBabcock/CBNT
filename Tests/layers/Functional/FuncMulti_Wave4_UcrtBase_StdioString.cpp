@@ -875,7 +875,7 @@ int ChildWave4SsConioDetached()
 
     int scanOut = 0;
     const auto rCws = WithVaList(
-        [](va_list ap) { return UCRT::Invoke_conio_common_vcwscanf(0ULL, L"%d", nullptr, ap); },
+        [&](va_list ap) { const auto r = UCRT::Invoke_conio_common_vcwscanf(0ULL, L"%d", nullptr, ap); v.VerifyEq(r, -1, "__conio_common_vcwscanf[eof]"); return r; },
         &scanOut);
     v.VerifyEq(rCws, static_cast<std::uint64_t>(static_cast<std::int64_t>(EOF)), "__conio_common_vcwscanf[eof]");
 
@@ -1275,7 +1275,9 @@ TEST(Func_Wave4_UcrtBase_StdioString, StdioCommonFormattingAndScanning)
 
         ExpectValEq(
             WithVaList([&](va_list ap) {
-                return UCRT::Invoke_stdio_common_vsprintf(0ULL, aBuf.data(), aBuf.size(), "n=%d", nullptr, ap);
+                const auto r = UCRT::Invoke_stdio_common_vsprintf(0ULL, aBuf.data(), aBuf.size(), "n=%d", nullptr, ap);
+                ExpectValEq(r, 4ULL, "__stdio_common_vsprintf[inner]");
+                return r;
             }, 42),
             4ULL,
             "__stdio_common_vsprintf");
@@ -1283,7 +1285,9 @@ TEST(Func_Wave4_UcrtBase_StdioString, StdioCommonFormattingAndScanning)
 
         ExpectValEq(
             WithVaList([&](va_list ap) {
-                return UCRT::Invoke_stdio_common_vsprintf_p(0ULL, aBuf.data(), aBuf.size(), "p=%1$d", nullptr, ap);
+                const auto r = UCRT::Invoke_stdio_common_vsprintf_p(0ULL, aBuf.data(), aBuf.size(), "p=%1$d", nullptr, ap);
+                ExpectValEq(r, 4ULL, "__stdio_common_vsprintf_p[inner]");
+                return r;
             }, 43),
             4ULL,
             "__stdio_common_vsprintf_p");
@@ -1291,7 +1295,9 @@ TEST(Func_Wave4_UcrtBase_StdioString, StdioCommonFormattingAndScanning)
 
         ExpectValEq(
             WithVaList([&](va_list ap) {
-                return UCRT::Invoke_stdio_common_vsprintf_s(0ULL, aBuf.data(), aBuf.size(), "s=%d", nullptr, ap);
+                const auto r = UCRT::Invoke_stdio_common_vsprintf_s(0ULL, aBuf.data(), aBuf.size(), "s=%d", nullptr, ap);
+                ExpectValEq(r, 4ULL, "__stdio_common_vsprintf_s[inner]");
+                return r;
             }, 44),
             4ULL,
             "__stdio_common_vsprintf_s");
@@ -1299,7 +1305,9 @@ TEST(Func_Wave4_UcrtBase_StdioString, StdioCommonFormattingAndScanning)
 
         ExpectValEq(
             WithVaList([&](va_list ap) {
-                return UCRT::Invoke_stdio_common_vsnprintf_s(0ULL, aBuf.data(), aBuf.size(), 16U, "z=%d", nullptr, ap);
+                const auto r = UCRT::Invoke_stdio_common_vsnprintf_s(0ULL, aBuf.data(), aBuf.size(), 16U, "z=%d", nullptr, ap);
+                ExpectValEq(r, 4ULL, "__stdio_common_vsnprintf_s[inner]");
+                return r;
             }, 45),
             4ULL,
             "__stdio_common_vsnprintf_s");
@@ -1308,7 +1316,9 @@ TEST(Func_Wave4_UcrtBase_StdioString, StdioCommonFormattingAndScanning)
         int scanA = 0;
         ExpectValEq(
             WithVaList([&](va_list ap) {
-                return UCRT::Invoke_stdio_common_vsscanf(0ULL, "789", 3U, "%d", nullptr, ap);
+                const auto r = UCRT::Invoke_stdio_common_vsscanf(0ULL, "789", 3U, "%d", nullptr, ap);
+                ExpectValEq(r, 1ULL, "__stdio_common_vsscanf[inner]");
+                return r;
             }, &scanA),
             1ULL,
             "__stdio_common_vsscanf");
@@ -1316,7 +1326,9 @@ TEST(Func_Wave4_UcrtBase_StdioString, StdioCommonFormattingAndScanning)
 
         ExpectValEq(
             WithVaList([&](va_list ap) {
-                return UCRT::Invoke_stdio_common_vswprintf(0ULL, wBuf.data(), wBuf.size(), L"n=%d", nullptr, ap);
+                const auto r = UCRT::Invoke_stdio_common_vswprintf(0ULL, wBuf.data(), wBuf.size(), L"n=%d", nullptr, ap);
+                ExpectValEq(r, 4ULL, "__stdio_common_vswprintf[inner]");
+                return r;
             }, 52),
             4ULL,
             "__stdio_common_vswprintf");
@@ -1324,7 +1336,9 @@ TEST(Func_Wave4_UcrtBase_StdioString, StdioCommonFormattingAndScanning)
 
         ExpectValEq(
             WithVaList([&](va_list ap) {
-                return UCRT::Invoke_stdio_common_vswprintf_p(0ULL, wBuf.data(), wBuf.size(), L"p=%1$d", nullptr, ap);
+                const auto r = UCRT::Invoke_stdio_common_vswprintf_p(0ULL, wBuf.data(), wBuf.size(), L"p=%1$d", nullptr, ap);
+                ExpectValEq(r, 4ULL, "__stdio_common_vswprintf_p[inner]");
+                return r;
             }, 53),
             4ULL,
             "__stdio_common_vswprintf_p");
@@ -1332,7 +1346,9 @@ TEST(Func_Wave4_UcrtBase_StdioString, StdioCommonFormattingAndScanning)
 
         ExpectValEq(
             WithVaList([&](va_list ap) {
-                return UCRT::Invoke_stdio_common_vswprintf_s(0ULL, wBuf.data(), wBuf.size(), L"s=%d", nullptr, ap);
+                const auto r = UCRT::Invoke_stdio_common_vswprintf_s(0ULL, wBuf.data(), wBuf.size(), L"s=%d", nullptr, ap);
+                ExpectValEq(r, 4ULL, "__stdio_common_vswprintf_s[inner]");
+                return r;
             }, 54),
             4ULL,
             "__stdio_common_vswprintf_s");
@@ -1340,7 +1356,9 @@ TEST(Func_Wave4_UcrtBase_StdioString, StdioCommonFormattingAndScanning)
 
         ExpectValEq(
             WithVaList([&](va_list ap) {
-                return UCRT::Invoke_stdio_common_vsnwprintf_s(0ULL, wBuf.data(), wBuf.size(), 16U, L"z=%d", nullptr, ap);
+                const auto r = UCRT::Invoke_stdio_common_vsnwprintf_s(0ULL, wBuf.data(), wBuf.size(), 16U, L"z=%d", nullptr, ap);
+                ExpectValEq(r, 4ULL, "__stdio_common_vsnwprintf_s[inner]");
+                return r;
             }, 55),
             4ULL,
             "__stdio_common_vsnwprintf_s");
@@ -1349,7 +1367,9 @@ TEST(Func_Wave4_UcrtBase_StdioString, StdioCommonFormattingAndScanning)
         int scanW = 0;
         ExpectValEq(
             WithVaList([&](va_list ap) {
-                return UCRT::Invoke_stdio_common_vswscanf(0ULL, L"987", 3U, L"%d", nullptr, ap);
+                const auto r = UCRT::Invoke_stdio_common_vswscanf(0ULL, L"987", 3U, L"%d", nullptr, ap);
+                ExpectValEq(r, 1ULL, "__stdio_common_vswscanf[inner]");
+                return r;
             }, &scanW),
             1ULL,
             "__stdio_common_vswscanf");
@@ -1364,19 +1384,25 @@ TEST(Func_Wave4_UcrtBase_StdioString, StdioCommonFormattingAndScanning)
 
             ExpectValEq(
                 WithVaList([&](va_list ap) {
-                    return UCRT::Invoke_stdio_common_vfprintf(0ULL, fpGuard.Get(), "%d ", nullptr, ap);
+                    const auto r = UCRT::Invoke_stdio_common_vfprintf(0ULL, fpGuard.Get(), "%d ", nullptr, ap);
+                    ExpectValEq(r, 4ULL, "__stdio_common_vfprintf[inner]");
+                    return r;
                 }, 111),
                 4ULL,
                 "__stdio_common_vfprintf");
             ExpectValEq(
                 WithVaList([&](va_list ap) {
-                    return UCRT::Invoke_stdio_common_vfprintf_p(0ULL, fpGuard.Get(), "%1$d ", nullptr, ap);
+                    const auto r = UCRT::Invoke_stdio_common_vfprintf_p(0ULL, fpGuard.Get(), "%1$d ", nullptr, ap);
+                    ExpectValEq(r, 4ULL, "__stdio_common_vfprintf_p[inner]");
+                    return r;
                 }, 222),
                 4ULL,
                 "__stdio_common_vfprintf_p");
             ExpectValEq(
                 WithVaList([&](va_list ap) {
-                    return UCRT::Invoke_stdio_common_vfprintf_s(0ULL, fpGuard.Get(), "%d", nullptr, ap);
+                    const auto r = UCRT::Invoke_stdio_common_vfprintf_s(0ULL, fpGuard.Get(), "%d", nullptr, ap);
+                    ExpectValEq(r, 3ULL, "__stdio_common_vfprintf_s[inner]");
+                    return r;
                 }, 333),
                 3ULL,
                 "__stdio_common_vfprintf_s");
@@ -1387,7 +1413,9 @@ TEST(Func_Wave4_UcrtBase_StdioString, StdioCommonFormattingAndScanning)
             int v1 = 0;
             ExpectValEq(
                 WithVaList([&](va_list ap) {
-                    return UCRT::Invoke_stdio_common_vfscanf(0ULL, fpGuard.Get(), "%d", nullptr, ap);
+                    const auto r = UCRT::Invoke_stdio_common_vfscanf(0ULL, fpGuard.Get(), "%d", nullptr, ap);
+                    ExpectValEq(r, 1ULL, "__stdio_common_vfscanf[inner]");
+                    return r;
                 }, &v1),
                 1ULL,
                 "__stdio_common_vfscanf");
@@ -1402,19 +1430,25 @@ TEST(Func_Wave4_UcrtBase_StdioString, StdioCommonFormattingAndScanning)
 
             ExpectValEq(
                 WithVaList([&](va_list ap) {
-                    return UCRT::Invoke_stdio_common_vfwprintf(0ULL, wfpGuard.Get(), L"%d ", nullptr, ap);
+                    const auto r = UCRT::Invoke_stdio_common_vfwprintf(0ULL, wfpGuard.Get(), L"%d ", nullptr, ap);
+                    ExpectValEq(r, 4ULL, "__stdio_common_vfwprintf[inner]");
+                    return r;
                 }, 444),
                 4ULL,
                 "__stdio_common_vfwprintf");
             ExpectValEq(
                 WithVaList([&](va_list ap) {
-                    return UCRT::Invoke_stdio_common_vfwprintf_p(0ULL, wfpGuard.Get(), L"%1$d ", nullptr, ap);
+                    const auto r = UCRT::Invoke_stdio_common_vfwprintf_p(0ULL, wfpGuard.Get(), L"%1$d ", nullptr, ap);
+                    ExpectValEq(r, 4ULL, "__stdio_common_vfwprintf_p[inner]");
+                    return r;
                 }, 555),
                 4ULL,
                 "__stdio_common_vfwprintf_p");
             ExpectValEq(
                 WithVaList([&](va_list ap) {
-                    return UCRT::Invoke_stdio_common_vfwprintf_s(0ULL, wfpGuard.Get(), L"%d", nullptr, ap);
+                    const auto r = UCRT::Invoke_stdio_common_vfwprintf_s(0ULL, wfpGuard.Get(), L"%d", nullptr, ap);
+                    ExpectValEq(r, 3ULL, "__stdio_common_vfwprintf_s[inner]");
+                    return r;
                 }, 666),
                 3ULL,
                 "__stdio_common_vfwprintf_s");
@@ -1424,7 +1458,9 @@ TEST(Func_Wave4_UcrtBase_StdioString, StdioCommonFormattingAndScanning)
             int wv1 = 0;
             ExpectValEq(
                 WithVaList([&](va_list ap) {
-                    return UCRT::Invoke_stdio_common_vfwscanf(0ULL, wfpGuard.Get(), L"%d", nullptr, ap);
+                    const auto r = UCRT::Invoke_stdio_common_vfwscanf(0ULL, wfpGuard.Get(), L"%d", nullptr, ap);
+                    ExpectValEq(r, 1ULL, "__stdio_common_vfwscanf[inner]");
+                    return r;
                 }, &wv1),
                 1ULL,
                 "__stdio_common_vfwscanf");

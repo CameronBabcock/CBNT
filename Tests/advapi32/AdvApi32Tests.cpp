@@ -44,7 +44,7 @@ TEST(AdvApi32Registry, ReadCurrentVersionKeyAndErrorOnMissingSubkey)
 
     CbNt::Testing::UniqueRegKey missing;
     EXPECT_EQ(
-        (*fnOpen)(HKEY_LOCAL_MACHINE, LR"(SOFTWARE\WindowsAPI_NonExistent_Subkey_9999)", 0U, KEY_READ, missing.Put()),
+        (*fnOpen)(HKEY_LOCAL_MACHINE, LR"(SOFTWARE\CbntProbe_NonExistent_Subkey_9999)", 0U, KEY_READ, missing.Put()),
         ERROR_FILE_NOT_FOUND);
 }
 

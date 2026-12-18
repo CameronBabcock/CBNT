@@ -4,7 +4,7 @@
 /// @file Crypt32Exports.h
 /// @brief Complete Build 10.0.26340.10032 C++23 export catalog & oracle-verified dynamic resolvers for crypt32.dll.
 /// @note CryptoAPI / X.509 certificate & ASN.1 layer.
-///       Total exports: 307 | Typed wrappers: 307/307 (100.0%: 307 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 307 | Data: 0 | Untyped: 0 | Forwarded: 3 | Undocumented: 294 | Added in 26340: 0.
+///       Total exports: 307 | Typed wrappers: 307/307 (100.0%: 307 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 307 | Data: 0 | Untyped: 0 | Forwarded: 3 | Undocumented: 100 | Added in 26340: 0.
 
 #include "LayerCommon.h"
 
@@ -27,7 +27,7 @@ inline constexpr std::size_t kDataExportCount = 0U;
 inline constexpr std::size_t kRetiredForwarderCount = 0U;
 inline constexpr std::size_t kUntypedExportCount = 0U;
 inline constexpr std::size_t kForwardedCount = 3U;
-inline constexpr std::size_t kUndocumentedCount = 294U;
+inline constexpr std::size_t kUndocumentedCount = 100U;
 inline constexpr std::size_t kAddedIn26340Count = 0U;
 
 inline constexpr std::array<ExportDescriptor, 307U> kExports{{
@@ -43,194 +43,194 @@ inline constexpr std::array<ExportDescriptor, 307U> kExports{{
     ExportDescriptor{ "", 1010U, ExportKind::OrdinalOnly, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "", 1011U, ExportKind::OrdinalOnly, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "", 2000U, ExportKind::OrdinalOnly, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::DecompOracleVerified, 16, false },
-    ExportDescriptor{ "CertAddCRLContextToStore", 1020U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CertAddCRLLinkToStore", 1021U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CertAddCTLContextToStore", 1022U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CertAddCTLLinkToStore", 1023U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CertAddCertificateContextToStore", 1024U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CertAddCertificateLinkToStore", 1025U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CertAddEncodedCRLToStore", 1026U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CertAddEncodedCTLToStore", 1027U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CertAddEncodedCertificateToStore", 1028U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CertAddEncodedCertificateToSystemStoreA", 1029U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CertAddEncodedCertificateToSystemStoreW", 1030U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CertAddEnhancedKeyUsageIdentifier", 1031U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CertAddRefServerOcspResponse", 1032U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CertAddRefServerOcspResponseContext", 1033U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CertAddCRLContextToStore", 1020U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CertAddCRLLinkToStore", 1021U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CertAddCTLContextToStore", 1022U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CertAddCTLLinkToStore", 1023U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CertAddCertificateContextToStore", 1024U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CertAddCertificateLinkToStore", 1025U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CertAddEncodedCRLToStore", 1026U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CertAddEncodedCTLToStore", 1027U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CertAddEncodedCertificateToStore", 1028U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CertAddEncodedCertificateToSystemStoreA", 1029U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CertAddEncodedCertificateToSystemStoreW", 1030U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CertAddEnhancedKeyUsageIdentifier", 1031U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CertAddRefServerOcspResponse", 1032U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CertAddRefServerOcspResponseContext", 1033U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "CertAddSerializedElementToStore", 1034U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "Certificates", AbiSource::SdkOracleVerified, 32, false },
     ExportDescriptor{ "CertAddStoreToCollection", 1035U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CertAlgIdToOID", 1036U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CertCloseServerOcspResponse", 1037U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CertAlgIdToOID", 1036U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CertCloseServerOcspResponse", 1037U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CertCloseStore", 1038U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CertCompareCertificate", 1039U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CertCompareCertificateName", 1040U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CertCompareIntegerBlob", 1041U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CertComparePublicKeyInfo", 1042U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CertCompareCertificate", 1039U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CertCompareCertificateName", 1040U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CertCompareIntegerBlob", 1041U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CertComparePublicKeyInfo", 1042U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "CertControlStore", 1043U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CertCreateCRLContext", 1044U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CertCreateCTLContext", 1045U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CertCreateCTLEntryFromCertificateContextProperties", 1046U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "Certificates", AbiSource::DecompOracleVerified, 28, false },
-    ExportDescriptor{ "CertCreateCertificateChainEngine", 1047U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CertCreateCertificateContext", 1048U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CertCreateContext", 1049U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CertCreateSelfSignCertificate", 1050U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "Certificates", AbiSource::SdkOracleVerified, 32, false },
-    ExportDescriptor{ "CertDeleteCRLFromStore", 1051U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CertDeleteCTLFromStore", 1052U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CertDeleteCertificateFromStore", 1053U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CertDuplicateCRLContext", 1054U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CertDuplicateCTLContext", 1055U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CertDuplicateCertificateChain", 1056U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CertDuplicateCertificateContext", 1057U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CertDuplicateStore", 1058U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CertEnumCRLContextProperties", 1059U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CertEnumCRLsInStore", 1060U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CertEnumCTLContextProperties", 1061U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CertEnumCTLsInStore", 1062U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CertEnumCertificateContextProperties", 1063U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CertEnumCertificatesInStore", 1064U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CertCreateCRLContext", 1044U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CertCreateCTLContext", 1045U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CertCreateCTLEntryFromCertificateContextProperties", 1046U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "Certificates", AbiSource::DecompOracleVerified, 28, false },
+    ExportDescriptor{ "CertCreateCertificateChainEngine", 1047U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CertCreateCertificateContext", 1048U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CertCreateContext", 1049U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CertCreateSelfSignCertificate", 1050U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "Certificates", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "CertDeleteCRLFromStore", 1051U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CertDeleteCTLFromStore", 1052U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CertDeleteCertificateFromStore", 1053U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CertDuplicateCRLContext", 1054U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CertDuplicateCTLContext", 1055U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CertDuplicateCertificateChain", 1056U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CertDuplicateCertificateContext", 1057U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CertDuplicateStore", 1058U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CertEnumCRLContextProperties", 1059U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CertEnumCRLsInStore", 1060U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CertEnumCTLContextProperties", 1061U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CertEnumCTLsInStore", 1062U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CertEnumCertificateContextProperties", 1063U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CertEnumCertificatesInStore", 1064U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CertEnumPhysicalStore", 1065U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CertEnumSubjectInSortedCTL", 1066U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CertEnumSubjectInSortedCTL", 1066U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "CertEnumSystemStore", 1067U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "CertEnumSystemStoreLocation", 1068U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "CertFindAttribute", 1069U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CertFindCRLInStore", 1070U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CertFindCTLInStore", 1071U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CertFindCertificateInCRL", 1072U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Certificates", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CertFindCertificateInStore", 1073U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CertFindChainInStore", 1074U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CertFindCRLInStore", 1070U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CertFindCTLInStore", 1071U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CertFindCertificateInCRL", 1072U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Certificates", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CertFindCertificateInStore", 1073U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CertFindChainInStore", 1074U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "CertFindExtension", 1075U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CertFindRDNAttr", 1076U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CertFindSubjectInCTL", 1077U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Certificates", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CertFindSubjectInSortedCTL", 1078U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Certificates", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CertFreeCRLContext", 1079U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CertFreeCTLContext", 1080U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CertFreeCertificateChain", 1081U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CertFreeCertificateChainEngine", 1082U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CertFreeCertificateChainList", 1083U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CertFreeCertificateContext", 1084U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CertFreeServerOcspResponseContext", 1085U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CertFindRDNAttr", 1076U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CertFindSubjectInCTL", 1077U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Certificates", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CertFindSubjectInSortedCTL", 1078U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Certificates", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CertFreeCRLContext", 1079U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CertFreeCTLContext", 1080U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CertFreeCertificateChain", 1081U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CertFreeCertificateChainEngine", 1082U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CertFreeCertificateChainList", 1083U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CertFreeCertificateContext", 1084U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CertFreeServerOcspResponseContext", 1085U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "CertGetCRLContextProperty", 1086U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::DecompOracleVerified, 16, false },
-    ExportDescriptor{ "CertGetCRLFromStore", 1087U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CertGetCTLContextProperty", 1088U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::DecompOracleVerified, 16, false },
+    ExportDescriptor{ "CertGetCRLFromStore", 1087U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CertGetCTLContextProperty", 1088U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::DecompOracleVerified, 16, false },
     ExportDescriptor{ "CertGetCertificateChain", 1089U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "Certificates", AbiSource::SdkOracleVerified, 32, false },
     ExportDescriptor{ "CertGetCertificateContextProperty", 1090U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::DecompOracleVerified, 16, false },
-    ExportDescriptor{ "CertGetEnhancedKeyUsage", 1091U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::DecompOracleVerified, 16, false },
-    ExportDescriptor{ "CertGetIntendedKeyUsage", 1092U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CertGetIssuerCertificateFromStore", 1093U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CertGetNameStringA", 1094U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CertGetNameStringW", 1095U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CertGetPublicKeyLength", 1096U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CertGetServerOcspResponseContext", 1097U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CertGetStoreProperty", 1098U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "CertGetSubjectCertificateFromStore", 1099U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CertGetValidUsages", 1100U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Certificates", AbiSource::DecompOracleVerified, 20, false },
-    ExportDescriptor{ "CertIsRDNAttrsInCertificateName", 1101U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CertIsStrongHashToSign", 1102U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CertIsValidCRLForCertificate", 1103U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CertIsWeakHash", 1104U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CertNameToStrA", 1105U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Certificates", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CertNameToStrW", 1106U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Certificates", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CertOIDToAlgId", 1107U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CertOpenServerOcspResponse", 1108U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CertGetEnhancedKeyUsage", 1091U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::DecompOracleVerified, 16, false },
+    ExportDescriptor{ "CertGetIntendedKeyUsage", 1092U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CertGetIssuerCertificateFromStore", 1093U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CertGetNameStringA", 1094U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CertGetNameStringW", 1095U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CertGetPublicKeyLength", 1096U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CertGetServerOcspResponseContext", 1097U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CertGetStoreProperty", 1098U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "CertGetSubjectCertificateFromStore", 1099U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CertGetValidUsages", 1100U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Certificates", AbiSource::DecompOracleVerified, 20, false },
+    ExportDescriptor{ "CertIsRDNAttrsInCertificateName", 1101U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CertIsStrongHashToSign", 1102U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CertIsValidCRLForCertificate", 1103U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CertIsWeakHash", 1104U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CertNameToStrA", 1105U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Certificates", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CertNameToStrW", 1106U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Certificates", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CertOIDToAlgId", 1107U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CertOpenServerOcspResponse", 1108U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "CertOpenStore", 1109U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Certificates", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CertOpenSystemStoreA", 1110U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CertOpenSystemStoreW", 1111U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CertRDNValueToStrA", 1112U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CertRDNValueToStrW", 1113U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CertRegisterPhysicalStore", 1114U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Certificates", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CertRegisterSystemStore", 1115U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CertRemoveEnhancedKeyUsageIdentifier", 1116U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CertRemoveStoreFromCollection", 1117U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CertResyncCertificateChainEngine", 1118U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CertRetrieveLogoOrBiometricInfo", 1119U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "Certificates", AbiSource::DecompOracleVerified, 36, false },
-    ExportDescriptor{ "CertSaveStore", 1120U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CertSelectCertificateChains", 1121U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "Certificates", AbiSource::DecompOracleVerified, 32, false },
-    ExportDescriptor{ "CertSerializeCRLStoreElement", 1122U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::DecompOracleVerified, 16, false },
-    ExportDescriptor{ "CertSerializeCTLStoreElement", 1123U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::DecompOracleVerified, 16, false },
-    ExportDescriptor{ "CertSerializeCertificateStoreElement", 1124U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::DecompOracleVerified, 16, false },
-    ExportDescriptor{ "CertSetCRLContextProperty", 1125U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CertSetCTLContextProperty", 1126U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CertSetCertificateContextPropertiesFromCTLEntry", 1127U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CertOpenSystemStoreA", 1110U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CertOpenSystemStoreW", 1111U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CertRDNValueToStrA", 1112U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CertRDNValueToStrW", 1113U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CertRegisterPhysicalStore", 1114U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Certificates", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CertRegisterSystemStore", 1115U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CertRemoveEnhancedKeyUsageIdentifier", 1116U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CertRemoveStoreFromCollection", 1117U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CertResyncCertificateChainEngine", 1118U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Certificates", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CertRetrieveLogoOrBiometricInfo", 1119U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "Certificates", AbiSource::DecompOracleVerified, 36, false },
+    ExportDescriptor{ "CertSaveStore", 1120U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "Certificates", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CertSelectCertificateChains", 1121U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "Certificates", AbiSource::DecompOracleVerified, 32, false },
+    ExportDescriptor{ "CertSerializeCRLStoreElement", 1122U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::DecompOracleVerified, 16, false },
+    ExportDescriptor{ "CertSerializeCTLStoreElement", 1123U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::DecompOracleVerified, 16, false },
+    ExportDescriptor{ "CertSerializeCertificateStoreElement", 1124U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::DecompOracleVerified, 16, false },
+    ExportDescriptor{ "CertSetCRLContextProperty", 1125U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CertSetCTLContextProperty", 1126U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CertSetCertificateContextPropertiesFromCTLEntry", 1127U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "CertSetCertificateContextProperty", 1128U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CertSetEnhancedKeyUsage", 1129U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CertSetStoreProperty", 1130U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CertStrToNameA", 1131U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "Certificates", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "CertStrToNameW", 1132U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "Certificates", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "CertUnregisterPhysicalStore", 1133U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CertUnregisterSystemStore", 1134U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CertSetEnhancedKeyUsage", 1129U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CertSetStoreProperty", 1130U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CertStrToNameA", 1131U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "Certificates", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "CertStrToNameW", 1132U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "Certificates", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "CertUnregisterPhysicalStore", 1133U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CertUnregisterSystemStore", 1134U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CertVerifyCRLRevocation", 1135U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CertVerifyCRLTimeValidity", 1136U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CertVerifyCTLUsage", 1137U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "Certificates", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "CertVerifyCertificateChainPolicy", 1138U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CertVerifyCRLTimeValidity", 1136U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CertVerifyCTLUsage", 1137U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "Certificates", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "CertVerifyCertificateChainPolicy", 1138U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "Certificates", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "CertVerifyRevocation", 1139U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "Certificates", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "CertVerifySubjectCertificateContext", 1140U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CertVerifyTimeValidity", 1141U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CertVerifyValidityNesting", 1142U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CertVerifySubjectCertificateContext", 1140U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "Certificates", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CertVerifyTimeValidity", 1141U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CertVerifyValidityNesting", 1142U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Certificates", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CryptAcquireCertificatePrivateKey", 1143U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CryptBinaryToStringA", 1144U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Encoding", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "CryptBinaryToStringA", 1144U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Encoding", AbiSource::CrossDllOracleVerified, 20, false },
     ExportDescriptor{ "CryptBinaryToStringW", 1145U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "EncodingAndDpapi", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "CryptCloseAsyncHandle", 1146U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CryptCreateAsyncHandle", 1147U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CryptCreateKeyIdentifierFromCSP", 1148U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 32, false },
-    ExportDescriptor{ "CryptDecodeMessage", 1149U, ExportKind::Function, DocStatus::Undocumented, 26100U, 13, true, "", "Encoding", AbiSource::DecompOracleVerified, 52, false },
-    ExportDescriptor{ "CryptDecodeObject", 1150U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "Encoding", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "CryptDecodeObjectEx", 1151U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "Encoding", AbiSource::SdkOracleVerified, 32, false },
-    ExportDescriptor{ "CryptDecryptAndVerifyMessageSignature", 1152U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "GeneralExports", AbiSource::DecompOracleVerified, 36, false },
-    ExportDescriptor{ "CryptDecryptMessage", 1153U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "GeneralExports", AbiSource::DecompOracleVerified, 24, false },
-    ExportDescriptor{ "CryptEncodeObject", 1154U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "Encoding", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "CryptEncodeObjectEx", 1155U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "Encoding", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "CryptCloseAsyncHandle", 1146U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CryptCreateAsyncHandle", 1147U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CryptCreateKeyIdentifierFromCSP", 1148U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 32, false },
+    ExportDescriptor{ "CryptDecodeMessage", 1149U, ExportKind::Function, DocStatus::Documented, 26100U, 13, true, "", "Encoding", AbiSource::DecompOracleVerified, 52, false },
+    ExportDescriptor{ "CryptDecodeObject", 1150U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "Encoding", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "CryptDecodeObjectEx", 1151U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "Encoding", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "CryptDecryptAndVerifyMessageSignature", 1152U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "GeneralExports", AbiSource::DecompOracleVerified, 36, false },
+    ExportDescriptor{ "CryptDecryptMessage", 1153U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "GeneralExports", AbiSource::DecompOracleVerified, 24, false },
+    ExportDescriptor{ "CryptEncodeObject", 1154U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "Encoding", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "CryptEncodeObjectEx", 1155U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "Encoding", AbiSource::SdkOracleVerified, 28, false },
     ExportDescriptor{ "CryptEncryptMessage", 1156U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "GeneralExports", AbiSource::DecompOracleVerified, 28, false },
     ExportDescriptor{ "CryptEnumKeyIdentifierProperties", 1157U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 28, false },
     ExportDescriptor{ "CryptEnumOIDFunction", 1158U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "CryptEnumOIDInfo", 1159U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "CryptExportPKCS8", 1160U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "CryptExportPublicKeyInfo", 1161U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "CryptExportPublicKeyInfoEx", 1162U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 32, false },
-    ExportDescriptor{ "CryptExportPublicKeyInfoFromBCryptKeyHandle", 1163U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "CryptFindCertificateKeyProvInfo", 1164U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CryptFindLocalizedName", 1165U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CryptExportPublicKeyInfo", 1161U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "CryptExportPublicKeyInfoEx", 1162U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 32, false },
+    ExportDescriptor{ "CryptExportPublicKeyInfoFromBCryptKeyHandle", 1163U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "CryptFindCertificateKeyProvInfo", 1164U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CryptFindLocalizedName", 1165U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "CryptFindOIDInfo", 1166U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CryptFormatObject", 1167U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "Encoding", AbiSource::CrossDllOracleVerified, 36, false },
-    ExportDescriptor{ "CryptFreeOIDFunctionAddress", 1168U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CryptFormatObject", 1167U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "Encoding", AbiSource::CrossDllOracleVerified, 36, false },
+    ExportDescriptor{ "CryptFreeOIDFunctionAddress", 1168U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CryptGetAsyncParam", 1169U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CryptGetDefaultOIDDllList", 1170U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "CryptGetDefaultOIDFunctionAddress", 1171U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CryptGetKeyIdentifierProperty", 1172U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "CryptGetMessageCertificates", 1173U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CryptGetMessageSignerCount", 1174U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CryptGetOIDFunctionAddress", 1175U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CryptGetOIDFunctionValue", 1176U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "CryptHashCertificate", 1177U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "CryptHashCertificate2", 1178U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "CryptGetDefaultOIDDllList", 1170U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "CryptGetDefaultOIDFunctionAddress", 1171U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CryptGetKeyIdentifierProperty", 1172U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "CryptGetMessageCertificates", 1173U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CryptGetMessageSignerCount", 1174U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CryptGetOIDFunctionAddress", 1175U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CryptGetOIDFunctionValue", 1176U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "CryptHashCertificate", 1177U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "CryptHashCertificate2", 1178U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 28, false },
     ExportDescriptor{ "CryptHashMessage", 1179U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 36, false },
-    ExportDescriptor{ "CryptHashPublicKeyInfo", 1180U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "CryptHashToBeSigned", 1181U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "CryptImportPKCS8", 1182U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::ManualOracleVerified, 36, false },
-    ExportDescriptor{ "CryptImportPublicKeyInfo", 1183U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CryptImportPublicKeyInfoEx", 1184U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "CryptImportPublicKeyInfoEx2", 1185U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CryptInitOIDFunctionSet", 1186U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CryptInstallDefaultContext", 1187U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CryptHashPublicKeyInfo", 1180U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "CryptHashToBeSigned", 1181U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "CryptImportPKCS8", 1182U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "GeneralExports", AbiSource::ManualOracleVerified, 36, false },
+    ExportDescriptor{ "CryptImportPublicKeyInfo", 1183U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CryptImportPublicKeyInfoEx", 1184U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "CryptImportPublicKeyInfoEx2", 1185U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CryptInitOIDFunctionSet", 1186U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CryptInstallDefaultContext", 1187U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "CryptInstallOIDFunctionAddress", 1188U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "CryptLoadSip", 1189U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "CryptMemAlloc", 1190U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CryptMemFree", 1191U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CryptMemRealloc", 1192U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CryptMemAlloc", 1190U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CryptMemFree", 1191U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CryptMemRealloc", 1192U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CryptMsgCalculateEncodedLength", 1193U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "Encoding", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CryptMsgClose", 1194U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "DataProtection", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CryptMsgClose", 1194U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "DataProtection", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "CryptMsgControl", 1195U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "DataProtection", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CryptMsgCountersign", 1196U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "DataProtection", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CryptMsgCountersignEncoded", 1197U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "Encoding", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "CryptMsgDuplicate", 1198U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "DataProtection", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CryptMsgEncodeAndSignCTL", 1199U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "Encoding", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "CryptMsgGetAndVerifySigner", 1200U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "DataProtection", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CryptMsgGetParam", 1201U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "DataProtection", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "CryptMsgOpenToDecode", 1202U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "Encoding", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CryptMsgCountersign", 1196U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "DataProtection", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CryptMsgCountersignEncoded", 1197U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "Encoding", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "CryptMsgDuplicate", 1198U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "DataProtection", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CryptMsgEncodeAndSignCTL", 1199U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "Encoding", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "CryptMsgGetAndVerifySigner", 1200U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "DataProtection", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CryptMsgGetParam", 1201U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "DataProtection", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "CryptMsgOpenToDecode", 1202U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "Encoding", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "CryptMsgOpenToEncode", 1203U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "Encoding", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CryptMsgSignCTL", 1204U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "DataProtection", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "CryptMsgUpdate", 1205U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "DataProtection", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CryptMsgVerifyCountersignatureEncoded", 1206U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "Encoding", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "CryptMsgVerifyCountersignatureEncodedEx", 1207U, ExportKind::Function, DocStatus::Undocumented, 26100U, 10, true, "", "Encoding", AbiSource::SdkOracleVerified, 40, false },
+    ExportDescriptor{ "CryptMsgSignCTL", 1204U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "DataProtection", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "CryptMsgUpdate", 1205U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "DataProtection", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CryptMsgVerifyCountersignatureEncoded", 1206U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "Encoding", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "CryptMsgVerifyCountersignatureEncodedEx", 1207U, ExportKind::Function, DocStatus::Documented, 26100U, 10, true, "", "Encoding", AbiSource::SdkOracleVerified, 40, false },
     ExportDescriptor{ "CryptObjectLocatorFree", 1012U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Encoding", AbiSource::PdbCppOracleVerified, 4, false },
     ExportDescriptor{ "CryptObjectLocatorGet", 1013U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "Encoding", AbiSource::PdbCppOracleVerified, 12, false },
     ExportDescriptor{ "CryptObjectLocatorGetContent", 1014U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Encoding", AbiSource::PdbCppOracleVerified, 4, false },
@@ -240,48 +240,48 @@ inline constexpr std::array<ExportDescriptor, 307U> kExports{{
     ExportDescriptor{ "CryptObjectLocatorRelease", 1018U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Encoding", AbiSource::PdbCppOracleVerified, 8, false },
     ExportDescriptor{ "CryptProtectData", 1208U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "EncodingAndDpapi", AbiSource::CrossDllOracleVerified, 28, false },
     ExportDescriptor{ "CryptProtectMemory", 1209U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 3, true, "DPAPI.CryptProtectMemory", "DataProtection", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "CryptQueryObject", 1210U, ExportKind::Function, DocStatus::Undocumented, 26100U, 11, true, "", "Encoding", AbiSource::SdkOracleVerified, 44, false },
-    ExportDescriptor{ "CryptRegisterDefaultOIDFunction", 1211U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CryptRegisterOIDFunction", 1212U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CryptRegisterOIDInfo", 1213U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CryptRetrieveTimeStamp", 1214U, ExportKind::Function, DocStatus::Undocumented, 26100U, 10, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 40, false },
-    ExportDescriptor{ "CryptSIPAddProvider", 1215U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CryptSIPCreateIndirectData", 1216U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CryptSIPGetCaps", 1217U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CryptSIPGetSealedDigest", 1218U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "CryptSIPGetSignedDataMsg", 1219U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CryptSIPLoad", 1220U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CryptSIPPutSignedDataMsg", 1221U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CryptSIPRemoveProvider", 1222U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CryptSIPRemoveSignedDataMsg", 1223U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CryptQueryObject", 1210U, ExportKind::Function, DocStatus::Documented, 26100U, 11, true, "", "Encoding", AbiSource::SdkOracleVerified, 44, false },
+    ExportDescriptor{ "CryptRegisterDefaultOIDFunction", 1211U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CryptRegisterOIDFunction", 1212U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CryptRegisterOIDInfo", 1213U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CryptRetrieveTimeStamp", 1214U, ExportKind::Function, DocStatus::Documented, 26100U, 10, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 40, false },
+    ExportDescriptor{ "CryptSIPAddProvider", 1215U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CryptSIPCreateIndirectData", 1216U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CryptSIPGetCaps", 1217U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CryptSIPGetSealedDigest", 1218U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "CryptSIPGetSignedDataMsg", 1219U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CryptSIPLoad", 1220U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CryptSIPPutSignedDataMsg", 1221U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CryptSIPRemoveProvider", 1222U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CryptSIPRemoveSignedDataMsg", 1223U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CryptSIPRetrieveSubjectGuid", 1224U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "CryptSIPRetrieveSubjectGuidForCatalogFile", 1225U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CryptSIPVerifyIndirectData", 1226U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CryptSIPVerifyIndirectData", 1226U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CryptSetAsyncParam", 1227U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CryptSetKeyIdentifierProperty", 1228U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CryptSetOIDFunctionValue", 1229U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "CryptSetKeyIdentifierProperty", 1228U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CryptSetOIDFunctionValue", 1229U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 28, false },
     ExportDescriptor{ "CryptSignAndEncodeCertificate", 1230U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "Encoding", AbiSource::CrossDllOracleVerified, 36, false },
     ExportDescriptor{ "CryptSignAndEncryptMessage", 1231U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "DataProtection", AbiSource::DecompOracleVerified, 32, false },
     ExportDescriptor{ "CryptSignCertificate", 1232U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "DataProtection", AbiSource::CrossDllOracleVerified, 36, false },
     ExportDescriptor{ "CryptSignMessage", 1233U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "DataProtection", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "CryptSignMessageWithKey", 1234U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "DataProtection", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "CryptStringToBinaryA", 1235U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "Encoding", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "CryptSignMessageWithKey", 1234U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "DataProtection", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "CryptStringToBinaryA", 1235U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "Encoding", AbiSource::CrossDllOracleVerified, 28, false },
     ExportDescriptor{ "CryptStringToBinaryW", 1236U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "EncodingAndDpapi", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "CryptUninstallDefaultContext", 1237U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CryptUninstallDefaultContext", 1237U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "CryptUnprotectData", 1238U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "EncodingAndDpapi", AbiSource::CrossDllOracleVerified, 28, false },
     ExportDescriptor{ "CryptUnprotectMemory", 1239U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 3, true, "DPAPI.CryptUnprotectMemory", "DataProtection", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "CryptUnregisterDefaultOIDFunction", 1240U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CryptUnregisterOIDFunction", 1241U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CryptUnregisterOIDInfo", 1242U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CryptUnregisterDefaultOIDFunction", 1240U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CryptUnregisterOIDFunction", 1241U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CryptUnregisterOIDInfo", 1242U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "CryptUpdateProtectedState", 1243U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 5, true, "DPAPI.CryptUpdateProtectedState", "DataProtection", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "CryptVerifyCertificateSignature", 1244U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "DataProtection", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CryptVerifyCertificateSignatureEx", 1245U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "DataProtection", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "CryptVerifyCertificateSignature", 1244U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "DataProtection", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CryptVerifyCertificateSignatureEx", 1245U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "DataProtection", AbiSource::SdkOracleVerified, 32, false },
     ExportDescriptor{ "CryptVerifyDetachedMessageHash", 1246U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "DataProtection", AbiSource::CrossDllOracleVerified, 32, false },
     ExportDescriptor{ "CryptVerifyDetachedMessageSignature", 1247U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "DataProtection", AbiSource::SdkOracleVerified, 32, false },
-    ExportDescriptor{ "CryptVerifyMessageHash", 1248U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "DataProtection", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "CryptVerifyMessageSignature", 1249U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "DataProtection", AbiSource::DecompOracleVerified, 28, false },
-    ExportDescriptor{ "CryptVerifyMessageSignatureWithKey", 1250U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "DataProtection", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "CryptVerifyTimeStampSignature", 1251U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "DataProtection", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "CryptVerifyMessageHash", 1248U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "DataProtection", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "CryptVerifyMessageSignature", 1249U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "DataProtection", AbiSource::DecompOracleVerified, 28, false },
+    ExportDescriptor{ "CryptVerifyMessageSignatureWithKey", 1250U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "DataProtection", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "CryptVerifyTimeStampSignature", 1251U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "DataProtection", AbiSource::SdkOracleVerified, 32, false },
     ExportDescriptor{ "I_CertChainEngineIsDisallowedCertificate", 1252U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::DecompOracleVerified, 8, false },
     ExportDescriptor{ "I_CertDiagControl", 1253U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "I_CertFinishSslHandshake", 1254U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 16, false },
@@ -307,8 +307,8 @@ inline constexpr std::array<ExportDescriptor, 307U> kExports{{
     ExportDescriptor{ "I_CryptFlushLruCache", 1274U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "I_CryptFreeLruCache", 1275U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "I_CryptFreeTls", 1276U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "I_CryptGetAsn1Decoder", 1277U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Encoding", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "I_CryptGetAsn1Encoder", 1278U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Encoding", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "I_CryptGetAsn1Decoder", 1277U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Encoding", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "I_CryptGetAsn1Encoder", 1278U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Encoding", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "I_CryptGetDefaultCryptProv", 1279U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "I_CryptGetDefaultCryptProvForEncrypt", 1280U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "I_CryptGetFileVersion", 1281U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 12, false },
@@ -317,7 +317,7 @@ inline constexpr std::array<ExportDescriptor, 307U> kExports{{
     ExportDescriptor{ "I_CryptGetOssGlobal", 1284U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::ManualOracleVerified, 4, false },
     ExportDescriptor{ "I_CryptGetTls", 1285U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "I_CryptInsertLruEntry", 1286U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "I_CryptInstallAsn1Module", 1287U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "I_CryptInstallAsn1Module", 1287U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "I_CryptInstallOssGlobal", 1288U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::ManualOracleVerified, 12, false },
     ExportDescriptor{ "I_CryptReadTrustedPublisherDWORDValueFromRegistry", 1289U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "I_CryptRegisterSmartCardStore", 1290U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "GeneralExports", AbiSource::ManualOracleVerified, 20, false },
@@ -325,7 +325,7 @@ inline constexpr std::array<ExportDescriptor, 307U> kExports{{
     ExportDescriptor{ "I_CryptRemoveLruEntry", 1292U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "I_CryptSetTls", 1293U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "I_CryptTouchLruEntry", 1294U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "I_CryptUninstallAsn1Module", 1295U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "I_CryptUninstallAsn1Module", 1295U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "I_CryptUninstallOssGlobal", 1296U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::ManualOracleVerified, 4, false },
     ExportDescriptor{ "I_CryptUnregisterSmartCardStore", 1297U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::ManualOracleVerified, 4, false },
     ExportDescriptor{ "I_CryptWalkAllLruCacheEntries", 1298U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 12, false },
@@ -334,10 +334,10 @@ inline constexpr std::array<ExportDescriptor, 307U> kExports{{
     ExportDescriptor{ "I_PFXImportCertStoreEx", 1019U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "DataProtection", AbiSource::PdbCppOracleVerified, 20, false },
     ExportDescriptor{ "PFXExportCertStore", 1301U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "DataProtection", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "PFXExportCertStore2", 1302U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "DataProtection", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "PFXExportCertStoreEx", 1303U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "DataProtection", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "PFXImportCertStore", 1304U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "DataProtection", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "PFXIsPFXBlob", 1305U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "DataProtection", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "PFXVerifyPassword", 1306U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "DataProtection", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "PFXExportCertStoreEx", 1303U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "DataProtection", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "PFXImportCertStore", 1304U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "DataProtection", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "PFXIsPFXBlob", 1305U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "DataProtection", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "PFXVerifyPassword", 1306U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "DataProtection", AbiSource::SdkOracleVerified, 12, false },
 }};
 
 /// @brief Exact-width types verified against SysWOW64 ret 4 & Build 26340 decomp (Rule-0). (ord=1001 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B)
@@ -533,13 +533,13 @@ using TFnOrdinal_2000 = std::int32_t(CBNT_WINAPI*)(std::uintptr_t contextValue, 
     return (*fn)(contextValue, value, outPointer, outValue);
 }
 /// @brief Dynamic wrapper for `CertAddCRLContextToStore` (ord=1020 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCertAddCRLContextToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore, const void* pCrlContext, std::uint32_t dwAddDisposition, void* ppStoreContext);
+using TFnCertAddCRLContextToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore, const void* pCrlContext, std::uint32_t dwAddDisposition, void** ppStoreContext);
 [[nodiscard]] inline std::expected<TFnCertAddCRLContextToStore, LoadError> ResolveCertAddCRLContextToStore() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertAddCRLContextToStore>(s_cache, ModuleName, "CertAddCRLContextToStore");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertAddCRLContextToStore(void* hCertStore, const void* pCrlContext, std::uint32_t dwAddDisposition, void* ppStoreContext) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertAddCRLContextToStore(void* hCertStore, const void* pCrlContext, std::uint32_t dwAddDisposition, void** ppStoreContext) noexcept
 {
     const auto fn = ResolveCertAddCRLContextToStore();
     if (!fn)
@@ -549,13 +549,13 @@ using TFnCertAddCRLContextToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore,
     return (*fn)(hCertStore, pCrlContext, dwAddDisposition, ppStoreContext);
 }
 /// @brief Dynamic wrapper for `CertAddCRLLinkToStore` (ord=1021 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCertAddCRLLinkToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore, const void* pCrlContext, std::uint32_t dwAddDisposition, void* ppStoreContext);
+using TFnCertAddCRLLinkToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore, const void* pCrlContext, std::uint32_t dwAddDisposition, void** ppStoreContext);
 [[nodiscard]] inline std::expected<TFnCertAddCRLLinkToStore, LoadError> ResolveCertAddCRLLinkToStore() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertAddCRLLinkToStore>(s_cache, ModuleName, "CertAddCRLLinkToStore");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertAddCRLLinkToStore(void* hCertStore, const void* pCrlContext, std::uint32_t dwAddDisposition, void* ppStoreContext) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertAddCRLLinkToStore(void* hCertStore, const void* pCrlContext, std::uint32_t dwAddDisposition, void** ppStoreContext) noexcept
 {
     const auto fn = ResolveCertAddCRLLinkToStore();
     if (!fn)
@@ -565,13 +565,13 @@ using TFnCertAddCRLLinkToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore, co
     return (*fn)(hCertStore, pCrlContext, dwAddDisposition, ppStoreContext);
 }
 /// @brief Dynamic wrapper for `CertAddCTLContextToStore` (ord=1022 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCertAddCTLContextToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore, const void* pCtlContext, std::uint32_t dwAddDisposition, void* ppStoreContext);
+using TFnCertAddCTLContextToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore, const void* pCtlContext, std::uint32_t dwAddDisposition, void** ppStoreContext);
 [[nodiscard]] inline std::expected<TFnCertAddCTLContextToStore, LoadError> ResolveCertAddCTLContextToStore() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertAddCTLContextToStore>(s_cache, ModuleName, "CertAddCTLContextToStore");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertAddCTLContextToStore(void* hCertStore, const void* pCtlContext, std::uint32_t dwAddDisposition, void* ppStoreContext) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertAddCTLContextToStore(void* hCertStore, const void* pCtlContext, std::uint32_t dwAddDisposition, void** ppStoreContext) noexcept
 {
     const auto fn = ResolveCertAddCTLContextToStore();
     if (!fn)
@@ -581,13 +581,13 @@ using TFnCertAddCTLContextToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore,
     return (*fn)(hCertStore, pCtlContext, dwAddDisposition, ppStoreContext);
 }
 /// @brief Dynamic wrapper for `CertAddCTLLinkToStore` (ord=1023 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCertAddCTLLinkToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore, const void* pCtlContext, std::uint32_t dwAddDisposition, void* ppStoreContext);
+using TFnCertAddCTLLinkToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore, const void* pCtlContext, std::uint32_t dwAddDisposition, void** ppStoreContext);
 [[nodiscard]] inline std::expected<TFnCertAddCTLLinkToStore, LoadError> ResolveCertAddCTLLinkToStore() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertAddCTLLinkToStore>(s_cache, ModuleName, "CertAddCTLLinkToStore");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertAddCTLLinkToStore(void* hCertStore, const void* pCtlContext, std::uint32_t dwAddDisposition, void* ppStoreContext) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertAddCTLLinkToStore(void* hCertStore, const void* pCtlContext, std::uint32_t dwAddDisposition, void** ppStoreContext) noexcept
 {
     const auto fn = ResolveCertAddCTLLinkToStore();
     if (!fn)
@@ -597,13 +597,13 @@ using TFnCertAddCTLLinkToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore, co
     return (*fn)(hCertStore, pCtlContext, dwAddDisposition, ppStoreContext);
 }
 /// @brief Dynamic wrapper for `CertAddCertificateContextToStore` (ord=1024 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCertAddCertificateContextToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore, const void* pCertContext, std::uint32_t dwAddDisposition, void* ppStoreContext);
+using TFnCertAddCertificateContextToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore, const void* pCertContext, std::uint32_t dwAddDisposition, void** ppStoreContext);
 [[nodiscard]] inline std::expected<TFnCertAddCertificateContextToStore, LoadError> ResolveCertAddCertificateContextToStore() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertAddCertificateContextToStore>(s_cache, ModuleName, "CertAddCertificateContextToStore");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertAddCertificateContextToStore(void* hCertStore, const void* pCertContext, std::uint32_t dwAddDisposition, void* ppStoreContext) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertAddCertificateContextToStore(void* hCertStore, const void* pCertContext, std::uint32_t dwAddDisposition, void** ppStoreContext) noexcept
 {
     const auto fn = ResolveCertAddCertificateContextToStore();
     if (!fn)
@@ -613,13 +613,13 @@ using TFnCertAddCertificateContextToStore = std::int32_t(CBNT_WINAPI*)(void* hCe
     return (*fn)(hCertStore, pCertContext, dwAddDisposition, ppStoreContext);
 }
 /// @brief Dynamic wrapper for `CertAddCertificateLinkToStore` (ord=1025 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCertAddCertificateLinkToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore, const void* pCertContext, std::uint32_t dwAddDisposition, void* ppStoreContext);
+using TFnCertAddCertificateLinkToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore, const void* pCertContext, std::uint32_t dwAddDisposition, void** ppStoreContext);
 [[nodiscard]] inline std::expected<TFnCertAddCertificateLinkToStore, LoadError> ResolveCertAddCertificateLinkToStore() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertAddCertificateLinkToStore>(s_cache, ModuleName, "CertAddCertificateLinkToStore");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertAddCertificateLinkToStore(void* hCertStore, const void* pCertContext, std::uint32_t dwAddDisposition, void* ppStoreContext) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertAddCertificateLinkToStore(void* hCertStore, const void* pCertContext, std::uint32_t dwAddDisposition, void** ppStoreContext) noexcept
 {
     const auto fn = ResolveCertAddCertificateLinkToStore();
     if (!fn)
@@ -629,13 +629,13 @@ using TFnCertAddCertificateLinkToStore = std::int32_t(CBNT_WINAPI*)(void* hCertS
     return (*fn)(hCertStore, pCertContext, dwAddDisposition, ppStoreContext);
 }
 /// @brief Dynamic wrapper for `CertAddEncodedCRLToStore` (ord=1026 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnCertAddEncodedCRLToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore, std::uint32_t dwCertEncodingType, const std::uint8_t* pbCrlEncoded, std::uint32_t cbCrlEncoded, std::uint32_t dwAddDisposition, void* ppCrlContext);
+using TFnCertAddEncodedCRLToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore, std::uint32_t dwCertEncodingType, const std::uint8_t* pbCrlEncoded, std::uint32_t cbCrlEncoded, std::uint32_t dwAddDisposition, void** ppCrlContext);
 [[nodiscard]] inline std::expected<TFnCertAddEncodedCRLToStore, LoadError> ResolveCertAddEncodedCRLToStore() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertAddEncodedCRLToStore>(s_cache, ModuleName, "CertAddEncodedCRLToStore");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertAddEncodedCRLToStore(void* hCertStore, std::uint32_t dwCertEncodingType, const std::uint8_t* pbCrlEncoded, std::uint32_t cbCrlEncoded, std::uint32_t dwAddDisposition, void* ppCrlContext) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertAddEncodedCRLToStore(void* hCertStore, std::uint32_t dwCertEncodingType, const std::uint8_t* pbCrlEncoded, std::uint32_t cbCrlEncoded, std::uint32_t dwAddDisposition, void** ppCrlContext) noexcept
 {
     const auto fn = ResolveCertAddEncodedCRLToStore();
     if (!fn)
@@ -645,13 +645,13 @@ using TFnCertAddEncodedCRLToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore,
     return (*fn)(hCertStore, dwCertEncodingType, pbCrlEncoded, cbCrlEncoded, dwAddDisposition, ppCrlContext);
 }
 /// @brief Dynamic wrapper for `CertAddEncodedCTLToStore` (ord=1027 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnCertAddEncodedCTLToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore, std::uint32_t dwMsgAndCertEncodingType, const std::uint8_t* pbCtlEncoded, std::uint32_t cbCtlEncoded, std::uint32_t dwAddDisposition, void* ppCtlContext);
+using TFnCertAddEncodedCTLToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore, std::uint32_t dwMsgAndCertEncodingType, const std::uint8_t* pbCtlEncoded, std::uint32_t cbCtlEncoded, std::uint32_t dwAddDisposition, void** ppCtlContext);
 [[nodiscard]] inline std::expected<TFnCertAddEncodedCTLToStore, LoadError> ResolveCertAddEncodedCTLToStore() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertAddEncodedCTLToStore>(s_cache, ModuleName, "CertAddEncodedCTLToStore");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertAddEncodedCTLToStore(void* hCertStore, std::uint32_t dwMsgAndCertEncodingType, const std::uint8_t* pbCtlEncoded, std::uint32_t cbCtlEncoded, std::uint32_t dwAddDisposition, void* ppCtlContext) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertAddEncodedCTLToStore(void* hCertStore, std::uint32_t dwMsgAndCertEncodingType, const std::uint8_t* pbCtlEncoded, std::uint32_t cbCtlEncoded, std::uint32_t dwAddDisposition, void** ppCtlContext) noexcept
 {
     const auto fn = ResolveCertAddEncodedCTLToStore();
     if (!fn)
@@ -661,13 +661,13 @@ using TFnCertAddEncodedCTLToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore,
     return (*fn)(hCertStore, dwMsgAndCertEncodingType, pbCtlEncoded, cbCtlEncoded, dwAddDisposition, ppCtlContext);
 }
 /// @brief Dynamic wrapper for `CertAddEncodedCertificateToStore` (ord=1028 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnCertAddEncodedCertificateToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore, std::uint32_t dwCertEncodingType, const std::uint8_t* pbCertEncoded, std::uint32_t cbCertEncoded, std::uint32_t dwAddDisposition, void* ppCertContext);
+using TFnCertAddEncodedCertificateToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore, std::uint32_t dwCertEncodingType, const std::uint8_t* pbCertEncoded, std::uint32_t cbCertEncoded, std::uint32_t dwAddDisposition, void** ppCertContext);
 [[nodiscard]] inline std::expected<TFnCertAddEncodedCertificateToStore, LoadError> ResolveCertAddEncodedCertificateToStore() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertAddEncodedCertificateToStore>(s_cache, ModuleName, "CertAddEncodedCertificateToStore");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertAddEncodedCertificateToStore(void* hCertStore, std::uint32_t dwCertEncodingType, const std::uint8_t* pbCertEncoded, std::uint32_t cbCertEncoded, std::uint32_t dwAddDisposition, void* ppCertContext) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertAddEncodedCertificateToStore(void* hCertStore, std::uint32_t dwCertEncodingType, const std::uint8_t* pbCertEncoded, std::uint32_t cbCertEncoded, std::uint32_t dwAddDisposition, void** ppCertContext) noexcept
 {
     const auto fn = ResolveCertAddEncodedCertificateToStore();
     if (!fn)
@@ -968,13 +968,13 @@ using TFnCertCreateCTLEntryFromCertificateContextProperties = std::int32_t(CBNT_
     return (*fn)(inputBuffer, flags, inputBuffer2, flags2, context, inputBuffer3, outValue);
 }
 /// @brief Dynamic wrapper for `CertCreateCertificateChainEngine` (ord=1047 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnCertCreateCertificateChainEngine = std::int32_t(CBNT_WINAPI*)(const void* pConfig, void* phChainEngine);
+using TFnCertCreateCertificateChainEngine = std::int32_t(CBNT_WINAPI*)(const void* pConfig, void** phChainEngine);
 [[nodiscard]] inline std::expected<TFnCertCreateCertificateChainEngine, LoadError> ResolveCertCreateCertificateChainEngine() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertCreateCertificateChainEngine>(s_cache, ModuleName, "CertCreateCertificateChainEngine");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertCreateCertificateChainEngine(const void* pConfig, void* phChainEngine) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertCreateCertificateChainEngine(const void* pConfig, void** phChainEngine) noexcept
 {
     const auto fn = ResolveCertCreateCertificateChainEngine();
     if (!fn)
@@ -1368,13 +1368,13 @@ using TFnCertFindCTLInStore = const void*(CBNT_WINAPI*)(void* hCertStore, std::u
     return (*fn)(hCertStore, dwMsgAndCertEncodingType, dwFindFlags, dwFindType, pvFindPara, pPrevCtlContext);
 }
 /// @brief Dynamic wrapper for `CertFindCertificateInCRL` (ord=1072 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnCertFindCertificateInCRL = std::int32_t(CBNT_WINAPI*)(const void* pCert, const void* pCrlContext, std::uint32_t dwFlags, void* pvReserved, void* ppCrlEntry);
+using TFnCertFindCertificateInCRL = std::int32_t(CBNT_WINAPI*)(const void* pCert, const void* pCrlContext, std::uint32_t dwFlags, void* pvReserved, void** ppCrlEntry);
 [[nodiscard]] inline std::expected<TFnCertFindCertificateInCRL, LoadError> ResolveCertFindCertificateInCRL() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertFindCertificateInCRL>(s_cache, ModuleName, "CertFindCertificateInCRL");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertFindCertificateInCRL(const void* pCert, const void* pCrlContext, std::uint32_t dwFlags, void* pvReserved, void* ppCrlEntry) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertFindCertificateInCRL(const void* pCert, const void* pCrlContext, std::uint32_t dwFlags, void* pvReserved, void** ppCrlEntry) noexcept
 {
     const auto fn = ResolveCertFindCertificateInCRL();
     if (!fn)
@@ -1546,13 +1546,13 @@ using TFnCertFreeCertificateChainEngine = void(CBNT_WINAPI*)(void* hChainEngine)
     return {};
 }
 /// @brief Dynamic wrapper for `CertFreeCertificateChainList` (ord=1083 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnCertFreeCertificateChainList = void(CBNT_WINAPI*)(void* prgpSelection);
+using TFnCertFreeCertificateChainList = void(CBNT_WINAPI*)(void** prgpSelection);
 [[nodiscard]] inline std::expected<TFnCertFreeCertificateChainList, LoadError> ResolveCertFreeCertificateChainList() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertFreeCertificateChainList>(s_cache, ModuleName, "CertFreeCertificateChainList");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeCertFreeCertificateChainList(void* prgpSelection) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeCertFreeCertificateChainList(void** prgpSelection) noexcept
 {
     const auto fn = ResolveCertFreeCertificateChainList();
     if (!fn)
@@ -1644,13 +1644,13 @@ using TFnCertGetCTLContextProperty = std::int32_t(CBNT_WINAPI*)(const void* inpu
     return (*fn)(inputBuffer, flags, context, outValue);
 }
 /// @brief Dynamic wrapper for `CertGetCertificateChain` (ord=1089 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnCertGetCertificateChain = std::int32_t(CBNT_WINAPI*)(void* hChainEngine, const void* pCertContext, FILETIME* pTime, void* hAdditionalStore, const void* pChainPara, std::uint32_t dwFlags, void* pvReserved, void* ppChainContext);
+using TFnCertGetCertificateChain = std::int32_t(CBNT_WINAPI*)(void* hChainEngine, const void* pCertContext, FILETIME* pTime, void* hAdditionalStore, const void* pChainPara, std::uint32_t dwFlags, void* pvReserved, void** ppChainContext);
 [[nodiscard]] inline std::expected<TFnCertGetCertificateChain, LoadError> ResolveCertGetCertificateChain() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertGetCertificateChain>(s_cache, ModuleName, "CertGetCertificateChain");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertGetCertificateChain(void* hChainEngine, const void* pCertContext, FILETIME* pTime, void* hAdditionalStore, const void* pChainPara, std::uint32_t dwFlags, void* pvReserved, void* ppChainContext) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertGetCertificateChain(void* hChainEngine, const void* pCertContext, FILETIME* pTime, void* hAdditionalStore, const void* pChainPara, std::uint32_t dwFlags, void* pvReserved, void** ppChainContext) noexcept
 {
     const auto fn = ResolveCertGetCertificateChain();
     if (!fn)
@@ -1820,13 +1820,13 @@ using TFnCertGetSubjectCertificateFromStore = const void*(CBNT_WINAPI*)(void* hC
     return (*fn)(hCertStore, dwCertEncodingType, pCertId);
 }
 /// @brief Dynamic wrapper for `CertGetValidUsages` (ord=1100 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=20B).
-using TFnCertGetValidUsages = std::int32_t(CBNT_WINAPI*)(std::uint32_t cCerts, void* rghCerts, std::int32_t* cNumOIDs, void* rghOIDs, std::uint32_t* pcbOIDs);
+using TFnCertGetValidUsages = std::int32_t(CBNT_WINAPI*)(std::uint32_t cCerts, void** rghCerts, std::int32_t* cNumOIDs, char** rghOIDs, std::uint32_t* pcbOIDs);
 [[nodiscard]] inline std::expected<TFnCertGetValidUsages, LoadError> ResolveCertGetValidUsages() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertGetValidUsages>(s_cache, ModuleName, "CertGetValidUsages");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertGetValidUsages(std::uint32_t cCerts, void* rghCerts, std::int32_t* cNumOIDs, void* rghOIDs, std::uint32_t* pcbOIDs) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertGetValidUsages(std::uint32_t cCerts, void** rghCerts, std::int32_t* cNumOIDs, char** rghOIDs, std::uint32_t* pcbOIDs) noexcept
 {
     const auto fn = ResolveCertGetValidUsages();
     if (!fn)
@@ -2125,13 +2125,13 @@ using TFnCertResyncCertificateChainEngine = std::int32_t(CBNT_WINAPI*)(void* hCh
     return (*fn)(hChainEngine);
 }
 /// @brief Exact-width types verified against SysWOW64 ret 36 & Build 26340 decomp (Rule-0). (ord=1119 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=36B)
-using TFnCertRetrieveLogoOrBiometricInfo = std::int32_t(CBNT_WINAPI*)(const void* inputBuffer, const char* ansiText, std::uint32_t flags, std::uint32_t flags2, std::uint32_t flags3, void* context, void** outPointer, std::uint32_t* outValue, void* context2);
+using TFnCertRetrieveLogoOrBiometricInfo = std::int32_t(CBNT_WINAPI*)(const void* inputBuffer, const char* ansiText, std::uint32_t flags, std::uint32_t flags2, std::uint32_t flags3, void* context, void** outPointer, std::uint32_t* outValue, wchar_t** context2);
 [[nodiscard]] inline std::expected<TFnCertRetrieveLogoOrBiometricInfo, LoadError> ResolveCertRetrieveLogoOrBiometricInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertRetrieveLogoOrBiometricInfo>(s_cache, ModuleName, "CertRetrieveLogoOrBiometricInfo");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertRetrieveLogoOrBiometricInfo(const void* inputBuffer, const char* ansiText, std::uint32_t flags, std::uint32_t flags2, std::uint32_t flags3, void* context, void** outPointer, std::uint32_t* outValue, void* context2) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertRetrieveLogoOrBiometricInfo(const void* inputBuffer, const char* ansiText, std::uint32_t flags, std::uint32_t flags2, std::uint32_t flags3, void* context, void** outPointer, std::uint32_t* outValue, wchar_t** context2) noexcept
 {
     const auto fn = ResolveCertRetrieveLogoOrBiometricInfo();
     if (!fn)
@@ -2381,13 +2381,13 @@ using TFnCertUnregisterSystemStore = std::int32_t(CBNT_WINAPI*)(const void* pvSy
     return (*fn)(pvSystemStore, dwFlags);
 }
 /// @brief Dynamic wrapper for `CertVerifyCRLRevocation` (ord=1135 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCertVerifyCRLRevocation = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwCertEncodingType, const void* pCertId, std::uint32_t cCrlInfo, void* rgpCrlInfo);
+using TFnCertVerifyCRLRevocation = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwCertEncodingType, const void* pCertId, std::uint32_t cCrlInfo, void** rgpCrlInfo);
 [[nodiscard]] inline std::expected<TFnCertVerifyCRLRevocation, LoadError> ResolveCertVerifyCRLRevocation() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertVerifyCRLRevocation>(s_cache, ModuleName, "CertVerifyCRLRevocation");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertVerifyCRLRevocation(std::uint32_t dwCertEncodingType, const void* pCertId, std::uint32_t cCrlInfo, void* rgpCrlInfo) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertVerifyCRLRevocation(std::uint32_t dwCertEncodingType, const void* pCertId, std::uint32_t cCrlInfo, void** rgpCrlInfo) noexcept
 {
     const auto fn = ResolveCertVerifyCRLRevocation();
     if (!fn)
@@ -2573,13 +2573,13 @@ using TFnCryptCloseAsyncHandle = std::int32_t(CBNT_WINAPI*)(void* hAsync);
     return (*fn)(hAsync);
 }
 /// @brief Dynamic wrapper for `CryptCreateAsyncHandle` (ord=1147 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnCryptCreateAsyncHandle = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwFlags, void* phAsync);
+using TFnCryptCreateAsyncHandle = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwFlags, void** phAsync);
 [[nodiscard]] inline std::expected<TFnCryptCreateAsyncHandle, LoadError> ResolveCryptCreateAsyncHandle() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptCreateAsyncHandle>(s_cache, ModuleName, "CryptCreateAsyncHandle");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptCreateAsyncHandle(std::uint32_t dwFlags, void* phAsync) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptCreateAsyncHandle(std::uint32_t dwFlags, void** phAsync) noexcept
 {
     const auto fn = ResolveCryptCreateAsyncHandle();
     if (!fn)
@@ -2605,20 +2605,20 @@ using TFnCryptCreateKeyIdentifierFromCSP = std::int32_t(CBNT_WINAPI*)(std::uint3
     return (*fn)(dwCertEncodingType, pszPubKeyOID, pPubKeyStruc, cbPubKeyStruc, dwFlags, pvReserved, pbHash, pcbHash);
 }
 /// @brief Exact-width types verified against SysWOW64 ret 52 & Build 26340 decomp (Rule-0). (ord=1149 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=52B)
-using TFnCryptDecodeMessage = std::int32_t(CBNT_WINAPI*)(std::uint32_t flags, const void* inputBuffer, const void* inputBuffer2, std::uint32_t flags2, const std::uint8_t* inputData, std::uint32_t flags3, std::uint32_t flags4, std::uint32_t* outValue, std::uint32_t* outValue2, std::uint8_t* outputData, std::uint32_t* outValue3, void* context, void* context2);
+using TFnCryptDecodeMessage = std::int32_t(CBNT_WINAPI*)(std::uint32_t flags, const void* inputBuffer, const void* inputBuffer2, std::uint32_t flags2, const std::uint8_t* inputData, std::uint32_t flags3, std::uint32_t flags4, std::uint32_t* outValue, std::uint32_t* outValueSize, std::uint8_t* outputData, std::uint32_t* outValue3, void** context, void** context2);
 [[nodiscard]] inline std::expected<TFnCryptDecodeMessage, LoadError> ResolveCryptDecodeMessage() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptDecodeMessage>(s_cache, ModuleName, "CryptDecodeMessage");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptDecodeMessage(std::uint32_t flags, const void* inputBuffer, const void* inputBuffer2, std::uint32_t flags2, const std::uint8_t* inputData, std::uint32_t flags3, std::uint32_t flags4, std::uint32_t* outValue, std::uint32_t* outValue2, std::uint8_t* outputData, std::uint32_t* outValue3, void* context, void* context2) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptDecodeMessage(std::uint32_t flags, const void* inputBuffer, const void* inputBuffer2, std::uint32_t flags2, const std::uint8_t* inputData, std::uint32_t flags3, std::uint32_t flags4, std::uint32_t* outValue, std::uint32_t* outValueSize, std::uint8_t* outputData, std::uint32_t* outValue3, void** context, void** context2) noexcept
 {
     const auto fn = ResolveCryptDecodeMessage();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(flags, inputBuffer, inputBuffer2, flags2, inputData, flags3, flags4, outValue, outValue2, outputData, outValue3, context, context2);
+    return (*fn)(flags, inputBuffer, inputBuffer2, flags2, inputData, flags3, flags4, outValue, outValueSize, outputData, outValue3, context, context2);
 }
 /// @brief Dynamic wrapper for `CryptDecodeObject` (ord=1150 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=28B).
 using TFnCryptDecodeObject = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwCertEncodingType, const char* structType, const std::uint8_t* pbEncoded, std::uint32_t cbEncoded, std::uint32_t dwFlags, void* pvStructInfo, std::uint32_t* pcbStructInfo);
@@ -2653,13 +2653,13 @@ using TFnCryptDecodeObjectEx = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwCertEn
     return (*fn)(dwCertEncodingType, structType, pbEncoded, cbEncoded, dwFlags, pDecodePara, pvStructInfo, pcbStructInfo);
 }
 /// @brief Exact-width types verified against SysWOW64 ret 36 & Build 26340 decomp (Rule-0). (ord=1152 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=36B)
-using TFnCryptDecryptAndVerifyMessageSignature = std::int32_t(CBNT_WINAPI*)(const void* inputBuffer, const void* inputBuffer2, std::uint32_t flags, const std::uint8_t* inputData, std::uint32_t flags2, std::uint8_t* outputData, std::uint32_t* outValue, void* context, void* context2);
+using TFnCryptDecryptAndVerifyMessageSignature = std::int32_t(CBNT_WINAPI*)(const void* inputBuffer, const void* inputBuffer2, std::uint32_t flags, const std::uint8_t* inputData, std::uint32_t flags2, std::uint8_t* outputData, std::uint32_t* outValue, void** context, void** context2);
 [[nodiscard]] inline std::expected<TFnCryptDecryptAndVerifyMessageSignature, LoadError> ResolveCryptDecryptAndVerifyMessageSignature() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptDecryptAndVerifyMessageSignature>(s_cache, ModuleName, "CryptDecryptAndVerifyMessageSignature");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptDecryptAndVerifyMessageSignature(const void* inputBuffer, const void* inputBuffer2, std::uint32_t flags, const std::uint8_t* inputData, std::uint32_t flags2, std::uint8_t* outputData, std::uint32_t* outValue, void* context, void* context2) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptDecryptAndVerifyMessageSignature(const void* inputBuffer, const void* inputBuffer2, std::uint32_t flags, const std::uint8_t* inputData, std::uint32_t flags2, std::uint8_t* outputData, std::uint32_t* outValue, void** context, void** context2) noexcept
 {
     const auto fn = ResolveCryptDecryptAndVerifyMessageSignature();
     if (!fn)
@@ -2669,13 +2669,13 @@ using TFnCryptDecryptAndVerifyMessageSignature = std::int32_t(CBNT_WINAPI*)(cons
     return (*fn)(inputBuffer, inputBuffer2, flags, inputData, flags2, outputData, outValue, context, context2);
 }
 /// @brief Dynamic wrapper for `CryptDecryptMessage` (ord=1153 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=24B).
-using TFnCryptDecryptMessage = std::int32_t(CBNT_WINAPI*)(const void* pDecryptPara, const std::uint8_t* pbEncryptedBlob, std::uint32_t cbEncryptedBlob, std::uint8_t* pbDecrypted, std::uint32_t* pcbDecrypted, void* ppXchgCert);
+using TFnCryptDecryptMessage = std::int32_t(CBNT_WINAPI*)(const void* pDecryptPara, const std::uint8_t* pbEncryptedBlob, std::uint32_t cbEncryptedBlob, std::uint8_t* pbDecrypted, std::uint32_t* pcbDecrypted, void** ppXchgCert);
 [[nodiscard]] inline std::expected<TFnCryptDecryptMessage, LoadError> ResolveCryptDecryptMessage() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptDecryptMessage>(s_cache, ModuleName, "CryptDecryptMessage");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptDecryptMessage(const void* pDecryptPara, const std::uint8_t* pbEncryptedBlob, std::uint32_t cbEncryptedBlob, std::uint8_t* pbDecrypted, std::uint32_t* pcbDecrypted, void* ppXchgCert) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptDecryptMessage(const void* pDecryptPara, const std::uint8_t* pbEncryptedBlob, std::uint32_t cbEncryptedBlob, std::uint8_t* pbDecrypted, std::uint32_t* pcbDecrypted, void** ppXchgCert) noexcept
 {
     const auto fn = ResolveCryptDecryptMessage();
     if (!fn)
@@ -2925,13 +2925,13 @@ using TFnCryptFreeOIDFunctionAddress = std::int32_t(CBNT_WINAPI*)(void* hFuncAdd
     return (*fn)(hFuncAddr, dwFlags);
 }
 /// @brief Dynamic wrapper for `CryptGetAsyncParam` (ord=1169 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCryptGetAsyncParam = std::int32_t(CBNT_WINAPI*)(void* hAsync, char* pszParamOid, void** ppvParam, void* ppfnFree);
+using TFnCryptGetAsyncParam = std::int32_t(CBNT_WINAPI*)(void* hAsync, char* pszParamOid, void** ppvParam, void** ppfnFree);
 [[nodiscard]] inline std::expected<TFnCryptGetAsyncParam, LoadError> ResolveCryptGetAsyncParam() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptGetAsyncParam>(s_cache, ModuleName, "CryptGetAsyncParam");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptGetAsyncParam(void* hAsync, char* pszParamOid, void** ppvParam, void* ppfnFree) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptGetAsyncParam(void* hAsync, char* pszParamOid, void** ppvParam, void** ppfnFree) noexcept
 {
     const auto fn = ResolveCryptGetAsyncParam();
     if (!fn)
@@ -2957,13 +2957,13 @@ using TFnCryptGetDefaultOIDDllList = std::int32_t(CBNT_WINAPI*)(void* hFuncSet, 
     return (*fn)(hFuncSet, dwEncodingType, pwszDllList, pcchDllList);
 }
 /// @brief Dynamic wrapper for `CryptGetDefaultOIDFunctionAddress` (ord=1171 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnCryptGetDefaultOIDFunctionAddress = std::int32_t(CBNT_WINAPI*)(void* hFuncSet, std::uint32_t dwEncodingType, const wchar_t* pwszDll, std::uint32_t dwFlags, void** ppvFuncAddr, void* phFuncAddr);
+using TFnCryptGetDefaultOIDFunctionAddress = std::int32_t(CBNT_WINAPI*)(void* hFuncSet, std::uint32_t dwEncodingType, const wchar_t* pwszDll, std::uint32_t dwFlags, void** ppvFuncAddr, void** phFuncAddr);
 [[nodiscard]] inline std::expected<TFnCryptGetDefaultOIDFunctionAddress, LoadError> ResolveCryptGetDefaultOIDFunctionAddress() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptGetDefaultOIDFunctionAddress>(s_cache, ModuleName, "CryptGetDefaultOIDFunctionAddress");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptGetDefaultOIDFunctionAddress(void* hFuncSet, std::uint32_t dwEncodingType, const wchar_t* pwszDll, std::uint32_t dwFlags, void** ppvFuncAddr, void* phFuncAddr) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptGetDefaultOIDFunctionAddress(void* hFuncSet, std::uint32_t dwEncodingType, const wchar_t* pwszDll, std::uint32_t dwFlags, void** ppvFuncAddr, void** phFuncAddr) noexcept
 {
     const auto fn = ResolveCryptGetDefaultOIDFunctionAddress();
     if (!fn)
@@ -3021,13 +3021,13 @@ using TFnCryptGetMessageSignerCount = std::int32_t(CBNT_WINAPI*)(std::uint32_t d
     return (*fn)(dwMsgEncodingType, pbSignedBlob, cbSignedBlob);
 }
 /// @brief Dynamic wrapper for `CryptGetOIDFunctionAddress` (ord=1175 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnCryptGetOIDFunctionAddress = std::int32_t(CBNT_WINAPI*)(void* hFuncSet, std::uint32_t dwEncodingType, const char* pszOID, std::uint32_t dwFlags, void** ppvFuncAddr, void* phFuncAddr);
+using TFnCryptGetOIDFunctionAddress = std::int32_t(CBNT_WINAPI*)(void* hFuncSet, std::uint32_t dwEncodingType, const char* pszOID, std::uint32_t dwFlags, void** ppvFuncAddr, void** phFuncAddr);
 [[nodiscard]] inline std::expected<TFnCryptGetOIDFunctionAddress, LoadError> ResolveCryptGetOIDFunctionAddress() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptGetOIDFunctionAddress>(s_cache, ModuleName, "CryptGetOIDFunctionAddress");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptGetOIDFunctionAddress(void* hFuncSet, std::uint32_t dwEncodingType, const char* pszOID, std::uint32_t dwFlags, void** ppvFuncAddr, void* phFuncAddr) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptGetOIDFunctionAddress(void* hFuncSet, std::uint32_t dwEncodingType, const char* pszOID, std::uint32_t dwFlags, void** ppvFuncAddr, void** phFuncAddr) noexcept
 {
     const auto fn = ResolveCryptGetOIDFunctionAddress();
     if (!fn)
@@ -3085,13 +3085,13 @@ using TFnCryptHashCertificate2 = std::int32_t(CBNT_WINAPI*)(const wchar_t* pwszC
     return (*fn)(pwszCNGHashAlgid, dwFlags, pvReserved, pbEncoded, cbEncoded, pbComputedHash, pcbComputedHash);
 }
 /// @brief Dynamic wrapper for `CryptHashMessage` (ord=1179 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=36B).
-using TFnCryptHashMessage = std::int32_t(CBNT_WINAPI*)(const void* pHashPara, std::int32_t fDetachedHash, std::uint32_t cToBeHashed, const void* rgpbToBeHashed, void* rgcbToBeHashed, std::uint8_t* pbHashedBlob, std::uint32_t* pcbHashedBlob, std::uint8_t* pbComputedHash, std::uint32_t* pcbComputedHash);
+using TFnCryptHashMessage = std::int32_t(CBNT_WINAPI*)(const void* pHashPara, std::int32_t fDetachedHash, std::uint32_t cToBeHashed, const std::uint8_t* const* rgpbToBeHashed, void* rgcbToBeHashed, std::uint8_t* pbHashedBlob, std::uint32_t* pcbHashedBlob, std::uint8_t* pbComputedHash, std::uint32_t* pcbComputedHash);
 [[nodiscard]] inline std::expected<TFnCryptHashMessage, LoadError> ResolveCryptHashMessage() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptHashMessage>(s_cache, ModuleName, "CryptHashMessage");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptHashMessage(const void* pHashPara, std::int32_t fDetachedHash, std::uint32_t cToBeHashed, const void* rgpbToBeHashed, void* rgcbToBeHashed, std::uint8_t* pbHashedBlob, std::uint32_t* pcbHashedBlob, std::uint8_t* pbComputedHash, std::uint32_t* pcbComputedHash) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptHashMessage(const void* pHashPara, std::int32_t fDetachedHash, std::uint32_t cToBeHashed, const std::uint8_t* const* rgpbToBeHashed, void* rgcbToBeHashed, std::uint8_t* pbHashedBlob, std::uint32_t* pcbHashedBlob, std::uint8_t* pbComputedHash, std::uint32_t* pcbComputedHash) noexcept
 {
     const auto fn = ResolveCryptHashMessage();
     if (!fn)
@@ -3181,13 +3181,13 @@ using TFnCryptImportPublicKeyInfoEx = std::int32_t(CBNT_WINAPI*)(std::uintptr_t 
     return (*fn)(hCryptProv, dwCertEncodingType, pInfo, aiKeyAlg, dwFlags, pvAuxInfo, phKey);
 }
 /// @brief Dynamic wrapper for `CryptImportPublicKeyInfoEx2` (ord=1185 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnCryptImportPublicKeyInfoEx2 = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwCertEncodingType, const void* pInfo, std::uint32_t dwFlags, void* pvAuxInfo, void* phKey);
+using TFnCryptImportPublicKeyInfoEx2 = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwCertEncodingType, const void* pInfo, std::uint32_t dwFlags, void* pvAuxInfo, void** phKey);
 [[nodiscard]] inline std::expected<TFnCryptImportPublicKeyInfoEx2, LoadError> ResolveCryptImportPublicKeyInfoEx2() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptImportPublicKeyInfoEx2>(s_cache, ModuleName, "CryptImportPublicKeyInfoEx2");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptImportPublicKeyInfoEx2(std::uint32_t dwCertEncodingType, const void* pInfo, std::uint32_t dwFlags, void* pvAuxInfo, void* phKey) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptImportPublicKeyInfoEx2(std::uint32_t dwCertEncodingType, const void* pInfo, std::uint32_t dwFlags, void* pvAuxInfo, void** phKey) noexcept
 {
     const auto fn = ResolveCryptImportPublicKeyInfoEx2();
     if (!fn)
@@ -3213,13 +3213,13 @@ using TFnCryptInitOIDFunctionSet = void*(CBNT_WINAPI*)(const char* pszFuncName, 
     return (*fn)(pszFuncName, dwFlags);
 }
 /// @brief Dynamic wrapper for `CryptInstallDefaultContext` (ord=1187 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnCryptInstallDefaultContext = std::int32_t(CBNT_WINAPI*)(std::uintptr_t hCryptProv, std::uint32_t dwDefaultType, const void* pvDefaultPara, std::uint32_t dwFlags, void* pvReserved, void* phDefaultContext);
+using TFnCryptInstallDefaultContext = std::int32_t(CBNT_WINAPI*)(std::uintptr_t hCryptProv, std::uint32_t dwDefaultType, const void* pvDefaultPara, std::uint32_t dwFlags, void* pvReserved, void** phDefaultContext);
 [[nodiscard]] inline std::expected<TFnCryptInstallDefaultContext, LoadError> ResolveCryptInstallDefaultContext() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptInstallDefaultContext>(s_cache, ModuleName, "CryptInstallDefaultContext");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptInstallDefaultContext(std::uintptr_t hCryptProv, std::uint32_t dwDefaultType, const void* pvDefaultPara, std::uint32_t dwFlags, void* pvReserved, void* phDefaultContext) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptInstallDefaultContext(std::uintptr_t hCryptProv, std::uint32_t dwDefaultType, const void* pvDefaultPara, std::uint32_t dwFlags, void* pvReserved, void** phDefaultContext) noexcept
 {
     const auto fn = ResolveCryptInstallDefaultContext();
     if (!fn)
@@ -3422,13 +3422,13 @@ using TFnCryptMsgEncodeAndSignCTL = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwM
     return (*fn)(dwMsgEncodingType, pCtlInfo, pSignInfo, dwFlags, pbEncoded, pcbEncoded);
 }
 /// @brief Dynamic wrapper for `CryptMsgGetAndVerifySigner` (ord=1200 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnCryptMsgGetAndVerifySigner = std::int32_t(CBNT_WINAPI*)(void* hCryptMsg, std::uint32_t cSignerStore, void* rghSignerStore, std::uint32_t dwFlags, void* ppSigner, std::uint32_t* pdwSignerIndex);
+using TFnCryptMsgGetAndVerifySigner = std::int32_t(CBNT_WINAPI*)(void* hCryptMsg, std::uint32_t cSignerStore, void** rghSignerStore, std::uint32_t dwFlags, void** ppSigner, std::uint32_t* pdwSignerIndex);
 [[nodiscard]] inline std::expected<TFnCryptMsgGetAndVerifySigner, LoadError> ResolveCryptMsgGetAndVerifySigner() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptMsgGetAndVerifySigner>(s_cache, ModuleName, "CryptMsgGetAndVerifySigner");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptMsgGetAndVerifySigner(void* hCryptMsg, std::uint32_t cSignerStore, void* rghSignerStore, std::uint32_t dwFlags, void* ppSigner, std::uint32_t* pdwSignerIndex) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptMsgGetAndVerifySigner(void* hCryptMsg, std::uint32_t cSignerStore, void** rghSignerStore, std::uint32_t dwFlags, void** ppSigner, std::uint32_t* pdwSignerIndex) noexcept
 {
     const auto fn = ResolveCryptMsgGetAndVerifySigner();
     if (!fn)
@@ -3696,13 +3696,13 @@ using TFnCryptProtectMemory = std::int32_t(CBNT_WINAPI*)(void* pDataIn, std::uin
     return (*fn)(pDataIn, cbDataIn, dwFlags);
 }
 /// @brief Dynamic wrapper for `CryptQueryObject` (ord=1210 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=44B).
-using TFnCryptQueryObject = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwObjectType, const void* pvObject, std::uint32_t dwExpectedContentTypeFlags, std::uint32_t dwExpectedFormatTypeFlags, std::uint32_t dwFlags, std::uint32_t* pdwMsgAndCertEncodingType, std::uint32_t* pdwContentType, std::uint32_t* pdwFormatType, void* phCertStore, void* phMsg, void** ppvContext);
+using TFnCryptQueryObject = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwObjectType, const void* pvObject, std::uint32_t dwExpectedContentTypeFlags, std::uint32_t dwExpectedFormatTypeFlags, std::uint32_t dwFlags, std::uint32_t* pdwMsgAndCertEncodingType, std::uint32_t* pdwContentType, std::uint32_t* pdwFormatType, void** phCertStore, void** phMsg, void** ppvContext);
 [[nodiscard]] inline std::expected<TFnCryptQueryObject, LoadError> ResolveCryptQueryObject() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptQueryObject>(s_cache, ModuleName, "CryptQueryObject");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptQueryObject(std::uint32_t dwObjectType, const void* pvObject, std::uint32_t dwExpectedContentTypeFlags, std::uint32_t dwExpectedFormatTypeFlags, std::uint32_t dwFlags, std::uint32_t* pdwMsgAndCertEncodingType, std::uint32_t* pdwContentType, std::uint32_t* pdwFormatType, void* phCertStore, void* phMsg, void** ppvContext) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptQueryObject(std::uint32_t dwObjectType, const void* pvObject, std::uint32_t dwExpectedContentTypeFlags, std::uint32_t dwExpectedFormatTypeFlags, std::uint32_t dwFlags, std::uint32_t* pdwMsgAndCertEncodingType, std::uint32_t* pdwContentType, std::uint32_t* pdwFormatType, void** phCertStore, void** phMsg, void** ppvContext) noexcept
 {
     const auto fn = ResolveCryptQueryObject();
     if (!fn)
@@ -3760,13 +3760,13 @@ using TFnCryptRegisterOIDInfo = std::int32_t(CBNT_WINAPI*)(const void* pInfo, st
     return (*fn)(pInfo, dwFlags);
 }
 /// @brief Dynamic wrapper for `CryptRetrieveTimeStamp` (ord=1214 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=40B).
-using TFnCryptRetrieveTimeStamp = std::int32_t(CBNT_WINAPI*)(const wchar_t* wszUrl, std::uint32_t dwRetrievalFlags, std::uint32_t dwTimeout, const char* pszHashId, const void* pPara, const std::uint8_t* pbData, std::uint32_t cbData, void* ppTsContext, void* ppTsSigner, void* phStore);
+using TFnCryptRetrieveTimeStamp = std::int32_t(CBNT_WINAPI*)(const wchar_t* wszUrl, std::uint32_t dwRetrievalFlags, std::uint32_t dwTimeout, const char* pszHashId, const void* pPara, const std::uint8_t* pbData, std::uint32_t cbData, void** ppTsContext, void** ppTsSigner, void** phStore);
 [[nodiscard]] inline std::expected<TFnCryptRetrieveTimeStamp, LoadError> ResolveCryptRetrieveTimeStamp() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptRetrieveTimeStamp>(s_cache, ModuleName, "CryptRetrieveTimeStamp");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptRetrieveTimeStamp(const wchar_t* wszUrl, std::uint32_t dwRetrievalFlags, std::uint32_t dwTimeout, const char* pszHashId, const void* pPara, const std::uint8_t* pbData, std::uint32_t cbData, void* ppTsContext, void* ppTsSigner, void* phStore) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptRetrieveTimeStamp(const wchar_t* wszUrl, std::uint32_t dwRetrievalFlags, std::uint32_t dwTimeout, const char* pszHashId, const void* pPara, const std::uint8_t* pbData, std::uint32_t cbData, void** ppTsContext, void** ppTsSigner, void** phStore) noexcept
 {
     const auto fn = ResolveCryptRetrieveTimeStamp();
     if (!fn)
@@ -4064,13 +4064,13 @@ using TFnCryptSignCertificate = std::int32_t(CBNT_WINAPI*)(std::uintptr_t hCrypt
     return (*fn)(hCryptProvOrNCryptKey, dwKeySpec, dwCertEncodingType, pbEncodedToBeSigned, cbEncodedToBeSigned, pSignatureAlgorithm, pvHashAuxInfo, pbSignature, pcbSignature);
 }
 /// @brief Dynamic wrapper for `CryptSignMessage` (ord=1233 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=28B).
-using TFnCryptSignMessage = std::int32_t(CBNT_WINAPI*)(const void* pSignPara, std::int32_t fDetachedSignature, std::uint32_t cToBeSigned, const void* rgpbToBeSigned, void* rgcbToBeSigned, std::uint8_t* pbSignedBlob, std::uint32_t* pcbSignedBlob);
+using TFnCryptSignMessage = std::int32_t(CBNT_WINAPI*)(const void* pSignPara, std::int32_t fDetachedSignature, std::uint32_t cToBeSigned, const std::uint8_t* const* rgpbToBeSigned, void* rgcbToBeSigned, std::uint8_t* pbSignedBlob, std::uint32_t* pcbSignedBlob);
 [[nodiscard]] inline std::expected<TFnCryptSignMessage, LoadError> ResolveCryptSignMessage() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptSignMessage>(s_cache, ModuleName, "CryptSignMessage");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptSignMessage(const void* pSignPara, std::int32_t fDetachedSignature, std::uint32_t cToBeSigned, const void* rgpbToBeSigned, void* rgcbToBeSigned, std::uint8_t* pbSignedBlob, std::uint32_t* pcbSignedBlob) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptSignMessage(const void* pSignPara, std::int32_t fDetachedSignature, std::uint32_t cToBeSigned, const std::uint8_t* const* rgpbToBeSigned, void* rgcbToBeSigned, std::uint8_t* pbSignedBlob, std::uint32_t* pcbSignedBlob) noexcept
 {
     const auto fn = ResolveCryptSignMessage();
     if (!fn)
@@ -4272,13 +4272,13 @@ using TFnCryptVerifyCertificateSignatureEx = std::int32_t(CBNT_WINAPI*)(std::uin
     return (*fn)(hCryptProv, dwCertEncodingType, dwSubjectType, pvSubject, dwIssuerType, pvIssuer, dwFlags, pvExtra);
 }
 /// @brief Dynamic wrapper for `CryptVerifyDetachedMessageHash` (ord=1246 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=32B).
-using TFnCryptVerifyDetachedMessageHash = std::int32_t(CBNT_WINAPI*)(const void* pHashPara, std::uint8_t* pbDetachedHashBlob, std::uint32_t cbDetachedHashBlob, std::uint32_t cToBeHashed, const void* rgpbToBeHashed, void* rgcbToBeHashed, std::uint8_t* pbComputedHash, std::uint32_t* pcbComputedHash);
+using TFnCryptVerifyDetachedMessageHash = std::int32_t(CBNT_WINAPI*)(const void* pHashPara, std::uint8_t* pbDetachedHashBlob, std::uint32_t cbDetachedHashBlob, std::uint32_t cToBeHashed, const std::uint8_t* const* rgpbToBeHashed, void* rgcbToBeHashed, std::uint8_t* pbComputedHash, std::uint32_t* pcbComputedHash);
 [[nodiscard]] inline std::expected<TFnCryptVerifyDetachedMessageHash, LoadError> ResolveCryptVerifyDetachedMessageHash() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptVerifyDetachedMessageHash>(s_cache, ModuleName, "CryptVerifyDetachedMessageHash");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptVerifyDetachedMessageHash(const void* pHashPara, std::uint8_t* pbDetachedHashBlob, std::uint32_t cbDetachedHashBlob, std::uint32_t cToBeHashed, const void* rgpbToBeHashed, void* rgcbToBeHashed, std::uint8_t* pbComputedHash, std::uint32_t* pcbComputedHash) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptVerifyDetachedMessageHash(const void* pHashPara, std::uint8_t* pbDetachedHashBlob, std::uint32_t cbDetachedHashBlob, std::uint32_t cToBeHashed, const std::uint8_t* const* rgpbToBeHashed, void* rgcbToBeHashed, std::uint8_t* pbComputedHash, std::uint32_t* pcbComputedHash) noexcept
 {
     const auto fn = ResolveCryptVerifyDetachedMessageHash();
     if (!fn)
@@ -4288,13 +4288,13 @@ using TFnCryptVerifyDetachedMessageHash = std::int32_t(CBNT_WINAPI*)(const void*
     return (*fn)(pHashPara, pbDetachedHashBlob, cbDetachedHashBlob, cToBeHashed, rgpbToBeHashed, rgcbToBeHashed, pbComputedHash, pcbComputedHash);
 }
 /// @brief Dynamic wrapper for `CryptVerifyDetachedMessageSignature` (ord=1247 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnCryptVerifyDetachedMessageSignature = std::int32_t(CBNT_WINAPI*)(const void* pVerifyPara, std::uint32_t dwSignerIndex, const std::uint8_t* pbDetachedSignBlob, std::uint32_t cbDetachedSignBlob, std::uint32_t cToBeSigned, void** rgpbToBeSigned, std::uint32_t* rgcbToBeSigned, void* ppSignerCert);
+using TFnCryptVerifyDetachedMessageSignature = std::int32_t(CBNT_WINAPI*)(const void* pVerifyPara, std::uint32_t dwSignerIndex, const std::uint8_t* pbDetachedSignBlob, std::uint32_t cbDetachedSignBlob, std::uint32_t cToBeSigned, void** rgpbToBeSigned, std::uint32_t* rgcbToBeSigned, void** ppSignerCert);
 [[nodiscard]] inline std::expected<TFnCryptVerifyDetachedMessageSignature, LoadError> ResolveCryptVerifyDetachedMessageSignature() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptVerifyDetachedMessageSignature>(s_cache, ModuleName, "CryptVerifyDetachedMessageSignature");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptVerifyDetachedMessageSignature(const void* pVerifyPara, std::uint32_t dwSignerIndex, const std::uint8_t* pbDetachedSignBlob, std::uint32_t cbDetachedSignBlob, std::uint32_t cToBeSigned, void** rgpbToBeSigned, std::uint32_t* rgcbToBeSigned, void* ppSignerCert) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptVerifyDetachedMessageSignature(const void* pVerifyPara, std::uint32_t dwSignerIndex, const std::uint8_t* pbDetachedSignBlob, std::uint32_t cbDetachedSignBlob, std::uint32_t cToBeSigned, void** rgpbToBeSigned, std::uint32_t* rgcbToBeSigned, void** ppSignerCert) noexcept
 {
     const auto fn = ResolveCryptVerifyDetachedMessageSignature();
     if (!fn)
@@ -4320,13 +4320,13 @@ using TFnCryptVerifyMessageHash = std::int32_t(CBNT_WINAPI*)(const void* pHashPa
     return (*fn)(pHashPara, pbHashedBlob, cbHashedBlob, pbToBeHashed, pcbToBeHashed, pbComputedHash, pcbComputedHash);
 }
 /// @brief Exact-width types verified against SysWOW64 ret 28 & Build 26340 decomp (Rule-0). (ord=1249 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=28B)
-using TFnCryptVerifyMessageSignature = std::int32_t(CBNT_WINAPI*)(const void* inputBuffer, std::uint32_t flags, const std::uint8_t* inputData, std::uint32_t flags2, std::uint8_t* outputData, std::uint32_t* outValue, void* context);
+using TFnCryptVerifyMessageSignature = std::int32_t(CBNT_WINAPI*)(const void* inputBuffer, std::uint32_t flags, const std::uint8_t* inputData, std::uint32_t flags2, std::uint8_t* outputData, std::uint32_t* outValue, void** context);
 [[nodiscard]] inline std::expected<TFnCryptVerifyMessageSignature, LoadError> ResolveCryptVerifyMessageSignature() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptVerifyMessageSignature>(s_cache, ModuleName, "CryptVerifyMessageSignature");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptVerifyMessageSignature(const void* inputBuffer, std::uint32_t flags, const std::uint8_t* inputData, std::uint32_t flags2, std::uint8_t* outputData, std::uint32_t* outValue, void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptVerifyMessageSignature(const void* inputBuffer, std::uint32_t flags, const std::uint8_t* inputData, std::uint32_t flags2, std::uint8_t* outputData, std::uint32_t* outValue, void** context) noexcept
 {
     const auto fn = ResolveCryptVerifyMessageSignature();
     if (!fn)
@@ -4352,13 +4352,13 @@ using TFnCryptVerifyMessageSignatureWithKey = std::int32_t(CBNT_WINAPI*)(const v
     return (*fn)(pVerifyPara, pPublicKeyInfo, pbSignedBlob, cbSignedBlob, pbDecoded, pcbDecoded);
 }
 /// @brief Dynamic wrapper for `CryptVerifyTimeStampSignature` (ord=1251 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnCryptVerifyTimeStampSignature = std::int32_t(CBNT_WINAPI*)(const std::uint8_t* pbTSContentInfo, std::uint32_t cbTSContentInfo, const std::uint8_t* pbData, std::uint32_t cbData, void* hAdditionalStore, void* ppTsContext, void* ppTsSigner, void* phStore);
+using TFnCryptVerifyTimeStampSignature = std::int32_t(CBNT_WINAPI*)(const std::uint8_t* pbTSContentInfo, std::uint32_t cbTSContentInfo, const std::uint8_t* pbData, std::uint32_t cbData, void* hAdditionalStore, void** ppTsContext, void** ppTsSigner, void** phStore);
 [[nodiscard]] inline std::expected<TFnCryptVerifyTimeStampSignature, LoadError> ResolveCryptVerifyTimeStampSignature() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptVerifyTimeStampSignature>(s_cache, ModuleName, "CryptVerifyTimeStampSignature");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptVerifyTimeStampSignature(const std::uint8_t* pbTSContentInfo, std::uint32_t cbTSContentInfo, const std::uint8_t* pbData, std::uint32_t cbData, void* hAdditionalStore, void* ppTsContext, void* ppTsSigner, void* phStore) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptVerifyTimeStampSignature(const std::uint8_t* pbTSContentInfo, std::uint32_t cbTSContentInfo, const std::uint8_t* pbData, std::uint32_t cbData, void* hAdditionalStore, void** ppTsContext, void** ppTsSigner, void** phStore) noexcept
 {
     const auto fn = ResolveCryptVerifyTimeStampSignature();
     if (!fn)
@@ -4837,20 +4837,20 @@ using TFnI_CryptGetDefaultCryptProvForEncrypt = std::uintptr_t(CBNT_WINAPI*)(std
     return (*fn)(value, dwValue, flags);
 }
 /// @brief Dynamic wrapper for `I_CryptGetFileVersion` (ord=1281 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
-using TFnI_CryptGetFileVersion = std::uintptr_t(CBNT_WINAPI*)(const wchar_t* filename, std::uint32_t* outValue, std::uint32_t* outValue2);
+using TFnI_CryptGetFileVersion = std::uintptr_t(CBNT_WINAPI*)(const wchar_t* filename, std::uint32_t* outValue, std::uint32_t* outValueSize);
 [[nodiscard]] inline std::expected<TFnI_CryptGetFileVersion, LoadError> ResolveI_CryptGetFileVersion() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnI_CryptGetFileVersion>(s_cache, ModuleName, "I_CryptGetFileVersion");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeI_CryptGetFileVersion(const wchar_t* filename, std::uint32_t* outValue, std::uint32_t* outValue2) noexcept
+[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeI_CryptGetFileVersion(const wchar_t* filename, std::uint32_t* outValue, std::uint32_t* outValueSize) noexcept
 {
     const auto fn = ResolveI_CryptGetFileVersion();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(filename, outValue, outValue2);
+    return (*fn)(filename, outValue, outValueSize);
 }
 /// @brief Dynamic wrapper for `I_CryptGetLruEntryData` (ord=1282 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B).
 using TFnI_CryptGetLruEntryData = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t contextValue);

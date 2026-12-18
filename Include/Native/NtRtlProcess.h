@@ -119,49 +119,47 @@ using TFnRtlAddRefActivationContext = void(CBNT_NTAPI*)(std::uint32_t* outputVal
 /// @brief Exported ntdll routine `RtlAddVectoredContinueHandler` (clean-room binary inference, ordinal 749, RVA 0x10BCA0).
 /// @param first [in] Source type `ULONG`.
 /// @param handler [in] Source type `PVOID`.
-/// @return `void`.
+/// @return `void*`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationProcess`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-using TFnRtlAddVectoredContinueHandler = void(CBNT_NTAPI*)(std::uint32_t first, void* handler);
+using TFnRtlAddVectoredContinueHandler = void*(CBNT_NTAPI*)(std::uint32_t first, void* handler);
 /// @brief Dynamically resolves `RtlAddVectoredContinueHandler` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlAddVectoredContinueHandler, NativeError> ResolveRtlAddVectoredContinueHandler() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlAddVectoredContinueHandler>(s_cache, ModuleNames::NtDll, "RtlAddVectoredContinueHandler");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlAddVectoredContinueHandler(std::uint32_t first, void* handler) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlAddVectoredContinueHandler(std::uint32_t first, void* handler) noexcept
 {
     const auto fn = ResolveRtlAddVectoredContinueHandler();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(first, handler);
-    return {};
+    return (*fn)(first, handler);
 }
 
 /// @brief Exported ntdll routine `RtlAddVectoredExceptionHandler` (clean-room binary inference, ordinal 750, RVA 0x102770).
 /// @param first [in] Source type `ULONG`.
 /// @param handler [in] Source type `PVOID`.
-/// @return `void`.
+/// @return `void*`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationProcess`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-using TFnRtlAddVectoredExceptionHandler = void(CBNT_NTAPI*)(std::uint32_t first, void* handler);
+using TFnRtlAddVectoredExceptionHandler = void*(CBNT_NTAPI*)(std::uint32_t first, void* handler);
 /// @brief Dynamically resolves `RtlAddVectoredExceptionHandler` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlAddVectoredExceptionHandler, NativeError> ResolveRtlAddVectoredExceptionHandler() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlAddVectoredExceptionHandler>(s_cache, ModuleNames::NtDll, "RtlAddVectoredExceptionHandler");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlAddVectoredExceptionHandler(std::uint32_t first, void* handler) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlAddVectoredExceptionHandler(std::uint32_t first, void* handler) noexcept
 {
     const auto fn = ResolveRtlAddVectoredExceptionHandler();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(first, handler);
-    return {};
+    return (*fn)(first, handler);
 }
 
 /// @brief Exported ntdll routine `RtlAllocateActivationContextStack` (clean-room binary inference, ordinal 753, RVA 0xF85D0).
@@ -786,7 +784,7 @@ using TFnRtlDeNormalizeProcessParams = NtStatus(CBNT_NTAPI*)(ULongPtr outputBuff
 /// @brief Exported ntdll routine `RtlDeactivateActivationContext` (clean-room binary inference, ordinal 902, RVA 0x197B0).
 /// @param flags [in] Source type `ULONG`.
 /// @param exceptionRecord [in,optional] Source type `PEXCEPTION_RECORD`.
-/// @return `NtStatus`.
+/// @return `void`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 using TFnRtlDeactivateActivationContext = void(CBNT_NTAPI*)(std::uint32_t flags, void* exceptionRecord);
@@ -995,48 +993,50 @@ using TFnRtlExecuteUmsThread = NtStatus(CBNT_NTAPI*)();
 
 /// @brief Exported ntdll routine `RtlExitUserProcess` (clean-room binary inference, ordinal 1003, RVA 0xC9860).
 /// @param exitCode [in] Source type `ULONG`.
-/// @return `NtStatus`.
+/// @return `void`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
 /// @note Kernel path: `NtAlpcConnectPort`, `NtAlpcSendWaitReceivePort`, `NtClose`, `NtDuplicateObject`, `NtQuerySystemInformation`, `NtTerminateProcess`, `NtTerminateThread`, `NtWaitForSingleObject`
 /// @note Win32 callers: `kernel32!ExitProcess`, `kernelbase!FatalAppExitA`, `kernelbase!FatalAppExitW`
-using TFnRtlExitUserProcess = NtStatus(CBNT_NTAPI*)(std::uint32_t exitCode);
+using TFnRtlExitUserProcess = void(CBNT_NTAPI*)(std::uint32_t exitCode);
 /// @brief Dynamically resolves `RtlExitUserProcess` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlExitUserProcess, NativeError> ResolveRtlExitUserProcess() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlExitUserProcess>(s_cache, ModuleNames::NtDll, "RtlExitUserProcess");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlExitUserProcess(std::uint32_t exitCode) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlExitUserProcess(std::uint32_t exitCode) noexcept
 {
     const auto fn = ResolveRtlExitUserProcess();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(exitCode);
+    (*fn)(exitCode);
+    return {};
 }
 
 /// @brief Exported ntdll routine `RtlExitUserThread` (clean-room binary inference, ordinal 1004, RVA 0xC9800).
 /// @param exitCode [in] Source type `ULONG`.
-/// @return `NtStatus`.
+/// @return `void`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
 /// @note Kernel path: `NtAlpcConnectPort`, `NtAlpcSendWaitReceivePort`, `NtClose`, `NtDuplicateObject`, `NtQueryInformationThread`, `NtQuerySystemInformation`, `NtTerminateProcess`, `NtTerminateThread`
 /// @note Win32 callers: `kernelbase!DeleteFiber`, `kernelbase!FreeLibraryAndExitThread`
-using TFnRtlExitUserThread = NtStatus(CBNT_NTAPI*)(std::uint32_t exitCode);
+using TFnRtlExitUserThread = void(CBNT_NTAPI*)(std::uint32_t exitCode);
 /// @brief Dynamically resolves `RtlExitUserThread` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlExitUserThread, NativeError> ResolveRtlExitUserThread() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlExitUserThread>(s_cache, ModuleNames::NtDll, "RtlExitUserThread");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlExitUserThread(std::uint32_t exitCode) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlExitUserThread(std::uint32_t exitCode) noexcept
 {
     const auto fn = ResolveRtlExitUserThread();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(exitCode);
+    (*fn)(exitCode);
+    return {};
 }
 
 /// @brief Exported ntdll routine `RtlFlsAlloc` (clean-room binary inference, ordinal 1040, RVA 0x6F7F0).
@@ -1137,16 +1137,16 @@ using TFnRtlFlsGetValue = NtStatus(CBNT_NTAPI*)(std::uint32_t flsIndex, void* ou
 
 /// @brief Exported ntdll routine `RtlFlsGetValue2` (clean-room binary inference, ordinal 1044, RVA 0xD5B30).
 /// @param tlsIndex [in] Source type `ULONG`.
-/// @return `NtStatus`.
+/// @return `void*`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
-using TFnRtlFlsGetValue2 = NtStatus(CBNT_NTAPI*)(std::uint32_t tlsIndex);
+using TFnRtlFlsGetValue2 = void*(CBNT_NTAPI*)(std::uint32_t tlsIndex);
 /// @brief Dynamically resolves `RtlFlsGetValue2` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlFlsGetValue2, NativeError> ResolveRtlFlsGetValue2() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlFlsGetValue2>(s_cache, ModuleNames::NtDll, "RtlFlsGetValue2");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlFlsGetValue2(std::uint32_t tlsIndex) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlFlsGetValue2(std::uint32_t tlsIndex) noexcept
 {
     const auto fn = ResolveRtlFlsGetValue2();
     if (!fn)
@@ -1777,7 +1777,7 @@ using TFnRtlImageRvaToVa = NtStatus(CBNT_NTAPI*)(void* objectPointer, void* base
 /// @param parameter [in] Source type `ULONG_PTR`.
 /// @param initialPc [in] Source type `ULONG_PTR`.
 /// @param initialSp [in] Source type `ULONG_PTR`.
-/// @return `NtStatus`.
+/// @return `void`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=20B, callconv=NTAPI).
 using TFnRtlInitializeContext = void(CBNT_NTAPI*)(
     ULongPtr unusedArg1,
@@ -3049,46 +3049,44 @@ using TFnRtlRegisterThreadWithCsrss = NtStatus(CBNT_NTAPI*)();
 
 /// @brief Exported ntdll routine `RtlRemoveVectoredContinueHandler` (clean-room binary inference, ordinal 1460, RVA 0x13A4E0).
 /// @param handle [in] Source type `PVOID`.
-/// @return `void`.
+/// @return `std::uint32_t`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
-using TFnRtlRemoveVectoredContinueHandler = void(CBNT_NTAPI*)(void* handle);
+using TFnRtlRemoveVectoredContinueHandler = std::uint32_t(CBNT_NTAPI*)(void* handle);
 /// @brief Dynamically resolves `RtlRemoveVectoredContinueHandler` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlRemoveVectoredContinueHandler, NativeError> ResolveRtlRemoveVectoredContinueHandler() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlRemoveVectoredContinueHandler>(s_cache, ModuleNames::NtDll, "RtlRemoveVectoredContinueHandler");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlRemoveVectoredContinueHandler(void* handle) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, NativeError> InvokeRtlRemoveVectoredContinueHandler(void* handle) noexcept
 {
     const auto fn = ResolveRtlRemoveVectoredContinueHandler();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(handle);
-    return {};
+    return (*fn)(handle);
 }
 
 /// @brief Exported ntdll routine `RtlRemoveVectoredExceptionHandler` (clean-room binary inference, ordinal 1461, RVA 0x103E60).
 /// @param handle [in] Source type `PVOID`.
-/// @return `void`.
+/// @return `std::uint32_t`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
-using TFnRtlRemoveVectoredExceptionHandler = void(CBNT_NTAPI*)(void* handle);
+using TFnRtlRemoveVectoredExceptionHandler = std::uint32_t(CBNT_NTAPI*)(void* handle);
 /// @brief Dynamically resolves `RtlRemoveVectoredExceptionHandler` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlRemoveVectoredExceptionHandler, NativeError> ResolveRtlRemoveVectoredExceptionHandler() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlRemoveVectoredExceptionHandler>(s_cache, ModuleNames::NtDll, "RtlRemoveVectoredExceptionHandler");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlRemoveVectoredExceptionHandler(void* handle) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, NativeError> InvokeRtlRemoveVectoredExceptionHandler(void* handle) noexcept
 {
     const auto fn = ResolveRtlRemoveVectoredExceptionHandler();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(handle);
-    return {};
+    return (*fn)(handle);
 }
 
 /// @brief Exported ntdll routine `RtlReportException` (clean-room binary inference, ordinal 1464, RVA 0xCC450).
@@ -3200,7 +3198,7 @@ using TFnRtlRestoreContext = void(__cdecl*)(void* contextRecord, void* exception
 
 /// @brief Exported ntdll routine `RtlRestoreThreadPreferredUILanguages` (clean-room binary inference, ordinal 1476, RVA 0xE86D0).
 /// @param baseAddress [out,optional] Source type `PVOID`.
-/// @return `NtStatus`.
+/// @return `void`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtRaiseException`
 /// @note Win32 callers: `kernelbase!RestoreThreadPreferredUILanguages`
@@ -4076,6 +4074,7 @@ using TFnRtlUnwindEx = void(CBNT_NTAPI*)(
 /// @return `void`.
 /// @note Verified against wntdll.pdb S_PUB32 `_RtlUserThreadStart@8` (2-arg noreturn NTAPI).
 /// @note Kernel path: `NtTerminateProcess`
+/// @warning Non-C-ABI assembly entry point / marker: `Invoke*` is intentionally omitted; use `Resolve*()` or `Resolve*Address()`.
 using TFnRtlUserThreadStart = void(CBNT_NTAPI*)(void* startRoutine, void* startParameter);
 /// @brief Dynamically resolves `RtlUserThreadStart` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlUserThreadStart, NativeError> ResolveRtlUserThreadStart() noexcept
@@ -4083,15 +4082,10 @@ using TFnRtlUserThreadStart = void(CBNT_NTAPI*)(void* startRoutine, void* startP
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlUserThreadStart>(s_cache, ModuleNames::NtDll, "RtlUserThreadStart");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlUserThreadStart(void* startRoutine, void* startParameter) noexcept
+/// @brief Dynamically resolves raw address of non-C-ABI symbol `RtlUserThreadStart`.
+[[nodiscard]] inline std::expected<void*, NativeError> ResolveRtlUserThreadStartAddress() noexcept
 {
-    const auto fn = ResolveRtlUserThreadStart();
-    if (!fn)
-    {
-        return std::unexpected{ fn.error() };
-    }
-    (*fn)(startRoutine, startParameter);
-    return {};
+    return ResolveDataExport<void*>(ModuleNames::NtDll, "RtlUserThreadStart");
 }
 
 /// @brief Exported ntdll routine `RtlValidProcessProtection` (clean-room binary inference, ordinal 1644, RVA 0x13D300).

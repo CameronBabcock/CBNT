@@ -574,7 +574,8 @@ public:
     {
         if (m_handle != nullptr && m_handle != INVALID_HANDLE_VALUE)
         {
-            static_cast<void>(KB::InvokeTestClose(m_handle));
+            CbNt::Testing::ChildOutcomeTracker tcV;
+            tcV.VerifyVoid(KB::InvokeTestClose(m_handle), "TestClose[raii]");
         }
         m_handle = next;
     }
@@ -659,21 +660,24 @@ void __stdcall Wave4KbP2TpWorkCb(PTP_CALLBACK_INSTANCE inst, void* ctx, PTP_WORK
         {
             if (::WaitForSingleObject(p->mutexToRelease, 2000U) == WAIT_OBJECT_0)
             {
-                static_cast<void>(KB::InvokeReleaseMutexWhenCallbackReturns(
+                CbNt::Testing::ChildOutcomeTracker tpV;
+                tpV.VerifyVoid(KB::InvokeReleaseMutexWhenCallbackReturns(
                     inst,
-                    p->mutexToRelease));
+                    p->mutexToRelease), "ReleaseMutexWhenCallbackReturns");
             }
         }
         if (p->semToRelease != nullptr)
         {
-            static_cast<void>(KB::InvokeReleaseSemaphoreWhenCallbackReturns(
+            CbNt::Testing::ChildOutcomeTracker tpV;
+            tpV.VerifyVoid(KB::InvokeReleaseSemaphoreWhenCallbackReturns(
                 inst,
                 p->semToRelease,
-                1U));
+                1U), "ReleaseSemaphoreWhenCallbackReturns");
         }
         if (p->evtToSet != nullptr)
         {
-            static_cast<void>(KB::InvokeSetEventWhenCallbackReturns(inst, p->evtToSet));
+            CbNt::Testing::ChildOutcomeTracker tpV;
+            tpV.VerifyVoid(KB::InvokeSetEventWhenCallbackReturns(inst, p->evtToSet), "SetEventWhenCallbackReturns");
         }
         p->ran.fetch_add(1, std::memory_order_release);
     }
@@ -841,7 +845,8 @@ struct RaiseExceptionCallArgs
 void InvokeRaiseExceptionThunk(void* ctx) noexcept
 {
     const auto* const a = static_cast<const RaiseExceptionCallArgs*>(ctx);
-    static_cast<void>(KB::InvokeRaiseException(a->code, a->flags, a->nArgs, a->args));
+    CbNt::Testing::ChildOutcomeTracker excV;
+    excV.VerifyVoid(KB::InvokeRaiseException(a->code, a->flags, a->nArgs, a->args), "RaiseException");
 }
 
 bool RunRaiseExceptionSehTrampoline(
@@ -1212,6 +1217,7 @@ int ChildW4KbP2ConsoleAndStdio()
         if (realOut)
         {
             static_cast<void>(::GetCurrentConsoleFontEx(outTarget, FALSE, &fontInfo));
+            ::SetLastError(0U);
             v.VerifyNonZeroOrLastError(KB::InvokeSetCurrentConsoleFontEx(outTarget, FALSE, &fontInfo), "SetCurrentConsoleFontEx[real]");
         }
         else
@@ -1245,6 +1251,7 @@ int ChildW4KbP2ConsoleAndStdio()
         {
             ::FlushConsoleInputBuffer(inTarget);
         }
+        ::SetLastError(0U);
         const auto rWiA = KB::InvokeWriteConsoleInputA(inTarget, &keyRecA, 1U, &cnt);
         if (realIn && rWiA.has_value() && *rWiA != 0 && cnt == 1U)
         {
@@ -1267,6 +1274,7 @@ int ChildW4KbP2ConsoleAndStdio()
         {
             ::FlushConsoleInputBuffer(inTarget);
         }
+        ::SetLastError(0U);
         const auto rWiW = KB::InvokeWriteConsoleInputW(inTarget, &keyRecW, 1U, &cnt);
         if (realIn && rWiW.has_value() && *rWiW != 0 && cnt == 1U)
         {
@@ -1390,11 +1398,13 @@ int ChildW4KbP2ConsoleAndStdio()
     {
         const UINT origInCp = ::GetConsoleCP();
         const UINT origOutCp = ::GetConsoleOutputCP();
+        ::SetLastError(0U);
         v.VerifyNonZeroOrLastError(KB::InvokeSetConsoleCP(65001U), "SetConsoleCP[utf8]");
         if (origInCp != 0U)
         {
             ::CbNt::Testing::ExpectBoolTrue(KB::InvokeSetConsoleCP(origInCp), "SetConsoleCP");
         }
+        ::SetLastError(0U);
         v.VerifyNonZeroOrLastError(KB::InvokeSetConsoleOutputCP(65001U), "SetConsoleOutputCP[utf8]");
         if (origOutCp != 0U)
         {
@@ -1405,6 +1415,7 @@ int ChildW4KbP2ConsoleAndStdio()
         hi.cbSize = sizeof(hi);
         if (::GetConsoleHistoryInfo(&hi) != 0)
         {
+            ::SetLastError(0U);
             v.VerifyNonZeroOrLastError(KB::InvokeSetConsoleHistoryInfo(&hi), "SetConsoleHistoryInfo[roundtrip]");
         }
         else
@@ -1413,16 +1424,22 @@ int ChildW4KbP2ConsoleAndStdio()
             v.VerifyBoolFalse(KB::InvokeSetConsoleHistoryInfo(&badHi), "SetConsoleHistoryInfo[bad_size]");
         }
 
-        v.VerifyNonZeroOrLastError(KB::InvokeSetConsoleInputExeNameA("cbnt_w4.exe"), "SetConsoleInputExeNameA");
+        ::SetLastError(0U);
+        v.VerifyBoolTrue(KB::InvokeSetConsoleInputExeNameA("cbnt_w4.exe"), "SetConsoleInputExeNameA");
         std::array<std::uint16_t, 16> exeW16{ 'c', 'b', 'n', 't', '_', 'w', '4', '.', 'e', 'x', 'e', 0U };
-        v.VerifyNonZeroOrLastError(KB::InvokeSetConsoleInputExeNameW(exeW16.data()), "SetConsoleInputExeNameW");
+        ::SetLastError(0U);
+        v.VerifyBoolTrue(KB::InvokeSetConsoleInputExeNameW(exeW16.data()), "SetConsoleInputExeNameW");
 
         std::array<char, 16> cmdExeA{ "cbnt_w4.exe" };
         std::array<wchar_t, 16> cmdExeW{ L"cbnt_w4.exe" };
+        ::SetLastError(0U);
         v.VerifyNonZeroOrLastError(KB::InvokeSetConsoleNumberOfCommandsA(16U, cmdExeA.data()), "SetConsoleNumberOfCommandsA");
+        ::SetLastError(0U);
         v.VerifyNonZeroOrLastError(KB::InvokeSetConsoleNumberOfCommandsW(16U, cmdExeW.data()), "SetConsoleNumberOfCommandsW");
 
+        ::SetLastError(0U);
         v.VerifyNonZeroOrLastError(KB::InvokeSetConsoleTitleA("CbNtWave4KbP2TitleA"), "SetConsoleTitleA");
+        ::SetLastError(0U);
         v.VerifyNonZeroOrLastError(KB::InvokeSetConsoleTitleW(L"CbNtWave4KbP2TitleW"), "SetConsoleTitleW");
     }
 
@@ -1557,28 +1574,28 @@ int ChildW4KbP2ProcThreadEnvIsolated()
         v.VerifyCond(veh1 != nullptr, "AddVectoredExceptionHandler[1]");
         if (veh1 != nullptr)
         {
-            v.VerifyVoid(KB::InvokeRemoveVectoredExceptionHandler(veh1), "RemoveVectoredExceptionHandler[1]");
+            v.VerifyNe(KB::InvokeRemoveVectoredExceptionHandler(veh1), 0U, "RemoveVectoredExceptionHandler[1]");
         }
 
         void* const veh2 = ::AddVectoredExceptionHandler(0U, &Wave4KbP2NoopVeh);
         v.VerifyCond(veh2 != nullptr, "AddVectoredExceptionHandler[2]");
         if (veh2 != nullptr)
         {
-            v.VerifyVoid(KB::InvokeRemoveVectoredExceptionHandler(veh2), "RemoveVectoredExceptionHandler[2]");
+            v.VerifyNe(KB::InvokeRemoveVectoredExceptionHandler(veh2), 0U, "RemoveVectoredExceptionHandler[2]");
         }
 
         void* const vch1 = ::AddVectoredContinueHandler(1U, &Wave4KbP2NoopVeh);
         v.VerifyCond(vch1 != nullptr, "AddVectoredContinueHandler[1]");
         if (vch1 != nullptr)
         {
-            v.VerifyVoid(KB::InvokeRemoveVectoredContinueHandler(vch1), "RemoveVectoredContinueHandler[1]");
+            v.VerifyNe(KB::InvokeRemoveVectoredContinueHandler(vch1), 0U, "RemoveVectoredContinueHandler[1]");
         }
 
         void* const vch2 = ::AddVectoredContinueHandler(0U, &Wave4KbP2NoopVeh);
         v.VerifyCond(vch2 != nullptr, "AddVectoredContinueHandler[2]");
         if (vch2 != nullptr)
         {
-            v.VerifyVoid(KB::InvokeRemoveVectoredContinueHandler(vch2), "RemoveVectoredContinueHandler[2]");
+            v.VerifyNe(KB::InvokeRemoveVectoredContinueHandler(vch2), 0U, "RemoveVectoredContinueHandler[2]");
         }
     }
 
@@ -1704,13 +1721,16 @@ int ChildW4KbP2ProcThreadEnvIsolated()
         v.VerifyBoolTrue(KB::InvokeSetProcessPriorityBoost(hCurProc, FALSE), "SetProcessPriorityBoost[ok]");
         v.VerifyBoolFalse(KB::InvokeSetProcessPriorityBoost(kBad, FALSE), "SetProcessPriorityBoost[bad]");
 
+        ::SetLastError(0U);
         v.VerifyNonZeroOrLastError(KB::InvokeSetProcessShutdownParameters(0x280U, 0U), "SetProcessShutdownParameters[0x280]");
         v.VerifyBoolFalse(KB::InvokeSetProcessShutdownParameters(0x280U, 0xFFFFFFFFU), "SetProcessShutdownParameters[bad_flags]");
 
         constexpr std::size_t kTrimWs = static_cast<std::size_t>(-1);
+        ::SetLastError(0U);
         v.VerifyNonZeroOrLastError(KB::InvokeSetProcessWorkingSetSize(hCurProc, kTrimWs, kTrimWs), "SetProcessWorkingSetSize[trim]");
         v.VerifyBoolFalse(KB::InvokeSetProcessWorkingSetSize(kBad, kTrimWs, kTrimWs), "SetProcessWorkingSetSize[bad]");
 
+        ::SetLastError(0U);
         v.VerifyNonZeroOrLastError(KB::InvokeSetProcessWorkingSetSizeEx(hCurProc, kTrimWs, kTrimWs, 0U), "SetProcessWorkingSetSizeEx[trim]");
         v.VerifyBoolFalse(KB::InvokeSetProcessWorkingSetSizeEx(kBad, kTrimWs, kTrimWs, 0U), "SetProcessWorkingSetSizeEx[bad]");
 
@@ -1808,6 +1828,7 @@ int ChildW4KbP2ProcThreadEnvIsolated()
     // 10. Mitigation, CFG/CET call targets, & Protected Policy (non-breaking in child)
     {
         LocalExtensionPointDisablePolicy extPol{ 1U };
+        ::SetLastError(0U);
         v.VerifyNonZeroOrLastError(
             KB::InvokeSetProcessMitigationPolicy(kProcessExtensionPointDisablePolicy, &extPol, sizeof(extPol)),
             "SetProcessMitigationPolicy[ext_pt]");
@@ -1818,6 +1839,7 @@ int ChildW4KbP2ProcThreadEnvIsolated()
         Fix::ScopedVirtualBuffer cfgBuf(4096U, PAGE_READWRITE);
         v.VerifyCond(cfgBuf.Valid(), "ScopedVirtualBuffer[cfg]");
         CFG_CALL_TARGET_INFO cfgInfo{ 0U, kCfgCallTargetValid };
+        ::SetLastError(0U);
         v.VerifyNonZeroOrLastError(
             KB::InvokeSetProcessValidCallTargets(hCurProc, cfgBuf.Data(), 4096U, 1U, &cfgInfo),
             "SetProcessValidCallTargets[self]");
@@ -1834,6 +1856,7 @@ int ChildW4KbP2ProcThreadEnvIsolated()
             v,
             KB::InvokeSetProcessDynamicEHContinuationTargets(kBad, 0U, nullptr),
             "SetProcessDynamicEHContinuationTargets[bad]");
+        ::SetLastError(0U);
         ChildVerifyNonZeroOrGleOrNotFound(
             v,
             KB::InvokeSetProcessDynamicEHContinuationTargets(hCurProc, 0U, nullptr),
@@ -1843,6 +1866,7 @@ int ChildW4KbP2ProcThreadEnvIsolated()
             v,
             KB::InvokeSetProcessDynamicEnforcedCetCompatibleRanges(kBad, 0U, nullptr),
             "SetProcessDynamicEnforcedCetCompatibleRanges[bad]");
+        ::SetLastError(0U);
         ChildVerifyNonZeroOrGleOrNotFound(
             v,
             KB::InvokeSetProcessDynamicEnforcedCetCompatibleRanges(hCurProc, 0U, nullptr),
@@ -1899,6 +1923,7 @@ int ChildW4KbP2ProcThreadEnvIsolated()
     // 13. Wow64DisableWow64FsRedirection (need 2) & Wow64RevertWow64FsRedirection (need 2)
     {
         void* oldVal1 = nullptr;
+        ::SetLastError(0U);
         const auto rDis1 = KB::InvokeWow64DisableWow64FsRedirection(&oldVal1);
         if constexpr (sizeof(void*) == 8U)
         {
@@ -1919,6 +1944,7 @@ int ChildW4KbP2ProcThreadEnvIsolated()
         }
 
         void* oldVal2 = nullptr;
+        ::SetLastError(0U);
         const auto rDis2 = KB::InvokeWow64DisableWow64FsRedirection(&oldVal2);
         if constexpr (sizeof(void*) == 8U)
         {
@@ -2002,16 +2028,15 @@ int ChildW4KbP2PrivilegedRestrictedBoundary()
             KB::InvokeSetSystemTimeAdjustmentPrecise(156250ULL, FALSE),
             "SetSystemTimeAdjustmentPrecise[lowil]");
 
-        // Identity curTz/curDtz guarantees zero timezone drift whether NtSetSystemInformation denies under Low-IL
-        // (FALSE + ERROR_PRIVILEGE_NOT_HELD) or csrss BaseSrvSetClientTimeZoneInformation accepts session identity (TRUE).
-        ::SetLastError(0U);
-        v.VerifyNonZeroOrLastError(KB::InvokeSetTimeZoneInformation(&curTz), "SetTimeZoneInformation[identity_lowil]");
-        ::SetLastError(0U);
-        v.VerifyNonZeroOrLastError(KB::InvokeSetDynamicTimeZoneInformation(&curDtz), "SetDynamicTimeZoneInformation[identity_lowil]");
-        ::SetLastError(0U);
-        v.VerifyNonZeroOrLastError(KB::InvokeSetClientTimeZoneInformation(curClientTz.data()), "SetClientTimeZoneInformation[identity_lowil]");
-        ::SetLastError(0U);
-        v.VerifyNonZeroOrLastError(KB::InvokeSetClientDynamicTimeZoneInformation(&curDtz), "SetClientDynamicTimeZoneInformation[identity_lowil]");
+        // SetClient*TimeZoneInformation invokes csrss BaseSrvSetClientTimeZoneInformation (unconditional STATUS_SUCCESS -> TRUE)
+        // with exact live identity curTz/curDtz (zero timezone drift) and activates session client-TZ routing (+0x9c8 != -1)
+        // so subsequent SetTimeZoneInformation/SetDynamicTimeZoneInformation identity calls also deterministically return TRUE.
+        v.VerifyBoolTrue(KB::InvokeSetClientDynamicTimeZoneInformation(&curDtz), "SetClientDynamicTimeZoneInformation[identity_1]");
+        v.VerifyBoolTrue(KB::InvokeSetClientDynamicTimeZoneInformation(&curDtz), "SetClientDynamicTimeZoneInformation[identity_2]");
+        v.VerifyBoolTrue(KB::InvokeSetClientTimeZoneInformation(curClientTz.data()), "SetClientTimeZoneInformation[identity_1]");
+        v.VerifyBoolTrue(KB::InvokeSetClientTimeZoneInformation(curClientTz.data()), "SetClientTimeZoneInformation[identity_2]");
+        v.VerifyBoolTrue(KB::InvokeSetTimeZoneInformation(&curTz), "SetTimeZoneInformation[identity_session]");
+        v.VerifyBoolTrue(KB::InvokeSetDynamicTimeZoneInformation(&curDtz), "SetDynamicTimeZoneInformation[identity_session]");
     }
 
     // 2. Computer Name mutators (5 exports — empty/invalid name + Low-IL)
@@ -2268,10 +2293,11 @@ int ChildW4KbP2CrtAndSubscriptionsIsolated()
         else
         {
             // Returns either a valid opaque subscription pointer or nullptr if WIL watcher is inactive
-            v.VerifyCond(*rWil != INVALID_HANDLE_VALUE, "WilFailureWatcherSubscribe[valid_or_null]");
-            if (*rWil != nullptr)
+            v.VerifyCond(*rWil != INVALID_HANDLE_VALUE, "WilFailureWatcherSubscribe[live]");
+            void* const wilRaw = *rWil;
+            if (wilRaw != nullptr)
             {
-                v.VerifyVoid(KB::InvokeWilFailureWatcherUnsubscribe(*rWil), "WilFailureWatcherUnsubscribe[cleanup]");
+                v.VerifyVoid(KB::InvokeWilFailureWatcherUnsubscribe(wilRaw), "WilFailureWatcherUnsubscribe[cleanup]");
             }
         }
     }
@@ -2289,10 +2315,11 @@ int ChildW4KbP2CrtAndSubscriptionsIsolated()
         }
         else
         {
-            v.VerifyCond(*rFc != INVALID_HANDLE_VALUE, "__FC_Subscribe[valid_or_null]");
-            if (*rFc != nullptr)
+            v.VerifyCond(*rFc != INVALID_HANDLE_VALUE, "__FC_Subscribe[live]");
+            void* const fcRaw = *rFc;
+            if (fcRaw != nullptr)
             {
-                v.VerifyVoid(KB::Invoke_FC_Unsubscribe(*rFc), "__FC_Unsubscribe[cleanup]");
+                v.VerifyVoid(KB::Invoke_FC_Unsubscribe(fcRaw), "__FC_Unsubscribe[cleanup]");
             }
         }
     }
@@ -2431,9 +2458,9 @@ int ChildW4KbP2RaiseFailFast()
 int ChildW4KbP2InvalidParameter()
 {
     SuppressChildCrashUi();
+    CbNt::Testing::ChildOutcomeTracker invV;
     const auto rInv = KB::Invoke_invalid_parameter(L"cbnt_expr", L"cbnt_fn", L"cbnt_file.cpp", 123U, 0U);
-    // kernelbase!_invalid_parameter reports STATUS_INVALID_CRUNTIME_PARAMETER and returns cleanly on Win11
-    // (or fast-fails on builds with strict termination). Return 49 if resolved & returned; 0 on resolve failure.
+    invV.VerifyVoid(rInv, "_invalid_parameter");
     return rInv.has_value() ? 49 : 0;
 }
 
@@ -2875,7 +2902,7 @@ TEST(Func_Wave4_KernelBase_Part2, ThreadpoolLifecycleAndCallbackCompletionRaii)
         ScopedTpPool pool(*rPool);
 
         ExpectVoidOk(
-            KB::InvokeSetThreadpoolThreadMaximum(pool.Get(), std::bit_cast<void*>(static_cast<std::uintptr_t>(4U))),
+            KB::InvokeSetThreadpoolThreadMaximum(pool.Get(), 4U),
             "SetThreadpoolThreadMaximum[4]");
         ExpectBoolTrue(KB::InvokeSetThreadpoolThreadMinimum(pool.Get(), 1U), "SetThreadpoolThreadMinimum[1]");
 
@@ -3895,8 +3922,8 @@ TEST(Func_Wave4_KernelBase_Part2, StringsVersionPsmQuirkCommTimeAndMiscRaii)
         ExpectBoolFlag(KB::InvokeQuirkIsEnabled(0U), "QuirkIsEnabled[0]");
         ExpectBoolFlag(KB::InvokeQuirkIsEnabled(0x7FFFFFFFU), "QuirkIsEnabled[max]");
 
-        ExpectBoolFlag(KB::InvokeQuirkIsEnabled3(nullptr, 0), "QuirkIsEnabled3[0]");
-        ExpectBoolFlag(KB::InvokeQuirkIsEnabled3(nullptr, 0x00010001), "QuirkIsEnabled3[id]");
+        ExpectValIn(KB::InvokeQuirkIsEnabled3(nullptr, 0), { 0ULL, 1ULL }, "QuirkIsEnabled3[base]");
+        ExpectValIn(KB::InvokeQuirkIsEnabled3(nullptr, 0x00010001), { 0ULL, 1ULL }, "QuirkIsEnabled3[id]");
 
         // SharedLocalIsEnabled returns BOOL (TRUE on success writing 0/1 to *outValue; FALSE with ERROR_INVALID_PARAMETER on nullptr)
         std::uint32_t sharedEnabled = 0xDEADBEEFU;

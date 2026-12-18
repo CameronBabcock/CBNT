@@ -50,6 +50,7 @@ using NT::SizeT;
 using NT::ULongPtr;
 using NT::UnicodeString;
 using Fix::ChildOutcomeTracker;
+using Fix::ExpectVoidOk;
 
 #if defined(_M_AMD64)
 static_assert(sizeof(NT::RtlBitmap) == 16U);
@@ -189,7 +190,7 @@ inline void ExpectVoidAbiOrNotFound(const std::expected<T, NativeError>& res, co
 }
 
 template <typename T>
-inline void ExpectNtOkOrNotFound(const std::expected<T, NativeError>& res, const char* const label)
+inline void CheckNtOk(const std::expected<T, NativeError>& res, const char* const label)
 {
     static_assert(!std::is_void_v<T>);
     if (res.has_value())
@@ -234,7 +235,7 @@ inline void ExpectStatusZeroOrNegOrNotFound(const std::expected<T, NativeError>&
 }
 
 template <typename T>
-inline void ExpectBoolTrueOrNotFound(const std::expected<T, NativeError>& res, const char* const label)
+inline void CheckBoolTrue(const std::expected<T, NativeError>& res, const char* const label)
 {
     static_assert(!std::is_void_v<T>);
     if (res.has_value())
@@ -277,7 +278,7 @@ inline void ExpectBoolFlagOrNotFound(const std::expected<T, NativeError>& res, c
 }
 
 template <typename T>
-inline void ExpectLowByteTrueOrNotFound(const std::expected<T, NativeError>& res, const char* const label)
+inline void CheckLowByteTrue(const std::expected<T, NativeError>& res, const char* const label)
 {
     static_assert(!std::is_void_v<T>);
     if (res.has_value())
@@ -364,7 +365,7 @@ inline void ChildVerifyVoidAbiOrNotFound(
 }
 
 template <typename T>
-inline void ChildVerifyNtOkOrNotFound(
+inline void ChildCheckNtOk(
     ChildOutcomeTracker& tr,
     const std::expected<T, NativeError>& res,
     const char* const label) noexcept
@@ -412,7 +413,7 @@ inline void ChildVerifyStatusZeroOrNegOrNotFound(
 }
 
 template <typename T>
-inline void ChildVerifyBoolTrueOrNotFound(
+inline void ChildCheckBoolTrue(
     ChildOutcomeTracker& tr,
     const std::expected<T, NativeError>& res,
     const char* const label) noexcept
@@ -428,7 +429,7 @@ inline void ChildVerifyBoolTrueOrNotFound(
 }
 
 template <typename T>
-inline void ChildVerifyLowByteTrueOrNotFound(
+inline void ChildCheckLowByteTrue(
     ChildOutcomeTracker& tr,
     const std::expected<T, NativeError>& res,
     const char* const label) noexcept
@@ -475,7 +476,7 @@ public:
     {
         if (m_us.buffer != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlFreeUnicodeString(&m_us));
+            ExpectVoidOk(NT::InvokeRtlFreeUnicodeString(&m_us), "RtlFreeUnicodeString[dtor]");
             m_us = {};
         }
     }
@@ -1135,20 +1136,45 @@ int ChildW5NtRaGlobalRt()
     ChildOutcomeTracker tr;
     ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
 
-    // 1. VEH / VCH registration (header returns void, so strictly isolated in child!)
-    ChildVerifyVoidOrNotFound(
-        tr,
-        NT::InvokeRtlAddVectoredExceptionHandler(0U, std::bit_cast<void*>(&RtlCallbacks::VehNoopHandler)),
-        "RtlAddVectoredExceptionHandler");
-    ChildVerifyVoidOrNotFound(
-        tr,
-        NT::InvokeRtlAddVectoredContinueHandler(0U, std::bit_cast<void*>(&RtlCallbacks::VehNoopHandler)),
-        "RtlAddVectoredContinueHandler");
+    // 1. VEH / VCH registration (verify non-null cookie handle and remove cleanly)
+    const auto rVeh = NT::InvokeRtlAddVectoredExceptionHandler(0U, std::bit_cast<void*>(&RtlCallbacks::VehNoopHandler));
+    if (rVeh.has_value())
+    {
+        tr.VerifyNonNull(rVeh, "RtlAddVectoredExceptionHandler");
+        if (*rVeh != nullptr)
+        {
+            ChildCheckBoolTrue(
+                tr,
+                NT::InvokeRtlRemoveVectoredExceptionHandler(*rVeh),
+                "RtlRemoveVectoredExceptionHandler");
+        }
+    }
+    else
+    {
+        tr.VerifyCond(rVeh.error().code == NativeErrorCode::ExportNotFound, "RtlAddVectoredExceptionHandler");
+    }
+
+    const auto rVch = NT::InvokeRtlAddVectoredContinueHandler(0U, std::bit_cast<void*>(&RtlCallbacks::VehNoopHandler));
+    if (rVch.has_value())
+    {
+        tr.VerifyNonNull(rVch, "RtlAddVectoredContinueHandler");
+        if (*rVch != nullptr)
+        {
+            ChildCheckBoolTrue(
+                tr,
+                NT::InvokeRtlRemoveVectoredContinueHandler(*rVch),
+                "RtlRemoveVectoredContinueHandler");
+        }
+    }
+    else
+    {
+        tr.VerifyCond(rVch.error().code == NativeErrorCode::ExportNotFound, "RtlAddVectoredContinueHandler");
+    }
 
     // 2. Dynamic function tables & growable function tables (registered and cleaned up!)
     RUNTIME_FUNCTION fakeRf{ 0x1000U, 0x1040U, 0x1080U };
     const auto rAddFt = NT::InvokeRtlAddFunctionTable(&fakeRf, 1U, 0x10000000ULL);
-    ChildVerifyBoolTrueOrNotFound(tr, rAddFt, "RtlAddFunctionTable");
+    ChildCheckBoolTrue(tr, rAddFt, "RtlAddFunctionTable");
     if (rAddFt.has_value() && (*rAddFt != 0U))
     {
         ::CbNt::Testing::ExpectLowByteTrue(NT::InvokeRtlDeleteFunctionTable(&fakeRf), "RtlDeleteFunctionTable");
@@ -1199,7 +1225,7 @@ int ChildW5NtRaGlobalRt()
     // 5. Process-global PointerMapping & PropertyStore tables (with cleanup!)
     GUID pmKey{ 0x55551111U, 0x2222U, 0x3333U, { 1U, 2U, 3U, 4U, 5U, 6U, 7U, 8U } };
     void* pmPrev = nullptr;
-    ChildVerifyNtOkOrNotFound(
+    ChildCheckNtOk(
         tr,
         NT::InvokeRtlCompareExchangePointerMapping(&pmKey, nullptr, nullptr, &pmPrev),
         "RtlCompareExchangePointerMapping");
@@ -1207,7 +1233,7 @@ int ChildW5NtRaGlobalRt()
 
     std::uint64_t psExpected = 0ULL;
     std::uint64_t psOut = 0ULL;
-    ChildVerifyNtOkOrNotFound(
+    ChildCheckNtOk(
         tr,
         NT::InvokeRtlCompareExchangePropertyStore(&pmKey, 0U, &psExpected, &psOut),
         "RtlCompareExchangePropertyStore");
@@ -1224,13 +1250,11 @@ int ChildW5NtRaGlobalRt()
             0U,
             cloneInfo.data()),
         "RtlCloneUserProcess_InvalidFlags");
-    if (const auto rPrep = NT::InvokeRtlPrepareForProcessCloning(); rPrep.has_value() && (*rPrep >= 0))
+    const auto rPrep = NT::InvokeRtlPrepareForProcessCloning();
+    ChildCheckNtOk(tr, rPrep, "RtlPrepareForProcessCloning");
+    if (rPrep.has_value() && (*rPrep >= 0))
     {
-        ChildVerifyNtOkOrNotFound(tr, NT::InvokeRtlCompleteProcessCloning(nullptr), "RtlCompleteProcessCloning");
-    }
-    else
-    {
-        ChildVerifyStatusZeroOrNegOrNotFound(tr, NT::InvokeRtlCompleteProcessCloning(nullptr), "RtlCompleteProcessCloning_Fallback");
+        ChildCheckNtOk(tr, NT::InvokeRtlCompleteProcessCloning(nullptr), "RtlCompleteProcessCloning");
     }
 
     // 7. Process / thread / user stack / shadow stack / enclave boundaries
@@ -1292,7 +1316,7 @@ int ChildW5NtRaGlobalRt()
         ChildVerifyStatusZeroOrNegOrNotFound(tr, rEn1, "RtlEnableThreadProfiling_Pos");
         if (rEn1.has_value() && (*rEn1 >= 0) && perfH != nullptr)
         {
-            ChildVerifyNtOkOrNotFound(tr, NT::InvokeRtlDisableThreadProfiling(perfH), "RtlDisableThreadProfiling_Pos");
+            ChildCheckNtOk(tr, NT::InvokeRtlDisableThreadProfiling(perfH), "RtlDisableThreadProfiling_Pos");
         }
         else
         {
@@ -1334,7 +1358,7 @@ int ChildW5NtRaGlobalRt()
         const auto rReg = NT::InvokeRtlRegisterSecureMemoryCacheCallback(cbAddr);
         if (rReg.has_value() && (*rReg >= 0))
         {
-            ChildVerifyLowByteTrueOrNotFound(
+            ChildCheckLowByteTrue(
                 tr,
                 NT::InvokeRtlDeregisterSecureMemoryCacheCallback(cbAddr),
                 "RtlDeregisterSecureMemoryCacheCallback_Registered");
@@ -1528,9 +1552,9 @@ const Fix::ChildSpecRegistrar g_regW5NtRaAssert("w5_nt_ra_assert", &ChildW5NtRaA
 TEST(Func_Wave5_NtDll_RtlA, BitmapsAccessMasksAndSList)
 {
     // Access mask checks (x2 each)
-    ExpectBoolTrueOrNotFound(NT::InvokeRtlAreAllAccessesGranted(0x0003U, 0x0001U), "RtlAreAllAccessesGranted_True");
+    CheckBoolTrue(NT::InvokeRtlAreAllAccessesGranted(0x0003U, 0x0001U), "RtlAreAllAccessesGranted_True");
     ExpectBoolFalseOrNotFound(NT::InvokeRtlAreAllAccessesGranted(0x0001U, 0x0003U), "RtlAreAllAccessesGranted_False");
-    ExpectBoolTrueOrNotFound(NT::InvokeRtlAreAnyAccessesGranted(0x0003U, 0x0002U), "RtlAreAnyAccessesGranted_True");
+    CheckBoolTrue(NT::InvokeRtlAreAnyAccessesGranted(0x0003U, 0x0002U), "RtlAreAnyAccessesGranted_True");
     ExpectBoolFalseOrNotFound(NT::InvokeRtlAreAnyAccessesGranted(0x0001U, 0x0004U), "RtlAreAnyAccessesGranted_False");
 
     // 32-bit RTL_BITMAP operations
@@ -1596,7 +1620,7 @@ TEST(Func_Wave5_NtDll_RtlA, BitmapsAccessMasksAndSList)
         "RtlClearBitsEx_Range2");
     EXPECT_EQ(bmExBuf[1] & 0xFFFFULL, 0ULL);
 
-    ExpectBoolTrueOrNotFound(NT::InvokeRtlAreBitsClearEx(&bmEx, 8U, 8U), "RtlAreBitsClearEx_True");
+    CheckBoolTrue(NT::InvokeRtlAreBitsClearEx(&bmEx, 8U, 8U), "RtlAreBitsClearEx_True");
     ExpectBoolFalseOrNotFound(NT::InvokeRtlAreBitsClearEx(&bmEx, 0U, 4U), "RtlAreBitsClearEx_False");
 
     ExpectVoidOkOrNotFound(NT::InvokeRtlClearAllBitsEx(std::bit_cast<ULongPtr>(&bmEx)), "RtlClearAllBitsEx");
@@ -1669,7 +1693,7 @@ TEST(Func_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
     // RtlAppendAsciizToString (x2: success + buffer too small)
     std::array<char, 16U> aBuf{};
     NT::AnsiString aDst = MakeAnsiView(aBuf.data(), 0U, aBuf.size());
-    ExpectNtOkOrNotFound(NT::InvokeRtlAppendAsciizToString(&aDst, "CBNT"), "RtlAppendAsciizToString_Ok");
+    CheckNtOk(NT::InvokeRtlAppendAsciizToString(&aDst, "CBNT"), "RtlAppendAsciizToString_Ok");
     EXPECT_EQ(aDst.length, 4U);
     NT::AnsiString aTiny = MakeAnsiView(aBuf.data(), 4U, 5U);
     ExpectNtErrOrNotFound(NT::InvokeRtlAppendAsciizToString(&aTiny, "_TOOLONG"), "RtlAppendAsciizToString_TooSmall");
@@ -1677,7 +1701,7 @@ TEST(Func_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
     // RtlAppendStringToString (x2: success + buffer too small)
     char aAddBuf[] = "_W5";
     NT::AnsiString aAdd = MakeAnsiView(aAddBuf, 3U, sizeof(aAddBuf));
-    ExpectNtOkOrNotFound(NT::InvokeRtlAppendStringToString(&aDst, &aAdd), "RtlAppendStringToString_Ok");
+    CheckNtOk(NT::InvokeRtlAppendStringToString(&aDst, &aAdd), "RtlAppendStringToString_Ok");
     EXPECT_EQ(aDst.length, 7U);
     EXPECT_EQ(std::memcmp(aBuf.data(), "CBNT_W5", 7U), 0);
     ExpectNtErrOrNotFound(NT::InvokeRtlAppendStringToString(&aTiny, &aAdd), "RtlAppendStringToString_TooSmall");
@@ -1694,21 +1718,21 @@ TEST(Func_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
     // RtlCreateUnicodeString & RtlCreateUnicodeStringFromAsciiz (RAII freed via RtlFreeUnicodeString!)
     {
         ScopedRtlUnicodeString us1;
-        ExpectBoolTrueOrNotFound(NT::InvokeRtlCreateUnicodeString(us1.Get(), L"CbntW5"), "RtlCreateUnicodeString");
+        CheckBoolTrue(NT::InvokeRtlCreateUnicodeString(us1.Get(), L"CbntW5"), "RtlCreateUnicodeString");
         EXPECT_EQ(NT::AsWStringView(us1.Ref()), L"CbntW5");
 
         ScopedRtlUnicodeString us2;
-        ExpectBoolTrueOrNotFound(NT::InvokeRtlCreateUnicodeStringFromAsciiz(us2.Get(), "CbntA5"), "RtlCreateUnicodeStringFromAsciiz");
+        CheckBoolTrue(NT::InvokeRtlCreateUnicodeStringFromAsciiz(us2.Get(), "CbntA5"), "RtlCreateUnicodeStringFromAsciiz");
         EXPECT_EQ(NT::AsWStringView(us2.Ref()), L"CbntA5");
     }
 
     // RtlAppendUnicodeToString, RtlAppendUnicodeStringToString, RtlCopyUnicodeString, RtlEraseUnicodeString (x2)
     std::array<wchar_t, 32U> uBuf{};
     UnicodeString uDst = MakeUnicodeView(uBuf.data(), 0U, uBuf.size());
-    ExpectNtOkOrNotFound(NT::InvokeRtlAppendUnicodeToString(&uDst, L"NT"), "RtlAppendUnicodeToString");
+    CheckNtOk(NT::InvokeRtlAppendUnicodeToString(&uDst, L"NT"), "RtlAppendUnicodeToString");
     wchar_t uSuf[] = L"_RTL";
     UnicodeString uSufUs = MakeUnicodeView(uSuf, 4U, 5U);
-    ExpectNtOkOrNotFound(NT::InvokeRtlAppendUnicodeStringToString(&uDst, &uSufUs), "RtlAppendUnicodeStringToString");
+    CheckNtOk(NT::InvokeRtlAppendUnicodeStringToString(&uDst, &uSufUs), "RtlAppendUnicodeStringToString");
     EXPECT_EQ(NT::AsWStringView(uDst), L"NT_RTL");
 
     std::array<wchar_t, 32U> uCopyBuf{};
@@ -1728,14 +1752,14 @@ TEST(Func_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
         ScopedRtlPathBuffer pathBuf(L"C:\\Windows");
         wchar_t elem1[] = L"System32";
         UnicodeString elem1Us = MakeUnicodeView(elem1, 8U, 9U);
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlAppendPathElement(2U /*RTL_APPEND_PATH_ELEMENT_BUGFIX_CHECK_FIRST_THREE_CHARS*/, pathBuf.Get(), &elem1Us),
             "RtlAppendPathElement_Ok");
         EXPECT_EQ(pathBuf.View(), L"C:\\Windows\\System32");
 
         wchar_t elem2[] = L"ntdll.dll";
         UnicodeString elem2Us = MakeUnicodeView(elem2, 9U, 10U);
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlAppendPathElement(3U /*ONLY_BACKSLASH | BUGFIX_FIRST_THREE_CHARS*/, pathBuf.Get(), &elem2Us),
             "RtlAppendPathElement_Flag3");
         EXPECT_EQ(pathBuf.View(), L"C:\\Windows\\System32\\ntdll.dll");
@@ -1747,7 +1771,7 @@ TEST(Func_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
         std::uint32_t outBytes = 0U;
         std::uint32_t specialChar = 99U;
         const char* const plain = "Hello";
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlConsoleMultiByteToUnicodeN(
                 std::bit_cast<ULongPtr>(outW.data()),
                 outW.size() * sizeof(wchar_t),
@@ -1763,7 +1787,7 @@ TEST(Func_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
         const char* const ctrl = "\x07Hi";
         outBytes = 0U;
         specialChar = 0U;
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlConsoleMultiByteToUnicodeN(
                 std::bit_cast<ULongPtr>(outW.data()),
                 outW.size() * sizeof(wchar_t),
@@ -1783,7 +1807,7 @@ TEST(Func_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
         std::array<wchar_t, 32U> outW{};
         std::uint32_t outBytes = 0U;
         const char* const src1 = "Hello";
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlCustomCPToUnicodeN(
                 utf8Cp.data(),
                 outW.data(),
@@ -1807,7 +1831,7 @@ TEST(Func_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
         sbcsCp.multiByteTable = sbcsMap.data();
         const char* const src2 = "CBNT";
         outBytes = 0U;
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlCustomCPToUnicodeN(
                 &sbcsCp,
                 outW.data(),
@@ -1864,22 +1888,22 @@ TEST(Func_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
         UnicodeString dom3Us = MakeUnicodeView(dom3, 9U, 10U);
 
         ScopedRtlUnicodeString canonAlloc;
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlCanonicalizeDomainName(canonAlloc.Get(), std::bit_cast<SizeT>(&dom1Us), 1U /*Allocate=TRUE*/),
             "RtlCanonicalizeDomainName_Alloc");
         EXPECT_GT(canonAlloc.Ref().length, 0U);
 
         std::array<wchar_t, 64U> canonBuf{};
         UnicodeString canonStack = MakeUnicodeView(canonBuf.data(), 0U, canonBuf.size());
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlCanonicalizeDomainName(&canonStack, std::bit_cast<SizeT>(&dom2Us), 0U /*Allocate=FALSE*/),
             "RtlCanonicalizeDomainName_NoAlloc");
         EXPECT_GT(canonStack.length, 0U);
 
-        ExpectBoolTrueOrNotFound(NT::InvokeRtlEqualDomainName(&dom1Us, &dom2Us), "RtlEqualDomainName_Equal");
+        CheckBoolTrue(NT::InvokeRtlEqualDomainName(&dom1Us, &dom2Us), "RtlEqualDomainName_Equal");
         ExpectBoolFalseOrNotFound(NT::InvokeRtlEqualDomainName(&dom1Us, &dom3Us), "RtlEqualDomainName_NotEqual");
 
-        ExpectBoolTrueOrNotFound(
+        CheckBoolTrue(
             NT::InvokeRtlEqualComputerName(std::bit_cast<SizeT>(&dom1Us), std::bit_cast<SizeT>(&dom2Us)),
             "RtlEqualComputerName_Equal");
         ExpectBoolFalseOrNotFound(
@@ -1890,13 +1914,13 @@ TEST(Func_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
         UnicodeString dns1Us = MakeUnicodeView(dns1, 18U, 19U);
         std::array<wchar_t, 32U> compBuf{};
         UnicodeString compStack = MakeUnicodeView(compBuf.data(), 0U, compBuf.size());
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlDnsHostNameToComputerName(&compStack, &dns1Us, 0U /*Allocate=FALSE*/),
             "RtlDnsHostNameToComputerName_Stack");
         EXPECT_EQ(NT::AsWStringView(compStack), L"NODE01");
 
         ScopedRtlUnicodeString compAlloc;
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlDnsHostNameToComputerName(compAlloc.Get(), &dns1Us, 1U /*Allocate=TRUE*/),
             "RtlDnsHostNameToComputerName_Alloc");
         EXPECT_EQ(NT::AsWStringView(compAlloc.Ref()), L"NODE01");
@@ -1907,7 +1931,7 @@ TEST(Func_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
         wchar_t dll1[] = L"cbnt_priv_w5.dll";
         UnicodeString dll1Us = MakeUnicodeView(dll1, 16U, 17U);
         ScopedRtlUnicodeString real1, local1;
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlComputePrivatizedDllName_U(&dll1Us, real1.Get(), local1.Get()),
             "RtlComputePrivatizedDllName_U_WithExt");
         EXPECT_GT(real1.Ref().length, 0U);
@@ -1916,7 +1940,7 @@ TEST(Func_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
         wchar_t dll2[] = L"cbnt_priv_w5";
         UnicodeString dll2Us = MakeUnicodeView(dll2, 12U, 13U);
         ScopedRtlUnicodeString real2, local2;
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlComputePrivatizedDllName_U(&dll2Us, real2.Get(), local2.Get()),
             "RtlComputePrivatizedDllName_U_NoExt");
         EXPECT_GT(real2.Ref().length, 0U);
@@ -1934,7 +1958,7 @@ TEST(Func_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
             EXPECT_EQ(*lp1, *lp2);
         }
 
-        ExpectBoolTrueOrNotFound(NT::InvokeRtlDoesFileExists_U(L"C:\\Windows\\System32\\ntdll.dll"), "RtlDoesFileExists_U_Exists");
+        CheckBoolTrue(NT::InvokeRtlDoesFileExists_U(L"C:\\Windows\\System32\\ntdll.dll"), "RtlDoesFileExists_U_Exists");
         ExpectBoolFalseOrNotFound(
             NT::InvokeRtlDoesFileExists_U(L"C:\\Windows\\System32\\cbnt_no_such_file_948271.xyz"),
             "RtlDoesFileExists_U_Missing");
@@ -1943,7 +1967,7 @@ TEST(Func_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
         wchar_t wcNo[] = L"sample.txt";
         UnicodeString wcYesUs = MakeUnicodeView(wcYes, 11U, 12U);
         UnicodeString wcNoUs = MakeUnicodeView(wcNo, 10U, 11U);
-        ExpectBoolTrueOrNotFound(NT::InvokeRtlDoesNameContainWildCards(&wcYesUs), "RtlDoesNameContainWildCards_True");
+        CheckBoolTrue(NT::InvokeRtlDoesNameContainWildCards(&wcYesUs), "RtlDoesNameContainWildCards_True");
         ExpectBoolFalseOrNotFound(NT::InvokeRtlDoesNameContainWildCards(&wcNoUs), "RtlDoesNameContainWildCards_False");
     }
 
@@ -1954,7 +1978,7 @@ TEST(Func_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
 
         {
             ScopedRtlUnicodeString ntPath;
-            ExpectBoolTrueOrNotFound(
+            CheckBoolTrue(
                 NT::InvokeRtlDosPathNameToNtPathName_U(validPath, ntPath.Get(), &filePart, nullptr),
                 "RtlDosPathNameToNtPathName_U");
             EXPECT_GT(ntPath.Ref().length, 0U);
@@ -1971,7 +1995,7 @@ TEST(Func_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
         {
             ScopedRtlUnicodeString ntPath1;
             ScopedRtlRelativeName rel1;
-            ExpectBoolTrueOrNotFound(
+            CheckBoolTrue(
                 NT::InvokeRtlDosPathNameToRelativeNtPathName_U(validPath, ntPath1.Get(), &filePart, rel1.Get()),
                 "RtlDosPathNameToRelativeNtPathName_U_Valid");
             EXPECT_GT(ntPath1.Ref().length, 0U);
@@ -1991,7 +2015,7 @@ TEST(Func_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
             EXPECT_GT(ntPath1.Ref().length, 0U);
 
             ScopedRtlUnicodeString ntPath2;
-            ExpectBoolTrueOrNotFound(
+            CheckBoolTrue(
                 NT::InvokeRtlDosPathNameToRelativeNtPathName_U_WithStatus(L"", ntPath2.Get(), nullptr, nullptr),
                 "RtlDosPathNameToRelativeNtPathName_U_WithStatus_Empty");
             EXPECT_EQ(ntPath2.Ref().buffer, nullptr);
@@ -2083,7 +2107,7 @@ TEST(Func_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
         const char* termA = nullptr;
         char validMacA[] = "01-23-45-67-89-AB";
         char badMacA[] = "NOT-A-MAC";
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlEthernetStringToAddressA(validMacA, &termA, parsedA.data()),
             "RtlEthernetStringToAddressA_Valid");
         EXPECT_EQ(parsedA, mac1);
@@ -2095,7 +2119,7 @@ TEST(Func_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
         const wchar_t* termW = nullptr;
         wchar_t validMacW[] = L"FE-DC-BA-98-76-54";
         wchar_t badMacW[] = L"ZZ-ZZ-ZZ";
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlEthernetStringToAddressW(validMacW, &termW, parsedW.data()),
             "RtlEthernetStringToAddressW_Valid");
         EXPECT_EQ(parsedW, mac2);
@@ -2182,19 +2206,19 @@ TEST(Func_Wave5_NtDll_RtlA, MemoryHeapsZonesLookasideStreamsAndCompression)
         ASSERT_TRUE(privHeap.Valid());
         void* const blk = ::HeapAlloc(privHeap.Get(), HEAP_ZERO_MEMORY, 64U);
         ASSERT_NE(blk, nullptr);
-        ExpectNtOkOrNotFound(NT::InvokeRtlDisownModuleHeapAllocation(privHeap.Get(), blk), "RtlDisownModuleHeapAllocation_Blk");
-        ExpectNtOkOrNotFound(NT::InvokeRtlDisownModuleHeapAllocation(nullptr, nullptr), "RtlDisownModuleHeapAllocation_Null");
+        CheckNtOk(NT::InvokeRtlDisownModuleHeapAllocation(privHeap.Get(), blk), "RtlDisownModuleHeapAllocation_Blk");
+        CheckNtOk(NT::InvokeRtlDisownModuleHeapAllocation(nullptr, nullptr), "RtlDisownModuleHeapAllocation_Null");
         ::HeapFree(privHeap.Get(), 0U, blk);
 
-        ExpectNtOkOrNotFound(NT::InvokeRtlCompactHeap(privHeap.Get(), 0U), "RtlCompactHeap");
-        ExpectNtOkOrNotFound(NT::InvokeRtlCreateTagHeap(privHeap.Get(), 0U, 0U, nullptr), "RtlCreateTagHeap");
+        CheckNtOk(NT::InvokeRtlCompactHeap(privHeap.Get(), 0U), "RtlCompactHeap");
+        CheckNtOk(NT::InvokeRtlCreateTagHeap(privHeap.Get(), 0U, 0U, nullptr), "RtlCreateTagHeap");
     }
 
     // MemoryZone full RAII lifecycle
     {
         ScopedRtlMemoryZone mz;
         const auto rCreate = NT::InvokeRtlCreateMemoryZone(mz.OutPtr(), 4096U, 0U);
-        ExpectNtOkOrNotFound(rCreate, "RtlCreateMemoryZone");
+        CheckNtOk(rCreate, "RtlCreateMemoryZone");
         if (mz.Get() != nullptr)
         {
             void* mzBlk = nullptr;
@@ -2207,9 +2231,9 @@ TEST(Func_Wave5_NtDll_RtlA, MemoryHeapsZonesLookasideStreamsAndCompression)
             {
                 std::memset(mzBlk, 0xCC, 64U);
             }
-            ExpectNtOkOrNotFound(NT::InvokeRtlExtendMemoryZone(mz.Get(), 4096U), "RtlExtendMemoryZone");
+            CheckNtOk(NT::InvokeRtlExtendMemoryZone(mz.Get(), 4096U), "RtlExtendMemoryZone");
             void* const rawZone = mz.Release();
-            ExpectNtOkOrNotFound(NT::InvokeRtlDestroyMemoryZone(std::bit_cast<ULongPtr>(rawZone)), "RtlDestroyMemoryZone");
+            CheckNtOk(NT::InvokeRtlDestroyMemoryZone(std::bit_cast<ULongPtr>(rawZone)), "RtlDestroyMemoryZone");
         }
     }
 
@@ -2217,7 +2241,7 @@ TEST(Func_Wave5_NtDll_RtlA, MemoryHeapsZonesLookasideStreamsAndCompression)
     {
         ScopedRtlMemoryBlockLookaside mbl;
         const auto rCreate = NT::InvokeRtlCreateMemoryBlockLookaside(mbl.OutPtr(), 0U, 4096U, 64U, 256U);
-        ExpectNtOkOrNotFound(rCreate, "RtlCreateMemoryBlockLookaside");
+        CheckNtOk(rCreate, "RtlCreateMemoryBlockLookaside");
         if (mbl.Get() != nullptr)
         {
             void* mblBlk = nullptr;
@@ -2236,7 +2260,7 @@ TEST(Func_Wave5_NtDll_RtlA, MemoryHeapsZonesLookasideStreamsAndCompression)
                 NT::InvokeRtlExtendMemoryBlockLookaside(std::bit_cast<ULongPtr>(mbl.Get()), 4096U),
                 "RtlExtendMemoryBlockLookaside");
             void* const rawMbl = mbl.Release();
-            ExpectNtOkOrNotFound(
+            CheckNtOk(
                 NT::InvokeRtlDestroyMemoryBlockLookaside(static_cast<NT::RtlSrwLock*>(rawMbl)),
                 "RtlDestroyMemoryBlockLookaside");
         }
@@ -2279,7 +2303,7 @@ TEST(Func_Wave5_NtDll_RtlA, MemoryHeapsZonesLookasideStreamsAndCompression)
         std::uint32_t compWsSz = 0U;
         std::uint32_t fragWsSz = 0U;
         const auto rWs = NT::InvokeRtlGetCompressionWorkSpaceSize(kCompressionFormatLznt1, &compWsSz, &fragWsSz);
-        ExpectNtOkOrNotFound(rWs, "RtlGetCompressionWorkSpaceSize");
+        CheckNtOk(rWs, "RtlGetCompressionWorkSpaceSize");
         if (rWs.has_value() && (*rWs >= 0))
         {
             std::vector<std::uint8_t> compWs(compWsSz > 0U ? compWsSz : 4096U, 0U);
@@ -2300,12 +2324,12 @@ TEST(Func_Wave5_NtDll_RtlA, MemoryHeapsZonesLookasideStreamsAndCompression)
                 4096U,
                 &compSize,
                 compWs.data());
-            ExpectNtOkOrNotFound(rComp, "RtlCompressBuffer");
+            CheckNtOk(rComp, "RtlCompressBuffer");
             if (rComp.has_value() && (*rComp >= 0) && compSize > 0U)
             {
                 std::array<std::uint8_t, 128U> decomp{};
                 std::uint32_t decompSz = 0U;
-                ExpectNtOkOrNotFound(
+                CheckNtOk(
                     NT::InvokeRtlDecompressBufferEx(
                         kCompressionFormatLznt1,
                         decomp.data(),
@@ -2320,7 +2344,7 @@ TEST(Func_Wave5_NtDll_RtlA, MemoryHeapsZonesLookasideStreamsAndCompression)
 
                 std::array<std::uint8_t, 32U> frag1{};
                 std::uint32_t fragSz1 = 0U;
-                ExpectNtOkOrNotFound(
+                CheckNtOk(
                     NT::InvokeRtlDecompressFragment(
                         kCompressionFormatLznt1,
                         std::bit_cast<ULongPtr>(frag1.data()),
@@ -2366,7 +2390,7 @@ TEST(Func_Wave5_NtDll_RtlA, MemoryHeapsZonesLookasideStreamsAndCompression)
         }
         if (hTbl.ReleaseOwnership())
         {
-            ExpectNtOkOrNotFound(
+            CheckNtOk(
                 NT::InvokeRtlDestroyHandleTable(std::bit_cast<ULongPtr>(hTbl.Get())),
                 "RtlDestroyHandleTable");
         }
@@ -2389,28 +2413,28 @@ TEST(Func_Wave5_NtDll_RtlA, HashTablesGenericTablesAvlAndSplay)
             NT::RtlDynamicHashTableEntry e1{};
             NT::RtlDynamicHashTableEntry e2{};
             NT::RtlDynamicHashTableContext ctx{};
-            ExpectLowByteTrueOrNotFound(
+            CheckLowByteTrue(
                 NT::InvokeRtlInsertEntryHashTable(ht1.Get(), &e1, std::bit_cast<const wchar_t*>(std::uintptr_t{ 0x1001U }), &ctx),
                 "RtlInsertEntryHashTable_1");
-            ExpectLowByteTrueOrNotFound(
+            CheckLowByteTrue(
                 NT::InvokeRtlInsertEntryHashTable(ht1.Get(), &e2, std::bit_cast<const wchar_t*>(std::uintptr_t{ 0x2002U }), &ctx),
                 "RtlInsertEntryHashTable_2");
 
             // Standard enumeration: RtlEnumerateEntryHashTable (x2) + RtlEndEnumerationHashTable
             NT::RtlDynamicHashTableEnumerator en{};
-            ExpectLowByteTrueOrNotFound(NT::InvokeRtlInitEnumerationHashTable(ht1.Get(), &en), "RtlInitEnumerationHashTable");
+            CheckLowByteTrue(NT::InvokeRtlInitEnumerationHashTable(ht1.Get(), &en), "RtlInitEnumerationHashTable");
             ExpectValNeOrNotFound(NT::InvokeRtlEnumerateEntryHashTable(ht1.Get(), &en), 0ULL, "RtlEnumerateEntryHashTable_1");
             ExpectValNeOrNotFound(NT::InvokeRtlEnumerateEntryHashTable(ht1.Get(), &en), 0ULL, "RtlEnumerateEntryHashTable_2");
             ExpectVoidOkOrNotFound(NT::InvokeRtlEndEnumerationHashTable(ht1.Get(), &en), "RtlEndEnumerationHashTable");
 
             // Strong enumeration: RtlEndStrongEnumerationHashTable (x2)
             NT::RtlDynamicHashTableEnumerator sen1{};
-            ExpectLowByteTrueOrNotFound(NT::InvokeRtlInitStrongEnumerationHashTable(ht1.Get(), &sen1), "RtlInitStrongEnumerationHashTable_1");
+            CheckLowByteTrue(NT::InvokeRtlInitStrongEnumerationHashTable(ht1.Get(), &sen1), "RtlInitStrongEnumerationHashTable_1");
             ExpectVoidOkOrNotFound(
                 NT::InvokeRtlEndStrongEnumerationHashTable(std::bit_cast<ULongPtr>(ht1.Get()), std::bit_cast<ULongPtr>(&sen1)),
                 "RtlEndStrongEnumerationHashTable_1");
             NT::RtlDynamicHashTableEnumerator sen2{};
-            ExpectLowByteTrueOrNotFound(NT::InvokeRtlInitStrongEnumerationHashTable(ht1.Get(), &sen2), "RtlInitStrongEnumerationHashTable_2");
+            CheckLowByteTrue(NT::InvokeRtlInitStrongEnumerationHashTable(ht1.Get(), &sen2), "RtlInitStrongEnumerationHashTable_2");
             ExpectVoidOkOrNotFound(
                 NT::InvokeRtlEndStrongEnumerationHashTable(std::bit_cast<ULongPtr>(ht1.Get()), std::bit_cast<ULongPtr>(&sen2)),
                 "RtlEndStrongEnumerationHashTable_2");
@@ -2428,8 +2452,8 @@ TEST(Func_Wave5_NtDll_RtlA, HashTablesGenericTablesAvlAndSplay)
                 "RtlEndWeakEnumerationHashTable");
 
             // Expand & contract
-            ExpectLowByteTrueOrNotFound(NT::InvokeRtlExpandHashTable(ht1.Get()), "RtlExpandHashTable");
-            ExpectLowByteTrueOrNotFound(NT::InvokeRtlContractHashTable(ht1.Get()), "RtlContractHashTable");
+            CheckLowByteTrue(NT::InvokeRtlExpandHashTable(ht1.Get()), "RtlExpandHashTable");
+            CheckLowByteTrue(NT::InvokeRtlContractHashTable(ht1.Get()), "RtlContractHashTable");
 
             ::CbNt::Testing::ExpectLowByteTrue(NT::InvokeRtlRemoveEntryHashTable(ht1.Get(), &e1, nullptr), "RtlRemoveEntryHashTable");
             ::CbNt::Testing::ExpectLowByteTrue(NT::InvokeRtlRemoveEntryHashTable(ht1.Get(), &e2, nullptr), "RtlRemoveEntryHashTable");
@@ -2497,23 +2521,18 @@ TEST(Func_Wave5_NtDll_RtlA, SyncSrwResourceCsBarrierAtomTableTimersAndWait)
         ScopedRtlResource res;
         ASSERT_TRUE(res.Valid());
 
-        ExpectLowByteTrueOrNotFound(NT::InvokeRtlAcquireResourceShared(res.Get(), 1U), "RtlAcquireResourceShared");
+        CheckLowByteTrue(NT::InvokeRtlAcquireResourceShared(res.Get(), 1U), "RtlAcquireResourceShared");
         ExpectVoidOkOrNotFound(NT::InvokeRtlConvertSharedToExclusive(res.Get()), "RtlConvertSharedToExclusive");
         EXPECT_LT(res.Get()->numberOfActive, 0);
-        ExpectVoidAbiOrNotFound(
-            NT::InvokeRtlConvertExclusiveToShared(std::bit_cast<ULongPtr>(res.Get())),
-            "RtlConvertExclusiveToShared_1");
-        EXPECT_EQ(res.Get()->numberOfActive, 1);
-        EXPECT_EQ(res.Get()->exclusiveOwnerThread, nullptr);
+        const auto rConv1 = NT::InvokeRtlConvertExclusiveToShared(std::bit_cast<ULongPtr>(res.Get()));
+        EXPECT_TRUE(rConv1.has_value() && res.Get()->numberOfActive == 1 && res.Get()->exclusiveOwnerThread == nullptr);
         static_cast<void>(NT::InvokeRtlReleaseResource(res.Get()));
 
-        ExpectLowByteTrueOrNotFound(NT::InvokeRtlAcquireResourceExclusive(res.Get(), 1U), "RtlAcquireResourceExclusive");
+        CheckLowByteTrue(NT::InvokeRtlAcquireResourceExclusive(res.Get(), 1U), "RtlAcquireResourceExclusive");
         EXPECT_LT(res.Get()->numberOfActive, 0);
         ExpectVoidOkOrNotFound(NT::InvokeRtlDumpResource(std::bit_cast<ULongPtr>(res.Get())), "RtlDumpResource");
-        ExpectVoidAbiOrNotFound(
-            NT::InvokeRtlConvertExclusiveToShared(std::bit_cast<ULongPtr>(res.Get())),
-            "RtlConvertExclusiveToShared_2");
-        EXPECT_EQ(res.Get()->numberOfActive, 1);
+        const auto rConv2 = NT::InvokeRtlConvertExclusiveToShared(std::bit_cast<ULongPtr>(res.Get()));
+        EXPECT_TRUE(rConv2.has_value() && res.Get()->numberOfActive == 1);
         static_cast<void>(NT::InvokeRtlReleaseResource(res.Get()));
 
         if (res.ReleaseOwnership())
@@ -2528,9 +2547,9 @@ TEST(Func_Wave5_NtDll_RtlA, SyncSrwResourceCsBarrierAtomTableTimersAndWait)
     {
         ScopedRtlCriticalSection cs;
         ASSERT_TRUE(cs.Valid());
-        ExpectNtOkOrNotFound(NT::InvokeRtlEnterCriticalSection(cs.Get()), "RtlEnterCriticalSection");
+        CheckNtOk(NT::InvokeRtlEnterCriticalSection(cs.Get()), "RtlEnterCriticalSection");
         EXPECT_EQ(cs.Get()->recursionCount, 1);
-        ExpectNtOkOrNotFound(NT::InvokeRtlLeaveCriticalSection(cs.Get()), "RtlLeaveCriticalSection");
+        CheckNtOk(NT::InvokeRtlLeaveCriticalSection(cs.Get()), "RtlLeaveCriticalSection");
     }
 
     // Synchronization Barriers: RtlBarrier (x2), RtlBarrierForDelete (x2), RtlDeleteBarrier
@@ -2582,7 +2601,7 @@ TEST(Func_Wave5_NtDll_RtlA, SyncSrwResourceCsBarrierAtomTableTimersAndWait)
             if (atomId != 0U)
             {
                 std::uint16_t lookupId = 0U;
-                ExpectNtOkOrNotFound(
+                CheckNtOk(
                     NT::InvokeRtlLookupAtomInAtomTable(
                         static_cast<std::uint32_t*>(atomTbl.Get()),
                         atomName,
@@ -2592,14 +2611,14 @@ TEST(Func_Wave5_NtDll_RtlA, SyncSrwResourceCsBarrierAtomTableTimersAndWait)
                 ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlDeleteAtomFromAtomTable(atomTbl.Get(), atomId), { 0 }, "RtlDeleteAtomFromAtomTable");
             }
             void* const rawTbl = atomTbl.Release();
-            ExpectNtOkOrNotFound(NT::InvokeRtlDestroyAtomTable(static_cast<std::uint32_t*>(rawTbl)), "RtlDestroyAtomTable");
+            CheckNtOk(NT::InvokeRtlDestroyAtomTable(static_cast<std::uint32_t*>(rawTbl)), "RtlDestroyAtomTable");
         }
     }
 
     // TimerQueue + RtlCreateTimer + RtlCancelTimer (x2) + RtlDeleteTimerQueueEx + RtlDeleteTimerQueue
     {
         ScopedRtlTimerQueue tq;
-        ExpectNtOkOrNotFound(NT::InvokeRtlCreateTimerQueue(tq.OutPtr()), "RtlCreateTimerQueue_1");
+        CheckNtOk(NT::InvokeRtlCreateTimerQueue(tq.OutPtr()), "RtlCreateTimerQueue_1");
         if (tq.Get() != nullptr)
         {
             Fix::ScopedSyncEvent tEv{ true, false };
@@ -2612,7 +2631,7 @@ TEST(Func_Wave5_NtDll_RtlA, SyncSrwResourceCsBarrierAtomTableTimersAndWait)
                 60000U,
                 0U,
                 0U);
-            ExpectNtOkOrNotFound(rT1, "RtlCreateTimer_1");
+            CheckNtOk(rT1, "RtlCreateTimer_1");
             if (tmr1 != nullptr)
             {
                 ExpectVoidOkOrNotFound(
@@ -2629,7 +2648,7 @@ TEST(Func_Wave5_NtDll_RtlA, SyncSrwResourceCsBarrierAtomTableTimersAndWait)
                 60000U,
                 0U,
                 0U);
-            ExpectNtOkOrNotFound(rT2, "RtlCreateTimer_2");
+            CheckNtOk(rT2, "RtlCreateTimer_2");
             if (tmr2 != nullptr)
             {
                 ExpectVoidOkOrNotFound(
@@ -2638,11 +2657,11 @@ TEST(Func_Wave5_NtDll_RtlA, SyncSrwResourceCsBarrierAtomTableTimersAndWait)
             }
 
             NtHandle const rawTq = tq.Release();
-            ExpectNtOkOrNotFound(NT::InvokeRtlDeleteTimerQueueEx(rawTq, INVALID_HANDLE_VALUE), "RtlDeleteTimerQueueEx");
+            CheckNtOk(NT::InvokeRtlDeleteTimerQueueEx(rawTq, INVALID_HANDLE_VALUE), "RtlDeleteTimerQueueEx");
         }
 
         ScopedRtlTimerQueue tq2;
-        ExpectNtOkOrNotFound(NT::InvokeRtlCreateTimerQueue(tq2.OutPtr()), "RtlCreateTimerQueue_2");
+        CheckNtOk(NT::InvokeRtlCreateTimerQueue(tq2.OutPtr()), "RtlCreateTimerQueue_2");
         if (tq2.Get() != nullptr)
         {
             NtHandle const rawTq2 = tq2.Release();
@@ -2662,7 +2681,7 @@ TEST(Func_Wave5_NtDll_RtlA, SyncSrwResourceCsBarrierAtomTableTimersAndWait)
             doneEv.Get(),
             2000U,
             WT_EXECUTEONLYONCE);
-        ExpectNtOkOrNotFound(rReg, "RtlRegisterWait");
+        CheckNtOk(rReg, "RtlRegisterWait");
         if (rReg.has_value() && (*rReg >= 0) && waitH != nullptr)
         {
             EXPECT_EQ(::WaitForSingleObject(doneEv.Get(), 3000U), WAIT_OBJECT_0);
@@ -2671,7 +2690,7 @@ TEST(Func_Wave5_NtDll_RtlA, SyncSrwResourceCsBarrierAtomTableTimersAndWait)
 
         LARGE_INTEGER zeroDelay{};
         zeroDelay.QuadPart = 0LL;
-        ExpectNtOkOrNotFound(NT::InvokeRtlDelayExecution(0U, &zeroDelay), "RtlDelayExecution_Zero");
+        CheckNtOk(NT::InvokeRtlDelayExecution(0U, &zeroDelay), "RtlDelayExecution_Zero");
     }
 }
 
@@ -2692,7 +2711,7 @@ TEST(Func_Wave5_NtDll_RtlA, SecuritySdAclAceSidTokenAndCapabilities)
         0U,
         "RtlAllocateAndInitializeSid_World");
     ASSERT_NE(worldSid.Get(), nullptr);
-    ExpectBoolTrueOrNotFound(NT::InvokeRtlValidSid(worldSid.Get()), "RtlValidSid_World");
+    CheckBoolTrue(NT::InvokeRtlValidSid(worldSid.Get()), "RtlValidSid_World");
 
     ScopedRtlSid ntSidEx;
     std::uint32_t subAuth0 = 0U;
@@ -2705,7 +2724,7 @@ TEST(Func_Wave5_NtDll_RtlA, SecuritySdAclAceSidTokenAndCapabilities)
         0U,
         "RtlAllocateAndInitializeSidEx_Nt");
     ASSERT_NE(ntSidEx.Get(), nullptr);
-    ExpectBoolTrueOrNotFound(NT::InvokeRtlValidSid(ntSidEx.Get()), "RtlValidSid_NtEx");
+    CheckBoolTrue(NT::InvokeRtlValidSid(ntSidEx.Get()), "RtlValidSid_NtEx");
 
     ScopedRtlSid lowIlSid;
     ExpectValEqOrNotFound(
@@ -2733,10 +2752,10 @@ TEST(Func_Wave5_NtDll_RtlA, SecuritySdAclAceSidTokenAndCapabilities)
 
     // RtlCopySid & RtlCopySidAndAttributesArray (x2: ok + buffer too small)
     std::array<std::uint8_t, 68U> sidCopyBuf{};
-    ExpectNtOkOrNotFound(
+    CheckNtOk(
         NT::InvokeRtlCopySid(static_cast<std::uint32_t>(sidCopyBuf.size()), sidCopyBuf.data(), worldSid.Get()),
         "RtlCopySid_Ok");
-    ExpectBoolTrueOrNotFound(NT::InvokeRtlEqualSid(sidCopyBuf.data(), worldSid.Get()), "RtlEqualSid_AfterCopy");
+    CheckBoolTrue(NT::InvokeRtlEqualSid(sidCopyBuf.data(), worldSid.Get()), "RtlEqualSid_AfterCopy");
 
     {
         std::array<NT::SidAndAttributes, 1U> srcArr{};
@@ -2747,7 +2766,7 @@ TEST(Func_Wave5_NtDll_RtlA, SecuritySdAclAceSidTokenAndCapabilities)
         void* remArea = nullptr;
         std::uint32_t remSize = 0U;
 
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlCopySidAndAttributesArray(
                 1U,
                 std::bit_cast<ULongPtr>(srcArr.data()),
@@ -2781,7 +2800,7 @@ TEST(Func_Wave5_NtDll_RtlA, SecuritySdAclAceSidTokenAndCapabilities)
         ExpectVoidOkOrNotFound(NT::InvokeRtlCopyLuid(&lDst, &l1), "RtlCopyLuid_1");
         EXPECT_EQ(lDst.LowPart, l1.LowPart);
         EXPECT_EQ(lDst.HighPart, l1.HighPart);
-        ExpectBoolTrueOrNotFound(
+        CheckBoolTrue(
             NT::InvokeRtlEqualLuid(std::bit_cast<ULongPtr>(&lDst), std::bit_cast<ULongPtr>(&l1)),
             "RtlEqualLuid_True");
         ExpectBoolFalseOrNotFound(
@@ -2808,13 +2827,13 @@ TEST(Func_Wave5_NtDll_RtlA, SecuritySdAclAceSidTokenAndCapabilities)
     // ACL & ACE family (all 14 ACE variants + RtlFirstFreeAce)
     {
         std::array<std::uint8_t, 512U> aclRev2{};
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlCreateAcl(aclRev2.data(), static_cast<std::uint32_t>(aclRev2.size()), kAclRevision),
             "RtlCreateAcl_Rev2");
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlAddAccessAllowedAce(aclRev2.data(), kAclRevision, GENERIC_READ, worldSid.Get()),
             "RtlAddAccessAllowedAce");
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlAddAccessAllowedAceEx(aclRev2.data(), kAclRevision, 0U, GENERIC_EXECUTE, worldSid.Get()),
             "RtlAddAccessAllowedAceEx");
         ExpectVoidOkOrNotFound(
@@ -2825,17 +2844,17 @@ TEST(Func_Wave5_NtDll_RtlA, SecuritySdAclAceSidTokenAndCapabilities)
             "RtlAddAccessDeniedAceEx");
 
         NT::AclSizeInformation aclInfo2{};
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlQueryInformationAcl(aclRev2.data(), &aclInfo2, sizeof(aclInfo2), kAclSizeInformation),
             "RtlQueryInformationAcl_Rev2");
         EXPECT_EQ(aclInfo2.aceCount, 4U);
 
         void* firstFree = nullptr;
-        ExpectLowByteTrueOrNotFound(NT::InvokeRtlFirstFreeAce(aclRev2.data(), &firstFree), "RtlFirstFreeAce");
+        CheckLowByteTrue(NT::InvokeRtlFirstFreeAce(aclRev2.data(), &firstFree), "RtlFirstFreeAce");
         EXPECT_NE(firstFree, nullptr);
 
         std::array<std::uint8_t, 1024U> aclBuf{};
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlCreateAcl(aclBuf.data(), static_cast<std::uint32_t>(aclBuf.size()), kAclRevisionDs),
             "RtlCreateAcl_Ds");
 
@@ -2848,31 +2867,31 @@ TEST(Func_Wave5_NtDll_RtlA, SecuritySdAclAceSidTokenAndCapabilities)
             "RtlAddAccessDeniedObjectAce");
 
         NT::AclSizeInformation aclInfoDs{};
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlQueryInformationAcl(aclBuf.data(), &aclInfoDs, sizeof(aclInfoDs), kAclSizeInformation),
             "RtlQueryInformationAcl_Ds");
         EXPECT_EQ(aclInfoDs.aceCount, 2U);
 
         // SACL / Audit / Mandatory / ScopedPolicy / Filter / Compound / ProcessTrustLabel ACEs
         std::array<std::uint8_t, 1024U> saclBuf{};
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlCreateAcl(saclBuf.data(), static_cast<std::uint32_t>(saclBuf.size()), kAclRevisionDs),
             "RtlCreateAcl_Sacl");
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlAddAuditAccessAce(saclBuf.data(), kAclRevisionDs, GENERIC_READ, worldSid.Get(), 1U, 0U),
             "RtlAddAuditAccessAce");
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlAddAuditAccessAceEx(saclBuf.data(), kAclRevisionDs, 0U, GENERIC_READ, worldSid.Get(), 1U, 0U),
             "RtlAddAuditAccessAceEx");
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlAddAuditAccessObjectAce(saclBuf.data(), kAclRevisionDs, 0U, GENERIC_READ, &objGuid, nullptr, worldSid.Get(), 1U, 0U),
             "RtlAddAuditAccessObjectAce");
 
         std::array<std::uint8_t, 512U> mandSacl{};
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlCreateAcl(mandSacl.data(), static_cast<std::uint32_t>(mandSacl.size()), kAclRevision),
             "RtlCreateAcl_MandSacl");
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlAddMandatoryAce(
                 mandSacl.data(),
                 kAclRevision,
@@ -2918,61 +2937,61 @@ TEST(Func_Wave5_NtDll_RtlA, SecuritySdAclAceSidTokenAndCapabilities)
                 nullptr,
                 nullptr),
             "RtlAddProcessTrustLabelAce");
-        ExpectBoolTrueOrNotFound(NT::InvokeRtlValidAcl(saclBuf.data()), "RtlValidAcl_Sacl");
-        ExpectBoolTrueOrNotFound(NT::InvokeRtlValidAcl(mandSacl.data()), "RtlValidAcl_MandSacl");
+        CheckBoolTrue(NT::InvokeRtlValidAcl(saclBuf.data()), "RtlValidAcl_Sacl");
+        CheckBoolTrue(NT::InvokeRtlValidAcl(mandSacl.data()), "RtlValidAcl_MandSacl");
     }
 
     // Security Descriptors: RtlAbsoluteToSelfRelativeSD, RtlCopySecurityDescriptor (x2),
     // RtlCreateAndSetSD, RtlCreateUserSecurityObject, RtlDefaultNpAcl (x2) â€” ALL RAII freed!
     {
         std::array<std::uint8_t, SECURITY_DESCRIPTOR_MIN_LENGTH> absSd{};
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlCreateSecurityDescriptor(absSd.data(), SECURITY_DESCRIPTOR_REVISION),
             "RtlCreateSecurityDescriptor");
         std::array<std::uint8_t, 128U> srSd{};
         std::uint32_t srLen = static_cast<std::uint32_t>(srSd.size());
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlAbsoluteToSelfRelativeSD(
                 absSd.data(),
                 std::bit_cast<ULongPtr>(srSd.data()),
                 std::bit_cast<ULongPtr>(&srLen)),
             "RtlAbsoluteToSelfRelativeSD");
-        ExpectBoolTrueOrNotFound(NT::InvokeRtlValidSecurityDescriptor(srSd.data()), "RtlValidSd_SelfRel");
+        CheckBoolTrue(NT::InvokeRtlValidSecurityDescriptor(srSd.data()), "RtlValidSd_SelfRel");
 
         ScopedProcessHeapPtr copiedSr;
-        ExpectNtOkOrNotFound(NT::InvokeRtlCopySecurityDescriptor(srSd.data(), copiedSr.OutPtr()), "RtlCopySecurityDescriptor_SelfRel");
+        CheckNtOk(NT::InvokeRtlCopySecurityDescriptor(srSd.data(), copiedSr.OutPtr()), "RtlCopySecurityDescriptor_SelfRel");
         ASSERT_NE(copiedSr.Get(), nullptr);
-        ExpectBoolTrueOrNotFound(NT::InvokeRtlValidSecurityDescriptor(copiedSr.Get()), "RtlValidSd_CopiedSr");
+        CheckBoolTrue(NT::InvokeRtlValidSecurityDescriptor(copiedSr.Get()), "RtlValidSd_CopiedSr");
 
         Fix::ScopedSecurityDescriptor fixSd;
         ASSERT_TRUE(fixSd.Valid());
         ScopedProcessHeapPtr copiedFix;
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlCopySecurityDescriptor(fixSd.SelfRelativeSd(), copiedFix.OutPtr()),
             "RtlCopySecurityDescriptor_Full");
         ASSERT_NE(copiedFix.Get(), nullptr);
-        ExpectBoolTrueOrNotFound(NT::InvokeRtlValidSecurityDescriptor(copiedFix.Get()), "RtlValidSd_CopiedFull");
+        CheckBoolTrue(NT::InvokeRtlValidSecurityDescriptor(copiedFix.Get()), "RtlValidSd_CopiedFull");
 
         ScopedRtlSecurityObject andSetSd;
-        ExpectNtOkOrNotFound(NT::InvokeRtlCreateAndSetSD(0U, 0U, 0U, 0U, andSetSd.OutPtr()), "RtlCreateAndSetSD");
+        CheckNtOk(NT::InvokeRtlCreateAndSetSD(0U, 0U, 0U, 0U, andSetSd.OutPtr()), "RtlCreateAndSetSD");
         EXPECT_NE(andSetSd.Get(), nullptr);
 
         GENERIC_MAPPING gm{ GENERIC_READ, GENERIC_WRITE, GENERIC_EXECUTE, GENERIC_ALL };
         ScopedRtlSecurityObject userSd;
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlCreateUserSecurityObject(nullptr, 0U, fixSd.UserSid(), fixSd.UserSid(), 0U, &gm, userSd.OutPtr()),
             "RtlCreateUserSecurityObject");
         EXPECT_NE(userSd.Get(), nullptr);
 
         ScopedProcessHeapPtr npAcl1;
-        ExpectNtOkOrNotFound(NT::InvokeRtlDefaultNpAcl(npAcl1.OutPtr()), "RtlDefaultNpAcl_1");
+        CheckNtOk(NT::InvokeRtlDefaultNpAcl(npAcl1.OutPtr()), "RtlDefaultNpAcl_1");
         ASSERT_NE(npAcl1.Get(), nullptr);
-        ExpectBoolTrueOrNotFound(NT::InvokeRtlValidAcl(npAcl1.Get()), "RtlValidAcl_Np1");
+        CheckBoolTrue(NT::InvokeRtlValidAcl(npAcl1.Get()), "RtlValidAcl_Np1");
 
         ScopedProcessHeapPtr npAcl2;
-        ExpectNtOkOrNotFound(NT::InvokeRtlDefaultNpAcl(npAcl2.OutPtr()), "RtlDefaultNpAcl_2");
+        CheckNtOk(NT::InvokeRtlDefaultNpAcl(npAcl2.OutPtr()), "RtlDefaultNpAcl_2");
         ASSERT_NE(npAcl2.Get(), nullptr);
-        ExpectBoolTrueOrNotFound(NT::InvokeRtlValidAcl(npAcl2.Get()), "RtlValidAcl_Np2");
+        CheckBoolTrue(NT::InvokeRtlValidAcl(npAcl2.Get()), "RtlValidAcl_Np2");
     }
 
     // Capabilities & Token membership / sandbox checks
@@ -2987,47 +3006,47 @@ TEST(Func_Wave5_NtDll_RtlA, SecuritySdAclAceSidTokenAndCapabilities)
         alignas(8) std::array<std::uint8_t, SECURITY_MAX_SID_SIZE> grpSid2{};
         alignas(8) std::array<std::uint8_t, SECURITY_MAX_SID_SIZE> capSid2{};
 
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlDeriveCapabilitySidsFromName(
                 &cap1Us,
                 std::bit_cast<std::uint16_t*>(grpSid1.data()),
                 std::bit_cast<std::uint16_t*>(capSid1.data())),
             "RtlDeriveCapabilitySidsFromName_Docs");
-        ExpectBoolTrueOrNotFound(NT::InvokeRtlValidSid(capSid1.data()), "RtlValidSid_Cap1");
+        CheckBoolTrue(NT::InvokeRtlValidSid(capSid1.data()), "RtlValidSid_Cap1");
 
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlDeriveCapabilitySidsFromName(
                 &cap2Us,
                 std::bit_cast<std::uint16_t*>(grpSid2.data()),
                 std::bit_cast<std::uint16_t*>(capSid2.data())),
             "RtlDeriveCapabilitySidsFromName_Net");
-        ExpectBoolTrueOrNotFound(NT::InvokeRtlValidSid(capSid2.data()), "RtlValidSid_Cap2");
+        CheckBoolTrue(NT::InvokeRtlValidSid(capSid2.data()), "RtlValidSid_Cap2");
         ExpectBoolFalseOrNotFound(NT::InvokeRtlEqualSid(capSid1.data(), capSid2.data()), "CapSids_Distinct");
 
         NtBoolean hasCap = 0U;
-        ExpectNtOkOrNotFound(NT::InvokeRtlCapabilityCheck(nullptr, &cap1Us, &hasCap), "RtlCapabilityCheck");
+        CheckNtOk(NT::InvokeRtlCapabilityCheck(nullptr, &cap1Us, &hasCap), "RtlCapabilityCheck");
         EXPECT_TRUE(hasCap == 0U || hasCap == 1U);
 
         NtBoolean tokHasCap = 0U;
-        ExpectNtOkOrNotFound(NT::InvokeRtlCheckTokenCapability(nullptr, capSid1.data(), &tokHasCap), "RtlCheckTokenCapability_Self");
+        CheckNtOk(NT::InvokeRtlCheckTokenCapability(nullptr, capSid1.data(), &tokHasCap), "RtlCheckTokenCapability_Self");
         EXPECT_TRUE(tokHasCap == 0U || tokHasCap == 1U);
         ExpectNtErrOrNotFound(
             NT::InvokeRtlCheckTokenCapability(InvalidNtHandle(), capSid1.data(), &tokHasCap),
             "RtlCheckTokenCapability_Invalid");
 
         NtBoolean isMem = 0U;
-        ExpectNtOkOrNotFound(NT::InvokeRtlCheckTokenMembership(nullptr, worldSid.Get(), &isMem), "RtlCheckTokenMembership_World");
+        CheckNtOk(NT::InvokeRtlCheckTokenMembership(nullptr, worldSid.Get(), &isMem), "RtlCheckTokenMembership_World");
         EXPECT_EQ(isMem, 1U);
 
         NtBoolean isMemEx = 0U;
-        ExpectNtOkOrNotFound(NT::InvokeRtlCheckTokenMembershipEx(nullptr, worldSid.Get(), 0U, &isMemEx), "RtlCheckTokenMembershipEx_World");
+        CheckNtOk(NT::InvokeRtlCheckTokenMembershipEx(nullptr, worldSid.Get(), 0U, &isMemEx), "RtlCheckTokenMembershipEx_World");
         EXPECT_EQ(isMemEx, 1U);
         ExpectNtErrOrNotFound(
             NT::InvokeRtlCheckTokenMembershipEx(InvalidNtHandle(), worldSid.Get(), 0U, &isMemEx),
             "RtlCheckTokenMembershipEx_Invalid");
 
         NtBoolean isSandboxed = 0U;
-        ExpectNtOkOrNotFound(NT::InvokeRtlCheckSandboxedToken(nullptr, &isSandboxed), "RtlCheckSandboxedToken_Self");
+        CheckNtOk(NT::InvokeRtlCheckSandboxedToken(nullptr, &isSandboxed), "RtlCheckSandboxedToken_Self");
         EXPECT_TRUE(isSandboxed == 0U || isSandboxed == 1U);
         ExpectNtErrOrNotFound(NT::InvokeRtlCheckSandboxedToken(InvalidNtHandle(), &isSandboxed), "RtlCheckSandboxedToken_Invalid");
     }
@@ -3045,13 +3064,13 @@ TEST(Func_Wave5_NtDll_RtlA, ProcessParamsEnvBoundaryDebugContextPointersTimeAndM
         EXPECT_NE(env1.Get(), nullptr);
 
         ScopedRtlEnvironment env2;
-        ExpectNtOkOrNotFound(NT::InvokeRtlCreateEnvironmentEx(nullptr, env2.OutPtr(), nullptr), "RtlCreateEnvironmentEx");
+        CheckNtOk(NT::InvokeRtlCreateEnvironmentEx(nullptr, env2.OutPtr(), nullptr), "RtlCreateEnvironmentEx");
         EXPECT_NE(env2.Get(), nullptr);
 
         wchar_t srcLit[] = L"CBNT_ENV";
         std::array<wchar_t, 64U> dstLit{};
         std::size_t outChars = 0U;
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlExpandEnvironmentStrings(
                 env2.Get(),
                 srcLit,
@@ -3065,7 +3084,7 @@ TEST(Func_Wave5_NtDll_RtlA, ProcessParamsEnvBoundaryDebugContextPointersTimeAndM
         UnicodeString srcUs = MakeUnicodeView(srcLit, 8U, 9U);
         UnicodeString dstUs = MakeUnicodeView(dstLit.data(), 0U, dstLit.size());
         std::uint32_t outBytes = 0U;
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlExpandEnvironmentStrings_U(env2.Get(), &srcUs, &dstUs, &outBytes),
             "RtlExpandEnvironmentStrings_U");
         EXPECT_EQ(NT::AsWStringView(dstUs), L"CBNT_ENV");
@@ -3088,11 +3107,11 @@ TEST(Func_Wave5_NtDll_RtlA, ProcessParamsEnvBoundaryDebugContextPointersTimeAndM
             nullptr,
             0U,
             1U /*RTL_USER_PROC_PARAMS_NORMALIZED*/);
-        ExpectNtOkOrNotFound(rBase, "RtlCreateProcessParametersEx");
+        CheckNtOk(rBase, "RtlCreateProcessParametersEx");
         if (ppBase.Get() != nullptr)
         {
             ScopedRtlProcessParams ppTpl;
-            ExpectNtOkOrNotFound(
+            CheckNtOk(
                 NT::InvokeRtlCreateProcessParametersWithTemplate(ppTpl.OutPtr(), ppBase.Get(), 1U),
                 "RtlCreateProcessParametersWithTemplate");
             EXPECT_NE(ppTpl.Get(), nullptr);
@@ -3152,7 +3171,7 @@ TEST(Func_Wave5_NtDll_RtlA, ProcessParamsEnvBoundaryDebugContextPointersTimeAndM
             ExpectVoidOkOrNotFound(NT::InvokeRtlCommitDebugInfo(std::bit_cast<ULongPtr>(db.Get()), 64U), "RtlCommitDebugInfo");
             ExpectVoidOkOrNotFound(NT::InvokeRtlDeCommitDebugInfo(std::bit_cast<ULongPtr>(db.Get()), 0U, 0U), "RtlDeCommitDebugInfo");
             void* const rawDb = db.Release();
-            ExpectNtOkOrNotFound(NT::InvokeRtlDestroyQueryDebugBuffer(rawDb), "RtlDestroyQueryDebugBuffer");
+            CheckNtOk(NT::InvokeRtlDestroyQueryDebugBuffer(rawDb), "RtlDestroyQueryDebugBuffer");
         }
     }
 
@@ -3167,7 +3186,7 @@ TEST(Func_Wave5_NtDll_RtlA, ProcessParamsEnvBoundaryDebugContextPointersTimeAndM
         ::RtlCaptureContext(&srcCtx);
         alignas(16) CONTEXT dstCtx{};
         dstCtx.ContextFlags = CONTEXT_CONTROL | CONTEXT_INTEGER;
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlCopyContext(&dstCtx, CONTEXT_CONTROL | CONTEXT_INTEGER, &srcCtx),
             "RtlCopyContext_Valid");
         EXPECT_EQ(dstCtx.Rip, srcCtx.Rip);
@@ -3175,6 +3194,7 @@ TEST(Func_Wave5_NtDll_RtlA, ProcessParamsEnvBoundaryDebugContextPointersTimeAndM
 
         std::uint32_t extLen = 0U;
         const auto rExtLen = NT::InvokeRtlGetExtendedContextLength(CONTEXT_CONTROL | CONTEXT_INTEGER, &extLen);
+        CheckNtOk(rExtLen, "RtlGetExtendedContextLength");
         if (rExtLen.has_value() && (*rExtLen >= 0) && extLen > 0U && extLen <= 4096U)
         {
             alignas(64) std::array<std::uint8_t, 4096U> extSrcBuf{};
@@ -3184,6 +3204,8 @@ TEST(Func_Wave5_NtDll_RtlA, ProcessParamsEnvBoundaryDebugContextPointersTimeAndM
             const auto flagsPtr = std::bit_cast<void*>(static_cast<std::uintptr_t>(CONTEXT_CONTROL | CONTEXT_INTEGER));
             const auto rInitS = NT::InvokeRtlInitializeExtendedContext(extSrcBuf.data(), flagsPtr, &srcEx);
             const auto rInitD = NT::InvokeRtlInitializeExtendedContext(extDstBuf.data(), flagsPtr, &dstEx);
+            CheckNtOk(rInitS, "RtlInitializeExtendedContext[src]");
+            CheckNtOk(rInitD, "RtlInitializeExtendedContext[dst]");
             if (rInitS.has_value() && (*rInitS >= 0) && rInitD.has_value() && (*rInitD >= 0) && srcEx != nullptr && dstEx != nullptr)
             {
                 ExpectVoidOkOrNotFound(
@@ -3214,13 +3236,13 @@ TEST(Func_Wave5_NtDll_RtlA, ProcessParamsEnvBoundaryDebugContextPointersTimeAndM
         }
 
         void* encRem = nullptr;
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlEncodeRemotePointer(::GetCurrentProcess(), rawPtr, &encRem),
             "RtlEncodeRemotePointer_Self");
         EXPECT_NE(encRem, rawPtr);
 
         void* decRem = nullptr;
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeRtlDecodeRemotePointer(::GetCurrentProcess(), encRem, &decRem),
             "RtlDecodeRemotePointer_Self");
         EXPECT_EQ(decRem, rawPtr);
@@ -3233,9 +3255,9 @@ TEST(Func_Wave5_NtDll_RtlA, ProcessParamsEnvBoundaryDebugContextPointersTimeAndM
     // RXact zero-leak RAII lifecycle (RtlStartRXact -> RtlApplyRXact -> RtlApplyRXactNoFlush -> RtlAbortRXact)
     {
         ScopedRtlRxact rx;
-        ExpectNtOkOrNotFound(NT::InvokeRtlStartRXact(rx.Get()), "RtlStartRXact");
+        CheckNtOk(NT::InvokeRtlStartRXact(rx.Get()), "RtlStartRXact");
         ExpectNtErrOrNotFound(NT::InvokeRtlApplyRXact(rx.Get()), "RtlApplyRXact_NoKeyHandle");
-        ExpectNtOkOrNotFound(NT::InvokeRtlApplyRXactNoFlush(rx.Get()), "RtlApplyRXactNoFlush_EmptyLog");
+        CheckNtOk(NT::InvokeRtlApplyRXactNoFlush(rx.Get()), "RtlApplyRXactNoFlush_EmptyLog");
         ExpectNtErrOrNotFound(NT::InvokeRtlAbortRXact(rx.Get()), "RtlAbortRXact_AlreadyAborted");
     }
 
@@ -3246,7 +3268,7 @@ TEST(Func_Wave5_NtDll_RtlA, ProcessParamsEnvBoundaryDebugContextPointersTimeAndM
         Fix::ScopedWinHandle fh = tmpFile.OpenRead();
         ASSERT_TRUE(fh.Valid());
         NtBoolean owned = 1U;
-        ExpectNtOkOrNotFound(NT::InvokeRtlAppxIsFileOwnedByTrustedInstaller(fh.Get(), &owned), "RtlAppxIsFileOwnedByTrustedInstaller_TempFile");
+        CheckNtOk(NT::InvokeRtlAppxIsFileOwnedByTrustedInstaller(fh.Get(), &owned), "RtlAppxIsFileOwnedByTrustedInstaller_TempFile");
         EXPECT_EQ(owned, 0U);
         ExpectNtErrOrNotFound(
             NT::InvokeRtlAppxIsFileOwnedByTrustedInstaller(InvalidNtHandle(), &owned),
@@ -3281,10 +3303,10 @@ TEST(Func_Wave5_NtDll_RtlA, ProcessParamsEnvBoundaryDebugContextPointersTimeAndM
         EXPECT_EQ(decodedStart2, start2);
 
         std::uint64_t encLen1 = 0ULL;
-        ExpectNtOkOrNotFound(NT::InvokeRtlFindClosestEncodableLength(0x1000ULL, &encLen1), "RtlFindClosestEncodableLength_Small");
+        CheckNtOk(NT::InvokeRtlFindClosestEncodableLength(0x1000ULL, &encLen1), "RtlFindClosestEncodableLength_Small");
         EXPECT_EQ(encLen1, 0x1000ULL);
         std::uint64_t encLen2 = 0ULL;
-        ExpectNtOkOrNotFound(NT::InvokeRtlFindClosestEncodableLength(0x100000001ULL, &encLen2), "RtlFindClosestEncodableLength_Large");
+        CheckNtOk(NT::InvokeRtlFindClosestEncodableLength(0x100000001ULL, &encLen2), "RtlFindClosestEncodableLength_Large");
         EXPECT_EQ(encLen2, 0x100000100ULL);
 
         wchar_t altA[] = L"320000";
@@ -3299,7 +3321,7 @@ TEST(Func_Wave5_NtDll_RtlA, ProcessParamsEnvBoundaryDebugContextPointersTimeAndM
         UnicodeString cultOkUs = MakeUnicodeView(cultOk, 5U, 6U);
         UnicodeString cultBadUs = MakeUnicodeView(cultBad, 14U, 15U);
         std::uint32_t lcid = 0U;
-        ExpectLowByteTrueOrNotFound(NT::InvokeRtlCultureNameToLCID(&cultOkUs, &lcid), "RtlCultureNameToLCID_EnUs");
+        CheckLowByteTrue(NT::InvokeRtlCultureNameToLCID(&cultOkUs, &lcid), "RtlCultureNameToLCID_EnUs");
         EXPECT_EQ(lcid, 0x0409U);
         ExpectLowByteFalseOrNotFound(NT::InvokeRtlCultureNameToLCID(&cultBadUs, &lcid), "RtlCultureNameToLCID_Invalid");
 
@@ -3310,7 +3332,7 @@ TEST(Func_Wave5_NtDll_RtlA, ProcessParamsEnvBoundaryDebugContextPointersTimeAndM
         curSysTime.HighPart = static_cast<LONG>(ftNow.dwHighDateTime);
         RtlTimeFieldsLocal cutOk{ 0, 11, 1, 2, 0, 0, 0, 0 }; // First Sunday of November 02:00
         LARGE_INTEGER outSysTime{};
-        ExpectLowByteTrueOrNotFound(
+        CheckLowByteTrue(
             NT::InvokeRtlCutoverTimeToSystemTime(&cutOk, &outSysTime, &curSysTime, 1U),
             "RtlCutoverTimeToSystemTime_Valid");
         EXPECT_GT(outSysTime.QuadPart, 0LL);
@@ -3320,7 +3342,7 @@ TEST(Func_Wave5_NtDll_RtlA, ProcessParamsEnvBoundaryDebugContextPointersTimeAndM
             NT::InvokeRtlCutoverTimeToSystemTime(&cutBad, &outSysTime, &curSysTime, 1U),
             "RtlCutoverTimeToSystemTime_Invalid");
 
-        ExpectBoolTrueOrNotFound(NT::InvokeRtlEqualWnfChangeStamps(42U, 42U), "RtlEqualWnfChangeStamps_True");
+        CheckBoolTrue(NT::InvokeRtlEqualWnfChangeStamps(42U, 42U), "RtlEqualWnfChangeStamps_True");
         ExpectBoolFalseOrNotFound(NT::InvokeRtlEqualWnfChangeStamps(42U, 43U), "RtlEqualWnfChangeStamps_False");
 
         LocalCorrelationVector cv{};

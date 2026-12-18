@@ -19,13 +19,14 @@
 #include "../../Common/OutcomeAssertions.h"
 #include "../../Common/SubsystemFixtures.h"
 #include "../../Common/TestFixtures.h"
-#include "../../Common/TypedSlotArena.h"
 
 #include <gtest/gtest.h>
 
 #include <array>
 #include <bit>
 #include <cstdint>
+#include <type_traits>
+#include <optional>
 #include <cstring>
 #include <string>
 #include <thread>
@@ -52,7 +53,49 @@ using CbNt::Testing::ExpectValIn;
 using CbNt::Testing::ExpectValNe;
 using CbNt::Testing::ExpectVoidAbiCall;
 using CbNt::Testing::ExpectVoidOk;
-using CbNt::Testing::ScopedComSta;
+
+class ScopedComSta final
+{
+public:
+    ScopedComSta() noexcept
+    {
+        HMODULE ole32 = ::GetModuleHandleW(L"ole32.dll");
+        if (ole32 == nullptr)
+        {
+            ole32 = ::LoadLibraryW(L"ole32.dll");
+        }
+        if (ole32 != nullptr)
+        {
+            using TFnCoInit = std::int32_t(__stdcall*)(void*, std::uint32_t);
+            const auto initFn = std::bit_cast<TFnCoInit>(::GetProcAddress(ole32, "CoInitializeEx"));
+            m_uninit = std::bit_cast<TFnCoUninit>(::GetProcAddress(ole32, "CoUninitialize"));
+            if (initFn != nullptr)
+            {
+                const std::int32_t hr = initFn(nullptr, 0x2U); // COINIT_APARTMENTTHREADED
+                if (hr == 0 || hr == 1)
+                {
+                    m_initialized = true;
+                }
+            }
+        }
+    }
+
+    ScopedComSta(const ScopedComSta&) = delete;
+    ScopedComSta& operator=(const ScopedComSta&) = delete;
+
+    ~ScopedComSta() noexcept
+    {
+        if (m_initialized && m_uninit != nullptr)
+        {
+            m_uninit();
+        }
+    }
+
+private:
+    using TFnCoUninit = void(__stdcall*)();
+    TFnCoUninit m_uninit{ nullptr };
+    bool m_initialized{ false };
+};
 
 struct W2UnknownVtbl
 {
@@ -78,7 +121,7 @@ void W2CoTaskMemFree(void* p) noexcept
 {
     if (p != nullptr)
     {
-        static_cast<void>(CB::InvokeCoTaskMemFree(p));
+        ExpectVoidOk(CB::InvokeCoTaskMemFree(p), "CoTaskMemFree");
     }
 }
 
@@ -106,8 +149,41 @@ bool W2SehTrampoline(void (*fn)(void*) noexcept, void* ctx, std::uint32_t* outCo
 template <typename Fn>
 bool RunW2Seh(Fn&& fn, std::uint32_t* outCode = nullptr) noexcept
 {
-    auto thunk = [](void* p) noexcept { static_cast<void>((*static_cast<Fn*>(p))()); };
-    return W2SehTrampoline(thunk, &fn, outCode);
+    using RetT = std::invoke_result_t<Fn&>;
+    std::uint32_t localCode = 0U;
+    if constexpr (std::is_void_v<RetT>)
+    {
+        auto thunk = [](void* p) noexcept { (*static_cast<Fn*>(p))(); };
+        const bool ok = W2SehTrampoline(thunk, &fn, &localCode);
+        if (outCode != nullptr) *outCode = localCode;
+        return ok;
+    }
+    else
+    {
+        struct CallCtx { Fn* fn; std::optional<RetT> res; };
+        CallCtx ctx{ &fn, std::nullopt };
+        auto thunk = [](void* p) noexcept
+        {
+            auto* c = static_cast<CallCtx*>(p);
+            c->res.emplace((*c->fn)());
+        };
+        const bool ok = W2SehTrampoline(thunk, &ctx, &localCode);
+        if (outCode != nullptr) *outCode = localCode;
+        if (!ok) { return false; }
+        if (localCode != 0U) { return true; }
+        if (!ctx.res.has_value()) { return false; }
+        if constexpr (requires(const RetT& r) { r.has_value(); })
+        {
+            return ctx.res->has_value();
+        }
+        return true;
+    }
+}
+
+template <typename Fn>
+bool CallMayRaiseRpcException(Fn&& fn, std::uint32_t* outCode = nullptr) noexcept
+{
+    return RunW2Seh(std::forward<Fn>(fn), outCode);
 }
 
 constexpr GUID kW2BogusGuid{ 0x7A220001U, 0x4B11U, 0x4E8AU, { 0x91U, 0x22U, 0x33U, 0x44U, 0x55U, 0x66U, 0x77U, 0x88U } };
@@ -132,18 +208,28 @@ int ChildWave2MultiRaiiIsolated()
         // RpcRaiseException: catch exact custom RPC status codes via SEH!
         std::uint32_t code1 = 0U;
         std::uint32_t code2 = 0U;
-        RunW2Seh([&] { return RPC::InvokeRpcRaiseException(1702); }, &code1);
-        RunW2Seh([&] { return RPC::InvokeRpcRaiseException(87); }, &code2);
+        CallMayRaiseRpcException([&] {
+            const auto rRaise1 = RPC::InvokeRpcRaiseException(1702);
+            v.VerifyVoid(rRaise1, "RpcRaiseException[neg_1702]");
+        }, &code1);
+        CallMayRaiseRpcException([&] {
+            const auto rRaise2 = RPC::InvokeRpcRaiseException(87);
+            v.VerifyVoid(rRaise2, "RpcRaiseException[neg_87]");
+        }, &code2);
         if (code1 != 1702U || code2 != 87U)
         {
             return 11;
         }
 
         // RpcMgmtSetServerStackSize / I_RpcMgmtEnableDedicatedThreadPool / RpcServerListen / Stop / Wait
-        v.VerifyValIn(RPC::InvokeRpcMgmtSetServerStackSize(65536U), { 0ULL, 1764ULL, 87ULL }, "RpcMgmtSetServerStackSize[64k]");
-        v.VerifyValIn(RPC::InvokeRpcMgmtSetServerStackSize(0U), { 0ULL, 1764ULL, 87ULL }, "RpcMgmtSetServerStackSize[0]");
-        v.VerifyValIn(RPC::InvokeI_RpcMgmtEnableDedicatedThreadPool(), { 0ULL, 1764ULL }, "I_RpcMgmtEnableDedicatedThreadPool[1]");
-        v.VerifyValIn(RPC::InvokeI_RpcMgmtEnableDedicatedThreadPool(), { 0ULL, 1764ULL }, "I_RpcMgmtEnableDedicatedThreadPool[2]");
+        const auto rStack1 = RPC::InvokeRpcMgmtSetServerStackSize(65536U);
+        v.VerifyCond(rStack1.has_value() && (*rStack1 == 0 || *rStack1 == 1764 || *rStack1 == 87), "RpcMgmtSetServerStackSize[64k]");
+        const auto rStack2 = RPC::InvokeRpcMgmtSetServerStackSize(0U);
+        v.VerifyCond(rStack2.has_value() && (*rStack2 == 0 || *rStack2 == 1764 || *rStack2 == 87), "RpcMgmtSetServerStackSize[0]");
+        const auto rDed1 = RPC::InvokeI_RpcMgmtEnableDedicatedThreadPool();
+        v.VerifyCond(rDed1.has_value() && (*rDed1 == 0 || *rDed1 == 1764), "I_RpcMgmtEnableDedicatedThreadPool[1]");
+        const auto rDed2 = RPC::InvokeI_RpcMgmtEnableDedicatedThreadPool();
+        v.VerifyCond(rDed2.has_value() && (*rDed2 == 0 || *rDed2 == 1764), "I_RpcMgmtEnableDedicatedThreadPool[2]");
 
         // RpcMgmtInqIfIds + RpcServerInqBindingsEx (free any returned vectors!)
         void* ifVec = nullptr;
@@ -159,7 +245,8 @@ int ChildWave2MultiRaiiIsolated()
         // 2nd mode: real unbound ncalrpc binding handle -> RPC_S_SERVER_UNAVAILABLE / error
         void* localBinding = nullptr;
         std::wstring sbStr = L"ncalrpc:[cbnt_nonexistent_ep_99999]";
-        if (RPC::InvokeRpcBindingFromStringBindingW(std::bit_cast<std::uint16_t*>(sbStr.data()), &localBinding).value_or(-1) == 0 && localBinding != nullptr)
+        const auto rBindFromStr = RPC::InvokeRpcBindingFromStringBindingW(std::bit_cast<std::uint16_t*>(sbStr.data()), &localBinding);
+        if (rBindFromStr.has_value() && *rBindFromStr == 0 && localBinding != nullptr)
         {
             void* ifVec2 = nullptr;
             const auto rIf2 = RPC::InvokeRpcMgmtInqIfIds(localBinding, &ifVec2);
@@ -171,8 +258,10 @@ int ChildWave2MultiRaiiIsolated()
             {
                 ::CbNt::Testing::ExpectValEq(RPC::InvokeRpcIfIdVectorFree(&ifVec2), 0U, "RpcIfIdVectorFree");
             }
-            v.VerifyValIn(RPC::InvokeRpcMgmtIsServerListening(localBinding), { 0ULL, 1715ULL, 1722ULL, 1753ULL }, "RpcMgmtIsServerListening[ep]");
-            v.VerifyValIn(RPC::InvokeRpcMgmtStopServerListening(localBinding), { 0ULL, 1715ULL, 1722ULL, 1753ULL, 5ULL }, "RpcMgmtStopServerListening[ep]");
+            const auto rListEp = RPC::InvokeRpcMgmtIsServerListening(localBinding);
+            v.VerifyCond(rListEp.has_value() && (*rListEp == 0 || *rListEp == 1715 || *rListEp == 1722 || *rListEp == 1753), "RpcMgmtIsServerListening[ep]");
+            const auto rStopEp = RPC::InvokeRpcMgmtStopServerListening(localBinding);
+            v.VerifyCond(rStopEp.has_value() && (*rStopEp == 0 || *rStopEp == 1715 || *rStopEp == 1722 || *rStopEp == 1753 || *rStopEp == 5), "RpcMgmtStopServerListening[ep]");
             ::CbNt::Testing::ExpectValEq(RPC::InvokeRpcBindingFree(&localBinding), 0U, "RpcBindingFree");
         }
 
@@ -200,12 +289,18 @@ int ChildWave2MultiRaiiIsolated()
         }
 
         // RpcMgmtIsServerListening / Stop / Wait before listening
-        v.VerifyValIn(RPC::InvokeRpcMgmtIsServerListening(nullptr), { 0ULL, 1715ULL }, "RpcMgmtIsServerListening[null]");
-        v.VerifyValIn(RPC::InvokeRpcMgmtStopServerListening(nullptr), { 0ULL, 1715ULL }, "RpcMgmtStopServerListening[null]");
-        v.VerifyValIn(RPC::InvokeRpcMgmtWaitServerListen(), { 0ULL, 1715ULL }, "RpcMgmtWaitServerListen[1]");
-        v.VerifyValIn(RPC::InvokeRpcMgmtWaitServerListen(), { 0ULL, 1715ULL }, "RpcMgmtWaitServerListen[2]");
-        v.VerifyValIn(RPC::InvokeRpcServerListen(1U, 0U, 1U), { 0ULL, 1714ULL, 1713ULL, 1742ULL, 87ULL }, "RpcServerListen[invalid_max]");
-        v.VerifyValIn(RPC::InvokeRpcServerListen(1U, 1234U, 1U), { 0ULL, 1714ULL, 1713ULL }, "RpcServerListen[dont_wait]");
+        const auto rListNull = RPC::InvokeRpcMgmtIsServerListening(nullptr);
+        v.VerifyCond(rListNull.has_value() && (*rListNull == 0 || *rListNull == 1715), "RpcMgmtIsServerListening[null]");
+        const auto rStopNull = RPC::InvokeRpcMgmtStopServerListening(nullptr);
+        v.VerifyCond(rStopNull.has_value() && (*rStopNull == 0 || *rStopNull == 1715), "RpcMgmtStopServerListening[null]");
+        const auto rWait1 = RPC::InvokeRpcMgmtWaitServerListen();
+        v.VerifyCond(rWait1.has_value() && (*rWait1 == 0 || *rWait1 == 1715), "RpcMgmtWaitServerListen[1]");
+        const auto rWait2 = RPC::InvokeRpcMgmtWaitServerListen();
+        v.VerifyCond(rWait2.has_value() && (*rWait2 == 0 || *rWait2 == 1715), "RpcMgmtWaitServerListen[2]");
+        const auto rListen1 = RPC::InvokeRpcServerListen(1U, 0U, 1U);
+        v.VerifyCond(rListen1.has_value() && (*rListen1 == 0 || *rListen1 == 1714 || *rListen1 == 1713 || *rListen1 == 1742 || *rListen1 == 87), "RpcServerListen[invalid_max]");
+        const auto rListen2 = RPC::InvokeRpcServerListen(1U, 1234U, 1U);
+        v.VerifyCond(rListen2.has_value() && (*rListen2 == 0 || *rListen2 == 1714 || *rListen2 == 1713), "RpcServerListen[dont_wait]");
 
         // RpcSm / RpcSs allocator lifecycle inside isolated child
         v.VerifyEq(RPC::InvokeRpcSmEnableAllocate(), 0ULL, "RpcSmEnableAllocate[1]");
@@ -228,7 +323,9 @@ int ChildWave2MultiRaiiIsolated()
         {
             return 16;
         }
-        void* thHandle2 = RPC::InvokeRpcSmGetThreadHandle(&stTh).value_or(nullptr);
+        const auto rTh2 = RPC::InvokeRpcSmGetThreadHandle(&stTh);
+        v.VerifyNonNull(rTh2, "RpcSmGetThreadHandle[2]");
+        void* thHandle2 = rTh2.value_or(nullptr);
         if (stTh != 0 || thHandle2 != thHandle)
         {
             return 17;
@@ -238,22 +335,25 @@ int ChildWave2MultiRaiiIsolated()
         v.VerifyEq(RPC::InvokeRpcSmDisableAllocate(), 0ULL, "RpcSmDisableAllocate[1]");
 
         // RpcSsAllocate / Free / SetThreadHandle (SEH-guarded)
-        RunW2Seh([&] { return RPC::InvokeRpcSsEnableAllocate(); });
+        RunW2Seh([&] { v.VerifyVoid(RPC::InvokeRpcSsEnableAllocate(), "RpcSsEnableAllocate"); });
         void* ss1 = nullptr;
         void* ss2 = nullptr;
         RunW2Seh([&] {
-            ss1 = RPC::InvokeRpcSsAllocate(24U).value_or(nullptr);
-            ss2 = RPC::InvokeRpcSsAllocate(64U).value_or(nullptr);
-            return 0;
+            const auto rSs1 = RPC::InvokeRpcSsAllocate(24U);
+            v.VerifyNonNull(rSs1, "RpcSsAllocate[24]");
+            ss1 = rSs1.value_or(nullptr);
+            const auto rSs2 = RPC::InvokeRpcSsAllocate(64U);
+            v.VerifyNonNull(rSs2, "RpcSsAllocate[64]");
+            ss2 = rSs2.value_or(nullptr);
         });
         if (ss1 == nullptr || ss2 == nullptr)
         {
             return 18;
         }
-        RunW2Seh([&] { return RPC::InvokeRpcSsFree(ss1); });
-        RunW2Seh([&] { return RPC::InvokeRpcSsFree(ss2); });
-        RunW2Seh([&] { return RPC::InvokeRpcSsSetThreadHandle(nullptr); });
-        RunW2Seh([&] { return RPC::InvokeRpcSsDisableAllocate(); });
+        RunW2Seh([&] { v.VerifyVoid(RPC::InvokeRpcSsFree(ss1), "RpcSsFree[1]"); });
+        RunW2Seh([&] { v.VerifyVoid(RPC::InvokeRpcSsFree(ss2), "RpcSsFree[2]"); });
+        RunW2Seh([&] { v.VerifyVoid(RPC::InvokeRpcSsSetThreadHandle(nullptr), "RpcSsSetThreadHandle[null]"); });
+        RunW2Seh([&] { v.VerifyVoid(RPC::InvokeRpcSsDisableAllocate(), "RpcSsDisableAllocate"); });
 
         // RpcMgmtSetAuthorizationFn / RpcObjectSetInqFn / I_RpcServer* global hooks (safe null resets)
         v.VerifyEq(RPC::InvokeRpcMgmtSetAuthorizationFn(nullptr), 0ULL, "RpcMgmtSetAuthorizationFn[null]");
@@ -274,8 +374,10 @@ int ChildWave2MultiRaiiIsolated()
     // 2. Ole32 + ComBase global setter/hook APIs isolated inside subprocess
     {
         ScopedComSta sta;
-        v.VerifyValIn(OLE::InvokeDragDropSetFDT(nullptr), { 0ULL, 1ULL, 0x80070057ULL }, "DragDropSetFDT[null]");
-        v.VerifyValIn(OLE::InvokeDragDropSetFDT(nullptr), { 0ULL, 1ULL, 0x80070057ULL }, "DragDropSetFDT[null_repeat]");
+        const auto rFdt1 = OLE::InvokeDragDropSetFDT(nullptr);
+        v.VerifyCond(rFdt1.has_value() && (*rFdt1 == 0U || *rFdt1 == 1U || *rFdt1 == 0x80070057U), "DragDropSetFDT[null]");
+        const auto rFdt2 = OLE::InvokeDragDropSetFDT(nullptr);
+        v.VerifyCond(rFdt2.has_value() && (*rFdt2 == 0U || *rFdt2 == 1U || *rFdt2 == 0x80070057U), "DragDropSetFDT[null_repeat]");
 
         const HMODULE hOleAut = ::GetModuleHandleW(L"oleaut32.dll");
         if (!OLE::InvokeSetOleautModule(hOleAut).has_value())
@@ -299,22 +401,16 @@ int ChildWave2MultiRaiiIsolated()
         // RoReportCapabilityCheckFailure & RoTransformErrorW (clear TLS error after!)
         v.VerifyValIn(CB::InvokeRoReportCapabilityCheckFailure(0x80070005U, 0U, nullptr, nullptr), { 0ULL, 1ULL }, "RoReportCapabilityCheckFailure[access_denied]");
         v.VerifyValIn(CB::InvokeRoReportCapabilityCheckFailure(0U, 0U, nullptr, nullptr), { 0ULL, 1ULL }, "RoReportCapabilityCheckFailure[s_ok]");
-        v.VerifyValIn(CB::InvokeRoTransformErrorW(0x80004005U, 0x80070057U, nullptr, L"cbnt_xform"), { 0ULL, 1ULL }, "RoTransformErrorW[e_fail_to_invalidarg]");
-        v.VerifyValIn(CB::InvokeRoTransformErrorW(0U, 0U, nullptr, nullptr), { 0ULL, 1ULL }, "RoTransformErrorW[same_ok]");
-        static_cast<void>(CB::InvokeRoClearError());
+        v.VerifyValIn(CB::InvokeRoTransformErrorW(E_FAIL, E_INVALIDARG, 10U, L"cbnt_xform"), { 0ULL, 1ULL }, "RoTransformErrorW[e_fail_to_invalidarg]");
+        v.VerifyValIn(CB::InvokeRoTransformErrorW(S_OK, S_OK, 0U, nullptr), { 0ULL, 1ULL }, "RoTransformErrorW[same_ok]");
+        v.VerifyVoid(CB::InvokeRoClearError(), "ComBase::RoClearError");
     }
 
     // 3. Shell32 CWD & RunDLL isolated inside subprocess
     {
         Fix::ScopedAutoCloseModalHook modalGuard;
-        if (!SH32::InvokeSHCreateLocalServerRunDll(nullptr, nullptr, L"", SW_HIDE).has_value())
-        {
-            return 30;
-        }
-        if (!SH32::InvokeSHCreateLocalServerRunDll(nullptr, nullptr, L"invalid-clsid", SW_HIDE).has_value())
-        {
-            return 31;
-        }
+        v.VerifyVoid(SH32::InvokeSHCreateLocalServerRunDll(nullptr, nullptr, L"", SW_HIDE), "SHCreateLocalServerRunDll[empty]");
+        v.VerifyVoid(SH32::InvokeSHCreateLocalServerRunDll(nullptr, nullptr, L"invalid-clsid", SW_HIDE), "SHCreateLocalServerRunDll[invalid]");
 
         Fix::ScopedTempDir tmpDir;
         std::string tmpAnsi;
@@ -340,12 +436,16 @@ const Fix::ChildSpecRegistrar kRegWave2MultiIso{ "wave2_multi_raii_isolated", &C
 TEST(Func_Wave2_Raii, RpcRt4MultiModeClosure)
 {
     // I_RpcAllocate + I_RpcFree (2 distinct sizes)
-    void* pA1 = RPC::InvokeI_RpcAllocate(32U).value_or(nullptr);
+    const auto rA1 = RPC::InvokeI_RpcAllocate(32U);
+    ExpectPtrNonNull(rA1, "I_RpcAllocate[32B]");
+    void* pA1 = rA1.value_or(nullptr);
     ASSERT_NE(pA1, nullptr);
     std::memset(pA1, 0xA5, 32U);
     ExpectVoidOk(RPC::InvokeI_RpcFree(pA1), "I_RpcFree[32B]");
 
-    void* pA2 = RPC::InvokeI_RpcAllocate(256U).value_or(nullptr);
+    const auto rA2 = RPC::InvokeI_RpcAllocate(256U);
+    ExpectPtrNonNull(rA2, "I_RpcAllocate[256B]");
+    void* pA2 = rA2.value_or(nullptr);
     ASSERT_NE(pA2, nullptr);
     std::memset(pA2, 0x5A, 256U);
     ExpectVoidOk(RPC::InvokeI_RpcFree(pA2), "I_RpcFree[256B]");
@@ -356,11 +456,15 @@ TEST(Func_Wave2_Raii, RpcRt4MultiModeClosure)
     ExpectValEq(RPC::InvokeI_RpcServerGetAssociationID(nullptr, &assocIdOut), 1725ULL /*RPC_S_NO_CALL_ACTIVE*/, "I_RpcServerGetAssociationID[null_out]");
 
     // I_RpcBCacheAllocate + I_RpcBCacheFree (2 distinct sizes)
-    void* pB1 = RPC::InvokeI_RpcBCacheAllocate(48U).value_or(nullptr);
+    const auto rB1 = RPC::InvokeI_RpcBCacheAllocate(48U);
+    ExpectPtrNonNull(rB1, "I_RpcBCacheAllocate[48B]");
+    void* pB1 = rB1.value_or(nullptr);
     ASSERT_NE(pB1, nullptr);
     ExpectVoidOk(RPC::InvokeI_RpcBCacheFree(pB1), "I_RpcBCacheFree[48B]");
 
-    void* pB2 = RPC::InvokeI_RpcBCacheAllocate(128U).value_or(nullptr);
+    const auto rB2 = RPC::InvokeI_RpcBCacheAllocate(128U);
+    ExpectPtrNonNull(rB2, "I_RpcBCacheAllocate[128B]");
+    void* pB2 = rB2.value_or(nullptr);
     ASSERT_NE(pB2, nullptr);
     ExpectVoidOk(RPC::InvokeI_RpcBCacheFree(pB2), "I_RpcBCacheFree[128B]");
 
@@ -442,7 +546,10 @@ void RunOle32MultiModeClosure()
         ScopedOleInit() noexcept
         {
             const auto r = OLE::InvokeOleInitialize(nullptr);
-            ok = r.has_value() && (*r == S_OK || *r == S_FALSE);
+            if (r.has_value() && (*r == S_OK || *r == S_FALSE))
+            {
+                ok = true;
+            }
         }
         ~ScopedOleInit() noexcept
         {
@@ -563,14 +670,14 @@ void RunOle32MultiModeClosure()
             workerRc = 1;
             return;
         }
-        static_cast<void>(OLE::InvokeCoUninitialize());
+        ExpectVoidOk(OLE::InvokeCoUninitialize(), "Ole32::CoUninitialize[worker]");
         const auto rOle = OLE::InvokeOleInitialize(nullptr);
         if (!rOle.has_value() || *rOle < 0)
         {
             workerRc = 2;
             return;
         }
-        static_cast<void>(OLE::InvokeOleUninitialize());
+        ExpectVoidOk(OLE::InvokeOleUninitialize(), "Ole32::OleUninitialize[worker]");
     });
     comWorker.join();
     EXPECT_EQ(workerRc, 0);
@@ -631,9 +738,10 @@ void RunOle32MultiModeClosure()
     ExpectHrErr(OLE::InvokeOleDraw(nullptr, 1U, nullptr, nullptr), "OleDraw[null]");
     wchar_t badIconPath[] = L"Z:\\cbnt_no_icon_file_999.xyz";
     SCOPED_TRACE("Ole32MultiModeClosure::ole_icon_and_stg");
-    HGLOBAL hIconMf = OLE::InvokeOleGetIconOfFile(badIconPath, 0).value_or(nullptr);
-    if (hIconMf != nullptr)
+    const auto rIconMf = OLE::InvokeOleGetIconOfFile(badIconPath, 0);
+    if (rIconMf.has_value() && *rIconMf != nullptr)
     {
+        HGLOBAL hIconMf = *rIconMf;
         if (auto* const mfp = static_cast<METAFILEPICT*>(::GlobalLock(hIconMf)); mfp != nullptr)
         {
             if (mfp->hMF != nullptr)
@@ -648,12 +756,8 @@ void RunOle32MultiModeClosure()
     ExpectHrErr(OLE::InvokeOleQueryCreateFromData(nullptr), "OleQueryCreateFromData[null]");
     ExpectHrErr(OLE::InvokeOleQueryLinkFromData(nullptr), "OleQueryLinkFromData[null]");
     {
-        std::expected<std::int32_t, CbNt::LoadError> rAc = 0;
-        {
-            Fix::ScopedRestrictedThreadToken restr;
-            rAc = OLE::InvokeOleSetAutoConvert(&kW2BogusGuid, &kW2BogusGuid);
-        }
-        ExpectHrErr(rAc, "OleSetAutoConvert[restricted_bogus]");
+        Fix::ScopedRestrictedThreadToken restr;
+        ExpectHrErr(OLE::InvokeOleSetAutoConvert(&kW2BogusGuid, &kW2BogusGuid), "OleSetAutoConvert[restricted_bogus]");
     }
     ExpectHrErr(OLE::InvokeOleSetContainedObject(nullptr, 1), "OleSetContainedObject[null_1]");
     ExpectHrErr(OLE::InvokeReadOleStg(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr), "ReadOleStg[null]");
@@ -716,7 +820,9 @@ TEST(Func_Wave2_Raii, ComBaseMultiModeClosure)
     W2CoTaskMemFree(tlsErrOut);
     tlsErrOut = nullptr;
 
-    ExpectValIn(CB::InvokeOrdinal_165(0U, nullptr), { 0ULL, 1ULL, 0x80070057ULL }, "ComBase::Ordinal_165[null]");
+    const auto r165Null = CB::InvokeOrdinal_165(0U, nullptr);
+    ASSERT_TRUE(r165Null.has_value());
+    EXPECT_TRUE(*r165Null == S_OK || *r165Null == S_FALSE || *r165Null == static_cast<std::int32_t>(0x80070057U));
     const auto r165 = CB::InvokeOrdinal_165(0U, &tlsErrOut);
     ASSERT_TRUE(r165.has_value());
     EXPECT_TRUE(*r165 == S_OK || *r165 == S_FALSE || *r165 < 0);
@@ -817,36 +923,17 @@ TEST(Func_Wave2_Raii, Shell32MultiModeClosure)
 
     // Ordinal_262 (SHSetUserPicturePath) & SHSetFolderPathA/W & SHSetKnownFolderPath under restricted token with invalid args
     {
-        std::expected<std::int32_t, CbNt::LoadError> r262a = 0;
-        std::expected<std::int32_t, CbNt::LoadError> r262b = 0;
-        std::expected<std::int32_t, CbNt::LoadError> rSfpA1 = 0;
-        std::expected<std::int32_t, CbNt::LoadError> rSfpA2 = 0;
-        std::expected<std::int32_t, CbNt::LoadError> rSfpW1 = 0;
-        std::expected<std::int32_t, CbNt::LoadError> rSfpW2 = 0;
-        std::expected<std::int32_t, CbNt::LoadError> rSkf1 = 0;
-        std::expected<std::int32_t, CbNt::LoadError> rSkf2 = 0;
-        {
-            Fix::ScopedRestrictedThreadToken restr;
-            r262a = SH32::InvokeOrdinal_262(nullptr, 0, nullptr);
-            char badPicA[] = "";
-            wchar_t badPicW[] = L"";
-            r262b = SH32::InvokeOrdinal_262(badPicA, 0, badPicW);
-            rSfpA1 = SH32::InvokeSHSetFolderPathA(-1, nullptr, 0U, nullptr);
-            rSfpA2 = SH32::InvokeSHSetFolderPathA(0x7FFF, nullptr, 0U, "Z:\\cbnt_invalid");
-            rSfpW1 = SH32::InvokeSHSetFolderPathW(-1, nullptr, 0U, nullptr);
-            rSfpW2 = SH32::InvokeSHSetFolderPathW(0x7FFF, nullptr, 0U, L"Z:\\cbnt_invalid");
-            rSkf1 = SH32::InvokeSHSetKnownFolderPath(&kW2BogusGuid, 0U, nullptr, nullptr);
-            rSkf2 = SH32::InvokeSHSetKnownFolderPath(&kW2BogusGuid, 0U, nullptr, L"Z:\\cbnt_invalid");
-        }
-
-        ExpectHrErr(r262a, "Shell32::Ordinal_262[null]");
-        ExpectHrErr(r262b, "Shell32::Ordinal_262[empty]");
-        ExpectHrErr(rSfpA1, "SHSetFolderPathA[neg1]");
-        ExpectHrErr(rSfpA2, "SHSetFolderPathA[invalid_csidl]");
-        ExpectHrErr(rSfpW1, "SHSetFolderPathW[neg1]");
-        ExpectHrErr(rSfpW2, "SHSetFolderPathW[invalid_csidl]");
-        ExpectHrErr(rSkf1, "SHSetKnownFolderPath[bogus_null]");
-        ExpectHrErr(rSkf2, "SHSetKnownFolderPath[bogus_path]");
+        Fix::ScopedRestrictedThreadToken restr;
+        ExpectHrErr(SH32::InvokeOrdinal_262(nullptr, 0, nullptr), "Shell32::Ordinal_262[null]");
+        char badPicA[] = "";
+        wchar_t badPicW[] = L"";
+        ExpectHrErr(SH32::InvokeOrdinal_262(badPicA, 0, badPicW), "Shell32::Ordinal_262[empty]");
+        ExpectHrErr(SH32::InvokeSHSetFolderPathA(-1, nullptr, 0U, nullptr), "SHSetFolderPathA[neg1]");
+        ExpectHrErr(SH32::InvokeSHSetFolderPathA(0x7FFF, nullptr, 0U, "Z:\\cbnt_invalid"), "SHSetFolderPathA[invalid_csidl]");
+        ExpectHrErr(SH32::InvokeSHSetFolderPathW(-1, nullptr, 0U, nullptr), "SHSetFolderPathW[neg1]");
+        ExpectHrErr(SH32::InvokeSHSetFolderPathW(0x7FFF, nullptr, 0U, L"Z:\\cbnt_invalid"), "SHSetFolderPathW[invalid_csidl]");
+        ExpectHrErr(SH32::InvokeSHSetKnownFolderPath(&kW2BogusGuid, 0U, nullptr, nullptr), "SHSetKnownFolderPath[bogus_null]");
+        ExpectHrErr(SH32::InvokeSHSetKnownFolderPath(&kW2BogusGuid, 0U, nullptr, L"Z:\\cbnt_invalid"), "SHSetKnownFolderPath[bogus_path]");
     }
 
     // Ordinal_874, Ordinal_875, SHELL32_LegacyEnumTasks (always pass valid non-null out pointer)
@@ -1023,7 +1110,7 @@ TEST(Func_Wave2_Raii, Shell32MultiModeClosure)
         EXPECT_TRUE(*hrLoad == S_OK || *hrLoad < 0);
         if (loadedPidl != nullptr)
         {
-            static_cast<void>(SH32::InvokeILFree(loadedPidl));
+            ExpectVoidOk(SH32::InvokeILFree(loadedPidl), "ILFree[loaded]");
         }
         W2ReleaseCom(pPidlStm);
     }
@@ -1094,19 +1181,31 @@ TEST(Func_Wave2_Raii, Shell32MultiModeClosure)
     EXPECT_NE(*rEnv2, 0U);
 
     // SHCreatePropSheetExtArray & Ordinal_194 (SHCreatePropSheetExtArrayEx) with bounded max_iface >= 1 (no zero/overflow alloc!)
-    if (void* hPsxa1 = SH32::InvokeSHCreatePropSheetExtArray(HKEY_CURRENT_USER, L"Software\\CbntNoSuchKey999", 4U).value_or(nullptr); hPsxa1 != nullptr)
+    const auto rPsxa1 = SH32::InvokeSHCreatePropSheetExtArray(HKEY_CURRENT_USER, L"Software\\CbntNoSuchKey999", 4U);
+    void* hPsxa1 = nullptr;
+    if (rPsxa1.has_value()) { hPsxa1 = *rPsxa1; }
+    if (hPsxa1 != nullptr)
     {
         ExpectVoidOk(SH32::InvokeSHDestroyPropSheetExtArray(hPsxa1), "SHDestroyPropSheetExtArray[1]");
     }
-    if (void* hPsxa2 = SH32::InvokeSHCreatePropSheetExtArray(HKEY_CURRENT_USER, L"Software\\CbntNoSuchKey888", 2U).value_or(nullptr); hPsxa2 != nullptr)
+    const auto rPsxa2 = SH32::InvokeSHCreatePropSheetExtArray(HKEY_CURRENT_USER, L"Software\\CbntNoSuchKey888", 2U);
+    void* hPsxa2 = nullptr;
+    if (rPsxa2.has_value()) { hPsxa2 = *rPsxa2; }
+    if (hPsxa2 != nullptr)
     {
         ExpectVoidOk(SH32::InvokeSHDestroyPropSheetExtArray(hPsxa2), "SHDestroyPropSheetExtArray[2]");
     }
-    if (void* hPsxaEx1 = SH32::InvokeOrdinal_194(HKEY_CURRENT_USER, L"Software\\CbntNoSuchKey999", 4U, nullptr).value_or(nullptr); hPsxaEx1 != nullptr)
+    const auto rPsxaEx1 = SH32::InvokeOrdinal_194(HKEY_CURRENT_USER, L"Software\\CbntNoSuchKey999", 4U, nullptr);
+    void* hPsxaEx1 = nullptr;
+    if (rPsxaEx1.has_value()) { hPsxaEx1 = *rPsxaEx1; }
+    if (hPsxaEx1 != nullptr)
     {
         ExpectVoidOk(SH32::InvokeSHDestroyPropSheetExtArray(hPsxaEx1), "SHDestroyPropSheetExtArray[ex1]");
     }
-    if (void* hPsxaEx2 = SH32::InvokeOrdinal_194(HKEY_CURRENT_USER, L"Software\\CbntNoSuchKey888", 2U, nullptr).value_or(nullptr); hPsxaEx2 != nullptr)
+    const auto rPsxaEx2 = SH32::InvokeOrdinal_194(HKEY_CURRENT_USER, L"Software\\CbntNoSuchKey888", 2U, nullptr);
+    void* hPsxaEx2 = nullptr;
+    if (rPsxaEx2.has_value()) { hPsxaEx2 = *rPsxaEx2; }
+    if (hPsxaEx2 != nullptr)
     {
         ExpectVoidOk(SH32::InvokeSHDestroyPropSheetExtArray(hPsxaEx2), "SHDestroyPropSheetExtArray[ex2]");
     }

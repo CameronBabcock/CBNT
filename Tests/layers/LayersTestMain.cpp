@@ -143,6 +143,35 @@ LONG WINAPI CrashDiagnosticFilter(EXCEPTION_POINTERS* const ep) noexcept
         const int ln = std::snprintf(line, sizeof(line), "  [frame %u] %s\n", static_cast<unsigned int>(i), fDesc);
         WriteStderrRaw(line, ln);
     }
+#if defined(_M_IX86)
+    if (ep != nullptr && ep->ContextRecord != nullptr)
+    {
+        std::uintptr_t bp = static_cast<std::uintptr_t>(ep->ContextRecord->Ebp);
+        for (unsigned int fi = 0U; fi < 16U && bp != 0U && (bp & 3U) == 0U; ++fi)
+        {
+            MEMORY_BASIC_INFORMATION mbi{};
+            if (::VirtualQuery(std::bit_cast<const void*>(bp), &mbi, sizeof(mbi)) == 0 ||
+                mbi.State != MEM_COMMIT ||
+                (mbi.Protect & (PAGE_NOACCESS | PAGE_GUARD)) != 0U)
+            {
+                break;
+            }
+            const auto* const framePtr = std::bit_cast<const std::uintptr_t*>(bp);
+            const std::uintptr_t nextBp = framePtr[0];
+            const std::uintptr_t retIp = framePtr[1];
+            char fDesc[128]{};
+            FormatAddrWithModule(retIp, fDesc, sizeof(fDesc));
+            char line[256]{};
+            const int ln = std::snprintf(line, sizeof(line), "  [ctx %u] %s (bp=0x%08lX)\n", fi, fDesc, static_cast<unsigned long>(bp));
+            WriteStderrRaw(line, ln);
+            if (nextBp <= bp)
+            {
+                break;
+            }
+            bp = nextBp;
+        }
+    }
+#endif
     return EXCEPTION_CONTINUE_SEARCH;
 }
 
@@ -317,8 +346,6 @@ int main(int argc, char** argv)
         }
         else if (mode == "functional")
         {
-            std::setvbuf(stdout, nullptr, _IONBF, 0U);
-            std::setvbuf(stderr, nullptr, _IONBF, 0U);
             ::testing::GTEST_FLAG(filter) = "Func_*:FuncMulti_*";
         }
         else if (mode == "per-function")
@@ -368,6 +395,7 @@ int main(int argc, char** argv)
                 c.skippedArchUnsupported.load(std::memory_order_relaxed),
                 failed,
                 total);
+            std::fflush(stdout);
 
             if (!baselinePath.empty())
             {

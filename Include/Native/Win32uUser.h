@@ -1772,73 +1772,73 @@ using TFnNtUserCreateSystemThreads = ULongPtr(CBNT_NTAPI*)();
 
 /// @brief Win32k/DXGK system call `NtUserCreateWindowEx` (clean-room kernel binary inference, Build 10.0.26340.10032 ref SSN 0x106F, `sa=13`).
 /// @param exStyle [in] Source type `ULONG`.
-/// @param largeString [in,out] Source type `PVOID`.
-/// @param largeString2 [in,out] Source type `PVOID`.
-/// @param largeString3 [in,out,optional] Source type `PVOID`.
+/// @param className [in] Source type `PLARGE_STRING`.
+/// @param versionedClassName [in,optional] Source type `PLARGE_STRING`.
+/// @param windowName [in,optional] Source type `PLARGE_STRING`.
 /// @param style [in] Source type `ULONG`.
-/// @param string [in] Source type `PCWSTR`.
-/// @param stringLength [in] Source type `LONG`.
-/// @param width [in] Source type `ULONG_PTR`.
-/// @param height [in] Source type `ULONG_PTR`.
-/// @param windowHandle [in,optional] Source type `HWND`.
-/// @param menuHandle [in] Source type `HMENU`.
-/// @param instance [in] Source type `PVOID`.
-/// @param param [in] Source type `PVOID`.
-/// @param zbid [in] Source type `ULONG`.
-/// @param parameter [in] Source type `ULONG_PTR`.
+/// @param x [in] Source type `LONG`.
+/// @param y [in] Source type `LONG`.
+/// @param width [in] Source type `LONG`.
+/// @param height [in] Source type `LONG`.
+/// @param parentWindow [in,optional] Source type `HWND`.
+/// @param menuHandle [in,optional] Source type `HMENU`.
+/// @param instance [in,optional] Source type `PVOID`.
+/// @param param [in,optional] Source type `PVOID`.
 /// @param flags [in] Source type `ULONG`.
-/// @param parameter2 [in] Source type `ULONG_PTR`.
-/// @return `NtHandle`
+/// @param activationContext [in,optional] Source type `PVOID`.
+/// @param zbid [in] Source type `ULONG`.
+/// @param extraParam [in,optional] Source type `PVOID`.
+/// @return `HWND`
 /// @note Kernel stub: `win32kfull.sys!NtUserCreateWindowEx` (0x2558C0), ordinal 873, source `kernel_binary_inferred:win32kfull.sys`.
-using TFnNtUserCreateWindowEx = NtHandle(CBNT_NTAPI*)(
+using TFnNtUserCreateWindowEx = HWND(CBNT_NTAPI*)(
     std::uint32_t exStyle,
-    void* largeString,
-    void* largeString2,
-    void* largeString3,
+    void* className,
+    void* versionedClassName,
+    void* windowName,
     std::uint32_t style,
-    const wchar_t* string,
-    std::int32_t stringLength,
-    ULongPtr width,
-    ULongPtr height,
-    HWND windowHandle,
+    std::int32_t x,
+    std::int32_t y,
+    std::int32_t width,
+    std::int32_t height,
+    HWND parentWindow,
     HMENU menuHandle,
     void* instance,
     void* param,
-    std::uint32_t zbid,
-    ULongPtr parameter,
     std::uint32_t flags,
-    ULongPtr parameter2);
+    void* activationContext,
+    std::uint32_t zbid,
+    void* extraParam);
 /// @brief Dynamically resolves `NtUserCreateWindowEx` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnNtUserCreateWindowEx, NativeError> ResolveNtUserCreateWindowEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnNtUserCreateWindowEx>(s_cache, ModuleNames::Win32u, "NtUserCreateWindowEx");
 }
-[[nodiscard]] inline std::expected<NtHandle, NativeError> InvokeNtUserCreateWindowEx(
+[[nodiscard]] inline std::expected<HWND, NativeError> InvokeNtUserCreateWindowEx(
     std::uint32_t exStyle,
-    void* largeString,
-    void* largeString2,
-    void* largeString3,
+    void* className,
+    void* versionedClassName,
+    void* windowName,
     std::uint32_t style,
-    const wchar_t* string,
-    std::int32_t stringLength,
-    ULongPtr width,
-    ULongPtr height,
-    HWND windowHandle,
+    std::int32_t x,
+    std::int32_t y,
+    std::int32_t width,
+    std::int32_t height,
+    HWND parentWindow,
     HMENU menuHandle,
     void* instance,
     void* param,
-    std::uint32_t zbid,
-    ULongPtr parameter,
     std::uint32_t flags,
-    ULongPtr parameter2) noexcept
+    void* activationContext,
+    std::uint32_t zbid,
+    void* extraParam) noexcept
 {
     const auto fn = ResolveNtUserCreateWindowEx();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(exStyle, largeString, largeString2, largeString3, style, string, stringLength, width, height, windowHandle, menuHandle, instance, param, zbid, parameter, flags, parameter2);
+    return (*fn)(exStyle, className, versionedClassName, windowName, style, x, y, width, height, parentWindow, menuHandle, instance, param, flags, activationContext, zbid, extraParam);
 }
 
 /// @brief Win32k/DXGK system call `NtUserCreateWindowStation` (clean-room kernel binary inference, Build 10.0.26340.10032 ref SSN 0x13DE, `sa=4`).

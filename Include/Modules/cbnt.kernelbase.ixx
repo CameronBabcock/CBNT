@@ -62,6 +62,7 @@ export namespace CbNt::KernelBase
 
 export namespace CbNt::Layers::KernelBase
 {
+    using ::CbNt::Layers::KernelBase::PACKAGE_IDA;
     using ::CbNt::Layers::KernelBase::ModuleName;
     using ::CbNt::Layers::KernelBase::ModuleId;
     using ::CbNt::Layers::KernelBase::kExportCount;
@@ -6086,7 +6087,7 @@ export namespace CbNt::Layers::KernelBase
     using ::CbNt::Layers::KernelBase::Resolve_argcAddress;
     using ::CbNt::Layers::KernelBase::TFn_chkstk;
     using ::CbNt::Layers::KernelBase::Resolve_chkstk;
-    using ::CbNt::Layers::KernelBase::Invoke_chkstk;
+    using ::CbNt::Layers::KernelBase::Resolve_chkstkAddress;
     using ::CbNt::Layers::KernelBase::TFn_dllonexit3;
     using ::CbNt::Layers::KernelBase::Resolve_dllonexit3;
     using ::CbNt::Layers::KernelBase::Invoke_dllonexit3;

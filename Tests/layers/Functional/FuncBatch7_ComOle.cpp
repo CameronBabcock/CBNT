@@ -7,6 +7,7 @@
 ///        CoCreateInstance(CLSID_StdGlobalInterfaceTable), and inter-thread interface marshaling.
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/ComBaseExports.h>
 #include <Layers/Ole32Exports.h>
@@ -120,154 +121,196 @@ struct alignas(std::uintptr_t) LocalHStringHeader
 // Isolated child worker: MTA COM + WinRT RoInitialize + GIT activation + inter-thread marshaling
 int ChildComMtaAndWinRt()
 {
-    if (OLE::InvokeCoInitializeEx(nullptr, 0U /* COINIT_MULTITHREADED */).value() != S_OK)
+    T::ChildOutcomeTracker v;
+    const auto rCoInit = OLE::InvokeCoInitializeEx(nullptr, 0U /* COINIT_MULTITHREADED */);
+    v.VerifyEq(rCoInit, S_OK, "Ole32::CoInitializeEx[mta]");
+    if (rCoInit.value_or(E_FAIL) != S_OK)
     {
         return 10;
     }
 
     std::int32_t aptType = -1;
     std::int32_t aptQual = -1;
-    if (OLE::InvokeCoGetApartmentType(&aptType, &aptQual).value() != S_OK || aptType != 1)
+    const auto rApt = OLE::InvokeCoGetApartmentType(&aptType, &aptQual);
+    v.VerifyHrOk(rApt, "Ole32::CoGetApartmentType");
+    if (rApt.value_or(E_FAIL) != S_OK || aptType != 1)
     {
-        static_cast<void>(OLE::InvokeCoUninitialize());
+        v.VerifyVoid(OLE::InvokeCoUninitialize(), "Ole32::CoUninitialize[err11]");
         return 11;
     }
 
     LocalGuid ltid{};
-    if (OLE::InvokeCoGetCurrentLogicalThreadId(&ltid).value() != S_OK)
+    const auto rLtid = OLE::InvokeCoGetCurrentLogicalThreadId(&ltid);
+    v.VerifyHrOk(rLtid, "Ole32::CoGetCurrentLogicalThreadId");
+    if (rLtid.value_or(E_FAIL) != S_OK)
     {
-        static_cast<void>(OLE::InvokeCoUninitialize());
+        v.VerifyVoid(OLE::InvokeCoUninitialize(), "Ole32::CoUninitialize[err12]");
         return 12;
     }
 
     std::uintptr_t ctxTok = 0U;
-    if (OLE::InvokeCoGetContextToken(&ctxTok).value() != S_OK || ctxTok == 0U)
+    const auto rCtxTok = OLE::InvokeCoGetContextToken(&ctxTok);
+    v.VerifyHrOk(rCtxTok, "Ole32::CoGetContextToken");
+    if (rCtxTok.value_or(E_FAIL) != S_OK || ctxTok == 0U)
     {
-        static_cast<void>(OLE::InvokeCoUninitialize());
+        v.VerifyVoid(OLE::InvokeCoUninitialize(), "Ole32::CoUninitialize[err13]");
         return 13;
     }
 
     void* objCtxRaw = nullptr;
-    if (OLE::InvokeCoGetObjectContext(&kIidIObjectContext, &objCtxRaw).value() == S_OK && objCtxRaw != nullptr)
+    const auto rObjCtx = OLE::InvokeCoGetObjectContext(&kIidIObjectContext, &objCtxRaw);
+    if (rObjCtx.has_value() && *rObjCtx == S_OK && objCtxRaw != nullptr)
     {
         static_cast<LocalIUnknown*>(objCtxRaw)->Release();
     }
 
     // Real in-process COM activation: CLSID_StdGlobalInterfaceTable
-    LocalIUnknown* git = nullptr;
-    if (OLE::InvokeCoCreateInstance(&kClsidStdGit, nullptr, kClsCtxInprocServer, &kIidIGit, &git).value() != S_OK || git == nullptr)
+    void* gitRaw = nullptr;
+    const auto rGit = OLE::InvokeCoCreateInstance(&kClsidStdGit, nullptr, kClsCtxInprocServer, &kIidIGit, &gitRaw);
+    v.VerifyHrOk(rGit, "Ole32::CoCreateInstance[StdGit]");
+    if (rGit.value_or(E_FAIL) != S_OK || gitRaw == nullptr)
     {
-        static_cast<void>(OLE::InvokeCoUninitialize());
+        v.VerifyVoid(OLE::InvokeCoUninitialize(), "Ole32::CoUninitialize[err14]");
         return 14;
     }
+    auto* git = static_cast<LocalIUnknown*>(gitRaw);
 
     // Real COM interface marshaling round-trip
-    LocalIStream* payloadStm = nullptr;
-    if (OLE::InvokeCreateStreamOnHGlobal(nullptr, TRUE, &payloadStm).value() != S_OK || payloadStm == nullptr)
+    void* payloadStmRaw = nullptr;
+    const auto rPayloadStm = OLE::InvokeCreateStreamOnHGlobal(nullptr, TRUE, &payloadStmRaw);
+    v.VerifyHrOk(rPayloadStm, "Ole32::CreateStreamOnHGlobal[child]");
+    if (rPayloadStm.value_or(E_FAIL) != S_OK || payloadStmRaw == nullptr)
     {
         git->Release();
-        static_cast<void>(OLE::InvokeCoUninitialize());
+        v.VerifyVoid(OLE::InvokeCoUninitialize(), "Ole32::CoUninitialize[err15]");
         return 15;
     }
-    LocalIStream* marshalStm = nullptr;
-    if (OLE::InvokeCoMarshalInterThreadInterfaceInStream(&kIidIUnknown, payloadStm, &marshalStm).value() != S_OK || marshalStm == nullptr)
+    auto* payloadStm = static_cast<LocalIStream*>(payloadStmRaw);
+    void* marshalStmRaw = nullptr;
+    const auto rMarshalStm = OLE::InvokeCoMarshalInterThreadInterfaceInStream(&kIidIUnknown, payloadStm, &marshalStmRaw);
+    v.VerifyHrOk(rMarshalStm, "Ole32::CoMarshalInterThreadInterfaceInStream");
+    if (rMarshalStm.value_or(E_FAIL) != S_OK || marshalStmRaw == nullptr)
     {
         payloadStm->Release();
         git->Release();
-        static_cast<void>(OLE::InvokeCoUninitialize());
+        v.VerifyVoid(OLE::InvokeCoUninitialize(), "Ole32::CoUninitialize[err16]");
         return 16;
     }
+    auto* marshalStm = static_cast<LocalIStream*>(marshalStmRaw);
     void* unmarshaledRaw = nullptr;
-    if (OLE::InvokeCoGetInterfaceAndReleaseStream(marshalStm, &kIidIUnknown, &unmarshaledRaw).value() != S_OK || unmarshaledRaw == nullptr)
+    const auto rUnmarshal = OLE::InvokeCoGetInterfaceAndReleaseStream(marshalStm, &kIidIUnknown, &unmarshaledRaw);
+    v.VerifyHrOk(rUnmarshal, "Ole32::CoGetInterfaceAndReleaseStream");
+    if (rUnmarshal.value_or(E_FAIL) != S_OK || unmarshaledRaw == nullptr)
     {
         payloadStm->Release();
         git->Release();
-        static_cast<void>(OLE::InvokeCoUninitialize());
+        v.VerifyVoid(OLE::InvokeCoUninitialize(), "Ole32::CoUninitialize[err17]");
         return 17;
     }
     static_cast<LocalIUnknown*>(unmarshaledRaw)->Release();
     payloadStm->Release();
     git->Release();
 
-    static_cast<void>(OLE::InvokeCoFreeUnusedLibraries());
-    static_cast<void>(OLE::InvokeCoFreeUnusedLibrariesEx(0U, 0U));
+    v.VerifyVoid(OLE::InvokeCoFreeUnusedLibraries(), "Ole32::CoFreeUnusedLibraries");
+    v.VerifyVoid(OLE::InvokeCoFreeUnusedLibrariesEx(0U, 0U), "Ole32::CoFreeUnusedLibrariesEx");
 
     // ComBase MTA usage cookie + WinRT RoInitialize/RoGetApartmentIdentifier/RoUninitialize
     void* mtaCookie = nullptr;
-    if (CB::InvokeCoIncrementMTAUsage(&mtaCookie).value() != S_OK || mtaCookie == nullptr)
+    const auto rIncMta = CB::InvokeCoIncrementMTAUsage(&mtaCookie);
+    v.VerifyHrOk(rIncMta, "ComBase::CoIncrementMTAUsage");
+    if (rIncMta.value_or(E_FAIL) != S_OK || mtaCookie == nullptr)
     {
-        static_cast<void>(OLE::InvokeCoUninitialize());
+        v.VerifyVoid(OLE::InvokeCoUninitialize(), "Ole32::CoUninitialize[err18]");
         return 18;
     }
-    if (CB::InvokeCoDecrementMTAUsage(mtaCookie).value() != S_OK)
+    const auto rDecMta = CB::InvokeCoDecrementMTAUsage(mtaCookie);
+    v.VerifyHrOk(rDecMta, "ComBase::CoDecrementMTAUsage");
+    if (rDecMta.value_or(E_FAIL) != S_OK)
     {
-        static_cast<void>(OLE::InvokeCoUninitialize());
+        v.VerifyVoid(OLE::InvokeCoUninitialize(), "Ole32::CoUninitialize[err19]");
         return 19;
     }
 
-    const std::int32_t roHr = CB::InvokeRoInitialize(1 /* RO_INIT_MULTITHREADED */).value();
+    const auto rRoInit = CB::InvokeRoInitialize(1 /* RO_INIT_MULTITHREADED */);
+    v.VerifyHrOk(rRoInit, "ComBase::RoInitialize[mta]");
+    const std::int32_t roHr = rRoInit.value_or(E_FAIL);
     if (roHr != S_OK && roHr != S_FALSE)
     {
-        static_cast<void>(OLE::InvokeCoUninitialize());
+        v.VerifyVoid(OLE::InvokeCoUninitialize(), "Ole32::CoUninitialize[err20]");
         return 20;
     }
     std::uint64_t aptId = 0U;
-    if (CB::InvokeRoGetApartmentIdentifier(&aptId).value() != S_OK || aptId == 0U)
+    const auto rAptId = CB::InvokeRoGetApartmentIdentifier(&aptId);
+    v.VerifyHrOk(rAptId, "ComBase::RoGetApartmentIdentifier");
+    if (rAptId.value_or(E_FAIL) != S_OK || aptId == 0U)
     {
-        static_cast<void>(CB::InvokeRoUninitialize());
-        static_cast<void>(OLE::InvokeCoUninitialize());
+        v.VerifyVoid(CB::InvokeRoUninitialize(), "ComBase::RoUninitialize[err21]");
+        v.VerifyVoid(OLE::InvokeCoUninitialize(), "Ole32::CoUninitialize[err21]");
         return 21;
     }
-    static_cast<void>(CB::InvokeRoUninitialize());
+    v.VerifyVoid(CB::InvokeRoUninitialize(), "ComBase::RoUninitialize");
 
     // ComBase CoInitializeEx / CoGetApartmentType / CoCreateInstance twins
-    if (CB::InvokeCoInitializeEx(nullptr, 0U).value() != S_FALSE)
+    const auto rCbCoInit = CB::InvokeCoInitializeEx(nullptr, 0U);
+    v.VerifyEq(rCbCoInit, S_FALSE, "ComBase::CoInitializeEx[reenter_mta]");
+    if (rCbCoInit.value_or(E_FAIL) != S_FALSE)
     {
-        static_cast<void>(OLE::InvokeCoUninitialize());
+        v.VerifyVoid(OLE::InvokeCoUninitialize(), "Ole32::CoUninitialize[err22]");
         return 22;
     }
     std::int32_t cbAptType = -1;
     std::int32_t cbAptQual = -1;
-    if (CB::InvokeCoGetApartmentType(&cbAptType, &cbAptQual).value() != S_OK || cbAptType != 1)
+    const auto rCbApt = CB::InvokeCoGetApartmentType(&cbAptType, &cbAptQual);
+    v.VerifyHrOk(rCbApt, "ComBase::CoGetApartmentType");
+    if (rCbApt.value_or(E_FAIL) != S_OK || cbAptType != 1)
     {
-        static_cast<void>(CB::InvokeCoUninitialize());
-        static_cast<void>(OLE::InvokeCoUninitialize());
+        v.VerifyVoid(CB::InvokeCoUninitialize(), "ComBase::CoUninitialize[err23]");
+        v.VerifyVoid(OLE::InvokeCoUninitialize(), "Ole32::CoUninitialize[err23]");
         return 23;
     }
     LocalGuid cbLtid{};
-    if (CB::InvokeCoGetCurrentLogicalThreadId(&cbLtid).value() != S_OK)
+    const auto rCbLtid = CB::InvokeCoGetCurrentLogicalThreadId(&cbLtid);
+    v.VerifyHrOk(rCbLtid, "ComBase::CoGetCurrentLogicalThreadId");
+    if (rCbLtid.value_or(E_FAIL) != S_OK)
     {
-        static_cast<void>(CB::InvokeCoUninitialize());
-        static_cast<void>(OLE::InvokeCoUninitialize());
+        v.VerifyVoid(CB::InvokeCoUninitialize(), "ComBase::CoUninitialize[err24]");
+        v.VerifyVoid(OLE::InvokeCoUninitialize(), "Ole32::CoUninitialize[err24]");
         return 24;
     }
-    static_cast<void>(CB::InvokeCoUninitialize());
-    static_cast<void>(OLE::InvokeCoUninitialize());
-    return 77;
+    v.VerifyVoid(CB::InvokeCoUninitialize(), "ComBase::CoUninitialize");
+    v.VerifyVoid(OLE::InvokeCoUninitialize(), "Ole32::CoUninitialize");
+    return v.FailCount() == 0U ? 77 : 99;
 }
 
 int ChildOleStaInit()
 {
-    const std::int32_t hr = OLE::InvokeOleInitialize(nullptr).value();
+    T::ChildOutcomeTracker v;
+    const auto rOleInit = OLE::InvokeOleInitialize(nullptr);
+    v.VerifyHrOk(rOleInit, "Ole32::OleInitialize");
+    const std::int32_t hr = rOleInit.value_or(E_FAIL);
     if (hr != S_OK && hr != S_FALSE)
     {
         return 30;
     }
     std::int32_t aptType = -1;
     std::int32_t aptQual = -1;
-    if (OLE::InvokeCoGetApartmentType(&aptType, &aptQual).value() != S_OK)
+    const auto rApt = OLE::InvokeCoGetApartmentType(&aptType, &aptQual);
+    v.VerifyHrOk(rApt, "Ole32::CoGetApartmentType[sta]");
+    if (rApt.value_or(E_FAIL) != S_OK)
     {
-        static_cast<void>(OLE::InvokeOleUninitialize());
+        v.VerifyVoid(OLE::InvokeOleUninitialize(), "Ole32::OleUninitialize[err31]");
         return 31;
     }
-    static_cast<void>(OLE::InvokeOleUninitialize());
+    v.VerifyVoid(OLE::InvokeOleUninitialize(), "Ole32::OleUninitialize");
 
-    if (OLE::InvokeCoInitialize(nullptr).value() != S_OK)
+    const auto rCoInit = OLE::InvokeCoInitialize(nullptr);
+    v.VerifyEq(rCoInit, S_OK, "Ole32::CoInitialize");
+    if (rCoInit.value_or(E_FAIL) != S_OK)
     {
         return 32;
     }
-    static_cast<void>(OLE::InvokeCoUninitialize());
-    return 78;
+    v.VerifyVoid(OLE::InvokeCoUninitialize(), "Ole32::CoUninitialize[sta]");
+    return v.FailCount() == 0U ? 78 : 98;
 }
 
 const T::ChildSpecRegistrar g_regComMta{ "com_init_mta_winrt", &ChildComMtaAndWinRt };
@@ -300,7 +343,7 @@ TEST(Func_ComOle, Ole32GuidMemoryStreamStorageMonikerAndPropVariant)
     ASSERT_EQ(OLE::InvokeStringFromCLSID(&g1, &clsidStr).value(), S_OK);
     ASSERT_NE(clsidStr, nullptr);
     EXPECT_STREQ(clsidStr, guidBuf);
-    static_cast<void>(OLE::InvokeCoTaskMemFree(clsidStr));
+    T::ExpectVoidOk(OLE::InvokeCoTaskMemFree(clsidStr), "Ole32::CoTaskMemFree[clsid]");
 
     wchar_t* iidStr = nullptr;
     ASSERT_EQ(OLE::InvokeStringFromIID(&g1, &iidStr).value(), S_OK);
@@ -308,7 +351,7 @@ TEST(Func_ComOle, Ole32GuidMemoryStreamStorageMonikerAndPropVariant)
     LocalGuid iidParsed{};
     ASSERT_EQ(OLE::InvokeIIDFromString(iidStr, &iidParsed).value(), S_OK);
     EXPECT_EQ(std::memcmp(&g1, &iidParsed, sizeof(g1)), 0);
-    static_cast<void>(OLE::InvokeCoTaskMemFree(iidStr));
+    T::ExpectVoidOk(OLE::InvokeCoTaskMemFree(iidStr), "Ole32::CoTaskMemFree[iid]");
 
     // 2. CoTaskMemAlloc / Realloc / Free & CoGetMalloc
     void* mem = OLE::InvokeCoTaskMemAlloc(64U).value();
@@ -317,10 +360,11 @@ TEST(Func_ComOle, Ole32GuidMemoryStreamStorageMonikerAndPropVariant)
     mem = OLE::InvokeCoTaskMemRealloc(mem, 256U).value();
     ASSERT_NE(mem, nullptr);
     EXPECT_EQ(static_cast<const std::uint8_t*>(mem)[63], 0x5AU);
-    static_cast<void>(OLE::InvokeCoTaskMemFree(mem));
+    T::ExpectVoidOk(OLE::InvokeCoTaskMemFree(mem), "Ole32::CoTaskMemFree[mem]");
 
-    LocalIMalloc* mallocObj = nullptr;
-    ASSERT_EQ(OLE::InvokeCoGetMalloc(1U, &mallocObj).value(), S_OK);
+    void* mallocRaw = nullptr;
+    ASSERT_EQ(OLE::InvokeCoGetMalloc(1U, &mallocRaw).value(), S_OK);
+    auto* mallocObj = static_cast<LocalIMalloc*>(mallocRaw);
     ASSERT_NE(mallocObj, nullptr);
     void* mPtr = mallocObj->Alloc(128U);
     ASSERT_NE(mPtr, nullptr);
@@ -333,8 +377,9 @@ TEST(Func_ComOle, Ole32GuidMemoryStreamStorageMonikerAndPropVariant)
     mallocObj->Release();
 
     // 3. CreateStreamOnHGlobal + GetHGlobalFromStream byte-exact IStream round-trip
-    LocalIStream* stm = nullptr;
-    ASSERT_EQ(OLE::InvokeCreateStreamOnHGlobal(nullptr, TRUE, &stm).value(), S_OK);
+    void* stmRaw = nullptr;
+    ASSERT_EQ(OLE::InvokeCreateStreamOnHGlobal(nullptr, TRUE, &stmRaw).value(), S_OK);
+    auto* stm = static_cast<LocalIStream*>(stmRaw);
     ASSERT_NE(stm, nullptr);
     const char payload[] = "CBNT_COM_STREAM_42";
     std::uint32_t written = 0U;
@@ -365,8 +410,9 @@ TEST(Func_ComOle, Ole32GuidMemoryStreamStorageMonikerAndPropVariant)
     stm->Release();
 
     // 4. In-memory Compound Storage (ILockBytes + StgCreateDocfileOnILockBytes + ClassStg + FmtUserTypeStg)
-    LocalIUnknown* lockBytes = nullptr;
-    ASSERT_EQ(OLE::InvokeCreateILockBytesOnHGlobal(nullptr, TRUE, &lockBytes).value(), S_OK);
+    void* lockBytesRaw = nullptr;
+    ASSERT_EQ(OLE::InvokeCreateILockBytesOnHGlobal(nullptr, TRUE, &lockBytesRaw).value(), S_OK);
+    auto* lockBytes = static_cast<LocalIUnknown*>(lockBytesRaw);
     ASSERT_NE(lockBytes, nullptr);
     HGLOBAL hLb = nullptr;
     ASSERT_EQ(OLE::InvokeGetHGlobalFromILockBytes(lockBytes, &hLb).value(), S_OK);
@@ -392,7 +438,7 @@ TEST(Func_ComOle, Ole32GuidMemoryStreamStorageMonikerAndPropVariant)
     EXPECT_EQ(cfOut, 1U);
     ASSERT_NE(utOut, nullptr);
     EXPECT_STREQ(utOut, L"CbNtTestDoc");
-    static_cast<void>(OLE::InvokeCoTaskMemFree(utOut));
+    T::ExpectVoidOk(OLE::InvokeCoTaskMemFree(utOut), "Ole32::CoTaskMemFree[utOut]");
 
     // Property storage name conversion + StgCreatePropSetStg / StgCreatePropStg
     wchar_t propStgName[64]{};
@@ -410,11 +456,13 @@ TEST(Func_ComOle, Ole32GuidMemoryStreamStorageMonikerAndPropVariant)
     ASSERT_EQ(memStg->CreateStream(L"PropData", kStgmCreate | kStgmReadWrite | kStgmShareExclusive, 0U, 0U, &subStm), S_OK);
     ASSERT_NE(subStm, nullptr);
     void* propStg = nullptr;
-    if (OLE::InvokeStgCreatePropStg(subStm, &kFmtIdTest, &g1, 0U, 0U, &propStg).value() == S_OK && propStg != nullptr)
+    const auto rCreatePropStg = OLE::InvokeStgCreatePropStg(subStm, &kFmtIdTest, &g1, 0U, 0U, &propStg);
+    if (rCreatePropStg.has_value() && *rCreatePropStg == S_OK && propStg != nullptr)
     {
         static_cast<LocalIUnknown*>(propStg)->Release();
         void* propStgReopen = nullptr;
-        if (OLE::InvokeStgOpenPropStg(subStm, &kFmtIdTest, 0U, 0U, &propStgReopen).value() == S_OK && propStgReopen != nullptr)
+        const auto rOpenPropStg = OLE::InvokeStgOpenPropStg(subStm, &kFmtIdTest, 0U, 0U, &propStgReopen);
+        if (rOpenPropStg.has_value() && *rOpenPropStg == S_OK && propStgReopen != nullptr)
         {
             static_cast<LocalIUnknown*>(propStgReopen)->Release();
         }
@@ -484,26 +532,35 @@ TEST(Func_ComOle, Ole32GuidMemoryStreamStorageMonikerAndPropVariant)
     EXPECT_EQ(pvArr[0].vt, kVtEmpty);
 
     // 7. Monikers & AdviseHolders
-    LocalIUnknown* bindCtx = nullptr;
-    ASSERT_EQ(OLE::InvokeCreateBindCtx(0U, &bindCtx).value(), S_OK);
+    void* bindCtxRaw = nullptr;
+    ASSERT_EQ(OLE::InvokeCreateBindCtx(0U, &bindCtxRaw).value(), S_OK);
+    auto* bindCtx = static_cast<LocalIUnknown*>(bindCtxRaw);
     ASSERT_NE(bindCtx, nullptr);
 
-    LocalIUnknown* fileMk = nullptr;
-    ASSERT_EQ(OLE::InvokeCreateFileMoniker(L"C:\\CbNt\\Virtual.bin", &fileMk).value(), S_OK);
-    LocalIUnknown* itemMk = nullptr;
-    ASSERT_EQ(OLE::InvokeCreateItemMoniker(L"!", L"Item1", &itemMk).value(), S_OK);
-    LocalIUnknown* compMk = nullptr;
-    ASSERT_EQ(OLE::InvokeCreateGenericComposite(fileMk, itemMk, &compMk).value(), S_OK);
-    LocalIUnknown* antiMk = nullptr;
-    ASSERT_EQ(OLE::InvokeCreateAntiMoniker(&antiMk).value(), S_OK);
-    LocalIUnknown* clsMk = nullptr;
-    ASSERT_EQ(OLE::InvokeCreateClassMoniker(&g1, &clsMk).value(), S_OK);
-    LocalIUnknown* ptrMk = nullptr;
-    ASSERT_EQ(OLE::InvokeCreatePointerMoniker(bindCtx, &ptrMk).value(), S_OK);
-    LocalIUnknown* dataAdv = nullptr;
-    ASSERT_EQ(OLE::InvokeCreateDataAdviseHolder(&dataAdv).value(), S_OK);
-    LocalIUnknown* oleAdv = nullptr;
-    ASSERT_EQ(OLE::InvokeCreateOleAdviseHolder(&oleAdv).value(), S_OK);
+    void* fileMkRaw = nullptr;
+    ASSERT_EQ(OLE::InvokeCreateFileMoniker(L"C:\\CbNt\\Virtual.bin", &fileMkRaw).value(), S_OK);
+    auto* fileMk = static_cast<LocalIUnknown*>(fileMkRaw);
+    void* itemMkRaw = nullptr;
+    ASSERT_EQ(OLE::InvokeCreateItemMoniker(L"!", L"Item1", &itemMkRaw).value(), S_OK);
+    auto* itemMk = static_cast<LocalIUnknown*>(itemMkRaw);
+    void* compMkRaw = nullptr;
+    ASSERT_EQ(OLE::InvokeCreateGenericComposite(fileMk, itemMk, &compMkRaw).value(), S_OK);
+    auto* compMk = static_cast<LocalIUnknown*>(compMkRaw);
+    void* antiMkRaw = nullptr;
+    ASSERT_EQ(OLE::InvokeCreateAntiMoniker(&antiMkRaw).value(), S_OK);
+    auto* antiMk = static_cast<LocalIUnknown*>(antiMkRaw);
+    void* clsMkRaw = nullptr;
+    ASSERT_EQ(OLE::InvokeCreateClassMoniker(&g1, &clsMkRaw).value(), S_OK);
+    auto* clsMk = static_cast<LocalIUnknown*>(clsMkRaw);
+    void* ptrMkRaw = nullptr;
+    ASSERT_EQ(OLE::InvokeCreatePointerMoniker(bindCtx, &ptrMkRaw).value(), S_OK);
+    auto* ptrMk = static_cast<LocalIUnknown*>(ptrMkRaw);
+    void* dataAdvRaw = nullptr;
+    ASSERT_EQ(OLE::InvokeCreateDataAdviseHolder(&dataAdvRaw).value(), S_OK);
+    auto* dataAdv = static_cast<LocalIUnknown*>(dataAdvRaw);
+    void* oleAdvRaw = nullptr;
+    ASSERT_EQ(OLE::InvokeCreateOleAdviseHolder(&oleAdvRaw).value(), S_OK);
+    auto* oleAdv = static_cast<LocalIUnknown*>(oleAdvRaw);
 
     oleAdv->Release();
     dataAdv->Release();
@@ -635,25 +692,28 @@ TEST(Func_ComOle, ComBaseHStringCompleteFamilyTwinsAndErrorInfo)
     EXPECT_EQ(std::memcmp(&cbG, &cbGBack, sizeof(cbG)), 0);
     wchar_t* cbClsidStr = nullptr;
     ASSERT_EQ(CB::InvokeStringFromCLSID(&cbG, &cbClsidStr).value(), S_OK);
-    static_cast<void>(CB::InvokeCoTaskMemFree(cbClsidStr));
+    T::ExpectVoidOk(CB::InvokeCoTaskMemFree(cbClsidStr), "ComBase::CoTaskMemFree[clsid]");
     wchar_t* cbIidStr = nullptr;
     ASSERT_EQ(CB::InvokeStringFromIID(&cbG, &cbIidStr).value(), S_OK);
     LocalGuid cbIidBack{};
     ASSERT_EQ(CB::InvokeIIDFromString(cbIidStr, &cbIidBack).value(), S_OK);
-    static_cast<void>(CB::InvokeCoTaskMemFree(cbIidStr));
+    T::ExpectVoidOk(CB::InvokeCoTaskMemFree(cbIidStr), "ComBase::CoTaskMemFree[iid]");
 
     void* cbMem = CB::InvokeCoTaskMemAlloc(32U).value();
     ASSERT_NE(cbMem, nullptr);
     cbMem = CB::InvokeCoTaskMemRealloc(cbMem, 96U).value();
     ASSERT_NE(cbMem, nullptr);
-    static_cast<void>(CB::InvokeCoTaskMemFree(cbMem));
+    T::ExpectVoidOk(CB::InvokeCoTaskMemFree(cbMem), "ComBase::CoTaskMemFree[mem]");
 
-    LocalIMalloc* cbMalloc = nullptr;
-    ASSERT_EQ(CB::InvokeCoGetMalloc(1U, &cbMalloc).value(), S_OK);
-    cbMalloc->Release();
+    void* cbMallocRaw = nullptr;
+    ASSERT_EQ(CB::InvokeCoGetMalloc(1U, &cbMallocRaw).value(), S_OK);
+    ASSERT_NE(cbMallocRaw, nullptr);
+    static_cast<LocalIMalloc*>(cbMallocRaw)->Release();
 
-    LocalIStream* cbStm = nullptr;
-    ASSERT_EQ(CB::InvokeCreateStreamOnHGlobal(nullptr, TRUE, &cbStm).value(), S_OK);
+    void* cbStmRaw = nullptr;
+    ASSERT_EQ(CB::InvokeCreateStreamOnHGlobal(nullptr, TRUE, &cbStmRaw).value(), S_OK);
+    auto* cbStm = static_cast<LocalIStream*>(cbStmRaw);
+    ASSERT_NE(cbStm, nullptr);
     HGLOBAL cbHMem = nullptr;
     ASSERT_EQ(CB::InvokeGetHGlobalFromStream(cbStm, &cbHMem).value(), S_OK);
     EXPECT_NE(cbHMem, nullptr);
@@ -672,8 +732,8 @@ TEST(Func_ComOle, ComBaseHStringCompleteFamilyTwinsAndErrorInfo)
     EXPECT_EQ(CB::InvokeRoGetErrorReportingFlags(&errFlags).value(), S_OK);
     void* errMsg = nullptr;
     ASSERT_EQ(CB::InvokeWindowsCreateString(L"CbNtTestOriginate", 17U, &errMsg).value(), S_OK);
-    EXPECT_NE(CB::InvokeRoOriginateError(E_INVALIDARG, errMsg).value(), 0U);
-    EXPECT_NE(CB::InvokeRoTransformError(E_INVALIDARG, static_cast<std::uint32_t>(E_FAIL), errMsg).value(), 0U);
+    EXPECT_NE(CB::InvokeRoOriginateError(E_INVALIDARG, errMsg).value(), 0);
+    EXPECT_NE(CB::InvokeRoTransformError(E_INVALIDARG, E_FAIL, errMsg).value(), 0);
     EXPECT_NE(CB::InvokeRoOriginateErrorW(E_FAIL, 12U, L"CbNtTestErrW").value(), 0);
 
     void* restrictedErr = nullptr;
@@ -683,7 +743,7 @@ TEST(Func_ComOle, ComBaseHStringCompleteFamilyTwinsAndErrorInfo)
         EXPECT_EQ(CB::InvokeSetRestrictedErrorInfo(restrictedErr).value(), S_OK);
         static_cast<LocalIUnknown*>(restrictedErr)->Release();
     }
-    static_cast<void>(CB::InvokeRoClearError());
+    T::ExpectVoidOk(CB::InvokeRoClearError(), "ComBase::RoClearError");
     EXPECT_EQ(CB::InvokeWindowsDeleteString(errMsg).value(), S_OK);
 
     EXPECT_LE(leakGuard.DeltaHandles(), 64);

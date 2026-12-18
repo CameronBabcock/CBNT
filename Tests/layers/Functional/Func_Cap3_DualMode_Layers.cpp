@@ -69,7 +69,7 @@ TEST(Func_Cap3_DualMode_Layers, KernelBaseAndKernel32SecondModes)
         EXPECT_GE(*p, 0);
         EXPECT_LT(*p, 1024);
     }
-    ExpectValNe(KB::InvokeGetDeveloperDriveEnablementState(), 0xFFFFFFFFULL, "GetDeveloperDriveEnablementState[2]");
+    { const auto dd = KB::InvokeGetDeveloperDriveEnablementState(); ASSERT_TRUE(dd.has_value()) << "GetDeveloperDriveEnablementState[2]"; EXPECT_LE(static_cast<std::uint32_t>(*dd), 4U); }
     ExpectVoidOk(KB::InvokeGetFeatureTogglesChangeToken(), "GetFeatureTogglesChangeToken[2]");
     ExpectBoolFlag(KB::InvokeGetIsEdpEnabled(), "GetIsEdpEnabled[2]");
     ExpectBoolFlag(KB::InvokeGetIsWdagEnabled(), "GetIsWdagEnabled[2]");
@@ -169,7 +169,7 @@ TEST(Func_Cap3_DualMode_Layers, UserGdiSecCryptoComShellNetSecondModes)
         MSG msg{};
         EXPECT_NE(::PeekMessageW(&msg, nullptr, WM_USER + 81U, WM_USER + 81U, PM_REMOVE), 0);
     }
-    ExpectValNe(GDI::InvokeNtGdiDdQueryVisRgnUniqueness(), 0xFFFFFFFFFFFFFFFFULL, "GDI::NtGdiDdQueryVisRgnUniqueness[2]");
+    { const auto vu = GDI::InvokeNtGdiDdQueryVisRgnUniqueness(); ASSERT_TRUE(vu.has_value()) << "GDI::NtGdiDdQueryVisRgnUniqueness[2]"; EXPECT_EQ(static_cast<std::uint64_t>(*vu) & ~0xFFFFFFFFULL, 0ULL); }
 
     // User32 >=1-param negative boundaries (7)
     ExpectBoolFalse(U32::InvokeDdeDisconnectList(nullptr), "DdeDisconnectList[null]");
@@ -238,14 +238,25 @@ TEST(Func_Cap3_DualMode_Layers, UserGdiSecCryptoComShellNetSecondModes)
         ASSERT_TRUE(relR.has_value());
         EXPECT_LT(*relR, *addR);
     }
+    // Ensure rpcrt4!PerformRpcInitialization() has created hRpcHeap before calling I_RpcTransGetThreadEvent
+    // (which allocates a per-thread RPC object via RpcpAllocate even when this test runs first/alone).
+    {
+        std::array<std::uint16_t, 8U> protSeq{ u'n', u'c', u'a', u'l', u'r', u'p', u'c', 0U };
+        std::uint16_t* initSb = nullptr;
+        ExpectValEq(RPC::InvokeRpcStringBindingComposeW(nullptr, protSeq.data(), nullptr, nullptr, nullptr, &initSb), 0ULL, "RpcStringBindingComposeW[init_rpc_heap]");
+        if (initSb != nullptr)
+        {
+            ExpectValEq(RPC::InvokeRpcStringFreeW(&initSb), 0ULL, "RpcStringFreeW[init_rpc_heap]");
+        }
+    }
     ExpectValEq(RPC::InvokeI_RpcGetCurrentCallHandle(), 0ULL, "I_RpcGetCurrentCallHandle[2]");
-    ExpectValNe(RPC::InvokeI_RpcTransGetThreadEvent(), 0xFFFFFFFFFFFFFFFFULL, "I_RpcTransGetThreadEvent[2]");
-    ExpectValNe(RPC::InvokeI_RpcTransGetThreadEventThreadOptional(), 0xFFFFFFFFFFFFFFFFULL, "I_RpcTransGetThreadEventThreadOptional[2]");
+    { const auto ev = RPC::InvokeI_RpcTransGetThreadEvent(); ASSERT_TRUE(ev.has_value()) << "I_RpcTransGetThreadEvent[2]"; EXPECT_EQ(*ev & 3U, 0U); }
+    { const auto ev = RPC::InvokeI_RpcTransGetThreadEventThreadOptional(); ASSERT_TRUE(ev.has_value()) << "I_RpcTransGetThreadEventThreadOptional[2]"; EXPECT_EQ(*ev & 3U, 0U); }
     ExpectValEq(RPC::InvokeRpcSsGetThreadHandle(), 0ULL, "RpcSsGetThreadHandle[2]");
-    ExpectValNe(RPC::InvokeNdrpReleaseTypeGenCookie(0U), 0xFFFFFFFFFFFFFFFFULL, "NdrpReleaseTypeGenCookie[0]");
+    ExpectStatusZeroOrNeg(RPC::InvokeNdrpReleaseTypeGenCookie(0U), "NdrpReleaseTypeGenCookie[0]");
     {
         std::array<std::uint32_t, 4U> fakeEpInq{};
-        void* pFakeEpInq = fakeEpInq.data();
+        void** pFakeEpInq = std::bit_cast<void**>(fakeEpInq.data());
         ExpectValEq(RPC::InvokeRpcMgmtEpEltInqDone(&pFakeEpInq), 87ULL, "RpcMgmtEpEltInqDone[invalid_magic]");
     }
 
@@ -335,7 +346,7 @@ TEST(Func_Cap3_DualMode_Layers, UserGdiSecCryptoComShellNetSecondModes)
     std::array<void*, 64U> dummyNiPtrs{};
     ExpectVoidOk(DNS::InvokeNetInfo_Clean(dummyNiPtrs.data(), 0), "NetInfo_Clean[dummy]");
     ExpectVoidOk(DNS::InvokeNetInfo_Free(nullptr), "NetInfo_Free[null]");
-    ExpectValNe(DNS::InvokeNetInfo_GetAdapterByAddress(0U, nullptr, 0), 0xFFFFFFFFFFFFFFFFULL, "NetInfo_GetAdapterByAddress[null]");
+    { const auto ai = DNS::InvokeNetInfo_GetAdapterByAddress(0U, nullptr, 0); ASSERT_TRUE(ai.has_value()) << "NetInfo_GetAdapterByAddress[null]"; EXPECT_GE(*ai, -1); EXPECT_LT(*ai, 4096); }
     ExpectBoolFlag(DNS::InvokeNetInfo_IsTcpipConfigChange(0U), "NetInfo_IsTcpipConfigChange[0]");
     ExpectVoidOk(DNS::InvokeNetInfo_ResetServerPriorities(nullptr, 0), "NetInfo_ResetServerPriorities[null]");
     ExpectValIn(DNS::InvokeNetInfo_UpdateDnsInterfaceConfigChange(0U), { 0ULL, 87ULL, 120ULL }, "NetInfo_UpdateDnsInterfaceConfigChange[0]");

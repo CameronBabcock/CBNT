@@ -54,6 +54,14 @@
 #include <rpcndr.h>
 #include <midles.h>
 #include <roapi.h>
+#include <roerrorapi.h>
+#include <packagevirtualizationcontext.h>
+#include <propvarutil.h>
+#if defined(__has_include)
+#if __has_include(<sslprovider.h>)
+#include <sslprovider.h>
+#endif
+#endif
 #include <winstring.h>
 #include <ncrypt.h>
 #include <ncryptprotect.h>
@@ -132,12 +140,33 @@ enum class AbiCallConv : std::uint8_t
 };
 
 template <typename T>
+struct PtrDepth
+{
+    static constexpr std::size_t kValue = 0U;
+};
+
+template <typename T>
+struct PtrDepth<T*>
+{
+    static constexpr std::size_t kValue = 1U + PtrDepth<std::remove_cv_t<T>>::kValue;
+};
+
+template <typename T>
+struct PtrDepth<T&>
+{
+    static constexpr std::size_t kValue = 1U + PtrDepth<std::remove_cv_t<T>>::kValue;
+};
+
+template <typename T>
 struct AbiArgClass
 {
+    using Clean = std::remove_cv_t<T>;
     static constexpr bool kIsVoid = false;
-    static constexpr bool kIsFloat = std::is_floating_point_v<T>;
-    static constexpr std::size_t kSize = sizeof(T);
-    static constexpr std::size_t kX86Slot = (sizeof(T) <= 4U) ? 4U : ((sizeof(T) + 3U) & ~std::size_t{ 3U });
+    static constexpr bool kIsFloat = std::is_floating_point_v<Clean>;
+    static constexpr bool kIsPointer = (PtrDepth<Clean>::kValue > 0U);
+    static constexpr std::size_t kPtrDepth = PtrDepth<Clean>::kValue;
+    static constexpr std::size_t kSize = sizeof(Clean);
+    static constexpr std::size_t kX86Slot = (sizeof(Clean) <= 4U) ? 4U : ((sizeof(Clean) + 3U) & ~std::size_t{ 3U });
 };
 
 template <typename T>
@@ -150,6 +179,8 @@ struct AbiArgClass<void>
 {
     static constexpr bool kIsVoid = true;
     static constexpr bool kIsFloat = false;
+    static constexpr bool kIsPointer = false;
+    static constexpr std::size_t kPtrDepth = 0U;
     static constexpr std::size_t kSize = 0U;
     static constexpr std::size_t kX86Slot = 0U;
 };
@@ -158,10 +189,25 @@ template <typename A, typename B>
 inline constexpr bool kAbiTypeCompatible =
     (AbiArgClass<A>::kIsVoid == AbiArgClass<B>::kIsVoid) &&
     (AbiArgClass<A>::kIsFloat == AbiArgClass<B>::kIsFloat) &&
-    (AbiArgClass<A>::kX86Slot == AbiArgClass<B>::kX86Slot) &&
-    (sizeof(void*) == 8U
-        ? ((AbiArgClass<A>::kSize <= 8U && AbiArgClass<B>::kSize <= 8U) || AbiArgClass<A>::kSize == AbiArgClass<B>::kSize)
-        : (AbiArgClass<A>::kX86Slot == AbiArgClass<B>::kX86Slot));
+    (AbiArgClass<A>::kIsPointer == AbiArgClass<B>::kIsPointer) &&
+    (AbiArgClass<A>::kPtrDepth == AbiArgClass<B>::kPtrDepth) &&
+    (AbiArgClass<A>::kX86Slot == AbiArgClass<B>::kX86Slot);
+
+template <typename A, typename B>
+inline constexpr bool kAbiReturnCompatible =
+    kAbiTypeCompatible<A, B> &&
+    (AbiArgClass<A>::kSize == AbiArgClass<B>::kSize);
+
+// Negative meta-proofs: verify kAbiTypeCompatible / kAbiReturnCompatible reject real ABI bugs!
+static_assert(!kAbiTypeCompatible<std::uint32_t, void*>, "Must reject uint32_t vs void*!");
+static_assert(!kAbiTypeCompatible<std::uintptr_t, void*>, "Must reject uintptr_t vs void*!");
+static_assert(!kAbiTypeCompatible<void*, void**>, "Must reject T* vs T** indirection collapse!");
+static_assert(!kAbiReturnCompatible<std::int32_t, void*>, "Must reject int32_t vs void* return truncation!");
+static_assert(!kAbiReturnCompatible<std::uint8_t, std::int32_t>, "Must reject 1B vs 4B return width mismatch!");
+static_assert(!kAbiReturnCompatible<void, std::int32_t>, "Must reject void vs int32_t return mismatch!");
+#if defined(_M_AMD64) || defined(_M_ARM64)
+static_assert(!kAbiReturnCompatible<std::int32_t, std::uintptr_t>, "Must reject 32-bit BOOL widened to 64-bit uintptr_t!");
+#endif
 
 template <typename T>
 struct FnAbiTraits;
@@ -223,7 +269,7 @@ struct AbiCompatibleFn
         {
             return false;
         }
-        else if constexpr (!kAbiTypeCompatible<typename A::Ret, typename B::Ret>)
+        else if constexpr (!kAbiReturnCompatible<typename A::Ret, typename B::Ret>)
         {
             return false;
         }
@@ -1819,7 +1865,7 @@ static_assert(AbiCompatibleFn<CbNt::Layers::UcrtBase::TFn_o_wmemcpy_s, CbNt::Lay
 static_assert(AbiCompatibleFn<CbNt::Layers::UcrtBase::TFn_o_wmemmove_s, CbNt::Layers::UcrtBase::TFnwmemmove_s>::value, "OneCore _o_ alias ABI mismatch: TFn_o_wmemmove_s vs TFnwmemmove_s");
 
 // ---------------------------------------------------------------------------
-// 3. Official Windows 11 SDK 10.0.26100.0 compiler AST proofs (6299 static_asserts)
+// 3. Official Windows 11 SDK 10.0.26100.0 compiler AST proofs (6332 static_asserts)
 // ---------------------------------------------------------------------------
 #pragma warning(push)
 #pragma warning(disable : 4995 4996)
@@ -5444,6 +5490,9 @@ static_assert(AbiCompatibleFn<CbNt::Layers::KernelBase::TFnlstrlenW, decltype(&:
 #if !defined(ActivateActCtx)
 static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnActivateActCtx, decltype(&::ActivateActCtx)>::value, "SDK AST ABI mismatch: Kernel32::TFnActivateActCtx vs ::ActivateActCtx");
 #endif
+#if !defined(ActivatePackageVirtualizationContext)
+static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnActivatePackageVirtualizationContext, decltype(&::ActivatePackageVirtualizationContext)>::value, "SDK AST ABI mismatch: Kernel32::TFnActivatePackageVirtualizationContext vs ::ActivatePackageVirtualizationContext");
+#endif
 #if !defined(AddAtomA)
 static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnAddAtomA, decltype(&::AddAtomA)>::value, "SDK AST ABI mismatch: Kernel32::TFnAddAtomA vs ::AddAtomA");
 #endif
@@ -5846,6 +5895,9 @@ static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnCreateNamedPipeA, declt
 #if !defined(CreateNamedPipeW)
 static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnCreateNamedPipeW, decltype(&::CreateNamedPipeW)>::value, "SDK AST ABI mismatch: Kernel32::TFnCreateNamedPipeW vs ::CreateNamedPipeW");
 #endif
+#if !defined(CreatePackageVirtualizationContext)
+static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnCreatePackageVirtualizationContext, decltype(&::CreatePackageVirtualizationContext)>::value, "SDK AST ABI mismatch: Kernel32::TFnCreatePackageVirtualizationContext vs ::CreatePackageVirtualizationContext");
+#endif
 #if !defined(CreatePipe)
 static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnCreatePipe, decltype(&::CreatePipe)>::value, "SDK AST ABI mismatch: Kernel32::TFnCreatePipe vs ::CreatePipe");
 #endif
@@ -5948,6 +6000,9 @@ static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnCreateWaitableTimerW, d
 #if !defined(DeactivateActCtx)
 static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnDeactivateActCtx, decltype(&::DeactivateActCtx)>::value, "SDK AST ABI mismatch: Kernel32::TFnDeactivateActCtx vs ::DeactivateActCtx");
 #endif
+#if !defined(DeactivatePackageVirtualizationContext)
+static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnDeactivatePackageVirtualizationContext, decltype(&::DeactivatePackageVirtualizationContext)>::value, "SDK AST ABI mismatch: Kernel32::TFnDeactivatePackageVirtualizationContext vs ::DeactivatePackageVirtualizationContext");
+#endif
 #if !defined(DebugActiveProcess)
 static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnDebugActiveProcess, decltype(&::DebugActiveProcess)>::value, "SDK AST ABI mismatch: Kernel32::TFnDebugActiveProcess vs ::DebugActiveProcess");
 #endif
@@ -6046,6 +6101,9 @@ static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnDosDateTimeToFileTime, 
 #endif
 #if !defined(DuplicateHandle)
 static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnDuplicateHandle, decltype(&::DuplicateHandle)>::value, "SDK AST ABI mismatch: Kernel32::TFnDuplicateHandle vs ::DuplicateHandle");
+#endif
+#if !defined(DuplicatePackageVirtualizationContext)
+static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnDuplicatePackageVirtualizationContext, decltype(&::DuplicatePackageVirtualizationContext)>::value, "SDK AST ABI mismatch: Kernel32::TFnDuplicatePackageVirtualizationContext vs ::DuplicatePackageVirtualizationContext");
 #endif
 #if !defined(EnableProcessOptionalXStateFeatures)
 static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnEnableProcessOptionalXStateFeatures, decltype(&::EnableProcessOptionalXStateFeatures)>::value, "SDK AST ABI mismatch: Kernel32::TFnEnableProcessOptionalXStateFeatures vs ::EnableProcessOptionalXStateFeatures");
@@ -6563,6 +6621,9 @@ static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnGetCurrentPackageInfo, 
 #if !defined(GetCurrentPackagePath)
 static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnGetCurrentPackagePath, decltype(&::GetCurrentPackagePath)>::value, "SDK AST ABI mismatch: Kernel32::TFnGetCurrentPackagePath vs ::GetCurrentPackagePath");
 #endif
+#if !defined(GetCurrentPackageVirtualizationContext)
+static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnGetCurrentPackageVirtualizationContext, decltype(&::GetCurrentPackageVirtualizationContext)>::value, "SDK AST ABI mismatch: Kernel32::TFnGetCurrentPackageVirtualizationContext vs ::GetCurrentPackageVirtualizationContext");
+#endif
 #if !defined(GetCurrentProcess)
 static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnGetCurrentProcess, decltype(&::GetCurrentProcess)>::value, "SDK AST ABI mismatch: Kernel32::TFnGetCurrentProcess vs ::GetCurrentProcess");
 #endif
@@ -7018,6 +7079,9 @@ static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnGetProcessWorkingSetSiz
 #endif
 #if !defined(GetProcessWorkingSetSizeEx)
 static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnGetProcessWorkingSetSizeEx, decltype(&::GetProcessWorkingSetSizeEx)>::value, "SDK AST ABI mismatch: Kernel32::TFnGetProcessWorkingSetSizeEx vs ::GetProcessWorkingSetSizeEx");
+#endif
+#if !defined(GetProcessesInVirtualizationContext)
+static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnGetProcessesInVirtualizationContext, decltype(&::GetProcessesInVirtualizationContext)>::value, "SDK AST ABI mismatch: Kernel32::TFnGetProcessesInVirtualizationContext vs ::GetProcessesInVirtualizationContext");
 #endif
 #if !defined(GetProcessorSystemCycleTime)
 static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnGetProcessorSystemCycleTime, decltype(&::GetProcessorSystemCycleTime)>::value, "SDK AST ABI mismatch: Kernel32::TFnGetProcessorSystemCycleTime vs ::GetProcessorSystemCycleTime");
@@ -8023,6 +8087,9 @@ static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnReleaseActCtx, decltype
 #endif
 #if !defined(ReleaseMutex)
 static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnReleaseMutex, decltype(&::ReleaseMutex)>::value, "SDK AST ABI mismatch: Kernel32::TFnReleaseMutex vs ::ReleaseMutex");
+#endif
+#if !defined(ReleasePackageVirtualizationContext)
+static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnReleasePackageVirtualizationContext, decltype(&::ReleasePackageVirtualizationContext)>::value, "SDK AST ABI mismatch: Kernel32::TFnReleasePackageVirtualizationContext vs ::ReleasePackageVirtualizationContext");
 #endif
 #if !defined(ReleasePseudoConsole)
 static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnReleasePseudoConsole, decltype(&::ReleasePseudoConsole)>::value, "SDK AST ABI mismatch: Kernel32::TFnReleasePseudoConsole vs ::ReleasePseudoConsole");
@@ -15683,6 +15750,9 @@ static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnFreePropVariantArray, de
 #if !defined(GetHGlobalFromStream)
 static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnGetHGlobalFromStream, decltype(&::GetHGlobalFromStream)>::value, "SDK AST ABI mismatch: ComBase::TFnGetHGlobalFromStream vs ::GetHGlobalFromStream");
 #endif
+#if !defined(GetRestrictedErrorInfo)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnGetRestrictedErrorInfo, decltype(&::GetRestrictedErrorInfo)>::value, "SDK AST ABI mismatch: ComBase::TFnGetRestrictedErrorInfo vs ::GetRestrictedErrorInfo");
+#endif
 #if !defined(IIDFromString)
 static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnIIDFromString, decltype(&::IIDFromString)>::value, "SDK AST ABI mismatch: ComBase::TFnIIDFromString vs ::IIDFromString");
 #endif
@@ -15694,6 +15764,69 @@ static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnPropVariantClear, declty
 #endif
 #if !defined(PropVariantCopy)
 static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnPropVariantCopy, decltype(&::PropVariantCopy)>::value, "SDK AST ABI mismatch: ComBase::TFnPropVariantCopy vs ::PropVariantCopy");
+#endif
+#if !defined(RoActivateInstance)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnRoActivateInstance, decltype(&::RoActivateInstance)>::value, "SDK AST ABI mismatch: ComBase::TFnRoActivateInstance vs ::RoActivateInstance");
+#endif
+#if !defined(RoCaptureErrorContext)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnRoCaptureErrorContext, decltype(&::RoCaptureErrorContext)>::value, "SDK AST ABI mismatch: ComBase::TFnRoCaptureErrorContext vs ::RoCaptureErrorContext");
+#endif
+#if !defined(RoFailFastWithErrorContext)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnRoFailFastWithErrorContext, decltype(&::RoFailFastWithErrorContext)>::value, "SDK AST ABI mismatch: ComBase::TFnRoFailFastWithErrorContext vs ::RoFailFastWithErrorContext");
+#endif
+#if !defined(RoGetActivationFactory)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnRoGetActivationFactory, decltype(&::RoGetActivationFactory)>::value, "SDK AST ABI mismatch: ComBase::TFnRoGetActivationFactory vs ::RoGetActivationFactory");
+#endif
+#if !defined(RoGetApartmentIdentifier)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnRoGetApartmentIdentifier, decltype(&::RoGetApartmentIdentifier)>::value, "SDK AST ABI mismatch: ComBase::TFnRoGetApartmentIdentifier vs ::RoGetApartmentIdentifier");
+#endif
+#if !defined(RoGetErrorReportingFlags)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnRoGetErrorReportingFlags, decltype(&::RoGetErrorReportingFlags)>::value, "SDK AST ABI mismatch: ComBase::TFnRoGetErrorReportingFlags vs ::RoGetErrorReportingFlags");
+#endif
+#if !defined(RoGetMatchingRestrictedErrorInfo)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnRoGetMatchingRestrictedErrorInfo, decltype(&::RoGetMatchingRestrictedErrorInfo)>::value, "SDK AST ABI mismatch: ComBase::TFnRoGetMatchingRestrictedErrorInfo vs ::RoGetMatchingRestrictedErrorInfo");
+#endif
+#if !defined(RoInitialize)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnRoInitialize, decltype(&::RoInitialize)>::value, "SDK AST ABI mismatch: ComBase::TFnRoInitialize vs ::RoInitialize");
+#endif
+#if !defined(RoInspectCapturedStackBackTrace)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnRoInspectCapturedStackBackTrace, decltype(&::RoInspectCapturedStackBackTrace)>::value, "SDK AST ABI mismatch: ComBase::TFnRoInspectCapturedStackBackTrace vs ::RoInspectCapturedStackBackTrace");
+#endif
+#if !defined(RoInspectThreadErrorInfo)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnRoInspectThreadErrorInfo, decltype(&::RoInspectThreadErrorInfo)>::value, "SDK AST ABI mismatch: ComBase::TFnRoInspectThreadErrorInfo vs ::RoInspectThreadErrorInfo");
+#endif
+#if !defined(RoOriginateError)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnRoOriginateError, decltype(&::RoOriginateError)>::value, "SDK AST ABI mismatch: ComBase::TFnRoOriginateError vs ::RoOriginateError");
+#endif
+#if !defined(RoOriginateLanguageException)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnRoOriginateLanguageException, decltype(&::RoOriginateLanguageException)>::value, "SDK AST ABI mismatch: ComBase::TFnRoOriginateLanguageException vs ::RoOriginateLanguageException");
+#endif
+#if !defined(RoRegisterActivationFactories)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnRoRegisterActivationFactories, decltype(&::RoRegisterActivationFactories)>::value, "SDK AST ABI mismatch: ComBase::TFnRoRegisterActivationFactories vs ::RoRegisterActivationFactories");
+#endif
+#if !defined(RoReportFailedDelegate)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnRoReportFailedDelegate, decltype(&::RoReportFailedDelegate)>::value, "SDK AST ABI mismatch: ComBase::TFnRoReportFailedDelegate vs ::RoReportFailedDelegate");
+#endif
+#if !defined(RoReportUnhandledError)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnRoReportUnhandledError, decltype(&::RoReportUnhandledError)>::value, "SDK AST ABI mismatch: ComBase::TFnRoReportUnhandledError vs ::RoReportUnhandledError");
+#endif
+#if !defined(RoResolveRestrictedErrorInfoReference)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnRoResolveRestrictedErrorInfoReference, decltype(&::RoResolveRestrictedErrorInfoReference)>::value, "SDK AST ABI mismatch: ComBase::TFnRoResolveRestrictedErrorInfoReference vs ::RoResolveRestrictedErrorInfoReference");
+#endif
+#if !defined(RoRevokeActivationFactories)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnRoRevokeActivationFactories, decltype(&::RoRevokeActivationFactories)>::value, "SDK AST ABI mismatch: ComBase::TFnRoRevokeActivationFactories vs ::RoRevokeActivationFactories");
+#endif
+#if !defined(RoSetErrorReportingFlags)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnRoSetErrorReportingFlags, decltype(&::RoSetErrorReportingFlags)>::value, "SDK AST ABI mismatch: ComBase::TFnRoSetErrorReportingFlags vs ::RoSetErrorReportingFlags");
+#endif
+#if !defined(RoTransformError)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnRoTransformError, decltype(&::RoTransformError)>::value, "SDK AST ABI mismatch: ComBase::TFnRoTransformError vs ::RoTransformError");
+#endif
+#if !defined(RoTransformErrorW)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnRoTransformErrorW, decltype(&::RoTransformErrorW)>::value, "SDK AST ABI mismatch: ComBase::TFnRoTransformErrorW vs ::RoTransformErrorW");
+#endif
+#if !defined(RoUnregisterForApartmentShutdown)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnRoUnregisterForApartmentShutdown, decltype(&::RoUnregisterForApartmentShutdown)>::value, "SDK AST ABI mismatch: ComBase::TFnRoUnregisterForApartmentShutdown vs ::RoUnregisterForApartmentShutdown");
 #endif
 #if !defined(StringFromCLSID)
 static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnStringFromCLSID, decltype(&::StringFromCLSID)>::value, "SDK AST ABI mismatch: ComBase::TFnStringFromCLSID vs ::StringFromCLSID");
@@ -20549,6 +20682,18 @@ static_assert(AbiCompatibleFn<CbNt::Layers::SecHost::TFnConvertSecurityDescripto
 #if !defined(ConvertStringSecurityDescriptorToSecurityDescriptorW)
 static_assert(AbiCompatibleFn<CbNt::Layers::SecHost::TFnConvertStringSecurityDescriptorToSecurityDescriptorW, decltype(&::ConvertStringSecurityDescriptorToSecurityDescriptorW)>::value, "SDK AST ABI mismatch: SecHost::TFnConvertStringSecurityDescriptorToSecurityDescriptorW vs ::ConvertStringSecurityDescriptorToSecurityDescriptorW");
 #endif
+#if !defined(GetPointerFrameTouchpadInfoHistory)
+static_assert(AbiCompatibleFn<CbNt::Layers::User32::TFnGetPointerFrameTouchpadInfoHistory, decltype(&::GetPointerFrameTouchpadInfoHistory)>::value, "SDK AST ABI mismatch: User32::TFnGetPointerFrameTouchpadInfoHistory vs ::GetPointerFrameTouchpadInfoHistory");
+#endif
+#if !defined(FlsGetValue2)
+static_assert(AbiCompatibleFn<CbNt::Layers::Kernel32::TFnFlsGetValue2, decltype(&::FlsGetValue2)>::value, "SDK AST ABI mismatch: Kernel32::TFnFlsGetValue2 vs ::FlsGetValue2");
+#endif
+#if !defined(FlsGetValue2)
+static_assert(AbiCompatibleFn<CbNt::Layers::KernelBase::TFnFlsGetValue2, decltype(&::FlsGetValue2)>::value, "SDK AST ABI mismatch: KernelBase::TFnFlsGetValue2 vs ::FlsGetValue2");
+#endif
+#if !defined(RoOriginateErrorW)
+static_assert(AbiCompatibleFn<CbNt::Layers::ComBase::TFnRoOriginateErrorW, decltype(&::RoOriginateErrorW)>::value, "SDK AST ABI mismatch: ComBase::TFnRoOriginateErrorW vs ::RoOriginateErrorW");
+#endif
 #if !defined(QueryPerformanceCounter)
 static_assert(AbiCompatibleFn<CbNt::Layers::KernelBase::TFnQueryPerformanceCounter, decltype(&::QueryPerformanceCounter)>::value, "SDK AST ABI mismatch: KernelBase::TFnQueryPerformanceCounter vs ::QueryPerformanceCounter");
 #endif
@@ -22599,11 +22744,11 @@ static_assert(AbiCompatibleFn<CbNt::Native::TFnEtwCreateTraceInstanceId, decltyp
 
 inline constexpr std::size_t kForwarderProofCount = 516U;
 inline constexpr std::size_t kOneCoreAliasProofCount = 1060U;
-inline constexpr std::size_t kSdkAstProofCount = 6299U;
+inline constexpr std::size_t kSdkAstProofCount = 6332U;
 inline constexpr std::size_t kUcrtAstProofCount = 451U;
 inline constexpr std::size_t kNativeZwAliasProofCount = 490U;
 inline constexpr std::size_t kNativeEtwAstProofCount = 17U;
-inline constexpr std::size_t kTotalCompilerAstProofs = 8833U;
+inline constexpr std::size_t kTotalCompilerAstProofs = 8866U;
 } // namespace
 
 TEST(Light_FormalAbiProofs, CompilerAstEquivalenceVerified)

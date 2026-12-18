@@ -22,7 +22,7 @@ Ring -1 hypervisor call `HvCallSwitchVirtualAddressSpace` (call code `0x0001`) s
 | 1 | `inputPayload` | `HvInputSwitchVirtualAddressSpace` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=0B`, struct `HvInputSwitchVirtualAddressSpace`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0001U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0001U);
@@ -46,7 +46,7 @@ Ring -1 hypervisor call `HvCallFlushVirtualAddressSpace` (call code `0x0002`) fl
 | 1 | `inputPayload` | `HvInputFlushVirtualAddressSpace` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=0B`, struct `HvInputFlushVirtualAddressSpace`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0002U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0002U);
@@ -70,7 +70,7 @@ Ring -1 hypervisor call `HvCallFlushVirtualAddressList` (call code `0x0003`) flu
 | 1 | `inputPayload` | `HvInputFlushVirtualAddressList` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=8B`, struct `HvInputFlushVirtualAddressList`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0003U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0003U);
@@ -95,7 +95,7 @@ Ring -1 hypervisor call `HvCallGetLogicalProcessorRunTime` (call code `0x0004`) 
 | 2 | `outputPayload` | `HvOutputGetLogicalProcessorRunTime` | `out` | `32/32B` | Output payload buffer (`fixed=32B`, `repElem=0B`, struct `HvOutputGetLogicalProcessorRunTime`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_LP_INDEX`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_LP_INDEX`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0004U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0004U);
@@ -119,7 +119,7 @@ Ring -1 hypervisor call `HvCallUpdateHvClock` (call code `0x0005`) updates hyper
 | 1 | `inputPayload` | `HvInputUpdateHvClock` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputUpdateHvClock`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0005U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0005U);
@@ -141,7 +141,7 @@ Ring -1 hypervisor call `HvCallSwitchVirtualAddressSpaceEx` (call code `0x0006`)
 | 0 | `inputControl` | `HvCallInputControl` | `in` | `8/8B` | 64-bit hypercall input control in `RCX` encoding call code `0x0006`, fast-mode bit, and repeat count/start index. |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_OPERATION_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_OPERATION_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0006U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0006U);
@@ -164,7 +164,7 @@ Ring -1 hypervisor call `HvCallUpdateSecFw` (call code `0x0007`) updates sec fw 
 | 1 | `inputPayload` | `HvInputUpdateSecFw` | `in` | `32/32B` | Input payload (`fixed=32B`, `repElem=0B`, struct `HvInputUpdateSecFw`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0007U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0007U);
@@ -188,7 +188,7 @@ Ring -1 hypervisor call `HvCallNotifyLongSpinWait` (call code `0x0008`) dispatch
 | 1 | `inputPayload` | `HvInputNotifyLongSpinWait` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=0B`, struct `HvInputNotifyLongSpinWait`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0008U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0008U);
@@ -212,7 +212,7 @@ Ring -1 hypervisor call `HvCallParkLogicalProcessors` (call code `0x0009`) imple
 | 1 | `inputPayload` | `HvInputParkLogicalProcessors` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputParkLogicalProcessors`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0009U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0009U);
@@ -236,7 +236,7 @@ Ring -1 hypervisor call `HvCallInvokeHypervisorDebugger` (call code `0x000A`) in
 | 1 | `inputPayload` | `HvInputInvokeHypervisorDebugger` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputInvokeHypervisorDebugger`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x000AU, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x000AU);
@@ -260,7 +260,7 @@ Ring -1 hypervisor call `HvCallSendSyntheticClusterIpi` (call code `0x000B`) sen
 | 1 | `inputPayload` | `HvInputSendSyntheticClusterIpi` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputSendSyntheticClusterIpi`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x000BU, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x000BU);
@@ -284,7 +284,7 @@ Ring -1 hypervisor call `HvCallModifyVtlProtectionMask` (call code `0x000C`) mod
 | 1 | `inputPayload` | `HvInputModifyVtlProtectionMask` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=8B`, struct `HvInputModifyVtlProtectionMask`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x000CU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x000CU);
@@ -308,7 +308,7 @@ Ring -1 hypervisor call `HvCallEnablePartitionVtl` (call code `0x000D`) enables 
 | 1 | `inputPayload` | `HvInputEnablePartitionVtl` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputEnablePartitionVtl`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x000DU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x000DU);
@@ -332,7 +332,7 @@ Ring -1 hypervisor call `HvCallDisablePartitionVtl` (call code `0x000E`) disable
 | 1 | `inputPayload` | `HvInputDisablePartitionVtl` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputDisablePartitionVtl`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x000EU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x000EU);
@@ -356,7 +356,7 @@ Ring -1 hypervisor call `HvCallEnableVpVtl` (call code `0x000F`) enables virtual
 | 1 | `inputPayload` | `HvInputEnableVpVtl` | `in` | `240/240B` | Input payload (`fixed=240B`, `repElem=0B`, struct `HvInputEnableVpVtl`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x000FU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x000FU);
@@ -380,7 +380,7 @@ Ring -1 hypervisor call `HvCallDisableVpVtl` (call code `0x0010`) disables virtu
 | 1 | `inputPayload` | `HvInputDisableVpVtl` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputDisableVpVtl`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0010U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0010U);
@@ -403,7 +403,7 @@ Ring -1 hypervisor call `HvCallVtlCall` (call code `0x0011`) implements VTL call
 | 0 | `inputControl` | `HvCallInputControl` | `in` | `8/8B` | 64-bit hypercall input control in `RCX` encoding call code `0x0011`, fast-mode bit, and repeat count/start index. |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0011U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0011U);
@@ -424,7 +424,7 @@ Ring -1 hypervisor call `HvCallVtlReturn` (call code `0x0012`) implements VTL re
 | 0 | `inputControl` | `HvCallInputControl` | `in` | `8/8B` | 64-bit hypercall input control in `RCX` encoding call code `0x0012`, fast-mode bit, and repeat count/start index. |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0012U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0012U);
@@ -447,7 +447,7 @@ Ring -1 hypervisor call `HvCallFlushVirtualAddressSpaceEx` (call code `0x0013`) 
 | 1 | `inputPayload` | `HvInputFlushVirtualAddressSpaceEx` | `in` | `32/32B` | Input payload (`fixed=32B`, `repElem=0B`, struct `HvInputFlushVirtualAddressSpaceEx`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_CODE`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_CODE`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0013U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0013U);
@@ -471,7 +471,7 @@ Ring -1 hypervisor call `HvCallFlushVirtualAddressListEx` (call code `0x0014`) f
 | 1 | `inputPayload` | `HvInputFlushVirtualAddressListEx` | `in` | `32/32B` | Input payload (`fixed=32B`, `repElem=8B`, struct `HvInputFlushVirtualAddressListEx`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_CODE`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_CODE`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0014U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0014U);
@@ -495,7 +495,7 @@ Ring -1 hypervisor call `HvCallSendSyntheticClusterIpiEx` (call code `0x0015`) s
 | 1 | `inputPayload` | `HvInputSendSyntheticClusterIpiEx` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=0B`, struct `HvInputSendSyntheticClusterIpiEx`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_CODE`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_CODE`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0015U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0015U);
@@ -520,7 +520,7 @@ Ring -1 hypervisor call `HvCallGetHypervisorPatchInformation` (call code `0x0016
 | 2 | `outputPayload` | `HvOutputGetHypervisorPatchInformation` | `out` | `4096/4096B` | Output payload buffer (`fixed=4096B`, `repElem=0B`, struct `HvOutputGetHypervisorPatchInformation`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0016U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0016U);
@@ -545,7 +545,7 @@ Ring -1 hypervisor call `HvCallMapImagePages` (call code `0x0017`) maps image pa
 | 1 | `inputPayload` | `HvInputMapImagePages` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=8B`, struct `HvInputMapImagePages`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0017U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0017U);
@@ -569,7 +569,7 @@ Ring -1 hypervisor call `HvCallCommitImagePages` (call code `0x0018`) commits im
 | 1 | `inputPayload` | `HvInputCommitImagePages` | `in` | `40/40B` | Input payload (`fixed=40B`, `repElem=0B`, struct `HvInputCommitImagePages`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0018U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0018U);
@@ -593,7 +593,7 @@ Ring -1 hypervisor call `HvCallWritePerfRegister` (call code `0x001B`) writes pe
 | 1 | `inputPayload` | `HvInputWritePerfRegister` | `in` | `32/32B` | Input payload (`fixed=32B`, `repElem=0B`, struct `HvInputWritePerfRegister`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_LP_INDEX`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_LP_INDEX`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x001BU, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x001BU);
@@ -618,7 +618,7 @@ Ring -1 hypervisor call `HvCallReadPerfRegister` (call code `0x001C`) reads perf
 | 2 | `outputPayload` | `HvOutputReadPerfRegister` | `out` | `8/8B` | Output payload buffer (`fixed=8B`, `repElem=0B`, struct `HvOutputReadPerfRegister`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_LP_INDEX`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_LP_INDEX`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x001CU, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x001CU);
@@ -642,7 +642,7 @@ Ring -1 hypervisor call `HvCallFlushCache` (call code `0x001D`) flushes cache th
 | 0 | `inputControl` | `HvCallInputControl` | `in` | `8/8B` | 64-bit hypercall input control in `RCX` encoding call code `0x001D`, fast-mode bit, and repeat count/start index. |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x001DU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x001DU);
@@ -666,7 +666,7 @@ Ring -1 hypervisor call `HvCallCreatePartition` (call code `0x0040`) creates par
 | 2 | `outputPayload` | `HvOutputCreatePartition` | `out` | `8/8B` | Output payload buffer (`fixed=8B`, `repElem=0B`, struct `HvOutputCreatePartition`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0040U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0040U);
@@ -691,7 +691,7 @@ Ring -1 hypervisor call `HvCallInitializePartition` (call code `0x0041`) initial
 | 1 | `inputPayload` | `HvInputInitializePartition` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=0B`, struct `HvInputInitializePartition`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0041U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0041U);
@@ -715,7 +715,7 @@ Ring -1 hypervisor call `HvCallFinalizePartition` (call code `0x0042`) implement
 | 1 | `inputPayload` | `HvInputFinalizePartition` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=0B`, struct `HvInputFinalizePartition`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0042U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0042U);
@@ -739,7 +739,7 @@ Ring -1 hypervisor call `HvCallDeletePartition` (call code `0x0043`) deletes par
 | 1 | `inputPayload` | `HvInputDeletePartition` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=0B`, struct `HvInputDeletePartition`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0043U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0043U);
@@ -764,7 +764,7 @@ Ring -1 hypervisor call `HvCallGetPartitionProperty` (call code `0x0044`) retrie
 | 2 | `outputPayload` | `HvOutputGetPartitionProperty` | `out` | `8/8B` | Output payload buffer (`fixed=8B`, `repElem=0B`, struct `HvOutputGetPartitionProperty`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0044U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0044U);
@@ -789,7 +789,7 @@ Ring -1 hypervisor call `HvCallSetPartitionProperty` (call code `0x0045`) config
 | 1 | `inputPayload` | `HvInputSetPartitionProperty` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=0B`, struct `HvInputSetPartitionProperty`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0045U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0045U);
@@ -813,7 +813,7 @@ Ring -1 hypervisor call `HvCallGetPartitionId` (call code `0x0046`) retrieves pa
 | 1 | `outputPayload` | `HvOutputGetPartitionId` | `out` | `8/8B` | Output payload buffer (`fixed=8B`, `repElem=0B`, struct `HvOutputGetPartitionId`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0046U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0046U);
@@ -838,7 +838,7 @@ Ring -1 hypervisor call `HvCallGetNextChildPartition` (call code `0x0047`) retri
 | 2 | `outputPayload` | `HvOutputGetNextChildPartition` | `out` | `8/8B` | Output payload buffer (`fixed=8B`, `repElem=0B`, struct `HvOutputGetNextChildPartition`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0047U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0047U);
@@ -862,7 +862,7 @@ Ring -1 hypervisor call `HvCallDepositMemory` (call code `0x0048`) implements de
 | 1 | `inputPayload` | `HvInputDepositMemory` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=8B`, struct `HvInputDepositMemory`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0048U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0048U);
@@ -887,7 +887,7 @@ Ring -1 hypervisor call `HvCallWithdrawMemory` (call code `0x0049`) implements w
 | 2 | `outputPayload` | `void*` | `out` | `8/4B` | Output payload buffer (`fixed=0B`, `repElem=8B`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0049U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0049U);
@@ -912,7 +912,7 @@ Ring -1 hypervisor call `HvCallGetMemoryBalance` (call code `0x004A`) retrieves 
 | 2 | `outputPayload` | `HvOutputGetMemoryBalance` | `out` | `16/16B` | Output payload buffer (`fixed=16B`, `repElem=0B`, struct `HvOutputGetMemoryBalance`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x004AU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x004AU);
@@ -937,7 +937,7 @@ Ring -1 hypervisor call `HvCallMapGpaPages` (call code `0x004B`) maps GPA pages 
 | 1 | `inputPayload` | `HvInputMapGpaPages` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=8B`, struct `HvInputMapGpaPages`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x004BU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x004BU);
@@ -961,7 +961,7 @@ Ring -1 hypervisor call `HvCallUnmapGpaPages` (call code `0x004C`) unmaps GPA pa
 | 1 | `inputPayload` | `HvInputUnmapGpaPages` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=0B`, struct `HvInputUnmapGpaPages`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x004CU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x004CU);
@@ -985,7 +985,7 @@ Ring -1 hypervisor call `HvCallInstallIntercept` (call code `0x004D`) installs i
 | 1 | `inputPayload` | `HvInputInstallIntercept` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=0B`, struct `HvInputInstallIntercept`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x004DU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x004DU);
@@ -1008,7 +1008,7 @@ Ring -1 hypervisor call `HvCallCreateVp` (call code `0x004E`) creates vp through
 | 1 | `inputPayload` | `HvInputCreateVp` | `in` | `40/40B` | Input payload (`fixed=40B`, `repElem=0B`, struct `HvInputCreateVp`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x004EU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x004EU);
@@ -1032,7 +1032,7 @@ Ring -1 hypervisor call `HvCallDeleteVp` (call code `0x004F`) deletes vp through
 | 1 | `inputPayload` | `HvInputDeleteVp` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputDeleteVp`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x004FU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x004FU);
@@ -1057,7 +1057,7 @@ Ring -1 hypervisor call `HvCallGetVpRegisters` (call code `0x0050`) retrieves vi
 | 2 | `outputPayload` | `void*` | `out` | `8/4B` | Output payload buffer (`fixed=0B`, `repElem=16B`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0050U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0050U);
@@ -1081,7 +1081,7 @@ Ring -1 hypervisor call `HvCallSetVpRegisters` (call code `0x0051`) configures v
 | 1 | `inputPayload` | `HvInputSetVpRegisters` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=32B`, struct `HvInputSetVpRegisters`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0051U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0051U);
@@ -1106,7 +1106,7 @@ Ring -1 hypervisor call `HvCallTranslateVirtualAddress` (call code `0x0052`) tra
 | 2 | `outputPayload` | `HvOutputTranslateVirtualAddress` | `out` | `16/16B` | Output payload buffer (`fixed=16B`, `repElem=0B`, struct `HvOutputTranslateVirtualAddress`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0052U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0052U);
@@ -1132,7 +1132,7 @@ Ring -1 hypervisor call `HvCallReadGpa` (call code `0x0053`) reads gpa through t
 | 2 | `outputPayload` | `HvOutputReadGpa` | `out` | `24/24B` | Output payload buffer (`fixed=24B`, `repElem=0B`, struct `HvOutputReadGpa`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0053U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0053U);
@@ -1158,7 +1158,7 @@ Ring -1 hypervisor call `HvCallWriteGpa` (call code `0x0054`) writes gpa through
 | 2 | `outputPayload` | `HvOutputWriteGpa` | `out` | `8/8B` | Output payload buffer (`fixed=8B`, `repElem=0B`, struct `HvOutputWriteGpa`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0054U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0054U);
@@ -1182,7 +1182,7 @@ Ring -1 hypervisor call `HvCallAssertVirtualInterruptLegacy` (call code `0x0055`
 | 1 | `inputPayload` | `HvInputAssertVirtualInterruptLegacy` | `in` | `32/32B` | Input payload (`fixed=32B`, `repElem=0B`, struct `HvInputAssertVirtualInterruptLegacy`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0055U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0055U);
@@ -1206,7 +1206,7 @@ Ring -1 hypervisor call `HvCallClearVirtualInterrupt` (call code `0x0056`) clear
 | 1 | `inputPayload` | `HvInputClearVirtualInterrupt` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=0B`, struct `HvInputClearVirtualInterrupt`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0056U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0056U);
@@ -1229,7 +1229,7 @@ Ring -1 hypervisor call `HvCallCreatePort` (call code `0x0057`) creates port thr
 | 1 | `inputPayload` | `HvInputCreatePort` | `in` | `56/56B` | Input payload (`fixed=56B`, `repElem=0B`, struct `HvInputCreatePort`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0057U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0057U);
@@ -1253,7 +1253,7 @@ Ring -1 hypervisor call `HvCallDeletePort` (call code `0x0058`) deletes port thr
 | 1 | `inputPayload` | `HvInputDeletePort` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputDeletePort`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0058U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0058U);
@@ -1276,7 +1276,7 @@ Ring -1 hypervisor call `HvCallConnectPort` (call code `0x0059`) connects port t
 | 1 | `inputPayload` | `HvInputConnectPort` | `in` | `72/72B` | Input payload (`fixed=72B`, `repElem=0B`, struct `HvInputConnectPort`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0059U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0059U);
@@ -1301,7 +1301,7 @@ Ring -1 hypervisor call `HvCallGetPortProperty` (call code `0x005A`) retrieves p
 | 2 | `outputPayload` | `HvOutputGetPortProperty` | `out` | `8/8B` | Output payload buffer (`fixed=8B`, `repElem=0B`, struct `HvOutputGetPortProperty`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x005AU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x005AU);
@@ -1326,7 +1326,7 @@ Ring -1 hypervisor call `HvCallDisconnectPort` (call code `0x005B`) disconnects 
 | 1 | `inputPayload` | `HvInputDisconnectPort` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputDisconnectPort`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x005BU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x005BU);
@@ -1350,7 +1350,7 @@ Ring -1 hypervisor call `HvCallPostMessage` (call code `0x005C`) posts message t
 | 1 | `inputPayload` | `HvInputPostMessage` | `in` | `256/256B` | Input payload (`fixed=256B`, `repElem=0B`, struct `HvInputPostMessage`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x005CU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x005CU);
@@ -1374,7 +1374,7 @@ Ring -1 hypervisor call `HvCallSignalEvent` (call code `0x005D`) signals event t
 | 1 | `inputPayload` | `HvInputSignalEvent` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=0B`, struct `HvInputSignalEvent`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x005DU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x005DU);
@@ -1399,7 +1399,7 @@ Ring -1 hypervisor call `HvCallSavePartitionState` (call code `0x005E`) saves pa
 | 2 | `outputPayload` | `HvOutputSavePartitionState` | `out` | `4088/4088B` | Output payload buffer (`fixed=4088B`, `repElem=0B`, struct `HvOutputSavePartitionState`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x005EU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x005EU);
@@ -1425,7 +1425,7 @@ Ring -1 hypervisor call `HvCallRestorePartitionState` (call code `0x005F`) resto
 | 2 | `outputPayload` | `HvOutputRestorePartitionState` | `out` | `8/8B` | Output payload buffer (`fixed=8B`, `repElem=0B`, struct `HvOutputRestorePartitionState`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x005FU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x005FU);
@@ -1449,7 +1449,7 @@ Ring -1 hypervisor call `HvCallInitializeEventLogBufferGroup` (call code `0x0060
 | 1 | `inputPayload` | `HvInputInitializeEventLogBufferGroup` | `in` | `32/32B` | Input payload (`fixed=32B`, `repElem=0B`, struct `HvInputInitializeEventLogBufferGroup`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0060U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0060U);
@@ -1473,7 +1473,7 @@ Ring -1 hypervisor call `HvCallFinalizeEventLogBufferGroup` (call code `0x0061`)
 | 1 | `inputPayload` | `HvInputFinalizeEventLogBufferGroup` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=0B`, struct `HvInputFinalizeEventLogBufferGroup`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0061U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0061U);
@@ -1497,7 +1497,7 @@ Ring -1 hypervisor call `HvCallCreateEventLogBuffer` (call code `0x0062`) create
 | 1 | `inputPayload` | `HvInputCreateEventLogBuffer` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputCreateEventLogBuffer`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0062U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0062U);
@@ -1521,7 +1521,7 @@ Ring -1 hypervisor call `HvCallDeleteEventLogBuffer` (call code `0x0063`) delete
 | 1 | `inputPayload` | `HvInputDeleteEventLogBuffer` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=0B`, struct `HvInputDeleteEventLogBuffer`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0063U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0063U);
@@ -1545,7 +1545,7 @@ Ring -1 hypervisor call `HvCallMapEventLogBuffer` (call code `0x0064`) maps even
 | 2 | `outputPayload` | `HvOutputMapEventLogBuffer` | `out` | `4096/4096B` | Output payload buffer (`fixed=4096B`, `repElem=0B`, struct `HvOutputMapEventLogBuffer`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0064U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0064U);
@@ -1570,7 +1570,7 @@ Ring -1 hypervisor call `HvCallUnmapEventLogBuffer` (call code `0x0065`) unmaps 
 | 1 | `inputPayload` | `HvInputUnmapEventLogBuffer` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputUnmapEventLogBuffer`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0065U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0065U);
@@ -1594,7 +1594,7 @@ Ring -1 hypervisor call `HvCallSetEventLogGroupSources` (call code `0x0066`) con
 | 1 | `inputPayload` | `HvInputSetEventLogGroupSources` | `in` | `544/544B` | Input payload (`fixed=544B`, `repElem=0B`, struct `HvInputSetEventLogGroupSources`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0066U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0066U);
@@ -1618,7 +1618,7 @@ Ring -1 hypervisor call `HvCallReleaseEventLogBuffer` (call code `0x0067`) relea
 | 1 | `inputPayload` | `HvInputReleaseEventLogBuffer` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=0B`, struct `HvInputReleaseEventLogBuffer`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0067U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0067U);
@@ -1641,7 +1641,7 @@ Ring -1 hypervisor call `HvCallFlushEventLogBuffer` (call code `0x0068`) flushes
 | 1 | `inputPayload` | `HvInputFlushEventLogBuffer` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=0B`, struct `HvInputFlushEventLogBuffer`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0068U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0068U);
@@ -1665,7 +1665,7 @@ Ring -1 hypervisor call `HvCallPostDebugData` (call code `0x0069`) posts debug d
 | 2 | `outputPayload` | `HvOutputPostDebugData` | `out` | `8/8B` | Output payload buffer (`fixed=8B`, `repElem=0B`, struct `HvOutputPostDebugData`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0069U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0069U);
@@ -1690,7 +1690,7 @@ Ring -1 hypervisor call `HvCallRetrieveDebugData` (call code `0x006A`) implement
 | 2 | `outputPayload` | `HvOutputRetrieveDebugData` | `out` | `4096/4096B` | Output payload buffer (`fixed=4096B`, `repElem=0B`, struct `HvOutputRetrieveDebugData`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x006AU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x006AU);
@@ -1715,7 +1715,7 @@ Ring -1 hypervisor call `HvCallResetDebugSession` (call code `0x006B`) resets de
 | 2 | `outputPayload` | `HvOutputResetDebugSession` | `out` | `48/48B` | Output payload buffer (`fixed=48B`, `repElem=0B`, struct `HvOutputResetDebugSession`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x006BU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x006BU);
@@ -1741,7 +1741,7 @@ Ring -1 hypervisor call `HvCallMapStatsPage` (call code `0x006C`) maps stats pag
 | 2 | `outputPayload` | `HvOutputMapStatsPage` | `out` | `8/8B` | Output payload buffer (`fixed=8B`, `repElem=0B`, struct `HvOutputMapStatsPage`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x006CU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x006CU);
@@ -1766,7 +1766,7 @@ Ring -1 hypervisor call `HvCallUnmapStatsPage` (call code `0x006D`) unmaps stats
 | 1 | `inputPayload` | `HvInputUnmapStatsPage` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=0B`, struct `HvInputUnmapStatsPage`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x006DU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x006DU);
@@ -1790,7 +1790,7 @@ Ring -1 hypervisor call `HvCallMapSparseGpaPages` (call code `0x006E`) maps spar
 | 1 | `inputPayload` | `HvInputMapSparseGpaPages` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=16B`, struct `HvInputMapSparseGpaPages`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x006EU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x006EU);
@@ -1814,7 +1814,7 @@ Ring -1 hypervisor call `HvCallSetHvDebugProperty` (call code `0x006F`) configur
 | 1 | `inputPayload` | `HvInputSetHvDebugProperty` | `in` | `40/40B` | Input payload (`fixed=40B`, `repElem=0B`, struct `HvInputSetHvDebugProperty`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_OPERATION_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_OPERATION_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x006FU, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x006FU);
@@ -1838,7 +1838,7 @@ Ring -1 hypervisor call `HvCallSetPortProperty` (call code `0x0070`) configures 
 | 1 | `inputPayload` | `HvInputSetPortProperty` | `in` | `32/32B` | Input payload (`fixed=32B`, `repElem=0B`, struct `HvInputSetPortProperty`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0070U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0070U);
@@ -1863,7 +1863,7 @@ Ring -1 hypervisor call `HvCallAddLogicalProcessor` (call code `0x0076`) adds lo
 | 2 | `outputPayload` | `HvOutputAddLogicalProcessor` | `out` | `56/56B` | Output payload buffer (`fixed=56B`, `repElem=0B`, struct `HvOutputAddLogicalProcessor`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_LP_INDEX`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_LP_INDEX`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0076U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0076U);
@@ -1887,7 +1887,7 @@ Ring -1 hypervisor call `HvCallRemoveLogicalProcessor` (call code `0x0077`) remo
 | 1 | `inputPayload` | `HvInputRemoveLogicalProcessor` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputRemoveLogicalProcessor`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0077U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0077U);
@@ -1912,7 +1912,7 @@ Ring -1 hypervisor call `HvCallQueryNumaDistance` (call code `0x0078`) queries n
 | 2 | `outputPayload` | `HvOutputQueryNumaDistance` | `out` | `8/8B` | Output payload buffer (`fixed=8B`, `repElem=0B`, struct `HvOutputQueryNumaDistance`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0078U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0078U);
@@ -1937,7 +1937,7 @@ Ring -1 hypervisor call `HvCallSetLogicalProcessorProperty` (call code `0x0079`)
 | 1 | `inputPayload` | `HvInputSetLogicalProcessorProperty` | `in` | `40/40B` | Input payload (`fixed=40B`, `repElem=0B`, struct `HvInputSetLogicalProcessorProperty`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_LP_INDEX`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_LP_INDEX`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0079U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0079U);
@@ -1962,7 +1962,7 @@ Ring -1 hypervisor call `HvCallGetLogicalProcessorProperty` (call code `0x007A`)
 | 2 | `outputPayload` | `HvOutputGetLogicalProcessorProperty` | `out` | `32/32B` | Output payload buffer (`fixed=32B`, `repElem=0B`, struct `HvOutputGetLogicalProcessorProperty`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_LP_INDEX`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_LP_INDEX`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x007AU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x007AU);
@@ -1988,7 +1988,7 @@ Ring -1 hypervisor call `HvCallGetSystemInformation` (call code `0x007B`) retrie
 | 2 | `outputPayload` | `HvOutputGetSystemInformation` | `out` | `1032/1032B` | Output payload buffer (`fixed=1032B`, `repElem=0B`, struct `HvOutputGetSystemInformation`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_LP_INDEX`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_LP_INDEX`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x007BU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x007BU);
@@ -2014,7 +2014,7 @@ Ring -1 hypervisor call `HvCallMapDeviceInterrupt` (call code `0x007C`) maps dev
 | 2 | `outputPayload` | `HvOutputMapDeviceInterrupt` | `out` | `56/56B` | Output payload buffer (`fixed=56B`, `repElem=0B`, struct `HvOutputMapDeviceInterrupt`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x007CU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x007CU);
@@ -2039,7 +2039,7 @@ Ring -1 hypervisor call `HvCallUnmapDeviceInterrupt` (call code `0x007D`) unmaps
 | 1 | `inputPayload` | `HvInputUnmapDeviceInterrupt` | `in` | `40/40B` | Input payload (`fixed=40B`, `repElem=0B`, struct `HvInputUnmapDeviceInterrupt`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x007DU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x007DU);
@@ -2063,7 +2063,7 @@ Ring -1 hypervisor call `HvCallRetargetDeviceInterrupt` (call code `0x007E`) imp
 | 1 | `inputPayload` | `HvInputRetargetDeviceInterrupt` | `in` | `56/56B` | Input payload (`fixed=56B`, `repElem=0B`, struct `HvInputRetargetDeviceInterrupt`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x007EU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x007EU);
@@ -2088,7 +2088,7 @@ Ring -1 hypervisor call `HvCallRetargetDeviceInterruptEx` (call code `0x007F`) i
 | 2 | `outputPayload` | `HvOutputRetargetDeviceInterruptEx` | `out` | `16/16B` | Output payload buffer (`fixed=16B`, `repElem=0B`, struct `HvOutputRetargetDeviceInterruptEx`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_CODE`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_CODE`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x007FU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x007FU);
@@ -2113,7 +2113,7 @@ Ring -1 hypervisor call `HvCallAssertDeviceInterrupt` (call code `0x0080`) imple
 | 1 | `inputPayload` | `HvInputAssertDeviceInterrupt` | `in` | `32/32B` | Input payload (`fixed=32B`, `repElem=0B`, struct `HvInputAssertDeviceInterrupt`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0080U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0080U);
@@ -2137,7 +2137,7 @@ Ring -1 hypervisor call `HvCallAttachDevice` (call code `0x0082`) attaches devic
 | 1 | `inputPayload` | `HvInputAttachDevice` | `in` | `40/40B` | Input payload (`fixed=40B`, `repElem=0B`, struct `HvInputAttachDevice`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0082U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0082U);
@@ -2161,7 +2161,7 @@ Ring -1 hypervisor call `HvCallDetachDevice` (call code `0x0083`) detaches devic
 | 1 | `inputPayload` | `HvInputDetachDevice` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputDetachDevice`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0083U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0083U);
@@ -2185,7 +2185,7 @@ Ring -1 hypervisor call `HvCallEnterSleepState` (call code `0x0084`) enters slee
 | 1 | `inputPayload` | `HvInputEnterSleepState` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=0B`, struct `HvInputEnterSleepState`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0084U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0084U);
@@ -2209,7 +2209,7 @@ Ring -1 hypervisor call `HvCallNotifyStandbyTransition` (call code `0x0085`) dis
 | 1 | `inputPayload` | `HvInputNotifyStandbyTransition` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=0B`, struct `HvInputNotifyStandbyTransition`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0085U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0085U);
@@ -2234,7 +2234,7 @@ Ring -1 hypervisor call `HvCallPrepareForHibernate` (call code `0x0086`) prepare
 | 2 | `outputPayload` | `HvOutputPrepareForHibernate` | `out` | `32/32B` | Output payload buffer (`fixed=32B`, `repElem=0B`, struct `HvOutputPrepareForHibernate`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_OPERATION_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_OPERATION_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0086U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0086U);
@@ -2259,7 +2259,7 @@ Ring -1 hypervisor call `HvCallNotifyPartitionEvent` (call code `0x0087`) dispat
 | 1 | `inputPayload` | `HvInputNotifyPartitionEvent` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=0B`, struct `HvInputNotifyPartitionEvent`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0087U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0087U);
@@ -2284,7 +2284,7 @@ Ring -1 hypervisor call `HvCallGetLogicalProcessorRegisters` (call code `0x0088`
 | 2 | `outputPayload` | `void*` | `out` | `8/4B` | Output payload buffer (`fixed=0B`, `repElem=16B`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0088U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0088U);
@@ -2307,7 +2307,7 @@ Ring -1 hypervisor call `HvCallSetLogicalProcessorRegisters` (call code `0x0089`
 | 1 | `inputPayload` | `const void*` | `in` | `8/4B` | Input payload (`fixed=0B`, `repElem=32B`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0089U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0089U);
@@ -2331,7 +2331,7 @@ Ring -1 hypervisor call `HvCallQueryAssociatedLpsForMda` (call code `0x008A`) qu
 | 2 | `outputPayload` | `HvOutputQueryAssociatedLpsForMda` | `out` | `2056/2056B` | Output payload buffer (`fixed=2056B`, `repElem=0B`, struct `HvOutputQueryAssociatedLpsForMda`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x008AU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x008AU);
@@ -2356,7 +2356,7 @@ Ring -1 hypervisor call `HvCallNotifyPortRingEmpty` (call code `0x008B`) dispatc
 | 1 | `inputPayload` | `HvInputNotifyPortRingEmpty` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=0B`, struct `HvInputNotifyPortRingEmpty`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x008BU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x008BU);
@@ -2380,7 +2380,7 @@ Ring -1 hypervisor call `HvCallInjectSyntheticMachineCheckEvent` (call code `0x0
 | 1 | `inputPayload` | `HvInputInjectSyntheticMachineCheckEvent` | `in` | `128/128B` | Input payload (`fixed=128B`, `repElem=0B`, struct `HvInputInjectSyntheticMachineCheckEvent`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x008CU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x008CU);
@@ -2404,7 +2404,7 @@ Ring -1 hypervisor call `HvCallScrubPartition` (call code `0x008D`) implements s
 | 1 | `inputPayload` | `HvInputScrubPartition` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=0B`, struct `HvInputScrubPartition`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x008DU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x008DU);
@@ -2429,7 +2429,7 @@ Ring -1 hypervisor call `HvCallCollectLivedump` (call code `0x008E`) implements 
 | 2 | `outputPayload` | `HvOutputCollectLivedump` | `out` | `16/16B` | Output payload buffer (`fixed=16B`, `repElem=0B`, struct `HvOutputCollectLivedump`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x008EU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x008EU);
@@ -2453,7 +2453,7 @@ Ring -1 hypervisor call `HvCallDisableHypervisor` (call code `0x008F`) disables 
 | 1 | `inputPayload` | `HvInputDisableHypervisor` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=0B`, struct `HvInputDisableHypervisor`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_OPERATION_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_OPERATION_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x008FU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x008FU);
@@ -2477,7 +2477,7 @@ Ring -1 hypervisor call `HvCallModifySparseGpaPages` (call code `0x0090`) modifi
 | 1 | `inputPayload` | `HvInputModifySparseGpaPages` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=8B`, struct `HvInputModifySparseGpaPages`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0090U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0090U);
@@ -2501,7 +2501,7 @@ Ring -1 hypervisor call `HvCallRegisterInterceptResult` (call code `0x0091`) reg
 | 1 | `inputPayload` | `HvInputRegisterInterceptResult` | `in` | `64/64B` | Input payload (`fixed=64B`, `repElem=0B`, struct `HvInputRegisterInterceptResult`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0091U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0091U);
@@ -2525,7 +2525,7 @@ Ring -1 hypervisor call `HvCallUnregisterInterceptResult` (call code `0x0092`) u
 | 1 | `inputPayload` | `HvInputUnregisterInterceptResult` | `in` | `32/32B` | Input payload (`fixed=32B`, `repElem=0B`, struct `HvInputUnregisterInterceptResult`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0092U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0092U);
@@ -2549,7 +2549,7 @@ Ring -1 hypervisor call `HvCallAssertVirtualInterrupt` (call code `0x0094`) impl
 | 1 | `inputPayload` | `HvInputAssertVirtualInterrupt` | `in` | `32/32B` | Input payload (`fixed=32B`, `repElem=0B`, struct `HvInputAssertVirtualInterrupt`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0094U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0094U);
@@ -2573,7 +2573,7 @@ Ring -1 hypervisor call `HvCallCreatePortV2` (call code `0x0095`) creates port 2
 | 1 | `inputPayload` | `HvInputCreatePortV2` | `in` | `56/56B` | Input payload (`fixed=56B`, `repElem=0B`, struct `HvInputCreatePortV2`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0095U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0095U);
@@ -2597,7 +2597,7 @@ Ring -1 hypervisor call `HvCallConnectPortV2` (call code `0x0096`) connects port
 | 1 | `inputPayload` | `HvInputConnectPortV2` | `in` | `72/72B` | Input payload (`fixed=72B`, `repElem=0B`, struct `HvInputConnectPortV2`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0096U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0096U);
@@ -2622,7 +2622,7 @@ Ring -1 hypervisor call `HvCallGetSpaPageList` (call code `0x0097`) retrieves sp
 | 2 | `outputPayload` | `HvOutputGetSpaPageList` | `out` | `4096/4096B` | Output payload buffer (`fixed=4096B`, `repElem=0B`, struct `HvOutputGetSpaPageList`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0097U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0097U);
@@ -2647,7 +2647,7 @@ Ring -1 hypervisor call `HvCallStartVirtualProcessor` (call code `0x0099`) start
 | 1 | `inputPayload` | `HvInputStartVirtualProcessor` | `in` | `240/240B` | Input payload (`fixed=240B`, `repElem=0B`, struct `HvInputStartVirtualProcessor`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0099U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0099U);
@@ -2672,7 +2672,7 @@ Ring -1 hypervisor call `HvCallGetVpIndexFromApicId` (call code `0x009A`) retrie
 | 2 | `outputPayload` | `void*` | `out` | `8/4B` | Output payload buffer (`fixed=0B`, `repElem=4B`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x009AU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x009AU);
@@ -2697,7 +2697,7 @@ Ring -1 hypervisor call `HvCallInitializePowerStatistics` (call code `0x009B`) i
 | 2 | `outputPayload` | `HvOutputInitializePowerStatistics` | `out` | `520/520B` | Output payload buffer (`fixed=520B`, `repElem=0B`, struct `HvOutputInitializePowerStatistics`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_LP_INDEX`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_LP_INDEX`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x009BU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x009BU);
@@ -2722,7 +2722,7 @@ Ring -1 hypervisor call `HvCallSetPowerProperty` (call code `0x009C`) configures
 | 1 | `inputPayload` | `HvInputSetPowerProperty` | `in` | `536/536B` | Input payload (`fixed=536B`, `repElem=0B`, struct `HvInputSetPowerProperty`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_LP_INDEX`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_LP_INDEX`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x009CU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x009CU);
@@ -2746,7 +2746,7 @@ Ring -1 hypervisor call `HvCallCreatePasidSpace` (call code `0x009D`) creates pa
 | 1 | `inputPayload` | `HvInputCreatePasidSpace` | `in` | `32/32B` | Input payload (`fixed=32B`, `repElem=0B`, struct `HvInputCreatePasidSpace`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x009DU, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x009DU);
@@ -2769,7 +2769,7 @@ Unpublished active Ring -1 hypervisor hypercall slot `0x009E` dispatched by both
 | 1 | `inputPayload` | `HvInputSlot_0x009E` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputSlot_0x009E`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x009EU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x009EU);
@@ -2793,7 +2793,7 @@ Ring -1 hypervisor call `HvCallSetPasidAddressSpace` (call code `0x009F`) config
 | 1 | `inputPayload` | `HvInputSetPasidAddressSpace` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=0B`, struct `HvInputSetPasidAddressSpace`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x009FU, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x009FU);
@@ -2817,7 +2817,7 @@ Ring -1 hypervisor call `HvCallFlushPasidAddressSpace` (call code `0x00A0`) flus
 | 1 | `inputPayload` | `HvInputFlushPasidAddressSpace` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputFlushPasidAddressSpace`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00A0U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00A0U);
@@ -2841,7 +2841,7 @@ Ring -1 hypervisor call `HvCallFlushPasidAddressList` (call code `0x00A1`) flush
 | 1 | `inputPayload` | `HvInputFlushPasidAddressList` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=8B`, struct `HvInputFlushPasidAddressList`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00A1U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00A1U);
@@ -2865,7 +2865,7 @@ Ring -1 hypervisor call `HvCallAttachPasidSpace` (call code `0x00A2`) attaches p
 | 1 | `inputPayload` | `HvInputAttachPasidSpace` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=0B`, struct `HvInputAttachPasidSpace`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00A2U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00A2U);
@@ -2889,7 +2889,7 @@ Ring -1 hypervisor call `HvCallDetachPasidSpace` (call code `0x00A3`) detaches p
 | 1 | `inputPayload` | `HvInputDetachPasidSpace` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputDetachPasidSpace`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00A3U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00A3U);
@@ -2913,7 +2913,7 @@ Ring -1 hypervisor call `HvCallEnablePasid` (call code `0x00A4`) enables pasid t
 | 1 | `inputPayload` | `HvInputEnablePasid` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=0B`, struct `HvInputEnablePasid`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00A4U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00A4U);
@@ -2937,7 +2937,7 @@ Ring -1 hypervisor call `HvCallDisablePasid` (call code `0x00A5`) disables pasid
 | 1 | `inputPayload` | `HvInputDisablePasid` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=0B`, struct `HvInputDisablePasid`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00A5U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00A5U);
@@ -2961,7 +2961,7 @@ Ring -1 hypervisor call `HvCallAcknowledgePageRequest` (call code `0x00A6`) impl
 | 1 | `inputPayload` | `const void*` | `in` | `8/4B` | Input payload (`fixed=0B`, `repElem=32B`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00A6U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00A6U);
@@ -2984,7 +2984,7 @@ Ring -1 hypervisor call `HvCallCreatePrQueue` (call code `0x00A7`) creates pr qu
 | 1 | `inputPayload` | `HvInputCreatePrQueue` | `in` | `40/40B` | Input payload (`fixed=40B`, `repElem=0B`, struct `HvInputCreatePrQueue`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00A7U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00A7U);
@@ -3008,7 +3008,7 @@ Ring -1 hypervisor call `HvCallDeletePrQueue` (call code `0x00A8`) deletes pr qu
 | 1 | `inputPayload` | `HvInputDeletePrQueue` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputDeletePrQueue`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00A8U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00A8U);
@@ -3032,7 +3032,7 @@ Ring -1 hypervisor call `HvCallClearPrqStalled` (call code `0x00A9`) clears prq 
 | 1 | `inputPayload` | `HvInputClearPrqStalled` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=0B`, struct `HvInputClearPrqStalled`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00A9U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00A9U);
@@ -3057,7 +3057,7 @@ Ring -1 hypervisor call `HvCallGetDeviceCapabilities` (call code `0x00AA`) retri
 | 2 | `outputPayload` | `HvOutputGetDeviceCapabilities` | `out` | `16/16B` | Output payload buffer (`fixed=16B`, `repElem=0B`, struct `HvOutputGetDeviceCapabilities`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00AAU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00AAU);
@@ -3082,7 +3082,7 @@ Ring -1 hypervisor call `HvCallSetPhysicalDeviceProperty` (call code `0x00AB`) c
 | 1 | `inputPayload` | `HvInputSetPhysicalDeviceProperty` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputSetPhysicalDeviceProperty`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00ABU, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00ABU);
@@ -3107,7 +3107,7 @@ Ring -1 hypervisor call `HvCallTranslateVirtualAddressEx` (call code `0x00AC`) t
 | 2 | `outputPayload` | `HvOutputTranslateVirtualAddressEx` | `out` | `64/64B` | Output payload buffer (`fixed=64B`, `repElem=0B`, struct `HvOutputTranslateVirtualAddressEx`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00ACU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00ACU);
@@ -3133,7 +3133,7 @@ Ring -1 hypervisor call `HvCallCheckForIoIntercept` (call code `0x00AD`) checks 
 | 2 | `outputPayload` | `HvOutputCheckForIoIntercept` | `out` | `8/8B` | Output payload buffer (`fixed=8B`, `repElem=0B`, struct `HvOutputCheckForIoIntercept`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00ADU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00ADU);
@@ -3158,7 +3158,7 @@ Ring -1 hypervisor call `HvCallSetGpaPageAttributes` (call code `0x00AE`) config
 | 1 | `inputPayload` | `HvInputSetGpaPageAttributes` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=8B`, struct `HvInputSetGpaPageAttributes`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00AEU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00AEU);
@@ -3181,7 +3181,7 @@ Ring -1 hypervisor call `HvCallFlushGuestPhysicalAddressSpace` (call code `0x00A
 | 1 | `inputPayload` | `HvInputFlushGuestPhysicalAddressSpace` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputFlushGuestPhysicalAddressSpace`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_VP_STATE`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_VP_STATE`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00AFU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00AFU);
@@ -3204,7 +3204,7 @@ Ring -1 hypervisor call `HvCallFlushGuestPhysicalAddressList` (call code `0x00B0
 | 1 | `inputPayload` | `HvInputFlushGuestPhysicalAddressList` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=8B`, struct `HvInputFlushGuestPhysicalAddressList`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_VP_STATE`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_VP_STATE`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00B0U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00B0U);
@@ -3228,7 +3228,7 @@ Ring -1 hypervisor call `HvCallCreateDeviceDomain` (call code `0x00B1`) creates 
 | 1 | `inputPayload` | `HvInputCreateDeviceDomain` | `in` | `32/32B` | Input payload (`fixed=32B`, `repElem=0B`, struct `HvInputCreateDeviceDomain`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00B1U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00B1U);
@@ -3252,7 +3252,7 @@ Ring -1 hypervisor call `HvCallAttachDeviceDomain` (call code `0x00B2`) attaches
 | 1 | `inputPayload` | `HvInputAttachDeviceDomain` | `in` | `32/32B` | Input payload (`fixed=32B`, `repElem=0B`, struct `HvInputAttachDeviceDomain`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00B2U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00B2U);
@@ -3276,7 +3276,7 @@ Ring -1 hypervisor call `HvCallMapDeviceGpaPages` (call code `0x00B3`) maps devi
 | 1 | `inputPayload` | `HvInputMapDeviceGpaPages` | `in` | `40/40B` | Input payload (`fixed=40B`, `repElem=8B`, struct `HvInputMapDeviceGpaPages`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00B3U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00B3U);
@@ -3300,7 +3300,7 @@ Ring -1 hypervisor call `HvCallUnmapDeviceGpaPages` (call code `0x00B4`) unmaps 
 | 1 | `inputPayload` | `HvInputUnmapDeviceGpaPages` | `in` | `32/32B` | Input payload (`fixed=32B`, `repElem=0B`, struct `HvInputUnmapDeviceGpaPages`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00B4U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00B4U);
@@ -3324,7 +3324,7 @@ Ring -1 hypervisor call `HvCallCreateCpuGroup` (call code `0x00B5`) creates cpu 
 | 1 | `outputPayload` | `HvOutputCreateCpuGroup` | `out` | `8/8B` | Output payload buffer (`fixed=8B`, `repElem=0B`, struct `HvOutputCreateCpuGroup`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00B5U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00B5U);
@@ -3348,7 +3348,7 @@ Ring -1 hypervisor call `HvCallDeleteCpuGroup` (call code `0x00B6`) deletes cpu 
 | 1 | `inputPayload` | `HvInputDeleteCpuGroup` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=0B`, struct `HvInputDeleteCpuGroup`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00B6U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00B6U);
@@ -3373,7 +3373,7 @@ Ring -1 hypervisor call `HvCallGetCpuGroupProperty` (call code `0x00B7`) retriev
 | 2 | `outputPayload` | `HvOutputGetCpuGroupProperty` | `out` | `8/8B` | Output payload buffer (`fixed=8B`, `repElem=0B`, struct `HvOutputGetCpuGroupProperty`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_UNKNOWN_PROPERTY`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_UNKNOWN_PROPERTY`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00B7U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00B7U);
@@ -3398,7 +3398,7 @@ Ring -1 hypervisor call `HvCallSetCpuGroupProperty` (call code `0x00B8`) configu
 | 1 | `inputPayload` | `HvInputSetCpuGroupProperty` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=0B`, struct `HvInputSetCpuGroupProperty`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_UNKNOWN_PROPERTY`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_UNKNOWN_PROPERTY`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00B8U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00B8U);
@@ -3423,7 +3423,7 @@ Ring -1 hypervisor call `HvCallGetCpuGroupAffinity` (call code `0x00B9`) retriev
 | 2 | `outputPayload` | `HvOutputGetCpuGroupAffinity` | `out` | `280/280B` | Output payload buffer (`fixed=280B`, `repElem=0B`, struct `HvOutputGetCpuGroupAffinity`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00B9U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00B9U);
@@ -3449,7 +3449,7 @@ Ring -1 hypervisor call `HvCallGetNextCpuGroup` (call code `0x00BA`) retrieves n
 | 2 | `outputPayload` | `HvOutputGetNextCpuGroup` | `out` | `8/8B` | Output payload buffer (`fixed=8B`, `repElem=0B`, struct `HvOutputGetNextCpuGroup`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00BAU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00BAU);
@@ -3475,7 +3475,7 @@ Ring -1 hypervisor call `HvCallGetNextCpuGroupPartition` (call code `0x00BB`) re
 | 2 | `outputPayload` | `HvOutputGetNextCpuGroupPartition` | `out` | `8/8B` | Output payload buffer (`fixed=8B`, `repElem=0B`, struct `HvOutputGetNextCpuGroupPartition`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00BBU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00BBU);
@@ -3500,7 +3500,7 @@ Ring -1 hypervisor call `HvCallAddPhysicalMemory` (call code `0x00BC`) adds phys
 | 1 | `inputPayload` | `HvInputAddPhysicalMemory` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputAddPhysicalMemory`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00BCU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00BCU);
@@ -3524,7 +3524,7 @@ Ring -1 hypervisor call `HvCallCompleteIntercept` (call code `0x00BD`) implement
 | 1 | `inputPayload` | `HvInputCompleteIntercept` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputCompleteIntercept`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00BDU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00BDU);
@@ -3548,7 +3548,7 @@ Ring -1 hypervisor call `HvCallPrecommitGpaPages` (call code `0x00BE`) implement
 | 1 | `inputPayload` | `HvInputPrecommitGpaPages` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=0B`, struct `HvInputPrecommitGpaPages`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00BEU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00BEU);
@@ -3572,7 +3572,7 @@ Ring -1 hypervisor call `HvCallUncommitGpaPages` (call code `0x00BF`) implements
 | 1 | `inputPayload` | `HvInputUncommitGpaPages` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputUncommitGpaPages`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00BFU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00BFU);
@@ -3597,7 +3597,7 @@ Ring -1 hypervisor call `HvCallSignalEventDirect` (call code `0x00C0`) signals e
 | 2 | `outputPayload` | `HvOutputSignalEventDirect` | `out` | `8/8B` | Output payload buffer (`fixed=8B`, `repElem=0B`, struct `HvOutputSignalEventDirect`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00C0U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00C0U);
@@ -3622,7 +3622,7 @@ Ring -1 hypervisor call `HvCallPostMessageDirect` (call code `0x00C1`) posts mes
 | 1 | `inputPayload` | `HvInputPostMessageDirect` | `in` | `280/280B` | Input payload (`fixed=280B`, `repElem=0B`, struct `HvInputPostMessageDirect`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00C1U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00C1U);
@@ -3647,7 +3647,7 @@ Ring -1 hypervisor call `HvCallDispatchVp` (call code `0x00C2`) dispatches vp th
 | 2 | `outputPayload` | `HvOutputDispatchVp` | `out` | `8/8B` | Output payload buffer (`fixed=8B`, `repElem=0B`, struct `HvOutputDispatchVp`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00C2U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00C2U);
@@ -3672,7 +3672,7 @@ Ring -1 hypervisor call `HvCallProcessIommuPrq` (call code `0x00C3`) processes I
 | 1 | `inputPayload` | `HvInputProcessIommuPrq` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=0B`, struct `HvInputProcessIommuPrq`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00C3U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00C3U);
@@ -3696,7 +3696,7 @@ Ring -1 hypervisor call `HvCallDetachDeviceDomain` (call code `0x00C4`) detaches
 | 1 | `inputPayload` | `HvInputDetachDeviceDomain` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputDetachDeviceDomain`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00C4U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00C4U);
@@ -3720,7 +3720,7 @@ Ring -1 hypervisor call `HvCallDeleteDeviceDomain` (call code `0x00C5`) deletes 
 | 1 | `inputPayload` | `HvInputDeleteDeviceDomain` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=0B`, struct `HvInputDeleteDeviceDomain`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00C5U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00C5U);
@@ -3744,7 +3744,7 @@ Ring -1 hypervisor call `HvCallMapDeviceSparsePages` (call code `0x00C7`) maps d
 | 1 | `inputPayload` | `HvInputMapDeviceSparsePages` | `in` | `32/32B` | Input payload (`fixed=32B`, `repElem=16B`, struct `HvInputMapDeviceSparsePages`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00C7U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00C7U);
@@ -3768,7 +3768,7 @@ Ring -1 hypervisor call `HvCallUnmapDeviceSparsePages` (call code `0x00C8`) unma
 | 1 | `inputPayload` | `HvInputUnmapDeviceSparsePages` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=8B`, struct `HvInputUnmapDeviceSparsePages`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00C8U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00C8U);
@@ -3793,7 +3793,7 @@ Ring -1 hypervisor call `HvCallGetGpaPagesAccessState` (call code `0x00C9`) retr
 | 2 | `outputPayload` | `void*` | `out` | `8/4B` | Output payload buffer (`fixed=0B`, `repElem=1B`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00C9U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00C9U);
@@ -3818,7 +3818,7 @@ Ring -1 hypervisor call `HvCallGetSparseGpaPagesAccessState` (call code `0x00CA`
 | 2 | `outputPayload` | `void*` | `out` | `8/4B` | Output payload buffer (`fixed=0B`, `repElem=1B`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00CAU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00CAU);
@@ -3843,7 +3843,7 @@ Ring -1 hypervisor call `HvCallQueryVtlProtectionMaskRange` (call code `0x00CC`)
 | 2 | `outputPayload` | `void*` | `out` | `8/4B` | Output payload buffer (`fixed=0B`, `repElem=4B`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00CCU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00CCU);
@@ -3867,7 +3867,7 @@ Ring -1 hypervisor call `HvCallModifyVtlProtectionMaskRange` (call code `0x00CD`
 | 1 | `inputPayload` | `HvInputModifyVtlProtectionMaskRange` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=4B`, struct `HvInputModifyVtlProtectionMaskRange`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00CDU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00CDU);
@@ -3891,7 +3891,7 @@ Ring -1 hypervisor call `HvCallConfigureDeviceDomain` (call code `0x00CE`) imple
 | 1 | `inputPayload` | `HvInputConfigureDeviceDomain` | `in` | `40/40B` | Input payload (`fixed=40B`, `repElem=0B`, struct `HvInputConfigureDeviceDomain`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00CEU, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00CEU);
@@ -3915,7 +3915,7 @@ Ring -1 hypervisor call `HvCallFlushDeviceDomain` (call code `0x00D0`) flushes d
 | 1 | `inputPayload` | `HvInputFlushDeviceDomain` | `in` | `32/32B` | Input payload (`fixed=32B`, `repElem=0B`, struct `HvInputFlushDeviceDomain`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00D0U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00D0U);
@@ -3939,7 +3939,7 @@ Ring -1 hypervisor call `HvCallFlushDeviceDomainVaList` (call code `0x00D1`) flu
 | 1 | `inputPayload` | `HvInputFlushDeviceDomainVaList` | `in` | `32/32B` | Input payload (`fixed=32B`, `repElem=8B`, struct `HvInputFlushDeviceDomainVaList`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00D1U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00D1U);
@@ -3963,7 +3963,7 @@ Ring -1 hypervisor call `HvCallAcquireSparseGpaPageHostAccess` (call code `0x00D
 | 1 | `inputPayload` | `HvInputAcquireSparseGpaPageHostAccess` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=8B`, struct `HvInputAcquireSparseGpaPageHostAccess`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00D2U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00D2U);
@@ -3987,7 +3987,7 @@ Ring -1 hypervisor call `HvCallReleaseSparseGpaPageHostAccess` (call code `0x00D
 | 1 | `inputPayload` | `HvInputReleaseSparseGpaPageHostAccess` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=8B`, struct `HvInputReleaseSparseGpaPageHostAccess`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00D3U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00D3U);
@@ -4012,7 +4012,7 @@ Ring -1 hypervisor call `HvCallCheckSparseGpaPageVtlAccess` (call code `0x00D4`)
 | 2 | `outputPayload` | `void*` | `out` | `8/4B` | Output payload buffer (`fixed=0B`, `repElem=8B`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00D4U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00D4U);
@@ -4036,7 +4036,7 @@ Ring -1 hypervisor call `HvCallAcquireSparseSpaPageHostAccess` (call code `0x00D
 | 1 | `inputPayload` | `HvInputAcquireSparseSpaPageHostAccess` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=8B`, struct `HvInputAcquireSparseSpaPageHostAccess`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00D7U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00D7U);
@@ -4060,7 +4060,7 @@ Ring -1 hypervisor call `HvCallReleaseSparseSpaPageHostAccess` (call code `0x00D
 | 1 | `inputPayload` | `HvInputReleaseSparseSpaPageHostAccess` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=8B`, struct `HvInputReleaseSparseSpaPageHostAccess`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00D8U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00D8U);
@@ -4084,7 +4084,7 @@ Ring -1 hypervisor call `HvCallAcceptGpaPages` (call code `0x00D9`) implements a
 | 1 | `inputPayload` | `HvInputAcceptGpaPages` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=0B`, struct `HvInputAcceptGpaPages`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00D9U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00D9U);
@@ -4108,7 +4108,7 @@ Ring -1 hypervisor call `HvCallUnacceptGpaPages` (call code `0x00DA`) implements
 | 1 | `inputPayload` | `HvInputUnacceptGpaPages` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=0B`, struct `HvInputUnacceptGpaPages`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00DAU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00DAU);
@@ -4132,7 +4132,7 @@ Ring -1 hypervisor call `HvCallModifySparseGpaPageHostVisibility` (call code `0x
 | 1 | `inputPayload` | `HvInputModifySparseGpaPageHostVisibility` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=8B`, struct `HvInputModifySparseGpaPageHostVisibility`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00DBU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00DBU);
@@ -4157,7 +4157,7 @@ Ring -1 hypervisor call `HvCallLockSparseGpaPageMapping` (call code `0x00DC`) lo
 | 2 | `outputPayload` | `void*` | `out` | `8/4B` | Output payload buffer (`fixed=0B`, `repElem=16B`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00DCU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00DCU);
@@ -4181,7 +4181,7 @@ Ring -1 hypervisor call `HvCallUnlockSparseGpaPageMapping` (call code `0x00DD`) 
 | 1 | `inputPayload` | `HvInputUnlockSparseGpaPageMapping` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=16B`, struct `HvInputUnlockSparseGpaPageMapping`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00DDU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00DDU);
@@ -4205,7 +4205,7 @@ Ring -1 hypervisor call `HvCallRequestProcessorHalt` (call code `0x00DE`) implem
 | 1 | `inputPayload` | `HvInputRequestProcessorHalt` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputRequestProcessorHalt`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_OPERATION_DENIED`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_OPERATION_DENIED`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00DEU, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00DEU);
@@ -4230,7 +4230,7 @@ Ring -1 hypervisor call `HvCallGetInterceptData` (call code `0x00DF`) retrieves 
 | 2 | `outputPayload` | `void*` | `out` | `8/4B` | Output payload buffer (`fixed=0B`, `repElem=1B`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00DFU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00DFU);
@@ -4255,7 +4255,7 @@ Ring -1 hypervisor call `HvCallQueryDeviceInterruptTarget` (call code `0x00E0`) 
 | 2 | `outputPayload` | `HvOutputQueryDeviceInterruptTarget` | `out` | `304/304B` | Output payload buffer (`fixed=304B`, `repElem=0B`, struct `HvOutputQueryDeviceInterruptTarget`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00E0U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00E0U);
@@ -4281,7 +4281,7 @@ Ring -1 hypervisor call `HvCallMapVpStatePage` (call code `0x00E1`) maps virtual
 | 2 | `outputPayload` | `HvOutputMapVpStatePage` | `out` | `8/8B` | Output payload buffer (`fixed=8B`, `repElem=0B`, struct `HvOutputMapVpStatePage`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00E1U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00E1U);
@@ -4306,7 +4306,7 @@ Ring -1 hypervisor call `HvCallUnmapVpStatePage` (call code `0x00E2`) unmaps vir
 | 1 | `inputPayload` | `HvInputUnmapVpStatePage` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputUnmapVpStatePage`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00E2U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00E2U);
@@ -4331,7 +4331,7 @@ Ring -1 hypervisor call `HvCallGetVpState` (call code `0x00E3`) retrieves virtua
 | 2 | `outputPayload` | `HvOutputGetVpState` | `out` | `200/200B` | Output payload buffer (`fixed=200B`, `repElem=0B`, struct `HvOutputGetVpState`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00E3U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00E3U);
@@ -4356,7 +4356,7 @@ Ring -1 hypervisor call `HvCallSetVpState` (call code `0x00E4`) configures virtu
 | 1 | `inputPayload` | `HvInputSetVpState` | `in` | `40/40B` | Input payload (`fixed=40B`, `repElem=0B`, struct `HvInputSetVpState`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00E4U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00E4U);
@@ -4381,7 +4381,7 @@ Ring -1 hypervisor call `HvCallGetVpSetFromMda` (call code `0x00E5`) retrieves v
 | 2 | `outputPayload` | `HvOutputGetVpSetFromMda` | `out` | `272/272B` | Output payload buffer (`fixed=272B`, `repElem=0B`, struct `HvOutputGetVpSetFromMda`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00E5U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00E5U);
@@ -4407,7 +4407,7 @@ Ring -1 hypervisor call `HvCallCreateIptBuffers` (call code `0x00E7`) creates ip
 | 2 | `outputPayload` | `HvOutputCreateIptBuffers` | `out` | `8/8B` | Output payload buffer (`fixed=8B`, `repElem=0B`, struct `HvOutputCreateIptBuffers`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00E7U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00E7U);
@@ -4432,7 +4432,7 @@ Ring -1 hypervisor call `HvCallDeleteIptBuffers` (call code `0x00E8`) deletes ip
 | 1 | `inputPayload` | `HvInputDeleteIptBuffers` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=0B`, struct `HvInputDeleteIptBuffers`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00E8U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00E8U);
@@ -4457,7 +4457,7 @@ Ring -1 hypervisor call `HvCallControlHypervisorIptTrace` (call code `0x00E9`) i
 | 2 | `outputPayload` | `HvOutputControlHypervisorIptTrace` | `out` | `4096/4096B` | Output payload buffer (`fixed=4096B`, `repElem=0B`, struct `HvOutputControlHypervisorIptTrace`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00E9U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00E9U);
@@ -4482,7 +4482,7 @@ Ring -1 hypervisor call `HvCallReserveDeviceInterrupt` (call code `0x00EA`) impl
 | 1 | `inputPayload` | `HvInputReserveDeviceInterrupt` | `in` | `56/56B` | Input payload (`fixed=56B`, `repElem=0B`, struct `HvInputReserveDeviceInterrupt`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00EAU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00EAU);
@@ -4506,7 +4506,7 @@ Ring -1 hypervisor call `HvCallPersistDevice` (call code `0x00EB`) implements pe
 | 1 | `inputPayload` | `HvInputPersistDevice` | `in` | `40/40B` | Input payload (`fixed=40B`, `repElem=0B`, struct `HvInputPersistDevice`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00EBU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00EBU);
@@ -4530,7 +4530,7 @@ Ring -1 hypervisor call `HvCallUnpersistDevice` (call code `0x00EC`) implements 
 | 1 | `inputPayload` | `HvInputUnpersistDevice` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputUnpersistDevice`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00ECU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00ECU);
@@ -4555,7 +4555,7 @@ Ring -1 hypervisor call `HvCallPersistDeviceInterrupt` (call code `0x00ED`) impl
 | 2 | `outputPayload` | `HvOutputPersistDeviceInterrupt` | `out` | `8/8B` | Output payload buffer (`fixed=8B`, `repElem=0B`, struct `HvOutputPersistDeviceInterrupt`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00EDU, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00EDU);
@@ -4580,7 +4580,7 @@ Ring -1 hypervisor call `HvCallUpdatePerformanceStateCountersForLp` (call code `
 | 1 | `inputPayload` | `HvInputUpdatePerformanceStateCountersForLp` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=0B`, struct `HvInputUpdatePerformanceStateCountersForLp`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_LP_INDEX`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_LP_INDEX`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00EEU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00EEU);
@@ -4604,7 +4604,7 @@ Ring -1 hypervisor call `HvCallImportIsolatedPages` (call code `0x00EF`) imports
 | 1 | `inputPayload` | `HvInputImportIsolatedPages` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=8B`, struct `HvInputImportIsolatedPages`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_CODE`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_CODE`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00EFU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00EFU);
@@ -4628,7 +4628,7 @@ Ring -1 hypervisor call `HvCallCompleteIsolatedImport` (call code `0x00F1`) impl
 | 1 | `inputPayload` | `HvInputCompleteIsolatedImport` | `in` | `3344/3344B` | Input payload (`fixed=3344B`, `repElem=0B`, struct `HvInputCompleteIsolatedImport`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00F1U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00F1U);
@@ -4652,7 +4652,7 @@ Ring -1 hypervisor call `HvCallIssueSnpPspGuestRequest` (call code `0x00F2`) imp
 | 1 | `inputPayload` | `HvInputIssueSnpPspGuestRequest` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=0B`, struct `HvInputIssueSnpPspGuestRequest`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_CODE`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_CODE`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00F2U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00F2U);
@@ -4677,7 +4677,7 @@ Ring -1 hypervisor call `HvCallSignalEventWithSchedulerAssist` (call code `0x00F
 | 2 | `outputPayload` | `HvOutputSignalEventWithSchedulerAssist` | `out` | `16/16B` | Output payload buffer (`fixed=16B`, `repElem=0B`, struct `HvOutputSignalEventWithSchedulerAssist`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00F3U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00F3U);
@@ -4703,7 +4703,7 @@ Ring -1 hypervisor call `HvCallGetVpCpuidValues` (call code `0x00F4`) retrieves 
 | 2 | `outputPayload` | `void*` | `out` | `8/4B` | Output payload buffer (`fixed=0B`, `repElem=16B`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00F4U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00F4U);
@@ -4727,7 +4727,7 @@ Unpublished active Ring -1 hypervisor hypercall slot `0x00F5` dispatched by both
 | 2 | `outputPayload` | `void*` | `out` | `8/4B` | Output payload buffer (`fixed=0B`, `repElem=8B`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00F5U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00F5U);
@@ -4750,7 +4750,7 @@ Ring -1 hypervisor call `HvCallSetHwWatchdogConfig` (call code `0x00F6`) configu
 | 1 | `inputPayload` | `HvInputSetHwWatchdogConfig` | `in` | `1/1B` | Input payload (`fixed=1B`, `repElem=0B`, struct `HvInputSetHwWatchdogConfig`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00F6U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00F6U);
@@ -4774,7 +4774,7 @@ Ring -1 hypervisor call `HvCallRemovePhysicalMemory` (call code `0x00F7`) remove
 | 1 | `inputPayload` | `HvInputRemovePhysicalMemory` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputRemovePhysicalMemory`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00F7U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00F7U);
@@ -4797,7 +4797,7 @@ Ring -1 hypervisor call `HvCallLogHypervisorSystemConfig` (call code `0x00F8`) r
 | 0 | `inputControl` | `HvCallInputControl` | `in` | `8/8B` | 64-bit hypercall input control in `RCX` encoding call code `0x00F8`, fast-mode bit, and repeat count/start index. |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00F8U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00F8U);
@@ -4820,7 +4820,7 @@ Ring -1 hypervisor call `HvCallSubsumeInitializedMemory` (call code `0x00FB`) im
 | 1 | `inputPayload` | `HvInputSubsumeInitializedMemory` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=8B`, struct `HvInputSubsumeInitializedMemory`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00FBU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00FBU);
@@ -4844,7 +4844,7 @@ Ring -1 hypervisor call `HvCallSubsumeVp` (call code `0x00FC`) implements subsum
 | 1 | `inputPayload` | `HvInputSubsumeVp` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputSubsumeVp`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00FCU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00FCU);
@@ -4867,7 +4867,7 @@ Ring -1 hypervisor call `HvCallDestroySubsumedContext` (call code `0x00FD`) dest
 | 0 | `inputControl` | `HvCallInputControl` | `in` | `8/8B` | 64-bit hypercall input control in `RCX` encoding call code `0x00FD`, fast-mode bit, and repeat count/start index. |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00FDU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00FDU);
@@ -4889,7 +4889,7 @@ Unpublished active Ring -1 hypervisor hypercall slot `0x00FF` dispatched by both
 | 1 | `inputPayload` | `HvInputSlot_0x00FF` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=8B`, struct `HvInputSlot_0x00FF`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x00FFU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x00FFU);
@@ -4913,7 +4913,7 @@ Ring -1 hypervisor call `HvCallSetDeviceCapabilities` (call code `0x0100`) confi
 | 1 | `inputPayload` | `HvInputSetDeviceCapabilities` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=0B`, struct `HvInputSetDeviceCapabilities`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0100U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0100U);
@@ -4938,7 +4938,7 @@ Ring -1 hypervisor call `HvCallGetPartitionPropertyEx` (call code `0x0101`) retr
 | 2 | `outputPayload` | `HvOutputGetPartitionPropertyEx` | `out` | `4072/4072B` | Output payload buffer (`fixed=4072B`, `repElem=0B`, struct `HvOutputGetPartitionPropertyEx`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0101U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0101U);
@@ -4964,7 +4964,7 @@ Ring -1 hypervisor call `HvCallGetGpaRangesAccessState` (call code `0x0102`) ret
 | 2 | `outputPayload` | `void*` | `out` | `8/4B` | Output payload buffer (`fixed=0B`, `repElem=1B`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0102U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0102U);
@@ -4988,7 +4988,7 @@ Ring -1 hypervisor call `HvCallRestoreTime` (call code `0x0103`) restores time t
 | 1 | `inputPayload` | `HvInputRestoreTime` | `in` | `32/32B` | Input payload (`fixed=32B`, `repElem=0B`, struct `HvInputRestoreTime`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0103U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0103U);
@@ -5013,7 +5013,7 @@ Ring -1 hypervisor call `HvCallQueryAssociatedProcessors` (call code `0x0104`) q
 | 2 | `outputPayload` | `HvOutputQueryAssociatedProcessors` | `out` | `272/272B` | Output payload buffer (`fixed=272B`, `repElem=0B`, struct `HvOutputQueryAssociatedProcessors`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0104U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0104U);
@@ -5039,7 +5039,7 @@ Ring -1 hypervisor call `HvCallQueryPartitionReservedPages` (call code `0x0105`)
 | 2 | `outputPayload` | `HvOutputQueryPartitionReservedPages` | `out` | `4096/4096B` | Output payload buffer (`fixed=4096B`, `repElem=0B`, struct `HvOutputQueryPartitionReservedPages`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0105U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0105U);
@@ -5064,7 +5064,7 @@ Ring -1 hypervisor call `HvCallMemoryMappedIoRead` (call code `0x0106`) implemen
 | 2 | `outputPayload` | `HvOutputMemoryMappedIoRead` | `out` | `64/64B` | Output payload buffer (`fixed=64B`, `repElem=0B`, struct `HvOutputMemoryMappedIoRead`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_CODE`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_SUCCESS`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_CODE`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0106U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0106U);
@@ -5088,7 +5088,7 @@ Ring -1 hypervisor call `HvCallMemoryMappedIoWrite` (call code `0x0107`) impleme
 | 1 | `inputPayload` | `HvInputMemoryMappedIoWrite` | `in` | `80/80B` | Input payload (`fixed=80B`, `repElem=0B`, struct `HvInputMemoryMappedIoWrite`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_CODE`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_SUCCESS`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_CODE`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0107U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0107U);
@@ -5112,7 +5112,7 @@ Ring -1 hypervisor call `HvCallMapDmaRanges` (call code `0x0108`) maps dma range
 | 1 | `inputPayload` | `const void*` | `in` | `8/4B` | Input payload (`fixed=0B`, `repElem=16B`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0108U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0108U);
@@ -5135,7 +5135,7 @@ Ring -1 hypervisor call `HvCallUnmapDmaRanges` (call code `0x0109`) unmaps dma r
 | 1 | `inputPayload` | `const void*` | `in` | `8/4B` | Input payload (`fixed=0B`, `repElem=16B`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0109U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0109U);
@@ -5157,7 +5157,7 @@ Ring -1 hypervisor call `HvCallSetPartitionPropertyEx` (call code `0x010A`) conf
 | 1 | `inputPayload` | `HvInputSetPartitionPropertyEx` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=0B`, struct `HvInputSetPartitionPropertyEx`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x010AU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x010AU);
@@ -5181,7 +5181,7 @@ Ring -1 hypervisor call `HvCallAttachPrQueue` (call code `0x010B`) attaches pr q
 | 1 | `inputPayload` | `HvInputAttachPrQueue` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=0B`, struct `HvInputAttachPrQueue`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x010BU, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x010BU);
@@ -5205,7 +5205,7 @@ Ring -1 hypervisor call `HvCallDetachPrQueue` (call code `0x010C`) detaches pr q
 | 1 | `inputPayload` | `HvInputDetachPrQueue` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputDetachPrQueue`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x010CU, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x010CU);
@@ -5229,7 +5229,7 @@ Ring -1 hypervisor call `HvCallReserveDeviceDomainAttachment` (call code `0x010D
 | 1 | `inputPayload` | `HvInputReserveDeviceDomainAttachment` | `in` | `32/32B` | Input payload (`fixed=32B`, `repElem=0B`, struct `HvInputReserveDeviceDomainAttachment`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x010DU, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x010DU);
@@ -5253,7 +5253,7 @@ Ring -1 hypervisor call `HvCallUnreserveDeviceDomainAttachment` (call code `0x01
 | 1 | `inputPayload` | `HvInputUnreserveDeviceDomainAttachment` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputUnreserveDeviceDomainAttachment`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x010EU, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x010EU);
@@ -5276,7 +5276,7 @@ Ring -1 hypervisor call `HvCallDisableHypEx` (call code `0x010F`) disables hyp e
 | 1 | `inputPayload` | `HvInputDisableHypEx` | `in` | `16/16B` | Input payload (`fixed=16B`, `repElem=0B`, struct `HvInputDisableHypEx`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_OPERATION_DENIED`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_OPERATION_DENIED`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x010FU, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x010FU);
@@ -5300,7 +5300,7 @@ Ring -1 hypervisor call `HvCallPinGpaPageRanges` (call code `0x0112`) pins GPA p
 | 1 | `inputPayload` | `HvInputPinGpaPageRanges` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=8B`, struct `HvInputPinGpaPageRanges`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_OPERATION_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_OPERATION_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0112U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0112U);
@@ -5324,7 +5324,7 @@ Ring -1 hypervisor call `HvCallUnpinGpaPageRanges` (call code `0x0113`) unpins G
 | 1 | `inputPayload` | `HvInputUnpinGpaPageRanges` | `in` | `8/8B` | Input payload (`fixed=8B`, `repElem=8B`, struct `HvInputUnpinGpaPageRanges`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_OPERATION_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `HV_STATUS_OPERATION_DENIED`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0113U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0113U);
@@ -5348,7 +5348,7 @@ Ring -1 hypervisor call `HvCallWakeVirtualProcessors` (call code `0x0114`) imple
 | 1 | `inputPayload` | `HvInputWakeVirtualProcessors` | `in` | `24/24B` | Input payload (`fixed=24B`, `repElem=0B`, struct `HvInputWakeVirtualProcessors`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0114U, true, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0114U);
@@ -5372,7 +5372,7 @@ Ring -1 hypervisor call `HvCallSetCpuGroupAffinity` (call code `0x0115`) configu
 | 1 | `inputPayload` | `HvInputSetCpuGroupAffinity` | `in` | `280/280B` | Input payload (`fixed=280B`, `repElem=0B`, struct `HvInputSetCpuGroupAffinity`). |
 
 - **Returns:** `HvCallResultValue` in `RAX` (`result.status()` = `HvStatusCode`; `0x0000` = `HV_STATUS_SUCCESS`; decode with `CbNt::Native::HvStatusToString`).
-- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
+- **Possible Error / Status Codes:** `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_FEATURE_UNAVAILABLE`, `HV_STATUS_INVALID_PARAMETER`, `HV_STATUS_INVALID_HYPERCALL_INPUT`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x0115U, false, 0U, 0U);
 const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(0x0115U);
@@ -5394,7 +5394,7 @@ Extended hypervisor partition hypercall `HvExtCallUnimplemented` (`0x8000`) hand
 | 0 | `inputControl` | `HvCallInputControl` | `in` | `8/8B` | Extended hypercall control code `0x8000`. |
 
 - **Returns:** `HvCallResultValue` (`HvStatusCode` in low 16 bits).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x8000U, false, 0U, 0U);
 ```
@@ -5413,7 +5413,7 @@ Extended hypervisor partition hypercall `HvExtCallQueryCapabilities` (`0x8001`) 
 | 0 | `inputControl` | `HvCallInputControl` | `in` | `8/8B` | Extended hypercall control code `0x8001`. |
 
 - **Returns:** `HvCallResultValue` (`HvStatusCode` in low 16 bits).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x8001U, false, 0U, 0U);
 ```
@@ -5432,7 +5432,7 @@ Extended hypervisor partition hypercall `HvExtCallGetBootZeroedMemory` (`0x8002`
 | 0 | `inputControl` | `HvCallInputControl` | `in` | `8/8B` | Extended hypercall control code `0x8002`. |
 
 - **Returns:** `HvCallResultValue` (`HvStatusCode` in low 16 bits).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x8002U, false, 0U, 0U);
 ```
@@ -5451,7 +5451,7 @@ Extended hypervisor partition hypercall `HvExtCallMemoryHeatHintSync` (`0x8003`)
 | 0 | `inputControl` | `HvCallInputControl` | `in` | `8/8B` | Extended hypercall control code `0x8003`. |
 
 - **Returns:** `HvCallResultValue` (`HvStatusCode` in low 16 bits).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x8003U, false, 0U, 0U);
 ```
@@ -5470,7 +5470,7 @@ Extended hypervisor partition hypercall `HvExtCallEpfSetup` (`0x8004`) handled b
 | 0 | `inputControl` | `HvCallInputControl` | `in` | `8/8B` | Extended hypercall control code `0x8004`. |
 
 - **Returns:** `HvCallResultValue` (`HvStatusCode` in low 16 bits).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x8004U, false, 0U, 0U);
 ```
@@ -5489,7 +5489,7 @@ Extended hypervisor partition hypercall `HvExtCallSchedulerAssistSetup` (`0x8005
 | 0 | `inputControl` | `HvCallInputControl` | `in` | `8/8B` | Extended hypercall control code `0x8005`. |
 
 - **Returns:** `HvCallResultValue` (`HvStatusCode` in low 16 bits).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x8005U, false, 0U, 0U);
 ```
@@ -5508,7 +5508,7 @@ Extended hypervisor partition hypercall `HvExtCallMemoryHeatHintAsync` (`0x8006`
 | 0 | `inputControl` | `HvCallInputControl` | `in` | `8/8B` | Extended hypercall control code `0x8006`. |
 
 - **Returns:** `HvCallResultValue` (`HvStatusCode` in low 16 bits).
-- **Possible Error / Status Codes:** `HV_STATUS_SUCCESS`, `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `HV_STATUS_INVALID_HYPERCALL_INPUT`, `HV_STATUS_ACCESS_DENIED`, `HV_STATUS_INVALID_PARAMETER`
 ```cpp
 constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x8006U, false, 0U, 0U);
 ```

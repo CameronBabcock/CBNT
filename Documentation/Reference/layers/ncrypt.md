@@ -25,7 +25,7 @@ Bottom-up clean-room MSDN-style + Build `10.0.26340.10032` control-flow referenc
 | 4 | `dwPosition` | `std::uint32_t` | `in` | `4/4B` | Specifies the position in the list at which to insert this function. The function is inserted at this position ahead of any existing functions. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptAddContextFunction(0U, L"", 0U, L"", 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -74,7 +74,7 @@ The BCryptCloseAlgorithmProvider function closes a CNG algorithm provider. Note:
 | 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are defined for this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptCloseAlgorithmProvider(nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -97,7 +97,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 2 | `pConfig` | `const void*` | `in` | `8/4B` | The address of a CRYPT_CONTEXT_CONFIG structure that contains the new context configuration information. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptConfigureContext(0U, L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -122,7 +122,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 4 | `pConfig` | `const void*` | `in` | `8/4B` | The address of a CRYPT_CONTEXT_FUNCTION_CONFIG structure that contains the new function configuration information. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptConfigureContextFunction(0U, L"", 0U, L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -145,7 +145,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 2 | `pConfig` | `const void*` | `in, opt` | `8/4B` | A pointer to a CRYPT_CONTEXT_CONFIG structure that contains additional configuration data for the new context. This parameter can be NULL if it is not needed. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptCreateContext(0U, L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -173,7 +173,7 @@ The BCryptCreateHash function is called to create a hash or Message Authenticati
 | 6 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that modify the behavior of the function. This can be zero or the following value: \| Value \| Meaning \| \|-------\|---------\| \| BCRYPT_HASH_REUSABLE_FLAG \| Creates a reusable hashing object. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptCreateHash(nullptr, nullptr, nullptr, 0U, nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -201,7 +201,7 @@ The BCryptCreateMultiHash function creates a multi-hash state that allows for th
 | 7 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | ULONG* [in] Flags that modify the behavior of the function. This can be zero or the values below. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. If the method succeeds, it will return STATUS_SUCCESS. For other NTSTATUS values, see NTSTATUS Values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptCreateMultiHash(nullptr, nullptr, 0U, nullptr, 0U, nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -224,7 +224,7 @@ Performs the Decapsulation operation of a KEM algorithm, decrypting a ciphertext
 | 2 | `cbCipherText` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of cipher text. |
 | 3 | `pbSecretKey` | `std::uint8_t*` | `in, opt` | `8/4B` | Pointer (`std::uint8_t*`) referencing pb secret key storage. |
 | 4 | `cbSecretKey` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of secret key. |
-| 5 | `pcbSecretKey` | `std::uint32_t*` | `in, opt` | `8/4B` | Pointer (`std::uint32_t*`) referencing secret key storage. |
+| 5 | `pcbSecretKey` | `std::uint32_t*` | `out, opt` | `8/4B` | Pointer (`std::uint32_t*`) referencing secret key storage. |
 | 6 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -259,7 +259,7 @@ The BCryptDecrypt function decrypts a block of data. (Forwarded directly from `n
 | 9 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. The allowed set of flags depends on the type of key specified by the hKey parameter. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_AUTH_TAG_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_AUTH_TAG_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`
 ```cpp
 std::uint32_t pcbResultVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptDecrypt(nullptr, nullptr, 0U, nullptr, nullptr, 0U, nullptr, 0U, &pcbResultVal, 0U);
@@ -282,7 +282,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 1 | `pszContext` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated Unicode string that contains the identifier of the context to delete. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptDeleteContext(0U, L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -309,7 +309,7 @@ The BCryptDeriveKey function derives a key from a BCRYPT_SECRET_HANDLE. This is 
 | 6 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. This can be zero or the following value: \| Value \| Meaning \| \| ----- \| ------- \| \| KDF_USE_SECRET_AS_HMAC_KEY_FLAG \| The value in *hSharedSecret* will also serve as the HMAC key. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |-------------|-------------| | STATUS_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INTERNAL_ERROR`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_INTERNAL_ERROR`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbResultVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptDeriveKey(nullptr, L"", nullptr, nullptr, 0U, &pcbResultVal, 0U);
@@ -336,7 +336,7 @@ The BCryptDeriveKeyCapi function derives a key from a hash value. This function 
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved and must be set to zero. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptDeriveKeyCapi(nullptr, nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -365,7 +365,7 @@ The BCryptDeriveKeyPBKDF2 function derives a key from a hash value by using the 
 | 8 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved and must be set to zero. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptDeriveKeyPBKDF2(nullptr, nullptr, 0U, nullptr, 0U, 0ULL, nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -387,7 +387,7 @@ The BCryptDestroyHash function destroys a hash or Message Authentication Code (M
 | 0 | `hHash` | `void*` | `inout` | `8/4B` | The handle of the hash or MAC object to destroy. This handle is obtained by using the BCryptCreateHash function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |-------------|-------------| | STATUS_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptDestroyHash(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -408,7 +408,7 @@ The BCryptDestroyKey function destroys a key. (Forwarded directly from `ncrypt!B
 | 0 | `hKey` | `void*` | `inout` | `8/4B` | The handle of the key to destroy. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptDestroyKey(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -429,7 +429,7 @@ The BCryptDestroySecret function destroys a secret agreement handle that was cre
 | 0 | `hSecret` | `void*` | `in` | `8/4B` | The BCRYPT_SECRET_HANDLE to be destroyed. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptDestroySecret(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -455,7 +455,7 @@ The BCryptDuplicateHash function duplicates an existing hash or Message Authenti
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are currently defined, so this parameter should be zero. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptDuplicateHash(nullptr, nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -480,7 +480,7 @@ The BCryptDuplicateKey function creates a duplicate of a symmetric key . (Forwar
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are currently defined, so this parameter should be zero. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptDuplicateKey(nullptr, nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -501,10 +501,10 @@ Uses a key encapsulation mechanism (KEM) to generate a shared secret key and enc
 | 0 | `hKey` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing key storage. |
 | 1 | `pbSecretKey` | `std::uint8_t*` | `in, opt` | `8/4B` | Pointer (`std::uint8_t*`) referencing pb secret key storage. |
 | 2 | `cbSecretKey` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of secret key. |
-| 3 | `pcbSecretKey` | `std::uint32_t*` | `in, opt` | `8/4B` | Pointer (`std::uint32_t*`) referencing secret key storage. |
+| 3 | `pcbSecretKey` | `std::uint32_t*` | `out, opt` | `8/4B` | Pointer (`std::uint32_t*`) referencing secret key storage. |
 | 4 | `pbCipherText` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing pb cipher text storage. |
 | 5 | `cbCipherText` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of cipher text. |
-| 6 | `pcbCipherText` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing cipher text storage. |
+| 6 | `pcbCipherText` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) referencing cipher text storage. |
 | 7 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -540,7 +540,7 @@ The BCryptEncrypt function encrypts a block of data. (Forwarded directly from `n
 | 9 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. The allowed set of flags depends on the type of key specified by the hKey parameter. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_MEMORY`
 ```cpp
 std::uint32_t pcbResultVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptEncrypt(nullptr, nullptr, 0U, nullptr, nullptr, 0U, nullptr, 0U, &pcbResultVal, 0U);
@@ -566,7 +566,7 @@ The BCryptEnumAlgorithms function gets a list of the registered algorithm identi
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are defined for this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NOT_FOUND`, `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_OVERFLOW`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NOT_FOUND`, `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 std::uint32_t pAlgCountVal{};
 void* ppAlgListOut = nullptr;
@@ -594,7 +594,7 @@ The BCryptEnumContextFunctionProviders function obtains the providers for the cr
 | 5 | `ppBuffer` | `void*` | `inout` | `8/4B` | The address of a pointer to a CRYPT_CONTEXT_FUNCTION_PROVIDERS structure that receives the set of context function providers retrieved by this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`
 ```cpp
 std::uint32_t pcbBufferVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptEnumContextFunctionProviders(0U, L"", 0U, L"", &pcbBufferVal, nullptr);
@@ -620,7 +620,7 @@ The BCryptEnumContextFunctions function obtains the cryptographic functions for 
 | 4 | `ppBuffer` | `void*` | `inout` | `8/4B` | The address of a pointer to a CRYPT_CONTEXT_FUNCTIONS structure that receives the set of context functions retrieved by this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_WAIT_1`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_WAIT_1`
 ```cpp
 std::uint32_t pcbBufferVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptEnumContextFunctions(0U, L"", 0U, &pcbBufferVal, nullptr);
@@ -644,7 +644,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 2 | `ppBuffer` | `void*` | `inout` | `8/4B` | The address of a pointer to a CRYPT_CONTEXTS structure that receives the set of contexts retrieved by this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_WAIT_1`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_WAIT_1`
 ```cpp
 std::uint32_t pcbBufferVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptEnumContexts(0U, &pcbBufferVal, nullptr);
@@ -670,7 +670,7 @@ The BCryptEnumProviders function obtains all of the CNG providers that support a
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modifies the behavior of this function. There are currently no flags defined, so this parameter must be zero. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_OVERFLOW`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_OVERFLOW`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`
 ```cpp
 std::uint32_t pImplCountVal{};
 void* ppImplListOut = nullptr;
@@ -694,7 +694,7 @@ The BCryptEnumRegisteredProviders function retrieves information about the regis
 | 1 | `ppBuffer` | `void*` | `inout` | `8/4B` | A pointer to a buffer pointer that receives a CRYPT_PROVIDERS structure and other data that describes the collection of registered providers. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_WAIT_1`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_WAIT_1`
 ```cpp
 std::uint32_t pcbBufferVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptEnumRegisteredProviders(&pcbBufferVal, nullptr);
@@ -722,7 +722,7 @@ The BCryptExportKey function exports a key to a memory BLOB that can be persiste
 | 6 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are defined for this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbResultVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptExportKey(nullptr, nullptr, L"", nullptr, 0U, &pcbResultVal, 0U);
@@ -745,7 +745,7 @@ The BCryptFinalizeKeyPair function completes a public/private key pair . The key
 | 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are currently defined, so this parameter should be zero. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptFinalizeKeyPair(nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -769,7 +769,7 @@ The BCryptFinishHash function retrieves the hash or Message Authentication Code 
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. This can be zero or a combination of one or more of the following values: \| Value \| Meaning \| \|-------\|---------\| \| BCRYPT_HASH_DONT_RESET_FLAG \| This flag only applies to Extendable-output functions... |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |-------------|-------------| | STATUS_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptFinishHash(nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -791,7 +791,7 @@ The BCryptFreeBuffer function is used to free memory that was allocated by one o
 | 0 | `pvBuffer` | `void*` | `in` | `8/4B` | A pointer to the memory buffer to be freed. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::NCrypt::InvokeBCryptFreeBuffer(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -815,7 +815,7 @@ The BCryptGenRandom function generates a random number. (Forwarded directly from
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. This parameter can be zero or the following value. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_SEMAPHORE_LIMIT_EXCEEDED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_SEMAPHORE_LIMIT_EXCEEDED`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptGenRandom(nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -839,7 +839,7 @@ The BCryptGenerateKeyPair function creates an empty public/private key pair. Aft
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. The allowed set of flags depends on the algorithm specified by the *hAlgorithm* parameter. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |--|--| | STATUS_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptGenerateKeyPair(nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -867,7 +867,7 @@ The BCryptGenerateSymmetricKey function creates a key object for use with an alg
 | 6 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are currently defined, so this parameter should be zero. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |-------------|-------------| | STATUS_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptGenerateSymmetricKey(nullptr, nullptr, nullptr, 0U, nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -889,7 +889,7 @@ The BCryptGetFipsAlgorithmMode function determines whether Federal Information P
 | 0 | `pfEnabled` | `std::uint8_t*` | `out` | `8/4B` | The address of a BOOLEAN variable that receives zero if FIPS compliance is not enabled, or a nonzero value if FIPS compliance is enabled. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_DATA_ERROR`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TOO_LATE`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_CALLBACK_BYPASS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_DATA_ERROR`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_TOO_LATE`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_CALLBACK_BYPASS`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptGetFipsAlgorithmMode(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -915,7 +915,7 @@ The BCryptGetProperty function retrieves the value of a named property for a CNG
 | 5 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are defined for this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |--|--| | STATUS_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbResultVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptGetProperty(nullptr, L"", nullptr, 0U, &pcbResultVal, 0U);
@@ -944,7 +944,7 @@ Performs a single cryptographic hash or Message Authentication Code (MAC) comput
 | 6 | `cbOutput` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the *pbOutput* buffer. This size must exactly match the size of the hash or MAC value if it has a fixed size. |
 
 - **Returns:** A status code indicating success or failure.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptHash(nullptr, nullptr, 0U, nullptr, 0U, nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -968,7 +968,7 @@ The BCryptHashData function appends data to an ongoing cryptographic hash or Mes
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are currently defined, so this parameter should be zero. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptHashData(nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -997,7 +997,7 @@ The BCryptImportKey function imports a symmetric key from a key BLOB . The BCryp
 | 8 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are currently defined, so this parameter should be zero. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BAD_KEY`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BAD_KEY`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptImportKey(nullptr, nullptr, L"", nullptr, nullptr, 0U, nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1025,7 +1025,7 @@ The BCryptImportKeyPair function imports a public/private key pair from a key BL
 | 6 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. This can be zero or the following value: \| Value \| Meaning \| \|-------\|---------\| \| BCRYPT_NO_KEY_VALIDATION \| Opt out of any applicable FIPS self-tests. \| |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |-------------|-------------| | STATUS_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_MEMORY`, `STATUS_BAD_KEY`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_MEMORY`, `STATUS_BAD_KEY`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptImportKeyPair(nullptr, nullptr, L"", nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1077,7 +1077,7 @@ The BCryptOpenAlgorithmProvider function loads and initializes a CNG algorithm p
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that modify the behavior of the function. This can be zero or a combination of one or more of the following values: \| Value \| Meaning \| \|-------\|---------\| \| BCRYPT_ALG_HANDLE_HMAC_FLAG \| The provider will perform the Hash-Based Message Authentication... |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |-------------|-------------| | STATUS_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_FOUND`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `S_OK`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_HMAC_NOT_SUPPORTED`, `STATUS_INTERNAL_ERROR`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_HMAC_NOT_SUPPORTED`, `STATUS_INTERNAL_ERROR`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptOpenAlgorithmProvider(nullptr, L"", L"", 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1102,7 +1102,7 @@ The BCryptProcessMultiOperations function processes a sequence of operations on 
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | ULONG* [in] Specify a value of zero (0). |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. If the method succeeds, it will return STATUS_SUCCESS. For other NTSTATUS values, see NTSTATUS Values.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptProcessMultiOperations(nullptr, 0U, nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1126,7 +1126,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 3 | `ppBuffer` | `void*` | `inout` | `8/4B` | The address of a pointer to a CRYPT_CONTEXT_CONFIG structure that receives the context configuration information retrieved by this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_WAIT_1`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_WAIT_1`
 ```cpp
 std::uint32_t pcbBufferVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptQueryContextConfiguration(0U, L"", &pcbBufferVal, nullptr);
@@ -1153,7 +1153,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 5 | `ppBuffer` | `void*` | `inout` | `8/4B` | The address of a pointer to a CRYPT_CONTEXT_FUNCTION_CONFIG structure that receives the function configuration information retrieved by this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_WAIT_1`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`, `STATUS_PRIMARY_TRANSPORT_CONNECT_FAILED`, `STATUS_WAIT_1`
 ```cpp
 std::uint32_t pcbBufferVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptQueryContextFunctionConfiguration(0U, L"", 0U, L"", &pcbBufferVal, nullptr);
@@ -1181,7 +1181,7 @@ The BCryptQueryContextFunctionProperty function obtains the value of a named pro
 | 6 | `ppbValue` | `void*` | `inout` | `8/4B` | The address of a pointer to a buffer that receives the property data. The size and format of this buffer depends on the format of the property being retrieved. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`
 ```cpp
 std::uint32_t pcbValueVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptQueryContextFunctionProperty(0U, L"", 0U, L"", L"", &pcbValueVal, nullptr);
@@ -1207,7 +1207,7 @@ The BCryptQueryProviderRegistration function retrieves information about a CNG p
 | 4 | `ppBuffer` | `void*` | `inout` | `8/4B` | A pointer to a buffer pointer that receives a CRYPT_PROVIDER_REG structure and other data that describes the provider. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NOT_FOUND`
 ```cpp
 std::uint32_t pcbBufferVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptQueryProviderRegistration(L"", 0U, 0U, &pcbBufferVal, nullptr);
@@ -1230,7 +1230,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 0 | `pEvent` | `void*` | `out` | `8/4B` | The address of a HANDLE variable that receives the event handle. Use one of the Wait Functions , such as WaitForSingleObject , to determine when the event has been signaled. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptRegisterConfigChangeNotify(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1277,7 +1277,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 3 | `pszFunction` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated Unicode string that contains the identifier of the cryptographic function to remove. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptRemoveContextFunction(0U, L"", 0U, L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1331,7 +1331,7 @@ The BCryptResolveProviders function obtains a collection of all of the providers
 | 7 | `ppBuffer` | `void*` | `inout` | `8/4B` | The address of a CRYPT_PROVIDER_REFS pointer that receives the collection of providers that meet the specified criteria. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`, `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`, `STATUS_NO_MEMORY`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_OVERFLOW`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`, `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`, `STATUS_NO_MEMORY`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_OVERFLOW`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`
 ```cpp
 std::uint32_t pcbBufferVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptResolveProviders(L"", 0U, L"", L"", 0U, 0U, &pcbBufferVal, nullptr);
@@ -1357,7 +1357,7 @@ The BCryptSecretAgreement function creates a secret agreement value from a priva
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are defined for this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptSecretAgreement(nullptr, nullptr, nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1379,7 +1379,7 @@ Export `BCryptSetAuditingInterface` in `ncrypt.dll` configures auditing interfac
 | 0 | `auditingInterface` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying auditing interface input data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_GEN_FAILURE`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_NOACCESS`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_GEN_FAILURE`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_NOACCESS`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptSetAuditingInterface(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1406,7 +1406,7 @@ The BCryptSetContextFunctionProperty function sets the value of a named property
 | 6 | `pbValue` | `std::uint8_t*` | `in` | `8/4B` | The address of a buffer that contains the new property value. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptSetContextFunctionProperty(0U, L"", 0U, L"", L"", 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1431,7 +1431,7 @@ The BCryptSetProperty function sets the value of a named property for a CNG obje
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are defined for this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |--|--| | STATUS_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptSetProperty(nullptr, L"", nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1459,7 +1459,7 @@ The BCryptSignHash function creates a signature over data to be signed. (Forward
 | 7 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. The allowed set of flags depends on the type of key specified by the *hKey* parameter. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |-------------|-------------| | STATUS_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 std::uint32_t pcbResultVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptSignHash(nullptr, nullptr, nullptr, 0U, nullptr, 0U, &pcbResultVal, 0U);
@@ -1482,7 +1482,7 @@ The BCryptUnregisterConfigChangeNotify(HANDLE) function removes a user mode CNG 
 | 0 | `pEvent` | `void*` | `in` | `8/4B` | The handle of the event to remove. This is the handle that was obtained by using the BCryptRegisterConfigChangeNotify(HANDLE*) function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptUnregisterConfigChangeNotify(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1530,7 +1530,7 @@ The BCryptVerifySignature function verifies that the specified signature matches
 | 6 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. The allowed set of flags depends on the type of key specified by the *hKey* parameter. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |-------------|-------------| | STATUS_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_SIGNATURE`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `STATUS_INTERNAL_ERROR`
+- **Possible Error / Status Codes:** `STATUS_INVALID_SIGNATURE`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `STATUS_INTERNAL_ERROR`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptVerifySignature(nullptr, nullptr, nullptr, 0U, nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1543,7 +1543,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 Retrieves isolation server interface within the CNG key storage; operates directly in `ncrypt.dll` with `3` parameter(s).
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
-- **Signature:** `std::int32_t CBNT_WINAPI GetIsolationServerInterface(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetIsolationServerInterface(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1565,7 +1565,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 Retrieves key storage interface within the CNG key storage; operates directly in `ncrypt.dll` with `3` parameter(s).
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
-- **Signature:** `std::int32_t CBNT_WINAPI GetKeyStorageInterface(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetKeyStorageInterface(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1587,7 +1587,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 Retrieves s channel interface within the CNG key storage; operates directly in `ncrypt.dll` with `3` parameter(s).
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
-- **Signature:** `std::int32_t CBNT_WINAPI GetSChannelInterface(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetSChannelInterface(std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, std::uintptr_t reservedAbiFieldSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1699,7 +1699,7 @@ The NCryptCreatePersistedKey function creates a new key and stores it in the spe
 | 5 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. This can be zero or a combination of one or more of the following values: \| Value \| Meaning \| \| ----- \| ------- \| \| NCRYPT_MACHINE_KEY_FLAG \| The key applies to the local computer. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | | ----------- | ----------- | | ERROR_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_EXISTS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `NTE_VBS_UNAVAILABLE`, `STATUS_INTEGER_OVERFLOW`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `NTE_BAD_FLAGS`, `NTE_EXISTS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `NTE_VBS_UNAVAILABLE`, `STATUS_INTEGER_OVERFLOW`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uintptr_t phKeyVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptCreatePersistedKey(0ULL, &phKeyVal, L"", L"", 0U, 0U);
@@ -1748,7 +1748,7 @@ Routine `NCryptDecapsulate` in the CNG key storage provider library (`ncrypt.dll
 | 2 | `cbCipherText` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of cipher text. |
 | 3 | `pbSecretKey` | `std::uint8_t*` | `in, opt` | `8/4B` | Pointer (`std::uint8_t*`) referencing pb secret key storage. |
 | 4 | `cbSecretKey` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of secret key. |
-| 5 | `pcbSecretKey` | `std::uint32_t*` | `in, opt` | `8/4B` | Pointer (`std::uint32_t*`) referencing secret key storage. |
+| 5 | `pcbSecretKey` | `std::uint32_t*` | `out, opt` | `8/4B` | Pointer (`std::uint32_t*`) referencing secret key storage. |
 | 6 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -1782,7 +1782,7 @@ The NCryptDecrypt function decrypts a block of encrypted data. In `ncrypt.dll`, 
 | 7 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that modify function behavior. The allowed set of flags depends on the type of key specified by the hKey parameter. If the key is an asymmetric key, this can be one of the following values. The following value can be used for any key. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_BUFFER_TOO_SMALL`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_PERM`, `NTE_UI_REQUIRED`, `NTE_SILENT_CONTEXT`
+- **Possible Error / Status Codes:** `NTE_BAD_FLAGS`, `NTE_BUFFER_TOO_SMALL`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_PERM`, `NTE_UI_REQUIRED`, `NTE_SILENT_CONTEXT`
 ```cpp
 std::uint32_t pcbResultVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptDecrypt(0ULL, nullptr, 0U, nullptr, nullptr, 0U, &pcbResultVal, 0U);
@@ -1806,7 +1806,7 @@ The NCryptDeleteKey function deletes a CNG key. In `ncrypt.dll`, it accepts 2 pa
 | 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that modify function behavior. This can be zero or a combination of values that is specific to each key storage provider. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_INVALID_HANDLE`, `NTE_UI_REQUIRED`, `STATUS_NO_DATA_DETECTED`
+- **Possible Error / Status Codes:** `NTE_BAD_FLAGS`, `NTE_INVALID_HANDLE`, `NTE_UI_REQUIRED`, `STATUS_NO_DATA_DETECTED`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptDeleteKey(0ULL, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1834,7 +1834,7 @@ The NCryptDeriveKey function derives a key from an NCRYPT_SECRET_HANDLE. This fu
 | 6 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. This can be zero or the following value: \| Value \| Meaning \| \| ----- \| ------- \| \| KDF_USE_SECRET_AS_HMAC_KEY_FLAG \| The value in *hSharedSecret* will also serve as the HMAC key. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `STATUS_LONGJUMP`
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `STATUS_LONGJUMP`
 ```cpp
 std::uint32_t pcbResultVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptDeriveKey(0ULL, L"", nullptr, nullptr, 0U, &pcbResultVal, 0U);
@@ -1851,13 +1851,13 @@ Routine `NCryptDuplicateKeyProtectorHandle` in the CNG key storage provider libr
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!WPP_SF_qD`, `ncrypt!DebugTraceError`
 - **Callers (1 across corpus):** `ncrypt!CNG_DuplicateDescriptor`
-- **Signature:** `std::uint32_t CBNT_WINAPI NCryptDuplicateKeyProtectorHandle(std::uintptr_t contextValue, std::int64_t* outInt64, std::uintptr_t contextValue2)`
+- **Signature:** `std::uint32_t CBNT_WINAPI NCryptDuplicateKeyProtectorHandle(std::uintptr_t keySubject, std::int64_t* outInt64, std::uintptr_t callback)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NCryptDuplicateKeyProtectorHandle` directly into `WPP_SF_qD` (slot 3) during CNG key or cryptographic provider processing. |
+| 0 | `keySubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NCryptDuplicateKeyProtectorHandle` directly into `WPP_SF_qD` (slot 3) during CNG key or cryptographic provider processing. |
 | 1 | `outInt64` | `std::int64_t*` | `out` | `8/4B` | Pointer (`std::int64_t*`) to caller-supplied storage receiving out int64 on output. |
-| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `NCryptDuplicateKeyProtectorHandle`. |
+| 2 | `callback` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`callback`) recovered from binary symbol analysis for CNG key or cryptographic provider routine `NCryptDuplicateKeyProtectorHandle`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`
@@ -1883,10 +1883,10 @@ Routine `NCryptEncapsulate` in the CNG key storage provider library (`ncrypt.dll
 | 0 | `hKey` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying key. |
 | 1 | `pbSecretKey` | `std::uint8_t*` | `in, opt` | `8/4B` | Pointer (`std::uint8_t*`) referencing pb secret key storage. |
 | 2 | `cbSecretKey` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of secret key. |
-| 3 | `pcbSecretKey` | `std::uint32_t*` | `in, opt` | `8/4B` | Pointer (`std::uint32_t*`) referencing secret key storage. |
+| 3 | `pcbSecretKey` | `std::uint32_t*` | `out, opt` | `8/4B` | Pointer (`std::uint32_t*`) referencing secret key storage. |
 | 4 | `pbCipherText` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing pb cipher text storage. |
 | 5 | `cbCipherText` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of cipher text. |
-| 6 | `pcbCipherText` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing cipher text storage. |
+| 6 | `pcbCipherText` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) referencing cipher text storage. |
 | 7 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -1921,7 +1921,7 @@ The NCryptEncrypt function encrypts a block of data. In `ncrypt.dll`, it accepts
 | 7 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that modify function behavior. The allowed set of flags depends on the type of key specified by the hKey parameter. If the key is an asymmetric key, this can be one of the following values. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_BAD_KEY_STATE`, `NTE_BUFFER_TOO_SMALL`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_UI_REQUIRED`, `NTE_SILENT_CONTEXT`
+- **Possible Error / Status Codes:** `NTE_BAD_FLAGS`, `NTE_BAD_KEY_STATE`, `NTE_BUFFER_TOO_SMALL`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_UI_REQUIRED`, `NTE_SILENT_CONTEXT`
 ```cpp
 std::uint32_t pcbResultVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptEncrypt(0ULL, nullptr, 0U, nullptr, nullptr, 0U, &pcbResultVal, 0U);
@@ -1948,7 +1948,7 @@ The NCryptEnumAlgorithms function obtains the names of the algorithms that are s
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that modify function behavior. This can be zero (0) or the following value. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`, `STATUS_NO_DATA_DETECTED`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`
+- **Possible Error / Status Codes:** `NTE_BAD_FLAGS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`, `STATUS_NO_DATA_DETECTED`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`
 ```cpp
 std::uint32_t pdwAlgCountVal{};
 void* ppAlgListOut = nullptr;
@@ -1976,7 +1976,7 @@ The NCryptEnumKeys function obtains the names of the keys that are stored by the
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that modify function behavior. This can be zero or a combination of one or more of the following values. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `NTE_NO_MORE_ITEMS`, `NTE_SILENT_CONTEXT`, `NTE_FAIL`, `STATUS_LONGJUMP`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`, `STATUS_NO_DATA_DETECTED`, `STATUS_WAIT_2`
+- **Possible Error / Status Codes:** `NTE_BAD_FLAGS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `NTE_NO_MORE_ITEMS`, `NTE_SILENT_CONTEXT`, `NTE_FAIL`, `STATUS_LONGJUMP`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`, `STATUS_NO_DATA_DETECTED`, `STATUS_WAIT_2`
 ```cpp
 void* ppKeyNameOut = nullptr;
 void* ppEnumStateOut = nullptr;
@@ -2003,7 +2003,7 @@ The NCryptEnumStorageProviders function obtains the names of the registered key 
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that modify function behavior. This can be zero (0) or the following value. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`
+- **Possible Error / Status Codes:** `NTE_BAD_FLAGS`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`
 ```cpp
 std::uint32_t pdwProviderCountVal{};
 void* ppProviderListOut = nullptr;
@@ -2034,7 +2034,7 @@ The NCryptExportKey function exports a CNG key to a memory BLOB. In `ncrypt.dll`
 | 7 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that modify function behavior. This can be zero or a combination of one or more of the following values. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_BAD_KEY_STATE`, `NTE_BAD_TYPE`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`, `STATUS_NO_DATA_DETECTED`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`
+- **Possible Error / Status Codes:** `NTE_BAD_FLAGS`, `NTE_BAD_KEY_STATE`, `NTE_BAD_TYPE`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`, `STATUS_NO_DATA_DETECTED`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`
 ```cpp
 std::uint32_t pcbResultVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptExportKey(0ULL, 0ULL, L"", nullptr, nullptr, 0U, &pcbResultVal, 0U);
@@ -2058,7 +2058,7 @@ The NCryptFinalizeKey function completes a CNG key storage key. The key cannot b
 | 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that modify function behavior. This can be zero or a combination of one or more of the following values. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_INVALID_HANDLE`, `NTE_UI_REQUIRED`, `NTE_SILENT_CONTEXT`
+- **Possible Error / Status Codes:** `NTE_BAD_FLAGS`, `NTE_INVALID_HANDLE`, `NTE_UI_REQUIRED`, `NTE_SILENT_CONTEXT`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptFinalizeKey(0ULL, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2080,7 +2080,7 @@ The NCryptFreeBuffer function releases a block of memory allocated by a CNG key 
 | 0 | `pvInput` | `void*` | `in` | `8/4B` | The address of the memory to be released. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptFreeBuffer(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2104,7 +2104,7 @@ The NCryptFreeObject function frees a CNG key storage object. In `ncrypt.dll`, i
 | 0 | `hObject` | `std::uintptr_t` | `in` | `8/4B` | The handle of the object to free. This can be either a provider handle ( NCRYPT_PROV_HANDLE ) or a key handle ( NCRYPT_KEY_HANDLE ). |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_INVALID_HANDLE`, `STATUS_LONGJUMP`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `STATUS_LONGJUMP`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptFreeObject(0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2132,7 +2132,7 @@ The NCryptGetProperty function retrieves the value of a named property for a key
 | 5 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that modify function behavior. This can be zero or the following value. For the NCRYPT_SECURITY_DESCR_PROPERTY property, this parameter must also contain one of the following values, which identifies the part of the security descriptor to retrieve. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `NTE_NOT_SUPPORTED`, `NTE_BUFFER_TOO_SMALL`, `S_OK`, `NTE_SILENT_CONTEXT`, `STATUS_PLUGPLAY_QUERY_VETOED`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`
+- **Possible Error / Status Codes:** `NTE_BAD_FLAGS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `NTE_NOT_SUPPORTED`, `NTE_BUFFER_TOO_SMALL`, `NTE_SILENT_CONTEXT`, `STATUS_PLUGPLAY_QUERY_VETOED`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`
 ```cpp
 std::uint32_t pcbResultVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptGetProperty(0ULL, L"", nullptr, 0U, &pcbResultVal, 0U);
@@ -2186,7 +2186,7 @@ The NCryptImportKey function imports a Cryptography API: Next Generation (CNG) k
 | 7 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that modify function behavior. This can be zero or a combination of one or more of the following values. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |--------|--------| | ERROR_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_EXISTS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `NTE_VBS_UNAVAILABLE`, `NTE_VBS_CANNOT_DECRYPT_KEY`, `NTE_UI_REQUIRED`, `NTE_SILENT_CONTEXT`
+- **Possible Error / Status Codes:** `NTE_BAD_FLAGS`, `NTE_EXISTS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `NTE_VBS_UNAVAILABLE`, `NTE_VBS_CANNOT_DECRYPT_KEY`, `NTE_UI_REQUIRED`, `NTE_SILENT_CONTEXT`
 ```cpp
 std::uintptr_t phKeyVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptImportKey(0ULL, 0ULL, L"", nullptr, &phKeyVal, nullptr, 0U, 0U);
@@ -2211,7 +2211,7 @@ The NCryptIsAlgSupported function determines if a CNG key storage provider suppo
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that modify function behavior. This can be zero (0) or the following value. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`, `STATUS_NO_DATA_DETECTED`, `STATUS_LONGJUMP`
+- **Possible Error / Status Codes:** `NTE_BAD_FLAGS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`, `STATUS_NO_DATA_DETECTED`, `STATUS_LONGJUMP`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptIsAlgSupported(0ULL, L"", 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2260,7 +2260,7 @@ The NCryptKeyDerivation function derives a key by invoking a Key Derivation Func
 | 5 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. This can be zero or a combination of one or more of the following values. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `NTE_NOT_SUPPORTED`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`, `STATUS_NO_DATA_DETECTED`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `NTE_NOT_SUPPORTED`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`, `STATUS_NO_DATA_DETECTED`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`
 ```cpp
 std::uint32_t pcbResultVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptKeyDerivation(0ULL, nullptr, nullptr, 0U, &pcbResultVal, 0U);
@@ -2285,7 +2285,7 @@ The NCryptNotifyChangeKey function creates or removes a key change notification.
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. This parameter contains a combination of one or more of the following values. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `STATUS_LONGJUMP`
+- **Possible Error / Status Codes:** `NTE_BAD_FLAGS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `STATUS_LONGJUMP`
 ```cpp
 HANDLE phEventVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptNotifyChangeKey(0ULL, &phEventVal, 0U);
@@ -2313,7 +2313,7 @@ The NCryptOpenKey function opens a key that exists in the specified CNG key stor
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that modify function behavior. This can be zero or a combination of one or more of the following values. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_BAD_KEYSET`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `STATUS_INTEGER_OVERFLOW`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`, `STATUS_NO_DATA_DETECTED`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`
+- **Possible Error / Status Codes:** `NTE_BAD_FLAGS`, `NTE_BAD_KEYSET`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `STATUS_INTEGER_OVERFLOW`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`, `STATUS_NO_DATA_DETECTED`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`
 ```cpp
 std::uintptr_t phKeyVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptOpenKey(0ULL, &phKeyVal, L"", 0U, 0U);
@@ -2364,7 +2364,7 @@ The NCryptOpenStorageProvider function loads and initializes a CNG key storage p
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that modify the behavior of the function. No flags are defined for this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `STATUS_WAIT_2`, `STATUS_INTEGER_OVERFLOW`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`
+- **Possible Error / Status Codes:** `NTE_BAD_FLAGS`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `STATUS_WAIT_2`, `STATUS_INTEGER_OVERFLOW`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`
 ```cpp
 std::uintptr_t phProviderVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptOpenStorageProvider(&phProviderVal, L"", 0U);
@@ -2380,17 +2380,17 @@ Routine `NCryptProtectKey` in the CNG key storage provider library (`ncrypt.dll`
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!WPP_SF_qD`, `ncrypt!WPP_SF_sDsd`, `ncrypt!EtwLogNCryptProtectKeyFailed`
 - **Callers (2 across corpus):** `ncrypt!I_AddRecipientsAndEncodeMessage`, `ncrypt!I_CreateAndCombinerRecipient`
-- **Signature:** `std::uint32_t CBNT_WINAPI NCryptProtectKey(std::uintptr_t contextValue, const wchar_t** outWideText, std::uint8_t* outputBytes, std::uint32_t flags, void* pMemPara, HWND hWnd, std::uintptr_t contextValue2, std::uint32_t dwFlags)`
+- **Signature:** `std::uint32_t CBNT_WINAPI NCryptProtectKey(std::uintptr_t keyState, const wchar_t** outWideText, std::uint8_t* outputBytes, std::uint32_t flags, void* pMemPara, HWND hWnd, std::uintptr_t keyTag, std::uint32_t dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NCryptProtectKey` directly into `WPP_SF_qD` (slot 3) during CNG key or cryptographic provider processing. |
+| 0 | `keyState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NCryptProtectKey` directly into `WPP_SF_qD` (slot 3) during CNG key or cryptographic provider processing. |
 | 1 | `outWideText` | `const wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`const wchar_t**`) that receives the returned out wide text. |
 | 2 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 4 | `pMemPara` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing mem para storage. |
 | 5 | `hWnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd. |
-| 6 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `NCryptProtectKey`. |
+| 6 | `keyTag` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CNG key or cryptographic provider argument consumed by `NCryptProtectKey` when dispatching through `WPP_SF_qD`. |
 | 7 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
@@ -2450,7 +2450,7 @@ The NCryptQueryProtectionDescriptorName function retrieves the protection descri
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flag that specifies which registry hive to query for the registered name. This can be zero to look in the HKEY_CURRENT_USER hive or you can specify NCRYPT_MACHINE_KEY_FLAG to query the HKEY_LOCAL_MACHINE hive. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_INVALID_PARAMETER`, `NTE_BAD_FLAGS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_BAD_FLAGS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t pwszDescriptorStringBuf[64]{};
 std::size_t pcDescriptorStringVal{};
@@ -2476,7 +2476,7 @@ The NCryptRegisterProtectionDescriptorName function registers the display name a
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A constant that indicates the registry hive under which to register the new entry. If this value is zero (0), the registry root is HKEY_CURRENT_USER . If this value is NCRYPT_MACHINE_KEY_FLAG , the root is HKEY_LOCAL_MACHINE . |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_INVALID_PARAMETER`, `NTE_BAD_FLAGS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILE_NOT_FOUND`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_BAD_FLAGS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILE_NOT_FOUND`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptRegisterProtectionDescriptorName(L"", L"", 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2503,7 +2503,7 @@ The NCryptSecretAgreement function creates a secret agreement value from a priva
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that modify function behavior. This can be zero or a combination of one or more of the following values. The set of valid flags is specific to each key storage provider. The following flag applies to all providers. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `NTE_SILENT_CONTEXT`, `STATUS_LONGJUMP`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`, `STATUS_NO_DATA_DETECTED`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `NTE_SILENT_CONTEXT`, `STATUS_LONGJUMP`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`, `STATUS_NO_DATA_DETECTED`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uintptr_t phAgreedSecretVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptSecretAgreement(0ULL, 0ULL, &phAgreedSecretVal, 0U);
@@ -2526,7 +2526,7 @@ Routine `NCryptSetAuditingInterface` in the CNG key storage provider library (`n
 | 0 | `auditingInterface` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying auditing interface input data. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_GEN_FAILURE`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_NOACCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_GEN_FAILURE`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_NOACCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_QUOTA_EXCEEDED`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptSetAuditingInterface(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2554,7 +2554,7 @@ The NCryptSetProperty function sets the value for a named property for a CNG key
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that modify function behavior. This can be zero or a combination of one or more of the following values. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `NTE_NOT_SUPPORTED`, `NTE_BAD_DATA`, `NTE_SILENT_CONTEXT`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_PARAMETER`, `ERROR_UNKNOWN_REVISION`, `ERROR_NONE_MAPPED`, `ERROR_INVALID_ACL`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_BAD_DESCRIPTOR_FORMAT`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`, `STATUS_NO_DATA_DETECTED`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`
+- **Possible Error / Status Codes:** `NTE_BAD_FLAGS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `NTE_NOT_SUPPORTED`, `NTE_BAD_DATA`, `NTE_SILENT_CONTEXT`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_PARAMETER`, `ERROR_UNKNOWN_REVISION`, `ERROR_NONE_MAPPED`, `ERROR_INVALID_ACL`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_BAD_DESCRIPTOR_FORMAT`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`, `STATUS_NO_DATA_DETECTED`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptSetProperty(0ULL, L"", nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2583,7 +2583,7 @@ The NCryptSignHash function creates a signature over data to be signed.
 | 7 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. The allowed set of flags depends on the type of key specified by the *hKey* parameter. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |-------------|-------------| | ERROR_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_ALGID`, `NTE_BAD_FLAGS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `NTE_SILENT_CONTEXT`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`, `STATUS_NO_DATA_DETECTED`, `STATUS_LONGJUMP`
+- **Possible Error / Status Codes:** `NTE_BAD_ALGID`, `NTE_BAD_FLAGS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `NTE_SILENT_CONTEXT`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`, `STATUS_NO_DATA_DETECTED`, `STATUS_LONGJUMP`
 ```cpp
 std::uint32_t pcbResultVal{};
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptSignHash(0ULL, nullptr, nullptr, 0U, nullptr, 0U, &pcbResultVal, 0U);
@@ -2732,7 +2732,7 @@ The NCryptTranslateHandle function translates a CryptoAPI handle into a CNG key 
 | 5 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that modify the behavior of this function. No flags are defined for this function. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_WAIT_2`, `STATUS_OPLOCK_HANDLE_CLOSED`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Possible Error / Status Codes:** `NTE_BAD_FLAGS`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_WAIT_2`, `STATUS_OPLOCK_HANDLE_CLOSED`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 std::uintptr_t phProviderVal{};
 std::uintptr_t phKeyVal{};
@@ -2749,7 +2749,7 @@ Routine `NCryptUnprotectKey` in the CNG key storage provider library (`ncrypt.dl
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!WPP_SF_qD`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!EtwLogNCryptUnprotectKeyFailed`
 - **Callers (2 across corpus):** `ncrypt!I_GetContentEncryptKey`, `ncrypt!I_UnprotectCombinerRecipientKey`
-- **Signature:** `std::uint32_t CBNT_WINAPI NCryptUnprotectKey(std::uintptr_t contextValue, std::uintptr_t contextValue2, void* context, HWND window, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::int32_t value)`
+- **Signature:** `std::uint32_t CBNT_WINAPI NCryptUnprotectKey(std::uintptr_t keyState, std::uintptr_t keyAttribute, void* context, HWND window, std::uintptr_t keyContext, std::uintptr_t keyAuxData, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2847,7 +2847,7 @@ The NCryptVerifySignature function verifies that the specified signature matches
 | 6 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that modify function behavior. The allowed set of flags depends on the type of key specified by the *hKey* parameter. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following: | Return code | Description | |-------------|-------------| | ERROR_SUCCESS | The function was successful.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_SIGNATURE`, `NTE_INVALID_HANDLE`, `NTE_NO_MEMORY`, `NTE_NOT_SUPPORTED`, `NTE_SILENT_CONTEXT`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`, `STATUS_NO_DATA_DETECTED`, `STATUS_LONGJUMP`
+- **Possible Error / Status Codes:** `NTE_BAD_SIGNATURE`, `NTE_INVALID_HANDLE`, `NTE_NO_MEMORY`, `NTE_NOT_SUPPORTED`, `NTE_SILENT_CONTEXT`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`, `STATUS_NO_DATA_DETECTED`, `STATUS_LONGJUMP`
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptVerifySignature(0ULL, nullptr, nullptr, 0U, nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2884,14 +2884,14 @@ Routine `SslCombineKeys` in the CNG key storage provider library (`ncrypt.dll`) 
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptFree`, `ncrypt!NormalizeNteStatus`
 - **Callers (1 across corpus):** `schannel!HybridEphemeralKey::GenerateKeyHandle`
-- **Signature:** `std::int32_t CBNT_WINAPI SslCombineKeys(std::uint32_t* outValue, std::uint16_t wordValue, std::uintptr_t param, std::uintptr_t contextValue, void* context, std::int32_t value)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslCombineKeys(std::uint32_t* result2, std::uint16_t wordValue, std::uintptr_t reservedAbiField, std::uintptr_t reservedAbiFieldPrimary, void* context, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `result2` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslCombineKeys` directly into `ValidateSslProvHandle` (slot 0) during CNG key or cryptographic provider processing. |
 | 1 | `wordValue` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying word value. |
-| 2 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SslCombineKeys` in CNG key or cryptographic provider; callers should pass zero for calling-convention compatibility. |
-| 3 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SslCombineKeys` in CNG key or cryptographic provider; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SslCombineKeys` in CNG key or cryptographic provider; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SslCombineKeys` in CNG key or cryptographic provider; callers should pass zero for calling-convention compatibility. |
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
@@ -3115,7 +3115,7 @@ Drops one reference acquired on a protocol provider. Balance each successful inc
 - **Internal Behavior / Modes:** After an increment and a matching decrement, both default and named provider handles still accepted a suite lookup.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!WPP_SF_sDsd`, `ncrypt!UnloadProvider`, `ntdll!memset`, `ncrypt!MSCryptFree`
-- **Callers (4 across corpus):** `schannel!CSslUserContext::`vector deleting destructor'`, `schannel!CSslUserContext::CleanupUserContext`, `schannel!CCipherMill::DeferenceProvider`, `schannel!CTls13ClientContext::GenerateHello`
+- **Callers (4 across corpus):** `` schannel!CSslUserContext::`vector deleting destructor' ``, `schannel!CSslUserContext::CleanupUserContext`, `schannel!CCipherMill::DeferenceProvider`, `schannel!CTls13ClientContext::GenerateHello`
 - **Signature:** `SECURITY_STATUS CBNT_WINAPI SslDecrementProviderReferenceCount(NCRYPT_PROV_HANDLE hSslProvider)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -3123,7 +3123,7 @@ Drops one reference acquired on a protocol provider. Balance each successful inc
 | 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
 
 - **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
 using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE);
 static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslDecrementProviderReferenceCount, ProviderFunction>);
@@ -3169,15 +3169,15 @@ Routine `SslDeriveSessionTicketKey` in the CNG key storage provider library (`nc
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptFree`, `ncrypt!NormalizeNteStatus`
 - **Callers (1 across corpus):** `schannel!CTlsSessionTicketManager::ConfigureSessionTicketKeys`
-- **Signature:** `std::int32_t CBNT_WINAPI SslDeriveSessionTicketKey(std::uint32_t* outValue, std::uint32_t flags, std::uintptr_t contextValue, std::uint32_t flags2, std::uintptr_t contextValue2, std::int32_t value, void* context, std::int32_t value2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslDeriveSessionTicketKey(std::uint32_t* result2, std::uint32_t flags, std::uintptr_t keyControl, std::uint32_t flags2, std::uintptr_t keyContext, std::int32_t value, void* context, std::int32_t value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `result2` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslDeriveSessionTicketKey` directly into `ValidateSslProvHandle` (slot 0) during CNG key or cryptographic provider processing. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslDeriveSessionTicketKey`. |
+| 2 | `keyControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CNG key or cryptographic provider argument consumed by `SslDeriveSessionTicketKey` when dispatching through `ValidateSslProvHandle`. |
 | 3 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
-| 4 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslDeriveSessionTicketKey`. |
+| 4 | `keyContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CNG key or cryptographic provider argument consumed by `SslDeriveSessionTicketKey` when dispatching through `ValidateSslProvHandle`. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 6 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 7 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
@@ -3285,12 +3285,12 @@ Routine `SslEnumCipherSuitesEx` in the CNG key storage provider library (`ncrypt
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptAddMemoryBuffer`, `ncrypt!WPP_SF_sDsd`, `ncrypt!NormalizeNteStatus`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Callers (1 across corpus):** `schannel!CCipherMill::LoadCipherTables`
-- **Signature:** `std::int32_t CBNT_WINAPI SslEnumCipherSuitesEx(std::uint32_t* outValue, std::uintptr_t contextValue, std::uint64_t* outQword, std::uint64_t* outQword2, std::int32_t value)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslEnumCipherSuitesEx(std::uint32_t* result2, std::uintptr_t reservedAbiField, std::uint64_t* outQword, std::uint64_t* outQword2, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `result2` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslEnumCipherSuitesEx` directly into `ValidateSslProvHandle` (slot 0) during CNG key or cryptographic provider processing. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SslEnumCipherSuitesEx` in CNG key or cryptographic provider; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SslEnumCipherSuitesEx` in CNG key or cryptographic provider; callers should pass zero for calling-convention compatibility. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 | 3 | `outQword2` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword2 on output. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
@@ -3352,7 +3352,7 @@ Routine `SslEnumGroups` in the CNG key storage provider library (`ncrypt.dll`) i
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_BAD_FLAGS`, `S_OK`, `NTE_NOT_SUPPORTED`, `NTE_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_BAD_FLAGS`, `NTE_NOT_SUPPORTED`, `NTE_INVALID_HANDLE`
 ```cpp
 void* outGroupsOut = nullptr;
 std::uint32_t outGroupCountVal{};
@@ -3396,18 +3396,18 @@ Routine `SslExpandBinderKey` in the CNG key storage provider library (`ncrypt.dl
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `schannel!CTls13Context::GenerateBinderData`
-- **Signature:** `std::int32_t CBNT_WINAPI SslExpandBinderKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslExpandBinderKey(std::uint32_t* keyLength, std::uint32_t* keyLengthPrimary, std::uint64_t* outQword, std::uintptr_t keyExtent, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `keyLength` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SslExpandBinderKey` with CNG key or cryptographic provider output data. |
 | 1 | `keyLengthPrimary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslExpandBinderKey` directly into `WPP_SF_sDsd` (slot 1) during CNG key or cryptographic provider processing. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 3 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslExpandBinderKey`. |
+| 3 | `keyExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CNG key or cryptographic provider argument consumed by `SslExpandBinderKey` when dispatching through `RtlAllocateHeap`. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_NO_MEMORY`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_NO_MEMORY`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -3427,7 +3427,7 @@ Routine `SslExpandExporterMasterKey` in the CNG key storage provider library (`n
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `schannel!CTls13Context::GenerateApplicationWriteKeys`
-- **Signature:** `std::int32_t CBNT_WINAPI SslExpandExporterMasterKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslExpandExporterMasterKey(std::uint32_t* keyLength, std::uint32_t* keyLengthPrimary, std::uint32_t* keyLengthSecondary, std::uint64_t* outQword, std::uintptr_t keyContext, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3435,11 +3435,11 @@ Routine `SslExpandExporterMasterKey` in the CNG key storage provider library (`n
 | 1 | `keyLengthPrimary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslExpandExporterMasterKey` directly into `WPP_SF_sDsd` (slot 1) during CNG key or cryptographic provider processing. |
 | 2 | `keyLengthSecondary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslExpandExporterMasterKey` directly into `WPP_SF_sDsd` (slot 2) during CNG key or cryptographic provider processing. |
 | 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 4 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslExpandExporterMasterKey`. |
+| 4 | `keyContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CNG key or cryptographic provider argument consumed by `SslExpandExporterMasterKey` when dispatching through `RtlAllocateHeap`. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -3459,14 +3459,14 @@ Routine `SslExpandNextGenTrafficKey` in the CNG key storage provider library (`n
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptFree`, `ncrypt!NormalizeNteStatus`
 - **Callers (1 across corpus):** `schannel!UpdateTrafficSecretAndDeriveNewKey`
-- **Signature:** `std::int32_t CBNT_WINAPI SslExpandNextGenTrafficKey(std::uint32_t* outValue, std::uintptr_t contextValue, void* context, std::uintptr_t contextValue2, std::int32_t value)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslExpandNextGenTrafficKey(std::uint32_t* result2, std::uintptr_t reservedAbiField, void* context, std::uintptr_t keyExtent, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `result2` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslExpandNextGenTrafficKey` directly into `ValidateSslProvHandle` (slot 0) during CNG key or cryptographic provider processing. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SslExpandNextGenTrafficKey` in CNG key or cryptographic provider; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SslExpandNextGenTrafficKey` in CNG key or cryptographic provider; callers should pass zero for calling-convention compatibility. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 3 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslExpandNextGenTrafficKey`. |
+| 3 | `keyExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CNG key or cryptographic provider argument consumed by `SslExpandNextGenTrafficKey` when dispatching through `ValidateSslProvHandle`. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -3488,20 +3488,20 @@ Routine `SslExpandPreSharedKey` in the CNG key storage provider library (`ncrypt
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `schannel!CTls13Context::GenerateBinderData`
-- **Signature:** `std::int32_t CBNT_WINAPI SslExpandPreSharedKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uintptr_t contextValue, std::uint32_t flags, std::uint64_t* outQword, std::uintptr_t contextValue2, std::int32_t value)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslExpandPreSharedKey(std::uint32_t* keyLength, std::uint32_t* keyLengthPrimary, std::uintptr_t keyControl, std::uint32_t flags, std::uint64_t* outQword, std::uintptr_t keyAuxData, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `keyLength` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SslExpandPreSharedKey` with CNG key or cryptographic provider output data. |
 | 1 | `keyLengthPrimary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslExpandPreSharedKey` directly into `WPP_SF_sDsd` (slot 1) during CNG key or cryptographic provider processing. |
-| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `SslExpandPreSharedKey` directly into `WPP_SF_sDsd` (slot 2) during CNG key or cryptographic provider processing. |
+| 2 | `keyControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `SslExpandPreSharedKey` directly into `WPP_SF_sDsd` (slot 2) during CNG key or cryptographic provider processing. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 4 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 5 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslExpandPreSharedKey`. |
+| 5 | `keyAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CNG key or cryptographic provider argument consumed by `SslExpandPreSharedKey` when dispatching through `RtlAllocateHeap`. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_NO_MEMORY`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_NO_MEMORY`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -3521,7 +3521,7 @@ Routine `SslExpandResumptionMasterKey` in the CNG key storage provider library (
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!MSCryptFree`, `ncrypt!DebugTraceError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (2 across corpus):** `schannel!CTls13ServerContext::PrepareNextSessionTicket`, `schannel!CTls13ClientContext::ProcessHandshake`
-- **Signature:** `std::int32_t CBNT_WINAPI SslExpandResumptionMasterKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslExpandResumptionMasterKey(std::uint32_t* keyLength, std::uint32_t* keyLengthPrimary, std::uint32_t* keyLengthSecondary, std::uint64_t* outQword, std::uintptr_t keyContext, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3529,11 +3529,11 @@ Routine `SslExpandResumptionMasterKey` in the CNG key storage provider library (
 | 1 | `keyLengthPrimary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslExpandResumptionMasterKey` directly into `WPP_SF_sDsd` (slot 1) during CNG key or cryptographic provider processing. |
 | 2 | `keyLengthSecondary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslExpandResumptionMasterKey` directly into `WPP_SF_sDsd` (slot 2) during CNG key or cryptographic provider processing. |
 | 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 4 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslExpandResumptionMasterKey`. |
+| 4 | `keyContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CNG key or cryptographic provider argument consumed by `SslExpandResumptionMasterKey` when dispatching through `RtlAllocateHeap`. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_NO_MEMORY`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_NO_MEMORY`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -3554,7 +3554,7 @@ Routine `SslExpandTrafficKeys` in the CNG key storage provider library (`ncrypt.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (2 across corpus):** `schannel!CTls13Context::ExpandTrafficAndWriteKeys`, `schannel!CTls13Context::GenerateApplicationWriteKeys`
-- **Signature:** `std::int32_t CBNT_WINAPI SslExpandTrafficKeys(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3, std::uint64_t* outQword, std::uint64_t* outQword2, std::uintptr_t contextValue, std::int32_t value)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslExpandTrafficKeys(std::uint32_t* keyLength, std::uint32_t* keyLengthPrimary, std::uint32_t* keyLengthSecondary, std::uint64_t* outQword, std::uint64_t* outQword2, std::uintptr_t keyAuxData, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3563,11 +3563,11 @@ Routine `SslExpandTrafficKeys` in the CNG key storage provider library (`ncrypt.
 | 2 | `keyLengthSecondary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SslExpandTrafficKeys` with CNG key or cryptographic provider output data. |
 | 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 | 4 | `outQword2` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword2 on output. |
-| 5 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslExpandTrafficKeys`. |
+| 5 | `keyAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CNG key or cryptographic provider argument consumed by `SslExpandTrafficKeys` when dispatching through `RtlAllocateHeap`. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_NO_MEMORY`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_NO_MEMORY`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -3589,18 +3589,18 @@ Routine `SslExpandWriteKey` in the CNG key storage provider library (`ncrypt.dll
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!MSCryptFree`, `ncrypt!DebugTraceError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (3 across corpus):** `schannel!CTls13Context::ExpandTrafficAndWriteKeys`, `schannel!CTls13Context::GenerateApplicationWriteKeys`, `schannel!UpdateTrafficSecretAndDeriveNewKey`
-- **Signature:** `std::int32_t CBNT_WINAPI SslExpandWriteKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslExpandWriteKey(std::uint32_t* keyLength, std::uint32_t* keyLengthPrimary, std::uint64_t* outQword, std::uintptr_t keyExtent, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `keyLength` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SslExpandWriteKey` with CNG key or cryptographic provider output data. |
 | 1 | `keyLengthPrimary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslExpandWriteKey` directly into `WPP_SF_sDsd` (slot 1) during CNG key or cryptographic provider processing. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 3 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslExpandWriteKey`. |
+| 3 | `keyExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CNG key or cryptographic provider argument consumed by `SslExpandWriteKey` when dispatching through `RtlAllocateHeap`. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -3679,7 +3679,7 @@ Routine `SslExtractEarlyKey` in the CNG key storage provider library (`ncrypt.dl
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!MSCryptFree`, `ncrypt!DebugTraceError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (2 across corpus):** `schannel!CTls13Context::GenerateBinderData`, `schannel!CTls13Context::GenerateHandshakeSecret`
-- **Signature:** `std::int32_t CBNT_WINAPI SslExtractEarlyKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint64_t* outQword, std::uint32_t flags, std::uint8_t* outputBytes, std::uintptr_t contextValue, std::int32_t value)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslExtractEarlyKey(std::uint32_t* keyLength, std::uint32_t* keyLengthPrimary, std::uint64_t* outQword, std::uint32_t flags, std::uint8_t* outputBytes, std::uintptr_t keyAuxData, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3688,11 +3688,11 @@ Routine `SslExtractEarlyKey` in the CNG key storage provider library (`ncrypt.dl
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 4 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
-| 5 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslExtractEarlyKey`. |
+| 5 | `keyAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CNG key or cryptographic provider argument consumed by `SslExtractEarlyKey` when dispatching through `RtlAllocateHeap`. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_NOT_SUPPORTED`, `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `NTE_NOT_SUPPORTED`, `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -3712,7 +3712,7 @@ Routine `SslExtractHandshakeKey` in the CNG key storage provider library (`ncryp
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `schannel!CTls13Context::GenerateHandshakeSecret`
-- **Signature:** `std::int32_t CBNT_WINAPI SslExtractHandshakeKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3, std::uint32_t* outValue4, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslExtractHandshakeKey(std::uint32_t* keyLength, std::uint32_t* keyLengthPrimary, std::uint32_t* keyLengthSecondary, std::uint32_t* keyLengthTertiary, std::uint64_t* outQword, std::uintptr_t keyAuxData, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3721,11 +3721,11 @@ Routine `SslExtractHandshakeKey` in the CNG key storage provider library (`ncryp
 | 2 | `keyLengthSecondary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SslExtractHandshakeKey` with CNG key or cryptographic provider output data. |
 | 3 | `keyLengthTertiary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SslExtractHandshakeKey` with CNG key or cryptographic provider output data. |
 | 4 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 5 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslExtractHandshakeKey`. |
+| 5 | `keyAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CNG key or cryptographic provider argument consumed by `SslExtractHandshakeKey` when dispatching through `RtlAllocateHeap`. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -3747,18 +3747,18 @@ Routine `SslExtractMasterKey` in the CNG key storage provider library (`ncrypt.d
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `schannel!CTls13Context::GenerateApplicationWriteKeys`
-- **Signature:** `std::int32_t CBNT_WINAPI SslExtractMasterKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslExtractMasterKey(std::uint32_t* keyLength, std::uint32_t* keyLengthPrimary, std::uint64_t* outQword, std::uintptr_t keyExtent, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `keyLength` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SslExtractMasterKey` with CNG key or cryptographic provider output data. |
 | 1 | `keyLengthPrimary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslExtractMasterKey` directly into `WPP_SF_sDsd` (slot 1) during CNG key or cryptographic provider processing. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 3 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslExtractMasterKey`. |
+| 3 | `keyExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CNG key or cryptographic provider argument consumed by `SslExtractMasterKey` when dispatching through `RtlAllocateHeap`. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_NO_MEMORY`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_NO_MEMORY`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -3785,7 +3785,7 @@ Releases memory that the protocol provider allocated for an enumeration or prope
 | 0 | `pvInput` | `PVOID` | `in` | `8/4B` | Address originally returned by a provider allocation. |
 
 - **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`
 ```cpp
 using ProviderFunction = SECURITY_STATUS(WINAPI*)(PVOID);
 static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslFreeBuffer, ProviderFunction>);
@@ -3859,19 +3859,19 @@ Routine `SslGeneratePreMasterKey` in the CNG key storage provider library (`ncry
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptFree`, `ncrypt!NormalizeNteStatus`
 - **Callers (2 across corpus):** `schannel!CSslContext::I_RsaGenerateClientExchangeValue`, `schannel!CSslContext::I_RsaGenerateEcdsaSignClientExchangeVal`
-- **Signature:** `std::int32_t CBNT_WINAPI SslGeneratePreMasterKey(std::uint32_t* outValue, std::uintptr_t contextValue, void* context, std::uint32_t flags, std::uint8_t* outputBytes, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::int32_t value, std::uintptr_t contextValue4, std::int32_t value2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslGeneratePreMasterKey(std::uint32_t* result2, std::uintptr_t keyAttribute, void* context, std::uint32_t flags, std::uint8_t* outputBytes, std::uintptr_t keyAuxData, std::uintptr_t keyTag, std::int32_t value, std::uintptr_t keySubject, std::int32_t value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `result2` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslGeneratePreMasterKey` directly into `ValidateSslProvHandle` (slot 0) during CNG key or cryptographic provider processing. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslGeneratePreMasterKey`. |
+| 1 | `keyAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CNG key or cryptographic provider argument consumed by `SslGeneratePreMasterKey` when dispatching through `ValidateSslProvHandle`. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 4 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
-| 5 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslGeneratePreMasterKey`. |
-| 6 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslGeneratePreMasterKey`. |
+| 5 | `keyAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CNG key or cryptographic provider argument consumed by `SslGeneratePreMasterKey` when dispatching through `ValidateSslProvHandle`. |
+| 6 | `keyTag` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CNG key or cryptographic provider argument consumed by `SslGeneratePreMasterKey` when dispatching through `ValidateSslProvHandle`. |
 | 7 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 8 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Tertiary`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslGeneratePreMasterKey`. |
+| 8 | `keySubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CNG key or cryptographic provider argument consumed by `SslGeneratePreMasterKey` when dispatching through `ValidateSslProvHandle`. |
 | 9 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.

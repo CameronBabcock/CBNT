@@ -1247,8 +1247,8 @@ TEST(Func_CapCfgMgr32, RangeListAlgebraAndReadOnlyPnpQueries)
     if (CM::InvokeCM_Get_First_Log_Conf(&hLogConf, childDev, 2U /*ALLOC_LOG_CONF*/).value_or(1U) == kCrSuccess && hLogConf != 0U)
     {
         std::uint32_t prio = 0U;
-        CbNt::Testing::ExpectValNe(CM::InvokeCM_Get_Log_Conf_Priority(hLogConf, &prio, 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeCM_Get_Log_Conf_Priority");
-        CbNt::Testing::ExpectValNe(CM::InvokeCM_Get_Log_Conf_Priority_Ex(hLogConf, &prio, 0U, nullptr), 0xFFFFFFFFFFFFFFFFULL, "InvokeCM_Get_Log_Conf_Priority_Ex");
+        { const auto cr = CM::InvokeCM_Get_Log_Conf_Priority(hLogConf, &prio, 0U); ASSERT_TRUE(cr.has_value()) << "InvokeCM_Get_Log_Conf_Priority"; EXPECT_LE(*cr, 0x40U); }
+        { const auto cr = CM::InvokeCM_Get_Log_Conf_Priority_Ex(hLogConf, &prio, 0U, nullptr); ASSERT_TRUE(cr.has_value()) << "InvokeCM_Get_Log_Conf_Priority_Ex"; EXPECT_LE(*cr, 0x40U); }
         LOG_CONF hNextLc = 0U;
         if (CM::InvokeCM_Get_Next_Log_Conf(&hNextLc, hLogConf, 0U).value_or(1U) == kCrSuccess && hNextLc != 0U)
         {
@@ -1259,13 +1259,13 @@ TEST(Func_CapCfgMgr32, RangeListAlgebraAndReadOnlyPnpQueries)
         if (CM::InvokeCM_Get_Next_Res_Des(&hRd, hLogConf, 0U /*ResType_All*/, &resId, 0U).value_or(1U) == kCrSuccess && hRd != 0U)
         {
             std::uint32_t rdSz = 0U;
-            CbNt::Testing::ExpectValNe(CM::InvokeCM_Get_Res_Des_Data_Size(&rdSz, hRd, 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeCM_Get_Res_Des_Data_Size");
-            CbNt::Testing::ExpectValNe(CM::InvokeCM_Get_Res_Des_Data_Size_Ex(&rdSz, hRd, 0U, nullptr), 0xFFFFFFFFFFFFFFFFULL, "InvokeCM_Get_Res_Des_Data_Size_Ex");
+            { const auto cr = CM::InvokeCM_Get_Res_Des_Data_Size(&rdSz, hRd, 0U); ASSERT_TRUE(cr.has_value()) << "InvokeCM_Get_Res_Des_Data_Size"; EXPECT_LE(*cr, 0x40U); }
+            { const auto cr = CM::InvokeCM_Get_Res_Des_Data_Size_Ex(&rdSz, hRd, 0U, nullptr); ASSERT_TRUE(cr.has_value()) << "InvokeCM_Get_Res_Des_Data_Size_Ex"; EXPECT_LE(*cr, 0x40U); }
             if (rdSz > 0U && rdSz <= 4096U)
             {
                 std::vector<std::uint8_t> rdBuf(rdSz);
-                CbNt::Testing::ExpectValNe(CM::InvokeCM_Get_Res_Des_Data(hRd, rdBuf.data(), rdSz, 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeCM_Get_Res_Des_Data");
-                CbNt::Testing::ExpectValNe(CM::InvokeCM_Get_Res_Des_Data_Ex(hRd, rdBuf.data(), rdSz, 0U, nullptr), 0xFFFFFFFFFFFFFFFFULL, "InvokeCM_Get_Res_Des_Data_Ex");
+                { const auto cr = CM::InvokeCM_Get_Res_Des_Data(hRd, rdBuf.data(), rdSz, 0U); ASSERT_TRUE(cr.has_value()) << "InvokeCM_Get_Res_Des_Data"; EXPECT_LE(*cr, 0x40U); }
+                { const auto cr = CM::InvokeCM_Get_Res_Des_Data_Ex(hRd, rdBuf.data(), rdSz, 0U, nullptr); ASSERT_TRUE(cr.has_value()) << "InvokeCM_Get_Res_Des_Data_Ex"; EXPECT_LE(*cr, 0x40U); }
             }
             CbNt::Testing::ExpectStatusZeroOrNeg(CM::InvokeCM_Free_Res_Des_Handle(hRd), "InvokeCM_Free_Res_Des_Handle");
         }
@@ -1390,21 +1390,33 @@ TEST(Func_CapCfgMgr32, DevQueryReadOnlySyncAndAsyncApis)
     };
 
     runAsyncQuery([&](DevQuerySyncState* st, void** phQ) {
-        return CM::InvokeDevCreateObjectQuery(kDevObjectTypeDevice, kDevQueryFlagNone, 1U, &reqKey, 0U, nullptr, std::bit_cast<void*>(&DevQueryCallback), st, phQ).value_or(-1);
+        const auto r = CM::InvokeDevCreateObjectQuery(kDevObjectTypeDevice, kDevQueryFlagNone, 1U, &reqKey, 0U, nullptr, std::bit_cast<void*>(&DevQueryCallback), st, phQ);
+        CbNt::Testing::ExpectHrOk(r, "DevCreateObjectQuery");
+        return r.value_or(-1);
     });
     runAsyncQuery([&](DevQuerySyncState* st, void** phQ) {
-        return CM::InvokeDevCreateObjectQueryEx(kDevObjectTypeDevice, kDevQueryFlagNone, 1U, &reqKey, 0U, nullptr, 0U, nullptr, std::bit_cast<void*>(&DevQueryCallback), st, phQ).value_or(-1);
+        const auto r = CM::InvokeDevCreateObjectQueryEx(kDevObjectTypeDevice, kDevQueryFlagNone, 1U, &reqKey, 0U, nullptr, 0U, nullptr, std::bit_cast<void*>(&DevQueryCallback), st, phQ);
+        CbNt::Testing::ExpectHrOk(r, "DevCreateObjectQueryEx");
+        return r.value_or(-1);
     });
     runAsyncQuery([&](DevQuerySyncState* st, void** phQ) {
-        return CM::InvokeDevCreateObjectQueryFromId(kDevObjectTypeDevice, firstDevId.c_str(), kDevQueryFlagNone, 1U, &reqKey, 0U, nullptr, std::bit_cast<void*>(&DevQueryCallback), st, phQ).value_or(-1);
+        const auto r = CM::InvokeDevCreateObjectQueryFromId(kDevObjectTypeDevice, firstDevId.c_str(), kDevQueryFlagNone, 1U, &reqKey, 0U, nullptr, std::bit_cast<void*>(&DevQueryCallback), st, phQ);
+        CbNt::Testing::ExpectHrOk(r, "DevCreateObjectQueryFromId");
+        return r.value_or(-1);
     });
     runAsyncQuery([&](DevQuerySyncState* st, void** phQ) {
-        return CM::InvokeDevCreateObjectQueryFromIdEx(kDevObjectTypeDevice, firstDevId.c_str(), kDevQueryFlagNone, 1U, &reqKey, 0U, nullptr, 0U, nullptr, std::bit_cast<void*>(&DevQueryCallback), st, phQ).value_or(-1);
+        const auto r = CM::InvokeDevCreateObjectQueryFromIdEx(kDevObjectTypeDevice, firstDevId.c_str(), kDevQueryFlagNone, 1U, &reqKey, 0U, nullptr, 0U, nullptr, std::bit_cast<void*>(&DevQueryCallback), st, phQ);
+        CbNt::Testing::ExpectHrOk(r, "DevCreateObjectQueryFromIdEx");
+        return r.value_or(-1);
     });
     runAsyncQuery([&](DevQuerySyncState* st, void** phQ) {
-        return CM::InvokeDevCreateObjectQueryFromIds(kDevObjectTypeDevice, multiId.c_str(), kDevQueryFlagNone, 1U, &reqKey, 0U, nullptr, std::bit_cast<void*>(&DevQueryCallback), st, phQ).value_or(-1);
+        const auto r = CM::InvokeDevCreateObjectQueryFromIds(kDevObjectTypeDevice, multiId.c_str(), kDevQueryFlagNone, 1U, &reqKey, 0U, nullptr, std::bit_cast<void*>(&DevQueryCallback), st, phQ);
+        CbNt::Testing::ExpectHrOk(r, "DevCreateObjectQueryFromIds");
+        return r.value_or(-1);
     });
     runAsyncQuery([&](DevQuerySyncState* st, void** phQ) {
-        return CM::InvokeDevCreateObjectQueryFromIdsEx(kDevObjectTypeDevice, multiId.c_str(), kDevQueryFlagNone, 1U, &reqKey, 0U, nullptr, 0U, nullptr, std::bit_cast<void*>(&DevQueryCallback), st, phQ).value_or(-1);
+        const auto r = CM::InvokeDevCreateObjectQueryFromIdsEx(kDevObjectTypeDevice, multiId.c_str(), kDevQueryFlagNone, 1U, &reqKey, 0U, nullptr, 0U, nullptr, std::bit_cast<void*>(&DevQueryCallback), st, phQ);
+        CbNt::Testing::ExpectHrOk(r, "DevCreateObjectQueryFromIdsEx");
+        return r.value_or(-1);
     });
 }

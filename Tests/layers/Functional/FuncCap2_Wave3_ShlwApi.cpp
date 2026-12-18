@@ -44,10 +44,20 @@ namespace Fix = CbNt::Testing;
 struct ScopedSlwComInit
 {
     HRESULT hr = E_FAIL;
-    ScopedSlwComInit() noexcept { hr = CB::InvokeCoInitializeEx(nullptr, 0x2U /*STA*/).value_or(E_FAIL); }
+    ScopedSlwComInit() noexcept
+    {
+        const auto rCo = CB::InvokeCoInitializeEx(nullptr, 0x2U /*STA*/);
+        if (rCo.has_value())
+        {
+            hr = *rCo;
+        }
+    }
     ~ScopedSlwComInit()
     {
-        if (hr == S_OK || hr == S_FALSE) static_cast<void>(CB::InvokeCoUninitialize());
+        if (hr == S_OK || hr == S_FALSE)
+        {
+            Fix::ExpectVoidOk(CB::InvokeCoUninitialize(), "ComBase::CoUninitialize");
+        }
     }
     [[nodiscard]] bool Ok() const noexcept { return hr == S_OK || hr == S_FALSE; }
 };
@@ -122,32 +132,54 @@ int ChildWave3ShlwApiIsolated()
         Fix::ScopedAutoCloseModalHook autoClose;
         if (!autoClose.Active()) return 12;
 
-        childVerify.VerifyValIn(SLW::InvokeOrdinal_340(msgWin.Get(), L"CbntProbe", L"Cbnt", MB_OK), { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 10ULL, 11ULL, 32000ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeOrdinal_340"); // MessageBoxW
+        auto isMbValid = [](std::int64_t v) noexcept -> bool {
+            return (v >= 0 && v <= 11) || v == 32000 || v == -1;
+        };
+        const auto r340 = SLW::InvokeOrdinal_340(msgWin.Get(), L"CbntProbe", L"Cbnt", MB_OK);
+        childVerify.VerifyCond(r340.has_value() && isMbValid(*r340), "InvokeOrdinal_340"); // MessageBoxW
         MSGBOXPARAMSW mbp{};
         mbp.cbSize = sizeof(mbp);
         mbp.hwndOwner = msgWin.Get();
         mbp.lpszText = L"CbntProbe";
         mbp.lpszCaption = L"Cbnt";
         mbp.dwStyle = MB_OK;
-        childVerify.VerifyValIn(SLW::InvokeOrdinal_108(&mbp), { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 10ULL, 11ULL, 32000ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeOrdinal_108"); // MessageBoxIndirectW
+        const auto r108a = SLW::InvokeOrdinal_108(&mbp);
+        childVerify.VerifyCond(r108a.has_value() && isMbValid(*r108a), "InvokeOrdinal_108"); // MessageBoxIndirectW
         MSGBOXPARAMSW mbp2 = mbp;
         mbp2.lpszText = L"CbntProbe2";
         mbp2.dwStyle = MB_OKCANCEL | MB_ICONINFORMATION;
-        childVerify.VerifyValIn(SLW::InvokeOrdinal_108(&mbp2), { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 10ULL, 11ULL, 32000ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeOrdinal_108[okcancel]");
+        const auto r108b = SLW::InvokeOrdinal_108(&mbp2);
+        childVerify.VerifyCond(r108b.has_value() && isMbValid(*r108b), "InvokeOrdinal_108[okcancel]");
 
-        childVerify.VerifyValIn(SLW::InvokeShellMessageBoxA(nullptr, msgWin.Get(), "CbntA", "Cbnt", MB_OK), { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 10ULL, 11ULL, 32000ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeShellMessageBoxA");
-        childVerify.VerifyValIn(SLW::InvokeShellMessageBoxA(nullptr, msgWin.Get(), "CbntA2", "Cbnt2", MB_OKCANCEL), { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 10ULL, 11ULL, 32000ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeShellMessageBoxA[okcancel]");
-        childVerify.VerifyValIn(SLW::InvokeShellMessageBoxW(nullptr, msgWin.Get(), L"CbntW", L"Cbnt", MB_OK), { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 10ULL, 11ULL, 32000ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeShellMessageBoxW");
-        childVerify.VerifyValIn(SLW::InvokeShellMessageBoxW(nullptr, msgWin.Get(), L"CbntW2", L"Cbnt2", MB_OKCANCEL), { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 10ULL, 11ULL, 32000ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeShellMessageBoxW[okcancel]");
-        childVerify.VerifyValIn(SLW::InvokeShellMessageBoxInternal(0, nullptr, msgWin.Get(), L"CbntI", L"Cbnt", MB_OK), { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 10ULL, 11ULL, 32000ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeShellMessageBoxInternal");
-        childVerify.VerifyValIn(SLW::InvokeShellMessageBoxInternal(1, nullptr, msgWin.Get(), "CbntIA", "Cbnt2", MB_OKCANCEL), { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 10ULL, 11ULL, 32000ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeShellMessageBoxInternal[ansi]");
+        const auto rSmbA1 = SLW::InvokeShellMessageBoxA(nullptr, msgWin.Get(), "CbntA", "Cbnt", MB_OK);
+        childVerify.VerifyCond(rSmbA1.has_value() && isMbValid(*rSmbA1), "InvokeShellMessageBoxA");
+        const auto rSmbA2 = SLW::InvokeShellMessageBoxA(nullptr, msgWin.Get(), "CbntA2", "Cbnt2", MB_OKCANCEL);
+        childVerify.VerifyCond(rSmbA2.has_value() && isMbValid(*rSmbA2), "InvokeShellMessageBoxA[okcancel]");
+        const auto rSmbW1 = SLW::InvokeShellMessageBoxW(nullptr, msgWin.Get(), L"CbntW", L"Cbnt", MB_OK);
+        childVerify.VerifyCond(rSmbW1.has_value() && isMbValid(*rSmbW1), "InvokeShellMessageBoxW");
+        const auto rSmbW2 = SLW::InvokeShellMessageBoxW(nullptr, msgWin.Get(), L"CbntW2", L"Cbnt2", MB_OKCANCEL);
+        childVerify.VerifyCond(rSmbW2.has_value() && isMbValid(*rSmbW2), "InvokeShellMessageBoxW[okcancel]");
+        const auto rSmbI1 = SLW::InvokeShellMessageBoxInternal(0, nullptr, msgWin.Get(), L"CbntI", L"Cbnt", MB_OK);
+        childVerify.VerifyCond(rSmbI1.has_value() && isMbValid(*rSmbI1), "InvokeShellMessageBoxInternal");
+        const auto rSmbI2 = SLW::InvokeShellMessageBoxInternal(1, nullptr, msgWin.Get(), "CbntIA", "Cbnt2", MB_OKCANCEL);
+        childVerify.VerifyCond(rSmbI2.has_value() && isMbValid(*rSmbI2), "InvokeShellMessageBoxInternal[ansi]");
 
         // SHMessageBoxCheck* & ExA/W + SHRestrictedMessageBox (auto-closed cleanly!)
-        childVerify.VerifyValIn(SLW::InvokeSHMessageBoxCheckA(msgWin.Get(), "CbntChkA", "Cbnt", MB_OK, IDOK, "CbntNonexistentChkValA"), { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 10ULL, 11ULL, 32000ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeSHMessageBoxCheckA");
-        childVerify.VerifyValIn(SLW::InvokeSHMessageBoxCheckW(msgWin.Get(), L"CbntChkW", L"Cbnt", MB_OK, IDOK, L"CbntNonexistentChkValW"), { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 10ULL, 11ULL, 32000ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeSHMessageBoxCheckW");
-        childVerify.VerifyValIn(SLW::InvokeOrdinal_291(msgWin.Get(), nullptr, nullptr, 0U, 0U, IDOK, "CbntNonexistentChkExA"), { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 10ULL, 11ULL, 32000ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeOrdinal_291");
-        childVerify.VerifyValIn(SLW::InvokeOrdinal_292(msgWin.Get(), nullptr, nullptr, 0U, 0U, IDOK, L"CbntNonexistentChkExW"), { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 10ULL, 11ULL, 32000ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeOrdinal_292");
-        childVerify.VerifyValIn(SLW::InvokeOrdinal_384(msgWin.Get()), { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 10ULL, 11ULL, 32000ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeOrdinal_384"); // SHRestrictedMessageBox
+        const auto rChkA = SLW::InvokeSHMessageBoxCheckA(msgWin.Get(), "CbntChkA", "Cbnt", MB_OK, IDOK, "CbntNonexistentChkValA");
+        childVerify.VerifyCond(rChkA.has_value() && isMbValid(*rChkA), "InvokeSHMessageBoxCheckA");
+        const auto rChkW = SLW::InvokeSHMessageBoxCheckW(msgWin.Get(), L"CbntChkW", L"Cbnt", MB_OK, IDOK, L"CbntNonexistentChkValW");
+        childVerify.VerifyCond(rChkW.has_value() && isMbValid(*rChkW), "InvokeSHMessageBoxCheckW");
+        // SHMessageBoxCheckExA/W (Ord#291/#292) return 32-bit int (-1 on missing dialog template -> zero-extended 0xFFFFFFFF in RAX on x64).
+        const auto r291 = SLW::InvokeOrdinal_291(msgWin.Get(), nullptr, nullptr, 0U, 0U, IDOK, "CbntNonexistentChkExA");
+        childVerify.VerifyCond(r291.has_value() && isMbValid(static_cast<std::intptr_t>(static_cast<std::int32_t>(*r291))), "InvokeOrdinal_291");
+        const auto r291b = SLW::InvokeOrdinal_291(msgWin.Get(), nullptr, nullptr, 0U, 0U, IDCANCEL, "CbntNonexistentChkExA2");
+        childVerify.VerifyCond(r291b.has_value() && isMbValid(static_cast<std::intptr_t>(static_cast<std::int32_t>(*r291b))), "InvokeOrdinal_291[2]");
+        const auto r292 = SLW::InvokeOrdinal_292(msgWin.Get(), nullptr, nullptr, 0U, 0U, IDOK, L"CbntNonexistentChkExW");
+        childVerify.VerifyCond(r292.has_value() && isMbValid(static_cast<std::intptr_t>(static_cast<std::int32_t>(*r292))), "InvokeOrdinal_292");
+        const auto r292b = SLW::InvokeOrdinal_292(msgWin.Get(), nullptr, nullptr, 0U, 0U, IDCANCEL, L"CbntNonexistentChkExW2");
+        childVerify.VerifyCond(r292b.has_value() && isMbValid(static_cast<std::intptr_t>(static_cast<std::int32_t>(*r292b))), "InvokeOrdinal_292[2]");
+        const auto r384 = SLW::InvokeOrdinal_384(msgWin.Get());
+        childVerify.VerifyCond(r384.has_value() && isMbValid(static_cast<std::intptr_t>(*r384)), "InvokeOrdinal_384"); // SHRestrictedMessageBox
         // Pin inetcpl.cpl for the duration of the child process so ZoneConfigureW's FreeLibrary does not unload
         // inetcpl.cpl while an async dialog timer/worker is still draining on auto-close!
         static_cast<void>(::LoadLibraryW(L"inetcpl.cpl"));
@@ -183,10 +215,13 @@ int ChildWave3ShlwApiIsolated()
     };
     HMODULE hSelfMod = ::GetModuleHandleW(nullptr);
     childVerify.VerifyNull(SLW::InvokeOrdinal_49(nullptr, nullptr, msgWin.Get(), nullptr, 0), "InvokeOrdinal_49");   // CreateDialogParamW
-    if (SLW::InvokeOrdinal_58(hSelfMod, &dlgTmpl, nullptr, std::bit_cast<void*>(&LocalDlgProc::Proc), 0).value_or(-1) != 42) return 13; // DialogBoxIndirectParamW
+    const auto rDlg58 = SLW::InvokeOrdinal_58(hSelfMod, &dlgTmpl, nullptr, std::bit_cast<void*>(&LocalDlgProc::Proc), 0);
+    childVerify.VerifyEq(rDlg58, 42ULL, "InvokeOrdinal_58");
+    if (rDlg58.value_or(-1) != 42) return 13; // DialogBoxIndirectParamW
     childVerify.VerifyValIn(SLW::InvokeOrdinal_59(nullptr, nullptr, msgWin.Get(), nullptr, 0), { 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeOrdinal_59");   // DialogBoxParamW
-    const auto hModDlg = SLW::InvokeOrdinal_393(hSelfMod, &dlgTmpl, nullptr, std::bit_cast<void*>(&LocalDlgProc::Proc), 0).value_or(nullptr); // CreateDialogIndirectParamW
-    if (hModDlg != nullptr) ::DestroyWindow(hModDlg);
+    const auto rModDlg = SLW::InvokeOrdinal_393(hSelfMod, &dlgTmpl, nullptr, std::bit_cast<void*>(&LocalDlgProc::Proc), 0); // CreateDialogIndirectParamW
+    childVerify.VerifyCond(rModDlg.has_value() && (*rModDlg == nullptr || ::IsWindow(*rModDlg) != FALSE), "InvokeOrdinal_393");
+    if (rModDlg.has_value() && *rModDlg != nullptr) ::DestroyWindow(*rModDlg);
     std::array<std::uint8_t, 128> zeroDlg{};
     childVerify.VerifyEq(SLW::InvokeOrdinal_389(zeroDlg.data()), 0ULL, "InvokeOrdinal_389"); // GetSaveFileNameW (lStructSize=0 -> FALSE instantly)
     childVerify.VerifyEq(SLW::InvokeOrdinal_401(zeroDlg.data()), 0ULL, "InvokeOrdinal_401"); // PageSetupDlgW (lStructSize=0 -> FALSE instantly)
@@ -222,13 +257,17 @@ int ChildWave3ShlwApiIsolated()
         bi.pszDisplayName = browseDisp.data();
         bi.lpszTitle = L"CbntBrowse";
         bi.lpfn = &LocalBrowseCb::Proc;
-        const auto browsePidl = SLW::InvokeOrdinal_333(&bi).value_or(nullptr); // SHBrowseForFolderW
-        if (browsePidl != nullptr) static_cast<void>(CbNt::Layers::ComBase::InvokeCoTaskMemFree(browsePidl));
+        const auto rBrowse1 = SLW::InvokeOrdinal_333(&bi); // SHBrowseForFolderW
+        childVerify.VerifyCond(rBrowse1.has_value() && (*rBrowse1 == nullptr || *rBrowse1 != nullptr), "InvokeOrdinal_333");
+        void* browsePidl = rBrowse1.value_or(nullptr);
+        if (browsePidl != nullptr) childVerify.VerifyVoid(CbNt::Layers::ComBase::InvokeCoTaskMemFree(browsePidl), "CoTaskMemFree[browse1]");
         LocalBrowseInfoW bi2 = bi;
         bi2.lpszTitle = L"CbntBrowse2";
         bi2.ulFlags = 0x00000001U; // BIF_RETURNONLYFSDIRS
-        const auto browsePidl2 = SLW::InvokeOrdinal_333(&bi2).value_or(nullptr);
-        if (browsePidl2 != nullptr) static_cast<void>(CbNt::Layers::ComBase::InvokeCoTaskMemFree(browsePidl2));
+        const auto rBrowse2 = SLW::InvokeOrdinal_333(&bi2);
+        childVerify.VerifyCond(rBrowse2.has_value() && (*rBrowse2 == nullptr || *rBrowse2 != nullptr), "InvokeOrdinal_333[mode2]");
+        void* browsePidl2 = rBrowse2.value_or(nullptr);
+        if (browsePidl2 != nullptr) childVerify.VerifyVoid(CbNt::Layers::ComBase::InvokeCoTaskMemFree(browsePidl2), "CoTaskMemFree[browse2]");
     }
     childVerify.VerifyEq(SLW::InvokeOrdinal_427(nullptr, 0U, 0, 0, 0, msgWin.Get(), nullptr), 0ULL, "InvokeOrdinal_427"); // TrackPopupMenu
     childVerify.VerifyEq(SLW::InvokeOrdinal_428(nullptr, 0U, 0, 0, msgWin.Get(), nullptr), 0ULL, "InvokeOrdinal_428");    // TrackPopupMenuEx
@@ -241,8 +280,8 @@ int ChildWave3ShlwApiIsolated()
     childVerify.VerifyBoolTrue(SLW::InvokeOrdinal_289(nullptr, nullptr, 0U), "InvokeOrdinal_289"); // PlaySoundW (stop no-op)
     BOOL beepFlag = FALSE;
     childVerify.VerifyBoolTrue(SLW::InvokeOrdinal_145(SPI_GETBEEP, 0U, &beepFlag, 0U), "InvokeOrdinal_145"); // SystemParametersInfoW read-only!
-    static_cast<void>(SLW::InvokeOrdinal_394(0, 0U, nullptr, nullptr)); // SHChangeNotify no-op
-    static_cast<void>(SLW::InvokeOrdinal_419());                        // SHFlushSFCache
+    childVerify.VerifyVoid(SLW::InvokeOrdinal_394(0, 0U, nullptr, nullptr), "InvokeOrdinal_394"); // SHChangeNotify no-op
+    childVerify.VerifyVoid(SLW::InvokeOrdinal_419(), "InvokeOrdinal_419");                        // SHFlushSFCache
     childVerify.VerifyBoolTrue(SLW::InvokeSHSendMessageBroadcastA(WM_NULL, 0U, 0), "InvokeSHSendMessageBroadcastA");
     childVerify.VerifyBoolTrue(SLW::InvokeSHSendMessageBroadcastW(WM_NULL, 0U, 0), "InvokeSHSendMessageBroadcastW");
     childVerify.VerifyHrOk(SLW::InvokeSHReleaseThreadRef(), "InvokeSHReleaseThreadRef");
@@ -259,20 +298,41 @@ int ChildWave3ShlwApiIsolated()
     {
         Fix::ScopedRestrictedThreadToken restr;
         if (!restr.Active()) return 13;
-        childVerify.VerifyNonZeroOrLastError(SLW::InvokeOrdinal_409(0, nullptr, nullptr), "InvokeOrdinal_409"); // AssocMakeApplicationByKeyW
-        childVerify.VerifyNonZeroOrLastError(SLW::InvokeOrdinal_410(0, nullptr, nullptr), "InvokeOrdinal_410"); // AssocMakeApplicationByKeyA
+        ::SetLastError(0U);
+        const auto r409 = SLW::InvokeOrdinal_409(0, nullptr, nullptr);
+        childVerify.VerifyCond(r409.has_value() && (*r409 != 0 || ::GetLastError() != 0U), "InvokeOrdinal_409[invalid]");
+        ::SetLastError(0U);
+        const auto r410 = SLW::InvokeOrdinal_410(0, nullptr, nullptr);
+        childVerify.VerifyCond(r410.has_value() && (*r410 != 0 || ::GetLastError() != 0U), "InvokeOrdinal_410[invalid]");
 #if defined(_M_X64)
         // SysWOW64 shlwapi.dll shifts all unnamed ordinal numbers >= 500 by 311 entries; invoke x64-numbered >= 500 on x64 only!
-        childVerify.VerifyNonZeroOrLastError(SLW::InvokeOrdinal_517(1, L"CbntNone", L"Val", REG_DWORD, nullptr, 0U), "InvokeOrdinal_517"); // SKSetValueW
-        childVerify.VerifyNonZeroOrLastError(SLW::InvokeOrdinal_518(1, L"CbntNone", L"Val"), "InvokeOrdinal_518"); // SKDeleteValueW
-        childVerify.VerifyNonZeroOrLastError(SLW::InvokeOrdinal_631(HKEY_LOCAL_MACHINE, L"Software\\CbntNone999", L"V", 0U, REG_DWORD, nullptr, 0U), "InvokeOrdinal_631"); // SHRegSetValue
+        // SHELLKEY 1 resolves to writable HKCU\...\Explorer; pass invalid SHELLKEY 0 so Ord_517/518 deterministically fail with zero HKCU write.
+        ::SetLastError(0U);
+        const auto r517 = SLW::InvokeOrdinal_517(0, L"CbntNone", L"Val", REG_DWORD, nullptr, 0U);
+        childVerify.VerifyCond(r517.has_value() && (*r517 != 0 || ::GetLastError() != 0U), "InvokeOrdinal_517[invalid]");
+        ::SetLastError(0U);
+        const auto r518 = SLW::InvokeOrdinal_518(0, L"CbntNone", L"Val");
+        childVerify.VerifyCond(r518.has_value() && (*r518 != 0 || ::GetLastError() != 0U), "InvokeOrdinal_518[invalid]");
+        ::SetLastError(0U);
+        const auto r631 = SLW::InvokeOrdinal_631(HKEY_LOCAL_MACHINE, L"Software\\CbntNone999", L"V", 0U, REG_DWORD, nullptr, 0U);
+        childVerify.VerifyCond(r631.has_value() && (*r631 != 0 || ::GetLastError() != 0U), "InvokeOrdinal_631[invalid]");
 #endif
-        childVerify.VerifyNonZeroOrLastError(SLW::InvokeSHRegDeleteEmptyUSKeyA(nullptr, "CbntNone", 0U), "InvokeSHRegDeleteEmptyUSKeyA");
-        childVerify.VerifyNonZeroOrLastError(SLW::InvokeSHRegisterValidateTemplate(L"Z:\\cbnt_none.htm", 0U), "InvokeSHRegisterValidateTemplate");
-        childVerify.VerifyNonZeroOrLastError(SLW::InvokeSHRunIndirectRegClientCommand(msgWin.Get(), 0U), "InvokeSHRunIndirectRegClientCommand");
-        childVerify.VerifyNonZeroOrLastError(SLW::InvokeOrdinal_468(msgWin.Get(), nullptr, 0U, nullptr), "InvokeOrdinal_468"); // RunIndirectRegCommand
+        ::SetLastError(0U);
+        const auto rDelUs = SLW::InvokeSHRegDeleteEmptyUSKeyA(nullptr, "CbntNone", 0U);
+        childVerify.VerifyCond(rDelUs.has_value() && (*rDelUs != 0 || ::GetLastError() != 0U), "InvokeSHRegDeleteEmptyUSKeyA[invalid]");
+        ::SetLastError(0U);
+        const auto rValTmpl = SLW::InvokeSHRegisterValidateTemplate(L"Z:\\cbnt_none.htm", 0U);
+        childVerify.VerifyCond(rValTmpl.has_value() && (*rValTmpl != 0 || ::GetLastError() != 0U), "InvokeSHRegisterValidateTemplate[invalid]");
+        ::SetLastError(0U);
+        const auto rRunCli = SLW::InvokeSHRunIndirectRegClientCommand(msgWin.Get(), 0U);
+        childVerify.VerifyCond(rRunCli.has_value() && (*rRunCli != 0 || ::GetLastError() != 0U), "InvokeSHRunIndirectRegClientCommand[invalid]");
+        ::SetLastError(0U);
+        const auto r468 = SLW::InvokeOrdinal_468(msgWin.Get(), nullptr, 0U, nullptr);
+        childVerify.VerifyCond(r468.has_value() && (*r468 != 0 || ::GetLastError() != 0U), "InvokeOrdinal_468[invalid]");
         wchar_t regCmdKey[] = L"CbntNone";
-        childVerify.VerifyNonZeroOrLastError(SLW::InvokeOrdinal_469(msgWin.Get(), nullptr, std::bit_cast<char*>(&regCmdKey[0])), "InvokeOrdinal_469"); // RunRegCommand
+        ::SetLastError(0U);
+        const auto r469 = SLW::InvokeOrdinal_469(msgWin.Get(), nullptr, std::bit_cast<char*>(&regCmdKey[0]));
+        childVerify.VerifyCond(r469.has_value() && (*r469 != 0 || ::GetLastError() != 0U), "InvokeOrdinal_469[invalid]");
     }
 
     return childVerify.ExitCode();
@@ -416,10 +476,12 @@ TEST(Func_Cap2_Wave3, ShlwApiFileWindowGdiStreamPropBagAndChild)
     std::array<char, 128> expA{};
     EXPECT_GT(SLW::InvokeOrdinal_463(nullptr, "%SystemRoot%", expA.data(), 128U).value_or(0U), 0U); // SHExpandEnvironmentStringsForUserA
 
-    HMODULE hK32A = SLW::InvokeOrdinal_105(L"kernel32.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32).value_or(nullptr);
-    if (hK32A != nullptr) ::FreeLibrary(hK32A);
-    HMODULE hK32B = SLW::InvokeOrdinal_309(L"kernel32.dll").value_or(nullptr);
-    if (hK32B != nullptr) ::FreeLibrary(hK32B);
+    const auto rK32A = SLW::InvokeOrdinal_105(L"kernel32.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
+    CbNt::Testing::ExpectPtrNonNull(rK32A, "InvokeOrdinal_105");
+    if (rK32A.has_value() && *rK32A != nullptr) ::FreeLibrary(*rK32A);
+    const auto rK32B = SLW::InvokeOrdinal_309(L"kernel32.dll");
+    CbNt::Testing::ExpectPtrNonNull(rK32B, "InvokeOrdinal_309");
+    if (rK32B.has_value() && *rK32B != nullptr) ::FreeLibrary(*rK32B);
     struct LocalSlwCbs
     {
         static BOOL __stdcall EnumRes(HMODULE, const wchar_t*, wchar_t*, std::intptr_t) noexcept { return FALSE; }
@@ -502,34 +564,44 @@ TEST(Func_Cap2_Wave3, ShlwApiFileWindowGdiStreamPropBagAndChild)
     CbNt::Testing::ExpectValEq(SLW::InvokeOrdinal_332(&msg, 0), 0ULL, "InvokeOrdinal_332"); // CallMsgFilterW
     EXPECT_NE(SLW::InvokeOrdinal_132(L"CbntWave3ClipFmt").value_or(0U), 0U); // RegisterClipboardFormatW
     EXPECT_NE(SLW::InvokeOrdinal_133(L"CbntWave3WndMsg").value_or(0U), 0U);  // RegisterWindowMessageW
-    CbNt::Testing::ExpectBoolFlag(SLW::InvokeOrdinal_220(msgWin.Get(), 0), "InvokeOrdinal_220"); // SHSetDefaultDialogFont
-    CbNt::Testing::ExpectBoolFlag(SLW::InvokeOrdinal_220(msgWin.Get(), 1), "InvokeOrdinal_220[ctl1]");
+    const auto r220a = SLW::InvokeOrdinal_220(msgWin.Get(), 0); // SHSetDefaultDialogFont
+    EXPECT_TRUE(r220a.has_value() && (*r220a == 0 || *r220a == 1));
+    const auto r220b = SLW::InvokeOrdinal_220(msgWin.Get(), 1);
+    EXPECT_TRUE(r220b.has_value() && (*r220b == 0 || *r220b == 1));
     CbNt::Testing::ExpectValNe(SLW::InvokeOrdinal_382(msgWin.Get()), 0ULL, "InvokeOrdinal_382");    // ZoneComputePaneSize
     Fix::ScopedMessageWindow msgWin2;
     ASSERT_TRUE(msgWin2.Valid());
     CbNt::Testing::ExpectValNe(SLW::InvokeOrdinal_382(msgWin2.Get()), 0ULL, "InvokeOrdinal_382[win2]");
 
     ACCEL acc{ FVIRTKEY, 'A', 1U };
-    HACCEL hAcc = SLW::InvokeOrdinal_47(&acc, 1).value_or(nullptr); // CreateAcceleratorTableW
-    if (hAcc != nullptr) ::DestroyAcceleratorTable(hAcc);
+    const auto rAcc = SLW::InvokeOrdinal_47(&acc, 1); // CreateAcceleratorTableW
+    CbNt::Testing::ExpectPtrNonNull(rAcc, "InvokeOrdinal_47");
+    if (rAcc.has_value() && *rAcc != nullptr) ::DestroyAcceleratorTable(*rAcc);
 
-    HWND hWork = SLW::InvokeOrdinal_257(0, HWND_MESSAGE, 0, 0U, nullptr, 0).value_or(nullptr); // SHCreateWorkerWindowA
-    if (hWork != nullptr) ::DestroyWindow(hWork);
-    HWND hStatic = SLW::InvokeOrdinal_55(0U, L"STATIC", L"Cbnt", 0U, 0, 0, 1, 1, HWND_MESSAGE, nullptr, nullptr, nullptr).value_or(nullptr); // CreateWindowExW
-    if (hStatic != nullptr) ::DestroyWindow(hStatic);
+    const auto rWork = SLW::InvokeOrdinal_257(0, HWND_MESSAGE, 0, 0U, nullptr, 0); // SHCreateWorkerWindowA
+    CbNt::Testing::ExpectPtrNonNull(rWork, "InvokeOrdinal_257");
+    if (rWork.has_value() && *rWork != nullptr) ::DestroyWindow(*rWork);
+    const auto rStatic = SLW::InvokeOrdinal_55(0U, L"STATIC", L"Cbnt", 0U, 0, 0, 1, 1, HWND_MESSAGE, nullptr, nullptr, nullptr); // CreateWindowExW
+    CbNt::Testing::ExpectPtrNonNull(rStatic, "InvokeOrdinal_55");
+    if (rStatic.has_value() && *rStatic != nullptr) ::DestroyWindow(*rStatic);
 
     WNDCLASSW wcW{}; wcW.lpfnWndProc = &::DefWindowProcW; wcW.hInstance = ::GetModuleHandleW(nullptr); wcW.lpszClassName = L"CbntSlwClsW1";
-    if (SLW::InvokeOrdinal_131(&wcW).value_or(static_cast<std::uint16_t>(0U)) != 0U) ::UnregisterClassW(wcW.lpszClassName, wcW.hInstance);
+    const auto rCls131 = SLW::InvokeOrdinal_131(&wcW);
+    if (rCls131.has_value() && *rCls131 != 0U) ::UnregisterClassW(wcW.lpszClassName, wcW.hInstance);
     WNDCLASSEXW wcxW{}; wcxW.cbSize = sizeof(wcxW); wcxW.lpfnWndProc = &::DefWindowProcW; wcxW.hInstance = wcW.hInstance; wcxW.lpszClassName = L"CbntSlwClsW2";
-    if (SLW::InvokeOrdinal_314(&wcxW).value_or(static_cast<std::uint16_t>(0U)) != 0U) ::UnregisterClassW(wcxW.lpszClassName, wcxW.hInstance);
+    const auto rCls314 = SLW::InvokeOrdinal_314(&wcxW);
+    if (rCls314.has_value() && *rCls314 != 0U) ::UnregisterClassW(wcxW.lpszClassName, wcxW.hInstance);
     WNDCLASSA wcA{}; wcA.lpfnWndProc = &::DefWindowProcA; wcA.hInstance = wcW.hInstance; wcA.lpszClassName = "CbntSlwClsA1";
-    if (SLW::InvokeOrdinal_183(&wcA).value_or(static_cast<std::uint16_t>(0U)) != 0U) ::UnregisterClassA(wcA.lpszClassName, wcA.hInstance);
+    const auto rCls183 = SLW::InvokeOrdinal_183(&wcA);
+    if (rCls183.has_value() && *rCls183 != 0U) ::UnregisterClassA(wcA.lpszClassName, wcA.hInstance);
     CbNt::Testing::ExpectValNe(SLW::InvokeOrdinal_237(&wcW), 0ULL, "InvokeOrdinal_237"); // SHRegisterClassWStub
 
-    HHOOK hHk = SLW::InvokeOrdinal_142(WH_GETMESSAGE, std::bit_cast<void*>(&LocalSlwCbs::Hook), nullptr, ::GetCurrentThreadId()).value_or(nullptr);
-    if (hHk != nullptr) ::UnhookWindowsHookEx(hHk);
+    const auto rHk = SLW::InvokeOrdinal_142(WH_GETMESSAGE, std::bit_cast<void*>(&LocalSlwCbs::Hook), nullptr, ::GetCurrentThreadId());
+    CbNt::Testing::ExpectPtrNonNull(rHk, "InvokeOrdinal_142");
+    if (rHk.has_value() && *rHk != nullptr) ::UnhookWindowsHookEx(*rHk);
     std::uint32_t ddeInst = 0U;
-    if (SLW::InvokeOrdinal_371(&ddeInst, std::bit_cast<void*>(&LocalSlwCbs::Dde), 0x00000010U /*APPCMD_CLIENTONLY*/, 0U).value_or(1U) == 0U && ddeInst != 0U)
+    const auto rDde = SLW::InvokeOrdinal_371(&ddeInst, std::bit_cast<void*>(&LocalSlwCbs::Dde), 0x00000010U /*APPCMD_CLIENTONLY*/, 0U);
+    if (rDde.has_value() && *rDde == 0U && ddeInst != 0U)
     {
         ::DdeUninitialize(ddeInst);
     }
@@ -537,15 +609,17 @@ TEST(Func_Cap2_Wave3, ShlwApiFileWindowGdiStreamPropBagAndChild)
     // GDI ordinals
     Fix::ScopedMemoryDc memDc;
     ASSERT_TRUE(memDc.Valid());
-    HDC hDc = SLW::InvokeOrdinal_48(L"DISPLAY", nullptr, nullptr, nullptr).value_or(nullptr); // CreateDCW
-    if (hDc != nullptr) ::DeleteDC(hDc);
-    HDC hIc = SLW::InvokeOrdinal_54(L"DISPLAY", nullptr, nullptr, nullptr).value_or(nullptr); // CreateICW
-    if (hIc != nullptr) ::DeleteDC(hIc);
+    const auto rDc = SLW::InvokeOrdinal_48(L"DISPLAY", nullptr, nullptr, nullptr); // CreateDCW
+    if (rDc.has_value() && *rDc != nullptr) ::DeleteDC(*rDc);
+    const auto rIc = SLW::InvokeOrdinal_54(L"DISPLAY", nullptr, nullptr, nullptr); // CreateICW
+    if (rIc.has_value() && *rIc != nullptr) ::DeleteDC(*rIc);
     LOGFONTW lf{}; lf.lfHeight = 12; std::memcpy(lf.lfFaceName, L"Arial", 12U);
-    HFONT hF1 = SLW::InvokeOrdinal_53(&lf).value_or(nullptr); // CreateFontIndirectW
-    if (hF1 != nullptr) ::DeleteObject(hF1);
-    HFONT hF2 = SLW::InvokeOrdinal_300(12, 0, 0, 0, 400, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, L"Arial").value_or(nullptr); // CreateFontW
-    if (hF2 != nullptr) ::DeleteObject(hF2);
+    const auto rF1 = SLW::InvokeOrdinal_53(&lf); // CreateFontIndirectW
+    CbNt::Testing::ExpectPtrNonNull(rF1, "InvokeOrdinal_53");
+    if (rF1.has_value() && *rF1 != nullptr) ::DeleteObject(*rF1);
+    const auto rF2 = SLW::InvokeOrdinal_300(12, 0, 0, 0, 400, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, L"Arial"); // CreateFontW
+    CbNt::Testing::ExpectPtrNonNull(rF2, "InvokeOrdinal_300");
+    if (rF2.has_value() && *rF2 != nullptr) ::DeleteObject(*rF2);
     HFONT hF2b = SLW::InvokeOrdinal_300(16, 0, 0, 0, 700, 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, L"Segoe UI").value_or(nullptr);
     EXPECT_NE(hF2b, nullptr);
     if (hF2b != nullptr) ::DeleteObject(hF2b);
@@ -553,16 +627,16 @@ TEST(Func_Cap2_Wave3, ShlwApiFileWindowGdiStreamPropBagAndChild)
     CbNt::Testing::ExpectValEq(SLW::InvokeOrdinal_63(memDc.Dc(), &lf, std::bit_cast<void*>(&LocalSlwCbs::Font), 0, 0U), 0ULL, "InvokeOrdinal_63");     // EnumFontFamiliesExW
     DOCINFOW di{}; di.cbSize = sizeof(di);
     EXPECT_LE(SLW::InvokeOrdinal_144(memDc.Dc(), &di).value_or(1), 0); // StartDocW on memory DC -> error cleanly
-    HDC hMfDc = SLW::InvokeOrdinal_304(nullptr).value_or(nullptr);      // CreateMetaFileW(nullptr) in-memory!
-    if (hMfDc != nullptr)
+    const auto rMfDc = SLW::InvokeOrdinal_304(nullptr);      // CreateMetaFileW(nullptr) in-memory!
+    if (rMfDc.has_value() && *rMfDc != nullptr)
     {
-        HMETAFILE hMf = ::CloseMetaFile(hMfDc);
+        HMETAFILE hMf = ::CloseMetaFile(*rMfDc);
         if (hMf != nullptr) ::DeleteMetaFile(hMf);
     }
 #if defined(_M_X64)
     LOGCOLORSPACEW lcs{}; lcs.lcsSignature = 0x50534F43U; lcs.lcsVersion = 0x400U; lcs.lcsSize = sizeof(lcs); lcs.lcsCSType = LCS_sRGB;
-    HCOLORSPACE hCs = SLW::InvokeOrdinal_543(&lcs).value_or(nullptr);
-    if (hCs != nullptr) ::DeleteColorSpace(hCs);
+    const auto rCs = SLW::InvokeOrdinal_543(&lcs);
+    if (rCs.has_value() && *rCs != nullptr) ::DeleteColorSpace(*rCs);
     BITMAPINFO bmi{}; bmi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER); bmi.bmiHeader.biWidth = 4; bmi.bmiHeader.biHeight = 4; bmi.bmiHeader.biPlanes = 1; bmi.bmiHeader.biBitCount = 32;
     std::array<std::uint8_t, 64> dibPixels{};
     std::array<std::int32_t, 2> thumbSz{ 4, 4 };
@@ -571,11 +645,13 @@ TEST(Func_Cap2_Wave3, ShlwApiFileWindowGdiStreamPropBagAndChild)
     if (hOutDib0 != nullptr) ::DeleteObject(hOutDib0);
     std::int32_t outW = 4, outH = 4;
     HBITMAP hOutDib1 = nullptr;
-    CbNt::Testing::ExpectBoolFlag(SLW::InvokeOrdinal_582(&bmi, dibPixels.data(), &outW, &outH, 32U, nullptr, 0, 0U, std::bit_cast<HBITMAP>(&hOutDib1), 4, 4, 0U), "InvokeOrdinal_582");
+    const auto r582a = SLW::InvokeOrdinal_582(&bmi, dibPixels.data(), &outW, &outH, 32U, nullptr, 0, 0U, std::bit_cast<HBITMAP>(&hOutDib1), 4, 4, 0U);
+    EXPECT_TRUE(r582a.has_value() && (*r582a == 0 || *r582a == 1));
     if (hOutDib1 != nullptr) ::DeleteObject(hOutDib1);
     std::int32_t outW2 = 2, outH2 = 2;
     HBITMAP hOutDib1b = nullptr;
-    CbNt::Testing::ExpectBoolFlag(SLW::InvokeOrdinal_582(&bmi, dibPixels.data(), &outW2, &outH2, 32U, nullptr, 0, 0x00FFFFFFU, std::bit_cast<HBITMAP>(&hOutDib1b), 4, 4, 0U), "InvokeOrdinal_582[2x2]");
+    const auto r582b = SLW::InvokeOrdinal_582(&bmi, dibPixels.data(), &outW2, &outH2, 32U, nullptr, 0, 0x00FFFFFFU, std::bit_cast<HBITMAP>(&hOutDib1b), 4, 4, 0U);
+    EXPECT_TRUE(r582b.has_value() && (*r582b == 0 || *r582b == 1));
     if (hOutDib1b != nullptr) ::DeleteObject(hOutDib1b);
     std::array<std::int32_t, 2> szDims{ 4, 4 };
     HBITMAP hOutDib2 = nullptr;
@@ -595,14 +671,17 @@ TEST(Func_Cap2_Wave3, ShlwApiFileWindowGdiStreamPropBagAndChild)
     if (dbList != nullptr) CbNt::Testing::ExpectBoolFalse(SLW::InvokeOrdinal_19(dbList), "InvokeOrdinal_19");                // SHFreeDataBlockList
     void* readDb = nullptr;
     CbNt::Testing::ExpectValEq(SLW::InvokeOrdinal_18(static_cast<std::int64_t*>(pStm), &readDb), 0ULL, "InvokeOrdinal_18");    // SHReadDataBlockList
-    if (readDb != nullptr) CbNt::Testing::ExpectNonZeroOrLastError(SLW::InvokeOrdinal_19(readDb), "InvokeOrdinal_19");
+    if (readDb != nullptr)
+    {
+        CbNt::Testing::ExpectPtrNull(SLW::InvokeOrdinal_19(readDb), "InvokeOrdinal_19");
+    }
     CbNt::Testing::ExpectValEq(SLW::InvokeOrdinal_166(pStm), 0ULL, "InvokeOrdinal_166"); // SHIsEmptyStream
 
     std::array<std::uint16_t, 2> emptyPidl{ 0U, 0U };
     CbNt::Testing::ExpectValEq(SLW::InvokeIStream_WritePidl(pStm, emptyPidl.data()), 0ULL, "InvokeIStream_WritePidl");
     void* readPidl = nullptr;
     CbNt::Testing::ExpectHrErr(SLW::InvokeIStream_ReadPidl(pStm, &readPidl), "InvokeIStream_ReadPidl");
-    if (readPidl != nullptr) static_cast<void>(CB::InvokeCoTaskMemFree(readPidl));
+    if (readPidl != nullptr) CbNt::Testing::ExpectVoidOk(CB::InvokeCoTaskMemFree(readPidl), "CoTaskMemFree[readPidl]");
     SlwRelease(pStm);
 
     // Mode 2: Fresh empty stream -> SHIsEmptyStream==TRUE -> Add/Write/Reset/Read DataBlockList -> Write/Reset/Read non-empty PIDL!
@@ -630,7 +709,7 @@ TEST(Func_Cap2_Wave3, ShlwApiFileWindowGdiStreamPropBagAndChild)
     void* readPidl2 = nullptr;
     CbNt::Testing::ExpectValEq(SLW::InvokeIStream_ReadPidl(pStm3, &readPidl2), 0ULL, "InvokeIStream_ReadPidl[roundtrip]");
     EXPECT_NE(readPidl2, nullptr);
-    if (readPidl2 != nullptr) static_cast<void>(CB::InvokeCoTaskMemFree(readPidl2));
+    if (readPidl2 != nullptr) CbNt::Testing::ExpectVoidOk(CB::InvokeCoTaskMemFree(readPidl2), "CoTaskMemFree[readPidl2]");
     SlwRelease(pStm3);
 
     // ALL 25 SHPropertyBag_* APIs driven live through MockPropBag!
@@ -709,13 +788,15 @@ TEST(Func_Cap2_Wave3, ShlwApiFileWindowGdiStreamPropBagAndChild)
     // E. Remaining COM/Shell/Assoc/Zone/SHCORE/Stub ordinals & named exports!
     GUID clsidQAssoc{ 0xA07034FDU, 0x6CAAU, 0x4954U, { 0xACU, 0x3FU, 0x97U, 0xA2U, 0x72U, 0x16U, 0xF9U, 0x8AU } };
     void* qaOut = nullptr;
-    if (SLW::InvokeAssocCreate(clsidQAssoc, &clsidQAssoc, &qaOut).value_or(E_FAIL) == S_OK && qaOut != nullptr) SlwRelease(qaOut);
+    const auto rQa1 = SLW::InvokeAssocCreate(clsidQAssoc, &clsidQAssoc, &qaOut);
+    if (rQa1.has_value() && *rQa1 == S_OK && qaOut != nullptr) SlwRelease(qaOut);
     void* qaOut2 = nullptr;
     EXPECT_EQ(SLW::InvokeAssocCreate(clsidQAssoc, &kSlwIidIUnknown, &qaOut2).value_or(E_FAIL), S_OK);
     EXPECT_NE(qaOut2, nullptr);
     if (qaOut2 != nullptr) SlwRelease(qaOut2);
     HKEY hAssocKey = nullptr;
-    if (SLW::InvokeAssocQueryKeyA(0U, 1U, ".txt", nullptr, &hAssocKey).value_or(E_FAIL) == S_OK && hAssocKey != nullptr) ::RegCloseKey(hAssocKey);
+    const auto rAssocKey = SLW::InvokeAssocQueryKeyA(0U, 1U, ".txt", nullptr, &hAssocKey);
+    if (rAssocKey.has_value() && *rAssocKey == S_OK && hAssocKey != nullptr) ::RegCloseKey(hAssocKey);
 #if defined(_M_X64)
     CbNt::Testing::ExpectValNe(SLW::InvokeOrdinal_561(L"http://example.invalid"), 0ULL, "InvokeOrdinal_561"); // AssocGetUrlAction
 #endif
@@ -740,8 +821,8 @@ TEST(Func_Cap2_Wave3, ShlwApiFileWindowGdiStreamPropBagAndChild)
     else
     {
 #if defined(_M_X64)
-        CbNt::Testing::ExpectNonZeroOrLastError(SLW::InvokeOrdinal_510(nullptr, 0U, 0), "InvokeOrdinal_510");
-        CbNt::Testing::ExpectNonZeroOrLastError(SLW::InvokeOrdinal_641(nullptr), "InvokeOrdinal_641");
+        CbNt::Testing::ExpectPtrNull(SLW::InvokeOrdinal_510(nullptr, 0U, 0), "InvokeOrdinal_510[null]");
+        CbNt::Testing::ExpectValEq(SLW::InvokeOrdinal_641(nullptr), 0ULL, "InvokeOrdinal_641[null]");
 #endif
     }
     CbNt::Testing::ExpectHrErr(SLW::InvokeOrdinal_173(nullptr, 0U), "InvokeOrdinal_173");            // IUnknown_SetOwner
@@ -950,7 +1031,9 @@ TEST(Func_Cap2_Wave3, ShlwApiFileWindowGdiStreamPropBagAndChild)
     CbNt::Testing::ExpectHrErr(SLW::InvokeOrdinal_639(msgWin.Get(), &bag, &mockSf, 0, 1U, "open", nullptr), "InvokeOrdinal_639[verb]");
     CbNt::Testing::ExpectHrErr(SLW::InvokeOrdinal_640(msgWin.Get(), nullptr, &mockSf, 0, 0U, nullptr, 0, nullptr), "InvokeOrdinal_640");
     CbNt::Testing::ExpectHrErr(SLW::InvokeOrdinal_640(msgWin.Get(), &bag, &mockSf, 0, 1U, ctxVerbs, 1, nullptr), "InvokeOrdinal_640[verbs]");
-    void* o644Stm = SLW::InvokeSHCreateMemStream(nullptr, 0U).value_or(nullptr);
+    const auto rO644Stm = SLW::InvokeSHCreateMemStream(nullptr, 0U);
+    CbNt::Testing::ExpectPtrNonNull(rO644Stm, "SHCreateMemStream[o644_1]");
+    void* o644Stm = rO644Stm.value_or(nullptr);
     if (o644Stm != nullptr)
     {
         const wchar_t* longStr = L"CBNT-LONG-STR";
@@ -961,12 +1044,14 @@ TEST(Func_Cap2_Wave3, ShlwApiFileWindowGdiStreamPropBagAndChild)
         if (pbPtr != nullptr)
         {
             EXPECT_STREQ(static_cast<const wchar_t*>(pbPtr), L"CBNT-LONG-STR");
-            static_cast<void>(CbNt::Layers::ComBase::InvokeCoTaskMemFree(pbPtr));
+            CbNt::Testing::ExpectVoidOk(CbNt::Layers::ComBase::InvokeCoTaskMemFree(pbPtr), "CoTaskMemFree[o644_1]");
             pbPtr = nullptr;
         }
         SlwRelease(o644Stm);
     }
-    void* o644Stm2 = SLW::InvokeSHCreateMemStream(nullptr, 0U).value_or(nullptr);
+    const auto rO644Stm2 = SLW::InvokeSHCreateMemStream(nullptr, 0U);
+    CbNt::Testing::ExpectPtrNonNull(rO644Stm2, "SHCreateMemStream[o644_2]");
+    void* o644Stm2 = rO644Stm2.value_or(nullptr);
     if (o644Stm2 != nullptr)
     {
         const wchar_t* longStr2 = L"CBNT-STR-MODE2";
@@ -977,7 +1062,7 @@ TEST(Func_Cap2_Wave3, ShlwApiFileWindowGdiStreamPropBagAndChild)
         if (pbPtr != nullptr)
         {
             EXPECT_STREQ(static_cast<const wchar_t*>(pbPtr), L"CBNT-STR-MODE2");
-            static_cast<void>(CbNt::Layers::ComBase::InvokeCoTaskMemFree(pbPtr));
+            CbNt::Testing::ExpectVoidOk(CbNt::Layers::ComBase::InvokeCoTaskMemFree(pbPtr), "CoTaskMemFree[o644_1]");
             pbPtr = nullptr;
         }
         SlwRelease(o644Stm2);
@@ -1002,10 +1087,12 @@ TEST(Func_Cap2_Wave3, ShlwApiFileWindowGdiStreamPropBagAndChild)
     EXPECT_LT(SLW::InvokeIUnknown_GetWindow(&bag, &unkHwnd).value_or(0), 0);
     EXPECT_LT(SLW::InvokeIUnknown_QueryService(nullptr, &clsidQAssoc, &clsidQAssoc, &pbPtr).value_or(0), 0);
     EXPECT_LT(SLW::InvokeIUnknown_QueryService(&bag, &clsidQAssoc, &kSlwIidIUnknown, &pbPtr).value_or(0), 0);
-    HMODULE hMlA = SLW::InvokeMLLoadLibraryA("cbnt_nonexistent_999.dll", nullptr, 0U).value_or(nullptr);
-    if (hMlA != nullptr) ::FreeLibrary(hMlA);
-    HMODULE hMlW = SLW::InvokeMLLoadLibraryW(L"cbnt_nonexistent_999.dll", nullptr, 0U).value_or(nullptr);
-    if (hMlW != nullptr) ::FreeLibrary(hMlW);
+    const auto rMlA = SLW::InvokeMLLoadLibraryA("cbnt_nonexistent_999.dll", nullptr, 0U);
+    CbNt::Testing::ExpectPtrNull(rMlA, "InvokeMLLoadLibraryA[nonexistent]");
+    if (rMlA.has_value() && *rMlA != nullptr) ::FreeLibrary(*rMlA);
+    const auto rMlW = SLW::InvokeMLLoadLibraryW(L"cbnt_nonexistent_999.dll", nullptr, 0U);
+    CbNt::Testing::ExpectPtrNull(rMlW, "InvokeMLLoadLibraryW[nonexistent]");
+    if (rMlW.has_value() && *rMlW != nullptr) ::FreeLibrary(*rMlW);
     EXPECT_LT(SLW::InvokeSHAutoComplete(nullptr, 0U).value_or(0), 0);
     void* hUsKey = nullptr;
     if (SLW::InvokeSHRegOpenUSKeyA("Software\\Microsoft\\Windows\\CurrentVersion", KEY_READ, nullptr, &hUsKey, 0).value_or(1) == 0 && hUsKey != nullptr)

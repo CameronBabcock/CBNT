@@ -74,25 +74,25 @@ int ChildWave2SecHostIsolated()
 
     SECURITY_DESCRIPTOR emptyAuditSd{};
     ::InitializeSecurityDescriptor(&emptyAuditSd, SECURITY_DESCRIPTOR_REVISION);
-    if (SH::InvokeAuditSetGlobalSaclW(L"File", nullptr).value_or(static_cast<std::uint8_t>(1U)) != 0U) return 11;
-    if (SH::InvokeAuditSetPerUserPolicy(nullptr, nullptr, 0U).value_or(static_cast<std::uint8_t>(1U)) != 0U) return 12;
-    if (SH::InvokeAuditSetSecurity(DACL_SECURITY_INFORMATION, &emptyAuditSd).value_or(static_cast<std::uint8_t>(1U)) != 0U) return 13;
-    if (SH::InvokeAuditSetSystemPolicy(nullptr, 0U).value_or(static_cast<std::uint8_t>(1U)) != 0U) return 14;
+    childVerify.VerifyBoolFalse(SH::InvokeAuditSetGlobalSaclW(L"File", nullptr), "InvokeAuditSetGlobalSaclW");
+    childVerify.VerifyBoolFalse(SH::InvokeAuditSetPerUserPolicy(nullptr, nullptr, 0U), "InvokeAuditSetPerUserPolicy");
+    childVerify.VerifyBoolFalse(SH::InvokeAuditSetSecurity(DACL_SECURITY_INFORMATION, &emptyAuditSd), "InvokeAuditSetSecurity");
+    childVerify.VerifyBoolFalse(SH::InvokeAuditSetSystemPolicy(nullptr, 0U), "InvokeAuditSetSystemPolicy");
 
     PROCESS_INFORMATION isoPi{};
-    if (SH::InvokeCreateIsolatedProcess(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &isoPi).value_or(1) != 0) return 15;
-    if (SH::InvokeCreateIsolationContainer(nullptr, nullptr, nullptr, nullptr).value_or(1) != 0) return 16;
-    if (SH::InvokeDeleteIsolationContainer(nullptr, nullptr, nullptr).value_or(1) != 0) return 17;
+    childVerify.VerifyBoolFalse(SH::InvokeCreateIsolatedProcess(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &isoPi), "InvokeCreateIsolatedProcess");
+    childVerify.VerifyBoolFalse(SH::InvokeCreateIsolationContainer(nullptr, nullptr, nullptr, nullptr), "InvokeCreateIsolationContainer");
+    childVerify.VerifyBoolFalse(SH::InvokeDeleteIsolationContainer(nullptr, nullptr, nullptr), "InvokeDeleteIsolationContainer");
 
-    if (SH::InvokeI_ScReparseServiceDatabase(0U).value_or(0U) == 0U) return 18;
-    if (SH::InvokeI_ScBroadcastServiceControlMessage(0U, 0, 0, 0U).value_or(0U) == 0U) return 19;
-    if (SH::InvokeI_ScSendTSMessage(0U, 0, 0, 0U).value_or(0U) == 0U) return 20;
+    childVerify.VerifyWin32Err(SH::InvokeI_ScReparseServiceDatabase(0U), "InvokeI_ScReparseServiceDatabase");
+    childVerify.VerifyWin32Err(SH::InvokeI_ScBroadcastServiceControlMessage(0U, 0, 0, 0U), "InvokeI_ScBroadcastServiceControlMessage");
+    childVerify.VerifyWin32Err(SH::InvokeI_ScSendTSMessage(0U, 0, 0, 0U), "InvokeI_ScSendTSMessage");
 
     // 4. StartServiceCtrlDispatcherA/W (sets one-shot global latch; empty terminator table fails cleanly!)
     SERVICE_TABLE_ENTRYA emptyTblA[1]{ { nullptr, nullptr } };
     SERVICE_TABLE_ENTRYW emptyTblW[1]{ { nullptr, nullptr } };
-    if (SH::InvokeStartServiceCtrlDispatcherA(emptyTblA).value_or(1) != 0) return 21;
-    if (SH::InvokeStartServiceCtrlDispatcherW(emptyTblW).value_or(1) != 0) return 22;
+    childVerify.VerifyBoolFalse(SH::InvokeStartServiceCtrlDispatcherA(emptyTblA), "InvokeStartServiceCtrlDispatcherA");
+    childVerify.VerifyBoolFalse(SH::InvokeStartServiceCtrlDispatcherW(emptyTblW), "InvokeStartServiceCtrlDispatcherW");
 
     return childVerify.ExitCode();
 }
@@ -241,7 +241,7 @@ TEST(Func_Cap2_Wave2, SecHostCompleteRemaining)
         EXPECT_TRUE(*rEncBlob == 0 || *rEncBlob < 0 || static_cast<std::uint32_t>(*rEncBlob) < 0x10000U);
         if (marshaledBlobOut != nullptr)
         {
-            static_cast<void>(ADV::InvokeCredFree(marshaledBlobOut));
+            CbNt::Testing::ExpectVoidOk(ADV::InvokeCredFree(marshaledBlobOut), "InvokeCredFree[sechost_blob]");
         }
         void* credOut = nullptr;
         EXPECT_EQ(SH::InvokeCredFindBestCredentialA("CBNT_NONEXISTENT_CRED_99999", 1U, 0U, &credOut).value_or(1), 0);
@@ -321,10 +321,10 @@ TEST(Func_Cap2_Wave2, SecHostCompleteRemaining)
         oa.length = sizeof(oa);
         void* hPol = nullptr;
         const auto rPol = SH::InvokeLsaLookupOpenLocalPolicy(&oa, 0x00000800U /*POLICY_LOOKUP_NAMES*/, &hPol);
-        ASSERT_TRUE(rPol.has_value());
-        if (*rPol >= 0 && hPol != nullptr)
+        CbNt::Testing::ExpectNtOk(rPol, "InvokeLsaLookupOpenLocalPolicy");
+        if (rPol.has_value() && *rPol >= 0 && hPol != nullptr)
         {
-            CbNt::Testing::ExpectStatusZeroOrNeg(SH::InvokeLsaLookupClose(hPol), "InvokeLsaLookupClose");
+            CbNt::Testing::ExpectNtOk(SH::InvokeLsaLookupClose(hPol), "InvokeLsaLookupClose");
         }
 
         EXPECT_LT(SH::InvokeLsaAddAccountRights(nullptr, nullptr, nullptr, 0U).value_or(0), 0);
@@ -341,9 +341,10 @@ TEST(Func_Cap2_Wave2, SecHostCompleteRemaining)
         void* credPol = nullptr;
         const auto rCredPol = SH::InvokeLsaIOpenPolicyWithCreds(nullptr, nullptr, nullptr, std::bit_cast<std::uintptr_t>(&oa), 0, &credPol);
         ASSERT_TRUE(rCredPol.has_value());
+        EXPECT_LE(*rCredPol, 0);
         if (*rCredPol >= 0 && credPol != nullptr)
         {
-            CbNt::Testing::ExpectStatusZeroOrNeg(SH::InvokeLsaLookupClose(credPol), "InvokeLsaLookupClose");
+            CbNt::Testing::ExpectNtOk(SH::InvokeLsaLookupClose(credPol), "InvokeLsaLookupClose[credPol]");
         }
         EXPECT_LT(SH::InvokeLsaLookupManageSidNameMapping(0U, 0U, &credPol).value_or(0), 0);
         EXPECT_LT(SH::InvokeLsaOpenSecret(nullptr, nullptr, 0U, &hSec).value_or(0), 0);

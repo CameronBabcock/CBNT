@@ -21,7 +21,7 @@ VTL0-to-VTL1 secure call `SecureCallInitSystem` (service `0x0001`) transitions a
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0001` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0001U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -43,7 +43,7 @@ VTL0-to-VTL1 secure call `SecureCallStartSecureProcessor` (service `0x0002`) tra
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0002` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_WAIT_1`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_WAIT_1`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0002U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -65,7 +65,7 @@ VTL0-to-VTL1 secure call `SecureCallFinishStartSecureProcessor` (service `0x0003
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0003` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0003U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -87,7 +87,7 @@ VTL0-to-VTL1 secure call `SecureCallPatchGuardConnect` (service `0x0004`) transi
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0004` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_TOO_LATE`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_TOO_LATE`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0004U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -109,7 +109,7 @@ VTL0-to-VTL1 secure call `SecureCallRegisterSecureSystemProcess` (service `0x000
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0005` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0005U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -131,7 +131,7 @@ VTL0-to-VTL1 secure call `SecureCallCreateSecureProcess` (service `0x0006`) tran
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0006` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0006U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -153,7 +153,7 @@ VTL0-to-VTL1 secure call `SecureCallInitializeSecureProcess` (service `0x0007`) 
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0007` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0007U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -175,7 +175,7 @@ VTL0-to-VTL1 secure call `SecureCallCreateSecureThread` (service `0x0008`) trans
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0008` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0008U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -197,7 +197,7 @@ VTL0-to-VTL1 secure call `SecureCallRequestSecureThreadExit` (service `0x0009`) 
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0009` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0009U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -219,7 +219,7 @@ VTL0-to-VTL1 secure call `SecureCallTerminateSecureThread` (service `0x000A`) tr
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x000A` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x000AU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -241,7 +241,7 @@ VTL0-to-VTL1 secure call `SecureCallRundownSecureProcess` (service `0x000B`) tra
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x000B` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x000BU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -263,7 +263,7 @@ VTL0-to-VTL1 secure call `SecureCallDebugActiveProcess` (service `0x000C`) trans
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x000C` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x000CU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -285,7 +285,7 @@ VTL0-to-VTL1 secure call `SecureCallQueryInformationThread` (service `0x000D`) t
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x000D` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x000DU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -306,7 +306,7 @@ VTL0-to-VTL1 secure call `SecureCallGetSecureContext` (service `0x000E`) transit
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x000E` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_DEVICE_STATE`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_DEVICE_STATE`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x000EU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -327,7 +327,7 @@ VTL0-to-VTL1 secure call `SecureCallValidateExtendedContext` (service `0x000F`) 
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x000F` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x000FU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -349,7 +349,7 @@ VTL0-to-VTL1 secure call `SecureCallSendDebugAttachNotifications` (service `0x00
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0010` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0010U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -371,7 +371,7 @@ VTL0-to-VTL1 secure call `SecureCallGetEtwDebugId` (service `0x0011`) transition
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0011` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_MAPPED_VIEW`, `STATUS_SECTION_NOT_IMAGE`, `STATUS_MEMORY_NOT_ALLOCATED`
+- **Possible Error / Status Codes:** `STATUS_NOT_MAPPED_VIEW`, `STATUS_SECTION_NOT_IMAGE`, `STATUS_MEMORY_NOT_ALLOCATED`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0011U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -393,7 +393,7 @@ VTL0-to-VTL1 secure call `SecureCallGetOnDemandDebugChallenge` (service `0x0012`
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0012` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`, `STATUS_NO_MEMORY`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`, `STATUS_NO_MEMORY`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0012U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -415,7 +415,7 @@ VTL0-to-VTL1 secure call `SecureCallEnableOnDemandDebugWithResponse` (service `0
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0013` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0013U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -437,7 +437,7 @@ VTL0-to-VTL1 secure call `SecureCallRetrieveMailbox` (service `0x0014`) transiti
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0014` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0014U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -459,7 +459,7 @@ VTL0-to-VTL1 secure call `SecureCallIsTrustletRunning` (service `0x0015`) transi
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0015` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0015U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -481,7 +481,7 @@ VTL0-to-VTL1 secure call `SecureCallCreateSecureAllocation` (service `0x0016`) t
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0016` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0016U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -503,7 +503,7 @@ VTL0-to-VTL1 secure call `SecureCallFillSecureAllocation` (service `0x0017`) tra
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0017` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0017U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -525,7 +525,7 @@ VTL0-to-VTL1 secure call `SecureCallMakeCodeCatalog` (service `0x0018`) transiti
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0018` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0018U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -547,7 +547,7 @@ VTL0-to-VTL1 secure call `SecureCallCreateSecureImageSection` (service `0x0019`)
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0019` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_IMAGE_FORMAT`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_IMAGE_FORMAT`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0019U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -569,7 +569,7 @@ VTL0-to-VTL1 secure call `SecureCallFinalizeSecureImageHash` (service `0x001A`) 
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x001A` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x001AU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -591,7 +591,7 @@ VTL0-to-VTL1 secure call `SecureCallFinishSecureImageValidation` (service `0x001
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x001B` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ALREADY_COMMITTED`
+- **Possible Error / Status Codes:** `STATUS_ALREADY_COMMITTED`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x001BU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -613,7 +613,7 @@ VTL0-to-VTL1 secure call `SecureCallCaptureImageHotPatchMetadata` (service `0x00
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x001C` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x001CU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -635,7 +635,7 @@ VTL0-to-VTL1 secure call `SecureCallPrepareSecureImageRelocations` (service `0x0
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x001D` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_VIOLATION`, `STATUS_NOT_FOUND`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_LOG_FILE_FULL`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_VIOLATION`, `STATUS_NOT_FOUND`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_LOG_FILE_FULL`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x001DU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -657,7 +657,7 @@ VTL0-to-VTL1 secure call `SecureCallRelocateImage` (service `0x001E`) transition
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x001E` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_SHARING_VIOLATION`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_SHARING_VIOLATION`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x001EU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -679,7 +679,7 @@ VTL0-to-VTL1 secure call `SecureCallCloseSecureHandle` (service `0x001F`) transi
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x001F` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x001FU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -701,7 +701,7 @@ VTL0-to-VTL1 secure call `SecureCallValidateDynamicCodePages` (service `0x0020`)
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0020` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`
+- **Possible Error / Status Codes:** `STATUS_CONFLICTING_ADDRESSES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0020U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -723,7 +723,7 @@ VTL0-to-VTL1 secure call `SecureCallTransferSecureImageVersionResource` (service
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0021` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0021U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -745,7 +745,7 @@ VTL0-to-VTL1 secure call `SecureCallSetCodeIntegrityPolicy` (service `0x0022`) t
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0022` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0022U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -767,7 +767,7 @@ VTL0-to-VTL1 secure call `SecureCallExchangeEntropy` (service `0x0023`) transiti
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0023` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0023U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -789,7 +789,7 @@ VTL0-to-VTL1 secure call `SecureCallIsEncryptionKeyAvailable` (service `0x0024`)
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0024` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0024U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -811,7 +811,7 @@ VTL0-to-VTL1 secure call `SecureCallAllocateSecureHibernateResources` (service `
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0025` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0025U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -833,7 +833,7 @@ VTL0-to-VTL1 secure call `SecureCallFreeSecureHibernateResources` (service `0x00
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0026` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0026U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -855,7 +855,7 @@ VTL0-to-VTL1 secure call `SecureCallConfigureDynamicMemory` (service `0x0027`) t
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0027` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ALREADY_COMPLETE`, `STATUS_CONFLICTING_ADDRESSES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ALREADY_COMPLETE`, `STATUS_CONFLICTING_ADDRESSES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0027U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -877,7 +877,7 @@ VTL0-to-VTL1 secure call `SecureCallDebugProtectSecureProcessMemory` (service `0
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0028` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER_3`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_NOT_COMMITTED`, `STATUS_DYNAMIC_CODE_BLOCKED`, `STATUS_INVALID_PAGE_PROTECTION`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER_3`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_NOT_COMMITTED`, `STATUS_DYNAMIC_CODE_BLOCKED`, `STATUS_INVALID_PAGE_PROTECTION`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0028U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -899,7 +899,7 @@ VTL0-to-VTL1 secure call `SecureCallDebugReadWriteSecureProcess` (service `0x002
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0029` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_PARTIAL_COPY`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_PARTIAL_COPY`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0029U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -921,7 +921,7 @@ VTL0-to-VTL1 secure call `SecureCallQueryVirtualMemory` (service `0x002A`) trans
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x002A` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_ADDRESS`, `STATUS_NOT_MAPPED_VIEW`
+- **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_ADDRESS`, `STATUS_NOT_MAPPED_VIEW`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x002AU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -943,7 +943,7 @@ VTL0-to-VTL1 secure call `SecureCallCaptureSecureImageIat` (service `0x002B`) tr
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x002B` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`
+- **Possible Error / Status Codes:** `STATUS_CONFLICTING_ADDRESSES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x002BU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -965,7 +965,7 @@ VTL0-to-VTL1 secure call `SecureCallFreeSecureImageIat` (service `0x002C`) trans
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x002C` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_PENDING`, `STATUS_SHARING_VIOLATION`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_PENDING`, `STATUS_SHARING_VIOLATION`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x002CU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -987,7 +987,7 @@ VTL0-to-VTL1 secure call `SecureCallApplySecureImageFixups` (service `0x002D`) t
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x002D` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_SHARING_VIOLATION`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_SHARING_VIOLATION`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x002DU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1009,7 +1009,7 @@ VTL0-to-VTL1 secure call `SecureCallProtectDriverSection` (service `0x002E`) tra
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x002E` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x002EU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1031,7 +1031,7 @@ VTL0-to-VTL1 secure call `SecureCallCreateEnclave` (service `0x002F`) transition
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x002F` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x002FU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1053,7 +1053,7 @@ VTL0-to-VTL1 secure call `SecureCallLoadEnclaveData` (service `0x0030`) transiti
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0030` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`, `STATUS_TRUST_FAILURE`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_TRUST_FAILURE`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0030U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1075,7 +1075,7 @@ VTL0-to-VTL1 secure call `SecureCallLoadEnclaveModule` (service `0x0031`) transi
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0031` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`, `STATUS_ALREADY_COMMITTED`, `STATUS_IMAGE_ALREADY_LOADED_AS_DLL`, `STATUS_INVALID_IMAGE_FORMAT`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_NO_MEMORY`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_ALREADY_COMMITTED`, `STATUS_IMAGE_ALREADY_LOADED_AS_DLL`, `STATUS_INVALID_IMAGE_FORMAT`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_NO_MEMORY`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0031U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1097,7 +1097,7 @@ VTL0-to-VTL1 secure call `SecureCallInitializeEnclave` (service `0x0032`) transi
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0032` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0032U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1119,7 +1119,7 @@ VTL0-to-VTL1 secure call `SecureCallPsTerminateVsmEnclave` (service `0x0033`) tr
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0033` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0033U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1141,7 +1141,7 @@ VTL0-to-VTL1 secure call `SecureCallPsRundownVsmEnclave` (service `0x0034`) tran
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0034` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0034U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1163,7 +1163,7 @@ VTL0-to-VTL1 secure call `SecureCallQueryTrustedAppRuntimeInformation` (service 
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0035` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0035U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1206,7 +1206,7 @@ VTL0-to-VTL1 secure call `SecureCallConnectSwInterrupt` (service `0x0037`) trans
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0037` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0037U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1228,7 +1228,7 @@ VTL0-to-VTL1 secure call `SecureCallRelaxQuotas` (service `0x0038`) transitions 
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0038` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0038U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1250,7 +1250,7 @@ VTL0-to-VTL1 secure call `SecureCallRegisterBootDrivers` (service `0x0039`) tran
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0039` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0039U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1272,7 +1272,7 @@ VTL0-to-VTL1 secure call `SecureCallLiveDumpQuerySecondaryDataSize` (service `0x
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x003A` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x003AU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1294,7 +1294,7 @@ VTL0-to-VTL1 secure call `SecureCallLiveDumpStart` (service `0x003B`) transition
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x003B` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_DEVICE_BUSY`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_DEVICE_BUSY`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x003BU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1316,7 +1316,7 @@ VTL0-to-VTL1 secure call `SecureCallAddLiveDumpBufferChunk` (service `0x003C`) t
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x003C` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x003CU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1338,7 +1338,7 @@ VTL0-to-VTL1 secure call `SecureCallSetupLiveDumpBuffer` (service `0x003D`) tran
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x003D` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x003DU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1360,7 +1360,7 @@ VTL0-to-VTL1 secure call `SecureCallFinalizeLiveDumpInSk` (service `0x003E`) tra
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x003E` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x003EU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1382,7 +1382,7 @@ VTL0-to-VTL1 secure call `SecureCallAbortLiveDump` (service `0x003F`) transition
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x003F` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x003FU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1404,7 +1404,7 @@ VTL0-to-VTL1 secure call `SecureCallLiveDumpCaptureProcess` (service `0x0040`) t
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0040` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0040U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1426,7 +1426,7 @@ VTL0-to-VTL1 secure call `SecureCallConnectedStandbyPoCallback` (service `0x0041
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0041` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0041U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1448,7 +1448,7 @@ VTL0-to-VTL1 secure call `SecureCallQuerySecureKernelProfileInformation` (servic
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0042` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NO_SUCH_DEVICE`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PATCH_DEFERRED`
+- **Possible Error / Status Codes:** `STATUS_NO_SUCH_DEVICE`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PATCH_DEFERRED`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0042U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1470,7 +1470,7 @@ VTL0-to-VTL1 secure call `SecureCallUpdateFreezeTimeBias` (service `0x0043`) tra
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0043` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0043U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1492,7 +1492,7 @@ VTL0-to-VTL1 secure call `SecureCallCreateSecureSection` (service `0x0044`) tran
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0044` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_VSM_DMA_PROTECTION_NOT_IN_USE`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_VSM_DMA_PROTECTION_NOT_IN_USE`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0044U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1514,7 +1514,7 @@ VTL0-to-VTL1 secure call `SecureCallDeleteSecureSection` (service `0x0045`) tran
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0045` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0045U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1536,7 +1536,7 @@ VTL0-to-VTL1 secure call `SecureCallQuerySecureDevice` (service `0x0046`) transi
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0046` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0046U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1558,7 +1558,7 @@ VTL0-to-VTL1 secure call `SecureCallPipUnprotectDevice` (service `0x0047`) trans
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0047` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0047U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1580,7 +1580,7 @@ VTL0-to-VTL1 secure call `SecureCallRegisterSecurePatch` (service `0x0048`) tran
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0048` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0048U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1602,7 +1602,7 @@ VTL0-to-VTL1 secure call `SecureCallQueryActiveSecurePatches` (service `0x0049`)
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0049` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0049U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1624,7 +1624,7 @@ VTL0-to-VTL1 secure call `SecureCallDetermineHotPatchType` (service `0x004A`) tr
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x004A` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x004AU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1646,7 +1646,7 @@ VTL0-to-VTL1 secure call `SecureCallMiApplyDriverHotPatch` (service `0x004B`) tr
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x004B` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x004BU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1668,7 +1668,7 @@ VTL0-to-VTL1 secure call `SecureCallObtainHotPatchUndoTable` (service `0x004C`) 
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x004C` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x004CU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1690,7 +1690,7 @@ VTL0-to-VTL1 secure call `SecureCallApplyHotPatch` (service `0x004D`) transition
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x004D` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_IMAGE_HASH`, `STATUS_ACCESS_DENIED`, `STATUS_DLL_NOT_FOUND`, `STATUS_ALREADY_COMPLETE`, `STATUS_REQUEST_OUT_OF_SEQUENCE`, `STATUS_CONFLICTING_ADDRESSES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_IMAGE_HASH`, `STATUS_ACCESS_DENIED`, `STATUS_DLL_NOT_FOUND`, `STATUS_ALREADY_COMPLETE`, `STATUS_REQUEST_OUT_OF_SEQUENCE`, `STATUS_CONFLICTING_ADDRESSES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x004DU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1712,7 +1712,7 @@ VTL0-to-VTL1 secure call `SecureCallPrepareDriverForPatch` (service `0x004E`) tr
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x004E` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x004EU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1734,7 +1734,7 @@ VTL0-to-VTL1 secure call `SecureCallProvisionDumpEncryption` (service `0x004F`) 
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x004F` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_NAME_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_NOT_FOUND`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x004FU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1756,7 +1756,7 @@ VTL0-to-VTL1 secure call `SecureCallCapturePgoData` (service `0x0050`) transitio
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0050` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0050U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1819,7 +1819,7 @@ VTL0-to-VTL1 secure call `SecureCallCreateSecurePool` (service `0x0053`) transit
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0053` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0053U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1840,7 +1840,7 @@ VTL0-to-VTL1 secure call `SecureCallCloseHandleEx` (service `0x0054`) transition
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0054` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0054U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1861,7 +1861,7 @@ VTL0-to-VTL1 secure call `SecureCallSecurePoolAllocate` (service `0x0055`) trans
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0055` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0055U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1882,7 +1882,7 @@ VTL0-to-VTL1 secure call `SecureCallSecurePoolFree` (service `0x0056`) transitio
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0056` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0056U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1903,7 +1903,7 @@ VTL0-to-VTL1 secure call `SecureCallSecurePoolEnvFatalFailure` (service `0x0057`
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0057` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_VALID_CATALOG_HASH`, `STATUS_ABANDONED`
+- **Possible Error / Status Codes:** `STATUS_VALID_CATALOG_HASH`, `STATUS_ABANDONED`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0057U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1925,7 +1925,7 @@ VTL0-to-VTL1 secure call `SecureCallWriteSystemImageTracepoint` (service `0x0058
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0058` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`
+- **Possible Error / Status Codes:** `STATUS_CONFLICTING_ADDRESSES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0058U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1947,7 +1947,7 @@ VTL0-to-VTL1 secure call `SecureCallTransformDumpKey` (service `0x0059`) transit
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0059` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_INTERNAL_ERROR`, `STATUS_DECRYPTION_FAILED`, `STATUS_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_INTERNAL_ERROR`, `STATUS_DECRYPTION_FAILED`, `STATUS_NOT_FOUND`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0059U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1969,7 +1969,7 @@ VTL0-to-VTL1 secure call `SecureCallPsRegisterSyscallProvider` (service `0x005A`
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x005A` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`
+- **Possible Error / Status Codes:** `STATUS_CONFLICTING_ADDRESSES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x005AU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -1991,7 +1991,7 @@ VTL0-to-VTL1 secure call `SecureCallRevokeSyscallProviderServiceTables` (service
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x005B` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`
+- **Possible Error / Status Codes:** `STATUS_CONFLICTING_ADDRESSES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x005BU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2013,7 +2013,7 @@ VTL0-to-VTL1 secure call `SecureCallGetSecurePebAddress` (service `0x00C0`) tran
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00C0` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00C0U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2035,7 +2035,7 @@ VTL0-to-VTL1 secure call `SecureCallValidateSecureImagePages` (service `0x00C1`)
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00C1` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_VIOLATION`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_SHARING_VIOLATION`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_VIOLATION`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_SHARING_VIOLATION`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00C1U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2057,7 +2057,7 @@ VTL0-to-VTL1 secure call `SecureCallIumPhase0Initialize` (service `0x00D0`) tran
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00D0` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_UNSUCCESSFUL`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00D0U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2079,7 +2079,7 @@ VTL0-to-VTL1 secure call `SecureCallSecureKernelPeriodicTick` (service `0x00D1`)
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00D1` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00D1U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2101,7 +2101,7 @@ VTL0-to-VTL1 secure call `SecureCallExecuteWorkItems` (service `0x00D2`) transit
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00D2` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00D2U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2123,7 +2123,7 @@ VTL0-to-VTL1 secure call `SecureCallReserveProtectedPages` (service `0x00D3`) tr
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00D3` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_CONFLICTING_ADDRESSES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_CONFLICTING_ADDRESSES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00D3U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2145,7 +2145,7 @@ VTL0-to-VTL1 secure call `SecureCallApplyDynamicRelocations` (service `0x00D4`) 
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00D4` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`
+- **Possible Error / Status Codes:** `STATUS_CONFLICTING_ADDRESSES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00D4U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2167,7 +2167,7 @@ VTL0-to-VTL1 secure call `SecureCallIumEtwEnableCallback` (service `0x00D5`) tra
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00D5` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00D5U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2189,7 +2189,7 @@ VTL0-to-VTL1 secure call `SecureCallInitializeSecurePool` (service `0x00D6`) tra
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00D6` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_SHARING_VIOLATION`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_CONFLICTING_ADDRESSES`, `STATUS_SHARING_VIOLATION`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00D6U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2211,7 +2211,7 @@ VTL0-to-VTL1 secure call `SecureCallInitializeSecureKernelCfg` (service `0x00D7`
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00D7` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00D7U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2233,7 +2233,7 @@ VTL0-to-VTL1 secure call `SecureCallMiInitializeLoadedModuleList` (service `0x00
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00D8` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00D8U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2255,7 +2255,7 @@ VTL0-to-VTL1 secure call `SecureCallCompleteSecureDriverLoad` (service `0x00D9`)
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00D9` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`
+- **Possible Error / Status Codes:** `STATUS_CONFLICTING_ADDRESSES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00D9U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2277,7 +2277,7 @@ VTL0-to-VTL1 secure call `SecureCallUnloadSecureDriver` (service `0x00DA`) trans
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00DA` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`
+- **Possible Error / Status Codes:** `STATUS_CONFLICTING_ADDRESSES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00DAU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2299,7 +2299,7 @@ VTL0-to-VTL1 secure call `SecureCallMapKernelScpPages` (service `0x00DB`) transi
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00DB` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`
+- **Possible Error / Status Codes:** `STATUS_CONFLICTING_ADDRESSES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00DBU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2321,7 +2321,7 @@ VTL0-to-VTL1 secure call `SecureCallEnableKernelCfgTarget` (service `0x00DC`) tr
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00DC` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`
+- **Possible Error / Status Codes:** `STATUS_CONFLICTING_ADDRESSES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00DCU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2343,7 +2343,7 @@ VTL0-to-VTL1 secure call `SecureCallMiCreateSlabAllocationsFromLoaderBlock` (ser
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00DD` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_FILE_CORRUPT_ERROR`, `STATUS_VARIABLE_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_FILE_CORRUPT_ERROR`, `STATUS_VARIABLE_NOT_FOUND`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00DDU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2365,7 +2365,7 @@ VTL0-to-VTL1 secure call `SecureCallReapplyBootIndirectPatches` (service `0x00DE
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00DE` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_IMAGE_FORMAT`
+- **Possible Error / Status Codes:** `STATUS_CONFLICTING_ADDRESSES`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_IMAGE_FORMAT`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00DEU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2387,7 +2387,7 @@ VTL0-to-VTL1 secure call `SecureCallMiApplyDynamicFixupsToKernelAndHal` (service
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00DF` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00DFU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2409,7 +2409,7 @@ VTL0-to-VTL1 secure call `SecureCallMiApplyRetpolineToBootDriver` (service `0x00
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00E0` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`
+- **Possible Error / Status Codes:** `STATUS_CONFLICTING_ADDRESSES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00E0U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2431,7 +2431,7 @@ VTL0-to-VTL1 secure call `SecureCallMiApplyImportOptimizationToBootDriver` (serv
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00E1` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`
+- **Possible Error / Status Codes:** `STATUS_CONFLICTING_ADDRESSES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00E1U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2453,7 +2453,7 @@ VTL0-to-VTL1 secure call `SecureCallReapplyImportOptimizationForDriverVerifier` 
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00E2` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`
+- **Possible Error / Status Codes:** `STATUS_CONFLICTING_ADDRESSES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00E2U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2475,7 +2475,7 @@ VTL0-to-VTL1 secure call `SecureCallInitFunctionOverrideCapabilities` (service `
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00E3` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_VIOLATION`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_VIOLATION`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00E3U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2497,7 +2497,7 @@ VTL0-to-VTL1 secure call `SecureCallMiApplyFunctionOverrideToBootDriver` (servic
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00E4` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`
+- **Possible Error / Status Codes:** `STATUS_CONFLICTING_ADDRESSES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00E4U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2519,7 +2519,7 @@ VTL0-to-VTL1 secure call `SecureCallSynchronizeXSave` (service `0x00E5`) transit
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00E5` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00E5U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2541,7 +2541,7 @@ VTL0-to-VTL1 secure call `SecureCallAllocateKernelShadowStack` (service `0x00E6`
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00E6` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00E6U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2563,7 +2563,7 @@ VTL0-to-VTL1 secure call `SecureCallFreeKernelShadowStack` (service `0x00E7`) tr
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00E7` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`
+- **Possible Error / Status Codes:** `STATUS_CONFLICTING_ADDRESSES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00E7U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2585,7 +2585,7 @@ VTL0-to-VTL1 secure call `SecureCallResetKernelShadowStack` (service `0x00E8`) t
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00E8` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00E8U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2607,7 +2607,7 @@ VTL0-to-VTL1 secure call `SecureCallRegisterSyscallProviderServiceTableMetadata`
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00E9` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00E9U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2629,7 +2629,7 @@ VTL0-to-VTL1 secure call `SecureCallInitializeSyscallProviders` (service `0x00EA
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00EA` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00EAU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2651,7 +2651,7 @@ VTL0-to-VTL1 secure call `SecureCallFlushSecureAddressSpace` (service `0x00F0`) 
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00F0` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00F0U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2673,7 +2673,7 @@ VTL0-to-VTL1 secure call `SecureCallFastFlushSecureRangeList` (service `0x00F1`)
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00F1` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00F1U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2695,7 +2695,7 @@ VTL0-to-VTL1 secure call `SecureCallSlowFlushSecureRangeList` (service `0x00F2`)
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00F2` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00F2U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2717,7 +2717,7 @@ VTL0-to-VTL1 secure call `SecureCallRemoveProtectedPage` (service `0x00F3`) tran
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00F3` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_VIOLATION`, `STATUS_SHARING_VIOLATION`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_VIOLATION`, `STATUS_SHARING_VIOLATION`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00F3U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2739,7 +2739,7 @@ VTL0-to-VTL1 secure call `SecureCallCopyProtectedPage` (service `0x00F4`) transi
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00F4` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00F4U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2761,7 +2761,7 @@ VTL0-to-VTL1 secure call `SecureCallWriteProtectedPage` (service `0x00F5`) trans
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00F5` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_VIOLATION`, `STATUS_OPERATION_IN_PROGRESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_VIOLATION`, `STATUS_OPERATION_IN_PROGRESS`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00F5U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2783,7 +2783,7 @@ VTL0-to-VTL1 secure call `SecureCallRegisterProtectedPage` (service `0x00F6`) tr
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00F6` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_VIOLATION`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_VIOLATION`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00F6U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2805,7 +2805,7 @@ VTL0-to-VTL1 secure call `SecureCallSetPrivilegedPte` (service `0x00F7`) transit
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00F7` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_PTE_CHANGE_NOT_COMPLETED`, `STATUS_ACCESS_VIOLATION`, `STATUS_SHARING_VIOLATION`, `STATUS_ACCESS_DENIED`, `STATUS_CONFLICTING_ADDRESSES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_PTE_CHANGE_NOT_COMPLETED`, `STATUS_ACCESS_VIOLATION`, `STATUS_SHARING_VIOLATION`, `STATUS_ACCESS_DENIED`, `STATUS_CONFLICTING_ADDRESSES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00F7U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2827,7 +2827,7 @@ VTL0-to-VTL1 secure call `SecureCallQueryPrivilegedAccessedState` (service `0x00
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00F8` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00F8U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2848,7 +2848,7 @@ VTL0-to-VTL1 secure call `SecureCallValidateProtectedPageTables` (service `0x00F
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00F9` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00F9U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2870,7 +2870,7 @@ VTL0-to-VTL1 secure call `SecureCallMakeProtectedPageExecutable` (service `0x00F
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00FA` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_VIOLATION`, `STATUS_SHARING_VIOLATION`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_VIOLATION`, `STATUS_SHARING_VIOLATION`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00FAU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2892,7 +2892,7 @@ VTL0-to-VTL1 secure call `SecureCallGetNestedPageProtectionFlags` (service `0x00
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00FB` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00FBU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2914,7 +2914,7 @@ VTL0-to-VTL1 secure call `SecureCallIumEfiRuntimeService` (service `0x00FC`) tra
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00FC` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00FCU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2936,7 +2936,7 @@ VTL0-to-VTL1 secure call `SecureCallCollectLivedump` (service `0x00FD`) transiti
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00FD` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00FDU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2958,7 +2958,7 @@ VTL0-to-VTL1 secure call `SecureCallRegisterLogPages` (service `0x00FE`) transit
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00FE` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00FEU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -2980,7 +2980,7 @@ VTL0-to-VTL1 secure call `SecureCallReclaimPartitionPages` (service `0x00FF`) tr
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x00FF` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_FOUND`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_NOT_FOUND`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x00FFU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3002,7 +3002,7 @@ VTL0-to-VTL1 secure call `SecureCallBindNtIum` (service `0x0100`) transitions ac
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0100` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0100U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3024,7 +3024,7 @@ VTL0-to-VTL1 secure call `SecureCallSetPlaceholderPages` (service `0x0101`) tran
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0101` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0101U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3046,7 +3046,7 @@ VTL0-to-VTL1 secure call `SecureCallQuerySecureSpeculationInformation` (service 
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0102` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0102U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3068,7 +3068,7 @@ VTL0-to-VTL1 secure call `SecureCallMiProtectDriverSectionPte` (service `0x0103`
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0103` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_CONFLICTING_ADDRESSES`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_CONFLICTING_ADDRESSES`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0103U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3090,7 +3090,7 @@ VTL0-to-VTL1 secure call `SecureCallExemptSecurePteRange` (service `0x0104`) tra
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0104` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0104U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3112,7 +3112,7 @@ VTL0-to-VTL1 secure call `SecureCallVerifyPage` (service `0x0105`) transitions a
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0105` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_RETRY`, `STATUS_WAIT_2`, `STATUS_ACCESS_VIOLATION`, `STATUS_NOT_FOUND`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_RETRY`, `STATUS_WAIT_2`, `STATUS_ACCESS_VIOLATION`, `STATUS_NOT_FOUND`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0105U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3134,7 +3134,7 @@ VTL0-to-VTL1 secure call `SecureCallPrepareForSecureHibernate` (service `0x0106`
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0106` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0106U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3156,7 +3156,7 @@ VTL0-to-VTL1 secure call `SecureCallPrepareForRootCrashdump` (service `0x0107`) 
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0107` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0107U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3178,7 +3178,7 @@ VTL0-to-VTL1 secure call `SecureCallReportBugCheckProgress` (service `0x0108`) t
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0108` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0108U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3200,7 +3200,7 @@ VTL0-to-VTL1 secure call `SecureCallSwapHiberShadowStacks` (service `0x0109`) tr
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0109` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_WAIT_2`, `STATUS_WAIT_3`
+- **Possible Error / Status Codes:** `STATUS_WAIT_2`, `STATUS_WAIT_3`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0109U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3222,7 +3222,7 @@ VTL0-to-VTL1 secure call `SecureCallQueryTscAdjustment` (service `0x010A`) trans
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x010A` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x010AU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3244,7 +3244,7 @@ VTL0-to-VTL1 secure call `SecureCallNotifyShutdown` (service `0x010B`) transitio
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x010B` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x010BU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3266,7 +3266,7 @@ VTL0-to-VTL1 secure call `SecureCallGetSecurePciEnabled` (service `0x010C`) tran
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x010C` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x010CU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3288,7 +3288,7 @@ VTL0-to-VTL1 secure call `SecureCallAccessPciDevice` (service `0x010D`) transiti
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x010D` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`, `STATUS_NO_SUCH_DEVICE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_NOT_IMPLEMENTED`, `STATUS_NO_SUCH_DEVICE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x010DU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3310,7 +3310,7 @@ VTL0-to-VTL1 secure call `SecureCallGetSecurePciDeviceBootConfiguration` (servic
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x010E` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x010EU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3332,7 +3332,7 @@ VTL0-to-VTL1 secure call `SecureCallNotifyDebugDeviceAvailable` (service `0x010F
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x010F` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x010FU);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3354,7 +3354,7 @@ VTL0-to-VTL1 secure call `SecureCallKsrEnterIumSecureMode` (service `0x0110`) tr
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0110` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0110U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3376,7 +3376,7 @@ VTL0-to-VTL1 secure call `SecureCallSvcEnterIumSecureMode` (service `0x0111`) tr
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0111` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0111U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3398,7 +3398,7 @@ VTL0-to-VTL1 secure call `SecureCallKernelShadowStackAssist` (service `0x0113`) 
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0113` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0113U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3420,7 +3420,7 @@ VTL0-to-VTL1 secure call `SecureCallRequestSecureKernelDebuggerBreakIn` (service
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0114` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0114U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3442,7 +3442,7 @@ VTL0-to-VTL1 secure call `SecureCallConfigureSecureAtsDevice` (service `0x0115`)
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0115` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`, `STATUS_NO_SUCH_DEVICE`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_DEVICE_STATE`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_NO_SUCH_DEVICE`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_DEVICE_STATE`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0115U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3464,7 +3464,7 @@ VTL0-to-VTL1 secure call `SecureCallTerminateSecureServices` (service `0x0116`) 
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0116` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0116U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3486,7 +3486,7 @@ VTL0-to-VTL1 secure call `SecureCallQueryRuntimeAttestationReport` (service `0x0
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0117` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INTERNAL_ERROR`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INTEGER_OVERFLOW`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INTERNAL_ERROR`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INTEGER_OVERFLOW`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0117U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3508,7 +3508,7 @@ VTL0-to-VTL1 secure call `SecureCallTestRoutine` (service `0x0700`) transitions 
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0700` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0700U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3530,7 +3530,7 @@ VTL0-to-VTL1 secure call `SecureCallStartSecurePageIteration` (service `0x0800`)
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0800` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0800U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3552,7 +3552,7 @@ VTL0-to-VTL1 secure call `SecureCallEndSecurePageListIteration` (service `0x0801
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0801` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0801U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3574,7 +3574,7 @@ VTL0-to-VTL1 secure call `SecureCallGetSecurePageList` (service `0x0802`) transi
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0802` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MORE_ENTRIES`, `STATUS_INVALID_DEVICE_STATE`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MORE_ENTRIES`, `STATUS_INVALID_DEVICE_STATE`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0802U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3596,7 +3596,7 @@ VTL0-to-VTL1 secure call `SecureCallResumeFromRootCrashdump` (service `0x0803`) 
 | 0 | `packet` | `VslSecureCallPacket*` | `inout` | `8/4B` | 104-byte (`0x68` B) VTL0->VTL1 call packet carrying secure call ID `0x0803` and up to 12 `uint64_t` payload slots. |
 
 - **Returns:** `NTSTATUS` written back via VTL return (`HvCallVtlReturn` `0x0012`).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* sc = CbNt::Native::Builds::Win11_26340_10032::FindSecureCallById(0x0803U);
 CbNt::Native::VslSecureCallPacket pkt{};
@@ -3613,7 +3613,7 @@ VTL1 trustlet syscall `NtWorkerFactoryWorkerReady` (`0x0001`): transitions from 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~30 decompiled lines.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtWorkerFactoryWorkerReady");
 ```
@@ -3628,7 +3628,7 @@ VTL1 trustlet syscall `NtWaitForSingleObject` (`0x0004`): transitions from VTL1 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `NtWaitForSingleObject`; Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtWaitForSingleObject");
 ```
@@ -3643,7 +3643,7 @@ VTL1 trustlet syscall `NtReleaseSemaphore` (`0x000A`): transitions from VTL1 use
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_SEMAPHORE_LIMIT_EXCEEDED`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_SEMAPHORE_LIMIT_EXCEEDED`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtReleaseSemaphore");
 ```
@@ -3658,7 +3658,7 @@ VTL1 trustlet syscall `NtSetInformationThread` (`0x000D`): transitions from VTL1
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`; Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtSetInformationThread");
 ```
@@ -3673,7 +3673,7 @@ VTL1 trustlet syscall `NtSetEvent` (`0x000E`): transitions from VTL1 user-mode t
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtSetEvent");
 ```
@@ -3688,7 +3688,7 @@ VTL1 trustlet syscall `NtClose` (`0x000F`): transitions from VTL1 user-mode trus
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtClose");
 ```
@@ -3703,7 +3703,7 @@ VTL1 trustlet syscall `NtOpenKey` (`0x0012`): transitions from VTL1 user-mode tr
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_NAME_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_NOT_FOUND`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtOpenKey");
 ```
@@ -3718,7 +3718,7 @@ VTL1 trustlet syscall `NtAllocateVirtualMemory` (`0x0018`): transitions from VTL
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_3`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_3`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtAllocateVirtualMemory");
 ```
@@ -3733,7 +3733,7 @@ VTL1 trustlet syscall `NtQueryInformationProcess` (`0x0019`): transitions from V
 - **Internal Behavior / Modes:** Validates writable user-mode buffer via `ProbeForWrite`; Checks flag/bitmask branch(es): `StackBase & 0x200`.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtQueryInformationProcess");
 ```
@@ -3748,7 +3748,7 @@ VTL1 trustlet syscall `NtSetInformationProcess` (`0x001C`): transitions from VTL
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Checks flag/bitmask branch(es): `StackBase & 0x200`.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`, `STATUS_MORE_PROCESSING_REQUIRED`, `STATUS_INFO_LENGTH_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_MORE_PROCESSING_REQUIRED`, `STATUS_INFO_LENGTH_MISMATCH`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtSetInformationProcess");
 ```
@@ -3763,7 +3763,7 @@ VTL1 trustlet syscall `NtFreeVirtualMemory` (`0x001E`): transitions from VTL1 us
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `FreeType & 0xFFFF3FFF`, `FreeType & 0xC000`, `FreeType & 0x8000`; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_1`, `STATUS_INVALID_PARAMETER_4`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_FREE_VM_NOT_AT_BASE`, `STATUS_UNABLE_TO_DELETE_SECTION`, `STATUS_UNABLE_TO_FREE_VM`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_1`, `STATUS_INVALID_PARAMETER_4`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_FREE_VM_NOT_AT_BASE`, `STATUS_UNABLE_TO_DELETE_SECTION`, `STATUS_UNABLE_TO_FREE_VM`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtFreeVirtualMemory");
 ```
@@ -3778,7 +3778,7 @@ VTL1 trustlet syscall `NtQueryInformationToken` (`0x0021`): transitions from VTL
 - **Internal Behavior / Modes:** Dispatches `switch (TokenInformationClass)` across 1 case(s) (incl. `MaxTokenInfoClass`).
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtQueryInformationToken");
 ```
@@ -3793,7 +3793,7 @@ VTL1 trustlet syscall `NtQueryVirtualMemory` (`0x0023`): transitions from VTL1 u
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~23 decompiled lines.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_1`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_1`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtQueryVirtualMemory");
 ```
@@ -3808,7 +3808,7 @@ VTL1 trustlet syscall `NtOpenThreadToken` (`0x0024`): transitions from VTL1 user
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~27 decompiled lines.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtOpenThreadToken");
 ```
@@ -3823,7 +3823,7 @@ VTL1 trustlet syscall `NtQueryInformationThread` (`0x0025`): transitions from VT
 - **Internal Behavior / Modes:** Validates writable user-mode buffer via `ProbeForWrite`; Handles standard pseudo-handle(s): `NtCurrentThread`.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtQueryInformationThread");
 ```
@@ -3838,7 +3838,7 @@ VTL1 trustlet syscall `NtMapViewOfSection` (`0x0028`): transitions from VTL1 use
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `QuadPart & 0xFFF`; Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_4`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_IMAGE_HASH`, `STATUS_INVALID_PARAMETER_5`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_INVALID_PARAMETER_7`, `STATUS_INVALID_PARAMETER_6`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_4`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_IMAGE_HASH`, `STATUS_INVALID_PARAMETER_5`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_INVALID_PARAMETER_7`, `STATUS_INVALID_PARAMETER_6`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtMapViewOfSection");
 ```
@@ -3853,7 +3853,7 @@ VTL1 trustlet syscall `NtUnmapViewOfSection` (`0x002A`): transitions from VTL1 u
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtUnmapViewOfSection");
 ```
@@ -3868,7 +3868,7 @@ VTL1 trustlet syscall `NtTerminateProcess` (`0x002C`): transitions from VTL1 use
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `StackBase & 0x200`; Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CANT_TERMINATE_SELF`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_CANT_TERMINATE_SELF`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtTerminateProcess");
 ```
@@ -3883,7 +3883,7 @@ VTL1 trustlet syscall `NtQueryPerformanceCounter` (`0x0031`): transitions from V
 - **Internal Behavior / Modes:** Validates writable user-mode buffer via `ProbeForWrite`; Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtQueryPerformanceCounter");
 ```
@@ -3898,7 +3898,7 @@ VTL1 trustlet syscall `NtQuerySystemInformation` (`0x0036`): transitions from VT
 - **Internal Behavior / Modes:** Validates writable user-mode buffer via `ProbeForWrite`; Dispatches `switch (v12)` across 13 case(s) (incl. `165`, `171`, `197`, `237`, `145`, `1`).
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_NOT_SUPPORTED`, `STATUS_BUFFER_OVERFLOW`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_NOT_SUPPORTED`, `STATUS_BUFFER_OVERFLOW`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtQuerySystemInformation");
 ```
@@ -3913,7 +3913,7 @@ VTL1 trustlet syscall `NtDuplicateObject` (`0x003C`): transitions from VTL1 user
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`; Checks flag/bitmask branch(es): `HandleAttributes & 0x200`.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtDuplicateObject");
 ```
@@ -3928,7 +3928,7 @@ VTL1 trustlet syscall `NtClearEvent` (`0x003E`): transitions from VTL1 user-mode
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtClearEvent");
 ```
@@ -3943,7 +3943,7 @@ VTL1 trustlet syscall `NtContinue` (`0x0043`): transitions from VTL1 user-mode t
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtContinue");
 ```
@@ -3958,7 +3958,7 @@ VTL1 trustlet syscall `NtCreateEvent` (`0x0048`): transitions from VTL1 user-mod
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtCreateEvent");
 ```
@@ -3973,7 +3973,7 @@ VTL1 trustlet syscall `NtQueryVolumeInformationFile` (`0x0049`): transitions fro
 - **Internal Behavior / Modes:** Executes 4 conditional branch(es) and 0 loop(s) across ~35 decompiled lines.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtQueryVolumeInformationFile");
 ```
@@ -3988,7 +3988,7 @@ VTL1 trustlet syscall `NtCreateSection` (`0x004A`): transitions from VTL1 user-m
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `AllocationAttributes & 0x1000000`; Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_6`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_6`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtCreateSection");
 ```
@@ -4003,7 +4003,7 @@ VTL1 trustlet syscall `NtProtectVirtualMemory` (`0x0050`): transitions from VTL1
 - **Internal Behavior / Modes:** Executes 5 conditional branch(es) and 0 loop(s) across ~46 decompiled lines.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_1`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_1`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtProtectVirtualMemory");
 ```
@@ -4018,7 +4018,7 @@ VTL1 trustlet syscall `NtTerminateThread` (`0x0053`): transitions from VTL1 user
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CANT_TERMINATE_SELF`
+- **Possible Error / Status Codes:** `STATUS_CANT_TERMINATE_SELF`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtTerminateThread");
 ```
@@ -4033,7 +4033,7 @@ VTL1 trustlet syscall `NtAlertMultipleThreadByThreadId` (`0x006E`): transitions 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtAlertMultipleThreadByThreadId");
 ```
@@ -4048,7 +4048,7 @@ VTL1 trustlet syscall `NtAlertThreadByThreadId` (`0x0071`): transitions from VTL
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtAlertThreadByThreadId");
 ```
@@ -4063,7 +4063,7 @@ VTL1 trustlet syscall `NtAlertThreadByThreadIdEx` (`0x0072`): transitions from V
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtAlertThreadByThreadIdEx");
 ```
@@ -4078,7 +4078,7 @@ VTL1 trustlet syscall `NtAllocateVirtualMemoryEx` (`0x0078`): transitions from V
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `AllocationType & 0xFFEFCFFF`, `AllocationType & 0x3000`; Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_1`, `STATUS_INVALID_PARAMETER_5`, `STATUS_INVALID_PARAMETER_6`, `STATUS_DYNAMIC_CODE_BLOCKED`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_1`, `STATUS_INVALID_PARAMETER_5`, `STATUS_INVALID_PARAMETER_6`, `STATUS_DYNAMIC_CODE_BLOCKED`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtAllocateVirtualMemoryEx");
 ```
@@ -4093,7 +4093,7 @@ VTL1 trustlet syscall `NtAlpcAcceptConnectPort` (`0x0079`): transitions from VTL
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtAlpcAcceptConnectPort");
 ```
@@ -4108,7 +4108,7 @@ VTL1 trustlet syscall `NtAlpcConnectPort` (`0x007B`): transitions from VTL1 user
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtAlpcConnectPort");
 ```
@@ -4123,7 +4123,7 @@ VTL1 trustlet syscall `NtAlpcQueryInformation` (`0x008B`): transitions from VTL1
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtAlpcQueryInformation");
 ```
@@ -4138,7 +4138,7 @@ VTL1 trustlet syscall `NtAlpcSendWaitReceivePort` (`0x008E`): transitions from V
 - **Internal Behavior / Modes:** Communicates via kernel ALPC port (`NtAlpcSendWaitReceivePort`); Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtAlpcSendWaitReceivePort");
 ```
@@ -4153,7 +4153,7 @@ VTL1 trustlet syscall `NtAlpcSetInformation` (`0x008F`): transitions from VTL1 u
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtAlpcSetInformation");
 ```
@@ -4168,7 +4168,7 @@ VTL1 trustlet syscall `NtAreMappedFilesTheSame` (`0x0090`): transitions from VTL
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_ADDRESS`, `STATUS_NOT_MAPPED_VIEW`, `STATUS_NOT_SAME_DEVICE`, `STATUS_SECTION_NOT_IMAGE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_ADDRESS`, `STATUS_NOT_MAPPED_VIEW`, `STATUS_NOT_SAME_DEVICE`, `STATUS_SECTION_NOT_IMAGE`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtAreMappedFilesTheSame");
 ```
@@ -4183,7 +4183,7 @@ VTL1 trustlet syscall `NtAssociateWaitCompletionPacket` (`0x0092`): transitions 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtAssociateWaitCompletionPacket");
 ```
@@ -4198,7 +4198,7 @@ VTL1 trustlet syscall `NtCallEnclave` (`0x0093`): transitions from VTL1 user-mod
 - **Internal Behavior / Modes:** Executes 8 conditional branch(es) and 1 loop(s) across ~97 decompiled lines.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtCallEnclave");
 ```
@@ -4213,7 +4213,7 @@ VTL1 trustlet syscall `NtContinueEx` (`0x00A5`): transitions from VTL1 user-mode
 - **Internal Behavior / Modes:** Executes 10 conditional branch(es) and 1 loop(s) across ~126 decompiled lines.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtContinueEx");
 ```
@@ -4228,7 +4228,7 @@ VTL1 trustlet syscall `NtCreateSemaphore` (`0x00C7`): transitions from VTL1 user
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtCreateSemaphore");
 ```
@@ -4243,7 +4243,7 @@ VTL1 trustlet syscall `NtCreateThreadEx` (`0x00C9`): transitions from VTL1 user-
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtCreateThreadEx");
 ```
@@ -4258,7 +4258,7 @@ VTL1 trustlet syscall `NtCreateWorkerFactory` (`0x00D5`): transitions from VTL1 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtCreateWorkerFactory");
 ```
@@ -4273,7 +4273,7 @@ VTL1 trustlet syscall `NtGetCurrentProcessorNumber` (`0x00FC`): transitions from
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtGetCurrentProcessorNumber");
 ```
@@ -4288,7 +4288,7 @@ VTL1 trustlet syscall `NtGetCurrentProcessorNumberEx` (`0x00FD`): transitions fr
 - **Internal Behavior / Modes:** Validates writable user-mode buffer via `ProbeForWrite`.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtGetCurrentProcessorNumberEx");
 ```
@@ -4303,7 +4303,7 @@ VTL1 trustlet syscall `NtGetNlsSectionPtr` (`0x0102`): transitions from VTL1 use
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_3`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_3`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtGetNlsSectionPtr");
 ```
@@ -4318,7 +4318,7 @@ VTL1 trustlet syscall `NtManageHotPatch` (`0x011A`): transitions from VTL1 user-
 - **Internal Behavior / Modes:** Validates writable user-mode buffer via `ProbeForWrite`; Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtManageHotPatch");
 ```
@@ -4333,7 +4333,7 @@ VTL1 trustlet syscall `NtOpenKeyEx` (`0x012C`): transitions from VTL1 user-mode 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_OBJECT_NAME_NOT_FOUND`
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_NOT_FOUND`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtOpenKeyEx");
 ```
@@ -4348,7 +4348,7 @@ VTL1 trustlet syscall `NtQueryDebugFilterState` (`0x014D`): transitions from VTL
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtQueryDebugFilterState");
 ```
@@ -4363,7 +4363,7 @@ VTL1 trustlet syscall `NtQuerySecurityObject` (`0x0169`): transitions from VTL1 
 - **Internal Behavior / Modes:** Straight-line execution (~19 decompiled lines, zero internal branches).
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtQuerySecurityObject");
 ```
@@ -4378,7 +4378,7 @@ VTL1 trustlet syscall `NtQuerySystemInformationEx` (`0x016F`): transitions from 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtQuerySystemInformationEx");
 ```
@@ -4393,7 +4393,7 @@ VTL1 trustlet syscall `NtRaiseException` (`0x0175`): transitions from VTL1 user-
 - **Internal Behavior / Modes:** Executes 10 conditional branch(es) and 1 loop(s) across ~127 decompiled lines.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtRaiseException");
 ```
@@ -4408,7 +4408,7 @@ VTL1 trustlet syscall `NtReleaseWorkerFactoryWorker` (`0x017F`): transitions fro
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~30 decompiled lines.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtReleaseWorkerFactoryWorker");
 ```
@@ -4423,7 +4423,7 @@ VTL1 trustlet syscall `NtSetEventEx` (`0x01A2`): transitions from VTL1 user-mode
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtSetEventEx");
 ```
@@ -4438,7 +4438,7 @@ VTL1 trustlet syscall `NtSetInformationWorkerFactory` (`0x01B2`): transitions fr
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~44 decompiled lines.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_MORE_PROCESSING_REQUIRED`
+- **Possible Error / Status Codes:** `STATUS_MORE_PROCESSING_REQUIRED`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtSetInformationWorkerFactory");
 ```
@@ -4453,7 +4453,7 @@ VTL1 trustlet syscall `NtSystemDebugControl` (`0x01D1`): transitions from VTL1 u
 - **Internal Behavior / Modes:** Validates writable user-mode buffer via `ProbeForWrite`; Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtSystemDebugControl");
 ```
@@ -4468,7 +4468,7 @@ VTL1 trustlet syscall `NtTerminateEnclave` (`0x01D2`): transitions from VTL1 use
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_1`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_1`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtTerminateEnclave");
 ```
@@ -4483,7 +4483,7 @@ VTL1 trustlet syscall `NtTraceControl` (`0x01D7`): transitions from VTL1 user-mo
 - **Internal Behavior / Modes:** Validates writable user-mode buffer via `ProbeForWrite`; Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_BUFFER_OVERFLOW`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_BUFFER_OVERFLOW`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtTraceControl");
 ```
@@ -4498,7 +4498,7 @@ VTL1 trustlet syscall `NtUnmapViewOfSectionEx` (`0x01E0`): transitions from VTL1
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtUnmapViewOfSectionEx");
 ```
@@ -4513,7 +4513,7 @@ VTL1 trustlet syscall `NtWaitForAlertByThreadId` (`0x01E4`): transitions from VT
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtWaitForAlertByThreadId");
 ```
@@ -4528,7 +4528,7 @@ VTL1 trustlet syscall `NtWaitForWorkViaWorkerFactory` (`0x01E7`): transitions fr
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~34 decompiled lines.
 
 - **Returns:** `NTSTATUS` returned from `securekernel.exe` to the calling VTL1 trustlet.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Status and boundary behavior** Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto* vs = CbNt::Native::Builds::Win11_26340_10032::FindVtl1SyscallByName("NtWaitForWorkViaWorkerFactory");
 ```

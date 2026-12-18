@@ -57,6 +57,11 @@ std::int32_t CALLBACK CountMonitorsCb(HMONITOR, HDC, RECT*, std::intptr_t data)
     return TRUE;
 }
 
+std::int32_t CALLBACK StopMonitorsCb(HMONITOR, HDC, RECT*, std::intptr_t)
+{
+    return FALSE;
+}
+
 } // namespace
 
 TEST(Func_User32Gdi32, User32HeadlessWindowPropsMessagesRectMenuAccelIconAndText)
@@ -433,16 +438,17 @@ TEST(Func_User32Gdi32, User32HeadlessWindowPropsMessagesRectMenuAccelIconAndText
 
         EXPECT_GT(U32::InvokeGetDoubleClickTime().value(), 0U);
         EXPECT_GT(U32::InvokeGetCaretBlinkTime().value(), 0U);
-        CbNt::Testing::ExpectValNe(U32::InvokeGetQueueStatus(QS_ALLINPUT), 0xFFFFFFFFFFFFFFFFULL, "InvokeGetQueueStatus");
-        CbNt::Testing::ExpectValNe(U32::InvokeGetMessagePos(), 0xFFFFFFFFFFFFFFFFULL, "InvokeGetMessagePos");
-        CbNt::Testing::ExpectValNe(U32::InvokeGetMessageTime(), 0xFFFFFFFFFFFFFFFFULL, "InvokeGetMessageTime");
+        { const auto qs = U32::InvokeGetQueueStatus(QS_ALLINPUT); ASSERT_TRUE(qs.has_value()) << "InvokeGetQueueStatus"; EXPECT_EQ(*qs & ~0x04FF04FFU, 0U); }
+        { const auto mp = U32::InvokeGetMessagePos(); ASSERT_TRUE(mp.has_value()) << "InvokeGetMessagePos"; EXPECT_EQ(*mp, ::GetMessagePos()); }
+        { const auto mt = U32::InvokeGetMessageTime(); ASSERT_TRUE(mt.has_value()) << "InvokeGetMessageTime"; EXPECT_EQ(*mt, ::GetMessageTime()); }
         EXPECT_NE(U32::InvokeGetDesktopWindow().value(), nullptr);
-        CbNt::Testing::ExpectValNe(U32::InvokeGetShellWindow(), 0xFFFFFFFFFFFFFFFFULL, "InvokeGetShellWindow");
+        { const auto sw = U32::InvokeGetShellWindow(); ASSERT_TRUE(sw.has_value()) << "InvokeGetShellWindow"; EXPECT_EQ(*sw, ::GetShellWindow()); }
         CbNt::Testing::ExpectPtrNull(U32::InvokeGetActiveWindow(), "InvokeGetActiveWindow");
         CbNt::Testing::ExpectPtrNull(U32::InvokeGetFocus(), "InvokeGetFocus");
-        CbNt::Testing::ExpectValNe(U32::InvokeGetForegroundWindow(), 0xFFFFFFFFFFFFFFFFULL, "InvokeGetForegroundWindow");
+        { const auto fw = U32::InvokeGetForegroundWindow(); ASSERT_TRUE(fw.has_value()) << "InvokeGetForegroundWindow"; EXPECT_TRUE(*fw == nullptr || ::IsWindow(*fw) != FALSE); }
         POINT cur{};
         CbNt::Testing::ExpectBoolFlag(U32::InvokeGetCursorPos(&cur), "InvokeGetCursorPos");
+        CbNt::Testing::ExpectBoolFalse(U32::InvokeGetCursorPos(nullptr), "InvokeGetCursorPos[null]");
 
         const std::uint32_t cfW = U32::InvokeRegisterClipboardFormatW(L"CBNT_TEST_CF_W").value();
         const std::uint32_t cfA = U32::InvokeRegisterClipboardFormatA("CBNT_TEST_CF_A").value();
@@ -459,12 +465,16 @@ TEST(Func_User32Gdi32, User32HeadlessWindowPropsMessagesRectMenuAccelIconAndText
 
         std::int32_t monCount = 0;
         CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumDisplayMonitors(nullptr, nullptr, std::bit_cast<void*>(&CountMonitorsCb), std::bit_cast<std::intptr_t>(&monCount)), "InvokeEnumDisplayMonitors");
+        const HDC invalidHdc = std::bit_cast<HDC>(static_cast<std::uintptr_t>(0xDEAD0001U));
+        CbNt::Testing::ExpectBoolFalse(U32::InvokeEnumDisplayMonitors(invalidHdc, nullptr, std::bit_cast<void*>(&StopMonitorsCb), 0), "InvokeEnumDisplayMonitors[invalid_hdc]");
         DISPLAY_DEVICEW dd{};
         dd.cb = sizeof(dd);
         CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumDisplayDevicesW(nullptr, 0U, &dd, 0U), "InvokeEnumDisplayDevicesW");
+        CbNt::Testing::ExpectBoolFalse(U32::InvokeEnumDisplayDevicesW(nullptr, 9999U, &dd, 0U), "InvokeEnumDisplayDevicesW[oob_dev]");
         DEVMODEW dm{};
         dm.dmSize = sizeof(dm);
         CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumDisplaySettingsW(nullptr, ENUM_CURRENT_SETTINGS, &dm), "InvokeEnumDisplaySettingsW");
+        CbNt::Testing::ExpectBoolFalse(U32::InvokeEnumDisplaySettingsW(L"\\\\.\\DISPLAY_CBNT_NO_SUCH_99", ENUM_CURRENT_SETTINGS, &dm), "InvokeEnumDisplaySettingsW[invalid_dev]");
     }
 
     // 8. User32 off-screen DC painting helpers (FillRect, FrameRect, InvertRect, DrawEdge, DrawTextW/A/ExW, TabbedTextOutW)
@@ -533,6 +543,7 @@ TEST(Func_User32Gdi32, Gdi32FullDibPixelsDrawingRegionsFontsTransformsPathsAndMe
         ASSERT_NE(hDib, nullptr);
         ASSERT_NE(dibBits, nullptr);
         HGDIOBJ oldBmp = G32::InvokeSelectObject(hMemDc, hDib).value();
+        EXPECT_NE(oldBmp, nullptr);
         EXPECT_EQ(G32::InvokeGetCurrentObject(hMemDc, OBJ_BITMAP).value(), hDib);
 
         BITMAP bmInfoW{};
@@ -607,7 +618,9 @@ TEST(Func_User32Gdi32, Gdi32FullDibPixelsDrawingRegionsFontsTransformsPathsAndMe
         EXPECT_EQ(bOrg.x, 2);
 
         HGDIOBJ oldPen = G32::InvokeSelectObject(hMemDc, hPen1).value();
+        EXPECT_NE(oldPen, nullptr);
         HGDIOBJ oldBr = G32::InvokeSelectObject(hMemDc, hBr1).value();
+        EXPECT_NE(oldBr, nullptr);
         POINT curPos{};
         EXPECT_NE(G32::InvokeMoveToEx(hMemDc, 1, 1, &curPos).value(), 0);
         EXPECT_NE(G32::InvokeGetCurrentPositionEx(hMemDc, &curPos).value(), 0);
@@ -736,6 +749,7 @@ TEST(Func_User32Gdi32, Gdi32FullDibPixelsDrawingRegionsFontsTransformsPathsAndMe
         ASSERT_NE(hFontIA, nullptr);
 
         HGDIOBJ oldFont = G32::InvokeSelectObject(hMemDc, hFontW).value();
+        EXPECT_NE(oldFont, nullptr);
         SIZE extW{}, extA{};
         EXPECT_NE(G32::InvokeGetTextExtentPoint32W(hMemDc, L"CBNT", 4, &extW).value(), 0);
         EXPECT_GT(extW.cx, 0);

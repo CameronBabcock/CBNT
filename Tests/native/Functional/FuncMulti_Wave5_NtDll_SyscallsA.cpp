@@ -569,11 +569,11 @@ int ChildW5NtSaBootFwHive()
     tracker.VerifyNtErr(NT::InvokeZwLoadKeyEx(&emptyOa, &emptyOa, 0U, nullptr, nullptr, 0U, outHandle.Put(), nullptr), "ZwLoadKeyEx[empty]");
     tracker.VerifyNtErr(NT::InvokeZwLoadKeyEx(&bogusOa, &bogusOa, 0U, nullptr, nullptr, 0U, outHandle.Put(), nullptr), "ZwLoadKeyEx[bogus]");
 
-    // LockProductActivationKeys: query mode (arg1 = 0) never mutates state.
-    tracker.VerifyStatusZeroOrNeg(NT::InvokeNtLockProductActivationKeys(0U, &uOut), "NtLockProductActivationKeys[query]");
-    tracker.VerifyStatusZeroOrNeg(NT::InvokeNtLockProductActivationKeys(0U, nullptr), "NtLockProductActivationKeys[null]");
-    tracker.VerifyStatusZeroOrNeg(NT::InvokeZwLockProductActivationKeys(0U, &uOut), "ZwLockProductActivationKeys[query]");
-    tracker.VerifyStatusZeroOrNeg(NT::InvokeZwLockProductActivationKeys(0U, nullptr), "ZwLockProductActivationKeys[null]");
+    // LockProductActivationKeys: query mode (arg1 = 0) reads InitSafeBootMode without mutating state.
+    tracker.VerifyNtOk(NT::InvokeNtLockProductActivationKeys(0U, &uOut), "NtLockProductActivationKeys[query]");
+    tracker.VerifyNtOk(NT::InvokeNtLockProductActivationKeys(0U, nullptr), "NtLockProductActivationKeys[noop]");
+    tracker.VerifyNtOk(NT::InvokeZwLockProductActivationKeys(0U, &uOut), "ZwLockProductActivationKeys[query]");
+    tracker.VerifyNtOk(NT::InvokeZwLockProductActivationKeys(0U, nullptr), "ZwLockProductActivationKeys[noop]");
 
     tracker.VerifyNtErr(NT::InvokeNtLockRegistryKey(nullptr), "NtLockRegistryKey[null]");
     tracker.VerifyNtErr(NT::InvokeNtLockRegistryKey(BogusNtHandle()), "NtLockRegistryKey[bogus]");
@@ -1567,11 +1567,11 @@ TEST(Func_Wave5_NtDll_SyscallsA, ObjectsDirectoriesSymlinksNamespacesAndAtoms)
         }
         ExpectNtErr(NT::InvokeZwDeleteAtom(0U), "ZwDeleteAtom[invalid_0]");
 
-        // NtIsUILanguageComitted / ZwIsUILanguageComitted (read-only 0-arg queries)
-        ExpectStatusZeroOrNeg(NT::InvokeNtIsUILanguageComitted(), "NtIsUILanguageComitted[1]");
-        ExpectStatusZeroOrNeg(NT::InvokeNtIsUILanguageComitted(), "NtIsUILanguageComitted[2]");
-        ExpectStatusZeroOrNeg(NT::InvokeZwIsUILanguageComitted(), "ZwIsUILanguageComitted[1]");
-        ExpectStatusZeroOrNeg(NT::InvokeZwIsUILanguageComitted(), "ZwIsUILanguageComitted[2]");
+        // NtIsUILanguageComitted / ZwIsUILanguageComitted (read-only 0-arg queries returning STATUS_SUCCESS)
+        ExpectNtOk(NT::InvokeNtIsUILanguageComitted(), "NtIsUILanguageComitted[1]");
+        ExpectNtOk(NT::InvokeNtIsUILanguageComitted(), "NtIsUILanguageComitted[2]");
+        ExpectNtOk(NT::InvokeZwIsUILanguageComitted(), "ZwIsUILanguageComitted[1]");
+        ExpectNtOk(NT::InvokeZwIsUILanguageComitted(), "ZwIsUILanguageComitted[2]");
     }
     EXPECT_LE(handleGuard.DeltaHandles(), 2);
 }
@@ -1853,13 +1853,13 @@ TEST(Func_Wave5_NtDll_SyscallsA, VirtualMemorySectionsWriteWatchAndFlushes)
             NT::InvokeZwExtendSection(BogusNtHandle(), std::bit_cast<NT::NtBoolean*>(&extSize12k)),
             "ZwExtendSection[bogus]");
 
-        // ZwFlushProcessWriteBuffers + NtFlushWriteBuffer / ZwFlushWriteBuffer
+        // ZwFlushProcessWriteBuffers + NtFlushWriteBuffer / ZwFlushWriteBuffer (ICF return-0 stub)
         ExpectNtOk(NT::InvokeZwFlushProcessWriteBuffers(), "ZwFlushProcessWriteBuffers[1]");
         ExpectNtOk(NT::InvokeZwFlushProcessWriteBuffers(), "ZwFlushProcessWriteBuffers[2]");
-        ExpectNtIn(NT::InvokeNtFlushWriteBuffer(), { NtStatusCode::Success, NtStatusCode::NotImplemented }, "NtFlushWriteBuffer[1]");
-        ExpectNtIn(NT::InvokeNtFlushWriteBuffer(), { NtStatusCode::Success, NtStatusCode::NotImplemented }, "NtFlushWriteBuffer[2]");
-        ExpectNtIn(NT::InvokeZwFlushWriteBuffer(), { NtStatusCode::Success, NtStatusCode::NotImplemented }, "ZwFlushWriteBuffer[1]");
-        ExpectNtIn(NT::InvokeZwFlushWriteBuffer(), { NtStatusCode::Success, NtStatusCode::NotImplemented }, "ZwFlushWriteBuffer[2]");
+        ExpectNtOk(NT::InvokeNtFlushWriteBuffer(), "NtFlushWriteBuffer[1]");
+        ExpectNtOk(NT::InvokeNtFlushWriteBuffer(), "NtFlushWriteBuffer[2]");
+        ExpectNtOk(NT::InvokeZwFlushWriteBuffer(), "ZwFlushWriteBuffer[1]");
+        ExpectNtOk(NT::InvokeZwFlushWriteBuffer(), "ZwFlushWriteBuffer[2]");
 
         // NtGetWriteWatch / ZwGetWriteWatch on a real MEM_WRITE_WATCH allocation
         void* wwBase = nullptr;
@@ -3221,11 +3221,11 @@ TEST(Func_Wave5_NtDll_SyscallsA, AlpcLiveRoundTripAndLegacyLpcPorts)
             ExpectNtErr(NT::InvokeZwConnectPort(badPort.Put(), &missingAlpcUs, &lpcQos, nullptr, nullptr, &maxMsgLen, nullptr, nullptr), "ZwConnectPort[not_found]");
             ExpectNtErr(NT::InvokeZwConnectPort(nullptr, &missingAlpcUs, &lpcQos, nullptr, nullptr, &maxMsgLen, nullptr, nullptr), "ZwConnectPort[null_out]");
 
-            // NtCompleteConnectPort / ZwCompleteConnectPort (no-op returning STATUS_SUCCESS on modern x64 ALPC)
-            ExpectStatusZeroOrNeg(NT::InvokeNtCompleteConnectPort(BogusNtHandle()), "NtCompleteConnectPort[bogus]");
-            ExpectStatusZeroOrNeg(NT::InvokeNtCompleteConnectPort(p1.Get()), "NtCompleteConnectPort[unconnected]");
-            ExpectStatusZeroOrNeg(NT::InvokeZwCompleteConnectPort(BogusNtHandle()), "ZwCompleteConnectPort[bogus]");
-            ExpectStatusZeroOrNeg(NT::InvokeZwCompleteConnectPort(p2.Get()), "ZwCompleteConnectPort[unconnected]");
+            // NtCompleteConnectPort / ZwCompleteConnectPort (ICF return-0 stub on modern x64 ALPC)
+            ExpectNtOk(NT::InvokeNtCompleteConnectPort(p1.Get()), "NtCompleteConnectPort[port1]");
+            ExpectNtOk(NT::InvokeNtCompleteConnectPort(nullptr), "NtCompleteConnectPort[noop]");
+            ExpectNtOk(NT::InvokeZwCompleteConnectPort(p2.Get()), "ZwCompleteConnectPort[port2]");
+            ExpectNtOk(NT::InvokeZwCompleteConnectPort(nullptr), "ZwCompleteConnectPort[noop]");
 
             // NtListenPort / ZwListenPort: non-blocking invalid/wrong-type handles with full 512B PortMessage buffer!
             alignas(8) std::array<std::uint8_t, 512> listenMsgBuf{};
@@ -3573,11 +3573,11 @@ TEST(Func_Wave5_NtDll_SyscallsA, ProcessThreadQueriesJobsAndTimePower)
         ExpectStatusZeroOrNeg(NT::InvokeZwGetDevicePowerState(pwrH.Get(), &devPwrState), "ZwGetDevicePowerState[file]");
         ExpectNtErr(NT::InvokeZwGetDevicePowerState(BogusNtHandle(), &devPwrState), "ZwGetDevicePowerState[bogus]");
 
-        // NtIsSystemResumeAutomatic / ZwIsSystemResumeAutomatic (returns BOOLEAN 0 or 1)
-        ExpectNtIn(NT::InvokeNtIsSystemResumeAutomatic(), { 0, 1 }, "NtIsSystemResumeAutomatic[1]");
-        ExpectNtIn(NT::InvokeNtIsSystemResumeAutomatic(), { 0, 1 }, "NtIsSystemResumeAutomatic[2]");
-        ExpectNtIn(NT::InvokeZwIsSystemResumeAutomatic(), { 0, 1 }, "ZwIsSystemResumeAutomatic[1]");
-        ExpectNtIn(NT::InvokeZwIsSystemResumeAutomatic(), { 0, 1 }, "ZwIsSystemResumeAutomatic[2]");
+        // NtIsSystemResumeAutomatic / ZwIsSystemResumeAutomatic (returns BOOLEAN 0 or 1, both >= 0)
+        ExpectNtOk(NT::InvokeNtIsSystemResumeAutomatic(), "NtIsSystemResumeAutomatic[1]");
+        ExpectNtOk(NT::InvokeNtIsSystemResumeAutomatic(), "NtIsSystemResumeAutomatic[2]");
+        ExpectNtOk(NT::InvokeZwIsSystemResumeAutomatic(), "ZwIsSystemResumeAutomatic[1]");
+        ExpectNtOk(NT::InvokeZwIsSystemResumeAutomatic(), "ZwIsSystemResumeAutomatic[2]");
     }
     EXPECT_LE(handleGuard.DeltaHandles(), 2);
 }

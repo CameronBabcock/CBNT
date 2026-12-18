@@ -169,9 +169,9 @@ TEST(Func_Cap3_DualMode_UcrtBase, ZeroParamIdempotenceAndBalancedRaii)
     EXPECT_EQ(U::Invoke_threadid().value_or(0U), ::GetCurrentThreadId());
     EXPECT_FALSE(U::Invoke_uncaught_exception().value_or(true));
     EXPECT_EQ(U::Invoke_uncaught_exceptions().value_or(-1), 0);
-    ExpectValNe(U::Invoke_clearfp(), 0xFFFFFFFFULL, "_clearfp[2]");
+    { const auto fp = U::Invoke_clearfp(); ASSERT_TRUE(fp.has_value()) << "_clearfp[2]"; EXPECT_EQ(*fp & ~0x00FFFFFFU, 0U); }
     ExpectVoidOk(U::Invoke_fpreset(), "_fpreset[2]");
-    ExpectValNe(U::Invoke_statusfp(), 0xFFFFFFFFULL, "_statusfp[2]");
+    { const auto fp = U::Invoke_statusfp(); ASSERT_TRUE(fp.has_value()) << "_statusfp[2]"; EXPECT_EQ(*fp & ~0x00FFFFFFU, 0U); }
     EXPECT_NE(U::Invoke_get_heap_handle().value_or(0), 0);
     EXPECT_NE(U::Invoke_o_get_heap_handle().value_or(0), 0);
     ExpectBoolFlag(U::Invoke_get_printf_count_output(), "_get_printf_count_output[2]");

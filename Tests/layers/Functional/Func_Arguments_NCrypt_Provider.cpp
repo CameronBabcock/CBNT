@@ -181,9 +181,9 @@ TEST(Func_Arguments_NCryptProvider, MissingProviderAndKeyAreDistinguished)
     EXPECT_EQ(NC::InvokeSslComputeFinishedHash(0, 0, 0, nullptr, 0, 0).value(), BadHandle);
     EXPECT_EQ(NC::InvokeSslComputeFinishedHash(h, 0, 0, output.data(), 128, 1).value(), BadHandle);
     EXPECT_EQ(NC::InvokeSslDecryptPacket(0, 0, nullptr, 0, nullptr, 0, nullptr, 0, 0).value(), BadHandle);
-    EXPECT_EQ(NC::InvokeSslDecryptPacket(h, 0, &record, 64, output.data(), 128, &count, 1, 0).value(), BadHandle);
+    EXPECT_EQ(NC::InvokeSslDecryptPacket(h, 0, record, 64, output.data(), 128, &count, 1, 0).value(), BadHandle);
     EXPECT_EQ(NC::InvokeSslEncryptPacket(0, 0, nullptr, 0, nullptr, 0, nullptr, 0, 0, 0).value(), BadHandle);
-    EXPECT_EQ(NC::InvokeSslEncryptPacket(h, 0, &record, 64, output.data(), 128, &count, 2, 23, 0).value(), BadHandle);
+    EXPECT_EQ(NC::InvokeSslEncryptPacket(h, 0, record, 64, output.data(), 128, &count, 2, 23, 0).value(), BadHandle);
     EXPECT_EQ(NC::InvokeSslExportKey(0, 0, nullptr, nullptr, 0, nullptr, 0).value(), BadHandle);
     EXPECT_EQ(NC::InvokeSslExportKey(h, 0, L"OPAQUEKEYBLOB", output.data(), 128, &count, 0).value(), BadHandle);
     EXPECT_EQ(NC::InvokeSslExportKeyingMaterial(0, 0, nullptr, nullptr, 0, nullptr, 0, nullptr, 0, 0).value(), BadHandle);

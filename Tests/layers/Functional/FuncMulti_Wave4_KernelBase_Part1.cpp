@@ -551,7 +551,7 @@ void __stdcall W4KbP1FiberProc(void* param) noexcept
 DWORD __stdcall W4KbP1ExitThreadProc(void*) noexcept
 {
     const auto rEx = KB::InvokeExitThread(0x1337U);
-    return (rEx.has_value() && *rEx == 0) ? 0xDEAD0003U : 0xDEAD0002U;
+    return rEx.has_value() ? 0xDEAD0003U : 0xDEAD0002U;
 }
 
 DWORD __stdcall W4KbP1FreeLibExitThreadProc(void* param) noexcept
@@ -599,15 +599,19 @@ void __stdcall W4KbP1TpWorkMainCb(PTP_CALLBACK_INSTANCE inst, void* ctxPtr, PTP_
         if (rEnt.has_value())
         {
             ctx->enteredDepth.store(ctx->cs->RecursionCount, std::memory_order_release);
+            CbNt::Testing::ChildOutcomeTracker tpV;
             const auto rLeave = KB::InvokeLeaveCriticalSectionWhenCallbackReturns(
                 inst, ctx->cs);
+            tpV.VerifyVoid(rLeave, "LeaveCriticalSectionWhenCallbackReturns");
             ctx->leaveOk.store(rLeave.has_value(), std::memory_order_release);
         }
     }
     if (ctx->modToFree != nullptr)
     {
+        CbNt::Testing::ChildOutcomeTracker tpV;
         const auto rFree = KB::InvokeFreeLibraryWhenCallbackReturns(
             inst, ctx->modToFree);
+        tpV.VerifyVoid(rFree, "FreeLibraryWhenCallbackReturns");
         ctx->freeLibOk.store(rFree.has_value(), std::memory_order_release);
     }
 }
@@ -625,7 +629,9 @@ void __stdcall W4KbP1TpWorkDisassocCb(PTP_CALLBACK_INSTANCE inst, void* ctxPtr, 
     {
         return;
     }
+    CbNt::Testing::ChildOutcomeTracker tpV;
     const auto rDis = KB::InvokeDisassociateCurrentThreadFromCallback(inst);
+    tpV.VerifyVoid(rDis, "DisassociateCurrentThreadFromCallback");
     ctx->disassocOk.store(rDis.has_value(), std::memory_order_release);
     if (ctx->doneEvent != nullptr)
     {
@@ -857,7 +863,7 @@ int ChildW4KbP1Console()
         bool allocated = false;
         if (rAlloc1.has_value())
         {
-            v.VerifyStatusZeroOrNeg(rAlloc1, "AllocConsoleWithOptions[no_window]");
+            v.VerifyCond(*rAlloc1 == 0 || *rAlloc1 < 0, "AllocConsoleWithOptions[no_window]");
             if (*rAlloc1 == 0)
             {
                 v.VerifyCond(static_cast<std::uint32_t>(allocRes1) <= 2U, "AllocConsoleWithOptions[result_enum_1]");
@@ -875,7 +881,7 @@ int ChildW4KbP1Console()
         const auto rAlloc2 = KB::InvokeAllocConsoleWithOptions(&optsDefault, &allocRes2);
         if (rAlloc2.has_value())
         {
-            v.VerifyStatusZeroOrNeg(rAlloc2, "AllocConsoleWithOptions[second_call]");
+            v.VerifyCond(*rAlloc2 == 0 || *rAlloc2 < 0, "AllocConsoleWithOptions[second_call]");
             if (*rAlloc2 == 0)
             {
                 if (allocated)
@@ -965,18 +971,31 @@ int ChildW4KbP1ProcessGlobal()
     // 3. AddVectoredExceptionHandler & AddVectoredContinueHandler (isolated in child;
     //    always pass a valid callback because NTDLL does not null-check VEH callbacks)
     {
-        v.VerifyVoid(
-            KB::InvokeAddVectoredExceptionHandler(0U, std::bit_cast<void*>(&W4KbP1VectoredHandler)),
-            "AddVectoredExceptionHandler[append]");
-        v.VerifyVoid(
-            KB::InvokeAddVectoredExceptionHandler(1U, std::bit_cast<void*>(&W4KbP1VectoredHandler)),
-            "AddVectoredExceptionHandler[prepend]");
-        v.VerifyVoid(
-            KB::InvokeAddVectoredContinueHandler(0U, std::bit_cast<void*>(&W4KbP1VectoredHandler)),
-            "AddVectoredContinueHandler[append]");
-        v.VerifyVoid(
-            KB::InvokeAddVectoredContinueHandler(1U, std::bit_cast<void*>(&W4KbP1VectoredHandler)),
-            "AddVectoredContinueHandler[prepend]");
+        const auto rVehAppend = KB::InvokeAddVectoredExceptionHandler(0U, std::bit_cast<void*>(&W4KbP1VectoredHandler));
+        v.VerifyNonNull(rVehAppend, "AddVectoredExceptionHandler[append]");
+        const auto rVehPrepend = KB::InvokeAddVectoredExceptionHandler(1U, std::bit_cast<void*>(&W4KbP1VectoredHandler));
+        v.VerifyNonNull(rVehPrepend, "AddVectoredExceptionHandler[prepend]");
+        const auto rVchAppend = KB::InvokeAddVectoredContinueHandler(0U, std::bit_cast<void*>(&W4KbP1VectoredHandler));
+        v.VerifyNonNull(rVchAppend, "AddVectoredContinueHandler[append]");
+        const auto rVchPrepend = KB::InvokeAddVectoredContinueHandler(1U, std::bit_cast<void*>(&W4KbP1VectoredHandler));
+        v.VerifyNonNull(rVchPrepend, "AddVectoredContinueHandler[prepend]");
+
+        if (rVchPrepend.has_value() && *rVchPrepend != nullptr)
+        {
+            v.VerifyCond(::RemoveVectoredContinueHandler(*rVchPrepend) != 0U, "RemoveVectoredContinueHandler[prepend_cleanup]");
+        }
+        if (rVchAppend.has_value() && *rVchAppend != nullptr)
+        {
+            v.VerifyCond(::RemoveVectoredContinueHandler(*rVchAppend) != 0U, "RemoveVectoredContinueHandler[append_cleanup]");
+        }
+        if (rVehPrepend.has_value() && *rVehPrepend != nullptr)
+        {
+            v.VerifyCond(::RemoveVectoredExceptionHandler(*rVehPrepend) != 0U, "RemoveVectoredExceptionHandler[prepend_cleanup]");
+        }
+        if (rVehAppend.has_value() && *rVehAppend != nullptr)
+        {
+            v.VerifyCond(::RemoveVectoredExceptionHandler(*rVehAppend) != 0U, "RemoveVectoredExceptionHandler[append_cleanup]");
+        }
     }
 
     // 4. DisableThreadLibraryCalls (2 modes: nullptr -> FALSE + clean system DLL version.dll -> bool flag)
@@ -992,7 +1011,8 @@ int ChildW4KbP1ProcessGlobal()
 
     // 5. EnableProcessOptionalXStateFeatures (0 mask -> deterministic bool flag)
     {
-        v.VerifyBoolFlag(KB::InvokeEnableProcessOptionalXStateFeatures(0ULL), "EnableProcessOptionalXStateFeatures[0]");
+        v.VerifyValIn(KB::InvokeEnableProcessOptionalXStateFeatures(0ULL), { 0ULL, 1ULL }, "EnableProcessOptionalXStateFeatures[noop]");
+        v.VerifyBoolFalse(KB::InvokeEnableProcessOptionalXStateFeatures(0x8000000000000000ULL), "EnableProcessOptionalXStateFeatures[invalid]");
     }
 
     // 6. DelayLoadFailureHook (built-in advapi32 delay-load stub entry -> non-null stub FARPROC without raising 0x505)
@@ -1085,9 +1105,11 @@ int ChildW4KbP1ProcessGlobal()
         }
 
         // Build 26340 can return TRUE (1) or FALSE (0) when removing a nonexistent DosDevice definition.
-        v.VerifyBoolFlag(
+        v.VerifyValIn(
             KB::InvokeDefineDosDeviceW(DDD_REMOVE_DEFINITION, L"CbntW4NonexistentDosDev_99999", nullptr),
+            { 0ULL, 1ULL },
             "DefineDosDeviceW[remove_missing_restricted]");
+        v.VerifyBoolFalse(KB::InvokeDefineDosDeviceW(0U, nullptr, nullptr), "DefineDosDeviceW[null]");
     }
 
     return v.ExitCode();
@@ -1132,7 +1154,8 @@ int ChildW4KbP1SecurityPolicyPcw()
 
         {
             ScopedRevertToSelf revertGuard;
-            v.VerifyBoolFlag(KB::InvokeImpersonateAnonymousToken(::GetCurrentThread()), "ImpersonateAnonymousToken[self]");
+            v.VerifyValIn(KB::InvokeImpersonateAnonymousToken(::GetCurrentThread()), { 0ULL, 1ULL }, "ImpersonateAnonymousToken[self]");
+            v.VerifyBoolFalse(KB::InvokeImpersonateAnonymousToken(nullptr), "ImpersonateAnonymousToken[null]");
         }
 
         // 2. CreateAppContainerToken (Mode 1: invalid CapabilityCount=1 with null Capabilities -> FALSE without
@@ -2041,7 +2064,7 @@ TEST(Func_Wave4_KernelBase_Part1, PathStringsNlsTimeAndSystemQueries)
         std::uint32_t shutFlags = 0U;
         ExpectBoolTrue(KB::InvokeGetProcessShutdownParameters(&shutLevel, &shutFlags), "GetProcessShutdownParameters");
 
-        ExpectBoolFlag(KB::InvokeIsDebuggerPresent(), "IsDebuggerPresent");
+        ExpectValEq(KB::InvokeIsDebuggerPresent(), ::IsDebuggerPresent(), "IsDebuggerPresent[matches_win32]");
     }
 
     // E. Feature Toggles, DevDrive, EDP, WDAG, GamingDevice, PackageGraph, DevMode, Sideloading, DecryptedRemotePolicy
@@ -2056,8 +2079,14 @@ TEST(Func_Wave4_KernelBase_Part1, PathStringsNlsTimeAndSystemQueries)
             EXPECT_EQ(rDevDrive.error().code, LoadErrorCode::ExportNotFound);
         }
 
-        ExpectBoolFlagOrNotFound(KB::InvokeGetIsEdpEnabled(), "GetIsEdpEnabled");
-        ExpectBoolFlagOrNotFound(KB::InvokeGetIsWdagEnabled(), "GetIsWdagEnabled");
+        {
+            const auto rEdp = KB::InvokeGetIsEdpEnabled();
+            if (rEdp.has_value()) { ExpectValIn(rEdp, { 0ULL, 1ULL }, "GetIsEdpEnabled[live]"); }
+            else { EXPECT_EQ(rEdp.error().code, LoadErrorCode::ExportNotFound); }
+            const auto rWdag = KB::InvokeGetIsWdagEnabled();
+            if (rWdag.has_value()) { ExpectValIn(rWdag, { 0ULL, 1ULL }, "GetIsWdagEnabled[live]"); }
+            else { EXPECT_EQ(rWdag.error().code, LoadErrorCode::ExportNotFound); }
+        }
 
         // GetGamingDeviceModelInformation writes unconditionally to its non-optional out struct (cold + cached path)
         LocalGamingDeviceModelInfo gameInfo1{};
@@ -3139,8 +3168,14 @@ TEST(Func_Wave4_KernelBase_Part1, MemoryHeapsPointersModulesResourcesAndIoRing)
         wchar_t* const readBuf = (appCompatPtr != 0ULL)
             ? std::bit_cast<wchar_t*>(static_cast<std::uintptr_t>(appCompatPtr))
             : nullptr;
-        ExpectLowByteBoolFlag(KB::InvokeBaseFreeAppCompatDataForProcess(readBuf), "BaseFreeAppCompatDataForProcess[from_read]");
-        ExpectLowByteBoolFlag(KB::InvokeBaseFreeAppCompatDataForProcess(nullptr), "BaseFreeAppCompatDataForProcess[null]");
+        {
+            const auto rFree1 = KB::InvokeBaseFreeAppCompatDataForProcess(readBuf);
+            ASSERT_TRUE(rFree1.has_value());
+            EXPECT_LE(*rFree1, 1U);
+            const auto rFree2 = KB::InvokeBaseFreeAppCompatDataForProcess(nullptr);
+            ASSERT_TRUE(rFree2.has_value());
+            EXPECT_LE(*rFree2, 1U);
+        }
     }
 
     // G. All 8 BuildIoRing* (live HIORING + real page-aligned ScopedVirtualBuffer & file on Win11 / Server 2025;

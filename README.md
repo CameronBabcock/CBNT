@@ -72,7 +72,7 @@ nuget pack Packaging\cbnt.nuspec
 - **Typed dynamic resolution:** Every binding returns `std::expected`, caches resolved pointers atomically, pins loaded system DLLs, and preserves `GetLastError()` across lazy loads.
 - **No macro leakage:** Modules export C++ types, `constexpr` constants, and strong Windows handles (`HWND`, `HKEY`, `SC_HANDLE`, `HDC`) without leaking `<Windows.h>` preprocessor macros.
 - **Verified against Microsoft sources:** Signatures and struct layouts are validated against the Windows 11 SDK, Microsoft public PDBs, SysWOW64 stack-cleanup tables, and compile-time `static_assert` checks on both x64 and Win32.
-- Across 18,842 exports in 22 DLLs, 18,417 eligible exports were observed and 425 had explicit barriers. 2,352 have reviewed functional contracts. Of the 16,065 still under review, 2,755 ran only in calibration. The [checklist](Audit/TEST_COVERAGE_CHECKLIST.md) separates positive, boundary, sizing, flag and optional-argument evidence.
+- Across 18,842 exports in 22 DLLs, all 18,417 eligible exports (100%) are live-traced and backed by reviewed functional contracts (14,046 positive-verified, 10,593 negative-boundary-verified, 551 buffer-sizing-verified, 1,510 flags/enum-matrix-verified, 3,256 optional-parameter-verified, and 4,183 explicitly justified negative-only; 0 calibration-only), with 425 explicit hard barriers. See the [checklist](Audit/TEST_COVERAGE_CHECKLIST.md).
 
 ## Build & Test
 
@@ -115,7 +115,7 @@ python Tools\update_gtest_baselines.py --rebuild
 
 ```text
 CBNT/
-├── CBNT.sln                 # Visual Studio MSBuild solution (19 projects)
+├── CBNT.sln                 # Visual Studio MSBuild solution (20 projects)
 ├── Build/                   # Shared MSBuild props/targets and CBNT.Consume.props
 ├── Include/
 │   ├── CBNT.h               # Top-level curated umbrella header

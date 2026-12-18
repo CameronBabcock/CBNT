@@ -51,6 +51,8 @@ using NT::NtStatus;
 using NT::SizeT;
 using NT::ULongPtr;
 using ScopedNtHandle = NT::UniqueNtHandle;
+using Fix::ChildOutcomeTracker;
+using Fix::ExpectVoidOk;
 
 // ============================================================================
 // Constants & Cross-Build Portable Assertion Helpers (Zero casts, Zero bare hv)
@@ -92,7 +94,7 @@ inline void ExpectVoidAbiOrNotFound(const std::expected<T, ErrT>& res, const cha
 }
 
 template <typename T, typename ErrT>
-inline void ExpectNtOkOrNotFound(const std::expected<T, ErrT>& res, const char* const label)
+inline void CheckNtOk(const std::expected<T, ErrT>& res, const char* const label)
 {
     static_assert(!std::is_void_v<T>);
     if (res.has_value())
@@ -139,7 +141,7 @@ inline void ExpectStatusZeroOrNegOrNotFound(const std::expected<T, ErrT>& res, c
 }
 
 template <typename T, typename ErrT>
-inline void ExpectWin32OkOrNotFound(const std::expected<T, ErrT>& res, const char* const label)
+inline void CheckWin32Ok(const std::expected<T, ErrT>& res, const char* const label)
 {
     static_assert(!std::is_void_v<T>);
     if (res.has_value())
@@ -237,7 +239,7 @@ inline void ExpectBoolFlagOrNotFound(const std::expected<T, ErrT>& res, const ch
 }
 
 template <typename T, typename ErrT>
-inline void ExpectLowByteTrueOrNotFound(const std::expected<T, ErrT>& res, const char* const label)
+inline void CheckLowByteTrue(const std::expected<T, ErrT>& res, const char* const label)
 {
     static_assert(!std::is_void_v<T>);
     if (res.has_value())
@@ -280,7 +282,7 @@ inline void ExpectLowByteBoolFlagOrNotFound(const std::expected<T, ErrT>& res, c
 }
 
 template <typename T, typename ErrT>
-inline void ExpectPtrNonNullOrNotFound(const std::expected<T, ErrT>& res, const char* const label)
+inline void CheckPtrNonNull(const std::expected<T, ErrT>& res, const char* const label)
 {
     static_assert(!std::is_void_v<T>);
     if (res.has_value())
@@ -307,7 +309,7 @@ inline void ExpectPtrNullOrNotFound(const std::expected<T, ErrT>& res, const cha
     }
 }
 
-inline void ExpectDoubleNearOrNotFound(
+inline void CheckDoubleNear(
     const std::expected<double, NativeError>& res,
     const double expected,
     const double absErr,
@@ -372,7 +374,7 @@ inline void ChildVerifyStatusZeroOneOrNegOrNotFound(
 }
 
 template <typename T>
-inline void ChildVerifyNtOkOrNotFound(
+inline void ChildCheckNtOk(
     Fix::ChildOutcomeTracker& tr,
     const std::expected<T, NativeError>& res,
     const char* const label) noexcept
@@ -711,43 +713,41 @@ struct Wave5Callbacks
         if (st->cs != nullptr)
         {
             ::EnterCriticalSection(st->cs);
-            const auto r = NT::InvokeTpCallbackLeaveCriticalSectionOnCompletion(std::bit_cast<ULongPtr>(inst), st->cs);
-            static_cast<void>(r);
+            ExpectVoidOk(NT::InvokeTpCallbackLeaveCriticalSectionOnCompletion(std::bit_cast<ULongPtr>(inst), st->cs), "TpCallbackLeaveCriticalSectionOnCompletion");
         }
         if (st->mutexHandle != nullptr)
         {
             if (::WaitForSingleObject(st->mutexHandle, 2000U) == WAIT_OBJECT_0)
             {
-                const auto r = NT::InvokeTpCallbackReleaseMutexOnCompletion(
-                    std::bit_cast<ULongPtr>(inst),
-                    static_cast<NtHandle>(st->mutexHandle));
-                static_cast<void>(r);
+                ExpectVoidOk(
+                    NT::InvokeTpCallbackReleaseMutexOnCompletion(
+                        std::bit_cast<ULongPtr>(inst),
+                        static_cast<NtHandle>(st->mutexHandle)),
+                    "TpCallbackReleaseMutexOnCompletion");
             }
         }
         if (st->semHandle != nullptr)
         {
-            const auto r = NT::InvokeTpCallbackReleaseSemaphoreOnCompletion(
-                std::bit_cast<ULongPtr>(inst),
-                static_cast<NtHandle>(st->semHandle),
-                1U);
-            static_cast<void>(r);
+            ExpectVoidOk(
+                NT::InvokeTpCallbackReleaseSemaphoreOnCompletion(
+                    std::bit_cast<ULongPtr>(inst),
+                    static_cast<NtHandle>(st->semHandle),
+                    1U),
+                "TpCallbackReleaseSemaphoreOnCompletion");
         }
         if (st->doneEvent != nullptr)
         {
-            const auto r = NT::InvokeTpCallbackSetEventOnCompletion(inst, static_cast<NtHandle>(st->doneEvent));
-            static_cast<void>(r);
+            ExpectVoidOk(NT::InvokeTpCallbackSetEventOnCompletion(inst, static_cast<NtHandle>(st->doneEvent)), "TpCallbackSetEventOnCompletion");
         }
         st->ran.fetch_add(1U, std::memory_order_release);
-        const auto rd = NT::InvokeTpDisassociateCallback(inst);
-        static_cast<void>(rd);
+        ExpectVoidOk(NT::InvokeTpDisassociateCallback(inst), "TpDisassociateCallback");
     }
 
     static void __stdcall TpWorkUnloadDllCb(void* inst, void* ctx, void*) noexcept
     {
         if (ctx != nullptr)
         {
-            const auto r = NT::InvokeTpCallbackUnloadDllOnCompletion(std::bit_cast<ULongPtr>(inst), ctx);
-            static_cast<void>(r);
+            ExpectVoidOk(NT::InvokeTpCallbackUnloadDllOnCompletion(std::bit_cast<ULongPtr>(inst), ctx), "TpCallbackUnloadDllOnCompletion");
         }
     }
 
@@ -860,18 +860,15 @@ void RunTpDbgDumpHeapUsageGuarded() noexcept
 
 __declspec(noinline) void CallEvtIntReportsInner(const void* bufPtr) noexcept
 {
-    const auto r1 = NT::InvokeEvtIntReportEventAndSourceAsync(
-        nullptr, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0ULL);
-    const auto r2 = NT::InvokeEvtIntReportEventAndSourceAsync(
-        bufPtr, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0ULL);
-    const auto r3 = NT::InvokeEvtIntReportAuthzEventAndSourceAsync(
-        nullptr, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0ULL);
-    const auto r4 = NT::InvokeEvtIntReportAuthzEventAndSourceAsync(
-        bufPtr, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0ULL);
-    static_cast<void>(r1);
-    static_cast<void>(r2);
-    static_cast<void>(r3);
-    static_cast<void>(r4);
+    ChildOutcomeTracker localTr;
+    ChildVerifyVoidOrNotFound(localTr, NT::InvokeEvtIntReportEventAndSourceAsync(
+        nullptr, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0ULL), "EvtIntReportEventAndSourceAsync_1");
+    ChildVerifyVoidOrNotFound(localTr, NT::InvokeEvtIntReportEventAndSourceAsync(
+        bufPtr, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0ULL), "EvtIntReportEventAndSourceAsync_2");
+    ChildVerifyVoidOrNotFound(localTr, NT::InvokeEvtIntReportAuthzEventAndSourceAsync(
+        nullptr, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0ULL), "EvtIntReportAuthzEventAndSourceAsync_1");
+    ChildVerifyVoidOrNotFound(localTr, NT::InvokeEvtIntReportAuthzEventAndSourceAsync(
+        bufPtr, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0ULL), "EvtIntReportAuthzEventAndSourceAsync_2");
 }
 
 void RunEvtIntReportsGuarded() noexcept
@@ -890,14 +887,11 @@ __declspec(noinline) void CallShipAssertsInner() noexcept
 {
     CbNt::Testing::ExpectValNe(NT::InvokeShipAssert(0x00000001U, 0U), ~0ULL, "ShipAssert[1]");
     CbNt::Testing::ExpectValNe(NT::InvokeShipAssert(0x00000002U, 1U), ~0ULL, "ShipAssert[2]");
-    const auto r3 = NT::InvokeShipAssertMsgA(0x00000003U, 0U, "cbnt_w5_ship_a");
-    const auto r4 = NT::InvokeShipAssertMsgA(0x00000004U, 1U, nullptr);
-    const auto r5 = NT::InvokeShipAssertMsgW(0x00000005U, 0U, L"cbnt_w5_ship_w");
-    const auto r6 = NT::InvokeShipAssertMsgW(0x00000006U, 1U, nullptr);
-    static_cast<void>(r3);
-    static_cast<void>(r4);
-    static_cast<void>(r5);
-    static_cast<void>(r6);
+    ChildOutcomeTracker shipTr;
+    ChildVerifyVoidOrNotFound(shipTr, NT::InvokeShipAssertMsgA(0x00000003U, 0U, "cbnt_w5_ship_a"), "ShipAssertMsgA_1");
+    ChildVerifyVoidOrNotFound(shipTr, NT::InvokeShipAssertMsgA(0x00000004U, 1U, nullptr), "ShipAssertMsgA_2");
+    ChildVerifyVoidOrNotFound(shipTr, NT::InvokeShipAssertMsgW(0x00000005U, 0U, L"cbnt_w5_ship_w"), "ShipAssertMsgW_1");
+    ChildVerifyVoidOrNotFound(shipTr, NT::InvokeShipAssertMsgW(0x00000006U, 1U, nullptr), "ShipAssertMsgW_2");
 }
 
 void RunShipAssertsGuarded() noexcept
@@ -929,10 +923,10 @@ int ChildW5NtLtLdrGlobal()
     };
     void* dllCookie = nullptr;
     const auto rAddDir = NT::InvokeLdrAddDllDirectory(&sysDirUs, &dllCookie);
-    ChildVerifyNtOkOrNotFound(tr, rAddDir, "LdrAddDllDirectory");
+    ChildCheckNtOk(tr, rAddDir, "LdrAddDllDirectory");
     if (rAddDir.has_value() && *rAddDir >= 0 && dllCookie != nullptr)
     {
-        ChildVerifyNtOkOrNotFound(tr, NT::InvokeLdrRemoveDllDirectory(dllCookie), "LdrRemoveDllDirectory_Valid");
+        ChildCheckNtOk(tr, NT::InvokeLdrRemoveDllDirectory(dllCookie), "LdrRemoveDllDirectory_Valid");
     }
     else
     {
@@ -940,11 +934,7 @@ int ChildW5NtLtLdrGlobal()
     }
 
     // 2. LdrSetDefaultDllDirectories / LdrSetDllDirectory / LdrGetDllDirectory round-trip
-    ChildVerifyStatusZeroOrNegOrNotFound(
-        tr,
-        NT::InvokeLdrSetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_DEFAULT_DIRS),
-        "LdrSetDefaultDllDirectories");
-    ChildVerifyStatusZeroOneOrNegOrNotFound(
+    ChildCheckNtOk(
         tr,
         NT::InvokeLdrSetDllDirectory(std::bit_cast<const wchar_t*>(&sysDirUs)),
         "LdrSetDllDirectory_Set");
@@ -954,23 +944,27 @@ int ChildW5NtLtLdrGlobal()
         static_cast<std::uint16_t>(gotDirBuf.size() * sizeof(wchar_t)),
         gotDirBuf.data()
     };
-    ChildVerifyStatusZeroOrNegOrNotFound(tr, NT::InvokeLdrGetDllDirectory(&gotDirUs), "LdrGetDllDirectory_Full");
+    ChildCheckNtOk(tr, NT::InvokeLdrGetDllDirectory(&gotDirUs), "LdrGetDllDirectory_Full");
     wchar_t emptyDirBuf[] = L"";
     NT::UnicodeString emptyDirUs{ 0U, static_cast<std::uint16_t>(sizeof(emptyDirBuf)), emptyDirBuf };
-    ChildVerifyStatusZeroOneOrNegOrNotFound(
+    ChildCheckNtOk(
         tr,
         NT::InvokeLdrSetDllDirectory(std::bit_cast<const wchar_t*>(&emptyDirUs)),
         "LdrSetDllDirectory_Clear");
+    ChildCheckNtOk(
+        tr,
+        NT::InvokeLdrSetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_DEFAULT_DIRS),
+        "LdrSetDefaultDllDirectories");
 
     // 3. Loader lock acquire + release round-trip
     std::uint32_t lockDisp = 0U;
     ULongPtr lockCookie = 0U;
     const auto rLock = NT::InvokeLdrLockLoaderLock(0U, &lockDisp, &lockCookie);
-    ChildVerifyNtOkOrNotFound(tr, rLock, "LdrLockLoaderLock");
+    ChildCheckNtOk(tr, rLock, "LdrLockLoaderLock");
     if (rLock.has_value() && *rLock >= 0)
     {
         tr.VerifyCond(lockDisp == 1U, "LdrLockLoaderLock_DispLocked");
-        ChildVerifyNtOkOrNotFound(tr, NT::InvokeLdrUnlockLoaderLock(0U, lockCookie), "LdrUnlockLoaderLock");
+        ChildCheckNtOk(tr, NT::InvokeLdrUnlockLoaderLock(0U, lockCookie), "LdrUnlockLoaderLock");
     }
 
     // 4. LdrRegisterDllNotification + LdrLoadDll / LdrAddRefDll / LdrDisableThreadCalloutsForDll / LdrUnloadDll
@@ -981,7 +975,7 @@ int ChildW5NtLtLdrGlobal()
         std::bit_cast<ULongPtr>(&Wave5Callbacks::LdrDllNotifCb),
         std::bit_cast<ULongPtr>(&notifHits),
         &notifCookie);
-    ChildVerifyNtOkOrNotFound(tr, rRegNotif, "LdrRegisterDllNotification");
+    ChildCheckNtOk(tr, rRegNotif, "LdrRegisterDllNotification");
 
     wchar_t verDllName[] = L"version.dll";
     NT::UnicodeString verUs{
@@ -995,7 +989,7 @@ int ChildW5NtLtLdrGlobal()
     {
         const auto added = NT::InvokeLdrAddRefDll(0U, verMod);
         tr.VerifyEq(added, 0, "LdrAddRefDll_Valid");
-        ChildVerifyNtOkOrNotFound(tr, NT::InvokeLdrDisableThreadCalloutsForDll(verMod), "LdrDisableThreadCalloutsForDll_Valid");
+        ChildCheckNtOk(tr, NT::InvokeLdrDisableThreadCalloutsForDll(verMod), "LdrDisableThreadCalloutsForDll_Valid");
         if (added && *added == 0)
         {
             tr.VerifyEq(NT::InvokeLdrUnloadDll(verMod), 0, "Release added reference");
@@ -1010,15 +1004,15 @@ int ChildW5NtLtLdrGlobal()
 
     if (rRegNotif.has_value() && *rRegNotif >= 0 && notifCookie != nullptr)
     {
-        ChildVerifyNtOkOrNotFound(
+        ChildCheckNtOk(
             tr,
             NT::InvokeLdrUnregisterDllNotification(std::bit_cast<ULongPtr>(notifCookie)),
             "LdrUnregisterDllNotification");
     }
 
     // 5. Global loader policy / MUI / shim / hotpatch / implicit path options
-    ChildVerifyStatusZeroOrNegOrNotFound(tr, NT::InvokeLdrSetMUICacheType(0U), "LdrSetMUICacheType");
-    ChildVerifyStatusZeroOrNegOrNotFound(
+    ChildVerifyNtErrOrNotFound(tr, NT::InvokeLdrSetMUICacheType(0xFFFFFFFFU), "LdrSetMUICacheType[bad_flags]");
+    ChildCheckNtOk(
         tr,
         NT::InvokeLdrSetAppCompatDllRedirectionCallback(0U, nullptr, nullptr),
         "LdrSetAppCompatDllRedirectionCallback");
@@ -1026,11 +1020,11 @@ int ChildW5NtLtLdrGlobal()
         tr,
         NT::InvokeLdrSetDllManifestProber(nullptr, nullptr, nullptr),
         "LdrSetDllManifestProber");
-    ChildVerifyStatusZeroOrNegOrNotFound(
+    ChildCheckNtOk(
         tr,
         NT::InvokeLdrUpdatePackageSearchPath(nullptr),
         "LdrUpdatePackageSearchPath");
-    ChildVerifyStatusZeroOrNegOrNotFound(
+    ChildCheckNtOk(
         tr,
         NT::InvokeLdrInitShimEngineDynamic(0U, 0U),
         "LdrInitShimEngineDynamic");
@@ -1045,7 +1039,7 @@ int ChildW5NtLtLdrGlobal()
 
     {
         Fix::ScopedRestrictedThreadToken restricted;
-        ChildVerifyStatusZeroOrNegOrNotFound(tr, NT::InvokeLdrHotPatchNotify(nullptr), "LdrHotPatchNotify");
+        ChildVerifyNtErrOrNotFound(tr, NT::InvokeLdrHotPatchNotify(nullptr), "LdrHotPatchNotify");
     }
 
     return tr.ExitCode();
@@ -1075,7 +1069,7 @@ int ChildW5NtLtTpGlobal()
 
     ChildVerifyVoidOrNotFound(tr, NT::InvokeTpSetDefaultPoolMaxThreads(64U), "TpSetDefaultPoolMaxThreads");
     TP_POOL_STACK_INFORMATION dsi{ 0U, 0U };
-    ChildVerifyStatusZeroOrNegOrNotFound(
+    ChildCheckNtOk(
         tr,
         NT::InvokeTpSetDefaultPoolStackInformation(&dsi),
         "TpSetDefaultPoolStackInformation");
@@ -1102,7 +1096,7 @@ int ChildW5NtLtDbgCsrEtw()
     {
         Fix::ScopedRestrictedThreadToken restricted;
         alignas(16) std::array<std::uint8_t, 512> csrMsg1{};
-        ChildVerifyStatusZeroOrNegOrNotFound(
+        ChildVerifyNtErrOrNotFound(
             tr,
             NT::InvokeCsrClientCallServer(
                 csrMsg1.data(),
@@ -1111,7 +1105,7 @@ int ChildW5NtLtDbgCsrEtw()
                 8U),
             "CsrClientCallServer_InvalidDll1");
         alignas(16) std::array<std::uint8_t, 512> csrMsg2{};
-        ChildVerifyStatusZeroOrNegOrNotFound(
+        ChildVerifyNtErrOrNotFound(
             tr,
             NT::InvokeCsrClientCallServer(
                 csrMsg2.data(),
@@ -1131,7 +1125,7 @@ int ChildW5NtLtDbgCsrEtw()
         static_cast<void>(RunDbgPromptGuarded());
         ChildVerifyVoidOrNotFound(tr, NT::InvokeDbgSetDebugFilterState(0x65U, 3U, 0U), "DbgSetDebugFilterState");
 
-        ChildVerifyStatusZeroOrNegOrNotFound(tr, NT::InvokeDbgUiConnectToDbg(), "DbgUiConnectToDbg");
+        ChildCheckNtOk(tr, NT::InvokeDbgUiConnectToDbg(), "DbgUiConnectToDbg");
         ChildVerifyVoidOrNotFound(tr, NT::InvokeDbgUiGetThreadDebugObject(), "DbgUiGetThreadDebugObject");
         ChildVerifyVoidOrNotFound(tr, NT::InvokeDbgUiSetThreadDebugObject(0U), "DbgUiSetThreadDebugObject");
         NT::ClientId cidZ{};
@@ -1166,9 +1160,9 @@ int ChildW5NtLtDbgCsrEtw()
         RunShipAssertsGuarded();
 
         // 5. WerReportSQMEvent + WerReportExceptionWorker (dedicated thread with VirtualAlloc block!)
-        ChildVerifyStatusZeroOrNegOrNotFound(
+        ChildVerifyNtErrOrNotFound(
             tr,
-            NT::InvokeWerReportSQMEvent(nullptr, 0U, 0U, 0U),
+            NT::InvokeWerReportSQMEvent(nullptr, 0U, 6U, 0U),
             "WerReportSQMEvent");
         if (void* werMem = ::VirtualAlloc(nullptr, 4096U, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE); werMem != nullptr)
         {
@@ -1197,17 +1191,17 @@ int ChildW5NtLtDbgCsrEtw()
         ChildVerifyVoidOrNotFound(tr, NT::InvokeWinSqmCommonDatapointSetString(1U, L"cbnt1", 0U), "WinSqmCommonDatapointSetString_1");
         ChildVerifyVoidOrNotFound(tr, NT::InvokeWinSqmCommonDatapointSetString(2U, L"cbnt2", 1U), "WinSqmCommonDatapointSetString_2");
 
-        ChildVerifyStatusZeroOrNegOrNotFound(tr, NT::InvokeWinSqmCheckEscalationAddToStreamEx(0U, 0U, 0U, 0U, 0U), "WinSqmCheckEscalationAddToStreamEx_1");
-        ChildVerifyStatusZeroOrNegOrNotFound(tr, NT::InvokeWinSqmCheckEscalationAddToStreamEx(1U, 1U, 0U, 0U, 0U), "WinSqmCheckEscalationAddToStreamEx_2");
-        ChildVerifyStatusZeroOrNegOrNotFound(tr, NT::InvokeWinSqmCheckEscalationSetDWORD(0U, 1U, 10U, 0U), "WinSqmCheckEscalationSetDWORD_1");
-        ChildVerifyStatusZeroOrNegOrNotFound(tr, NT::InvokeWinSqmCheckEscalationSetDWORD(0U, 2U, 20U, 1U), "WinSqmCheckEscalationSetDWORD_2");
-        ChildVerifyStatusZeroOrNegOrNotFound(tr, NT::InvokeWinSqmCheckEscalationSetDWORD64(0U, 1U, 100ULL, 0U), "WinSqmCheckEscalationSetDWORD64_1");
-        ChildVerifyStatusZeroOrNegOrNotFound(tr, NT::InvokeWinSqmCheckEscalationSetDWORD64(0U, 2U, 200ULL, 1U), "WinSqmCheckEscalationSetDWORD64_2");
-        ChildVerifyStatusZeroOrNegOrNotFound(tr, NT::InvokeWinSqmCheckEscalationSetString(0U, 1U, L"cbnt", 0U), "WinSqmCheckEscalationSetString_1");
-        ChildVerifyStatusZeroOrNegOrNotFound(tr, NT::InvokeWinSqmCheckEscalationSetString(0U, 2U, L"w5", 1U), "WinSqmCheckEscalationSetString_2");
-        ChildVerifyStatusZeroOneOrNegOrNotFound(tr, NT::InvokeWinSqmSetEscalationInfo(0U, 0U, 0U, 0U), "WinSqmSetEscalationInfo_1");
-        ChildVerifyStatusZeroOneOrNegOrNotFound(tr, NT::InvokeWinSqmSetEscalationInfo(1U, 0U, 0U, 0U), "WinSqmSetEscalationInfo_2");
-        ChildVerifyStatusZeroOrNegOrNotFound(tr, NT::InvokeWinSqmEventWrite(0U, 0U, 0U), "WinSqmEventWrite");
+        ChildCheckNtOk(tr, NT::InvokeWinSqmCheckEscalationAddToStreamEx(0U, 0U, 0U, 0U, 0U), "WinSqmCheckEscalationAddToStreamEx_1");
+        ChildCheckNtOk(tr, NT::InvokeWinSqmCheckEscalationAddToStreamEx(1U, 1U, 0U, 0U, 0U), "WinSqmCheckEscalationAddToStreamEx_2");
+        ChildCheckNtOk(tr, NT::InvokeWinSqmCheckEscalationSetDWORD(0U, 1U, 10U, 0U), "WinSqmCheckEscalationSetDWORD_1");
+        ChildCheckNtOk(tr, NT::InvokeWinSqmCheckEscalationSetDWORD(0U, 2U, 20U, 1U), "WinSqmCheckEscalationSetDWORD_2");
+        ChildCheckNtOk(tr, NT::InvokeWinSqmCheckEscalationSetDWORD64(0U, 1U, 100ULL, 0U), "WinSqmCheckEscalationSetDWORD64_1");
+        ChildCheckNtOk(tr, NT::InvokeWinSqmCheckEscalationSetDWORD64(0U, 2U, 200ULL, 1U), "WinSqmCheckEscalationSetDWORD64_2");
+        ChildCheckNtOk(tr, NT::InvokeWinSqmCheckEscalationSetString(0U, 1U, L"cbnt", 0U), "WinSqmCheckEscalationSetString_1");
+        ChildCheckNtOk(tr, NT::InvokeWinSqmCheckEscalationSetString(0U, 2U, L"w5", 1U), "WinSqmCheckEscalationSetString_2");
+        ChildCheckNtOk(tr, NT::InvokeWinSqmSetEscalationInfo(0U, 0U, 0U, 0U), "WinSqmSetEscalationInfo_1");
+        ChildCheckNtOk(tr, NT::InvokeWinSqmSetEscalationInfo(1U, 0U, 0U, 0U), "WinSqmSetEscalationInfo_2");
+        ChildCheckNtOk(tr, NT::InvokeWinSqmEventWrite(0U, 0U, 0U), "WinSqmEventWrite");
     }
 
     return tr.ExitCode();
@@ -1280,7 +1274,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, Ordinal8AndAlpcCompletionListLifecycle)
 
     alignas(16) std::array<std::uint32_t, 64> attrBuf{};
     SizeT initReqSize = 0U;
-    ExpectNtOkOrNotFound(
+    CheckNtOk(
         NT::InvokeAlpcInitializeMessageAttribute(
             msgAttrFlags,
             attrBuf.data(),
@@ -1293,11 +1287,11 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, Ordinal8AndAlpcCompletionListLifecycle)
     const auto secAttrPtr = NT::InvokeAlpcGetMessageAttribute(
         std::bit_cast<ULongPtr>(attrBuf.data()),
         kAlpcMsgAttrSecurity);
-    ExpectPtrNonNullOrNotFound(secAttrPtr, "AlpcGetMessageAttribute_Sec");
+    CheckPtrNonNull(secAttrPtr, "AlpcGetMessageAttribute_Sec");
     const auto ctxAttrPtr = NT::InvokeAlpcGetMessageAttribute(
         std::bit_cast<ULongPtr>(attrBuf.data()),
         kAlpcMsgAttrContext);
-    ExpectPtrNonNullOrNotFound(ctxAttrPtr, "AlpcGetMessageAttribute_Ctx");
+    CheckPtrNonNull(ctxAttrPtr, "AlpcGetMessageAttribute_Ctx");
     ExpectPtrNullOrNotFound(
         NT::InvokeAlpcGetMessageAttribute(std::bit_cast<ULongPtr>(attrBuf.data()), kAlpcMsgAttrHandle),
         "AlpcGetMessageAttribute_Unallocated");
@@ -1316,7 +1310,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, Ordinal8AndAlpcCompletionListLifecycle)
 
     NtHandle rawPort = nullptr;
     const auto rPort = NT::InvokeNtAlpcCreatePort(&rawPort, nullptr, &portAttr);
-    ExpectNtOkOrNotFound(rPort, "NtAlpcCreatePort_ForCL");
+    CheckNtOk(rPort, "NtAlpcCreatePort_ForCL");
     ScopedNtHandle hPort(rawPort);
 
     Fix::ScopedVirtualBuffer clMem(65536U, PAGE_READWRITE);
@@ -1374,14 +1368,14 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, Ordinal8AndAlpcCompletionListLifecycle)
             std::bit_cast<ULongPtr>(&lastCbId)),
         "AlpcGetCompletionListLastMessageInformation");
     void* outClMsg = nullptr;
-    ExpectNtOkOrNotFound(
+    CheckNtOk(
         NT::InvokeAlpcGetMessageFromCompletionList(activeCl, &outClMsg),
         "AlpcGetMessageFromCompletionList");
     ExpectVoidOkOrNotFound(
         NT::InvokeAlpcGetOutstandingCompletionListMessageCount(activeCl),
         "AlpcGetOutstandingCompletionListMessageCount");
     std::array<std::uint8_t, 64> msgAttrScratch{};
-    ExpectNtOkOrNotFound(
+    CheckNtOk(
         NT::InvokeAlpcGetCompletionListMessageAttributes(
             std::bit_cast<ULongPtr>(dummyCl.data()),
             std::bit_cast<ULongPtr>(msgAttrScratch.data())),
@@ -1389,7 +1383,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, Ordinal8AndAlpcCompletionListLifecycle)
     ExpectVoidOkOrNotFound(
         NT::InvokeAlpcFreeCompletionListMessage(std::bit_cast<ULongPtr>(dummyCl.data()), dummyCl.data() + 1),
         "AlpcFreeCompletionListMessage");
-    ExpectNtOkOrNotFound(
+    CheckNtOk(
         NT::InvokeAlpcUnregisterCompletionListWorkerThread(activeCl),
         "AlpcUnregisterCompletionListWorkerThread");
 
@@ -1449,7 +1443,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, CsrCaptureBuffersAndPrefixTableLifecycle)
             NT::InvokeCsrVerifyRegion(cap.Get(), 32U),
             "CsrVerifyRegion_CsrBuf");
 
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeCsrCaptureMessageMultiUnicodeStringsInPlace(cap.Ptr(), 0U, 0U),
             "CsrCaptureMessageMultiUnicodeStringsInPlace_Zero");
     }
@@ -1462,7 +1456,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, CsrCaptureBuffersAndPrefixTableLifecycle)
         NT::UnicodeString us2{ 12U, 14U, s2Buf };
         std::array<NT::UnicodeString*, 2> usArr{ &us1, &us2 };
         ScopedCsrCaptureBuffer capMulti(nullptr);
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeCsrCaptureMessageMultiUnicodeStringsInPlace(
                 capMulti.Ptr(),
                 2U,
@@ -1516,10 +1510,10 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, CsrCaptureBuffersAndPrefixTableLifecycle)
     LocalPrefixTableEntry ent2{};
     LocalPrefixTableEntry entDup{};
 
-    ExpectLowByteTrueOrNotFound(
+    CheckLowByteTrue(
         NT::InvokePfxInsertPrefix(&pfxTable, &aPfx1, &ent1),
         "PfxInsertPrefix_1");
-    ExpectLowByteTrueOrNotFound(
+    CheckLowByteTrue(
         NT::InvokePfxInsertPrefix(&pfxTable, &aPfx2, &ent2),
         "PfxInsertPrefix_2");
     ExpectLowByteFalseOrNotFound(
@@ -1637,25 +1631,25 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, EtwProviderLifecycleAndTraceGuids)
         GUID origAct{};
         GUID createdAct{};
         GUID verifyAct{};
-        ExpectWin32OkOrNotFound(NT::InvokeEtwEventActivityIdControl(kEtwActGetId, &origAct), "EtwEventActivityIdControl_Get");
-        ExpectWin32OkOrNotFound(NT::InvokeEtwEventActivityIdControl(kEtwActCreateId, &createdAct), "EtwEventActivityIdControl_Create");
+        CheckWin32Ok(NT::InvokeEtwEventActivityIdControl(kEtwActGetId, &origAct), "EtwEventActivityIdControl_Get");
+        CheckWin32Ok(NT::InvokeEtwEventActivityIdControl(kEtwActCreateId, &createdAct), "EtwEventActivityIdControl_Create");
         EXPECT_TRUE(
             createdAct.Data1 != 0U || createdAct.Data2 != 0U || createdAct.Data3 != 0U ||
             createdAct.Data4[0] != 0U || createdAct.Data4[7] != 0U);
-        ExpectWin32OkOrNotFound(NT::InvokeEtwEventActivityIdControl(kEtwActSetId, &createdAct), "EtwEventActivityIdControl_Set");
-        ExpectWin32OkOrNotFound(NT::InvokeEtwEventActivityIdControl(kEtwActGetId, &verifyAct), "EtwEventActivityIdControl_Verify");
+        CheckWin32Ok(NT::InvokeEtwEventActivityIdControl(kEtwActSetId, &createdAct), "EtwEventActivityIdControl_Set");
+        CheckWin32Ok(NT::InvokeEtwEventActivityIdControl(kEtwActGetId, &verifyAct), "EtwEventActivityIdControl_Verify");
         EXPECT_EQ(std::memcmp(&createdAct, &verifyAct, sizeof(GUID)), 0);
-        ExpectWin32OkOrNotFound(NT::InvokeEtwEventActivityIdControl(kEtwActSetId, &origAct), "EtwEventActivityIdControl_Restore");
+        CheckWin32Ok(NT::InvokeEtwEventActivityIdControl(kEtwActSetId, &origAct), "EtwEventActivityIdControl_Restore");
         ExpectWin32ErrOrNotFound(NT::InvokeEtwEventActivityIdControl(99U, &verifyAct), "EtwEventActivityIdControl_InvalidCode");
 
         // All EtwEventWrite* variants (positive on live regHandle + negative on 0ULL)
-        ExpectWin32OkOrNotFound(NT::InvokeEtwEventWrite(regH, &desc, 1U, &dataDesc), "EtwEventWrite_Live");
+        CheckWin32Ok(NT::InvokeEtwEventWrite(regH, &desc, 1U, &dataDesc), "EtwEventWrite_Live");
         ExpectWin32ErrOrNotFound(NT::InvokeEtwEventWrite(0ULL, &desc, 0U, nullptr), "EtwEventWrite_Zero");
 
-        ExpectWin32OkOrNotFound(
+        CheckWin32Ok(
             NT::InvokeEtwEventWriteEx(regH, &desc, 0ULL, 0U, &createdAct, nullptr, 1U, &dataDesc),
             "EtwEventWriteEx_Live");
-        ExpectWin32OkOrNotFound(
+        CheckWin32Ok(
             NT::InvokeEtwEventWriteFull(regH, &desc, 0U, &createdAct, nullptr, 1U, &dataDesc),
             "EtwEventWriteFull_Live");
         ExpectValInOrNotFound(
@@ -1666,10 +1660,10 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, EtwProviderLifecycleAndTraceGuids)
             NT::InvokeEtwEventWriteEndScenario(regH, &desc, 0U, nullptr),
             { 0ULL, 6ULL, 50ULL, 87ULL },
             "EtwEventWriteEndScenario_Live");
-        ExpectWin32OkOrNotFound(
+        CheckWin32Ok(
             NT::InvokeEtwEventWriteString(regH, 4U, 1ULL, L"CbntWave5EtwString"),
             "EtwEventWriteString_Live");
-        ExpectWin32OkOrNotFound(
+        CheckWin32Ok(
             NT::InvokeEtwEventWriteTransfer(regH, &desc, &createdAct, &origAct, 1U, &dataDesc),
             "EtwEventWriteTransfer_Live");
 
@@ -1695,7 +1689,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, EtwProviderLifecycleAndTraceGuids)
 
         // Explicit EtwEventUnregister on live handle + boundary on 0ULL
         const std::uint64_t relH = etw.Release();
-        ExpectWin32OkOrNotFound(NT::InvokeEtwEventUnregister(relH), "EtwEventUnregister_Live");
+        CheckWin32Ok(NT::InvokeEtwEventUnregister(relH), "EtwEventUnregister_Live");
         ExpectValInOrNotFound(NT::InvokeEtwEventUnregister(0ULL), { 0ULL, 6ULL, 87ULL }, "EtwEventUnregister_Zero");
     }
 
@@ -1712,10 +1706,10 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, EtwProviderLifecycleAndTraceGuids)
             nullptr,
             nullptr,
             &regA);
-        ExpectWin32OkOrNotFound(rA, "EtwRegisterTraceGuidsA");
+        CheckWin32Ok(rA, "EtwRegisterTraceGuidsA");
         if (rA.has_value() && *rA == 0U && regA != 0ULL)
         {
-            ExpectWin32OkOrNotFound(NT::InvokeEtwUnregisterTraceGuids(regA), "EtwUnregisterTraceGuids_A");
+            CheckWin32Ok(NT::InvokeEtwUnregisterTraceGuids(regA), "EtwUnregisterTraceGuids_A");
         }
 
         LocalTraceGuidRegistration tgrW{ &classicGuid, nullptr };
@@ -1729,13 +1723,13 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, EtwProviderLifecycleAndTraceGuids)
             nullptr,
             nullptr,
             &regW);
-        ExpectWin32OkOrNotFound(rW, "EtwRegisterTraceGuidsW");
+        CheckWin32Ok(rW, "EtwRegisterTraceGuidsW");
 
         // EtwCreateTraceInstanceId (need >= 2: positive on active tgrW.regHandle + negative on nullptr)
         LocalEventInstanceInfo instInfo{};
         if (rW.has_value() && *rW == 0U && tgrW.regHandle != nullptr)
         {
-            ExpectWin32OkOrNotFound(
+            CheckWin32Ok(
                 NT::InvokeEtwCreateTraceInstanceId(tgrW.regHandle, &instInfo),
                 "EtwCreateTraceInstanceId_Valid");
         }
@@ -1767,7 +1761,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, EtwProviderLifecycleAndTraceGuids)
 
         if (rW.has_value() && *rW == 0U && regW != 0ULL)
         {
-            ExpectWin32OkOrNotFound(NT::InvokeEtwUnregisterTraceGuids(regW), "EtwUnregisterTraceGuids_W");
+            CheckWin32Ok(NT::InvokeEtwUnregisterTraceGuids(regW), "EtwUnregisterTraceGuids_W");
         }
     }
 
@@ -1799,7 +1793,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, EtwProviderLifecycleAndTraceGuids)
 
     // C. ETW Process RegGuids, Coverage, Notifications, Thread, CPU Speed
     std::uint32_t covOut = 0U;
-    ExpectLowByteBoolFlagOrNotFound(NT::InvokeEtwCheckCoverage(&covOut), "EtwCheckCoverage");
+    ExpectLowByteFalseOrNotFound(NT::InvokeEtwCheckCoverage(&covOut), "EtwCheckCoverage");
 
     std::uint32_t regGuidsReq = 0U;
     ExpectValInOrNotFound(
@@ -1807,7 +1801,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, EtwProviderLifecycleAndTraceGuids)
         { 0ULL, static_cast<std::uint64_t>(ERROR_INSUFFICIENT_BUFFER), 0xC0000023ULL },
         "EtwEnumerateProcessRegGuids_Size");
     std::vector<std::uint8_t> regGuidsBuf(static_cast<std::size_t>(std::max<std::uint32_t>(regGuidsReq + 4096U, 8192U)), 0U);
-    ExpectWin32OkOrNotFound(
+    CheckWin32Ok(
         NT::InvokeEtwEnumerateProcessRegGuids(
             regGuidsBuf.data(),
             static_cast<std::uint32_t>(regGuidsBuf.size()),
@@ -1825,7 +1819,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, EtwProviderLifecycleAndTraceGuids)
     if (rNotifReg.has_value() && *rNotifReg == 0 && notifRegOut != 0ULL)
     {
         void* notifCtx = nullptr;
-        ExpectWin32OkOrNotFound(
+        CheckWin32Ok(
             NT::InvokeEtwNotificationUnregister(notifRegOut, &notifCtx),
             "EtwNotificationUnregister_Live");
     }
@@ -1853,7 +1847,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, EtwProviderLifecycleAndTraceGuids)
     const auto rEtwTh = NT::InvokeEtwpCreateEtwThread(
         std::bit_cast<void*>(&Wave5Callbacks::EtwSimpleThreadProc),
         &etwThreadRan);
-    ExpectPtrNonNullOrNotFound(rEtwTh, "EtwpCreateEtwThread");
+    CheckPtrNonNull(rEtwTh, "EtwpCreateEtwThread");
     if (rEtwTh.has_value() && *rEtwTh != nullptr)
     {
         Fix::ScopedWinHandle hEtwTh(*rEtwTh);
@@ -1880,13 +1874,13 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, LdrReadOnlyResourcesExportsChecksumAndEnclave
     // 2. LdrGetDllDirectory (need >= 2 total; plus child round-trip)
     std::array<wchar_t, MAX_PATH> dirBuf{};
     NT::UnicodeString dirUs{ 0U, static_cast<std::uint16_t>(dirBuf.size() * sizeof(wchar_t)), dirBuf.data() };
-    ExpectStatusZeroOrNegOrNotFound(NT::InvokeLdrGetDllDirectory(&dirUs), "LdrGetDllDirectory_Query");
+    CheckNtOk(NT::InvokeLdrGetDllDirectory(&dirUs), "LdrGetDllDirectory_Query");
 
     // 3. LdrGetKnownDllSectionHandle (need >= 2: kernel32 positive + nonexistent negative)
     {
         NtHandle rawSec = nullptr;
         const auto rSec = NT::InvokeLdrGetKnownDllSectionHandle(L"kernel32.dll", 0U, &rawSec);
-        ExpectNtOkOrNotFound(rSec, "LdrGetKnownDllSectionHandle_K32");
+        CheckNtOk(rSec, "LdrGetKnownDllSectionHandle_K32");
         ScopedNtHandle hSec(rawSec);
         if (rSec.has_value() && *rSec >= 0)
         {
@@ -1913,7 +1907,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, LdrReadOnlyResourcesExportsChecksumAndEnclave
             &resolvedProc,
             nullptr,
             std::bit_cast<ULongPtr>(&callerIp));
-        ExpectNtOkOrNotFound(rProc, "LdrGetProcedureAddressForCaller_NtClose");
+        CheckNtOk(rProc, "LdrGetProcedureAddressForCaller_NtClose");
         if (rProc.has_value() && *rProc >= 0)
         {
             const FARPROC expected = ::GetProcAddress(hNtDll, "NtClose");
@@ -1935,7 +1929,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, LdrReadOnlyResourcesExportsChecksumAndEnclave
         EXPECT_EQ(missingProc, nullptr);
 
         void* ord8Proc = nullptr;
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeLdrGetProcedureAddressForCaller(
                 hNtDll,
                 nullptr,
@@ -1958,7 +1952,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, LdrReadOnlyResourcesExportsChecksumAndEnclave
             std::vector<LocalLdrEnumResourceEntry> entries(resCount);
             std::uint32_t fillCount = resCount;
             const auto rEnum = NT::InvokeLdrEnumResources(hK32, nullptr, 0U, &fillCount, entries.data());
-            ExpectNtOkOrNotFound(rEnum, "LdrEnumResources_Fill");
+            CheckNtOk(rEnum, "LdrEnumResources_Fill");
             if (rEnum.has_value() && *rEnum >= 0 && fillCount > 0U)
             {
                 EXPECT_NE(entries[0].data, nullptr);
@@ -2052,7 +2046,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, LdrReadOnlyResourcesExportsChecksumAndEnclave
             &outVal,
             sizeof(outVal),
             std::bit_cast<ULongPtr>(&retLen));
-        ExpectNtOkOrNotFound(rOpt, "LdrQueryImageFileKeyOption_Found");
+        CheckNtOk(rOpt, "LdrQueryImageFileKeyOption_Found");
         if (rOpt.has_value() && *rOpt >= 0)
         {
             EXPECT_EQ(outVal, expectedVal);
@@ -2087,7 +2081,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, LdrReadOnlyResourcesExportsChecksumAndEnclave
         ASSERT_TRUE(hNtFile.Valid());
         std::uint16_t chars = 0U;
         const auto rChk = NT::InvokeLdrVerifyImageMatchesChecksum(hNtFile.Get(), nullptr, 0U, &chars);
-        ExpectNtOkOrNotFound(rChk, "LdrVerifyImageMatchesChecksum_NtDll");
+        CheckNtOk(rChk, "LdrVerifyImageMatchesChecksum_NtDll");
         if (rChk.has_value() && *rChk >= 0)
         {
             EXPECT_NE(static_cast<std::uint32_t>(chars) & static_cast<std::uint32_t>(IMAGE_FILE_DLL), 0U);
@@ -2176,26 +2170,26 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, ThreadPoolFullPrivatePoolAndCallbackLifecycle
     // 1. Private TpAllocPool + TpAllocCleanupGroup + pool configuration
     void* tpPool = nullptr;
     const auto rPool = NT::InvokeTpAllocPool(std::bit_cast<ULongPtr>(&tpPool), nullptr);
-    ExpectNtOkOrNotFound(rPool, "TpAllocPool");
+    CheckNtOk(rPool, "TpAllocPool");
     ASSERT_NE(tpPool, nullptr);
 
     TP_POOL_STACK_INFORMATION stackInfo{ 0U, 0U };
-    ExpectNtOkOrNotFound(NT::InvokeTpSetPoolStackInformation(tpPool, &stackInfo), "TpSetPoolStackInformation");
-    ExpectNtOkOrNotFound(NT::InvokeTpSetPoolMinThreads(tpPool, 1U), "TpSetPoolMinThreads");
+    CheckNtOk(NT::InvokeTpSetPoolStackInformation(tpPool, &stackInfo), "TpSetPoolStackInformation");
+    CheckNtOk(NT::InvokeTpSetPoolMinThreads(tpPool, 1U), "TpSetPoolMinThreads");
     ExpectVoidOkOrNotFound(
-        NT::InvokeTpSetPoolMaxThreads(tpPool, std::bit_cast<void*>(static_cast<std::uintptr_t>(4U))),
+        NT::InvokeTpSetPoolMaxThreads(tpPool, 4U),
         "TpSetPoolMaxThreads");
     ExpectVoidOkOrNotFound(
-        NT::InvokeTpSetPoolMaxThreadsSoftLimit(tpPool, std::bit_cast<void*>(static_cast<std::uintptr_t>(4U))),
+        NT::InvokeTpSetPoolMaxThreadsSoftLimit(tpPool, 4U),
         "TpSetPoolMaxThreadsSoftLimit");
-    ExpectNtOkOrNotFound(NT::InvokeTpSetPoolThreadBasePriority(tpPool, nullptr), "TpSetPoolThreadBasePriority");
+    CheckNtOk(NT::InvokeTpSetPoolThreadBasePriority(tpPool, nullptr), "TpSetPoolThreadBasePriority");
     ExpectStatusZeroOrNegOrNotFound(NT::InvokeTpSetPoolThreadCpuSets(tpPool, nullptr, 0U), "TpSetPoolThreadCpuSets");
-    ExpectNtOkOrNotFound(
+    CheckNtOk(
         NT::InvokeTpSetPoolWorkerThreadIdleTimeout(tpPool, static_cast<std::uint64_t>(-100000000LL)),
         "TpSetPoolWorkerThreadIdleTimeout");
 
     void* tpCg = nullptr;
-    ExpectNtOkOrNotFound(NT::InvokeTpAllocCleanupGroup(&tpCg), "TpAllocCleanupGroup");
+    CheckNtOk(NT::InvokeTpAllocCleanupGroup(&tpCg), "TpAllocCleanupGroup");
     ASSERT_NE(tpCg, nullptr);
 
     TP_CALLBACK_ENVIRON cbEnvPoolOnly{};
@@ -2224,7 +2218,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, ThreadPoolFullPrivatePoolAndCallbackLifecycle
         st.doneEvent = doneEv.Get();
 
         void* tpWork = nullptr;
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeTpAllocWork(&tpWork, std::bit_cast<void*>(&Wave5Callbacks::TpWorkCompletionCb), &st, &cbEnvPoolOnly),
             "TpAllocWork");
         ASSERT_NE(tpWork, nullptr);
@@ -2266,7 +2260,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, ThreadPoolFullPrivatePoolAndCallbackLifecycle
     {
         Fix::ScopedSyncEvent simpleEv(true, false);
         ASSERT_TRUE(simpleEv.Valid());
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeTpSimpleTryPost(
                 std::bit_cast<void*>(&Wave5Callbacks::TpSimpleCb),
                 simpleEv.Get(),
@@ -2280,7 +2274,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, ThreadPoolFullPrivatePoolAndCallbackLifecycle
         Fix::ScopedSyncEvent tmrEv(true, false);
         ASSERT_TRUE(tmrEv.Valid());
         void* tpTimer = nullptr;
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeTpAllocTimer(&tpTimer, std::bit_cast<void*>(&Wave5Callbacks::TpTimerSignalCb), tmrEv.Get(), &cbEnvPoolOnly),
             "TpAllocTimer");
         ASSERT_NE(tpTimer, nullptr);
@@ -2288,7 +2282,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, ThreadPoolFullPrivatePoolAndCallbackLifecycle
         LARGE_INTEGER farDue{};
         farDue.QuadPart = -600000000LL; // 60s relative
         ExpectVoidOkOrNotFound(NT::InvokeTpSetTimer(tpTimer, &farDue, 0U, 0U), "TpSetTimer_Far");
-        ExpectLowByteTrueOrNotFound(NT::InvokeTpIsTimerSet(tpTimer), "TpIsTimerSet_Active");
+        CheckLowByteTrue(NT::InvokeTpIsTimerSet(tpTimer), "TpIsTimerSet_Active");
         ExpectValEqOrNotFound(NT::InvokeTpTimerOutstandingCallbackCount(tpTimer), 0ULL, "TpTimerOutstandingCallbackCount");
 
         // Cancel & verify cleared
@@ -2300,7 +2294,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, ThreadPoolFullPrivatePoolAndCallbackLifecycle
         shortDue.QuadPart = -10000LL;
         ExpectVoidOkOrNotFound(NT::InvokeTpSetTimer(tpTimer, &shortDue, 0U, 0U), "TpSetTimer_Short");
         EXPECT_EQ(::WaitForSingleObject(tmrEv.Get(), 5000U), WAIT_OBJECT_0);
-        ExpectVoidOkOrNotFound(NT::InvokeTpWaitForTimer(tpTimer, 1U), "TpWaitForTimer");
+        ExpectVoidOkOrNotFound(NT::InvokeTpWaitForTimer(tpTimer, 1), "TpWaitForTimer");
         ExpectVoidOkOrNotFound(NT::InvokeTpReleaseTimer(tpTimer), "TpReleaseTimer");
     }
 
@@ -2312,7 +2306,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, ThreadPoolFullPrivatePoolAndCallbackLifecycle
         ASSERT_TRUE(waitDoneEv.Valid());
 
         void* tpWait = nullptr;
-        ExpectNtOkOrNotFound(
+        CheckNtOk(
             NT::InvokeTpAllocWait(&tpWait, std::bit_cast<void*>(&Wave5Callbacks::TpWaitSignalCb), waitDoneEv.Get(), &cbEnvPoolOnly),
             "TpAllocWait");
         ASSERT_NE(tpWait, nullptr);
@@ -2320,7 +2314,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, ThreadPoolFullPrivatePoolAndCallbackLifecycle
         ExpectVoidOkOrNotFound(NT::InvokeTpSetWait(tpWait, trigEv.Get(), nullptr), "TpSetWait");
         EXPECT_EQ(::WaitForSingleObject(waitDoneEv.Get(), 5000U), WAIT_OBJECT_0);
         ExpectBoolFlagOrNotFound(NT::InvokeTpSetWaitEx(tpWait, nullptr, nullptr, nullptr), "TpSetWaitEx_Disarm");
-        ExpectVoidOkOrNotFound(NT::InvokeTpWaitForWait(tpWait, 1U), "TpWaitForWait");
+        ExpectVoidOkOrNotFound(NT::InvokeTpWaitForWait(tpWait, 1), "TpWaitForWait");
         ExpectVoidOkOrNotFound(NT::InvokeTpReleaseWait(tpWait), "TpReleaseWait");
     }
 
@@ -2345,12 +2339,12 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, ThreadPoolFullPrivatePoolAndCallbackLifecycle
             std::bit_cast<void*>(&Wave5Callbacks::TpIoNoopCb),
             nullptr,
             &cbEnvPoolOnly);
-        ExpectNtOkOrNotFound(rIo, "TpAllocIoCompletion");
+        CheckNtOk(rIo, "TpAllocIoCompletion");
         if (rIo.has_value() && *rIo >= 0 && tpIo != nullptr)
         {
             ExpectVoidOkOrNotFound(NT::InvokeTpStartAsyncIoOperation(tpIo), "TpStartAsyncIoOperation");
             ExpectVoidOkOrNotFound(NT::InvokeTpCancelAsyncIoOperation(tpIo), "TpCancelAsyncIoOperation");
-            ExpectVoidOkOrNotFound(NT::InvokeTpWaitForIoCompletion(tpIo, 1U), "TpWaitForIoCompletion");
+            ExpectVoidOkOrNotFound(NT::InvokeTpWaitForIoCompletion(tpIo, 1), "TpWaitForIoCompletion");
             ExpectVoidOkOrNotFound(NT::InvokeTpReleaseIoCompletion(tpIo), "TpReleaseIoCompletion");
         }
     }
@@ -2367,7 +2361,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, ThreadPoolFullPrivatePoolAndCallbackLifecycle
             std::bit_cast<ULongPtr>(&Wave5Callbacks::TpJobNoopCb),
             0U,
             &cbEnvPoolOnly);
-        ExpectNtOkOrNotFound(rJob, "TpAllocJobNotification");
+        CheckNtOk(rJob, "TpAllocJobNotification");
         if (rJob.has_value() && *rJob >= 0 && tpJob != nullptr)
         {
             ExpectValEqOrNotFound(NT::InvokeTpWaitForJobNotification(tpJob), 0ULL, "TpWaitForJobNotification");
@@ -2376,7 +2370,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, ThreadPoolFullPrivatePoolAndCallbackLifecycle
     }
 
     // 10. TpCaptureCaller & TpCheckTerminateWorker (need >= 2: live non-TP worker + invalid handle)
-    ExpectPtrNonNullOrNotFound(NT::InvokeTpCaptureCaller(0U), "TpCaptureCaller");
+    CheckPtrNonNull(NT::InvokeTpCaptureCaller(0U), "TpCaptureCaller");
     {
         Fix::ScopedSyncEvent stopEv(true, false);
         ASSERT_TRUE(stopEv.Valid());
@@ -2402,9 +2396,9 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, ThreadPoolFullPrivatePoolAndCallbackLifecycle
             std::bit_cast<void*>(&Wave5Callbacks::TpWorkNoopCb),
             nullptr,
             &cbEnvWithCg);
-        ExpectNtOkOrNotFound(rCgWork, "TpAllocWork_ForCleanupGroup");
+        CheckNtOk(rCgWork, "TpAllocWork_ForCleanupGroup");
         // Intentionally owned by tpCg and cleaned up by TpReleaseCleanupGroupMembers!
-        ExpectVoidOkOrNotFound(NT::InvokeTpReleaseCleanupGroupMembers(tpCg, 0U, 0U), "TpReleaseCleanupGroupMembers");
+        ExpectVoidOkOrNotFound(NT::InvokeTpReleaseCleanupGroupMembers(tpCg, 0, nullptr), "TpReleaseCleanupGroupMembers");
     }
 
     ::DestroyThreadpoolEnvironment(&cbEnvWithCg);
@@ -2434,13 +2428,13 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, ApiSetPssNtSbAndWinSqmQueries)
     };
 
     std::uint8_t presentKnown = 0U;
-    ExpectNtOkOrNotFound(
+    CheckNtOk(
         NT::InvokeApiSetQueryApiSetPresence(&knownApiUs, &presentKnown),
         "ApiSetQueryApiSetPresence_Known");
     EXPECT_NE(presentKnown, 0U);
 
     std::uint8_t presentFake = 1U;
-    ExpectNtOkOrNotFound(
+    CheckNtOk(
         NT::InvokeApiSetQueryApiSetPresence(&fakeApiUs, &presentFake),
         "ApiSetQueryApiSetPresence_Fake");
     EXPECT_EQ(presentFake, 0U);
@@ -2475,10 +2469,10 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, ApiSetPssNtSbAndWinSqmQueries)
             ::GetCurrentProcess(),
             std::bit_cast<void*>(static_cast<std::uintptr_t>(1U)),
             0U);
-        ExpectNtOkOrNotFound(rCap, "PssNtCaptureSnapshot");
+        CheckNtOk(rCap, "PssNtCaptureSnapshot");
         if (snap.Valid())
         {
-            ExpectNtOkOrNotFound(NT::InvokePssNtValidateDescriptor(snap.Get(), 0U), "PssNtValidateDescriptor");
+            CheckNtOk(NT::InvokePssNtValidateDescriptor(snap.Get(), 0U), "PssNtValidateDescriptor");
 
             std::array<std::uint8_t, 1024> qBuf{};
             ExpectStatusZeroOrNegOrNotFound(
@@ -2495,7 +2489,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, ApiSetPssNtSbAndWinSqmQueries)
                 "PssNtWalkSnapshot");
 
             ScopedPssNtSnapshot dupSnap;
-            ExpectNtOkOrNotFound(
+            CheckNtOk(
                 NT::InvokePssNtDuplicateSnapshot(
                     ::GetCurrentProcess(),
                     snap.Get(),
@@ -2518,7 +2512,7 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, ApiSetPssNtSbAndWinSqmQueries)
         std::array<std::uintptr_t, 16> sbCtx{};
         sbCtx[1] = std::bit_cast<std::uintptr_t>(sbGuid.data());
         sbCtx[3] = std::bit_cast<std::uintptr_t>(sbZeroTbl.data());
-        ExpectNtOkOrNotFound(NT::InvokeSbSelectProcedure(0U, 0U, sbCtx.data(), nullptr), "SbSelectProcedure");
+        CheckNtOk(NT::InvokeSbSelectProcedure(0U, 0U, sbCtx.data(), nullptr), "SbSelectProcedure");
         ExpectValEqOrNotFound(NT::InvokeSbExecuteProcedure(0U, 0U, sbCtx.data(), nullptr, 0U), 0ULL, "SbExecuteProcedure");
 
         void* sa1 = nullptr;
@@ -2543,14 +2537,14 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, ApiSetPssNtSbAndWinSqmQueries)
 
         ExpectVoidOkOrNotFound(NT::InvokeWinSqmIsOptedIn(), "WinSqmIsOptedIn_1");
         ExpectVoidOkOrNotFound(NT::InvokeWinSqmIsOptedIn(), "WinSqmIsOptedIn_2");
-        ExpectLowByteBoolFlagOrNotFound(NT::InvokeWinSqmIsOptedInEx(0U), "WinSqmIsOptedInEx_1");
-        ExpectLowByteBoolFlagOrNotFound(NT::InvokeWinSqmIsOptedInEx(1U), "WinSqmIsOptedInEx_2");
-        ExpectLowByteBoolFlagOrNotFound(NT::InvokeWinSqmIsSessionDisabled(nullptr), "WinSqmIsSessionDisabled_1");
-        ExpectLowByteBoolFlagOrNotFound(NT::InvokeWinSqmIsSessionDisabled(INVALID_HANDLE_VALUE), "WinSqmIsSessionDisabled_2");
-        ExpectLowByteBoolFlagOrNotFound(NT::InvokeWinSqmEventEnabled(0U, 0U), "WinSqmEventEnabled_1");
-        ExpectLowByteBoolFlagOrNotFound(NT::InvokeWinSqmEventEnabled(1U, 1U), "WinSqmEventEnabled_2");
-        ExpectLowByteBoolFlagOrNotFound(NT::InvokeWinSqmGetEscalationRuleStatus(0U, 0U), "WinSqmGetEscalationRuleStatus_1");
-        ExpectLowByteBoolFlagOrNotFound(NT::InvokeWinSqmGetEscalationRuleStatus(1U, 2U), "WinSqmGetEscalationRuleStatus_2");
+        ExpectValEqOrNotFound(NT::InvokeWinSqmIsOptedInEx(0U), 0U, "WinSqmIsOptedInEx_1");
+        ExpectValEqOrNotFound(NT::InvokeWinSqmIsOptedInEx(1U), 0U, "WinSqmIsOptedInEx_2");
+        ExpectValEqOrNotFound(NT::InvokeWinSqmIsSessionDisabled(nullptr), 1U, "WinSqmIsSessionDisabled_1");
+        ExpectValEqOrNotFound(NT::InvokeWinSqmIsSessionDisabled(INVALID_HANDLE_VALUE), 1U, "WinSqmIsSessionDisabled_2");
+        ExpectValEqOrNotFound(NT::InvokeWinSqmEventEnabled(0U, 0U), 0U, "WinSqmEventEnabled_1");
+        ExpectValEqOrNotFound(NT::InvokeWinSqmEventEnabled(1U, 1U), 0U, "WinSqmEventEnabled_2");
+        ExpectValEqOrNotFound(NT::InvokeWinSqmGetEscalationRuleStatus(0U, 0U), 0U, "WinSqmGetEscalationRuleStatus_1");
+        ExpectValEqOrNotFound(NT::InvokeWinSqmGetEscalationRuleStatus(1U, 2U), 0U, "WinSqmGetEscalationRuleStatus_2");
 
         std::array<std::uint8_t, 64> propBuf{};
         std::uint32_t propSz = static_cast<std::uint32_t>(propBuf.size());
@@ -2688,25 +2682,25 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, NtDllCrtHashFormatScanPathSortStringAndMath)
         std::array<char, 64> aBuf{};
         std::array<wchar_t, 64> wBuf{};
 
-        ExpectPtrNonNullOrNotFound(NT::Invoke_i64toa(-4200000000LL, aBuf.data(), 10), "_i64toa");
+        CheckPtrNonNull(NT::Invoke_i64toa(-4200000000LL, aBuf.data(), 10), "_i64toa");
         EXPECT_STREQ(aBuf.data(), "-4200000000");
-        ExpectPtrNonNullOrNotFound(NT::Invoke_i64tow(-4200000000LL, wBuf.data(), 10), "_i64tow");
+        CheckPtrNonNull(NT::Invoke_i64tow(-4200000000LL, wBuf.data(), 10), "_i64tow");
         EXPECT_STREQ(wBuf.data(), L"-4200000000");
-        ExpectPtrNonNullOrNotFound(NT::Invoke_itoa(-789, aBuf.data(), 10), "_itoa");
+        CheckPtrNonNull(NT::Invoke_itoa(-789, aBuf.data(), 10), "_itoa");
         EXPECT_STREQ(aBuf.data(), "-789");
-        ExpectPtrNonNullOrNotFound(NT::Invoke_itow(-789, wBuf.data(), 10), "_itow");
+        CheckPtrNonNull(NT::Invoke_itow(-789, wBuf.data(), 10), "_itow");
         EXPECT_STREQ(wBuf.data(), L"-789");
-        ExpectPtrNonNullOrNotFound(NT::Invoke_ltoa(255, aBuf.data(), 16), "_ltoa");
+        CheckPtrNonNull(NT::Invoke_ltoa(255, aBuf.data(), 16), "_ltoa");
         EXPECT_STREQ(aBuf.data(), "ff");
-        ExpectPtrNonNullOrNotFound(NT::Invoke_ltow(255, wBuf.data(), 16), "_ltow");
+        CheckPtrNonNull(NT::Invoke_ltow(255, wBuf.data(), 16), "_ltow");
         EXPECT_STREQ(wBuf.data(), L"ff");
-        ExpectPtrNonNullOrNotFound(NT::Invoke_ui64toa(123456789012ULL, aBuf.data(), 10), "_ui64toa");
+        CheckPtrNonNull(NT::Invoke_ui64toa(123456789012ULL, aBuf.data(), 10), "_ui64toa");
         EXPECT_STREQ(aBuf.data(), "123456789012");
-        ExpectPtrNonNullOrNotFound(NT::Invoke_ui64tow(123456789012ULL, wBuf.data(), 10), "_ui64tow");
+        CheckPtrNonNull(NT::Invoke_ui64tow(123456789012ULL, wBuf.data(), 10), "_ui64tow");
         EXPECT_STREQ(wBuf.data(), L"123456789012");
-        ExpectPtrNonNullOrNotFound(NT::Invoke_ultoa(4096U, aBuf.data(), 16), "_ultoa");
+        CheckPtrNonNull(NT::Invoke_ultoa(4096U, aBuf.data(), 16), "_ultoa");
         EXPECT_STREQ(aBuf.data(), "1000");
-        ExpectPtrNonNullOrNotFound(NT::Invoke_ultow(4096U, wBuf.data(), 16), "_ultow");
+        CheckPtrNonNull(NT::Invoke_ultow(4096U, wBuf.data(), 16), "_ultow");
         EXPECT_STREQ(wBuf.data(), L"1000");
     }
 
@@ -2893,11 +2887,11 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, NtDllCrtHashFormatScanPathSortStringAndMath)
     // G. String & Memory operations
     {
         char lowerBuf[] = "CbNt_W5";
-        ExpectPtrNonNullOrNotFound(NT::Invoke_strlwr(lowerBuf), "_strlwr");
+        CheckPtrNonNull(NT::Invoke_strlwr(lowerBuf), "_strlwr");
         EXPECT_STREQ(lowerBuf, "cbnt_w5");
 
         wchar_t upperBuf[] = L"cbnt_w5";
-        ExpectPtrNonNullOrNotFound(NT::Invoke_wcsupr(upperBuf), "_wcsupr");
+        CheckPtrNonNull(NT::Invoke_wcsupr(upperBuf), "_wcsupr");
         EXPECT_STREQ(upperBuf, L"CBNT_W5");
         ExpectValEqOrNotFound(NT::Invoke_wcsicmp(L"CbNt", L"cbnt"), 0ULL, "_wcsicmp_Eq");
 
@@ -2908,19 +2902,17 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, NtDllCrtHashFormatScanPathSortStringAndMath)
         // Overlapping memmove & memmove_s
         std::array<char, 32> mmBuf{};
         std::memcpy(mmBuf.data(), "ABCDEFGH", 9U);
-        ExpectPtrNonNullOrNotFound(NT::Invokememmove(mmBuf.data() + 2, mmBuf.data(), 6U), "memmove_Overlap");
+        CheckPtrNonNull(NT::Invokememmove(mmBuf.data() + 2, mmBuf.data(), 6U), "memmove_Overlap");
         EXPECT_EQ(std::memcmp(mmBuf.data(), "ABABCDEF", 8U), 0);
         ExpectValEqOrNotFound(NT::Invokememmove_s(mmBuf.data(), mmBuf.size(), mmBuf.data() + 2, 6U), 0ULL, "memmove_s");
         EXPECT_EQ(std::memcmp(mmBuf.data(), "ABCDEF", 6U), 0);
 
         alignas(8) std::array<char, 64> catBuf{};
-        ExpectVoidOkOrNotFound(NT::Invokestrcpy(std::bit_cast<ULongPtr>(catBuf.data()), "Hello"), "strcpy");
+        ExpectValEqOrNotFound(NT::Invokestrcpy(catBuf.data(), "Hello"), std::bit_cast<ULongPtr>(catBuf.data()), "strcpy");
         EXPECT_STREQ(catBuf.data(), "Hello");
         const char* const catSuffix = "_NT";
         ExpectValEqOrNotFound(
-            NT::Invokestrcat(
-                std::bit_cast<const std::uint64_t*>(catBuf.data()),
-                std::bit_cast<ULongPtr>(catSuffix)),
+            NT::Invokestrcat(catBuf.data(), catSuffix),
             std::bit_cast<ULongPtr>(catBuf.data()),
             "strcat");
         EXPECT_STREQ(catBuf.data(), "Hello_NT");
@@ -2932,11 +2924,11 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, NtDllCrtHashFormatScanPathSortStringAndMath)
             "strstr");
 
         std::array<wchar_t, 64> wCatBuf{};
-        ExpectPtrNonNullOrNotFound(NT::Invokewcscpy(wCatBuf.data(), L"Wave"), "wcscpy");
+        CheckPtrNonNull(NT::Invokewcscpy(wCatBuf.data(), L"Wave"), "wcscpy");
         EXPECT_STREQ(wCatBuf.data(), L"Wave");
-        ExpectPtrNonNullOrNotFound(NT::Invokewcscat(wCatBuf.data(), L"_5"), "wcscat");
+        CheckPtrNonNull(NT::Invokewcscat(wCatBuf.data(), L"_5"), "wcscat");
         EXPECT_STREQ(wCatBuf.data(), L"Wave_5");
-        ExpectPtrNonNullOrNotFound(NT::Invokewcsncat(wCatBuf.data(), L"_NtDllExtra", 6U), "wcsncat");
+        CheckPtrNonNull(NT::Invokewcsncat(wCatBuf.data(), L"_NtDllExtra", 6U), "wcsncat");
         EXPECT_STREQ(wCatBuf.data(), L"Wave_5_NtDll");
         wchar_t needleW[] = L"_NtDll";
         ExpectValEqOrNotFound(
@@ -2948,17 +2940,17 @@ TEST(Func_Wave5_NtDll_LdrTpEtwCrt, NtDllCrtHashFormatScanPathSortStringAndMath)
     // H. Math exports (11 IEEE-754 double precision checks)
     {
         constexpr double kQuarterPi = 0.7853981633974483;
-        ExpectDoubleNearOrNotFound(NT::Invokeatan(1.0), kQuarterPi, 1e-12, "atan");
-        ExpectDoubleNearOrNotFound(NT::Invokeatan2(1.0, 1.0), kQuarterPi, 1e-12, "atan2");
-        ExpectDoubleNearOrNotFound(NT::Invokeceil(2.25), 3.0, 1e-12, "ceil");
-        ExpectDoubleNearOrNotFound(NT::Invokecos(0.0), 1.0, 1e-12, "cos");
-        ExpectDoubleNearOrNotFound(NT::Invokefabs(-42.5), 42.5, 1e-12, "fabs");
-        ExpectDoubleNearOrNotFound(NT::Invokefloor(2.75), 2.0, 1e-12, "floor");
-        ExpectDoubleNearOrNotFound(NT::Invokelog(2.71828182845904523536), 1.0, 1e-12, "log");
-        ExpectDoubleNearOrNotFound(NT::Invokepow(2.0, 10.0), 1024.0, 1e-12, "pow");
-        ExpectDoubleNearOrNotFound(NT::Invokesin(0.0), 0.0, 1e-12, "sin");
-        ExpectDoubleNearOrNotFound(NT::Invokesqrt(144.0), 12.0, 1e-12, "sqrt");
-        ExpectDoubleNearOrNotFound(NT::Invoketan(0.0), 0.0, 1e-12, "tan");
+        CheckDoubleNear(NT::Invokeatan(1.0), kQuarterPi, 1e-12, "atan");
+        CheckDoubleNear(NT::Invokeatan2(1.0, 1.0), kQuarterPi, 1e-12, "atan2");
+        CheckDoubleNear(NT::Invokeceil(2.25), 3.0, 1e-12, "ceil");
+        CheckDoubleNear(NT::Invokecos(0.0), 1.0, 1e-12, "cos");
+        CheckDoubleNear(NT::Invokefabs(-42.5), 42.5, 1e-12, "fabs");
+        CheckDoubleNear(NT::Invokefloor(2.75), 2.0, 1e-12, "floor");
+        CheckDoubleNear(NT::Invokelog(2.71828182845904523536), 1.0, 1e-12, "log");
+        CheckDoubleNear(NT::Invokepow(2.0, 10.0), 1024.0, 1e-12, "pow");
+        CheckDoubleNear(NT::Invokesin(0.0), 0.0, 1e-12, "sin");
+        CheckDoubleNear(NT::Invokesqrt(144.0), 12.0, 1e-12, "sqrt");
+        CheckDoubleNear(NT::Invoketan(0.0), 0.0, 1e-12, "tan");
     }
 }
 

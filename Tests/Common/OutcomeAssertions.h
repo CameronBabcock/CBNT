@@ -95,6 +95,26 @@ namespace CbNt::Testing
             return ToAuditBits(val);
         }
 
+        template <typename T>
+        [[nodiscard]] constexpr std::uint64_t MaxRepresentableUnsigned64() noexcept
+        {
+            if constexpr (std::is_pointer_v<T> || std::is_unsigned_v<T>)
+            {
+                if constexpr (sizeof(T) == 1U) { return 0xFFULL; }
+                else if constexpr (sizeof(T) == 2U) { return 0xFFFFULL; }
+                else if constexpr (sizeof(T) == 4U) { return 0xFFFFFFFFULL; }
+                else { return 0xFFFFFFFFFFFFFFFFULL; }
+            }
+            else if constexpr (std::is_enum_v<T>)
+            {
+                return MaxRepresentableUnsigned64<std::underlying_type_t<T>>();
+            }
+            else
+            {
+                return 0xFFFFFFFFFFFFFFFFULL;
+            }
+        }
+
         template <typename ErrT>
         [[nodiscard]] inline bool IsExportNotFoundError(const ErrT& err) noexcept
         {
@@ -313,11 +333,28 @@ namespace CbNt::Testing
     inline void ExpectValNe(const std::expected<T, ErrT>& res, const U& unexpected, const char* label = "")
     {
         static_assert(!std::is_void_v<T>, "Use ExpectVoidOk for void results");
+        const std::uint64_t unexpBits = Detail::ToUnsigned64(unexpected);
+        if constexpr ((std::is_unsigned_v<T> || std::is_pointer_v<T>) && sizeof(T) < sizeof(std::uint64_t))
+        {
+            EXPECT_LE(unexpBits, Detail::MaxRepresentableUnsigned64<T>())
+                << label << " tautological ExpectValNe sentinel exceeds return type bit-width";
+        }
         EXPECT_TRUE(res.has_value()) << label;
         if (res.has_value())
         {
-            EXPECT_NE(Detail::ToUnsigned64(*res), Detail::ToUnsigned64(unexpected)) << label;
+            EXPECT_NE(Detail::ToUnsigned64(*res), unexpBits) << label;
         }
+    }
+
+    template <std::uint64_t Unexpected, typename T, typename ErrT>
+    inline void ExpectValNeConst(const std::expected<T, ErrT>& res, const char* label = "")
+    {
+        static_assert(!std::is_void_v<T>, "Use ExpectVoidOk for void results");
+        static_assert(
+            !((std::is_unsigned_v<T> || std::is_pointer_v<T>) && sizeof(T) < sizeof(std::uint64_t)
+                && Unexpected > Detail::MaxRepresentableUnsigned64<T>()),
+            "Tautological ExpectValNeConst sentinel exceeds return type bit-width");
+        ExpectValNe(res, Unexpected, label);
     }
 
     template <typename T, typename ErrT>
@@ -377,6 +414,14 @@ namespace CbNt::Testing
             const DWORD gle = ::GetLastError();
             EXPECT_TRUE(v != 0ULL || gle != 0U) << label << " returned 0 with GetLastError()==0";
         }
+    }
+
+    /// @brief Clears thread last-error immediately before invoking `fn` so stale GLE cannot mask a 0 return.
+    template <typename Fn>
+    inline void ExpectCallNonZeroOrLastError(Fn&& fn, const char* label = "")
+    {
+        ::SetLastError(0U);
+        ExpectNonZeroOrLastError(fn(), label);
     }
 
     template <typename T, typename ErrT>
@@ -666,16 +711,36 @@ namespace CbNt::Testing
         {
             static_assert(!std::is_void_v<T>);
             ++m_checked;
+            const std::uint64_t unexpBits = Detail::ToUnsigned64(unexpected);
+            if constexpr ((std::is_unsigned_v<T> || std::is_pointer_v<T>) && sizeof(T) < sizeof(std::uint64_t))
+            {
+                if (unexpBits > Detail::MaxRepresentableUnsigned64<T>())
+                {
+                    Fail(label, unexpBits, "tautological_sentinel_exceeds_type_width");
+                    return;
+                }
+            }
             if (!res.has_value())
             {
                 Fail(label, 0ULL, "missing_value");
                 return;
             }
             const std::uint64_t v = Detail::ToUnsigned64(*res);
-            if (v == Detail::ToUnsigned64(unexpected))
+            if (v == unexpBits)
             {
                 Fail(label, v, "expected_ne");
             }
+        }
+
+        template <std::uint64_t Unexpected, typename T, typename ErrT>
+        void VerifyNeConst(const std::expected<T, ErrT>& res, const char* label) noexcept
+        {
+            static_assert(!std::is_void_v<T>);
+            static_assert(
+                !((std::is_unsigned_v<T> || std::is_pointer_v<T>) && sizeof(T) < sizeof(std::uint64_t)
+                    && Unexpected > Detail::MaxRepresentableUnsigned64<T>()),
+                "Tautological VerifyNeConst sentinel exceeds return type bit-width");
+            VerifyNe(res, Unexpected, label);
         }
 
         template <typename T, typename ErrT>
@@ -730,6 +795,13 @@ namespace CbNt::Testing
             {
                 Fail(label, 0ULL, "zero_with_gle_0");
             }
+        }
+
+        template <typename Fn>
+        void VerifyCallNonZeroOrLastError(Fn&& fn, const char* label) noexcept
+        {
+            ::SetLastError(0U);
+            VerifyNonZeroOrLastError(fn(), label);
         }
 
         void VerifyCond(bool cond, const char* label) noexcept

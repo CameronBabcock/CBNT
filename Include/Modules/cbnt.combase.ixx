@@ -24,6 +24,7 @@ export import cbnt.layers.core;
 
 export namespace CbNt::Layers::ComBase
 {
+    using ::CbNt::Layers::ComBase::ModernStaWaitContext;
     using ::CbNt::Layers::ComBase::ModuleName;
     using ::CbNt::Layers::ComBase::ModuleId;
     using ::CbNt::Layers::ComBase::kExportCount;

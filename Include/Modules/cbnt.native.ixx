@@ -25,7 +25,7 @@ export import cbnt.core;
 
 /// @file cbnt.native.ixx
 /// @brief C++23 named module exporting all 4,078 ntdll.dll + win32u.dll declarations,
-///        2,974 NtStatusCode constants, 68 PDB enums, 120 structs, PEB/TEB, and reference SSNs.
+///        2,974 NtStatusCode constants, 129 PDB enums, 1,548 structs, PEB/TEB, and reference SSNs.
 
 export namespace CbNt::Native
 {
@@ -345,8 +345,10 @@ export namespace CbNt::Native
     using ::CbNt::Native::MemoryAlloc;
     using ::CbNt::Native::PrivilegeLuid;
     using ::CbNt::Native::InitUnicodeStringView;
+#if CBNT_TARGET_64BIT && defined(_MSC_VER)
     using ::CbNt::Native::NtCurrentTeb;
     using ::CbNt::Native::NtCurrentPeb;
+#endif
     using ::CbNt::Native::TFnA_SHAFinal;
     using ::CbNt::Native::ResolveA_SHAFinal;
     using ::CbNt::Native::InvokeA_SHAFinal;
@@ -379,7 +381,7 @@ export namespace CbNt::Native
     using ::CbNt::Native::Invoke_C_specific_handler;
     using ::CbNt::Native::TFn_chkstk;
     using ::CbNt::Native::Resolve_chkstk;
-    using ::CbNt::Native::Invoke_chkstk;
+    using ::CbNt::Native::Resolve_chkstkAddress;
     using ::CbNt::Native::TFn_isascii;
     using ::CbNt::Native::Resolve_isascii;
     using ::CbNt::Native::Invoke_isascii;
@@ -960,8 +962,10 @@ export namespace CbNt::Native
     using ::CbNt::Native::InvokeDbgPrint;
     using ::CbNt::Native::TFnDbgPrintEx;
     using ::CbNt::Native::ResolveDbgPrintEx;
+    using ::CbNt::Native::InvokeDbgPrintEx;
     using ::CbNt::Native::TFnDbgPrintReturnControlC;
     using ::CbNt::Native::ResolveDbgPrintReturnControlC;
+    using ::CbNt::Native::InvokeDbgPrintReturnControlC;
     using ::CbNt::Native::TFnDbgPrompt;
     using ::CbNt::Native::ResolveDbgPrompt;
     using ::CbNt::Native::InvokeDbgPrompt;
@@ -1337,6 +1341,7 @@ export namespace CbNt::Native
     using ::CbNt::Native::InvokeEtwTraceEventInstance;
     using ::CbNt::Native::TFnEtwTraceMessage;
     using ::CbNt::Native::ResolveEtwTraceMessage;
+    using ::CbNt::Native::InvokeEtwTraceMessage;
     using ::CbNt::Native::TFnEtwTraceMessageVa;
     using ::CbNt::Native::ResolveEtwTraceMessageVa;
     using ::CbNt::Native::InvokeEtwTraceMessageVa;
@@ -1360,13 +1365,13 @@ export namespace CbNt::Native
     using ::CbNt::Native::InvokeEvtIntReportEventAndSourceAsync;
     using ::CbNt::Native::TFnExpInterlockedPopEntrySListEnd;
     using ::CbNt::Native::ResolveExpInterlockedPopEntrySListEnd;
-    using ::CbNt::Native::InvokeExpInterlockedPopEntrySListEnd;
+    using ::CbNt::Native::ResolveExpInterlockedPopEntrySListEndAddress;
     using ::CbNt::Native::TFnExpInterlockedPopEntrySListFault;
     using ::CbNt::Native::ResolveExpInterlockedPopEntrySListFault;
-    using ::CbNt::Native::InvokeExpInterlockedPopEntrySListFault;
+    using ::CbNt::Native::ResolveExpInterlockedPopEntrySListFaultAddress;
     using ::CbNt::Native::TFnExpInterlockedPopEntrySListResume;
     using ::CbNt::Native::ResolveExpInterlockedPopEntrySListResume;
-    using ::CbNt::Native::InvokeExpInterlockedPopEntrySListResume;
+    using ::CbNt::Native::ResolveExpInterlockedPopEntrySListResumeAddress;
     using ::CbNt::Native::ResolveKiUserInvertedFunctionTable;
     using ::CbNt::Native::ResolveLdrSystemDllInitBlock;
     using ::CbNt::Native::TFnMicrosoftTelemetryAssertTriggeredUM;
@@ -1772,6 +1777,7 @@ export namespace CbNt::Native
     using ::CbNt::Native::HvInputUnpinGpaPageRanges;
     using ::CbNt::Native::HvInputUnpinGpaPageRangesElement;
     using ::CbNt::Native::HvInputSetCpuGroupAffinity;
+#if CBNT_TARGET_64BIT
     using ::CbNt::Native::AlpcBasicInformation;
     using ::CbNt::Native::AlpcCommunicationInfo;
     using ::CbNt::Native::AlpcCompletionList;
@@ -2213,6 +2219,7 @@ export namespace CbNt::Native
     using ::CbNt::Native::WnfWifiProtectedScenarioData;
     using ::CbNt::Native::WorkerFactoryBasicInformation;
     using ::CbNt::Native::WorkerFactoryDeferredWork;
+#endif
     using ::CbNt::Native::TFnNtCancelIoFile;
     using ::CbNt::Native::ResolveNtCancelIoFile;
     using ::CbNt::Native::InvokeNtCancelIoFile;
@@ -2824,20 +2831,24 @@ export namespace CbNt::Native
     using ::CbNt::Native::ResolveNtSetInformationSymbolicLink;
     using ::CbNt::Native::InvokeNtSetInformationSymbolicLink;
     using ::CbNt::Native::NtTib;
+#if CBNT_TARGET_64BIT
     using ::CbNt::Native::TebActiveFrameContext;
     using ::CbNt::Native::TebActiveFrame;
     using ::CbNt::Native::ActivationContextStack;
     using ::CbNt::Native::GdiTebBatch;
+#endif
     using ::CbNt::Native::PebLdrData;
     using ::CbNt::Native::LdrDataTableEntry;
     using ::CbNt::Native::RtlUserProcessParameters;
     using ::CbNt::Native::Peb;
     using ::CbNt::Native::Teb;
     using ::CbNt::Native::KuserSharedData;
+#if CBNT_TARGET_64BIT
     using ::CbNt::Native::TebGsOffsets;
     using ::CbNt::Native::CurrentTeb;
     using ::CbNt::Native::CurrentPeb;
     using ::CbNt::Native::CurrentKuserSharedData;
+#endif
     using ::CbNt::Native::TFnNtAcquireProcessActivityReference;
     using ::CbNt::Native::ResolveNtAcquireProcessActivityReference;
     using ::CbNt::Native::InvokeNtAcquireProcessActivityReference;
@@ -4542,6 +4553,7 @@ export namespace CbNt::Native
     using ::CbNt::Native::TFnRtlpVerifyAndCommitUILanguageSettings;
     using ::CbNt::Native::ResolveRtlpVerifyAndCommitUILanguageSettings;
     using ::CbNt::Native::InvokeRtlpVerifyAndCommitUILanguageSettings;
+    using ::CbNt::Native::UmsThreadContext;
     using ::CbNt::Native::TFnRtlActivateActivationContext;
     using ::CbNt::Native::ResolveRtlActivateActivationContext;
     using ::CbNt::Native::InvokeRtlActivateActivationContext;
@@ -5009,7 +5021,7 @@ export namespace CbNt::Native
     using ::CbNt::Native::InvokeRtlUnwindEx;
     using ::CbNt::Native::TFnRtlUserThreadStart;
     using ::CbNt::Native::ResolveRtlUserThreadStart;
-    using ::CbNt::Native::InvokeRtlUserThreadStart;
+    using ::CbNt::Native::ResolveRtlUserThreadStartAddress;
     using ::CbNt::Native::TFnRtlValidProcessProtection;
     using ::CbNt::Native::ResolveRtlValidProcessProtection;
     using ::CbNt::Native::InvokeRtlValidProcessProtection;
@@ -5294,6 +5306,7 @@ export namespace CbNt::Native
     using ::CbNt::Native::InvokeRtlInitializeSid;
     using ::CbNt::Native::TFnRtlInitializeSidEx;
     using ::CbNt::Native::ResolveRtlInitializeSidEx;
+    using ::CbNt::Native::InvokeRtlInitializeSidEx;
     using ::CbNt::Native::TFnRtlIsCapabilitySid;
     using ::CbNt::Native::ResolveRtlIsCapabilitySid;
     using ::CbNt::Native::InvokeRtlIsCapabilitySid;
@@ -6098,6 +6111,7 @@ export namespace CbNt::Native
     using ::CbNt::Native::TFnRtlWakeConditionVariable;
     using ::CbNt::Native::ResolveRtlWakeConditionVariable;
     using ::CbNt::Native::InvokeRtlWakeConditionVariable;
+#if CBNT_TARGET_64BIT
     using ::CbNt::Native::AclRevisionInformation;
     using ::CbNt::Native::AclSizeInformation;
     using ::CbNt::Native::ActivationContextAssemblyData;
@@ -6721,7 +6735,9 @@ export namespace CbNt::Native
     using ::CbNt::Native::RtlAtomTable;
     using ::CbNt::Native::RtlAtomTableEntry;
     using ::CbNt::Native::RtlAtomTableReference;
+#endif
     using ::CbNt::Native::RtlAvlTable;
+#if CBNT_TARGET_64BIT
     using ::CbNt::Native::RtlAvlTree;
     using ::CbNt::Native::RtlBackoff;
     using ::CbNt::Native::RtlBalancedLinks;
@@ -6771,7 +6787,9 @@ export namespace CbNt::Native
     using ::CbNt::Native::RtlFunctionOverrideInformation;
     using ::CbNt::Native::RtlFunctionOverrideOptinCapabilities;
     using ::CbNt::Native::RtlFunctionOverrideRelocation;
+#endif
     using ::CbNt::Native::RtlGenericTable;
+#if CBNT_TARGET_64BIT
     using ::CbNt::Native::RtlGovernedFeatureInfo;
     using ::CbNt::Native::RtlGovernedFeatureInfoTable;
     using ::CbNt::Native::RtlHandleTable;
@@ -6967,8 +6985,10 @@ export namespace CbNt::Native
     using ::CbNt::Native::SeTokenUser;
     using ::CbNt::Native::SidAndAttributes;
     using ::CbNt::Native::SidAndAttributesHash;
+#endif
     using ::CbNt::Native::SidBuffer;
     using ::CbNt::Native::SidIdentifierAuthority;
+#if CBNT_TARGET_64BIT
     using ::CbNt::Native::SystemAccessFilterAce;
     using ::CbNt::Native::SystemActivityModerationInfo;
     using ::CbNt::Native::SystemActivityModerationUserSettings;
@@ -7055,9 +7075,11 @@ export namespace CbNt::Native
     using ::CbNt::Native::ThreadPerformanceData;
     using ::CbNt::Native::ThreadPowerThrottlingState;
     using ::CbNt::Native::ThreadStackWalkApcTimeoutEventData;
+#endif
     using ::CbNt::Native::TpAlpc;
     using ::CbNt::Native::TpCallbackEnvironV3;
     using ::CbNt::Native::TpCallbackInstance;
+#if CBNT_TARGET_64BIT
     using ::CbNt::Native::TpCleanupGroup;
     using ::CbNt::Native::TpDebugFreeInfo;
     using ::CbNt::Native::TpDirect;
@@ -7100,6 +7122,7 @@ export namespace CbNt::Native
     using ::CbNt::Native::WheaXpfMcBankDescriptor;
     using ::CbNt::Native::WheaXpfNmiDescriptor;
     using ::CbNt::Native::WheaXpfProcessorErrorSection;
+#endif
     using ::CbNt::Native::SecureCallProvenance;
     using ::CbNt::Native::SecureCallDescriptor;
     using ::CbNt::Native::Vtl1SyscallDescriptor;
@@ -7256,6 +7279,15 @@ export namespace CbNt::Native
     using ::CbNt::Native::ObjectAttributes;
     using ::CbNt::Native::MakeObjectAttributes;
     using ::CbNt::Native::IoStatusBlock;
+    using ::CbNt::Native::RtlTableSearchResult;
+    using ::CbNt::Native::RtlGenericCompareRoutine;
+    using ::CbNt::Native::RtlAvlCompareRoutine;
+    using ::CbNt::Native::RtlGenericAllocateRoutine;
+    using ::CbNt::Native::RtlAvlAllocateRoutine;
+    using ::CbNt::Native::RtlGenericFreeRoutine;
+    using ::CbNt::Native::RtlAvlFreeRoutine;
+    using ::CbNt::Native::RtlAvlMatchFunction;
+    using ::CbNt::Native::RtlTimeFields;
     using ::CbNt::Native::KsystemTime;
     using ::CbNt::Native::LeapSecondData;
     using ::CbNt::Native::RtlBitmap;
@@ -7646,6 +7678,8 @@ export namespace CbNt::Native
     using ::CbNt::Native::TFnNtUmsThreadYield;
     using ::CbNt::Native::ResolveNtUmsThreadYield;
     using ::CbNt::Native::InvokeNtUmsThreadYield;
+    using ::CbNt::Native::TpAlpcCallback;
+    using ::CbNt::Native::TpAlpcCallbackEx;
     using ::CbNt::Native::TFnTpAllocAlpcCompletion;
     using ::CbNt::Native::ResolveTpAllocAlpcCompletion;
     using ::CbNt::Native::InvokeTpAllocAlpcCompletion;
@@ -8033,6 +8067,9 @@ export namespace CbNt::Native
     using ::CbNt::Native::TFnNtThawTransactions;
     using ::CbNt::Native::ResolveNtThawTransactions;
     using ::CbNt::Native::InvokeNtThawTransactions;
+    using ::CbNt::Native::WnfUserSubscription;
+    using ::CbNt::Native::WnfNotificationCallback;
+    using ::CbNt::Native::WnfCompletionCallback;
     using ::CbNt::Native::TFnApiSetGetImplementationHost;
     using ::CbNt::Native::ResolveApiSetGetImplementationHost;
     using ::CbNt::Native::InvokeApiSetGetImplementationHost;

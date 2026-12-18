@@ -29,7 +29,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_1(); !res.has_value()) { /* 
 Retrieves string ref count within the Modern COM/WinRT runtime (exported by ordinal `#63`; PDB symbol `GetStringRefCount`); operates directly in `combase.dll` with `2` parameter(s).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_63(std::uintptr_t param, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_63(std::uintptr_t comSubject, std::uint32_t* comValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -37,7 +37,7 @@ Retrieves string ref count within the Modern COM/WinRT runtime (exported by ordi
 | 1 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_63` with COM/WinRT runtime output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_NOTIMPL`, `S_OK`
+- **Possible Error / Status Codes:** `E_FAIL`, `E_NOTIMPL`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_63(0ULL, &outValueVal);
@@ -51,7 +51,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 Build 26340 `Modern COM/WinRT runtime` constant-return stub for `get string count` in `combase.dll` (exported by ordinal `#64`; PDB symbol `GetStringCount`) (accepts `1` ABI parameter(s)): returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_64(std::uint32_t* outValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_64(std::uint32_t* comValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -85,7 +85,7 @@ By-ordinal export `RoGetExtensionRegistration` (ordinal #65) in `combase.dll` re
 | 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_65(nullptr, nullptr, nullptr, &outPointerOut);
@@ -101,7 +101,7 @@ By-ordinal export `CoGetSharedServiceId` (ordinal #66) in `combase.dll` retrieve
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!CClassCache::Init`, `combase!CClassCache::GetServiceId`
 - **Callers (52 across corpus):** `aarsvc!Windows::Internal::SvcHostModule::SubInitialize`, `appreadiness!AppReadiness::AppReadinessModule::AppReadinessModule`, `audiosrv!Windows::Internal::SvcHostModule::SubInitialize`, `bcastdvruserservice!Windows::Internal::SvcHostModule::SubInitialize`, `btagservice!Microsoft::Bluetooth::Foundation::ComServiceModule::`, `bthavctpsvc!Microsoft::Bluetooth::Foundation::ComServiceModule::`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_66(std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_66(std::uint32_t* pulServiceId)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -193,7 +193,7 @@ By-ordinal export `CoGetMTAUsageInfo` (ordinal #70) in `combase.dll` retrieves M
 - **Signature:** `std::int32_t CBNT_WINAPI Ordinal_70()`
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_70();
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -212,7 +212,7 @@ By-ordinal export `CoWaitMTACompletion` (ordinal #71) in `combase.dll` waits on 
 - **Signature:** `std::int32_t CBNT_WINAPI Ordinal_71()`
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_PENDING`, `E_FAIL`, `WAIT_ABANDONED`, `WAIT_OBJECT_0`, `WAIT_TIMEOUT`, `WAIT_FAILED`, `WAIT_IO_COMPLETION`, `ERROR_ALERTED`, `ERROR_SXS_CORRUPT_ACTIVATION_STACK`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_ALERTED`, `STATUS_SXS_CORRUPT_ACTIVATION_STACK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_PENDING`, `E_FAIL`, `WAIT_ABANDONED`, `WAIT_OBJECT_0`, `WAIT_TIMEOUT`, `WAIT_FAILED`, `WAIT_IO_COMPLETION`, `ERROR_ALERTED`, `ERROR_SXS_CORRUPT_ACTIVATION_STACK`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_ALERTED`, `STATUS_SXS_CORRUPT_ACTIVATION_STACK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_71();
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -237,7 +237,7 @@ By-ordinal export `RoGetExtensionRegistrationByExtensionId` (ordinal #79) in `co
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_79(nullptr, nullptr, &outPointerOut);
@@ -262,7 +262,7 @@ By-ordinal export `RoEnableDebuggingForPackage` (ordinal #80) in `combase.dll` e
 | 2 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_80(nullptr, nullptr, bufferBuf);
@@ -285,7 +285,7 @@ By-ordinal export `RoDisableDebuggingForPackage` (ordinal #81) in `combase.dll` 
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_81(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -382,7 +382,7 @@ By-ordinal export `RoGetDesignMode` (ordinal #90) in `combase.dll` retrieves des
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_90(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -417,7 +417,7 @@ By-ordinal export `NdrOleGetComMarshalingContextAttribute` (ordinal #93) in `com
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!NdrpGetMarshalingContextAttributeFromChannel`
 - **Callers (1 across corpus):** `combase!CMarshalingStreamOnUserMarshalCallback::GetMarshalin`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_93(std::uintptr_t param, std::uint32_t flags, void** outPointer)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_93(std::uintptr_t comSubject, std::uint32_t flags, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -447,7 +447,7 @@ By-ordinal export `CoSignalPendingGitRegistrationWaits` (ordinal #95) in `combas
 - **Signature:** `void CBNT_WINAPI Ordinal_95()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_95(); !res.has_value()) { /* handle load error */ }
 ```
@@ -463,7 +463,7 @@ By-ordinal export `CoEnableASTACallReentrancyGuardForSTA` (ordinal #96) in `comb
 - **Signature:** `void CBNT_WINAPI Ordinal_96()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `S_OK`, `CO_E_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_96(); !res.has_value()) { /* handle load error */ }
 ```
@@ -551,7 +551,7 @@ Performs `combase` `co vrf notify ole init` operation in `combase.dll` (exported
 - **Signature:** `void CBNT_WINAPI Ordinal_101()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_101(); !res.has_value()) { /* handle load error */ }
 ```
@@ -569,7 +569,7 @@ Performs `combase` `co vrf notify ole uninit` operation in `combase.dll` (export
 - **Signature:** `void CBNT_WINAPI Ordinal_102()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_102(); !res.has_value()) { /* handle load error */ }
 ```
@@ -591,7 +591,7 @@ Performs `combase` `co vrf should call ole init` operation in `combase.dll` (exp
 | 0 | `ansiBuffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for ansi buffer. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     char ansiBufferBuf[64]{};
 if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_103(ansiBufferBuf); !res.has_value()) { /* handle load error */ }
@@ -610,7 +610,7 @@ Performs `combase` `co vrf notify extra ole uninit` operation in `combase.dll` (
 - **Signature:** `void CBNT_WINAPI Ordinal_104()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_104(); !res.has_value()) { /* handle load error */ }
 ```
@@ -631,7 +631,7 @@ Registers or unregisters the per-thread message dispatcher that is to be invoked
 | 0 | `messageDispatcher` | `void*` | `in, opt` | `8/4B` | If non-null, message dispatcher object to register. This object must also implement IWeakReferenceSource . If null, unregisters the current message dispatcher. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_110(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -648,7 +648,7 @@ Called by message dispatchers on an ASTA thread after dispatching a windows mess
 - **Signature:** `void CBNT_WINAPI Ordinal_111()`
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_111(); !res.has_value()) { /* handle load error */ }
 ```
@@ -671,7 +671,7 @@ Registers a channel hook. (Exported by ordinal `#112` in `combase.dll` as `CoReg
 | 1 | `context` | `void*` | `in` | `8/4B` | The channel hook to register. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_112(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -735,7 +735,7 @@ By-ordinal export `CoGetApartmentIdentifier` (ordinal #122) in `combase.dll` ret
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~20 decompiled lines.
 - **Direct Callees:** `combase!GetCurrentComApartment`, `combase!ObjectLibrary::Details::AddComReferenceCounting_Standard`
 - **Callers (8 across corpus):** `combase!CoRegisterForApartmentShutdown`, `combase!RoGetApartmentIdentifier`, `twinapi.appcore!Microsoft::WRL::Details::MakeAndInitialize<...>`, `twinapi.appcore!Windows::ApplicationModel::Core::CoreApplicationFact`, `twinapi.appcore!Windows::ApplicationModel::Core::ApartmentShutdownCa`, `twinapi.appcore!Windows::ApplicationModel::Core::CoreApplication::ge`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_122(std::uint64_t* param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_122(std::uint64_t* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -966,7 +966,7 @@ By-ordinal export `RoActivateInstanceInPackage` (ordinal #135) in `combase.dll` 
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_POSSIBLE_DEADLOCK`, `S_OK`
+- **Possible Error / Status Codes:** `ERROR_POSSIBLE_DEADLOCK`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_135(nullptr, nullptr, &outPointerOut);
@@ -1044,7 +1044,7 @@ By-ordinal export `RoGetMachineGlobalObjectTable` (ordinal #139) in `combase.dll
 | 0 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_139(&outPointerOut);
@@ -1067,8 +1067,8 @@ This function passes the foreground privilege (the privilege to set the foregrou
 | 0 | `context` | `void*` | `in` | `8/4B` | A pointer to the IUnknown interface on the proxy of the target COM server. |
 | 1 | `context2` | `void*` | `in` | `8/4B` | This parameter is reserved and must be NULL . |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_NOINTERFACE`, `E_ACCESSDENIED`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_NOINTERFACE`, `E_ACCESSDENIED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_140(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1101,7 +1101,7 @@ Performs `AsyncComClientCall` `on cancel request requiring acknowledgment` opera
 
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Callers (271 across corpus):** `acppage!HWND_UserFree64_0`, `acppage!HWND_UserFree_0`, `actioncenter!HWND_UserFree64_0`, `actioncenter!HWND_UserFree_0`, `actxprxy!HICON_UserFree64_0`, `actxprxy!HICON_UserFree_0`
-- **Signature:** `void CBNT_WINAPI Ordinal_142(std::uintptr_t unused1)`
+- **Signature:** `void CBNT_WINAPI Ordinal_142(std::uintptr_t reservedAbiField)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1121,7 +1121,7 @@ Performs `combase` `co get system security permissions test hook` operation in `
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!CRpcResolver::GetDefaultSecurityPermissions`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_143(void* context, std::uint32_t* outValue, void* context2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_143(void* context, std::uint32_t* pdwSDBlob, void* context2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1190,7 +1190,7 @@ By-ordinal export `RoActivateInstanceAsUser` (ordinal #147) in `combase.dll` act
 | 2 | `instance` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned instance. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_POSSIBLE_DEADLOCK`, `S_OK`
+- **Possible Error / Status Codes:** `ERROR_POSSIBLE_DEADLOCK`
 ```cpp
 void* instanceOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_147(nullptr, 0ULL, &instanceOut);
@@ -1216,7 +1216,7 @@ By-ordinal export `RoGetActivationFactoryAsUser` (ordinal #148) in `combase.dll`
 | 3 | `factory` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned factory. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 void* factoryOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_148(nullptr, 0ULL, nullptr, &factoryOut);
@@ -1270,7 +1270,7 @@ By-ordinal export `CoReleaseCachedRuntimeBrokerReferences` (ordinal #151) in `co
 - **Signature:** `void CBNT_WINAPI Ordinal_151()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_POSSIBLE_DEADLOCK`, `E_FAIL`, `S_OK`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_151(); !res.has_value()) { /* handle load error */ }
 ```
@@ -1317,7 +1317,7 @@ By-ordinal export `RoGetRegistrationStoreContext` (ordinal #153) in `combase.dll
 | 4 | `outContext` | `void**` | `out, opt` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out context. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* outContextOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_153(0, nullptr, 0U, nullptr, &outContextOut);
@@ -1345,7 +1345,7 @@ By-ordinal export `CoCreateInstanceAsUser` (ordinal #154) in `combase.dll` creat
 | 5 | `outObject` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out object. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_POSSIBLE_DEADLOCK`, `S_OK`, `CO_E_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_POSSIBLE_DEADLOCK`, `CO_E_NOT_SUPPORTED`
 ```cpp
 void* outObjectOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_154(nullptr, nullptr, 0U, 0ULL, nullptr, &outObjectOut);
@@ -1405,7 +1405,7 @@ By-ordinal export `RoGetDesignModeV2` (ordinal #157) in `combase.dll` retrieves 
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_157(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1426,7 +1426,7 @@ By-ordinal export `CoTestIssueRundown` (ordinal #158) in `combase.dll` implement
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_FALSE`, `CO_E_NOT_SUPPORTED`, `RPC_E_WRONG_THREAD`, `E_UNEXPECTED`, `S_OK`, `E_INVALIDARG`, `CO_E_NOTINITIALIZED`, `E_NOINTERFACE`
+- **Possible Error / Status Codes:** `CO_E_NOT_SUPPORTED`, `RPC_E_WRONG_THREAD`, `E_UNEXPECTED`, `E_INVALIDARG`, `CO_E_NOTINITIALIZED`, `E_NOINTERFACE`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_158(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1439,10 +1439,10 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 Retrieves extension registration for launch contracts within the Windows Runtime (WinRT) (exported by ordinal `#159`; PDB symbol `RoGetExtensionRegistrationForLaunchContracts`); delegates to `kernelbase!CompareStringOrdinal`, `ntdll!RtlAllocateHeap`, `combase!`vector constructor iterator'`, `combase!wil::details::in1diag3::Return_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `kernelbase!CompareStringOrdinal`, `ntdll!RtlAllocateHeap`, `combase!`vector constructor iterator'`, `combase!wil::details::in1diag3::Return_Hr`, `combase!WindowsDeleteString`, `combase!Microsoft::WRL::Wrappers::HString::Set`, `combase!CExtensionCatalog::GetExtensionRegistration`, `combase!`vector destructor iterator'`, `combase!operator delete`, `combase!std::unique_ptr<OpaqueString [0],std::default_delete<...`
+- **Direct Callees:** `kernelbase!CompareStringOrdinal`, `ntdll!RtlAllocateHeap`, `` combase!`vector constructor iterator' ``, `combase!wil::details::in1diag3::Return_Hr`, `combase!WindowsDeleteString`, `combase!Microsoft::WRL::Wrappers::HString::Set`, `combase!CExtensionCatalog::GetExtensionRegistration`, `` combase!`vector destructor iterator' ``, `combase!operator delete`, `combase!std::unique_ptr<OpaqueString [0],std::default_delete<...`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `activationmanager!GetExtensionRegistrationWithLaunchContractOptimizati`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_159(void* context, void* context2, std::uint32_t flags, std::uintptr_t param, void** outPointer)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_159(void* context, void* context2, std::uint32_t flags, std::uintptr_t comExtent, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1453,7 +1453,7 @@ Retrieves extension registration for launch contracts within the Windows Runtime
 | 4 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `S_OK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_159(nullptr, nullptr, 0U, 0ULL, &outPointerOut);
@@ -1476,7 +1476,7 @@ Retrieves extension registration for current application launch contract within 
 | 0 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `ERROR_ARITHMETIC_OVERFLOW`, `S_OK`, `REGDB_E_CLASSNOTREG`, `ERROR_SUCCESS`, `ERROR_INSUFFICIENT_BUFFER`, `E_INVALIDARG`, `E_POINTER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `ERROR_ARITHMETIC_OVERFLOW`, `REGDB_E_CLASSNOTREG`, `ERROR_INSUFFICIENT_BUFFER`, `E_INVALIDARG`, `E_POINTER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_160(&outPointerOut);
@@ -1495,7 +1495,7 @@ By-ordinal export `CoTestWaitForCallTracingEnabled` (ordinal #161) in `combase.d
 - **Signature:** `void CBNT_WINAPI Ordinal_161()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `WAIT_IO_COMPLETION`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_SXS_CORRUPT_ACTIVATION_STACK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_161(); !res.has_value()) { /* handle load error */ }
 ```
@@ -1528,7 +1528,7 @@ By-ordinal export `CoEnableAutomaticClientDependencyCreation` (ordinal #163) in 
 - **Signature:** `void CBNT_WINAPI Ordinal_163()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `RPC_E_TOO_LATE`, `S_OK`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_163(); !res.has_value()) { /* handle load error */ }
 ```
@@ -1543,15 +1543,15 @@ By-ordinal export `RpcMarshalRestrictedErrorFromTlsToExtent` (ordinal #164) in `
 - **Direct Callees:** `combase!TlsClearErrorInfo`, `combase!wil::details::in1diag3::_Log_Hr`, `combase!MIDL_user_allocate`, `ucrtbase!memset`, `combase!CBaseMarshalingStreamOnBuffer::CBaseMarshalingStreamOnBu`, `combase!RpcMarshalRestrictedErrorToStream`, `combase!wil::details::FeatureImpl<...>::__private_IsEnabled`, `ntdll!RtlFreeHeap`, `combase!wil::details::in1diag3::_Log_NullAlloc`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `rpcss!ExtentionsMarshalHelper`
-- **Signature:** `const char* CBNT_WINAPI Ordinal_164(std::uintptr_t param, void** outPointer)`
+- **Signature:** `const char* CBNT_WINAPI Ordinal_164(std::uintptr_t comSubject, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for COM/WinRT runtime routine `Ordinal_164`. |
+| 0 | `comSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` COM/WinRT runtime argument consumed by `Ordinal_164` when dispatching through `TlsClearErrorInfo`. |
 | 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `const char*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `ERROR_EXTENSION`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `ERROR_EXTENSION`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_164(0ULL, &outPointerOut);
@@ -1567,7 +1567,7 @@ By-ordinal export `RpcMarshalRestrictedErrorFromTls` (ordinal #165) in `combase.
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!wil::details::in1diag3::_Log_Hr`, `combase!MIDL_user_allocate`, `ucrtbase!memset`, `combase!RpcMarshalRestrictedErrorToStream`, `combase!GenericStreamBase<...>::AssignSerializedInterface`, `combase!GenericStreamBase<...>::~GenericStreamBase<...>`, `combase!wil::com_ptr_t<...>::~com_ptr_t<...>`, `combase!TlsClearErrorInfo`
 - **Callers (3 across corpus):** `rpcss!_LaunchWinRTActivatorServer`, `rpcss!_LaunchWinRTRunAsServer`, `rpcss!_LaunchWinRTService`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_165(std::uintptr_t param, void** outPointer)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_165(std::uintptr_t comSubject, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1575,7 +1575,7 @@ By-ordinal export `RpcMarshalRestrictedErrorFromTls` (ordinal #165) in `combase.
 | 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_165(0ULL, &outPointerOut);
@@ -1592,7 +1592,7 @@ By-ordinal export `RpcUnmarshalRestrictedErrorToTls` (ordinal #166) in `combase.
 - **Direct Callees:** `combase!COleTls::TLSAllocData`, `combase!wil::details::in1diag3::Return_Hr`, `ntdll!RtlFreeHeap`, `combase!TlsClearErrorInfo`, `combase!GenericStream::GenericStream`, `combase!RpcUnmarshalRestrictedError`, `combase!GenericStreamBase<...>::~GenericStreamBase<...>`, `combase!MicrosoftTelemetryAssertTriggeredArgs`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (3 across corpus):** `rpcss!CActivatableClassData::LaunchActivatorServer`, `rpcss!CActivatableClassData::LaunchRunAsServer`, `rpcss!CActivatableClassData::LaunchService`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_166(std::uintptr_t param, void* context)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_166(std::uintptr_t comSubject, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1600,7 +1600,7 @@ By-ordinal export `RpcUnmarshalRestrictedErrorToTls` (ordinal #166) in `combase.
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_166(0ULL, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1625,7 +1625,7 @@ By-ordinal export `CoGetCallContextOfObject` (ordinal #167) in `combase.dll` ret
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `RPC_E_CALL_COMPLETE`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`, `RPC_E_CALL_COMPLETE`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_167(nullptr, nullptr, &outPointerOut);
@@ -1641,7 +1641,7 @@ By-ordinal export `CoImpersonateClientOfObject` (ordinal #168) in `combase.dll` 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<...> >`, `combase!CoGetCallContextOfObject`, `combase!CServerSecurity::ImpersonateClient`, `combase!wil::details::in1diag3::Return_Hr`, `combase!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`
 - **Callers (33 across corpus):** `appcontracts!OnDemandBrokerExecutionController::RuntimeClassIniti`, `appextension!AppExtensionUtility::CheckCallerHostPermission`, `appextension!wil::CheckCapabilityForClientOfObject_nothrow`, `appextension!AppExtensionCatalogFactoryServer::Open`, `appxdeploymentclient!CheckComObjectCallerHasCapabilitiesImpl`, `audiosrv!wil::CoImpersonateClientOfObject_nothrow`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_168(void* context, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_168(void* context, std::uint32_t* comValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1649,7 +1649,7 @@ By-ordinal export `CoImpersonateClientOfObject` (ordinal #168) in `combase.dll` 
 | 1 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_168` with COM/WinRT runtime output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_168(nullptr, &outValueVal);
@@ -1676,7 +1676,7 @@ By-ordinal export `RoEnableDebuggingForPackageEx` (ordinal #169) in `combase.dll
 | 4 | `buffer3` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer3. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 wchar_t bufferBuf[64]{};
 wchar_t buffer2Buf[64]{};
@@ -1703,7 +1703,7 @@ By-ordinal export `RoDisableDebuggingForPackageEx` (ordinal #170) in `combase.dl
 | 2 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_170(nullptr, nullptr, bufferBuf);
@@ -1746,7 +1746,7 @@ By-ordinal export `CoTestSetRequestContainerPassthroughData` (ordinal #172) in `
 | 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_172(0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1761,7 +1761,7 @@ By-ordinal export `CoTestGetRequestContainerPassthroughData` (ordinal #173) in `
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `combase!COleTls::TLSAllocData`, `combase!wil::details::in1diag3::Return_Hr`, `combase!CoTaskMemAlloc`, `ucrtbase!memmove`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_173(std::uint32_t* outValue, std::uint64_t* param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_173(std::uint32_t* comValueOut, std::uint64_t* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1769,7 +1769,7 @@ By-ordinal export `CoTestGetRequestContainerPassthroughData` (ordinal #173) in `
 | 1 | `comDataPtr` | `std::uint64_t*` | `in` | `8/4B` | `std::uint64_t*` COM/WinRT runtime argument consumed by `Ordinal_173` when dispatching through `COleTls::TLSAllocData`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 std::uint64_t paramVal{};
@@ -1793,7 +1793,7 @@ By-ordinal export `CoTestSetResponseContainerPassthroughData` (ordinal #174) in 
 | 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_174(0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1808,7 +1808,7 @@ By-ordinal export `CoTestGetResponseContainerPassthroughData` (ordinal #175) in 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `combase!COleTls::TLSAllocData`, `combase!wil::details::in1diag3::Return_Hr`, `combase!CoTaskMemAlloc`, `ucrtbase!memmove`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_175(std::uint32_t* outValue, std::uint64_t* param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_175(std::uint32_t* comValueOut, std::uint64_t* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1816,7 +1816,7 @@ By-ordinal export `CoTestGetResponseContainerPassthroughData` (ordinal #175) in 
 | 1 | `comDataPtr` | `std::uint64_t*` | `in` | `8/4B` | `std::uint64_t*` COM/WinRT runtime argument consumed by `Ordinal_175` when dispatching through `COleTls::TLSAllocData`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 std::uint64_t paramVal{};
@@ -1840,7 +1840,7 @@ By-ordinal export `OriginateOrTransformError` (ordinal #176) in `combase.dll` im
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_NOINTERFACE`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_176(0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1858,7 +1858,7 @@ By-ordinal export `SetChainRestrictedErrors` (ordinal #177) in `combase.dll` con
 - **Signature:** `void CBNT_WINAPI Ordinal_177()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_177(); !res.has_value()) { /* handle load error */ }
 ```
@@ -1993,7 +1993,7 @@ By-ordinal export `CoGetCallLocality` (ordinal #184) in `combase.dll` retrieves 
 | 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `RPC_E_CALL_COMPLETE`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`, `RPC_E_CALL_COMPLETE`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_184(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2032,7 +2032,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsDeleteMetaFilePresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`, `gdi32full!GetEnhMetaFileBits`, `kernelbase!GetLastError`
 - **Callers (2 across corpus):** `combase!STGMEDIUM_UserMarshal`, `ole32!HENHMETAFILE_UserMarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI Ordinal_186(std::uint8_t* outputData, std::uint32_t* outValue, void* context)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI Ordinal_186(std::uint8_t* outputData, std::uint32_t* comValueOut, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2057,7 +2057,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~20 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!CUserMarshalInfo::CUserMarshalInfo`, `combase!CUserMarshalInfo::GetBufferSize`, `combase!HENHMETAFILE_UserUnmarshalWorker`
 - **Callers (1 across corpus):** `ole32!HENHMETAFILE_UserUnmarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI Ordinal_187(std::uint32_t* outValue, std::uint8_t* outputData, void** outPointer)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI Ordinal_187(std::uint32_t* pFlags, std::uint8_t* outputData, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2116,7 +2116,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `E_OUTOFMEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `E_OUTOFMEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_LOCKED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_189(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2141,7 +2141,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `E_OUTOFMEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `E_OUTOFMEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_LOCKED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_190(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -2156,7 +2156,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~20 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!CUserMarshalInfo::CUserMarshalInfo`, `combase!CUserMarshalInfo::GetBufferSize`, `combase!HMETAFILEPICT_UserUnmarshalWorker`
 - **Callers (1 across corpus):** `ole32!HMETAFILEPICT_UserUnmarshal`
-- **Signature:** `std::uint32_t* CBNT_WINAPI Ordinal_191(std::uint32_t* outValue, std::uint8_t* outputData, void** outPointer)`
+- **Signature:** `std::uint32_t* CBNT_WINAPI Ordinal_191(std::uint32_t* pFlags, std::uint8_t* outputData, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2191,7 +2191,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uint8_t`.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `E_OUTOFMEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `E_OUTOFMEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_LOCKED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_192(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2230,7 +2230,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsDeleteMetaFilePresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`, `gdi32full!GetMetaFileBitsEx`, `kernelbase!GetLastError`
 - **Callers (1 across corpus):** `ole32!HMETAFILE_UserMarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI Ordinal_194(std::uint8_t* outputData, std::uint32_t* outValue, void* context)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI Ordinal_194(std::uint8_t* outputData, std::uint32_t* comValueOut, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2255,7 +2255,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 - **Internal Behavior / Modes:** Executes 11 conditional branch(es) and 0 loop(s) across ~73 decompiled lines.
 - **Direct Callees:** `combase!IsDeleteMetaFilePresent`, `rpcrt4!RpcRaiseException`, `combase!CUserMarshalInfo::CUserMarshalInfo`, `combase!CUserMarshalInfo::GetBufferSize`, `gdi32full!SetMetaFileBitsEx`, `gdi32full!DeleteMetaFile`
 - **Callers (1 across corpus):** `ole32!HMETAFILE_UserUnmarshal`
-- **Signature:** `const std::uint8_t* CBNT_WINAPI Ordinal_195(std::uint32_t* outValue, std::uint8_t* outputData, void* context)`
+- **Signature:** `const std::uint8_t* CBNT_WINAPI Ordinal_195(std::uint32_t* pFlags, std::uint8_t* outputData, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2303,7 +2303,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!SafeInt<unsigned long,SafeIntExceptionHandler<...> >::op`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`
 - **Callers (1 across corpus):** `ole32!SNB_UserSize`
-- **Signature:** `std::uint32_t CBNT_WINAPI Ordinal_197(std::uint32_t* outValue, std::uint32_t flags, void* context)`
+- **Signature:** `std::uint32_t CBNT_WINAPI Ordinal_197(std::uint32_t* comValueOut, std::uint32_t flags, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2328,7 +2328,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`, `ucrtbase!memmove`
 - **Callers (1 across corpus):** `ole32!SNB_UserMarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI Ordinal_198(std::uint32_t* outValue, std::uint8_t* outputData, void* context)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI Ordinal_198(std::uint32_t* comValueOut, std::uint8_t* outputData, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2353,7 +2353,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!CUserMarshalInfo::CUserMarshalInfo`, `combase!CUserMarshalInfo::GetBufferSize`, `combase!StringCbLengthW`, `ucrtbase!memmove`
 - **Callers (1 across corpus):** `ole32!SNB_UserUnmarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI Ordinal_199(std::uint32_t* outValue, std::uint8_t* outputData, void* context)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI Ordinal_199(std::uint32_t* comValueOut, std::uint8_t* outputData, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2378,7 +2378,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`
 - **Callers (1 across corpus):** `ole32!SNB_UserFree64`
-- **Signature:** `void CBNT_WINAPI Ordinal_200(std::uint32_t* outValue, void* context)`
+- **Signature:** `void CBNT_WINAPI Ordinal_200(std::uint32_t* comValueOut, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2386,7 +2386,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t outValueVal{};
 if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_200(&outValueVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -2402,7 +2402,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 - **Direct Callees:** `combase!SafeInt<unsigned long,SafeIntExceptionHandler<...> >::op`, `combase!AdditionHelper<...>::AdditionThrow<SafeIntExceptionHandl`, `combase!SetContextFlagsForAsyncCall`, `combase!HENHMETAFILE_UserSize`, `combase!HMETAFILEPICT_UserSize`, `combase!IsGetObjectWPresent`, `rpcrt4!RpcRaiseException`, `gdi32full!GetObjectType`, `combase!HBITMAP_UserSize`, `combase!HPALETTE_UserSize`
 - **Syscall Reach:** `NtGdiGetDCDword`, `NtGdiExtGetObjectW`, `NtGdiEnsureDpiDepDefaultGuiFontForPlateau`, `NtGdiDoPalette`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`
 - **Callers (4 across corpus):** `combase!ASYNC_STGMEDIUM_UserSize`, `combase!FLAG_STGMEDIUM_UserSize`, `ole32!STGMEDIUM_UserSizeExt`, `ole32!STGMEDIUM_UserSize`
-- **Signature:** `std::uint32_t CBNT_WINAPI Ordinal_201(std::uint32_t* outValue, std::uint32_t flags, void* context)`
+- **Signature:** `std::uint32_t CBNT_WINAPI Ordinal_201(std::uint32_t* comValueOut, std::uint32_t flags, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2411,7 +2411,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_201(&outValueVal, 0U, nullptr);
@@ -2428,7 +2428,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 - **Direct Callees:** `combase!AlignAndZeroGap`, `combase!SetContextFlagsForAsyncCall`, `combase!HENHMETAFILE_UserMarshal`, `combase!HMETAFILEPICT_UserMarshal`, `combase!IsGetObjectWPresent`, `rpcrt4!RpcRaiseException`, `gdi32full!GetObjectType`, `combase!HBITMAP_UserMarshal`, `combase!HPALETTE_UserMarshal`, `combase!WdtpInterfacePointer_UserMarshal`
 - **Syscall Reach:** `NtGdiGetDCDword`, `NtGdiExtGetObjectW`, `NtGdiEnsureDpiDepDefaultGuiFontForPlateau`, `NtGdiGetBitmapBits`, `NtGdiDoPalette`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`
 - **Callers (4 across corpus):** `combase!ASYNC_STGMEDIUM_UserMarshal`, `combase!FLAG_STGMEDIUM_UserMarshal`, `ole32!STGMEDIUM_UserMarshalExt`, `ole32!STGMEDIUM_UserMarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI Ordinal_202(std::uint32_t* outValue, std::uint8_t* outputData, void* context)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI Ordinal_202(std::uint32_t* comValueOut, std::uint8_t* outputData, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2437,7 +2437,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `S_OK`, `E_ACCESSDENIED`, `E_NOTIMPL`, `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `INVALID_HANDLE_VALUE`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `E_ACCESSDENIED`, `E_NOTIMPL`, `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `INVALID_HANDLE_VALUE`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_202(&outValueVal, nullptr, nullptr);
@@ -2453,7 +2453,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `combase!IsStgmediumMarshalingSupported`, `rpcrt4!RpcRaiseException`, `combase!CUserMarshalInfo::CUserMarshalInfo`, `combase!STGMEDIUM_UserUnmarshalWorker`
 - **Callers (2 across corpus):** `ole32!STGMEDIUM_UserUnmarshalExt`, `ole32!STGMEDIUM_UserUnmarshal`
-- **Signature:** `std::uint8_t* CBNT_WINAPI Ordinal_203(std::uint32_t* outValue, std::uint8_t* outputData, void* context)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI Ordinal_203(std::uint32_t* comValueOut, std::uint8_t* outputData, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2478,7 +2478,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsStgmediumMarshalingSupported`, `rpcrt4!RpcRaiseException`, `combase!SetContextFlagsForAsyncCall`, `ole32!ReleaseStgMedium`, `combase!NukeHandleAndReleasePunk`
 - **Callers (5 across corpus):** `combase!ASYNC_STGMEDIUM_UserFree`, `combase!FLAG_STGMEDIUM_UserFree`, `combase!IDataObject_SetData_Proxy`, `ole32!STGMEDIUM_UserFreeExt`, `ole32!STGMEDIUM_UserFree`
-- **Signature:** `void CBNT_WINAPI Ordinal_204(std::uint32_t* outValue, void* context)`
+- **Signature:** `void CBNT_WINAPI Ordinal_204(std::uint32_t* comValueOut, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2486,7 +2486,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `E_INVALIDARG`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t outValueVal{};
 if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_204(&outValueVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -2584,7 +2584,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `value` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing value storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t flagsVal{};
 if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_208(&flagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -2609,7 +2609,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 | 2 | `value` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing value storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `E_OUTOFMEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `E_OUTOFMEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_LOCKED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t flagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_209(&flagsVal, 0U, nullptr);
@@ -2635,7 +2635,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 | 2 | `value` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing value storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `E_OUTOFMEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `E_OUTOFMEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_LOCKED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t flagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_210(&flagsVal, nullptr, nullptr);
@@ -2685,7 +2685,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `value` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing value storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `E_OUTOFMEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t flagsVal{};
 if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_212(&flagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -2783,7 +2783,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `value` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing value storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t flagsVal{};
 if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_216(&flagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -2881,7 +2881,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `value` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing value storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t flagsVal{};
 if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_220(&flagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -2906,7 +2906,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 | 2 | `value` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing value storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t flagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_221(&flagsVal, 0U, nullptr);
@@ -2932,7 +2932,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 | 2 | `value` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing value storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `S_OK`, `E_ACCESSDENIED`, `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_ACCESSDENIED`, `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `ERROR_NOT_LOCKED`, `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t flagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeOrdinal_222(&flagsVal, nullptr, nullptr);
@@ -2981,7 +2981,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `value` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing value storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `E_INVALIDARG`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t flagsVal{};
 if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_224(&flagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -3051,7 +3051,7 @@ By-ordinal export `CoGetClassObjectOfPackagedImplementationClass` (ordinal #227)
 | 5 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `ERROR_POSSIBLE_DEADLOCK`, `CO_E_NOTINITIALIZED`, `RPC_E_WRONG_THREAD`, `S_OK`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `ERROR_POSSIBLE_DEADLOCK`, `CO_E_NOTINITIALIZED`, `RPC_E_WRONG_THREAD`
 ```cpp
 wchar_t bufferBuf[64]{};
 void* outPointerOut = nullptr;
@@ -3104,7 +3104,7 @@ By-ordinal export `RoSetActivationRedirectionFilter` (ordinal #230) in `combase.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `combase!wil::details::in1diag3::_FailFast_Unexpected`, `combase!wil::details::in1diag3::Return_Hr`
 - **Callers (1 across corpus):** `winuicohabitation!WASDK_Cohabitation::EnsureActivationFilterRegistered`
-- **Signature:** `const char* CBNT_WINAPI Ordinal_230(std::uintptr_t param)`
+- **Signature:** `const char* CBNT_WINAPI Ordinal_230(std::uintptr_t comSubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3183,7 +3183,7 @@ Frees resources on the server side when called by RPC stub files. In `combase.dl
 | 1 | `userObject` | `std::uint16_t*` | `in` | `8/4B` | The object. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::ComBase::InvokeCLIPFORMAT_UserFree(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -3206,7 +3206,7 @@ Frees resources on the server side when called by RPC stub files. In `combase.dl
 | 1 | `userObject` | `std::uint16_t*` | `in` | `8/4B` | The object. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::ComBase::InvokeCLIPFORMAT_UserFree64(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -3248,7 +3248,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!AlignAndZeroGap`, `combase!REMOTE_CALL`, `user32!GetClipboardFormatNameW`, `combase!CUserMarshalInfo::CUserMarshalInfo`, `combase!StringCbCopyNW`, `rpcrt4!RpcRaiseException`
 - **Syscall Reach:** `NtUserGetClipboardFormatName`
 - **Callers (2 across corpus):** `edgehtml!CLIPFORMAT_UserMarshal64_0`, `msctfp!CLIPFORMAT_UserMarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI CLIPFORMAT_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, std::uint16_t* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI CLIPFORMAT_UserMarshal64(std::uint32_t* comFlags, std::uint8_t* wireBuffer, std::uint16_t* clipformat)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3274,7 +3274,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `combase!AdditionHelper<...>::AdditionThrow<SafeIntExceptionHandl`, `combase!REMOTE_CALL`, `user32!GetClipboardFormatNameW`, `rpcrt4!RpcRaiseException`
 - **Syscall Reach:** `NtUserGetClipboardFormatName`
 - **Callers (4 across corpus):** `edgehtml!CLIPFORMAT_UserSize_0`, `msctfp!CLIPFORMAT_UserSize`, `ole32!CLIPFORMAT_UserSizeExt`, `windowscodecs!CLIPFORMAT_UserSize_0`
-- **Signature:** `std::uint32_t CBNT_WINAPI CLIPFORMAT_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, std::uint16_t* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CLIPFORMAT_UserSize(std::uint32_t* comFlags, std::uint32_t wireSize, std::uint16_t* clipformat)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3300,7 +3300,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `combase!REMOTE_CALL`, `rpcrt4!RpcRaiseException`, `user32!GetClipboardFormatNameW`
 - **Syscall Reach:** `NtUserGetClipboardFormatName`
 - **Callers (2 across corpus):** `edgehtml!CLIPFORMAT_UserSize64_0`, `msctfp!CLIPFORMAT_UserSize64`
-- **Signature:** `std::uint32_t CBNT_WINAPI CLIPFORMAT_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, std::uint16_t* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CLIPFORMAT_UserSize64(std::uint32_t* comFlags, std::uint32_t wireSize, std::uint16_t* clipformat)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3326,7 +3326,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!CUserMarshalInfo::CUserMarshalInfo`, `rpcrt4!RpcRaiseException`, `combase!REMOTE_CALL`, `user32!RegisterWindowMessageW`
 - **Syscall Reach:** `NtUserRegisterWindowMessage`
 - **Callers (4 across corpus):** `edgehtml!CLIPFORMAT_UserUnmarshal_0`, `msctfp!CLIPFORMAT_UserUnmarshal`, `ole32!CLIPFORMAT_UserUnmarshalExt`, `windowscodecs!CLIPFORMAT_UserUnmarshal_0`
-- **Signature:** `std::uint8_t* CBNT_WINAPI CLIPFORMAT_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, std::uint16_t* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI CLIPFORMAT_UserUnmarshal(std::uint32_t* comFlags, std::uint8_t* wireBuffer, std::uint16_t* clipformat)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3352,7 +3352,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!NdrGetUserMarshalInfo`, `rpcrt4!RpcRaiseException`, `combase!REMOTE_CALL`, `user32!RegisterWindowMessageW`
 - **Syscall Reach:** `NtUserRegisterWindowMessage`
 - **Callers (2 across corpus):** `edgehtml!CLIPFORMAT_UserUnmarshal64_0`, `msctfp!CLIPFORMAT_UserUnmarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI CLIPFORMAT_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, std::uint16_t* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI CLIPFORMAT_UserUnmarshal64(std::uint32_t* pFlags, std::uint8_t* wireBuffer, std::uint16_t* clipformat)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3361,7 +3361,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `clipformat` | `std::uint16_t*` | `out` | `8/4B` | Writable `std::uint16_t*` destination populated by `CLIPFORMAT_UserUnmarshal64` with COM/WinRT runtime output data. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`, `STATUS_BUFFER_OVERFLOW`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeCLIPFORMAT_UserUnmarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -3409,8 +3409,8 @@ Looks up a CLSID in the registry, given a ProgID. In `combase.dll`, it accepts 2
 | 0 | `progID` | `const wchar_t*` | `in` | `8/4B` | A pointer to the ProgID whose CLSID is requested. |
 | 1 | `clsid` | `GUID*` | `out` | `8/4B` | Receives a pointer to the retrieved CLSID on return. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `CO_E_CLASSSTRING`, `REGDB_E_WRITEREGDB`, `E_INVALIDARG`, `E_UNEXPECTED`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `CO_E_CLASSSTRING`, `REGDB_E_WRITEREGDB`, `E_INVALIDARG`, `E_UNEXPECTED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCLSIDFromProgID(L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3433,8 +3433,8 @@ Triggers automatic installation if the COMClassStore policy is enabled. This is 
 | 0 | `progID` | `const wchar_t*` | `in` | `8/4B` | A pointer to the ProgID whose CLSID is requested. |
 | 1 | `clsid` | `GUID*` | `out` | `8/4B` | Receives a pointer to the retrieved CLSID on return. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `CO_E_CLASSSTRING`, `REGDB_E_WRITEREGDB`, `E_INVALIDARG`, `E_UNEXPECTED`, `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `CO_E_CLASSSTRING`, `REGDB_E_WRITEREGDB`, `E_INVALIDARG`, `E_UNEXPECTED`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCLSIDFromProgIDEx(L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3456,7 +3456,7 @@ Converts a string generated by the StringFromCLSID function back into the origin
 | 0 | `str` | `const wchar_t*` | `in` | `8/4B` | The zero terminated string representation of the CLSID or the ProgID or NULL . |
 | 1 | `pclsid` | `GUID*` | `out` | `8/4B` | A pointer to the CLSID. |
 
-- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the documented status/error codes listed below.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `CO_E_CLASSSTRING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCLSIDFromString(L"", nullptr);
@@ -3479,7 +3479,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 1 | `pUnkServer` | `void*` | `in` | `8/4B` | Pointer to the IUnknown interface of the server object. |
 
 - **Returns:** Returns S_OK if success. Returns E_NOINTERFACE on error.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCStdAsyncStubBuffer2_Connect(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3567,7 +3567,7 @@ if (res.has_value()) { /* consume *res */ }
 | 1 | `pUnkServer` | `void*` | `in` | `8/4B` | Pointer to the IUnknown interface of the server object. |
 
 - **Returns:** Returns S_OK if success. Returns E_NOINTERFACE on error.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCStdAsyncStubBuffer_Connect(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3612,7 +3612,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeCStdAsyncStubBuffer_Disconnect(nullp
 | 2 | `pRpcChannelBuffer` | `void*` | `in` | `8/4B` | Interface pointer to an IRpcChannelBuffer object. Channel used for communication between the client and server. |
 
 - **Returns:** Returns S_OK on success.
-- **Possible Error / Status Codes:** `S_OK`, `RPC_S_INVALID_BINDING`, `ERROR_OUTOFMEMORY`, `RPC_S_INTERNAL_ERROR`, `RPC_S_UNSUPPORTED_TRANS_SYN`
+- **Possible Error / Status Codes:** `RPC_S_INVALID_BINDING`, `ERROR_OUTOFMEMORY`, `RPC_S_INTERNAL_ERROR`, `RPC_S_UNSUPPORTED_TRANS_SYN`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCStdAsyncStubBuffer_Invoke(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3635,7 +3635,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 2 | `ppvObject` | `void**` | `out` | `8/4B` | Address to a pointer whose interface is queried or NULL when an interface is not supported. |
 
 - **Returns:** Returns S_OK on success.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`
 ```cpp
 void* ppvObjectOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeCStdAsyncStubBuffer_QueryInterface(nullptr, nullptr, &ppvObjectOut);
@@ -3682,7 +3682,7 @@ if (res.has_value()) { /* consume *res */ }
 | 1 | `pUnkServer` | `void*` | `in` | `8/4B` | Pointer to the IUnknown interface of the server object. |
 
 - **Returns:** Returns S_OK if success. Returns E_NOINTERFACE on error.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCStdStubBuffer2_Connect(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3748,7 +3748,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeCStdStubBuffer2_Disconnect(nullptr);
 | 2 | `ppvObject` | `void**` | `out` | `8/4B` | Address to a pointer whose interface is queried or NULL when an interface is not supported. |
 
 - **Returns:** Returns S_OK on success.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`
 ```cpp
 void* ppvObjectOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeCStdStubBuffer2_QueryInterface(nullptr, nullptr, &ppvObjectOut);
@@ -3795,7 +3795,7 @@ if (res.has_value()) { /* consume *res */ }
 | 1 | `pUnkServer` | `void*` | `in` | `8/4B` | Pointer to the IUnknown interface of the server object. |
 
 - **Returns:** Returns S_OK if success. Returns E_NOINTERFACE on error.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCStdStubBuffer_Connect(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3838,7 +3838,7 @@ if (res.has_value()) { /* consume *res */ }
 | 1 | `ppv` | `void**` | `out` | `8/4B` | Pointer to a pointer to the interface of the server object that is connected to the stub. |
 
 - **Returns:** Returns S_OK on success.
-- **Possible Error / Status Codes:** `S_OK`, `CO_E_OBJNOTCONNECTED`
+- **Possible Error / Status Codes:** `CO_E_OBJNOTCONNECTED`
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeCStdStubBuffer_DebugServerQueryInterface(nullptr, &ppvOut);
@@ -3905,7 +3905,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeCStdStubBuffer_Disconnect(nullptr); 
 | 2 | `iRpcChannelBuffer` | `void*` | `in` | `8/4B` | Interface pointer to an IRpcChannelBuffer object. Channel used for communication between the client and server. |
 
 - **Returns:** Returns S_OK on success.
-- **Possible Error / Status Codes:** `S_OK`, `RPC_S_UNSUPPORTED_TRANS_SYN`, `RPC_S_INVALID_BINDING`, `ERROR_OUTOFMEMORY`, `RPC_S_INTERNAL_ERROR`
+- **Possible Error / Status Codes:** `RPC_S_UNSUPPORTED_TRANS_SYN`, `RPC_S_INVALID_BINDING`, `ERROR_OUTOFMEMORY`, `RPC_S_INTERNAL_ERROR`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCStdStubBuffer_Invoke(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3950,7 +3950,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 | 2 | `ppvObject` | `void**` | `out` | `8/4B` | Address to a pointer whose interface is queried or NULL when an interface is not supported. |
 
 - **Returns:** Returns S_OK on success.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`
 ```cpp
 void* ppvObjectOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeCStdStubBuffer_QueryInterface(nullptr, nullptr, &ppvObjectOut);
@@ -4068,7 +4068,7 @@ Routine `CoAddComDependencyOnPackage` in the COM and Windows Runtime core (`comb
 | 0 | `str` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying str. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `S_OK`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoAddComDependencyOnPackage(L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4108,7 +4108,7 @@ Adds an unmarshaler CLSID to the allowed list for the calling process only.
 | 0 | `clsid` | `const GUID*` | `in` | `8/4B` | The CLSID of the unmarshaler to be added to the per-process allowed list. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `CO_E_NOTINITIALIZED`, `E_OUTOFMEMORY`, `E_FAIL`
+- **Possible Error / Status Codes:** `CO_E_NOTINITIALIZED`, `E_OUTOFMEMORY`, `E_FAIL`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoAllowUnmarshalerCLSID(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4122,7 +4122,7 @@ Requests cancellation of an outbound DCOM method call pending on a specified thr
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CCallTable::GetEntry`, `combase!Microsoft::WRL::ComPtr<...>::InternalRelease`, `kernel32!GetCurrentThreadId`
-- **Callers (72 across corpus):** `activationmanager!CRPCTimeoutAndWaitOnAppLaunchGrace::_CancelRPCs`, `apmon!winrt::impl::variadic_delegate<`VirtualIppEndpoint::`, `applicationframe!Callback`, `appxdeploymentextensions.desktop!Callback`, `audiosrv!AtmosCheck::Uninitialize`, `composerframework!Callback`
+- **Callers (72 across corpus):** `activationmanager!CRPCTimeoutAndWaitOnAppLaunchGrace::_CancelRPCs`, `` apmon!winrt::impl::variadic_delegate<`VirtualIppEndpoint:: ``, `applicationframe!Callback`, `appxdeploymentextensions.desktop!Callback`, `audiosrv!AtmosCheck::Uninitialize`, `composerframework!Callback`
 - **Signature:** `std::int32_t CBNT_WINAPI CoCancelCall(std::uint32_t dwThreadId, std::uint32_t ulTimeout)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -4130,8 +4130,8 @@ Requests cancellation of an outbound DCOM method call pending on a specified thr
 | 0 | `dwThreadId` | `std::uint32_t` | `in` | `4/4B` | The identifier of the thread on which the pending DCOM call is to be canceled. If this parameter is 0, the call is on the current thread. |
 | 1 | `ulTimeout` | `std::uint32_t` | `in` | `4/4B` | The number of seconds CoCancelCall waits for the server to complete the outbound call after the client requests cancellation. |
 
-- **Returns:** This function can return the standard return values E_FAIL, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `E_NOINTERFACE`, `CO_E_CANCEL_DISABLED`, `RPC_E_CALL_COMPLETE`, `RPC_E_CALL_CANCELED`, `RPC_E_NO_CONTEXT`
+- **Returns:** This function can return the standard return values E_FAIL, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `E_NOINTERFACE`, `CO_E_CANCEL_DISABLED`, `RPC_E_CALL_COMPLETE`, `RPC_E_CALL_CANCELED`, `RPC_E_NO_CONTEXT`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoCancelCall(0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4153,8 +4153,8 @@ Makes a private copy of the specified proxy. In `combase.dll`, it accepts 2 para
 | 0 | `pProxy` | `void*` | `in` | `8/4B` | A pointer to the IUnknown interface on the proxy to be copied. This parameter cannot be NULL . |
 | 1 | `ppCopy` | `void**` | `out` | `8/4B` | Address of the pointer variable that receives the interface pointer to the copy of the proxy. This parameter cannot be NULL . |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_NOINTERFACE`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_NOINTERFACE`
 ```cpp
 void* ppCopyOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeCoCopyProxy(nullptr, &ppCopyOut);
@@ -4178,7 +4178,7 @@ Routine `CoCreateErrorInfo` in the COM and Windows Runtime core (`combase.dll`) 
 | 0 | `iCreateErrorInfo` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned create error info. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* iCreateErrorInfoOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeCoCreateErrorInfo(&iCreateErrorInfoOut);
@@ -4204,7 +4204,7 @@ Creates an aggregatable object capable of context-dependent marshaling.
 | 1 | `ppunkMarshal` | `void*` | `out` | `8/4B` | Address of the pointer variable that receives the interface pointer to the aggregatable marshaler. |
 
 - **Returns:** This function can return the standard return value E_OUTOFMEMORY, as well as the following value.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `RPC_E_WRONG_THREAD`, `E_INVALIDARG`, `E_NOINTERFACE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `RPC_E_WRONG_THREAD`, `E_INVALIDARG`, `E_NOINTERFACE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoCreateFreeThreadedMarshaler(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4226,7 +4226,7 @@ Creates a GUID, a unique 128-bit integer used for CLSIDs and interface identifie
 | 0 | `pguid` | `GUID*` | `out` | `8/4B` | A pointer to the requested GUID. |
 
 - **Returns:** Errors returned by UuidCreate are wrapped as an HRESULT .
-- **Possible Error / Status Codes:** `S_OK`, `HRESULT_FROM_WIN32(ERROR_SUCCESS)`, `E_INVALIDARG`, `RPC_S_OK`, `RPC_S_UUID_LOCAL_ONLY`, `RPC_S_UUID_NO_ADDRESS`, `ERROR_OUTOFMEMORY`, `ERROR_SUCCESS`
+- **Possible Error / Status Codes:** `HRESULT_FROM_WIN32(ERROR_SUCCESS)`, `E_INVALIDARG`, `RPC_S_UUID_LOCAL_ONLY`, `RPC_S_UUID_NO_ADDRESS`, `ERROR_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoCreateGuid(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4251,8 +4251,8 @@ Creates and default-initializes a single object of the class associated with a s
 | 3 | `riid` | `const void*` | `in` | `8/4B` | A reference to the identifier of the interface to be used to communicate with the object. |
 | 4 | `ppv` | `void*` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid . Upon successful return, * ppv contains the requested interface pointer. Upon failure, * ppv contains NULL . |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `E_POINTER`, `E_ACCESSDENIED`, `E_INVALIDARG`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `E_POINTER`, `E_ACCESSDENIED`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoCreateInstance(nullptr, nullptr, 0U, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4278,8 +4278,8 @@ Creates an instance of a specific class on a specific computer. In `combase.dll`
 | 4 | `dwCount` | `std::uint32_t` | `in` | `4/4B` | The number of structures in pResults . This value must be greater than 0. |
 | 5 | `pResults` | `void*` | `inout` | `8/4B` | An array of MULTI_QI structures. Each structure has three members: the identifier for a requested interface ( pIID ), the location to return the interface pointer ( pItf ) and the return value of the call to QueryInterface ( hr ). |
 
-- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `CO_E_NOT_SUPPORTED`, `ERROR_POSSIBLE_DEADLOCK`
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `CO_E_NOT_SUPPORTED`, `ERROR_POSSIBLE_DEADLOCK`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoCreateInstanceEx(nullptr, nullptr, 0U, nullptr, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4332,8 +4332,8 @@ Creates an instance of a specific class on a specific computer from across an ap
 | 4 | `dwCount` | `std::uint32_t` | `in` | `4/4B` | The number of structures in pResults . This value must be greater than 0. |
 | 5 | `pResults` | `void*` | `inout` | `8/4B` | An array of MULTI_QI structures. Each structure has three members: the identifier for a requested interface ( pIID ), the location to return the interface pointer ( pItf ) and the return value of the call to QueryInterface ( hr ). |
 
-- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `ERROR_POSSIBLE_DEADLOCK`, `CO_E_NOT_SUPPORTED`
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `ERROR_POSSIBLE_DEADLOCK`, `CO_E_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoCreateInstanceFromApp(nullptr, nullptr, 0U, nullptr, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4359,7 +4359,7 @@ Routine `CoCreateInstanceFromPackage` in the COM and Windows Runtime core (`comb
 | 5 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOTIMPL`
+- **Possible Error / Status Codes:** `E_NOTIMPL`
 ```cpp
 wchar_t packageFamilyNameBuf[64]{};
 void* outPointerOut = nullptr;
@@ -4376,7 +4376,7 @@ Routine `CoCreateObjectInContext` in the COM and Windows Runtime core (`combase.
 - **Internal Behavior / Modes:** Executes 5 conditional branch(es) and 0 loop(s) across ~58 decompiled lines.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `combase!CStdWrapper::IsNotImplInterface`, `combase!InitChannelIfNecessary`, `combase!GetCurrentContext`, `combase!PerformCallback`, `combase!CObjectContext::InternalRelease`
-- **Signature:** `std::int32_t CBNT_WINAPI CoCreateObjectInContext(void* context, std::uintptr_t contextValue, const void* riid, void** outPointer)`
+- **Signature:** `std::int32_t CBNT_WINAPI CoCreateObjectInContext(void* context, std::uintptr_t reservedAbiField, const void* riid, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4434,7 +4434,7 @@ Locates the implementation of a Component Object Model (COM) interface in a serv
 | 2 | `pServerInformation` | `void*` | `out` | `8/4B` | A structure that contains the process ID, the thread ID, and the address of the server. |
 
 - **Returns:** This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_ACCESSDENIED`, `RPC_E_INVALID_IPID`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_ACCESSDENIED`, `RPC_E_INVALID_IPID`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoDecodeProxy(0U, 0ULL, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4448,7 +4448,7 @@ Releases the increment made by a previous call to the CoIncrementMTAUsage functi
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~16 decompiled lines.
 - **Direct Callees:** `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!DecrementMTAUsageHelper`, `combase!wil::details::in1diag3::Return_Win32Msg`, `combase!wil::details::in1diag3::Return_Hr`
-- **Callers (569 across corpus):** `aarsvc!Windows::Internal::ServiceModule::`vector deleting d`, `aarsvc!Windows::Internal::SvcHostModule::`vector deleting d`, `aarsvc!Windows::Internal::ServiceModuleBase::Uninitialize`, `aboutsettingshandlers!sub_180012CF8`, `aboutsettingshandlers!sub_18001312C`, `aboutsettingshandlers!sub_18001C36C`
+- **Callers (569 across corpus):** `` aarsvc!Windows::Internal::ServiceModule::`vector deleting d ``, `` aarsvc!Windows::Internal::SvcHostModule::`vector deleting d ``, `aarsvc!Windows::Internal::ServiceModuleBase::Uninitialize`, `aboutsettingshandlers!sub_180012CF8`, `aboutsettingshandlers!sub_18001312C`, `aboutsettingshandlers!sub_18001C36C`
 - **Signature:** `std::int32_t CBNT_WINAPI CoDecrementMTAUsage(void* cookie)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -4456,7 +4456,7 @@ Releases the increment made by a previous call to the CoIncrementMTAUsage functi
 | 0 | `cookie` | `void*` | `in` | `8/4B` | A PVOID variable that was set by a previous call to the CoIncrementMTAUsage function. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `ERROR_POSSIBLE_DEADLOCK`
+- **Possible Error / Status Codes:** `ERROR_POSSIBLE_DEADLOCK`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoDecrementMTAUsage(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4470,15 +4470,15 @@ Undoes the action of a call to CoEnableCallCancellation . Disables cancellation 
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!COleTls::TLSAllocData`
-- **Callers (122 across corpus):** `activationmanager!CRPCTimeoutAndWaitOnAppLaunchGrace::~CRPCTimeoutAndW`, `activationmanager!AppActivation::Activate`, `apmon!VirtualIppEndpoint::`anonymous namespace'::EndpointC`, `applicationframe!sub_18005D35C`, `appxdeploymentextensions.desktop!sub_1800620BC`, `audiosrv!AtmosCheck::EndAppSvcCall`
+- **Callers (122 across corpus):** `activationmanager!CRPCTimeoutAndWaitOnAppLaunchGrace::~CRPCTimeoutAndW`, `activationmanager!AppActivation::Activate`, `` apmon!VirtualIppEndpoint::`anonymous namespace'::EndpointC ``, `applicationframe!sub_18005D35C`, `appxdeploymentextensions.desktop!sub_1800620BC`, `audiosrv!AtmosCheck::EndAppSvcCall`
 - **Signature:** `std::int32_t CBNT_WINAPI CoDisableCallCancellation(void* pReserved)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pReserved` | `void*` | `in, opt` | `8/4B` | This parameter is reserved and must be NULL . |
 
-- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_CANCEL_DISABLED`
+- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_CANCEL_DISABLED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoDisableCallCancellation(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4499,8 +4499,8 @@ Disconnects all proxy connections that are being maintained on behalf of all int
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dwTimeout` | `std::uint32_t` | `in` | `4/4B` | The time in milliseconds after which CoDisconnectContext returns even if the proxy connections for all objects have not been disconnected. INFINITE is an acceptable value for this parameter. |
 
-- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, and E_OUTOFMEMORY, as well as the following values.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `RPC_E_TIMEOUT`, `CO_E_NOTSUPPORTED`, `RPC_E_NO_CONTEXT`, `CO_E_NOT_SUPPORTED`, `OLE_E_NOTRUNNING`
+- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, and E_OUTOFMEMORY, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `RPC_E_TIMEOUT`, `CO_E_NOTSUPPORTED`, `RPC_E_NO_CONTEXT`, `CO_E_NOT_SUPPORTED`, `OLE_E_NOTRUNNING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoDisconnectContext(0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4524,7 +4524,7 @@ Disconnects all remote process connections being maintained on behalf of all the
 | 1 | `dwReserved` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved and must be 0. |
 
 - **Returns:** This function returns S_OK to indicate that all connections to remote processes were successfully deleted.
-- **Possible Error / Status Codes:** `S_OK`, `CO_E_OBJNOTCONNECTED`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `CO_E_NOTINITIALIZED`
+- **Possible Error / Status Codes:** `CO_E_OBJNOTCONNECTED`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `CO_E_NOTINITIALIZED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoDisconnectObject(nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4538,7 +4538,7 @@ Enables cancellation of synchronous calls on the calling thread. In `combase.dll
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!COleTls::TLSAllocData`
-- **Callers (99 across corpus):** `activationmanager!AppActivation::Activate`, `apmon!VirtualIppEndpoint::`anonymous namespace'::EndpointC`, `applicationframe!sub_18005CC04`, `appxdeploymentextensions.desktop!sub_180061E3C`, `audiosrv!AtmosCheck::BeginAppSvcCall`, `composerframework!sub_18001D948`
+- **Callers (99 across corpus):** `activationmanager!AppActivation::Activate`, `` apmon!VirtualIppEndpoint::`anonymous namespace'::EndpointC ``, `applicationframe!sub_18005CC04`, `appxdeploymentextensions.desktop!sub_180061E3C`, `audiosrv!AtmosCheck::BeginAppSvcCall`, `composerframework!sub_18001D948`
 - **Signature:** `std::int32_t CBNT_WINAPI CoEnableCallCancellation(void* pReserved)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -4546,7 +4546,7 @@ Enables cancellation of synchronous calls on the calling thread. In `combase.dll
 | 0 | `pReserved` | `void*` | `in, opt` | `8/4B` | This parameter is reserved and must be NULL . |
 
 - **Returns:** This function can return the standard return values S_OK, E_FAIL, E_INVALIDARG, and E_OUTOFMEMORY.
-- **Possible Error / Status Codes:** `S_OK`, `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoEnableCallCancellation(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4568,7 +4568,7 @@ Returns the current time as a FILETIME structure. Note This function is provided
 | 0 | `fileTime` | `FILETIME*` | `out` | `8/4B` | A pointer to the FILETIME structure that receives the current time. |
 
 - **Returns:** This function returns S_OK to indicate success.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoFileTimeNow(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4586,7 +4586,7 @@ Unloads any DLLs that are no longer in use, probably because the DLL no longer h
 - **Signature:** `void CBNT_WINAPI CoFreeUnusedLibraries()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `S_FALSE`, `S_OK`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ComBase::InvokeCoFreeUnusedLibraries(); !res.has_value()) { /* handle load error */ }
 ```
@@ -4608,7 +4608,7 @@ Unloads any DLLs that are no longer in use and whose unload delay has expired.
 | 1 | `dwReserved` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved and must be 0. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `S_FALSE`, `S_OK`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ComBase::InvokeCoFreeUnusedLibrariesEx(0U, 0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -4621,7 +4621,7 @@ Routine `CoGetActivationState` in the COM and Windows Runtime core (`combase.dll
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CRpcResolver::QueryPIDForActivation`
-- **Signature:** `std::int32_t CBNT_WINAPI CoGetActivationState(GUID gUID, std::uint32_t flags, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetActivationState(GUID gUID, std::uint32_t flags, std::uint32_t* pdwServerPid)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4678,7 +4678,7 @@ Returns the current apartment type and type qualifier. In `combase.dll`, it acce
 | 1 | `pAptQualifier` | `void*` | `out` | `8/4B` | APTTYPEQUALIFIER enumeration value that specifies the type qualifier of the current apartment. |
 
 - **Returns:** Returns S_OK if the call succeeded. Otherwise, one of the following error codes is returned.
-- **Possible Error / Status Codes:** `S_OK`, `E_FAIL`, `E_INVALIDARG`, `CO_E_NOTINITIALIZED`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `CO_E_NOTINITIALIZED`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoGetApartmentType(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4701,8 +4701,8 @@ Retrieves the context of the current call on the current thread. In `combase.dll
 | 0 | `riid` | `const GUID*` | `in` | `8/4B` | Interface identifier (IID) of the call context that is being requested. If you are using the default call context supported by standard marshaling, IID_IServerSecurity is available. |
 | 1 | `ppInterface` | `void**` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppInterface contains the requested interface pointer. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `RPC_E_CALL_COMPLETE`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_FILE_NOT_FOUND`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_ACCESS_DENIED`, `ERROR_ALERTED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_NOINTERFACE`, `RPC_E_CALL_COMPLETE`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_FILE_NOT_FOUND`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_ACCESS_DENIED`, `ERROR_ALERTED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 void* ppInterfaceOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeCoGetCallContext(nullptr, &ppInterfaceOut);
@@ -4716,7 +4716,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 Retrieves call state within the COM runtime; operates directly in `combase.dll` with `2` parameter(s).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
-- **Signature:** `std::int32_t CBNT_WINAPI CoGetCallState(std::uint32_t flags, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetCallState(std::uint32_t flags, std::uint32_t* callState)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4724,7 +4724,7 @@ Retrieves call state within the COM runtime; operates directly in `combase.dll` 
 | 1 | `callState` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `CoGetCallState` with COM/WinRT activation or marshaling output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::ComBase::InvokeCoGetCallState(0U, &outValueVal);
@@ -4746,8 +4746,8 @@ Returns a pointer to a DWORD that contains the apartment ID of the caller's thre
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `tid` | `std::uint32_t*` | `out` | `8/4B` | Receives the apartment ID of the caller's thread. For a single threaded apartment (STA), this is the current thread ID. For a multithreaded apartment (MTA), the value is 0. For a neutral apartment (NA), the value is -1. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_FALSE`, `E_OUTOFMEMORY`, `E_INVALIDARG`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`
 ```cpp
 std::uint32_t tidVal{};
 const auto res = CbNt::Layers::ComBase::InvokeCoGetCallerTID(&tidVal);
@@ -4771,8 +4771,8 @@ Obtains a pointer to a call control interface, normally ICancelMethodCalls , on 
 | 1 | `iid` | `const GUID*` | `in` | `8/4B` | The globally unique identifier of an interface on the cancel object for the call to be canceled. This argument is usually IID_ICancelMethodCalls. |
 | 2 | `ppUnk` | `void**` | `out` | `8/4B` | Receives the address of a pointer to the interface specified by riid . |
 
-- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `E_NOINTERFACE`, `CO_E_CANCEL_DISABLED`, `RPC_E_NO_CONTEXT`
+- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `E_NOINTERFACE`, `CO_E_CANCEL_DISABLED`, `RPC_E_NO_CONTEXT`
 ```cpp
 void* ppUnkOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeCoGetCancelObject(0U, nullptr, &ppUnkOut);
@@ -4798,8 +4798,8 @@ Provides a pointer to an interface on a class object associated with a specified
 | 3 | `riid` | `const GUID*` | `in` | `8/4B` | Reference to the identifier of the interface, which will be supplied in _ppv_ on successful return. |
 | 4 | `ppv` | `void**` | `out` | `8/4B` | The address of pointer variable that receives the interface pointer requested in riid . Upon successful return, * ppv contains the requested interface pointer. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `REGDB_E_CLASSNOTREG`, `E_NOINTERFACE`, `REGDB_E_READREGDB`, `CO_E_DLLNOTFOUND`, `CO_E_APPNOTFOUND`, `E_ACCESSDENIED`, `CO_E_ERRORINDLL`, `CO_E_APPDIDNTREG`, `ERROR_POSSIBLE_DEADLOCK`, `CO_E_NOT_SUPPORTED`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `REGDB_E_CLASSNOTREG`, `E_NOINTERFACE`, `REGDB_E_READREGDB`, `CO_E_DLLNOTFOUND`, `CO_E_APPNOTFOUND`, `E_ACCESSDENIED`, `CO_E_ERRORINDLL`, `CO_E_APPDIDNTREG`, `ERROR_POSSIBLE_DEADLOCK`, `CO_E_NOT_SUPPORTED`
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeCoGetClassObject(nullptr, 0U, nullptr, nullptr, &ppvOut);
@@ -4814,7 +4814,7 @@ Routine `CoGetClassObjectFromPackage` in the COM and Windows Runtime core (`comb
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `combase!wil::details::FeatureImpl<...>::__private_IsEnabled`, `combase!ComEventActivity::ComEventActivity`, `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!wil::details::in1diag3::Return_Win32Msg`, `combase!wil::details::in1diag3::Return_Hr`, `kernelbase!VerifyPackageFamilyName`, `combase!wil::details::in1diag3::Return_Win32`, `combase!LogIfNotMainPackageFamily<...>`, `combase!wistd::unique_ptr<...>::reset`, `combase!COleTls::TLSAllocData`
-- **Signature:** `std::int32_t CBNT_WINAPI CoGetClassObjectFromPackage(void* rclsid, wchar_t* packageFamilyName, std::uintptr_t contextValue, const void* riid, void** ppvClassObj)`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetClassObjectFromPackage(void* rclsid, wchar_t* packageFamilyName, std::uintptr_t mDwPreviousActivationType, const void* riid, void** ppvClassObj)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4841,7 +4841,7 @@ Routine `CoGetClassVersion` in the COM and Windows Runtime core (`combase.dll`) 
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!GetComCatalogObject`
-- **Signature:** `std::int32_t CBNT_WINAPI CoGetClassVersion(void* objectContext, std::uint32_t* outValue, std::uint32_t* outValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetClassVersion(void* objectContext, std::uint32_t* comValueOut, std::uint32_t* winRTActivationStoreCatalog)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4873,8 +4873,8 @@ Returns a pointer to an implementation of IObjContext for the current context.
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pToken` | `std::uintptr_t*` | `out` | `8/4B` | A pointer to an implementation of IObjContext for the current context. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `CO_E_NOTINITIALIZED`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_POINTER`, `CO_E_NOTINITIALIZED`
 ```cpp
 std::uintptr_t pTokenVal{};
 const auto res = CbNt::Layers::ComBase::InvokeCoGetContextToken(&pTokenVal);
@@ -4896,8 +4896,8 @@ Returns the logical thread identifier of the current physical thread.
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pguid` | `GUID*` | `out` | `8/4B` | A pointer to a GUID that contains the logical thread ID on return. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoGetCurrentLogicalThreadId(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4938,8 +4938,8 @@ Retrieves a reference to the default context of the specified apartment.
 | 1 | `gUID` | `const GUID*` | `in` | `8/4B` | The interface identifier (IID) of the interface that is being requested on the default context. Typically, the caller requests IID_IObjectContext. The default context does not support all of the normal object context interfaces. |
 | 2 | `ppv` | `void**` | `out` | `8/4B` | A reference to the interface specified by riid on the default context. If the object's component is non-configured, (that is, the object's component has not been imported into a COM+ application), or if the CoGetDefaultContext function is called from a... |
 
-- **Returns:** This method can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `CO_E_NOTINITIALIZED`, `E_NOINTERFACE`
+- **Returns:** This method can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `CO_E_NOTINITIALIZED`, `E_NOINTERFACE`
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeCoGetDefaultContext(0, nullptr, &ppvOut);
@@ -4963,7 +4963,7 @@ Routine `CoGetErrorInfo` in the COM and Windows Runtime core (`combase.dll`) ret
 | 1 | `ppvObject` | `void**` | `out, opt` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv object. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_FALSE`, `S_OK`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 void* ppvObjectOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeCoGetErrorInfo(0, &ppvObjectOut);
@@ -4992,8 +4992,8 @@ Creates a new object and initializes it from a file using IPersistFile::Load .
 | 6 | `dwCount` | `std::uint32_t` | `in` | `4/4B` | The number of structures in pResults . This parameter must be greater than 0. |
 | 7 | `pResults` | `void*` | `inout` | `8/4B` | An array of MULTI_QI structures. Each structure has three members: the identifier for a requested interface ( pIID ), the location to return the interface pointer ( pItf ) and the return value of the call to QueryInterface ( hr ). |
 
-- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `E_NOINTERFACE`, `ERROR_POSSIBLE_DEADLOCK`, `CO_E_NOT_SUPPORTED`
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_NOINTERFACE`, `ERROR_POSSIBLE_DEADLOCK`, `CO_E_NOT_SUPPORTED`
 ```cpp
 wchar_t pwszNameBuf[64]{};
 const auto res = CbNt::Layers::ComBase::InvokeCoGetInstanceFromFile(nullptr, nullptr, nullptr, 0U, 0U, pwszNameBuf, 0U, nullptr);
@@ -5020,8 +5020,8 @@ Creates a new object and initializes it from a storage object through an interna
 | 5 | `dwCount` | `std::uint32_t` | `in` | `4/4B` | The number of structures in pResults . This parameter must be greater than 0. |
 | 6 | `pResults` | `void*` | `inout` | `8/4B` | An array of MULTI_QI structures. Each structure has three members: the identifier for a requested interface ( pIID ), the location to return the interface pointer ( pItf ) and the return value of the call to QueryInterface ( hr ). |
 
-- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `E_NOINTERFACE`, `ERROR_POSSIBLE_DEADLOCK`, `CO_E_NOT_SUPPORTED`
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_NOINTERFACE`, `ERROR_POSSIBLE_DEADLOCK`, `CO_E_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoGetInstanceFromIStorage(nullptr, nullptr, nullptr, 0U, nullptr, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5045,7 +5045,7 @@ Unmarshals a buffer containing an interface pointer and releases the stream when
 | 2 | `ppv` | `void**` | `out` | `8/4B` | The address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppv contains the requested interface pointer to the unmarshaled interface. |
 
 - **Returns:** This function can return the standard return values S_OK and E_INVALIDARG, as well as any of the values returned by CoUnmarshalInterface .
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `ERROR_POSSIBLE_DEADLOCK`, `E_FAIL`, `STG_E_INVALIDPOINTER`, `CO_E_NOTINITIALIZED`, `CO_E_OBJNOTCONNECTED`, `REGDB_E_CLASSNOTREG`, `E_NOINTERFACE`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_POSSIBLE_DEADLOCK`, `E_FAIL`, `STG_E_INVALIDPOINTER`, `CO_E_NOTINITIALIZED`, `CO_E_OBJNOTCONNECTED`, `REGDB_E_CLASSNOTREG`, `E_NOINTERFACE`
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeCoGetInterfaceAndReleaseStream(nullptr, nullptr, &ppvOut);
@@ -5068,7 +5068,7 @@ Retrieves a pointer to the default OLE task memory allocator (which supports the
 | 1 | `ppMalloc` | `void*` | `out` | `8/4B` | The address of an IMalloc* pointer variable that receives the interface pointer to the memory allocator. |
 
 - **Returns:** This function can return the standard return values S_OK, E_INVALIDARG, and E_OUTOFMEMORY.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoGetMalloc(0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5094,8 +5094,8 @@ Returns an upper bound on the number of bytes needed to marshal the specified in
 | 4 | `pvDestContext` | `void*` | `in, opt` | `8/4B` | This parameter is reserved and must be NULL . |
 | 5 | `mshlflags` | `std::uint32_t` | `in` | `4/4B` | Indicates whether the data to be marshaled is to be transmitted back to the client process the normal case or written to a global table, where it can be retrieved by multiple clients. Values come from the enumeration MSHLFLAGS . |
 
-- **Returns:** This function can return the standard return value E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`
+- **Returns:** This function can return the standard return value E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`
 ```cpp
 std::uint32_t pulSizeVal{};
 const auto res = CbNt::Layers::ComBase::InvokeCoGetMarshalSizeMax(&pulSizeVal, nullptr, nullptr, 0U, nullptr, 0U);
@@ -5120,7 +5120,7 @@ Routine `CoGetModuleArchitecture` in the COM and Windows Runtime core (`combase.
 | 1 | `pExeArchitecture` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying exe architecture input data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_IO_PENDING`, `ERROR_ALERTED`, `ERROR_USER_APC`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_HANDLE_REVOKED`, `ERROR_NEEDS_REMEDIATION`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_LOCK_VIOLATION`, `ERROR_BAD_EXE_FORMAT`, `ERROR_FILE_INVALID`, `INVALID_HANDLE_VALUE`, `ERROR_ALREADY_EXISTS`, `ERROR_DISK_FULL`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_IO_PENDING`, `ERROR_ALERTED`, `ERROR_USER_APC`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_HANDLE_REVOKED`, `ERROR_NEEDS_REMEDIATION`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_LOCK_VIOLATION`, `ERROR_BAD_EXE_FORMAT`, `ERROR_FILE_INVALID`, `INVALID_HANDLE_VALUE`, `ERROR_ALREADY_EXISTS`, `ERROR_DISK_FULL`
 ```cpp
 wchar_t fileNameBuf[64]{};
 const auto res = CbNt::Layers::ComBase::InvokeCoGetModuleArchitecture(fileNameBuf, nullptr);
@@ -5137,7 +5137,7 @@ Routine `CoGetModuleType` in the COM and Windows Runtime core (`combase.dll`) re
 - **Direct Callees:** `combase!CoGetModuleArchitecture`, `combase!IsWppLevelEnabled`, `combase!ComTraceMessageT<unsigned short * __ptr64,long>`
 - **Syscall Reach:** `NtQueryInformationFile`, `NtCreateSection`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`
 - **Callers (10 across corpus):** `catsrv!CheckAssembliesForBitness`, `catsrv!RegisterRuntimeAssembly`, `catsrvut!CCOMComponentRegistrar::CheckDllTypes`, `catsrvut!CCOMComponentRegistrar::RegisterDll`, `catsrvut!CCOMComponentRegistrar::SetErrorIfClsidAlreadyInstal`, `catsrvut!CCOMComponentRegistrar::TestUserDll`
-- **Signature:** `std::int32_t CBNT_WINAPI CoGetModuleType(wchar_t* fileName, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetModuleType(wchar_t* fileName, std::uint32_t* moduleType)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5145,7 +5145,7 @@ Routine `CoGetModuleType` in the COM and Windows Runtime core (`combase.dll`) re
 | 1 | `moduleType` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `CoGetModuleType` with COM/WinRT activation or marshaling output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_BAD_EXE_FORMAT`, `S_OK`, `E_OUTOFMEMORY`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_IO_PENDING`, `ERROR_ALERTED`, `ERROR_USER_APC`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_INVALID_INFO_CLASS`, `STATUS_FILE_HANDLE_REVOKED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_BAD_EXE_FORMAT`, `E_OUTOFMEMORY`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_IO_PENDING`, `ERROR_ALERTED`, `ERROR_USER_APC`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_INVALID_INFO_CLASS`, `STATUS_FILE_HANDLE_REVOKED`
 ```cpp
 wchar_t fileNameBuf[64]{};
 std::uint32_t outValueVal{};
@@ -5169,8 +5169,8 @@ Returns the context for the current object. In `combase.dll`, it accepts 2 param
 | 0 | `riid` | `const GUID*` | `in` | `8/4B` | A reference to the ID of an interface that is implemented on the context object. For objects running within COM applications, IID_IComThreadingInfo, IID_IContext, and IID_IContextCallback are available. |
 | 1 | `ppv` | `void**` | `out` | `8/4B` | The address of a pointer to the interface specified by riid on the context object. |
 
-- **Returns:** This function can return the standard return values E_OUTOFMEMORY and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `E_NOINTERFACE`, `CO_E_NOTINITIALIZED`
+- **Returns:** This function can return the standard return values E_OUTOFMEMORY and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `E_NOINTERFACE`, `CO_E_NOTINITIALIZED`
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeCoGetObjectContext(nullptr, &ppvOut);
@@ -5194,8 +5194,8 @@ Returns the CLSID of the DLL that implements the proxy and stub for the specifie
 | 0 | `riid` | `const GUID*` | `in` | `8/4B` | The interface whose proxy/stub CLSID is to be returned. |
 | 1 | `pClsid` | `GUID*` | `out` | `8/4B` | Specifies where to store the proxy/stub CLSID for the interface specified by riid . |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `REGDB_E_IIDNOTREG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `REGDB_E_IIDNOTREG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoGetPSClsid(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5216,7 +5216,7 @@ Routine `CoGetProcessIdentifier` in the COM and Windows Runtime core (`combase.d
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoGetProcessIdentifier(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5243,8 +5243,8 @@ Creates a default, or standard, marshaling object in either the client process o
 | 4 | `mshlflags` | `std::uint32_t` | `in` | `4/4B` | Indicates whether the data to be marshaled is to be transmitted back to the client process (the normal case) or written to a global table where it can be retrieved by multiple clients. Values come from the MSHLFLAGS enumeration. |
 | 5 | `ppMarshal` | `void*` | `out` | `8/4B` | The address of IMarshal* pointer variable that receives the interface pointer to the standard marshaler. |
 
-- **Returns:** This function can return the standard return values E_FAIL, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BAD_STACK`, `STATUS_UNWIND`, `STATUS_INVALID_DISPOSITION`, `STATUS_UNWIND_CONSOLIDATE`, `STATUS_LONGJUMP`, `STATUS_BAD_FUNCTION_TABLE`
+- **Returns:** This function can return the standard return values E_FAIL, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BAD_STACK`, `STATUS_UNWIND`, `STATUS_INVALID_DISPOSITION`, `STATUS_UNWIND_CONSOLIDATE`, `STATUS_LONGJUMP`, `STATUS_BAD_FUNCTION_TABLE`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoGetStandardMarshal(nullptr, nullptr, 0U, nullptr, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5268,7 +5268,7 @@ Creates an aggregated standard marshaler for use with lightweight client-side ha
 | 2 | `ppUnkInner` | `void*` | `out` | `8/4B` | On successful return, address of pointer to the IUnknown interface on the newly-created aggregated standard marshaler. If an error occurs, this value is NULL . |
 
 - **Returns:** This function returns S_OK.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoGetStdMarshalEx(nullptr, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5291,7 +5291,7 @@ Returns the default values of the Security Descriptors of the machine-wide launc
 | 1 | `ppSD` | `void**` | `out` | `8/4B` | Pointer to a caller-supplied variable that this routine sets to the address of a buffer containing the SECURITY_DESCRIPTOR for the system security permissions. |
 
 - **Returns:** This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_FAIL`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_FAIL`, `E_OUTOFMEMORY`
 ```cpp
 void* ppSDOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeCoGetSystemSecurityPermissions(0, &ppSDOut);
@@ -5315,7 +5315,7 @@ Returns the CLSID of an object that can emulate the specified object.
 | 1 | `pClsidNew` | `GUID*` | `out` | `8/4B` | A pointer to where the CLSID that can emulate clsidOld objects is retrieved. This parameter cannot be NULL . If there is no emulation information for clsidOld objects, the clsidOld parameter is supplied. |
 
 - **Returns:** This function can return the following values, as well as any error values returned by the CLSIDFromString function.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `REGDB_E_READREGDB`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `REGDB_E_READREGDB`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoGetTreatAsClass(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5334,7 +5334,7 @@ Enables the server to impersonate the client of the current call for the duratio
 - **Signature:** `std::int32_t CBNT_WINAPI CoImpersonateClient()`
 
 - **Returns:** This function supports the standard return values, including S_OK.
-- **Possible Error / Status Codes:** `S_OK`, `RPC_E_CALL_COMPLETE`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_FILE_NOT_FOUND`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_ACCESS_DENIED`, `ERROR_ALERTED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `RPC_E_CALL_COMPLETE`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_FILE_NOT_FOUND`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_ACCESS_DENIED`, `ERROR_ALERTED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoImpersonateClient();
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5356,7 +5356,7 @@ Keeps MTA support active when no MTA threads are running. In `combase.dll`, it a
 | 0 | `pCookie` | `void*` | `out` | `8/4B` | Address of a PVOID variable that receives the cookie for the CoDecrementMTAUsage function, or NULL if the call fails. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_UNEXPECTED`, `ERROR_POSSIBLE_DEADLOCK`
+- **Possible Error / Status Codes:** `E_UNEXPECTED`, `ERROR_POSSIBLE_DEADLOCK`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoIncrementMTAUsage(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5378,8 +5378,8 @@ Initializes the COM library for use by the calling thread, sets the thread's con
 | 0 | `pvReserved` | `void*` | `in, opt` | `8/4B` | This parameter is reserved and must be NULL . |
 | 1 | `dwCoInit` | `std::uint32_t` | `in` | `4/4B` | The concurrency model and initialization options for the thread. Values for this parameter are taken from the COINIT enumeration. |
 
-- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `S_FALSE`, `RPC_E_CHANGED_MODE`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `E_NOTIMPL`
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `RPC_E_CHANGED_MODE`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `E_NOTIMPL`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoInitializeEx(nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5410,8 +5410,8 @@ Registers security and sets the default security values for the process.
 | 7 | `dwCapabilities` | `std::uint32_t` | `in` | `4/4B` | Additional capabilities of the client or server, specified by setting one or more EOLE_AUTHENTICATION_CAPABILITIES values. |
 | 8 | `pReserved3` | `void*` | `in, opt` | `8/4B` | This parameter is reserved and must be NULL . |
 
-- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `RPC_E_TOO_LATE`, `RPC_E_NO_GOOD_SECURITY_PACKAGES`, `E_OUT_OF_MEMORY`, `HRESULT_FROM_WIN32(ERROR_SUCCESS)`, `CO_E_NOTINITIALIZED`, `E_UNEXPECTED`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `RPC_E_TOO_LATE`, `RPC_E_NO_GOOD_SECURITY_PACKAGES`, `E_OUT_OF_MEMORY`, `HRESULT_FROM_WIN32(ERROR_SUCCESS)`, `CO_E_NOTINITIALIZED`, `E_UNEXPECTED`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoInitializeSecurity(nullptr, 0, nullptr, nullptr, 0U, 0U, nullptr, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5434,7 +5434,7 @@ Routine `CoInitializeWOW` in the COM and Windows Runtime core (`combase.dll`) in
 | 1 | `wowThunk` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing wow thunk storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `CO_E_INIT_TLS`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `S_FALSE`, `RPC_E_CHANGED_MODE`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`
+- **Possible Error / Status Codes:** `CO_E_INIT_TLS`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `RPC_E_CHANGED_MODE`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoInitializeWOW(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5454,8 +5454,8 @@ Tells the service control manager to flush any cached RPC binding handles for th
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszMachineName` | `wchar_t*` | `in` | `8/4B` | The computer name for which binding handles should be flushed, or an empty string to signify that all handles in the cache should be flushed. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `E_ACCESSDENIED`, `E_INVALIDARG`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_ACCESSDENIED`, `E_INVALIDARG`
 ```cpp
 wchar_t pszMachineNameBuf[64]{};
 const auto res = CbNt::Layers::ComBase::InvokeCoInvalidateRemoteMachineBindings(pszMachineNameBuf);
@@ -5524,7 +5524,7 @@ Called either to lock an object to ensure that it stays in memory, or to release
 | 2 | `fLastUnlockReleases` | `std::int32_t` | `in` | `4/4B` | If the lock is the last reference that is supposed to keep an object alive, specify TRUE to release all pointers to the object (there may be other references that are not supposed to keep it alive). |
 
 - **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, E_UNEXPECTED, and S_OK.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_OBJNOTREG`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BAD_STACK`, `STATUS_UNWIND`, `STATUS_INVALID_DISPOSITION`, `STATUS_UNWIND_CONSOLIDATE`, `STATUS_LONGJUMP`, `STATUS_BAD_FUNCTION_TABLE`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_OBJNOTREG`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BAD_STACK`, `STATUS_UNWIND`, `STATUS_INVALID_DISPOSITION`, `STATUS_UNWIND_CONSOLIDATE`, `STATUS_LONGJUMP`, `STATUS_BAD_FUNCTION_TABLE`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoLockObjectExternal(nullptr, 0, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5546,8 +5546,8 @@ Marshals an HRESULT to the specified stream, from which it can be unmarshaled us
 | 0 | `pstm` | `void*` | `in` | `8/4B` | A pointer to the marshaling stream. See IStream . |
 | 1 | `hresult` | `std::int32_t` | `in` | `4/4B` | The HRESULT in the originating process. |
 
-- **Returns:** This function can return the standard return values E_OUTOFMEMORY and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `STG_E_INVALIDPOINTER`, `STG_E_MEDIUMFULL`, `E_INVALIDARG`
+- **Returns:** This function can return the standard return values E_OUTOFMEMORY and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `STG_E_INVALIDPOINTER`, `STG_E_MEDIUMFULL`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoMarshalHresult(nullptr, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5571,7 +5571,7 @@ Marshals an interface pointer from one thread to another thread in the same proc
 | 2 | `ppStm` | `void*` | `out` | `8/4B` | The address of the IStream * pointer variable that receives the interface pointer to the stream that contains the marshaled interface. |
 
 - **Returns:** This function can return the standard return values E_OUTOFMEMORY and S_OK.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoMarshalInterThreadInterfaceInStream(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5597,8 +5597,8 @@ Writes into a stream the data required to initialize a proxy object in some clie
 | 4 | `pvDestContext` | `void*` | `in, opt` | `8/4B` | This parameter is reserved and must be NULL . |
 | 5 | `mshlflags` | `std::uint32_t` | `in` | `4/4B` | The flags that specify whether the data to be marshaled is to be transmitted back to the client process (the typical case) or written to a global table, where it can be retrieved by multiple clients. The possible values come from the MSHLFLAGS enumeration. |
 
-- **Returns:** This function can return the standard return values E_FAIL, E_OUTOFMEMORY, and E_UNEXPECTED, the stream-access error values returned by IStream , as well as the following values.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `STATUS_BUFFER_OVERFLOW`
+- **Returns:** This function can return the standard return values E_FAIL, E_OUTOFMEMORY, and E_UNEXPECTED, the stream-access error values returned by IStream , as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoMarshalInterface(nullptr, nullptr, nullptr, 0U, nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5636,7 +5636,7 @@ Routine `CoPushServiceDomain` in the COM and Windows Runtime core (`combase.dll`
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsValidInterface`, `combase!IsApartmentInitialized`, `combase!CoVrfNotifyEnterServiceDomain`
 - **Callers (2 across corpus):** `comsvcs!CApplication::AsyncApplicationCallProcessInitializer`, `comsvcs!CoEnterServiceDomain`
-- **Signature:** `std::int32_t CBNT_WINAPI CoPushServiceDomain(std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI CoPushServiceDomain(std::uintptr_t comSubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5666,7 +5666,7 @@ Retrieves a list of the authentication services registered when the process call
 | 1 | `asAuthSvc` | `void**` | `out` | `8/4B` | A pointer to an array of SOLE_AUTHENTICATION_SERVICE structures. The list is allocated through a call to the CoTaskMemAlloc function. The caller must free the list when finished with it by calling the CoTaskMemFree function. |
 
 - **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and S_OK.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `ERROR_ARITHMETIC_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_ARITHMETIC_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t pcAuthSvcVal{};
 void* asAuthSvcOut = nullptr;
@@ -5697,7 +5697,7 @@ Called by the server to find out about the client that invoked the method execut
 | 6 | `pCapabilities` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to return flags indicating capabilities of the call. To request that the principal name be returned in fullsic form if Schannel is the authentication service, the caller can set the EOAC_MAKE_FULLSIC flag in this parameter. |
 
 - **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and S_OK.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `E_NOINTERFACE`, `RPC_E_CALL_COMPLETE`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_NOINTERFACE`, `RPC_E_CALL_COMPLETE`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 std::uint32_t pAuthnSvcVal{};
 std::uint32_t pAuthzSvcVal{};
@@ -5731,7 +5731,7 @@ Retrieves the authentication information the client uses to make calls on the sp
 | 7 | `pCapabilites` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the capabilities of the proxy. If the caller specifies NULL , the current capability flags are not retrieved. |
 
 - **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and S_OK.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `E_NOINTERFACE`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_NOINTERFACE`
 ```cpp
 std::uint32_t pwAuthnSvcVal{};
 std::uint32_t pAuthzSvcVal{};
@@ -5781,7 +5781,7 @@ Registers a process-wide filter to process activation requests. In `combase.dll`
 | 0 | `pActivationFilter` | `void*` | `in` | `8/4B` | Pointer to the filter to register. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `CO_E_NOT_SUPPORTED`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `CO_E_NOT_SUPPORTED`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoRegisterActivationFilter(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5806,8 +5806,8 @@ Registers an EXE class object with OLE so other applications can connect to it.
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Indicates how connections are made to the class object. For information on these flags, see the REGCLS enumeration. |
 | 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a value that identifies the class object registered; later used by the CoRevokeClassObject function to revoke the registration. |
 
-- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`, `REGDB_E_CLASSNOTREG`
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`, `REGDB_E_CLASSNOTREG`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::ComBase::InvokeCoRegisterClassObject(nullptr, nullptr, 0U, 0U, &outValueVal);
@@ -5833,7 +5833,7 @@ Routine `CoRegisterConsoleHandles` in the COM and Windows Runtime core (`combase
 | 3 | `consoleHandlesId` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing console handles id storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `NO_ERROR`, `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_FUNCTION`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_FILE_HANDLE_REVOKED`, `STATUS_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_FILE_HANDLE_REVOKED`, `STATUS_STACK_BUFFER_OVERRUN`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_FUNCTION`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_FILE_HANDLE_REVOKED`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_FILE_HANDLE_REVOKED`, `STATUS_STACK_BUFFER_OVERRUN`
 ```cpp
 std::uint64_t consoleHandlesIdVal{};
 const auto res = CbNt::Layers::ComBase::InvokeCoRegisterConsoleHandles(nullptr, nullptr, nullptr, &consoleHandlesIdVal);
@@ -5857,7 +5857,7 @@ Routine `CoRegisterDeviceCatalog` in the COM and Windows Runtime core (`combase.
 | 1 | `cookie` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing cookie storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoRegisterDeviceCatalog(L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5880,8 +5880,8 @@ Registers an implementation of the IInitializeSpy interface. The IInitializeSpy 
 | 0 | `pSpy` | `void*` | `in` | `8/4B` | A pointer to an instance of the IInitializeSpy implementation. |
 | 1 | `puliCookie` | `ULARGE_INTEGER*` | `out` | `8/4B` | The address at which to store a cookie that identifies this registration. |
 
-- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `E_NOINTERFACE`, `E_OUTOFMEMORY`, `CO_E_INIT_TLS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_NOINTERFACE`, `E_OUTOFMEMORY`, `CO_E_INIT_TLS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoRegisterInitializeSpy(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5894,7 +5894,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 Registers an implementation of the IMallocSpy interface, thereafter requiring OLE to call its wrapper methods around every call to the corresponding IMalloc method.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `combase!COleStaticMutexSem::Request`, `combase!CSpyTable::`scalar deleting destructor'`, `ntdll!RtlAllocateHeap`, `kernelbase!LocalAlloc`, `ucrtbase!memset`, `combase!CoGetCurrentProcess`, `combase!COleStaticMutexSem::Release`
+- **Direct Callees:** `combase!COleStaticMutexSem::Request`, `` combase!CSpyTable::`scalar deleting destructor' ``, `ntdll!RtlAllocateHeap`, `kernelbase!LocalAlloc`, `ucrtbase!memset`, `combase!CoGetCurrentProcess`, `combase!COleStaticMutexSem::Release`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Signature:** `std::int32_t CBNT_WINAPI CoRegisterMallocSpy(void* pMallocSpy)`
 
@@ -5902,8 +5902,8 @@ Registers an implementation of the IMallocSpy interface, thereafter requiring OL
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pMallocSpy` | `void*` | `in` | `8/4B` | A pointer to an instance of the IMallocSpy implementation. |
 
-- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `CO_E_OBJISREG`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `CO_E_OBJISREG`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoRegisterMallocSpy(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5926,7 +5926,7 @@ Registers with OLE the instance of an IMessageFilter interface, which is to be u
 | 1 | `messageFilter2` | `void*` | `out, opt` | `8/4B` | Address of the IMessageFilter * pointer variable that receives the interface pointer to the previously registered message filter. If there was no previously registered message filter for the current thread, the value of * lplpMessageFilter is NULL . |
 
 - **Returns:** If the instance was registered or revoked successfully, the return value is S_OK; otherwise, it is S_FALSE.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoRegisterMessageFilter(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5949,7 +5949,7 @@ Enables a downloaded DLL to register its custom interfaces across its running pr
 | 1 | `rclsid` | `const GUID*` | `in` | `8/4B` | A pointer to the CLSID of the DLL that contains the proxy/stub code for the custom interface specified by riid . |
 
 - **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and S_OK.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoRegisterPSClsid(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5994,7 +5994,7 @@ Registers the surrogate process through its ISurrogate interface pointer.
 | 0 | `pSurrogate` | `void*` | `in` | `8/4B` | A pointer to the ISurrogate interface on the surrogate process to be registered. |
 
 - **Returns:** This function returns S_OK to indicate that the surrogate process was registered successfully.
-- **Possible Error / Status Codes:** `S_OK`, `CO_E_NOTINITIALIZED`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `CO_E_NOTINITIALIZED`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoRegisterSurrogate(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6018,7 +6018,7 @@ Routine `CoRegisterSurrogateEx` in the COM and Windows Runtime core (`combase.dl
 | 1 | `pISurrogate` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing i surrogate storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `CO_E_ALREADYINITIALIZED`, `CO_E_NOTINITIALIZED`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `CO_E_ALREADYINITIALIZED`, `CO_E_NOTINITIALIZED`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoRegisterSurrogateEx(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6039,8 +6039,8 @@ Destroys a previously marshaled data packet. In `combase.dll`, it accepts 1 para
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pStm` | `void*` | `in` | `8/4B` | A pointer to the stream that contains the data packet to be destroyed. See IStream . |
 
-- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `STG_E_INVALIDPOINTER`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `RPC_E_INVALID_OBJREF`
+- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `STG_E_INVALIDPOINTER`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `RPC_E_INVALID_OBJREF`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoReleaseMarshalData(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6074,7 +6074,7 @@ Called by a server that can register multiple class objects to inform the SCM ab
 - **Signature:** `std::int32_t CBNT_WINAPI CoResumeClassObjects()`
 
 - **Returns:** This function returns S_OK to indicate that the CLSID was retrieved successfully.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoResumeClassObjects();
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6115,7 +6115,7 @@ Restores the authentication information on a thread of execution. In `combase.dl
 - **Signature:** `std::int32_t CBNT_WINAPI CoRevertToSelf()`
 
 - **Returns:** This function supports the standard return values, including S_OK to indicate success.
-- **Possible Error / Status Codes:** `S_OK`, `RPC_E_CALL_COMPLETE`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_FILE_NOT_FOUND`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_ACCESS_DENIED`, `ERROR_ALERTED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `RPC_E_CALL_COMPLETE`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_FILE_NOT_FOUND`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_ACCESS_DENIED`, `ERROR_ALERTED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoRevertToSelf();
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6136,8 +6136,8 @@ Informs OLE that a class object, previously registered with the CoRegisterClassO
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dwRegister` | `std::uint32_t` | `in` | `4/4B` | A token previously returned from the CoRegisterClassObject function. |
 
-- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`, `CO_E_OBJNOTREG`
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`, `CO_E_OBJNOTREG`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoRevokeClassObject(0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6158,7 +6158,7 @@ Routine `CoRevokeConsoleHandles` in the COM and Windows Runtime core (`combase.d
 | 0 | `value64` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying value64. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoRevokeConsoleHandles(0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6202,7 +6202,7 @@ Revokes a registered implementation of the IInitializeSpy interface.
 | 0 | `uliCookie` | `ULARGE_INTEGER` | `in` | `8/8B` | A ULARGE_INTEGER cookie identifying the registration. |
 
 - **Returns:** This function can return the standard return value E_INVALIDARG, as well as S_OK to indicate success.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `CO_E_INIT_TLS`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `CO_E_INIT_TLS`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoRevokeInitializeSpy(ULARGE_INTEGER{});
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6215,12 +6215,12 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 Revokes a registered IMallocSpy object. In `combase.dll`, it takes no parameters; delegates to `combase!COleStaticMutexSem::Request`, `combase!CSpyTable::`scalar deleting destructor'`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `combase!COleStaticMutexSem::Request`, `combase!CSpyTable::`scalar deleting destructor'`, `combase!COleStaticMutexSem::Release`
+- **Direct Callees:** `combase!COleStaticMutexSem::Request`, `` combase!CSpyTable::`scalar deleting destructor' ``, `combase!COleStaticMutexSem::Release`
 - **Callers (1 across corpus):** `combase!CSpyMalloc_Free`
 - **Signature:** `std::int32_t CBNT_WINAPI CoRevokeMallocSpy()`
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `CO_E_OBJNOTREG`, `E_ACCESSDENIED`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `CO_E_OBJNOTREG`, `E_ACCESSDENIED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoRevokeMallocSpy();
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6242,7 +6242,7 @@ Routine `CoRevokeRacActivationToken` in the COM and Windows Runtime core (`comba
 | 0 | `value64` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying value64. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoRevokeRacActivationToken(0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6262,8 +6262,8 @@ Sets (registers) or resets (unregisters) a cancel object for use during subseque
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pUnk` | `void*` | `in, opt` | `8/4B` | Pointer to the IUnknown interface on the cancel object to be set or reset on the current thread. If this parameter is NULL , the topmost cancel object is reset. |
 
-- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `E_ACCESSDENIED`, `E_NOINTERFACE`, `E_NOTIMPL`
+- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `E_ACCESSDENIED`, `E_NOINTERFACE`, `E_NOTIMPL`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoSetCancelObject(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6287,7 +6287,7 @@ Routine `CoSetErrorInfo` in the COM and Windows Runtime core (`combase.dll`) con
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoSetErrorInfo(0, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6310,7 +6310,7 @@ Routine `CoSetOutgoingCallState` in the COM and Windows Runtime core (`combase.d
 | 1 | `outQword2` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword2 on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 std::uint64_t outQwordVal{};
 std::uint64_t outQword2Val{};
@@ -6340,8 +6340,8 @@ Sets the authentication information that will be used to make calls on the speci
 | 6 | `pAuthInfo` | `void*` | `in, opt` | `8/4B` | A pointer to an RPC_AUTH_IDENTITY_HANDLE value that establishes the identity of the client. |
 | 7 | `dwCapabilities` | `std::uint32_t` | `in` | `4/4B` | The capabilities of this proxy. For a list of possible values, see the EOLE_AUTHENTICATION_CAPABILITIES enumeration. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_NOINTERFACE`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_NOINTERFACE`
 ```cpp
 wchar_t pServerPrincNameBuf[64]{};
 const auto res = CbNt::Layers::ComBase::InvokeCoSetProxyBlanket(nullptr, 0U, 0U, pServerPrincNameBuf, 0U, 0U, nullptr, 0U);
@@ -6360,7 +6360,7 @@ Prevents any new activation requests from the SCM on all class objects registere
 - **Signature:** `std::int32_t CBNT_WINAPI CoSuspendClassObjects()`
 
 - **Returns:** This function returns S_OK to indicate that the activation of class objects was successfully suspended.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoSuspendClassObjects();
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6382,8 +6382,8 @@ Switches the call context object used by CoGetCallContext . In `combase.dll`, it
 | 0 | `pNewObject` | `void*` | `in, opt` | `8/4B` | A pointer to an interface on the new call context object. COM stores this pointer without adding a reference to the pointer until CoSwitchCallContext is called with another object. |
 | 1 | `ppOldObject` | `void**` | `out` | `8/4B` | The address of pointer variable that receives a pointer to the call context object of the call currently in progress. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUT_OF_MEMORY`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_OUT_OF_MEMORY`
 ```cpp
 void* ppOldObjectOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeCoSwitchCallContext(nullptr, &ppOldObjectOut);
@@ -6407,7 +6407,7 @@ Allocates a block of task memory in the same way that IMalloc::Alloc does.
 | 0 | `cb` | `std::size_t` | `in` | `8/4B` | The size of the memory block to be allocated, in bytes. |
 
 - **Returns:** If the function succeeds, it returns the allocated memory block. Otherwise, it returns NULL .
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoTaskMemAlloc(0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6430,7 +6430,7 @@ Frees a block of task memory previously allocated through a call to the CoTaskMe
 | 0 | `pv` | `void*` | `in, opt` | `8/4B` | A pointer to the memory block to be freed. If this parameter is NULL , the function has no effect. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ComBase::InvokeCoTaskMemFree(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -6468,8 +6468,8 @@ Determines whether the call being executed on the server has been canceled by th
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`, `NtOpenFile`, `NtProtectVirtualMemory`, `NtQueryAttributesFile`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
 - **Signature:** `std::int32_t CBNT_WINAPI CoTestCancel()`
 
-- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `RPC_S_CALLPENDING`, `RPC_E_CALL_CANCELED`, `S_OK`, `E_NOINTERFACE`, `RPC_E_CALL_COMPLETE`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `RPC_S_CALLPENDING`, `RPC_E_CALL_CANCELED`, `E_NOINTERFACE`, `RPC_E_CALL_COMPLETE`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoTestCancel();
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6490,8 +6490,8 @@ Establishes or removes an emulation, in which objects of one class are treated a
 | 0 | `clsidOld` | `const GUID*` | `in` | `8/4B` | The CLSID of the object to be emulated. |
 | 1 | `clsidNew` | `const GUID*` | `in` | `8/4B` | The CLSID of the object that should emulate the original object. This replaces any existing emulation for clsidOld . This parameter can be CLSID_NULL, in which case any existing emulation for clsidOld is removed. |
 
-- **Returns:** This function can return the standard return values E_INVALIDARG, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `REGDB_E_WRITEREGDB`
+- **Returns:** This function can return the standard return values E_INVALIDARG, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `REGDB_E_WRITEREGDB`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoTreatAsClass(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6510,7 +6510,7 @@ Closes the COM library on the current thread, unloads all DLLs loaded by the thr
 - **Signature:** `void CBNT_WINAPI CoUninitialize()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `S_FALSE`, `ERROR_POSSIBLE_DEADLOCK`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `WAIT_TIMEOUT`, `STATUS_FAIL_FAST_EXCEPTION`, `STATUS_TIMEOUT`, `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ComBase::InvokeCoUninitialize(); !res.has_value()) { /* handle load error */ }
 ```
@@ -6530,7 +6530,7 @@ Routine `CoUnloadingWOW` in the COM and Windows Runtime core (`combase.dll`) imp
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoUnloadingWOW(0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6552,8 +6552,8 @@ Unmarshals an HRESULT type from the specified stream. In `combase.dll`, it accep
 | 0 | `pstm` | `void*` | `in` | `8/4B` | A pointer to the stream from which the HRESULT is to be unmarshaled. |
 | 1 | `phresult` | `std::int32_t*` | `out` | `8/4B` | A pointer to the unmarshaled HRESULT . |
 
-- **Returns:** This function can return the standard return values E_OUTOFMEMORY and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `STG_E_INVALIDPOINTER`, `E_INVALIDARG`
+- **Returns:** This function can return the standard return values E_OUTOFMEMORY and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `STG_E_INVALIDPOINTER`, `E_INVALIDARG`
 ```cpp
 std::int32_t phresultVal{};
 const auto res = CbNt::Layers::ComBase::InvokeCoUnmarshalHresult(nullptr, &phresultVal);
@@ -6578,8 +6578,8 @@ Initializes a newly created proxy using data written into the stream by a previo
 | 1 | `riid` | `const GUID*` | `in` | `8/4B` | A reference to the identifier of the interface to be unmarshaled. For IID_NULL , the returned interface is the one defined by the stream, objref.iid. |
 | 2 | `ppv` | `void**` | `out` | `8/4B` | The address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppv contains the requested interface pointer for the unmarshaled interface. |
 
-- **Returns:** This function can return the standard return value E_FAIL, errors returned by CoCreateInstance , and the following values.
-- **Possible Error / Status Codes:** `E_FAIL`, `S_OK`, `STG_E_INVALIDPOINTER`, `CO_E_NOTINITIALIZED`, `CO_E_OBJNOTCONNECTED`, `REGDB_E_CLASSNOTREG`, `E_NOINTERFACE`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `E_UNEXPECTED`, `E_ACCESSDENIED`, `E_OUTOFMEMORY`, `S_FALSE`, `E_ABORT`, `RPC_E_INVALID_OBJREF`, `CLASS_E_NOAGGREGATION`, `E_POINTER`
+- **Returns:** This function can return the standard return value E_FAIL, errors returned by CoCreateInstance , and the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_FAIL`, `STG_E_INVALIDPOINTER`, `CO_E_NOTINITIALIZED`, `CO_E_OBJNOTCONNECTED`, `REGDB_E_CLASSNOTREG`, `E_NOINTERFACE`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `E_UNEXPECTED`, `E_ACCESSDENIED`, `E_OUTOFMEMORY`, `E_ABORT`, `RPC_E_INVALID_OBJREF`, `CLASS_E_NOAGGREGATION`, `E_POINTER`
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeCoUnmarshalInterface(nullptr, nullptr, &ppvOut);
@@ -6602,7 +6602,7 @@ Routine `CoVrfCheckThreadState` in the COM and Windows Runtime core (`combase.dl
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCoVrfCheckThreadState(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6624,7 +6624,7 @@ Routine `CoVrfGetThreadState` in the COM and Windows Runtime core (`combase.dll`
 | 0 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint64_t outQwordVal{};
 const auto res = CbNt::Layers::ComBase::InvokeCoVrfGetThreadState(&outQwordVal);
@@ -6671,7 +6671,7 @@ Waits for specified handles to be signaled or for a specified timeout period to 
 | 4 | `dwindex` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that, when the returned status is S_OK, receives a value indicating the event that caused the function to return. |
 
 - **Returns:** This function can return the following values. Note The return value of CoWaitForMultipleHandles can be nondeterministic if the COWAIT_ALERTABLE flag is set in dwFlags , or if pHandles includes one or more handles to mutex objects.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `S_OK`, `E_INVALIDARG`, `RPC_E_NO_SYNC`, `RPC_S_CALLPENDING`, `CO_E_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `RPC_E_NO_SYNC`, `RPC_S_CALLPENDING`, `CO_E_NOT_SUPPORTED`
 ```cpp
 HANDLE pHandlesVal{};
 std::uint32_t dwindexVal{};
@@ -6701,7 +6701,7 @@ A replacement for CoWaitForMultipleHandles . This replacement API hides the opti
 | 4 | `dwindex` | `std::uint32_t*` | `out` | `8/4B` | Receives the index of the handle that satisfied the wait. |
 
 - **Returns:** Same return values as CoWaitForMultipleHandles , except the ASTA-specific CO_E_NOTSUPPORTED cases instead return E_INVALIDARG from all apartment types.
-- **Possible Error / Status Codes:** `CO_E_NOTSUPPORTED`, `E_INVALIDARG`, `ERROR_SUCCESS`, `S_OK`, `RPC_E_NO_SYNC`, `RPC_S_CALLPENDING`, `CO_E_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CO_E_NOTSUPPORTED`, `E_INVALIDARG`, `RPC_E_NO_SYNC`, `RPC_S_CALLPENDING`, `CO_E_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t dwindexVal{};
 const auto res = CbNt::Layers::ComBase::InvokeCoWaitForMultipleObjects(0U, 0U, 0U, nullptr, &dwindexVal);
@@ -6725,7 +6725,7 @@ Creates an instance of a generic error object. In `combase.dll`, it accepts 1 pa
 | 0 | `pperrinfo` | `void**` | `out` | `8/4B` | A system-implemented generic error object. |
 
 - **Returns:** This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* pperrinfoOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeCreateErrorInfo(&pperrinfoOut);
@@ -6740,7 +6740,7 @@ The CreateStreamOnHGlobal function creates a stream object that uses an HGLOBAL 
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
-- **Direct Callees:** `kernelbase!GlobalAlloc`, `kernelbase!GlobalLock`, `kernelbase!GlobalUnlock`, `ntdll!RtlAllocateHeap`, `combase!CMemStm::CMemStm`, `combase!CRefMutexSem::CreateInstance`, `kernelbase!GlobalSize`, `kernelbase!GlobalFree`, `combase!CMemStm::`scalar deleting destructor'`
+- **Direct Callees:** `kernelbase!GlobalAlloc`, `kernelbase!GlobalLock`, `kernelbase!GlobalUnlock`, `ntdll!RtlAllocateHeap`, `combase!CMemStm::CMemStm`, `combase!CRefMutexSem::CreateInstance`, `kernelbase!GlobalSize`, `kernelbase!GlobalFree`, `` combase!CMemStm::`scalar deleting destructor' ``
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (2,088 across corpus):** `accessibilitycpl!HciModel::CreateStream`, `accountsrt!sub_180010010`, `accountsrt!sub_1800101C0`, `accountsrt!sub_180010370`, `accountsrt!sub_18001B630`, `accountsrt!sub_18001B7E0`
 - **Signature:** `std::int32_t CBNT_WINAPI CreateStreamOnHGlobal(HGLOBAL hGlobal, std::int32_t fDeleteOnRelease, void* ppstm)`
@@ -6752,7 +6752,7 @@ The CreateStreamOnHGlobal function creates a stream object that uses an HGLOBAL 
 | 2 | `ppstm` | `void*` | `out` | `8/4B` | The address of IStream * pointer variable that receives the interface pointer to the new stream object. Its value cannot be NULL . |
 
 - **Returns:** This function supports the standard return values E_INVALIDARG and E_OUTOFMEMORY, as well as the following.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `ERROR_NOT_LOCKED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeCreateStreamOnHGlobal(nullptr, 0, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6775,7 +6775,7 @@ Routine `DcomChannelSetHResult` in the COM and Windows Runtime core (`combase.dl
 | 2 | `appsHR` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying apps hr. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_UNEXPECTED`, `RPC_E_CALL_COMPLETE`, `CO_E_NOTINITIALIZED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_UNEXPECTED`, `RPC_E_CALL_COMPLETE`, `CO_E_NOTINITIALIZED`
 ```cpp
 std::uint32_t pulReservedVal{};
 const auto res = CbNt::Layers::ComBase::InvokeDcomChannelSetHResult(nullptr, &pulReservedVal, 0);
@@ -6816,7 +6816,7 @@ Routine `DllGetActivationFactory` in the COM and Windows Runtime core (`combase.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ppFactory` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing factory storage. |
+| 0 | `ppFactory` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) referencing factory storage. |
 | 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -6847,8 +6847,8 @@ Retrieves the class object from a DLL object handler or object application. OLE 
 | 1 | `riid` | `const GUID*` | `in` | `8/4B` | A reference to the identifier of the interface that the caller is to use to communicate with the class object. Usually, this is IID_IClassFactory (defined in the OLE headers as the interface identifier for IClassFactory ). |
 | 2 | `ppv` | `void**` | `out` | `8/4B` | The address of a pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppv contains the requested interface pointer. If an error occurs, the interface pointer is NULL . |
 
-- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CLASS_E_CLASSNOTAVAILABLE`, `E_NOTIMPL`, `REGDB_E_CLASSNOTREG`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CLASS_E_CLASSNOTAVAILABLE`, `E_NOTIMPL`, `REGDB_E_CLASSNOTREG`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeDllGetClassObject(nullptr, nullptr, &ppvOut);
@@ -6895,7 +6895,7 @@ The FreePropVariantArray function calls PropVariantClear on each of the PROPVARI
 | 1 | `rgvars` | `void*` | `in` | `8/4B` | Pointer to an initialized array of PROPVARIANT structures for which any deallocatable elements are to be freed. On exit, all zeroes are written to the PROPVARIANT structure (thus tagging them as VT_EMPTY). |
 
 - **Returns:** This function returns HRESULT.
-- **Possible Error / Status Codes:** `STG_E_INVALIDPARAMETER`, `S_OK`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `STG_E_INVALIDPARAMETER`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeFreePropVariantArray(0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6919,7 +6919,7 @@ Routine `FreePropVariantArrayWorker` in the COM and Windows Runtime core (`comba
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `STG_E_INVALIDPARAMETER`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STG_E_INVALIDPARAMETER`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeFreePropVariantArrayWorker(0U, nullptr, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6942,7 +6942,7 @@ Routine `GetCatalogHelper` in the COM and Windows Runtime core (`combase.dll`) r
 | 1 | `ppvObj` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv obj. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 void* ppvObjOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeGetCatalogHelper(nullptr, &ppvObjOut);
@@ -6966,7 +6966,7 @@ Obtains the error information pointer set by the previous call to SetErrorInfo i
 | 1 | `pperrinfo` | `void**` | `out` | `8/4B` | An error object. |
 
 - **Returns:** This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 void* pperrinfoOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeGetErrorInfo(0U, &pperrinfoOut);
@@ -6982,15 +6982,15 @@ Routine `GetFuncDescs` in the COM and Windows Runtime core (`combase.dll`) retri
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!GetFuncDescs`
 - **Callers (3 across corpus):** `combase!GetVtbl`, `combase!GetFuncDescs`, `ole32!TryGetNdrTypeInfo`
-- **Signature:** `std::uintptr_t CBNT_WINAPI GetFuncDescs(void* pRefTypeInfo, std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GetFuncDescs(void* pRefTypeInfo, std::uintptr_t comAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pRefTypeInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing ref type info storage. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetFuncDescs` directly into `GetFuncDescs` (slot 1) during COM/WinRT runtime processing. |
+| 1 | `comAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetFuncDescs` directly into `GetFuncDescs` (slot 1) during COM/WinRT runtime processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeGetFuncDescs(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -7013,7 +7013,7 @@ The GetHGlobalFromStream function retrieves the global memory handle to a stream
 | 1 | `phglobal` | `HGLOBAL*` | `out` | `8/4B` | Pointer to the current memory handle used by the specified stream object. |
 
 - **Returns:** This function returns HRESULT.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeGetHGlobalFromStream(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -7056,7 +7056,7 @@ Gets the restricted error information object set by a previous call to SetRestri
 | 0 | `ppRestrictedErrorInfo` | `void**` | `out` | `8/4B` | The restricted error info object associated with the current thread. |
 
 - **Returns:** This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_NOINTERFACE`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`, `E_INVALIDARG`
 ```cpp
 void* ppRestrictedErrorInfoOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeGetRestrictedErrorInfo(&ppRestrictedErrorInfoOut);
@@ -7071,7 +7071,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Callers (271 across corpus):** `acppage!HWND_UserFree64_0`, `acppage!HWND_UserFree_0`, `actioncenter!HWND_UserFree64_0`, `actioncenter!HWND_UserFree_0`, `actxprxy!HICON_UserFree64_0`, `actxprxy!HICON_UserFree_0`
-- **Signature:** `void CBNT_WINAPI HACCEL_UserFree(std::uint32_t* rpcFlags, HACCEL* userObject)`
+- **Signature:** `void CBNT_WINAPI HACCEL_UserFree(std::uint32_t* comFlags, HACCEL* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7093,7 +7093,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Callers (271 across corpus):** `acppage!HWND_UserFree64_0`, `acppage!HWND_UserFree_0`, `actioncenter!HWND_UserFree64_0`, `actioncenter!HWND_UserFree_0`, `actxprxy!HICON_UserFree64_0`, `actxprxy!HICON_UserFree_0`
-- **Signature:** `void CBNT_WINAPI HACCEL_UserFree64(std::uint32_t* rpcFlags, HACCEL* userObject)`
+- **Signature:** `void CBNT_WINAPI HACCEL_UserFree64(std::uint32_t* comFlags, HACCEL* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7115,7 +7115,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HACCEL_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HACCEL* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HACCEL_UserMarshal(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HACCEL* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7139,7 +7139,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HACCEL_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HACCEL* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HACCEL_UserMarshal64(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HACCEL* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7163,7 +7163,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint32_t CBNT_WINAPI HACCEL_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, HACCEL* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HACCEL_UserSize(std::uint32_t* comFlags, std::uint32_t wireSize, HACCEL* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7187,7 +7187,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint32_t CBNT_WINAPI HACCEL_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, HACCEL* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HACCEL_UserSize64(std::uint32_t* comFlags, std::uint32_t wireSize, HACCEL* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7211,7 +7211,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!NdrGetUserMarshalInfo`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HACCEL_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HACCEL* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HACCEL_UserUnmarshal(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HACCEL* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7220,7 +7220,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `comDataPtr` | `HACCEL*` | `in` | `8/4B` | `HACCEL*` COM/WinRT runtime argument consumed by `HACCEL_UserUnmarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHACCEL_UserUnmarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -7235,7 +7235,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!NdrGetUserMarshalInfo`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HACCEL_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HACCEL* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HACCEL_UserUnmarshal64(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HACCEL* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7244,7 +7244,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `comDataPtr` | `HACCEL*` | `in` | `8/4B` | `HACCEL*` COM/WinRT runtime argument consumed by `HACCEL_UserUnmarshal64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHACCEL_UserUnmarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -7260,7 +7260,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsDeleteObjectPresent`, `gdi32!DeleteObject`, `rpcrt4!RpcRaiseException`
 - **Callers (9 across corpus):** `actxprxy!HBITMAP_UserFree_0`, `ieproxy!HBITMAP_UserFree`, `msctfp!HBITMAP_UserFree`, `onecorecommonproxystub!HBITMAP_UserFree_0`, `onecoreuapcommonproxystub!HBITMAP_UserFree_0`, `pcshellcommonproxystub!HBITMAP_UserFree_0`
-- **Signature:** `void CBNT_WINAPI HBITMAP_UserFree(std::uint32_t* rpcFlags, HBITMAP* userObject)`
+- **Signature:** `void CBNT_WINAPI HBITMAP_UserFree(std::uint32_t* comFlags, HBITMAP* hbitmap)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7268,7 +7268,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `hbitmap` | `HBITMAP*` | `in` | `8/4B` | `HBITMAP*` argument (`hbitmap`) recovered from binary symbol analysis for COM/WinRT runtime routine `HBITMAP_UserFree`. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::ComBase::InvokeHBITMAP_UserFree(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -7283,7 +7283,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsDeleteObjectPresent`, `gdi32!DeleteObject`, `rpcrt4!RpcRaiseException`
 - **Callers (8 across corpus):** `actxprxy!HBITMAP_UserFree64_0`, `ieproxy!HBITMAP_UserFree64`, `msctfp!HBITMAP_UserFree64`, `onecorecommonproxystub!HBITMAP_UserFree64_0`, `onecoreuapcommonproxystub!HBITMAP_UserFree64_0`, `pcshellcommonproxystub!HBITMAP_UserFree64_0`
-- **Signature:** `void CBNT_WINAPI HBITMAP_UserFree64(std::uint32_t* rpcFlags, HBITMAP* userObject)`
+- **Signature:** `void CBNT_WINAPI HBITMAP_UserFree64(std::uint32_t* comFlags, HBITMAP* hbitmap)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7291,7 +7291,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `hbitmap` | `HBITMAP*` | `in` | `8/4B` | `HBITMAP*` argument (`hbitmap`) recovered from binary symbol analysis for COM/WinRT runtime routine `HBITMAP_UserFree64`. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::ComBase::InvokeHBITMAP_UserFree64(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -7307,7 +7307,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 - **Direct Callees:** `combase!IsGetObjectWPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`, `gdi32full!GetObjectW`, `kernelbase!GetLastError`, `gdi32full!GetBitmapBits`
 - **Syscall Reach:** `NtGdiExtGetObjectW`, `NtGdiEnsureDpiDepDefaultGuiFontForPlateau`, `NtGdiGetBitmapBits`
 - **Callers (11 across corpus):** `actxprxy!HBITMAP_UserMarshal_0`, `combase!STGMEDIUM_UserMarshal`, `ieframe!CStoredBitmapRaw::Pack`, `ieproxy!HBITMAP_UserMarshal`, `msctfp!HBITMAP_UserMarshal`, `onecorecommonproxystub!HBITMAP_UserMarshal_0`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HBITMAP_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HBITMAP* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBITMAP_UserMarshal(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HBITMAP* hbitmap)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7333,7 +7333,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 - **Direct Callees:** `combase!IsGetObjectWPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`, `gdi32full!GetObjectW`, `gdi32full!GetBitmapBits`, `kernelbase!GetLastError`
 - **Syscall Reach:** `NtGdiExtGetObjectW`, `NtGdiEnsureDpiDepDefaultGuiFontForPlateau`, `NtGdiGetBitmapBits`
 - **Callers (9 across corpus):** `actxprxy!HBITMAP_UserMarshal64_0`, `combase!STGMEDIUM_UserMarshal64`, `ieproxy!HBITMAP_UserMarshal64`, `msctfp!HBITMAP_UserMarshal64`, `onecorecommonproxystub!HBITMAP_UserMarshal64_0`, `onecoreuapcommonproxystub!HBITMAP_UserMarshal64_0`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HBITMAP_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HBITMAP* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBITMAP_UserMarshal64(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HBITMAP* hbitmap)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7359,7 +7359,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 - **Direct Callees:** `combase!IsGetObjectWPresent`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `rpcrt4!RpcRaiseException`, `combase!AdditionHelper<...>::AdditionThrow<SafeIntExceptionHandl`, `gdi32full!GetObjectW`, `kernelbase!GetLastError`
 - **Syscall Reach:** `NtGdiExtGetObjectW`, `NtGdiEnsureDpiDepDefaultGuiFontForPlateau`
 - **Callers (11 across corpus):** `actxprxy!HBITMAP_UserSize_0`, `combase!STGMEDIUM_UserSize`, `ieframe!CStoredBitmapRaw::GetPackSize`, `ieproxy!HBITMAP_UserSize`, `msctfp!HBITMAP_UserSize`, `onecorecommonproxystub!HBITMAP_UserSize_0`
-- **Signature:** `std::uint32_t CBNT_WINAPI HBITMAP_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, HBITMAP* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HBITMAP_UserSize(std::uint32_t* comFlags, std::uint32_t wireSize, HBITMAP* hbitmap)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7385,7 +7385,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 - **Direct Callees:** `combase!IsGetObjectWPresent`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `rpcrt4!RpcRaiseException`, `gdi32full!GetObjectW`, `kernelbase!GetLastError`
 - **Syscall Reach:** `NtGdiExtGetObjectW`, `NtGdiEnsureDpiDepDefaultGuiFontForPlateau`
 - **Callers (9 across corpus):** `actxprxy!HBITMAP_UserSize64_0`, `combase!STGMEDIUM_UserSize64`, `ieproxy!HBITMAP_UserSize64`, `msctfp!HBITMAP_UserSize64`, `onecorecommonproxystub!HBITMAP_UserSize64_0`, `onecoreuapcommonproxystub!HBITMAP_UserSize64_0`
-- **Signature:** `std::uint32_t CBNT_WINAPI HBITMAP_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, HBITMAP* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HBITMAP_UserSize64(std::uint32_t* comFlags, std::uint32_t wireSize, HBITMAP* hbitmap)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7410,7 +7410,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `combase!IsCreateBitmapPresent`, `rpcrt4!RpcRaiseException`, `combase!CUserMarshalInfo::CUserMarshalInfo`, `combase!HBITMAP_UserUnmarshalWorker`
 - **Callers (10 across corpus):** `actxprxy!HBITMAP_UserUnmarshal_0`, `ieframe!CStoredBitmapRaw::Unpack`, `ieproxy!HBITMAP_UserUnmarshal`, `msctfp!HBITMAP_UserUnmarshal`, `onecorecommonproxystub!HBITMAP_UserUnmarshal_0`, `onecoreuapcommonproxystub!HBITMAP_UserUnmarshal_0`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HBITMAP_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HBITMAP* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBITMAP_UserUnmarshal(std::uint32_t* pFlags, std::uint8_t* wireBuffer, HBITMAP* pHBitmap)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7435,7 +7435,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `combase!IsCreateBitmapPresent`, `combase!CUserMarshalInfo::CUserMarshalInfo`, `combase!HBITMAP_UserUnmarshalWorker64`, `rpcrt4!RpcRaiseException`
 - **Callers (8 across corpus):** `actxprxy!HBITMAP_UserUnmarshal64_0`, `ieproxy!HBITMAP_UserUnmarshal64`, `msctfp!HBITMAP_UserUnmarshal64`, `onecorecommonproxystub!HBITMAP_UserUnmarshal64_0`, `onecoreuapcommonproxystub!HBITMAP_UserUnmarshal64_0`, `pcshellcommonproxystub!HBITMAP_UserUnmarshal64_0`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HBITMAP_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HBITMAP* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBITMAP_UserUnmarshal64(std::uint32_t* pFlags, std::uint8_t* wireBuffer, HBITMAP* hbitmap)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7459,7 +7459,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Callers (271 across corpus):** `acppage!HWND_UserFree64_0`, `acppage!HWND_UserFree_0`, `actioncenter!HWND_UserFree64_0`, `actioncenter!HWND_UserFree_0`, `actxprxy!HICON_UserFree64_0`, `actxprxy!HICON_UserFree_0`
-- **Signature:** `void CBNT_WINAPI HBRUSH_UserFree(std::uint32_t* rpcFlags, void** hBRUSH)`
+- **Signature:** `void CBNT_WINAPI HBRUSH_UserFree(std::uint32_t* comFlags, void** hBRUSH)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7482,7 +7482,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Callers (271 across corpus):** `acppage!HWND_UserFree64_0`, `acppage!HWND_UserFree_0`, `actioncenter!HWND_UserFree64_0`, `actioncenter!HWND_UserFree_0`, `actxprxy!HICON_UserFree64_0`, `actxprxy!HICON_UserFree_0`
-- **Signature:** `void CBNT_WINAPI HBRUSH_UserFree64(std::uint32_t* rpcFlags, void** hBRUSH)`
+- **Signature:** `void CBNT_WINAPI HBRUSH_UserFree64(std::uint32_t* comFlags, void** hBRUSH)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7505,7 +7505,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HBRUSH_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HWND* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBRUSH_UserMarshal(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HWND* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7529,7 +7529,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HBRUSH_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void** hBRUSH)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBRUSH_UserMarshal64(std::uint32_t* comFlags, std::uint8_t* wireBuffer, void** hBRUSH)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7554,7 +7554,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint32_t CBNT_WINAPI HBRUSH_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, void* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HBRUSH_UserSize(std::uint32_t* comFlags, std::uint32_t wireSize, void* comBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7578,7 +7578,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint32_t CBNT_WINAPI HBRUSH_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, void** hBRUSH)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HBRUSH_UserSize64(std::uint32_t* comFlags, std::uint32_t wireSize, void** hBRUSH)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7603,7 +7603,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!NdrGetUserMarshalInfo`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HBRUSH_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HWND* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBRUSH_UserUnmarshal(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HWND* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7612,7 +7612,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `comDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` COM/WinRT runtime argument consumed by `HBRUSH_UserUnmarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHBRUSH_UserUnmarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -7627,7 +7627,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!NdrGetUserMarshalInfo`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HBRUSH_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, void** hBRUSH)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBRUSH_UserUnmarshal64(std::uint32_t* comFlags, std::uint8_t* wireBuffer, void** hBRUSH)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7636,7 +7636,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `hBRUSH` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned brush. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 void* hBRUSHOut = nullptr;
@@ -7653,7 +7653,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`
 - **Callers (7 across corpus):** `combase!HRGN_UserFree`, `edgehtml!CLIPFORMAT_UserFree64_0`, `edgehtml!CLIPFORMAT_UserFree_0`, `msctfp!CLIPFORMAT_UserFree`, `msctfp!CLIPFORMAT_UserFree64`, `ole32!CLIPFORMAT_UserFreeExt`
-- **Signature:** `void CBNT_WINAPI HDC_UserFree(std::uint32_t* rpcFlags, HDC* userObject)`
+- **Signature:** `void CBNT_WINAPI HDC_UserFree(std::uint32_t* comFlags, HDC* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7661,7 +7661,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `comDataPtr` | `HDC*` | `in` | `8/4B` | `HDC*` COM/WinRT runtime argument consumed by `HDC_UserFree` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::ComBase::InvokeHDC_UserFree(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -7675,7 +7675,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Callers (271 across corpus):** `acppage!HWND_UserFree64_0`, `acppage!HWND_UserFree_0`, `actioncenter!HWND_UserFree64_0`, `actioncenter!HWND_UserFree_0`, `actxprxy!HICON_UserFree64_0`, `actxprxy!HICON_UserFree_0`
-- **Signature:** `void CBNT_WINAPI HDC_UserFree64(std::uint32_t* rpcFlags, HDC* userObject)`
+- **Signature:** `void CBNT_WINAPI HDC_UserFree64(std::uint32_t* comFlags, HDC* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7697,7 +7697,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HDC_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HDC* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HDC_UserMarshal(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HDC* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7721,7 +7721,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HDC_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HDC* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HDC_UserMarshal64(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HDC* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7745,7 +7745,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint32_t CBNT_WINAPI HDC_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, HDC* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HDC_UserSize(std::uint32_t* comFlags, std::uint32_t wireSize, HDC* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7769,7 +7769,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint32_t CBNT_WINAPI HDC_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, HDC* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HDC_UserSize64(std::uint32_t* comFlags, std::uint32_t wireSize, HDC* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7793,7 +7793,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!NdrGetUserMarshalInfo`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HDC_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HDC* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HDC_UserUnmarshal(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HDC* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7802,7 +7802,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `comDataPtr` | `HDC*` | `in` | `8/4B` | `HDC*` COM/WinRT runtime argument consumed by `HDC_UserUnmarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHDC_UserUnmarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -7817,7 +7817,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!NdrGetUserMarshalInfo`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HDC_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HDC* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HDC_UserUnmarshal64(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HDC* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7826,7 +7826,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `comDataPtr` | `HDC*` | `in` | `8/4B` | `HDC*` COM/WinRT runtime argument consumed by `HDC_UserUnmarshal64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHDC_UserUnmarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -7843,7 +7843,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `kernelbase!GlobalFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (4 across corpus):** `ieproxy!HGLOBAL_UserFree`, `ieproxy!HGLOBAL_UserFree64`, `onecoreuapcommonproxystub!HGLOBAL_UserFree64_0`, `onecoreuapcommonproxystub!HGLOBAL_UserFree_0`
-- **Signature:** `void CBNT_WINAPI HGLOBAL_UserFree(std::uint32_t* rpcFlags, HGLOBAL* userObject)`
+- **Signature:** `void CBNT_WINAPI HGLOBAL_UserFree(std::uint32_t* comFlags, HGLOBAL* hglobal)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7851,7 +7851,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `hglobal` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` argument (`hglobal`) recovered from binary symbol analysis for COM/WinRT runtime routine `HGLOBAL_UserFree`. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::ComBase::InvokeHGLOBAL_UserFree(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -7867,7 +7867,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `kernelbase!GlobalFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (4 across corpus):** `ieproxy!HGLOBAL_UserFree`, `ieproxy!HGLOBAL_UserFree64`, `onecoreuapcommonproxystub!HGLOBAL_UserFree64_0`, `onecoreuapcommonproxystub!HGLOBAL_UserFree_0`
-- **Signature:** `void CBNT_WINAPI HGLOBAL_UserFree64(std::uint32_t* rpcFlags, HGLOBAL* userObject)`
+- **Signature:** `void CBNT_WINAPI HGLOBAL_UserFree64(std::uint32_t* comFlags, HGLOBAL* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7875,7 +7875,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `comDataPtr` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` COM/WinRT runtime argument consumed by `HGLOBAL_UserFree64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::ComBase::InvokeHGLOBAL_UserFree64(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -7891,7 +7891,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`, `kernelbase!GlobalSize`, `kernelbase!GlobalLock`, `ucrtbase!memmove`, `kernelbase!GlobalUnlock`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (3 across corpus):** `combase!STGMEDIUM_UserMarshal`, `ieproxy!HGLOBAL_UserMarshal`, `onecoreuapcommonproxystub!HGLOBAL_UserMarshal_0`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HGLOBAL_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HGLOBAL* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HGLOBAL_UserMarshal(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HGLOBAL* hglobal)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7900,7 +7900,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 | 2 | `hglobal` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` argument (`hglobal`) recovered from binary symbol analysis for COM/WinRT runtime routine `HGLOBAL_UserMarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `ERROR_NOT_LOCKED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHGLOBAL_UserMarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -7917,7 +7917,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!AlignAndZeroGap`, `kernelbase!GlobalSize`, `kernelbase!GlobalLock`, `ucrtbase!memmove`, `kernelbase!GlobalUnlock`, `rpcrt4!RpcRaiseException`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (3 across corpus):** `combase!STGMEDIUM_UserMarshal64`, `ieproxy!HGLOBAL_UserMarshal64`, `onecoreuapcommonproxystub!HGLOBAL_UserMarshal64_0`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HGLOBAL_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HGLOBAL* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HGLOBAL_UserMarshal64(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HGLOBAL* hglobal)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7926,7 +7926,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 | 2 | `hglobal` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` argument (`hglobal`) recovered from binary symbol analysis for COM/WinRT runtime routine `HGLOBAL_UserMarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `ERROR_NOT_LOCKED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHGLOBAL_UserMarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -7943,7 +7943,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `combase!AdditionHelper<...>::AdditionThrow<SafeIntExceptionHandl`, `combase!SafeInt<unsigned long,SafeIntExceptionHandler<...> >::op`, `kernelbase!GlobalSize`, `rpcrt4!RpcRaiseException`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (3 across corpus):** `combase!STGMEDIUM_UserSize`, `ieproxy!HGLOBAL_UserSize`, `onecoreuapcommonproxystub!HGLOBAL_UserSize_0`
-- **Signature:** `std::uint32_t CBNT_WINAPI HGLOBAL_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, HGLOBAL* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HGLOBAL_UserSize(std::uint32_t* comFlags, std::uint32_t wireSize, HGLOBAL* hglobal)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7952,7 +7952,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 | 2 | `hglobal` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` argument (`hglobal`) recovered from binary symbol analysis for COM/WinRT runtime routine `HGLOBAL_UserSize`. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHGLOBAL_UserSize(&rpcFlagsVal, 0U, nullptr);
@@ -7969,7 +7969,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `kernelbase!GlobalSize`, `rpcrt4!RpcRaiseException`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (3 across corpus):** `combase!STGMEDIUM_UserSize64`, `ieproxy!HGLOBAL_UserSize64`, `onecoreuapcommonproxystub!HGLOBAL_UserSize64_0`
-- **Signature:** `std::uint32_t CBNT_WINAPI HGLOBAL_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, HGLOBAL* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HGLOBAL_UserSize64(std::uint32_t* comFlags, std::uint32_t wireSize, HGLOBAL* hglobal)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7978,7 +7978,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 | 2 | `hglobal` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` argument (`hglobal`) recovered from binary symbol analysis for COM/WinRT runtime routine `HGLOBAL_UserSize64`. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHGLOBAL_UserSize64(&rpcFlagsVal, 0U, nullptr);
@@ -7994,7 +7994,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!CUserMarshalInfo::CUserMarshalInfo`, `combase!CUserMarshalInfo::GetBufferSize`, `combase!WdtpGlobalUnmarshal`
 - **Callers (2 across corpus):** `ieproxy!HGLOBAL_UserUnmarshal`, `onecoreuapcommonproxystub!HGLOBAL_UserUnmarshal_0`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HGLOBAL_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HGLOBAL* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HGLOBAL_UserUnmarshal(std::uint32_t* pFlags, std::uint8_t* wireBuffer, HGLOBAL* pGlobal)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8019,7 +8019,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!CUserMarshalInfo::CUserMarshalInfo`, `combase!CUserMarshalInfo::GetBufferSize`, `combase!WdtpGlobalUnmarshal64`
 - **Callers (2 across corpus):** `ieproxy!HGLOBAL_UserUnmarshal64`, `onecoreuapcommonproxystub!HGLOBAL_UserUnmarshal64_0`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HGLOBAL_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HGLOBAL* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HGLOBAL_UserUnmarshal64(std::uint32_t* pFlags, std::uint8_t* wireBuffer, HGLOBAL* pGlobal)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8043,7 +8043,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Callers (271 across corpus):** `acppage!HWND_UserFree64_0`, `acppage!HWND_UserFree_0`, `actioncenter!HWND_UserFree64_0`, `actioncenter!HWND_UserFree_0`, `actxprxy!HICON_UserFree64_0`, `actxprxy!HICON_UserFree_0`
-- **Signature:** `void CBNT_WINAPI HICON_UserFree(std::uint32_t* rpcFlags, HICON* userObject)`
+- **Signature:** `void CBNT_WINAPI HICON_UserFree(std::uint32_t* comFlags, HICON* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8065,7 +8065,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Callers (271 across corpus):** `acppage!HWND_UserFree64_0`, `acppage!HWND_UserFree_0`, `actioncenter!HWND_UserFree64_0`, `actioncenter!HWND_UserFree_0`, `actxprxy!HICON_UserFree64_0`, `actxprxy!HICON_UserFree_0`
-- **Signature:** `void CBNT_WINAPI HICON_UserFree64(std::uint32_t* rpcFlags, HICON* userObject)`
+- **Signature:** `void CBNT_WINAPI HICON_UserFree64(std::uint32_t* comFlags, HICON* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8087,7 +8087,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HICON_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HICON* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HICON_UserMarshal(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HICON* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8111,7 +8111,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HICON_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HICON* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HICON_UserMarshal64(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HICON* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8135,7 +8135,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint32_t CBNT_WINAPI HICON_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, HICON* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HICON_UserSize(std::uint32_t* comFlags, std::uint32_t wireSize, HICON* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8159,7 +8159,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint32_t CBNT_WINAPI HICON_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, HICON* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HICON_UserSize64(std::uint32_t* comFlags, std::uint32_t wireSize, HICON* hWnd)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8183,7 +8183,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!NdrGetUserMarshalInfo`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HICON_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HICON* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HICON_UserUnmarshal(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HICON* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8192,7 +8192,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `comDataPtr` | `HICON*` | `in` | `8/4B` | `HICON*` COM/WinRT runtime argument consumed by `HICON_UserUnmarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHICON_UserUnmarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -8207,7 +8207,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!NdrGetUserMarshalInfo`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HICON_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HICON* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HICON_UserUnmarshal64(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HICON* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8216,7 +8216,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `comDataPtr` | `HICON*` | `in` | `8/4B` | `HICON*` COM/WinRT runtime argument consumed by `HICON_UserUnmarshal64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHICON_UserUnmarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -8231,7 +8231,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Callers (271 across corpus):** `acppage!HWND_UserFree64_0`, `acppage!HWND_UserFree_0`, `actioncenter!HWND_UserFree64_0`, `actioncenter!HWND_UserFree_0`, `actxprxy!HICON_UserFree64_0`, `actxprxy!HICON_UserFree_0`
-- **Signature:** `void CBNT_WINAPI HMENU_UserFree(std::uint32_t* rpcFlags, HMENU* userObject)`
+- **Signature:** `void CBNT_WINAPI HMENU_UserFree(std::uint32_t* comFlags, HMENU* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8253,7 +8253,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Callers (271 across corpus):** `acppage!HWND_UserFree64_0`, `acppage!HWND_UserFree_0`, `actioncenter!HWND_UserFree64_0`, `actioncenter!HWND_UserFree_0`, `actxprxy!HICON_UserFree64_0`, `actxprxy!HICON_UserFree_0`
-- **Signature:** `void CBNT_WINAPI HMENU_UserFree64(std::uint32_t* rpcFlags, HMENU* userObject)`
+- **Signature:** `void CBNT_WINAPI HMENU_UserFree64(std::uint32_t* comFlags, HMENU* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8275,7 +8275,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMENU_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HMENU* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMENU_UserMarshal(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HMENU* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8299,7 +8299,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMENU_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HMENU* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMENU_UserMarshal64(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HMENU* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8323,7 +8323,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint32_t CBNT_WINAPI HMENU_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, HMENU* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HMENU_UserSize(std::uint32_t* comFlags, std::uint32_t wireSize, HMENU* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8347,7 +8347,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint32_t CBNT_WINAPI HMENU_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, HMENU* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HMENU_UserSize64(std::uint32_t* comFlags, std::uint32_t wireSize, HMENU* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8371,7 +8371,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!NdrGetUserMarshalInfo`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMENU_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HMENU* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMENU_UserUnmarshal(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HMENU* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8380,7 +8380,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `comDataPtr` | `HMENU*` | `in` | `8/4B` | `HMENU*` COM/WinRT runtime argument consumed by `HMENU_UserUnmarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHMENU_UserUnmarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -8395,7 +8395,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!NdrGetUserMarshalInfo`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMENU_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HMENU* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMENU_UserUnmarshal64(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HMENU* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8404,7 +8404,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `comDataPtr` | `HMENU*` | `in` | `8/4B` | `HMENU*` COM/WinRT runtime argument consumed by `HMENU_UserUnmarshal64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHMENU_UserUnmarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -8419,7 +8419,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Callers (271 across corpus):** `acppage!HWND_UserFree64_0`, `acppage!HWND_UserFree_0`, `actioncenter!HWND_UserFree64_0`, `actioncenter!HWND_UserFree_0`, `actxprxy!HICON_UserFree64_0`, `actxprxy!HICON_UserFree_0`
-- **Signature:** `void CBNT_WINAPI HMONITOR_UserFree(std::uint32_t* rpcFlags, HMONITOR* userObject)`
+- **Signature:** `void CBNT_WINAPI HMONITOR_UserFree(std::uint32_t* comFlags, HMONITOR* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8441,7 +8441,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Callers (271 across corpus):** `acppage!HWND_UserFree64_0`, `acppage!HWND_UserFree_0`, `actioncenter!HWND_UserFree64_0`, `actioncenter!HWND_UserFree_0`, `actxprxy!HICON_UserFree64_0`, `actxprxy!HICON_UserFree_0`
-- **Signature:** `void CBNT_WINAPI HMONITOR_UserFree64(std::uint32_t* rpcFlags, HMONITOR* userObject)`
+- **Signature:** `void CBNT_WINAPI HMONITOR_UserFree64(std::uint32_t* comFlags, HMONITOR* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8463,7 +8463,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMONITOR_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HMONITOR* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMONITOR_UserMarshal(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HMONITOR* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8487,7 +8487,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMONITOR_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HMONITOR* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMONITOR_UserMarshal64(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HMONITOR* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8511,7 +8511,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint32_t CBNT_WINAPI HMONITOR_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, HMONITOR* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HMONITOR_UserSize(std::uint32_t* comFlags, std::uint32_t wireSize, HMONITOR* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8535,7 +8535,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint32_t CBNT_WINAPI HMONITOR_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, HMONITOR* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HMONITOR_UserSize64(std::uint32_t* comFlags, std::uint32_t wireSize, HMONITOR* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8559,7 +8559,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!NdrGetUserMarshalInfo`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMONITOR_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HMONITOR* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMONITOR_UserUnmarshal(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HMONITOR* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8568,7 +8568,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `comDataPtr` | `HMONITOR*` | `in` | `8/4B` | `HMONITOR*` COM/WinRT runtime argument consumed by `HMONITOR_UserUnmarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHMONITOR_UserUnmarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -8583,7 +8583,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!NdrGetUserMarshalInfo`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HMONITOR_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HMONITOR* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMONITOR_UserUnmarshal64(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HMONITOR* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8592,7 +8592,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `comDataPtr` | `HMONITOR*` | `in` | `8/4B` | `HMONITOR*` COM/WinRT runtime argument consumed by `HMONITOR_UserUnmarshal64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHMONITOR_UserUnmarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -8608,7 +8608,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `gdi32!DeleteObject`
 - **Callers (2 across corpus):** `ole32!HPALETTE_UserFreeExt`, `windowscodecs!HPALETTE_UserFree_0`
-- **Signature:** `void CBNT_WINAPI HPALETTE_UserFree(std::uint32_t* rpcFlags, HPALETTE* userObject)`
+- **Signature:** `void CBNT_WINAPI HPALETTE_UserFree(std::uint32_t* comFlags, HPALETTE* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8616,7 +8616,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `comDataPtr` | `HPALETTE*` | `in` | `8/4B` | `HPALETTE*` COM/WinRT runtime argument consumed by `HPALETTE_UserFree` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::ComBase::InvokeHPALETTE_UserFree(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -8631,7 +8631,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `gdi32!DeleteObject`
 - **Callers (2 across corpus):** `ole32!HPALETTE_UserFreeExt`, `windowscodecs!HPALETTE_UserFree_0`
-- **Signature:** `void CBNT_WINAPI HPALETTE_UserFree64(std::uint32_t* rpcFlags, HPALETTE* userObject)`
+- **Signature:** `void CBNT_WINAPI HPALETTE_UserFree64(std::uint32_t* comFlags, HPALETTE* hpalette)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8639,7 +8639,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `hpalette` | `HPALETTE*` | `in` | `8/4B` | `HPALETTE*` argument (`hpalette`) recovered from binary symbol analysis for COM/WinRT runtime routine `HPALETTE_UserFree64`. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::ComBase::InvokeHPALETTE_UserFree64(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -8655,7 +8655,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 - **Direct Callees:** `combase!IsGetObjectWPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`, `gdi32full!GetPaletteEntries`, `kernelbase!GetLastError`
 - **Syscall Reach:** `NtGdiDoPalette`
 - **Callers (3 across corpus):** `combase!STGMEDIUM_UserMarshal`, `ole32!HPALETTE_UserMarshalExt`, `windowscodecs!HPALETTE_UserMarshal_0`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HPALETTE* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserMarshal(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HPALETTE* hpalette)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8681,7 +8681,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 - **Direct Callees:** `combase!IsGetObjectWPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`, `gdi32full!GetPaletteEntries`, `kernelbase!GetLastError`
 - **Syscall Reach:** `NtGdiDoPalette`
 - **Callers (1 across corpus):** `combase!STGMEDIUM_UserMarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HPALETTE* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserMarshal64(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HPALETTE* hpalette)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8707,7 +8707,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 - **Direct Callees:** `combase!IsGetObjectWPresent`, `rpcrt4!RpcRaiseException`, `combase!SafeInt<unsigned long,SafeIntExceptionHandler<...> >::op`, `combase!AdditionHelper<...>::AdditionThrow<SafeIntExceptionHandl`, `gdi32full!GetPaletteEntries`
 - **Syscall Reach:** `NtGdiDoPalette`
 - **Callers (3 across corpus):** `combase!STGMEDIUM_UserSize`, `ole32!HPALETTE_UserSizeExt`, `windowscodecs!HPALETTE_UserSize_0`
-- **Signature:** `std::uint32_t CBNT_WINAPI HPALETTE_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, HPALETTE* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HPALETTE_UserSize(std::uint32_t* comFlags, std::uint32_t wireSize, HPALETTE* hpalette)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8733,7 +8733,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 - **Direct Callees:** `combase!IsGetObjectWPresent`, `rpcrt4!RpcRaiseException`, `combase!SafeInt<unsigned long,SafeIntExceptionHandler<...> >::op`, `combase!AdditionHelper<...>::AdditionThrow<SafeIntExceptionHandl`, `gdi32full!GetPaletteEntries`, `combase!operator+<unsigned long,int,SafeIntExceptionHandler<...>`
 - **Syscall Reach:** `NtGdiDoPalette`
 - **Callers (1 across corpus):** `combase!STGMEDIUM_UserSize64`
-- **Signature:** `std::uint32_t CBNT_WINAPI HPALETTE_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, HPALETTE* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HPALETTE_UserSize64(std::uint32_t* comFlags, std::uint32_t wireSize, HPALETTE* hpalette)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8758,7 +8758,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~21 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!CUserMarshalInfo::CUserMarshalInfo`, `combase!CUserMarshalInfo::GetBufferSize`, `combase!HPALETTE_UserUnmarshalWorker`
 - **Callers (2 across corpus):** `ole32!HPALETTE_UserUnmarshalExt`, `windowscodecs!HPALETTE_UserUnmarshal_0`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HPALETTE* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserUnmarshal(std::uint32_t* pFlags, std::uint8_t* wireBuffer, HPALETTE* pHPalette)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8782,7 +8782,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!CUserMarshalInfo::CUserMarshalInfo`, `combase!CUserMarshalInfo::GetBufferSize`, `combase!HPALETTE_UserUnmarshalWorker64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HPALETTE* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserUnmarshal64(std::uint32_t* pFlags, std::uint8_t* wireBuffer, HPALETTE* pHPalette)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8807,7 +8807,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`
 - **Callers (7 across corpus):** `combase!HRGN_UserFree`, `edgehtml!CLIPFORMAT_UserFree64_0`, `edgehtml!CLIPFORMAT_UserFree_0`, `msctfp!CLIPFORMAT_UserFree`, `msctfp!CLIPFORMAT_UserFree64`, `ole32!CLIPFORMAT_UserFreeExt`
-- **Signature:** `void CBNT_WINAPI HRGN_UserFree(std::uint32_t* rpcFlags, HRGN* userObject)`
+- **Signature:** `void CBNT_WINAPI HRGN_UserFree(std::uint32_t* comFlags, HRGN* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8815,7 +8815,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `comDataPtr` | `HRGN*` | `in` | `8/4B` | `HRGN*` COM/WinRT runtime argument consumed by `HRGN_UserFree` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_NOTIMPL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::ComBase::InvokeHRGN_UserFree(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -8829,7 +8829,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Callers (271 across corpus):** `acppage!HWND_UserFree64_0`, `acppage!HWND_UserFree_0`, `actioncenter!HWND_UserFree64_0`, `actioncenter!HWND_UserFree_0`, `actxprxy!HICON_UserFree64_0`, `actxprxy!HICON_UserFree_0`
-- **Signature:** `void CBNT_WINAPI HRGN_UserFree64(std::uint32_t* rpcFlags, HRGN* userObject)`
+- **Signature:** `void CBNT_WINAPI HRGN_UserFree64(std::uint32_t* comFlags, HRGN* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8851,7 +8851,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HRGN_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HRGN* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HRGN_UserMarshal(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HRGN* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8875,7 +8875,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HRGN_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HRGN* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HRGN_UserMarshal64(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HRGN* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8899,7 +8899,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint32_t CBNT_WINAPI HRGN_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, HRGN* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HRGN_UserSize(std::uint32_t* comFlags, std::uint32_t wireSize, HRGN* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8923,7 +8923,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint32_t CBNT_WINAPI HRGN_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, HRGN* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HRGN_UserSize64(std::uint32_t* comFlags, std::uint32_t wireSize, HRGN* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8947,7 +8947,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!NdrGetUserMarshalInfo`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HRGN_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HRGN* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HRGN_UserUnmarshal(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HRGN* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8956,7 +8956,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `comDataPtr` | `HRGN*` | `in` | `8/4B` | `HRGN*` COM/WinRT runtime argument consumed by `HRGN_UserUnmarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHRGN_UserUnmarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -8971,7 +8971,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!NdrGetUserMarshalInfo`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HRGN_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HRGN* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HRGN_UserUnmarshal64(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HRGN* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8980,7 +8980,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `comDataPtr` | `HRGN*` | `in` | `8/4B` | `HRGN*` COM/WinRT runtime argument consumed by `HRGN_UserUnmarshal64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHRGN_UserUnmarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -9005,7 +9005,7 @@ Frees resources on the server side when called by RPC stub files. In `combase.dl
 | 1 | `userObject` | `void*` | `in` | `8/4B` | The string. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `S_OK`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::ComBase::InvokeHSTRING_UserFree(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -9029,7 +9029,7 @@ Frees resources on the server side when called by RPC stub files. In `combase.dl
 | 1 | `userObject` | `void*` | `in` | `8/4B` | The string. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `S_OK`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::ComBase::InvokeHSTRING_UserFree64(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -9053,7 +9053,7 @@ Marshals an HSTRING object into the RPC buffer. In `combase.dll`, it accepts 3 p
 | 2 | `userObject` | `void*` | `in` | `8/4B` | The string. |
 
 - **Returns:** The value obtained from the returned HRESULT value is S_OK .
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHSTRING_UserMarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -9078,7 +9078,7 @@ Marshals an HSTRING object into the RPC buffer. In `combase.dll`, it accepts 3 p
 | 2 | `userObject` | `void*` | `in` | `8/4B` | The string. |
 
 - **Returns:** The value obtained from the returned HRESULT value is S_OK .
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHSTRING_UserMarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -9103,7 +9103,7 @@ Calculates the wire size of the HSTRING object, and gets its handle and data.
 | 2 | `userObject` | `void*` | `in` | `8/4B` | The string. |
 
 - **Returns:** The value obtained from the returned HRESULT value is S_OK .
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHSTRING_UserSize(&rpcFlagsVal, 0U, nullptr);
@@ -9128,7 +9128,7 @@ Calculates the wire size of the HSTRING object, and gets its handle and data.
 | 2 | `userObject` | `void*` | `in` | `8/4B` | The string. |
 
 - **Returns:** The value obtained from the returned HRESULT value is S_OK .
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHSTRING_UserSize64(&rpcFlagsVal, 0U, nullptr);
@@ -9154,7 +9154,7 @@ Unmarshals an HSTRING object from the RPC buffer. In `combase.dll`, it accepts 3
 | 2 | `userObject` | `void*` | `out` | `8/4B` | The string. |
 
 - **Returns:** The value obtained from the returned HRESULT value is one of the following.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_POINTER`, `CO_E_CLASS_CREATE_FAILED`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_POINTER`, `CO_E_CLASS_CREATE_FAILED`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHSTRING_UserUnmarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -9180,7 +9180,7 @@ Unmarshals an HSTRING object from the RPC buffer. In `combase.dll`, it accepts 3
 | 2 | `userObject` | `void*` | `out` | `8/4B` | The string. |
 
 - **Returns:** The value obtained from the returned HRESULT value is one of the following.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_POINTER`, `CO_E_CLASS_CREATE_FAILED`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_POINTER`, `CO_E_CLASS_CREATE_FAILED`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHSTRING_UserUnmarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -9195,7 +9195,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Callers (271 across corpus):** `acppage!HWND_UserFree64_0`, `acppage!HWND_UserFree_0`, `actioncenter!HWND_UserFree64_0`, `actioncenter!HWND_UserFree_0`, `actxprxy!HICON_UserFree64_0`, `actxprxy!HICON_UserFree_0`
-- **Signature:** `void CBNT_WINAPI HWND_UserFree(std::uint32_t* rpcFlags, HWND* userObject)`
+- **Signature:** `void CBNT_WINAPI HWND_UserFree(std::uint32_t* comFlags, HWND* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9217,7 +9217,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Callers (271 across corpus):** `acppage!HWND_UserFree64_0`, `acppage!HWND_UserFree_0`, `actioncenter!HWND_UserFree64_0`, `actioncenter!HWND_UserFree_0`, `actxprxy!HICON_UserFree64_0`, `actxprxy!HICON_UserFree_0`
-- **Signature:** `void CBNT_WINAPI HWND_UserFree64(std::uint32_t* rpcFlags, HWND* userObject)`
+- **Signature:** `void CBNT_WINAPI HWND_UserFree64(std::uint32_t* comFlags, HWND* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9239,7 +9239,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserMarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HWND* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserMarshal(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HWND* hWnd)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9263,7 +9263,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserMarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HWND* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserMarshal64(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HWND* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9287,7 +9287,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint32_t CBNT_WINAPI HWND_UserSize(std::uint32_t* rpcFlags, std::uint32_t wireSize, HWND* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HWND_UserSize(std::uint32_t* comFlags, std::uint32_t wireSize, HWND* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9311,7 +9311,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint32_t CBNT_WINAPI HWND_UserSize64(std::uint32_t* rpcFlags, std::uint32_t wireSize, HWND* userObject)`
+- **Signature:** `std::uint32_t CBNT_WINAPI HWND_UserSize64(std::uint32_t* comFlags, std::uint32_t wireSize, HWND* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9335,7 +9335,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!NdrGetUserMarshalInfo`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserUnmarshal(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HWND* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserUnmarshal(std::uint32_t* comFlags, std::uint8_t* wireBuffer, HWND* comDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9344,7 +9344,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `comDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` COM/WinRT runtime argument consumed by `HWND_UserUnmarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHWND_UserUnmarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -9359,7 +9359,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!IsInSendMessageExPresent`, `rpcrt4!NdrGetUserMarshalInfo`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserUnmarshal64(std::uint32_t* rpcFlags, std::uint8_t* wireBuffer, HWND* userObject)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserUnmarshal64(std::uint32_t* pFlags, std::uint8_t* wireBuffer, HWND* hWnd)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9368,7 +9368,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 2 | `hWnd` | `HWND*` | `in` | `8/4B` | `HWND*` argument forwarded by `HWND_UserUnmarshal64` directly into `WdtpRemotableHandle_UserUnmarshal` (slot 2) during COM/WinRT runtime processing. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_USER_BUFFER`
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeHWND_UserUnmarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -9415,7 +9415,7 @@ Converts a string generated by the StringFromIID function back into the original
 | 1 | `iid` | `GUID*` | `out` | `8/4B` | A pointer to the requested IID on return. |
 
 - **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and S_OK.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `CO_E_IIDSTRING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `CO_E_IIDSTRING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeIIDFromString(L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -9583,7 +9583,7 @@ if (res.has_value()) { /* consume *res */ }
 Routine `InternalCMLSendReceive` in the COM and Windows Runtime core (`combase.dll`) implements internal CML send receive, taking 4 argument(s) including `flags`, `context`, `comValueOut` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
-- **Signature:** `std::int32_t CBNT_WINAPI InternalCMLSendReceive(std::uint32_t flags, void* context, std::uint32_t* outValue, void* iInternalChannelBuffer)`
+- **Signature:** `std::int32_t CBNT_WINAPI InternalCMLSendReceive(std::uint32_t flags, void* context, std::uint32_t* comValueOut, void* iInternalChannelBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9609,16 +9609,16 @@ Routine `InternalCMLSendReceive2` in the COM and Windows Runtime core (`combase.
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 1 loop(s) across ~28 decompiled lines.
 - **Direct Callees:** `combase!CCliModalLoop::CCliModalLoop`, `combase!IsRetryResult`, `combase!CCliModalLoop::~CCliModalLoop`
 - **Callers (2 across corpus):** `ole32!CDdeObject::SendMsgAndWaitForReply`, `ole32!CDefClient::Terminate`
-- **Signature:** `std::uintptr_t CBNT_WINAPI InternalCMLSendReceive2(const void* inputBuffer, std::uintptr_t contextValue, std::int64_t* outInt64)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI InternalCMLSendReceive2(const void* inputBuffer, std::uintptr_t comAttribute, std::int64_t* outInt64)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for COM/WinRT runtime routine `InternalCMLSendReceive2`. |
+| 1 | `comAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT runtime argument consumed by `InternalCMLSendReceive2` when dispatching through `CCliModalLoop::CCliModalLoop`. |
 | 2 | `outInt64` | `std::int64_t*` | `out` | `8/4B` | Pointer (`std::int64_t*`) to caller-supplied storage receiving out int64 on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `RPC_E_INVALID_OBJECT`, `S_FALSE`, `RPC_E_SERVERCALL_RETRYLATER`
+- **Possible Error / Status Codes:** `RPC_E_INVALID_OBJECT`, `RPC_E_SERVERCALL_RETRYLATER`
 ```cpp
 std::int64_t outInt64Val{};
 const auto res = CbNt::Layers::ComBase::InvokeInternalCMLSendReceive2(nullptr, 0ULL, &outInt64Val);
@@ -9632,7 +9632,7 @@ if (res.has_value()) { /* consume *res */ }
 Routine `InternalCStdIdentityGetIProxyManager` in the COM and Windows Runtime core (`combase.dll`) implements internal c std identity get i proxy manager; is called by `combase!NdrExtpProxyGetBuffer`, `combase!WinRT::Metadata::Marshaling::`dynamic initializer fo`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
-- **Callers (12 across corpus):** `combase!NdrExtpProxyGetBuffer`, `combase!WinRT::Metadata::Marshaling::`dynamic initializer fo`, `combase!`dynamic initializer for 'CRpcResolver::_pdsaLocalRe`, `combase!`dynamic initializer for 'WinRT::Metadata::Marshalin`, `combase!`dynamic initializer for 'g_callTracingIidsList''`, `combase!`dynamic initializer for 'g_coInitializeSecurityStac`
+- **Callers (12 across corpus):** `combase!NdrExtpProxyGetBuffer`, `` combase!WinRT::Metadata::Marshaling::`dynamic initializer fo ``, `` combase!`dynamic initializer for 'CRpcResolver::_pdsaLocalRe ``, `` combase!`dynamic initializer for 'WinRT::Metadata::Marshalin ``, `` combase!`dynamic initializer for 'g_callTracingIidsList'' ``, `` combase!`dynamic initializer for 'g_coInitializeSecurityStac ``
 - **Signature:** `void* CBNT_WINAPI InternalCStdIdentityGetIProxyManager(void* cStdIdentity)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -9654,7 +9654,7 @@ Routine `InternalCStdIdentityGetInternalUnk` in the COM and Windows Runtime core
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `ole32!CreateRemoteHandler`
-- **Signature:** `std::uintptr_t CBNT_WINAPI InternalCStdIdentityGetInternalUnk(std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI InternalCStdIdentityGetInternalUnk(std::uintptr_t comTarget)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9706,7 +9706,7 @@ Routine `InternalCallAsProxyExceptionFilter` in the COM and Windows Runtime core
 | 0 | `ep` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ep storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeInternalCallAsProxyExceptionFilter(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -9729,7 +9729,7 @@ Routine `InternalCallFrameExceptionFilter` in the COM and Windows Runtime core (
 | 1 | `outInt` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_FAIL`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_FAIL`, `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::int32_t outIntVal{};
 const auto res = CbNt::Layers::ComBase::InvokeInternalCallFrameExceptionFilter(nullptr, &outIntVal);
@@ -9836,7 +9836,7 @@ Routine `InternalCoRegisterDisconnectCallback` in the COM and Windows Runtime co
 | 4 | `ppvRegisterCookie` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv register cookie. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BAD_STACK`, `STATUS_UNWIND`, `STATUS_INVALID_DISPOSITION`, `STATUS_UNWIND_CONSOLIDATE`, `STATUS_LONGJUMP`, `STATUS_BAD_FUNCTION_TABLE`
+- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BAD_STACK`, `STATUS_UNWIND`, `STATUS_INVALID_DISPOSITION`, `STATUS_UNWIND_CONSOLIDATE`, `STATUS_LONGJUMP`, `STATUS_BAD_FUNCTION_TABLE`
 ```cpp
 void* ppvRegisterCookieOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeInternalCoRegisterDisconnectCallback(nullptr, 0U, nullptr, nullptr, &ppvRegisterCookieOut);
@@ -9859,7 +9859,7 @@ Routine `InternalCoRegisterSurrogatedObject` in the COM and Windows Runtime core
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeInternalCoRegisterSurrogatedObject(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -9886,7 +9886,7 @@ Routine `InternalCoStdMarshalObject` in the COM and Windows Runtime core (`comba
 | 6 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `CO_E_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `CO_E_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeInternalCoStdMarshalObject(nullptr, nullptr, nullptr, nullptr, 0U, nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -9908,7 +9908,7 @@ Routine `InternalCoUnregisterDisconnectCallback` in the COM and Windows Runtime 
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeInternalCoUnregisterDisconnectCallback(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -9956,7 +9956,7 @@ Routine `InternalCreateCAggId` in the COM and Windows Runtime core (`combase.dll
 | 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_FAIL`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_FAIL`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeInternalCreateCAggId(nullptr, &outPointerOut);
@@ -10507,7 +10507,7 @@ Routine `InternalOle1ClassFromCLSID2` in the COM and Windows Runtime core (`comb
 | 2 | `cb` | `std::int32_t` | `in` | `4/4B` | Count or size value (`std::int32_t`) specifying the extent of cb. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 wchar_t szOutBuf[64]{};
 const auto res = CbNt::Layers::ComBase::InvokeInternalOle1ClassFromCLSID2(nullptr, szOutBuf, 0);
@@ -10550,7 +10550,7 @@ Routine `InternalRegOpenClassKey` in the COM and Windows Runtime core (`combase.
 | 2 | `phkResult` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned phk result. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `REGDB_E_CLASSNOTREG`, `S_OK`, `E_UNEXPECTED`, `E_INVALIDARG`, `ERROR_ACCESS_DENIED`, `REGDB_E_READREGDB`
+- **Possible Error / Status Codes:** `REGDB_E_CLASSNOTREG`, `E_UNEXPECTED`, `E_INVALIDARG`, `ERROR_ACCESS_DENIED`, `REGDB_E_READREGDB`
 ```cpp
 void* phkResultOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeInternalRegOpenClassKey(nullptr, 0U, &phkResultOut);
@@ -10638,7 +10638,7 @@ Routine `InternalRevokeWindowPropInterface` in the COM and Windows Runtime core 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~46 decompiled lines.
 - **Direct Callees:** `ucrtbase!memset`, `combase!CRpcResolver::GetWindowPropInterface`, `combase!CompleteObjRef`, `combase!EffectiveUnmarshalingPolicyForUnknownSource`, `combase!ReleaseMarshalObjRef`, `combase!FreeObjRef`, `combase!ClearOxidInfo`
 - **Callers (1 across corpus):** `ole32!UnAssignEndpointProperty`
-- **Signature:** `std::int32_t CBNT_WINAPI InternalRevokeWindowPropInterface(void* hWnd, std::uintptr_t dwCookie, void* iid, std::uint32_t* outValue, std::uint32_t* outValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI InternalRevokeWindowPropInterface(void* hWnd, std::uintptr_t dwCookie, void* iid, std::uint32_t* comValueOut, std::uint32_t* comValueOutPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10676,7 +10676,7 @@ Routine `InternalSTAInvoke` in the COM and Windows Runtime core (`combase.dll`) 
 | 3 | `pChnl` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing chnl storage. |
 | 4 | `pv` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pv storage. |
 | 5 | `pIPIDEntry` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing ipid entry storage. |
-| 6 | `pdwFault` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing fault storage. |
+| 6 | `pdwFault` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) referencing fault storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -10702,7 +10702,7 @@ Routine `InternalServerExceptionFilter` in the COM and Windows Runtime core (`co
 | 0 | `ep` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ep storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeInternalServerExceptionFilter(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10721,7 +10721,7 @@ Routine `InternalSetAptCallCtrlOnTlsIfRequired` in the COM and Windows Runtime c
 - **Signature:** `std::int32_t CBNT_WINAPI InternalSetAptCallCtrlOnTlsIfRequired()`
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeInternalSetAptCallCtrlOnTlsIfRequired();
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10754,7 +10754,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeInternalSetOleThunkWowPtr(nullptr); 
 Routine `InternalStubInvoke` in the COM and Windows Runtime core (`combase.dll`) implements internal stub invoke, taking 6 argument(s) including `objectContext`, `cStdIdentity`, `iRpcStubBuffer` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
-- **Signature:** `std::int32_t CBNT_WINAPI InternalStubInvoke(void* objectContext, void* cStdIdentity, void* iRpcStubBuffer, void* iRpcChannelBuffer, void* context, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI InternalStubInvoke(void* objectContext, void* cStdIdentity, void* iRpcStubBuffer, void* iRpcChannelBuffer, void* context, std::uint32_t* comValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10781,7 +10781,7 @@ Routine `InternalTlsAllocData` in the COM and Windows Runtime core (`combase.dll
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernel32!GetCurrentThreadId`, `combase!TLSPreallocateData`
-- **Callers (54 across corpus):** `coml2!CExposedStream::~CExposedStream`, `coml2!CMallocBased::operator new`, `coml2!CMallocBased::operator delete`, `coml2!CDirectStream::`scalar deleting destructor'`, `coml2!CExposedStream::`scalar deleting destructor'`, `coml2!DfCreateSharedAllocator`
+- **Callers (54 across corpus):** `coml2!CExposedStream::~CExposedStream`, `coml2!CMallocBased::operator new`, `coml2!CMallocBased::operator delete`, `` coml2!CDirectStream::`scalar deleting destructor' ``, `` coml2!CExposedStream::`scalar deleting destructor' ``, `coml2!DfCreateSharedAllocator`
 - **Signature:** `std::int32_t CBNT_WINAPI InternalTlsAllocData(void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -10789,7 +10789,7 @@ Routine `InternalTlsAllocData` in the COM and Windows Runtime core (`combase.dll
 | 0 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeInternalTlsAllocData(&outPointerOut);
@@ -10823,7 +10823,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `531` | **RVA:** `0x13DDA0` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/roerrorapi/nf-roerrorapi-iserrorpropagationenabled)
 
-Note This function is deprecated. Going forward, all Windows 8.1 and Windows 10 apps can operate automatically as if error propagation is enabled, and do not need to check dynamically whether error propagation is enabled.
+Going forward, all Windows 8.1 and Windows 10 apps can operate automatically as if error propagation is enabled, and do not need to check dynamically whether error propagation is enabled.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!QuirkIsEnabled`
@@ -10856,7 +10856,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 1 | `pPSF` | `void*` | `in` | `8/4B` | Pointer to the IPSFactoryBuffer object. The pointer is contained in the global variable, gPFactory, defined in RpcProxy.h. |
 
 - **Returns:** Returns an integer from 1 to n , indicating the value of the new reference count.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeNdrCStdStubBuffer2_Release(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -10881,7 +10881,7 @@ if (res.has_value()) { /* consume *res */ }
 | 1 | `pPSF` | `void*` | `in` | `8/4B` | Pointer to the IPSFactoryBuffer object. The pointer is contained in the global variable, gPFactory, defined in RpcProxy.h. |
 
 - **Returns:** Returns an integer from 1 to n , indicating the value of the new reference count.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeNdrCStdStubBuffer_Release(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -10933,7 +10933,7 @@ Routine `NdrOleDllGetClassObject` in the COM and Windows Runtime core (`combase.
 | 5 | `pPSFactoryBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing ps factory buffer storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `CLASS_E_CLASSNOTAVAILABLE`, `E_NOINTERFACE`
+- **Possible Error / Status Codes:** `CLASS_E_CLASSNOTAVAILABLE`, `E_NOINTERFACE`
 ```cpp
 void* outPointerOut = nullptr;
 void* pProxyFileListOut = nullptr;
@@ -12388,8 +12388,8 @@ Retrieves the ProgID for a given CLSID. In `combase.dll`, it accepts 2 parameter
 | 0 | `clsid` | `const GUID*` | `in` | `8/4B` | The CLSID for which the ProgID is to be requested. |
 | 1 | `progID` | `void*` | `out` | `8/4B` | The address of a pointer variable that receives the ProgID string. The string that represents clsid includes enclosing braces. |
 
-- **Returns:** This function can return the following values.
-- **Possible Error / Status Codes:** `S_OK`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+- **Returns:** This function can return the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `E_INVALIDARG`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeProgIDFromCLSID(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12403,7 +12403,7 @@ The PropVariantClear function frees all elements that can be freed in a given PR
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!PropVariantClearWorker`
-- **Callers (6,759 across corpus):** `aadcloudap!tip2::test_flag::`scalar deleting destructor'`, `aadcloudap!tip2::details::shared_data<...>::get_or_add_flag_und`, `aboutsettingshandlers!sub_180031A08`, `aboutsettingshandlers!sub_180043014`, `activationmanager!tip2::vector_nothrow<tip2::test_flag>::clear`, `acwinrt!NS_ActivateAudioInterfaceAsyncXboxSupport::MatchXbox`
+- **Callers (6,759 across corpus):** `` aadcloudap!tip2::test_flag::`scalar deleting destructor' ``, `aadcloudap!tip2::details::shared_data<...>::get_or_add_flag_und`, `aboutsettingshandlers!sub_180031A08`, `aboutsettingshandlers!sub_180043014`, `activationmanager!tip2::vector_nothrow<tip2::test_flag>::clear`, `acwinrt!NS_ActivateAudioInterfaceAsyncXboxSupport::MatchXbox`
 - **Signature:** `std::int32_t CBNT_WINAPI PropVariantClear(void* pvar)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -12411,7 +12411,7 @@ The PropVariantClear function frees all elements that can be freed in a given PR
 | 0 | `pvar` | `void*` | `in` | `8/4B` | A pointer to an initialized PROPVARIANT structure for which any deallocatable elements are to be freed. On return, all zeroes are written to the PROPVARIANT structure. |
 
 - **Returns:** This function returns HRESULT.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokePropVariantClear(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12435,7 +12435,7 @@ The PropVariantCopy function copies the contents of one PROPVARIANT structure to
 | 1 | `pvarSrc` | `const void*` | `in` | `8/4B` | Pointer to the PROPVARIANT structure to be copied. |
 
 - **Returns:** This function returns HRESULT.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `STG_E_INVALIDPARAMETER`, `STG_E_INSUFFICIENTMEMORY`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STG_E_INVALIDPARAMETER`, `STG_E_INSUFFICIENTMEMORY`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokePropVariantCopy(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12449,7 +12449,7 @@ Routine `ReleaseFuncDescs` in the COM and Windows Runtime core (`combase.dll`) r
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (2 across corpus):** `combase!GetVtbl`, `ole32!TryGetNdrTypeInfo`
-- **Signature:** `std::uintptr_t CBNT_WINAPI ReleaseFuncDescs(std::uint16_t numMethods, std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI ReleaseFuncDescs(std::uint16_t numMethods, std::uintptr_t comAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12476,11 +12476,11 @@ Activates the specified Windows Runtime class. In `combase.dll`, it accepts 2 pa
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `activatableClassId` | `void*` | `in` | `8/4B` | Type: HSTRING The class identifier that is associated with the activatable runtime class. |
-| 1 | `activatableClassId_0` | `void**` | `out` | `8/4B` | Type: IInspectable A pointer to the activated instance of the runtime class. |
+| 0 | `activatableClassId` | `void*` | `in` | `8/4B` | The class identifier that is associated with the activatable runtime class. |
+| 1 | `activatableClassId_0` | `void**` | `out` | `8/4B` | A pointer to the activated instance of the runtime class. |
 
-- **Returns:** Type: HRESULT This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `CO_E_NOTINITIALIZED`, `E_ACCESSDENIED`, `E_NOINTERFACE`, `E_OUTOFMEMORY`, `ERROR_POSSIBLE_DEADLOCK`
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `E_POINTER`, `CO_E_NOTINITIALIZED`, `E_ACCESSDENIED`, `E_NOINTERFACE`, `E_OUTOFMEMORY`, `ERROR_POSSIBLE_DEADLOCK`
 ```cpp
 void* activatableClassId_0Out = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeRoActivateInstance(nullptr, &activatableClassId_0Out);
@@ -12504,7 +12504,7 @@ Saves the current error context so that it's available for later calls to the Ro
 | 0 | `hrError` | `std::uint32_t` | `in` | `4/4B` | The HRESULT associated with the error. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_NOINTERFACE`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeRoCaptureErrorContext(0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12518,7 +12518,7 @@ Removes existing error information from the current thread environment block (TE
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~16 decompiled lines.
 - **Direct Callees:** `combase!McGenEventWrite_EventWriteTransfer`, `combase!TlsClearErrorInfo`
-- **Callers (12 across corpus):** `combase!RoTransformErrorImpl`, `windows.globalization!`Windows::Globalization::FormatContext::GetCalendarP`, `windows.globalization!`Windows::Globalization::FormatContext::LocaleSuppor`, `windows.ui.xaml.inkcontrols!Private::TrackerEventSource<Windows::Foundation::ITy`, `windows.ui.xaml.maps!Private::TrackerEventSource<Windows::Foundation::Col`, `windows.ui.xaml.maps!Private::TrackerEventSource<Windows::Foundation::ITy`
+- **Callers (12 across corpus):** `combase!RoTransformErrorImpl`, `` windows.globalization!`Windows::Globalization::FormatContext::GetCalendarP ``, `` windows.globalization!`Windows::Globalization::FormatContext::LocaleSuppor ``, `windows.ui.xaml.inkcontrols!Private::TrackerEventSource<Windows::Foundation::ITy`, `windows.ui.xaml.maps!Private::TrackerEventSource<Windows::Foundation::Col`, `windows.ui.xaml.maps!Private::TrackerEventSource<Windows::Foundation::ITy`
 - **Signature:** `void CBNT_WINAPI RoClearError()`
 
 - **Returns:** None (`void`); does not return a status value.
@@ -12566,7 +12566,7 @@ Routine `RoFailFastWithErrorContextInternal` in the COM and Windows Runtime core
 | 2 | `aStowedExceptionPointers` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned a stowed exception pointers. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     void* aStowedExceptionPointersOut = nullptr;
 if (auto res = CbNt::Layers::ComBase::InvokeRoFailFastWithErrorContextInternal(0, 0U, &aStowedExceptionPointersOut); !res.has_value()) { /* handle load error */ }
@@ -12592,7 +12592,7 @@ Routine `RoFailFastWithErrorContextInternal2` in the COM and Windows Runtime cor
 | 2 | `aStowedExceptionPointers` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned a stowed exception pointers. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `E_BOUNDS`, `E_OUTOFMEMORY`, `S_OK`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `WAIT_TIMEOUT`, `STATUS_CONTEXT_STOWED_EXCEPTION`, `STATUS_STOWED_EXCEPTION`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     void* aStowedExceptionPointersOut = nullptr;
 if (auto res = CbNt::Layers::ComBase::InvokeRoFailFastWithErrorContextInternal2(0, 0U, &aStowedExceptionPointersOut); !res.has_value()) { /* handle load error */ }
@@ -12610,10 +12610,10 @@ Frees the handle allocated by RoGetParameterizedTypeInstanceIID . In `combase.dl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `block` | `void*` | `in` | `8/4B` | Type: ROPARAMIIDHANDLE A handle to the IID. |
+| 0 | `block` | `void*` | `in` | `8/4B` | A handle to the IID. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ComBase::InvokeRoFreeParameterizedTypeExtra(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -12632,11 +12632,11 @@ Enables retrieving class registration information. In `combase.dll`, it accepts 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `activatableClassId` | `void*` | `in` | `8/4B` | Type: HSTRING The ID of the activatable class. |
-| 1 | `activatableClassRegistration` | `void**` | `out` | `8/4B` | Type: PActivatableClassRegistration* The registration information about the activatable class. |
+| 0 | `activatableClassId` | `void*` | `in` | `8/4B` | The ID of the activatable class. |
+| 1 | `activatableClassRegistration` | `void**` | `out` | `8/4B` | The registration information about the activatable class. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* activatableClassRegistrationOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeRoGetActivatableClassRegistration(nullptr, &activatableClassRegistrationOut);
@@ -12657,12 +12657,12 @@ Gets the activation factory for the specified runtime class. In `combase.dll`, i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `activatableClassId` | `void*` | `in` | `8/4B` | Type: HSTRING The ID of the activatable class. |
-| 1 | `iid` | `void*` | `in` | `8/4B` | Type: REFIID The reference ID of the interface. |
-| 2 | `factory` | `void*` | `out` | `8/4B` | Type: void The activation factory. |
+| 0 | `activatableClassId` | `void*` | `in` | `8/4B` | The ID of the activatable class. |
+| 1 | `iid` | `void*` | `in` | `8/4B` | The reference ID of the interface. |
+| 2 | `factory` | `void*` | `out` | `8/4B` | The activation factory. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `ERROR_POSSIBLE_DEADLOCK`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `ERROR_POSSIBLE_DEADLOCK`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeRoGetActivationFactory(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12689,7 +12689,7 @@ Creates an agile reference for an object specified by the given interface.
 | 3 | `iAgileReference` | `void**` | `out` | `8/4B` | The agile reference for the object. Call the Resolve method to localize the object into the apartment in which Resolve is called. |
 
 - **Returns:** This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_NOINTERFACE`, `CO_E_NOT_SUPPORTED`, `E_UNEXPECTED`, `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_INFO_LENGTH_MISMATCH`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_NOINTERFACE`, `CO_E_NOT_SUPPORTED`, `E_UNEXPECTED`, `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_INFO_LENGTH_MISMATCH`
 ```cpp
 void* iAgileReferenceOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeRoGetAgileReference(0, nullptr, nullptr, &iAgileReferenceOut);
@@ -12712,7 +12712,7 @@ Gets a unique identifier for the current apartment. In `combase.dll`, it accepts
 | 0 | `apartmentIdentifier` | `std::uint64_t*` | `out` | `8/4B` | A process-unique identifier for the current apartment. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 std::uint64_t apartmentIdentifierVal{};
 const auto res = CbNt::Layers::ComBase::InvokeRoGetApartmentIdentifier(&apartmentIdentifierVal);
@@ -12731,10 +12731,10 @@ Gets the current reporting behavior of Windows Runtime error functions.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pflags` | `std::uint32_t*` | `out` | `8/4B` | Type: UINT32* A pointer to the bitmask of RO_ERROR_REPORTING_FLAGS values that represents the current error-reporting behavior. |
+| 0 | `pflags` | `std::uint32_t*` | `out` | `8/4B` | A pointer to the bitmask of RO_ERROR_REPORTING_FLAGS values that represents the current error-reporting behavior. |
 
-- **Returns:** Type: HRESULT This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `E_POINTER`
 ```cpp
 std::uint32_t pflagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeRoGetErrorReportingFlags(&pflagsVal);
@@ -12758,7 +12758,7 @@ Routine `RoGetMatchingRestrictedErrorInfo` in the COM and Windows Runtime core (
 | 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_UNEXPECTED`, `S_FALSE`, `E_NOINTERFACE`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_UNEXPECTED`, `E_NOINTERFACE`, `E_INVALIDARG`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeRoGetMatchingRestrictedErrorInfo(0, &outPointerOut);
@@ -12779,14 +12779,14 @@ Computes the interface identifier (IID) of the interface or delegate type that r
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `nameElementCount` | `std::uint32_t` | `in` | `4/4B` | Type: UINT32 Number of elements in nameElements. |
-| 1 | `nameElements` | `const wchar_t**` | `in` | `8/4B` | Type: PCWSTR* A parsed Windows Runtime type name, as returned by the RoParseTypeName function. For example, "Windows.Foundation.Collections.IVector1", and "N1.N2.IFoo". |
-| 2 | `metaDataLocator` | `const void*` | `in` | `8/4B` | Type: const IRoMetaDataLocator A callback to use for resolving metadata. An implementation should use the RoGetMetaDataFile function to discover the necessary metadata (.winmd) file and examine the metadata to determine the necessary type information. |
-| 3 | `guidNamespace` | `void*` | `out` | `8/4B` | Type: GUID* The IID of the interface or delegate that corresponds with nameElements . |
-| 4 | `pExtra` | `void**` | `out, opt` | `8/4B` | Type: ROPARAMIIDHANDLE* Handle to the IID that corresponds with nameElements . |
+| 0 | `nameElementCount` | `std::uint32_t` | `in` | `4/4B` | Number of elements in nameElements. |
+| 1 | `nameElements` | `const wchar_t**` | `in` | `8/4B` | A parsed Windows Runtime type name, as returned by the RoParseTypeName function. For example, "Windows.Foundation.Collections.IVector1", and "N1.N2.IFoo". |
+| 2 | `metaDataLocator` | `const void*` | `in` | `8/4B` | A callback to use for resolving metadata. An implementation should use the RoGetMetaDataFile function to discover the necessary metadata (.winmd) file and examine the metadata to determine the necessary type information. |
+| 3 | `guidNamespace` | `void*` | `out` | `8/4B` | The IID of the interface or delegate that corresponds with nameElements . |
+| 4 | `pExtra` | `void**` | `out, opt` | `8/4B` | Handle to the IID that corresponds with nameElements . |
 
-- **Returns:** Type: HRESULT A failure may also occur if a type is inappropriate for the context in which it appears.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `E_ABORT`, `E_UNEXPECTED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** A failure may also occur if a type is inappropriate for the context in which it appears.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`, `E_ABORT`, `E_UNEXPECTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const wchar_t* nameElementsOut = nullptr;
 void* pExtraOut = nullptr;
@@ -12807,12 +12807,12 @@ Retrieves the activatable classes that are registered for a given executable (EX
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `serverId` | `void*` | `in` | `8/4B` | Type: HSTRING The name of the server to retrieve class registrations for. This server name is passed on the command line when the server is activated. |
-| 1 | `stringArray` | `void**` | `out` | `8/4B` | Type: HSTRING A callee-allocated array of activatable class ID strings which the server is registered to serve. |
-| 2 | `count` | `std::uint32_t*` | `out` | `8/4B` | Type: DWORD* The count of activatable class IDs returned in the activatableClassIds array. |
+| 0 | `serverId` | `void*` | `in` | `8/4B` | The name of the server to retrieve class registrations for. This server name is passed on the command line when the server is activated. |
+| 1 | `stringArray` | `void**` | `out` | `8/4B` | A callee-allocated array of activatable class ID strings which the server is registered to serve. |
+| 2 | `count` | `std::uint32_t*` | `out` | `8/4B` | The count of activatable class IDs returned in the activatableClassIds array. |
 
-- **Returns:** Type: HRESULT The method returns S_OK on success, otherwise an error code, including the following.
-- **Possible Error / Status Codes:** `S_OK`, `REGDB_E_CLASSNOTREG`, `E_ACCESSDENIED`, `E_INVALIDARG`
+- **Returns:** The method returns S_OK on success, otherwise an error code, including the following.
+- **Possible Error / Status Codes:** `REGDB_E_CLASSNOTREG`, `E_ACCESSDENIED`, `E_INVALIDARG`
 ```cpp
 void* stringArrayOut = nullptr;
 std::uint32_t countVal{};
@@ -12833,10 +12833,10 @@ Initializes the Windows Runtime on the current thread with the specified concurr
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `initType` | `std::int32_t` | `in` | `4/4B` | Type: RO_INIT_TYPE The concurrency model for the thread. The default is RO_INIT_MULTITHREADED . |
+| 0 | `initType` | `std::int32_t` | `in` | `4/4B` | The concurrency model for the thread. The default is RO_INIT_MULTITHREADED . |
 
-- **Returns:** Type: HRESULT This function can return the standard return values E_INVALIDARG , E_OUTOFMEMORY , and E_UNEXPECTED , as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `S_FALSE`, `RPC_E_CHANGED_MODE`, `ERROR_POSSIBLE_DEADLOCK`
+- **Returns:** This function can return the standard return values E_INVALIDARG , E_OUTOFMEMORY , and E_UNEXPECTED , as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `RPC_E_CHANGED_MODE`, `ERROR_POSSIBLE_DEADLOCK`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeRoInitialize(0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12862,7 +12862,7 @@ Provides a way to for debuggers to inspect a call stack from a target process.
 | 5 | `targetBackTraceAddress` | `std::uint8_t*` | `out` | `8/4B` | The stack back trace address in the target process. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 std::uint32_t frameCountVal{};
 const auto res = CbNt::Layers::ComBase::InvokeRoInspectCapturedStackBackTrace(0ULL, 0U, nullptr, nullptr, &frameCountVal, nullptr);
@@ -12887,7 +12887,7 @@ Gets the error object that represents the call stack at the point where the erro
 | 4 | `targetErrorInfoAddress` | `std::uint64_t*` | `out` | `8/4B` | The address of the error object. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `CO_E_NOTINITIALIZED`
+- **Possible Error / Status Codes:** `CO_E_NOTINITIALIZED`
 ```cpp
 std::uint64_t targetErrorInfoAddressVal{};
 const auto res = CbNt::Layers::ComBase::InvokeRoInspectThreadErrorInfo(0ULL, 0, nullptr, 0ULL, &targetErrorInfoAddressVal);
@@ -12907,10 +12907,10 @@ Reports an error and an informative string to an attached debugger. In `combase.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `error` | `std::int32_t` | `in` | `4/4B` | Type: HRESULT The error code associated with the error condition. If error is a success code, such as S_OK , the function has no effect and returns FALSE . |
-| 1 | `string` | `void*` | `in` | `8/4B` | Type: HSTRING An informative string to help developers to correct the reported error condition. |
+| 0 | `error` | `std::int32_t` | `in` | `4/4B` | The error code associated with the error condition. If error is a success code, such as S_OK , the function has no effect and returns FALSE . |
+| 1 | `string` | `void*` | `in` | `8/4B` | An informative string to help developers to correct the reported error condition. |
 
-- **Returns:** Type: BOOL
+- **Returns:** Returns `BOOL`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeRoOriginateError(0, nullptr);
@@ -12930,11 +12930,11 @@ Reports an error and an informative string to an attached debugger. In `combase.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `error` | `std::int32_t` | `in` | `4/4B` | Type: HRESULT The error code associated with the error condition. If error is a success code, such as S_OK , the function has no effect and returns FALSE . |
-| 1 | `cchMax` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The maximum number of characters in message , excluding the terminating NUL character. |
-| 2 | `str` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR An informative string to help developers to correct the reported error condition. |
+| 0 | `error` | `std::int32_t` | `in` | `4/4B` | The error code associated with the error condition. If error is a success code, such as S_OK , the function has no effect and returns FALSE . |
+| 1 | `cchMax` | `std::uint32_t` | `in` | `4/4B` | The maximum number of characters in message , excluding the terminating NUL character. |
+| 2 | `str` | `const wchar_t*` | `in` | `8/4B` | An informative string to help developers to correct the reported error condition. |
 
-- **Returns:** Type: BOOL
+- **Returns:** Returns `BOOL`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeRoOriginateErrorW(0, 0U, L"");
@@ -12977,10 +12977,10 @@ Gets the type signature used to compute the IID from the last call to RoGetParam
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rOPARAMIIDHANDLE` | `void*` | `in` | `8/4B` | Type: ROPARAMIIDHANDLE A handle to the IID. |
+| 0 | `rOPARAMIIDHANDLE` | `void*` | `in` | `8/4B` | A handle to the IID. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeRoParameterizedTypeExtraGetTypeSignature(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -13000,13 +13000,13 @@ Registers an array out-of-process activation factories for a Windows Runtime exe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `activatableClassIds` | `std::uintptr_t` | `in` | `8/4B` | Type: HSTRING * An array of class identifiers that are associated with activatable runtime classes. |
-| 1 | `activationFactoryCallbacks` | `void*` | `in` | `8/4B` | Type: PFNGETACTIVATIONFACTORY * An array of callback functions that you can use to retrieve the activation factories that correspond with activatableClassIds . |
-| 2 | `count` | `std::uint32_t` | `in` | `4/4B` | Type: UINT32 The number of items in the activatableClassIds and activationFactoryCallbacks arrays. |
-| 3 | `cookie` | `void**` | `out` | `8/4B` | Type: RO_REGISTRATION_COOKIE * A cookie that identifies the registered factories. |
+| 0 | `activatableClassIds` | `std::uintptr_t` | `in` | `8/4B` | An array of class identifiers that are associated with activatable runtime classes. |
+| 1 | `activationFactoryCallbacks` | `void*` | `in` | `8/4B` | An array of callback functions that you can use to retrieve the activation factories that correspond with activatableClassIds . |
+| 2 | `count` | `std::uint32_t` | `in` | `4/4B` | The number of items in the activatableClassIds and activationFactoryCallbacks arrays. |
+| 3 | `cookie` | `void**` | `out` | `8/4B` | A cookie that identifies the registered factories. |
 
-- **Returns:** Type: HRESULT This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `CO_E_NOT_SUPPORTED`, `CO_E_NOTINITIALIZED`, `CO_E_ALREADYINITIALIZED`, `REGDB_E_CLASSNOTREG`, `ERROR_POSSIBLE_DEADLOCK`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `E_POINTER`, `CO_E_NOT_SUPPORTED`, `CO_E_NOTINITIALIZED`, `CO_E_ALREADYINITIALIZED`, `REGDB_E_CLASSNOTREG`, `ERROR_POSSIBLE_DEADLOCK`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* cookieOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeRoRegisterActivationFactories(0ULL, nullptr, 0U, &cookieOut);
@@ -13032,7 +13032,7 @@ Registers an IApartmentShutdown callback to be invoked when the current apartmen
 | 2 | `regCookie` | `void**` | `out` | `8/4B` | A cookie that you can use to unregister the callback. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `CO_E_INIT_TLS`, `E_UNEXPECTED`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_EXE_FORMAT`, `ERROR_NOT_SUPPORTED`, `ERROR_RESOURCE_DATA_NOT_FOUND`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_ACCESS_DENIED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
+- **Possible Error / Status Codes:** `CO_E_INIT_TLS`, `E_UNEXPECTED`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_EXE_FORMAT`, `ERROR_NOT_SUPPORTED`, `ERROR_RESOURCE_DATA_NOT_FOUND`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_ACCESS_DENIED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
 ```cpp
 std::uint64_t apartmentIdentifierVal{};
 void* regCookieOut = nullptr;
@@ -13060,7 +13060,7 @@ Routine `RoReportCapabilityCheckFailure` in the COM and Windows Runtime core (`c
 | 3 | `pExceptionObject` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing exception object storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeRoReportCapabilityCheckFailure(0U, 0U, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13083,7 +13083,7 @@ Triggers the Global Error Handler when a delegate failure occurs. In `combase.dl
 | 1 | `pRestrictedErrorInfo` | `void*` | `in` | `8/4B` | The error to report. Call the GetRestrictedErrorInfo function to get the IRestrictedErrorInfo that represents the error. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOTIMPL`
+- **Possible Error / Status Codes:** `E_NOTIMPL`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeRoReportFailedDelegate(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13097,7 +13097,7 @@ Triggers the Global Error Handler when an unhandled exception occurs.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernel32!GetCurrentProcess`, `combase!CallErrorForwarder`
-- **Callers (7 across corpus):** `constraintindex.search!`Concurrency::details::_ExceptionHolder::ReportUnhan`, `mapcontrolcore!sub_18000E034`, `msvcp_win!`Concurrency::details::_ExceptionHolder::ReportUnhan`, `threadpoolwinrt!sub_1800062E0`, `windows.ui!Windows::UI::Core::CCoreAsyncBase<Windows::Foundatio`, `windows.ui!Windows::UI::Core::CCoreAsyncBase<...>::`vector dele`
+- **Callers (7 across corpus):** `` constraintindex.search!`Concurrency::details::_ExceptionHolder::ReportUnhan ``, `mapcontrolcore!sub_18000E034`, `` msvcp_win!`Concurrency::details::_ExceptionHolder::ReportUnhan ``, `threadpoolwinrt!sub_1800062E0`, `windows.ui!Windows::UI::Core::CCoreAsyncBase<Windows::Foundatio`, `` windows.ui!Windows::UI::Core::CCoreAsyncBase<...>::`vector dele ``
 - **Signature:** `std::int32_t CBNT_WINAPI RoReportUnhandledError(void* pRestrictedErrorInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -13105,7 +13105,7 @@ Triggers the Global Error Handler when an unhandled exception occurs.
 | 0 | `pRestrictedErrorInfo` | `void*` | `in` | `8/4B` | The error to report. Call the GetRestrictedErrorInfo function to get the IRestrictedErrorInfo that represents the error. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeRoReportUnhandledError(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13123,11 +13123,11 @@ Returns the IRestrictedErrorInfo interface pointer based on the given reference.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reference` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR Identifies an error object which contains relevant information for the specific error. |
-| 1 | `ppRestrictedErrorInfo` | `void**` | `out` | `8/4B` | Type: IRestrictedErrorInfo The output parameter for the object associated with the given reference. |
+| 0 | `reference` | `const wchar_t*` | `in` | `8/4B` | Identifies an error object which contains relevant information for the specific error. |
+| 1 | `ppRestrictedErrorInfo` | `void**` | `out` | `8/4B` | The output parameter for the object associated with the given reference. |
 
-- **Returns:** Type: HRESULT This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `CLASS_E_NOAGGREGATION`, `E_INVALIDARG`, `E_FAIL`
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `CLASS_E_NOAGGREGATION`, `E_INVALIDARG`, `E_FAIL`
 ```cpp
 void* ppRestrictedErrorInfoOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeRoResolveRestrictedErrorInfoReference(L"", &ppRestrictedErrorInfoOut);
@@ -13147,10 +13147,10 @@ Removes an array of registered activation factories from the Windows Runtime.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `cookie` | `void*` | `in` | `8/4B` | Type: RO_REGISTRATION_COOKIE |
+| 0 | `cookie` | `void*` | `in` | `8/4B` | `RO_REGISTRATION_COOKIE` argument supplied to `RoRevokeActivationFactories`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `ERROR_POSSIBLE_DEADLOCK`
+- **Possible Error / Status Codes:** `ERROR_POSSIBLE_DEADLOCK`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeRoRevokeActivationFactories(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13168,10 +13168,10 @@ Sets the reporting behavior of Windows Runtime error functions. In `combase.dll`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT32 A bitmask of RO_ERROR_REPORTING_FLAGS values. |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | A bitmask of RO_ERROR_REPORTING_FLAGS values. |
 
-- **Returns:** Type: HRESULT This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeRoSetErrorReportingFlags(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -13190,11 +13190,11 @@ Reports a modified error and an informative string to an attached debugger.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `oldError` | `std::int32_t` | `in` | `4/4B` | Type: HRESULT The original error code associated with the error condition. |
-| 1 | `newError` | `std::uint32_t` | `in` | `4/4B` | Type: HRESULT A different error code to associate with the error condition. If oldError and newError are the same, or both are success codes, such as S_OK , the function has no effect and returns FALSE . |
-| 2 | `string` | `void*` | `in` | `8/4B` | Type: HSTRING An informative string to help developers to correct the reported error condition. |
+| 0 | `oldError` | `std::int32_t` | `in` | `4/4B` | The original error code associated with the error condition. |
+| 1 | `newError` | `std::uint32_t` | `in` | `4/4B` | A different error code to associate with the error condition. If oldError and newError are the same, or both are success codes, such as S_OK , the function has no effect and returns FALSE . |
+| 2 | `string` | `void*` | `in` | `8/4B` | An informative string to help developers to correct the reported error condition. |
 
-- **Returns:** Type: BOOL
+- **Returns:** Returns `BOOL`.
 - **Possible Error / Status Codes:** `E_FAIL`, `E_FILENOTFOUND`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeRoTransformError(0, 0U, nullptr);
@@ -13214,13 +13214,13 @@ Reports a transformed error and an informative string to an attached debugger.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `oldError` | `std::uintptr_t` | `in` | `8/4B` | Type: HRESULT The original error code associated with the error condition. |
-| 1 | `newError` | `std::uintptr_t` | `in` | `8/4B` | Type: HRESULT The custom error code to associate with the error condition. If oldError and newError are the same, or both are success codes, such as S_OK , the function has no effect and returns FALSE . |
-| 2 | `cchMax` | `const void*` | `in` | `8/4B` | Type: UINT The maximum number of characters in message , excluding the terminating null character. |
-| 3 | `message` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR An informative string to help developers to correct the reported error condition. |
+| 0 | `oldError` | `std::uintptr_t` | `in` | `8/4B` | The original error code associated with the error condition. |
+| 1 | `newError` | `std::uintptr_t` | `in` | `8/4B` | The custom error code to associate with the error condition. If oldError and newError are the same, or both are success codes, such as S_OK , the function has no effect and returns FALSE . |
+| 2 | `cchMax` | `const void*` | `in` | `8/4B` | The maximum number of characters in message , excluding the terminating null character. |
+| 3 | `message` | `const wchar_t*` | `in` | `8/4B` | An informative string to help developers to correct the reported error condition. |
 
-- **Returns:** Type: BOOL
-- **Possible Error / Status Codes:** `E_FAIL`, `E_FILENOTFOUND`, `E_INVALIDARG`, `S_OK`, `S_FALSE`, `E_NOINTERFACE`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** Returns `BOOL`.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_FILENOTFOUND`, `E_INVALIDARG`, `E_NOINTERFACE`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeRoTransformErrorW(0ULL, 0ULL, nullptr, L"");
 if (res.has_value()) { /* consume *res */ }
@@ -13239,7 +13239,7 @@ Closes the Windows Runtime on the current thread. In `combase.dll`, it takes no 
 - **Signature:** `void CBNT_WINAPI RoUninitialize()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `S_FALSE`, `ERROR_POSSIBLE_DEADLOCK`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_FAIL_FAST_EXCEPTION`, `STATUS_TIMEOUT`, `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ComBase::InvokeRoUninitialize(); !res.has_value()) { /* handle load error */ }
 ```
@@ -13260,7 +13260,7 @@ Unregisters a previously registered IApartmentShutdown interface. In `combase.dl
 | 0 | `cookie` | `void*` | `in` | `8/4B` | A registration cookie obtained from a previous call to the RoRegisterForApartmentShutdown function. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_UNEXPECTED`, `CO_E_INIT_TLS`
+- **Possible Error / Status Codes:** `E_UNEXPECTED`, `CO_E_INIT_TLS`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeRoUnregisterForApartmentShutdown(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13304,7 +13304,7 @@ Sets the error information object for the current logical thread of execution.
 | 1 | `perrinfo` | `void*` | `in, opt` | `8/4B` | An error object. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `DISP_E_EXCEPTION`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `DISP_E_EXCEPTION`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeSetErrorInfo(0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13326,7 +13326,7 @@ Sets the restricted error information object for the current thread.
 | 0 | `iRestrictedErrorInfo` | `void*` | `in` | `8/4B` | The restricted error information object associated with the current thread. |
 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeSetRestrictedErrorInfo(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13350,7 +13350,7 @@ Converts a CLSID into a string of printable characters. Different CLSIDs always 
 | 1 | `outStr` | `void*` | `out` | `8/4B` | The address of a pointer variable that receives a pointer to the resulting string. The string that represents rclsid includes enclosing braces. |
 
 - **Returns:** This function can return the standard return values E_OUTOFMEMORY and S_OK.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_INVALIDARG`, `EINVAL`, `ERANGE`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`, `EINVAL`, `ERANGE`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeStringFromCLSID(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13397,7 +13397,7 @@ Converts an interface identifier into a string of printable characters.
 | 1 | `outStr` | `wchar_t**` | `out` | `8/4B` | The address of a pointer variable that receives a pointer to the resulting string. The string that represents rclsid includes enclosing braces. |
 
 - **Returns:** This function can return the standard return values E_OUTOFMEMORY and S_OK.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeStringFromIID(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13414,7 +13414,7 @@ Routine `UpdateDCOMSettings` in the COM and Windows Runtime core (`combase.dll`)
 - **Signature:** `void CBNT_WINAPI UpdateDCOMSettings()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ComBase::InvokeUpdateDCOMSettings(); !res.has_value()) { /* handle load error */ }
 ```
@@ -13501,7 +13501,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 | 4 | `riid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing riid storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `STATUS_BUFFER_OVERFLOW`
+- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 std::uint32_t pFlagsVal{};
 const auto res = CbNt::Layers::ComBase::InvokeWdtpInterfacePointer_UserMarshal(&pFlagsVal, 0U, nullptr, nullptr, nullptr);
@@ -13517,7 +13517,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CUserMarshalInfo::CUserMarshalInfo`, `combase!AlignAndZeroGap`, `combase!wil::details::FeatureImpl<...>::__private_IsEnabled`, `combase!CBaseMarshalingStreamOnBuffer::CBaseMarshalingStreamOnBu`, `combase!CoMarshalInterface`, `rpcrt4!RpcRaiseException`
 - **Callers (4 across corpus):** `combase!STGMEDIUM_UserMarshal64`, `oleaut32!BRECORD_UserMarshal64`, `oleaut32!LPSAFEARRAY_UserMarshal64`, `oleaut32!VARIANT_UserMarshal64`
-- **Signature:** `std::uint8_t* CBNT_WINAPI WdtpInterfacePointer_UserMarshal64(void* uSER_MARSHAL_CB, std::uint32_t wireBuffer, std::uint8_t* userObject, void* iUnknown, const void* gUID)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI WdtpInterfacePointer_UserMarshal64(void* uSER_MARSHAL_CB, std::uint32_t wireBuffer, std::uint8_t* pContext, void* iUnknown, const void* gUID)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13528,7 +13528,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 | 4 | `gUID` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying g uid input data. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `STATUS_BUFFER_OVERFLOW`
+- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeWdtpInterfacePointer_UserMarshal64(nullptr, 0U, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -13543,7 +13543,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `combase!CoGetMarshalSizeMaxEx`, `rpcrt4!RpcRaiseException`
 - **Callers (4 across corpus):** `combase!STGMEDIUM_UserSize`, `oleaut32!BRECORD_UserSize`, `oleaut32!LPSAFEARRAY_Size`, `oleaut32!VARIANT_UserSize`
-- **Signature:** `std::uintptr_t CBNT_WINAPI WdtpInterfacePointer_UserSize(std::uintptr_t rpcFlags, std::uint8_t dwDestCtx, std::uint32_t userObject, void* pUnk, void* riid)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI WdtpInterfacePointer_UserSize(std::uintptr_t comFlags, std::uint8_t dwDestCtx, std::uint32_t comObject, void* pUnk, void* riid)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13569,7 +13569,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!SafeIntExceptionHandler<...>::SafeIntOnOverflow`, `combase!AdditionHelper<...>::AdditionThrow<SafeIntExceptionHandl`, `combase!CoGetMarshalSizeMaxEx`, `rpcrt4!RpcRaiseException`
 - **Callers (4 across corpus):** `combase!STGMEDIUM_UserSize64`, `oleaut32!BRECORD_UserSize64`, `oleaut32!LPSAFEARRAY_UserSize64`, `oleaut32!VARIANT_UserSize64`
-- **Signature:** `std::uint32_t CBNT_WINAPI WdtpInterfacePointer_UserSize64(void* uSER_MARSHAL_CB, std::uint32_t wireSize, std::uint32_t userObject, void* iUnknown, const void* gUID)`
+- **Signature:** `std::uint32_t CBNT_WINAPI WdtpInterfacePointer_UserSize64(void* uSER_MARSHAL_CB, std::uint32_t wireSize, std::uint32_t m_int, void* iUnknown, const void* gUID)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13652,12 +13652,12 @@ Compares two specified HSTRING objects and returns an integer that indicates the
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string1` | `void*` | `in` | `8/4B` | Type: [in] HSTRING The first string to compare. |
-| 1 | `string2` | `void*` | `in` | `8/4B` | Type: [in] HSTRING The second string to compare. |
-| 2 | `result` | `std::int32_t*` | `in` | `8/4B` | Type: [out] INT32* A value that indicates the lexical relationship between string1 and string2 . |
+| 0 | `string1` | `void*` | `in` | `8/4B` | The first string to compare. |
+| 1 | `string2` | `void*` | `in` | `8/4B` | The second string to compare. |
+| 2 | `result` | `std::int32_t*` | `in` | `8/4B` | A value that indicates the lexical relationship between string1 and string2 . |
 
-- **Returns:** Type: HRESULT This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::int32_t resultVal{};
 const auto res = CbNt::Layers::ComBase::InvokeWindowsCompareStringOrdinal(nullptr, nullptr, &resultVal);
@@ -13678,12 +13678,12 @@ Concatenates two specified strings. In `combase.dll`, it accepts 3 parameter(s) 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string1` | `void*` | `in` | `8/4B` | Type: [in] HSTRING The first string to be concatenated. |
-| 1 | `string2` | `void*` | `in` | `8/4B` | Type: [in] HSTRING The second string to be concatenated. |
-| 2 | `newString` | `void*` | `in` | `8/4B` | Type: [out] HSTRING* The concatenation of string1 and string2 . If string1 and string2 are NULL , newString is NULL . If either string1 or string2 is NULL , newString is a copy of the non-null string. |
+| 0 | `string1` | `void*` | `in` | `8/4B` | The first string to be concatenated. |
+| 1 | `string2` | `void*` | `in` | `8/4B` | The second string to be concatenated. |
+| 2 | `newString` | `void*` | `in` | `8/4B` | The concatenation of string1 and string2 . If string1 and string2 are NULL , newString is NULL . If either string1 or string2 is NULL , newString is a copy of the non-null string. |
 
-- **Returns:** Type: HRESULT This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_ARITHMETIC_OVERFLOW`, `CO_E_CLASS_CREATE_FAILED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_ARITHMETIC_OVERFLOW`, `CO_E_CLASS_CREATE_FAILED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeWindowsConcatString(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13703,12 +13703,12 @@ Creates a new HSTRING based on the specified source string. In `combase.dll`, it
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `sourceString` | `const wchar_t*` | `out, opt` | `8/4B` | Type: [in, optional] LPCWSTR The UTF-16LE-encoded text buffer to use as the source for the new HSTRING. |
-| 1 | `length` | `std::uint32_t` | `in` | `4/4B` | Type: [in] UINT32 The length of sourceString , in Unicode characters. Must be 0 if sourceString is NULL . |
-| 2 | `string` | `void*` | `in` | `8/4B` | Type: [out] HSTRING* A pointer to the newly created HSTRING, or NULL if an error occurs. Any existing content in string is overwritten. The HSTRING is a standard handle type. |
+| 0 | `sourceString` | `const wchar_t*` | `out, opt` | `8/4B` | The UTF-16LE-encoded text buffer to use as the source for the new HSTRING. |
+| 1 | `length` | `std::uint32_t` | `in` | `4/4B` | The length of sourceString , in Unicode characters. Must be 0 if sourceString is NULL . |
+| 2 | `string` | `void*` | `in` | `8/4B` | A pointer to the newly created HSTRING, or NULL if an error occurs. Any existing content in string is overwritten. The HSTRING is a standard handle type. |
 
-- **Returns:** Type: HRESULT This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_POINTER`, `ERROR_ARITHMETIC_OVERFLOW`, `CO_E_CLASS_CREATE_FAILED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_POINTER`, `ERROR_ARITHMETIC_OVERFLOW`, `CO_E_CLASS_CREATE_FAILED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeWindowsCreateString(L"", 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13727,13 +13727,13 @@ Creates a new string reference based on the specified string. In `combase.dll`, 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `sourceString` | `const wchar_t*` | `in` | `8/4B` | Type: [in] PCWSTR A null-terminated string to use as the source for the new HSTRING. A value of NULL represents the empty string, if the value of length is 0. Should be allocated on the stack frame. |
-| 1 | `length` | `std::uint32_t` | `in` | `4/4B` | Type: [in] UINT32 The length of sourceString , in Unicode characters. Must be 0 if sourceString is NULL . If greater than 0, sourceString must have a terminating null character. |
-| 2 | `hstringHeader` | `void*` | `in` | `8/4B` | Type: [out] HSTRING_HEADER * A pointer to a structure that the Windows Runtime uses to identify string as a string reference, or fast-pass string. |
-| 3 | `string` | `void*` | `in` | `8/4B` | Type: [out] HSTRING* A pointer to the newly created string, or NULL if an error occurs. Any existing content in string is overwritten. The HSTRING is a standard handle type. |
+| 0 | `sourceString` | `const wchar_t*` | `in` | `8/4B` | A null-terminated string to use as the source for the new HSTRING. A value of NULL represents the empty string, if the value of length is 0. Should be allocated on the stack frame. |
+| 1 | `length` | `std::uint32_t` | `in` | `4/4B` | The length of sourceString , in Unicode characters. Must be 0 if sourceString is NULL . If greater than 0, sourceString must have a terminating null character. |
+| 2 | `hstringHeader` | `void*` | `in` | `8/4B` | A pointer to a structure that the Windows Runtime uses to identify string as a string reference, or fast-pass string. |
+| 3 | `string` | `void*` | `in` | `8/4B` | A pointer to the newly created string, or NULL if an error occurs. Any existing content in string is overwritten. The HSTRING is a standard handle type. |
 
-- **Returns:** Type: HRESULT This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_POINTER`
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_POINTER`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeWindowsCreateStringReference(L"", 0U, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13754,10 +13754,10 @@ Decrements the reference count of a string buffer. In `combase.dll`, it accepts 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `void*` | `out` | `8/4B` | Type: [in] HSTRING The string to be deleted. If string is a fast-pass string created by WindowsCreateStringReference , or if string is NULL or empty, no action is taken and S_OK is returned. |
+| 0 | `string` | `void*` | `out` | `8/4B` | The string to be deleted. If string is a fast-pass string created by WindowsCreateStringReference , or if string is NULL or empty, no action is taken and S_OK is returned. |
 
-- **Returns:** Type: HRESULT This function always returns S_OK .
-- **Possible Error / Status Codes:** `S_OK`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** This function always returns S_OK .
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeWindowsDeleteString(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13777,10 +13777,10 @@ Discards a preallocated string buffer if it was not promoted to an HSTRING.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `bufferHandle` | `void*` | `in` | `8/4B` | Type: [in] HSTRING_BUFFER The buffer to discard. The WindowsDeleteStringBuffer function raises an exception if bufferHandle was not allocated by a call to the WindowsPreallocateStringBuffer function. |
+| 0 | `bufferHandle` | `void*` | `in` | `8/4B` | The buffer to discard. The WindowsDeleteStringBuffer function raises an exception if bufferHandle was not allocated by a call to the WindowsPreallocateStringBuffer function. |
 
-- **Returns:** Type: HRESULT This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `E_POINTER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeWindowsDeleteStringBuffer(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13801,11 +13801,11 @@ Creates a copy of the specified string. In `combase.dll`, it accepts 2 parameter
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `void*` | `in` | `8/4B` | Type: [in] HSTRING The string to be copied. |
-| 1 | `newString` | `void*` | `in` | `8/4B` | Type: [out] HSTRING* A copy of string . |
+| 0 | `string` | `void*` | `in` | `8/4B` | The string to be copied. |
+| 1 | `newString` | `void*` | `in` | `8/4B` | A copy of string . |
 
-- **Returns:** Type: HRESULT This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_ARITHMETIC_OVERFLOW`, `CO_E_CLASS_CREATE_FAILED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_ARITHMETIC_OVERFLOW`, `CO_E_CLASS_CREATE_FAILED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeWindowsDuplicateString(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13823,9 +13823,9 @@ Gets the length, in Unicode characters, of the specified string. In `combase.dll
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `void*` | `in` | `8/4B` | Type: [in] HSTRING The string whose length is to be found. |
+| 0 | `string` | `void*` | `in` | `8/4B` | The string whose length is to be found. |
 
-- **Returns:** Type: UINT32 The number of Unicode characters in string , including embedded null characters, but excluding the terminating null; or 0 if string is NULL .
+- **Returns:** The number of Unicode characters in string , including embedded null characters, but excluding the terminating null; or 0 if string is NULL .
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeWindowsGetStringLen(nullptr);
@@ -13844,10 +13844,10 @@ Retrieves the backing buffer for the specified string. In `combase.dll`, it acce
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `void*` | `in, opt` | `8/4B` | Type: [in, optional] HSTRING An optional string for which the backing buffer is to be retrieved. Can be NULL. |
-| 1 | `length` | `std::uint32_t*` | `in, opt` | `8/4B` | Type: [out, optional] UINT32 \* An optional pointer to a UINT32. If NULL is passed for *length*, then it is ignored. |
+| 0 | `string` | `void*` | `in, opt` | `8/4B` | An optional string for which the backing buffer is to be retrieved. Can be NULL. |
+| 1 | `length` | `std::uint32_t*` | `in, opt` | `8/4B` | An optional pointer to a UINT32. If NULL is passed for *length*, then it is ignored. |
 
-- **Returns:** Type: PCWSTR A pointer to the buffer that provides the backing store for string , or the empty string if string is NULL or the empty string.
+- **Returns:** A pointer to the buffer that provides the backing store for string , or the empty string if string is NULL or the empty string.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 std::uint32_t lengthVal{};
@@ -13923,9 +13923,9 @@ Indicates whether the specified string is the empty string. In `combase.dll`, it
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `void*` | `in` | `8/4B` | Type: [in] HSTRING The string to be tested for content. |
+| 0 | `string` | `void*` | `in` | `8/4B` | The string to be tested for content. |
 
-- **Returns:** Type: BOOL TRUE if string is NULL or the empty string; otherwise, FALSE .
+- **Returns:** TRUE if string is NULL or the empty string; otherwise, FALSE .
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeWindowsIsStringEmpty(nullptr);
@@ -13946,12 +13946,12 @@ Allocates a mutable character buffer for use in HSTRING creation. In `combase.dl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `length` | `std::uint32_t` | `in` | `4/4B` | Type: [in] UINT32 The size of the buffer to allocate. A value of zero corresponds to the empty string. |
-| 1 | `charBuffer` | `wchar_t**` | `in` | `8/4B` | Type: [out] WCHAR The mutable buffer that holds the characters. Note that the buffer already contains a terminating NULL character. |
-| 2 | `bufferHandle` | `void*` | `in` | `8/4B` | Type: [out] HSTRING_BUFFER * The preallocated string buffer, or NULL if length is 0. |
+| 0 | `length` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer to allocate. A value of zero corresponds to the empty string. |
+| 1 | `charBuffer` | `wchar_t**` | `in` | `8/4B` | The mutable buffer that holds the characters. Note that the buffer already contains a terminating NULL character. |
+| 2 | `bufferHandle` | `void*` | `in` | `8/4B` | The preallocated string buffer, or NULL if length is 0. |
 
-- **Returns:** Type: HRESULT This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `E_OUTOFMEMORY`, `ERROR_ARITHMETIC_OVERFLOW`, `CO_E_CLASS_CREATE_FAILED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `E_POINTER`, `E_OUTOFMEMORY`, `ERROR_ARITHMETIC_OVERFLOW`, `CO_E_CLASS_CREATE_FAILED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 wchar_t* charBufferOut = nullptr;
 const auto res = CbNt::Layers::ComBase::InvokeWindowsPreallocateStringBuffer(0U, &charBufferOut, nullptr);
@@ -13971,11 +13971,11 @@ Creates an HSTRING from the specified HSTRING_BUFFER . In `combase.dll`, it acce
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `bufferHandle` | `void*` | `in` | `8/4B` | Type: [in] HSTRING_BUFFER The buffer to use for the new HSTRING. You must use the WindowsPreallocateStringBuffer function to create the HSTRING_BUFFER . |
-| 1 | `string` | `void*` | `in` | `8/4B` | Type: [out] HSTRING* The newly created HSTRING that contains the contents of bufferHandle . |
+| 0 | `bufferHandle` | `void*` | `in` | `8/4B` | The buffer to use for the new HSTRING. You must use the WindowsPreallocateStringBuffer function to create the HSTRING_BUFFER . |
+| 1 | `string` | `void*` | `in` | `8/4B` | The newly created HSTRING that contains the contents of bufferHandle . |
 
-- **Returns:** Type: HRESULT This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `E_INVALIDARG`
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `E_POINTER`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeWindowsPromoteStringBuffer(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13994,13 +13994,13 @@ Replaces all occurrences of a set of characters in the specified string with ano
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `void*` | `in` | `8/4B` | Type: [in] HSTRING The original string. |
-| 1 | `stringReplaced` | `void*` | `in` | `8/4B` | Type: [in] HSTRING The string to be replaced. |
-| 2 | `stringReplaceWith` | `void*` | `in` | `8/4B` | Type: [in] HSTRING The string to replace all occurrences of stringReplaced . If this parameter is NULL , all instances of stringReplaced are removed. |
-| 3 | `newString` | `void*` | `in` | `8/4B` | Type: [out] HSTRING* A string that is equivalent to the original, except that all instances of stringReplaced are replaced with stringReplaceWith . |
+| 0 | `string` | `void*` | `in` | `8/4B` | The original string. |
+| 1 | `stringReplaced` | `void*` | `in` | `8/4B` | The string to be replaced. |
+| 2 | `stringReplaceWith` | `void*` | `in` | `8/4B` | The string to replace all occurrences of stringReplaced . If this parameter is NULL , all instances of stringReplaced are removed. |
+| 3 | `newString` | `void*` | `in` | `8/4B` | A string that is equivalent to the original, except that all instances of stringReplaced are replaced with stringReplaceWith . |
 
-- **Returns:** Type: HRESULT This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeWindowsReplaceString(nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14019,11 +14019,11 @@ Indicates whether the specified string has embedded null characters.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `void*` | `in` | `8/4B` | Type: [in] HSTRING The string to test for embedded null characters. |
-| 1 | `hasEmbedNull` | `std::int32_t*` | `in` | `8/4B` | Type: [out] BOOL* TRUE if string has one or more embedded null characters; otherwise, FALSE . FALSE if string is NULL or the empty string. |
+| 0 | `string` | `void*` | `in` | `8/4B` | The string to test for embedded null characters. |
+| 1 | `hasEmbedNull` | `std::int32_t*` | `in` | `8/4B` | TRUE if string has one or more embedded null characters; otherwise, FALSE . FALSE if string is NULL or the empty string. |
 
-- **Returns:** Type: HRESULT This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 std::int32_t hasEmbedNullVal{};
 const auto res = CbNt::Layers::ComBase::InvokeWindowsStringHasEmbeddedNull(nullptr, &hasEmbedNullVal);
@@ -14043,12 +14043,12 @@ Retrieves a substring from the specified string. The substring starts at the spe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `void*` | `in` | `8/4B` | Type: [in] HSTRING The original string. |
-| 1 | `startIndex` | `std::uint32_t` | `in` | `4/4B` | Type: [in] UINT32 The zero-based starting character position of a substring in this instance. |
-| 2 | `newString` | `void*` | `in` | `8/4B` | Type: [out] HSTRING* A string that is equivalent to the substring that begins at startIndex in string , or NULL if startIndex is equal to the length of string . |
+| 0 | `string` | `void*` | `in` | `8/4B` | The original string. |
+| 1 | `startIndex` | `std::uint32_t` | `in` | `4/4B` | The zero-based starting character position of a substring in this instance. |
+| 2 | `newString` | `void*` | `in` | `8/4B` | A string that is equivalent to the substring that begins at startIndex in string , or NULL if startIndex is equal to the length of string . |
 
-- **Returns:** Type: HRESULT This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_BOUNDS`, `E_OUTOFMEMORY`
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_BOUNDS`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeWindowsSubstring(nullptr, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14068,13 +14068,13 @@ Retrieves a substring from the specified string. The substring starts at a speci
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `void*` | `in` | `8/4B` | Type: [in] HSTRING The original string. |
-| 1 | `startIndex` | `std::uint32_t` | `in` | `4/4B` | Type: [in] UINT32 The zero-based starting character position of a substring in this instance. |
-| 2 | `length` | `std::uint32_t` | `in` | `4/4B` | Type: [in] UINT32 The number of characters in the substring. |
-| 3 | `newString` | `void*` | `in` | `8/4B` | Type: [out] HSTRING* A string that is equivalent to the substring that begins at startIndex in string , or NULL if startIndex is equal to the length of string . |
+| 0 | `string` | `void*` | `in` | `8/4B` | The original string. |
+| 1 | `startIndex` | `std::uint32_t` | `in` | `4/4B` | The zero-based starting character position of a substring in this instance. |
+| 2 | `length` | `std::uint32_t` | `in` | `4/4B` | The number of characters in the substring. |
+| 3 | `newString` | `void*` | `in` | `8/4B` | A string that is equivalent to the substring that begins at startIndex in string , or NULL if startIndex is equal to the length of string . |
 
-- **Returns:** Type: HRESULT This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_BOUNDS`, `E_OUTOFMEMORY`, `ERROR_ARITHMETIC_OVERFLOW`, `CO_E_CLASS_CREATE_FAILED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_BOUNDS`, `E_OUTOFMEMORY`, `ERROR_ARITHMETIC_OVERFLOW`, `CO_E_CLASS_CREATE_FAILED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeWindowsSubstringWithSpecifiedLength(nullptr, 0U, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14087,18 +14087,18 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 Removes all trailing occurrences of a specified set of characters from the source string.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `combase!WindowsIsStringEmpty`, `combase!`anonymous namespace'::__std_find_trivial<`anonymous nam`, `combase!CHSTRINGUtil::Duplicate`, `combase!RoOriginateErrorW`, `combase!CHSTRINGUtil::CreateString`
+- **Direct Callees:** `combase!WindowsIsStringEmpty`, `` combase!`anonymous namespace'::__std_find_trivial<`anonymous nam ``, `combase!CHSTRINGUtil::Duplicate`, `combase!RoOriginateErrorW`, `combase!CHSTRINGUtil::CreateString`
 - **Callers (20 across corpus):** `dcomp!Windows::UI::Composition::Interactions::Internal::Ed`, `dialclient!Windows::Internal::String::TrimEnd`, `enterprisemodernappmgmtcsp!EnterpriseModernAppManagement::RemoveWhitespace`, `inputhost!sub_1800F1EE0`, `networkmobilesettings!SystemSettings::DataModel::CConnectionNetworkProfile`, `networkmobilesettings!SystemSettings::DataModel::CIpFamilyConfig::_TrimStr`
 - **Signature:** `std::int32_t CBNT_WINAPI WindowsTrimStringEnd(void* string, void* trimString, void* newString)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `void*` | `in` | `8/4B` | Type: [in] HSTRING The string to be trimmed. |
-| 1 | `trimString` | `void*` | `in` | `8/4B` | Type: [in] HSTRING The characters to remove from string . |
-| 2 | `newString` | `void*` | `in` | `8/4B` | Type: [out] HSTRING* The string that remains after all occurrences of characters in the trimString parameter are removed from the end of string , or NULL if trimString contains all of the characters in string . |
+| 0 | `string` | `void*` | `in` | `8/4B` | The string to be trimmed. |
+| 1 | `trimString` | `void*` | `in` | `8/4B` | The characters to remove from string . |
+| 2 | `newString` | `void*` | `in` | `8/4B` | The string that remains after all occurrences of characters in the trimString parameter are removed from the end of string , or NULL if trimString contains all of the characters in string . |
 
-- **Returns:** Type: HRESULT This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_ARITHMETIC_OVERFLOW`
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_ARITHMETIC_OVERFLOW`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeWindowsTrimStringEnd(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14117,12 +14117,12 @@ Removes all leading occurrences of a specified set of characters from the source
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `void*` | `in` | `8/4B` | Type: [in] HSTRING The string to be trimmed. |
-| 1 | `trimString` | `void*` | `in` | `8/4B` | Type: [in] HSTRING The characters to remove from string . |
-| 2 | `newString` | `void*` | `in` | `8/4B` | Type: [out] HSTRING* The string that remains after all occurrences of characters in the trimString parameter are removed from the start of string , or NULL if trimString contains all of the characters in string . |
+| 0 | `string` | `void*` | `in` | `8/4B` | The string to be trimmed. |
+| 1 | `trimString` | `void*` | `in` | `8/4B` | The characters to remove from string . |
+| 2 | `newString` | `void*` | `in` | `8/4B` | The string that remains after all occurrences of characters in the trimString parameter are removed from the start of string , or NULL if trimString contains all of the characters in string . |
 
-- **Returns:** Type: HRESULT This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::ComBase::InvokeWindowsTrimStringStart(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }

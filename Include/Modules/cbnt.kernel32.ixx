@@ -5037,7 +5037,7 @@ export namespace CbNt::Layers::Kernel32
     using ::CbNt::Layers::Kernel32::Invoke_C_specific_handler;
     using ::CbNt::Layers::Kernel32::TFn_chkstk;
     using ::CbNt::Layers::Kernel32::Resolve_chkstk;
-    using ::CbNt::Layers::Kernel32::Invoke_chkstk;
+    using ::CbNt::Layers::Kernel32::Resolve_chkstkAddress;
     using ::CbNt::Layers::Kernel32::TFn_misaligned_access;
     using ::CbNt::Layers::Kernel32::Resolve_misaligned_access;
     using ::CbNt::Layers::Kernel32::Invoke_misaligned_access;

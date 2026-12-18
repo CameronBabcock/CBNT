@@ -1654,7 +1654,7 @@ int ChildCrossHostSession1DesktopAndShell()
         abdBadSize.cbSize = 0xFFFFU;
         v.VerifyEq(Shell32::InvokeSHAppBarMessage(4U /*ABM_GETSTATE*/, &abdBadSize), 0U, "Shell32::SHAppBarMessage[oversize_cb]");
 
-        void* chPidlOut = nullptr;
+        void** chPidlOut = nullptr;
         std::int32_t chEventOut = 0;
         const auto rChLock1 = Shell32::InvokeSHChangeNotification_Lock(nullptr, 0U, &chPidlOut, &chEventOut);
         const auto rChLock2 = Shell32::InvokeSHChangeNotification_Lock(nullptr, 1U, &chPidlOut, &chEventOut);
@@ -2507,26 +2507,15 @@ TEST(Func_CrossHost_PortableRaii, KernelSubsystemWerpDisplayAppModelDsAndGpo)
     // D. AddPackageDependency & AddPackageDependency2 (ExportNotFound ok on Server 2022)
     //    NEVER pass nullptr for packageDependencyContext (triggers WIL __fastfail on Win11 26340!).
     {
-        alignas(wchar_t) static constexpr std::array<char, 54U> kWideBogusId{
-            'c', '\0', 'b', '\0', 'n', '\0', 't', '\0', '_', '\0',
-            'n', '\0', 'o', '\0', 'n', '\0', 'e', '\0', 'x', '\0',
-            'i', '\0', 's', '\0', 't', '\0', 'e', '\0', 'n', '\0',
-            't', '\0', '_', '\0', 'p', '\0', 'k', '\0', 'g', '\0',
-            '_', '\0', 'd', '\0', 'e', '\0', 'p', '\0', '_', '\0',
-            'i', '\0', '\0', '\0'
-        };
-        alignas(wchar_t) static constexpr std::array<char, 4U> kWideEmpty{ '\0', '\0', '\0', '\0' };
+        static constexpr const wchar_t* kWideBogusId = L"cbnt_nonexistent_pkg_dep_i";
+        static constexpr const wchar_t* kWideEmpty = L"";
 
-        auto cleanupDep = [](std::uint64_t& depCtx, wchar_t*& fullName) {
-            if (depCtx != 0ULL)
+        auto cleanupDep = [](void*& depCtx, wchar_t*& fullName) {
+            if (depCtx != nullptr)
             {
-                void* ctxPtr = nullptr;
-                std::memcpy(&ctxPtr, &depCtx, sizeof(ctxPtr));
-                depCtx = 0ULL;
-                if (ctxPtr != nullptr)
-                {
-                    CbNt::Testing::ExpectStatusZeroOrNeg(KernelBase::InvokeRemovePackageDependency(ctxPtr), "RemovePackageDependency");
-                }
+                void* ctxPtr = depCtx;
+                depCtx = nullptr;
+                CbNt::Testing::ExpectStatusZeroOrNeg(KernelBase::InvokeRemovePackageDependency(ctxPtr), "RemovePackageDependency");
             }
             if (fullName != nullptr)
             {
@@ -2535,31 +2524,31 @@ TEST(Func_CrossHost_PortableRaii, KernelSubsystemWerpDisplayAppModelDsAndGpo)
             }
         };
 
-        std::uint64_t depCtx1A = 0ULL;
+        void* depCtx1A = nullptr;
         wchar_t* fullName1A = nullptr;
         const auto rDep1A = KernelBase::InvokeAddPackageDependency(
-            kWideBogusId.data(), 0, '\0', &depCtx1A, &fullName1A);
+            kWideBogusId, 0, 0U, &depCtx1A, &fullName1A);
         ExpectHrErrOrNotFound(rDep1A, "AddPackageDependency[bogus_id]");
         cleanupDep(depCtx1A, fullName1A);
 
-        std::uint64_t depCtx1B = 0ULL;
+        void* depCtx1B = nullptr;
         wchar_t* fullName1B = nullptr;
         const auto rDep1B = KernelBase::InvokeAddPackageDependency(
-            kWideEmpty.data(), 1, static_cast<char>(1), &depCtx1B, nullptr);
+            kWideEmpty, 1, 1U, &depCtx1B, nullptr);
         ExpectHrErrOrNotFound(rDep1B, "AddPackageDependency[empty_id_rank1]");
         cleanupDep(depCtx1B, fullName1B);
 
-        std::uint64_t depCtx2A = 0ULL;
+        void* depCtx2A = nullptr;
         wchar_t* fullName2A = nullptr;
         const auto rDep2A = KernelBase::InvokeAddPackageDependency2(
-            kWideBogusId.data(), 0, 0U, &depCtx2A, &fullName2A);
+            kWideBogusId, 0, 0U, &depCtx2A, &fullName2A);
         ExpectHrErrOrNotFound(rDep2A, "AddPackageDependency2[bogus_id]");
         cleanupDep(depCtx2A, fullName2A);
 
-        std::uint64_t depCtx2B = 0ULL;
+        void* depCtx2B = nullptr;
         wchar_t* fullName2B = nullptr;
         const auto rDep2B = KernelBase::InvokeAddPackageDependency2(
-            kWideEmpty.data(), 1, 1U, &depCtx2B, nullptr);
+            kWideEmpty, 1, 1U, &depCtx2B, nullptr);
         ExpectHrErrOrNotFound(rDep2B, "AddPackageDependency2[empty_id_rank1]");
         cleanupDep(depCtx2B, fullName2B);
     }
@@ -4417,7 +4406,7 @@ TEST(Func_CrossHost_PortableRaii, CiServer2025PortableAndCallbackSafeRaii)
                 const auto rKbl1 = User32::InvokeGetKeyboardLayoutList(0, nullptr);
                 ASSERT_TRUE(rKbl1.has_value());
                 EXPECT_GE(*rKbl1, 0);
-                std::array<HKL, 16U> hklBuf{};
+                std::array<void*, 16U> hklBuf{};
                 const auto rKbl2 = User32::InvokeGetKeyboardLayoutList(static_cast<std::int32_t>(hklBuf.size()), hklBuf.data());
                 ASSERT_TRUE(rKbl2.has_value());
                 EXPECT_GE(*rKbl2, 0);

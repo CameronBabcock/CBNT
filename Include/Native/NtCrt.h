@@ -258,6 +258,7 @@ using TFn_C_specific_handler = ExceptionDisposition(__cdecl*)(
 /// @brief Exported ntdll routine `_chkstk` (clean-room binary inference, ordinal 2347, RVA 0x16AAF0).
 /// @return `ULongPtr`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=NoneB, callconv=__cdecl).
+/// @warning Non-C-ABI assembly entry point / marker: `Invoke*` is intentionally omitted; use `Resolve*()` or `Resolve*Address()`.
 using TFn_chkstk = ULongPtr(__cdecl*)();
 /// @brief Dynamically resolves `__chkstk` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFn_chkstk, NativeError> Resolve_chkstk() noexcept
@@ -265,14 +266,10 @@ using TFn_chkstk = ULongPtr(__cdecl*)();
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFn_chkstk>(s_cache, ModuleNames::NtDll, "__chkstk");
 }
-[[nodiscard]] inline std::expected<ULongPtr, NativeError> Invoke_chkstk() noexcept
+/// @brief Dynamically resolves raw address of non-C-ABI symbol `__chkstk`.
+[[nodiscard]] inline std::expected<void*, NativeError> Resolve_chkstkAddress() noexcept
 {
-    const auto fn = Resolve_chkstk();
-    if (!fn)
-    {
-        return std::unexpected{ fn.error() };
-    }
-    return (*fn)();
+    return ResolveDataExport<void*>(ModuleNames::NtDll, "__chkstk");
 }
 
 /// @brief Exported ntdll routine `_isascii` (SDK-verified, ordinal 2348, RVA 0x127870).
@@ -2836,25 +2833,25 @@ using TFnlongjmp = void(__cdecl*)(void* setjmpFloat128, std::int32_t value2);
 }
 
 /// @brief Exported ntdll routine `mbstowcs` (PDB-IPI-verified, ordinal 2458, RVA 0x12AE90).
-/// @param string [in,out,optional] Source type `PWSTR`.
-/// @param string2 [in] Source type `PCSTR`.
-/// @param unsignedlonglong [in] Source type `ULONG64`.
-/// @return `std::uint64_t`.
-using TFnmbstowcs = std::uint64_t(__cdecl*)(wchar_t* string, const char* string2, std::uint64_t unsignedlonglong);
+/// @param dst [in,out,optional] Source type `PWSTR`.
+/// @param src [in] Source type `PCSTR`.
+/// @param maxCount [in] Source type `SIZE_T`.
+/// @return `SizeT`.
+using TFnmbstowcs = SizeT(__cdecl*)(wchar_t* dst, const char* src, SizeT maxCount);
 /// @brief Dynamically resolves `mbstowcs` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnmbstowcs, NativeError> Resolvembstowcs() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnmbstowcs>(s_cache, ModuleNames::NtDll, "mbstowcs");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, NativeError> Invokembstowcs(wchar_t* string, const char* string2, std::uint64_t unsignedlonglong) noexcept
+[[nodiscard]] inline std::expected<SizeT, NativeError> Invokembstowcs(wchar_t* dst, const char* src, SizeT maxCount) noexcept
 {
     const auto fn = Resolvembstowcs();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, string2, unsignedlonglong);
+    return (*fn)(dst, src, maxCount);
 }
 
 /// @brief Exported ntdll routine `memchr` (SDK-verified, ordinal 2459, RVA 0x12AF80).
@@ -2880,87 +2877,73 @@ using TFnmemchr = void*(__cdecl*)(const void* buf, std::int32_t val, SizeT maxCo
 }
 
 /// @brief Exported ntdll routine `memcmp` (PDB-IPI-verified, ordinal 2460, RVA 0x16BE90).
-/// @param hash [in] Source type `PCVOID`.
-/// @param catAdmin [in] Source type `PCVOID`.
-/// @param flags [in] Source type `ULONG64`.
+/// @param buf1 [in] Source type `PCVOID`.
+/// @param buf2 [in] Source type `PCVOID`.
+/// @param count [in] Source type `SIZE_T`.
 /// @return `std::int32_t`.
 /// @note Win32 callers: `bcrypt!BCryptOpenAlgorithmProvider`, `crypt32!CertCompareCertificate`, `crypt32!CertCompareCertificateName`, `crypt32!CertCompareIntegerBlob`, `crypt32!CertComparePublicKeyInfo`, `crypt32!CertFindSubjectInSortedCTL`
-using TFnmemcmp = std::int32_t(__cdecl*)(const void* hash, const void* catAdmin, std::uint64_t flags);
+using TFnmemcmp = std::int32_t(__cdecl*)(const void* buf1, const void* buf2, SizeT count);
 /// @brief Dynamically resolves `memcmp` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnmemcmp, NativeError> Resolvememcmp() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnmemcmp>(s_cache, ModuleNames::NtDll, "memcmp");
 }
-[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokememcmp(const void* hash, const void* catAdmin, std::uint64_t flags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokememcmp(const void* buf1, const void* buf2, SizeT count) noexcept
 {
     const auto fn = Resolvememcmp();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hash, catAdmin, flags);
+    return (*fn)(buf1, buf2, count);
 }
 
 /// @brief Exported ntdll routine `memcpy` (PDB-IPI-verified, ordinal 2461, RVA 0x16BBC0).
-/// @param crossPlatformContext [in,out] Source type `PVOID`.
-/// @param crossPlatformContext2 [in,out] Source type `PCVOID`.
-/// @param flags [in] Source type `ULONG64`.
+/// @param dest [in,out] Source type `PVOID`.
+/// @param src [in] Source type `PCVOID`.
+/// @param count [in] Source type `SIZE_T`.
 /// @return `void*`.
 /// @note Win32 callers: `advapi32!AddConditionalAce`, `authz!AuthzInitializeObjectAccessAuditEvent2`, `bcrypt!BCryptCreateHash`, `bcrypt!BCryptDeriveKeyCapi`, `bcrypt!BCryptDeriveKeyPBKDF2`, `bcrypt!BCryptEnumAlgorithms`
-using TFnmemcpy = void*(__cdecl*)(
-    void* crossPlatformContext,
-    const void* crossPlatformContext2,
-    std::uint64_t flags);
+using TFnmemcpy = void*(__cdecl*)(void* dest, const void* src, SizeT count);
 /// @brief Dynamically resolves `memcpy` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnmemcpy, NativeError> Resolvememcpy() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnmemcpy>(s_cache, ModuleNames::NtDll, "memcpy");
 }
-[[nodiscard]] inline std::expected<void*, NativeError> Invokememcpy(
-    void* crossPlatformContext,
-    const void* crossPlatformContext2,
-    std::uint64_t flags) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> Invokememcpy(void* dest, const void* src, SizeT count) noexcept
 {
     const auto fn = Resolvememcpy();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(crossPlatformContext, crossPlatformContext2, flags);
+    return (*fn)(dest, src, count);
 }
 
 /// @brief Exported ntdll routine `memcpy_s` (PDB-IPI-verified, ordinal 2462, RVA 0x133760).
-/// @param destination [in,out,optional] Source type `PVOID`.
-/// @param packageDependencyContext [in] Source type `ULONG64`.
-/// @param source [in,optional] Source type `PCVOID`.
-/// @param length [in] Source type `ULONG64`.
+/// @param dest [in,out,optional] Source type `PVOID`.
+/// @param destSize [in] Source type `SIZE_T`.
+/// @param src [in,optional] Source type `PCVOID`.
+/// @param count [in] Source type `SIZE_T`.
 /// @return `std::int32_t`.
 /// @note Win32 callers: `kernelbase!Internal_EnumCalendarInfo`
-using TFnmemcpy_s = std::int32_t(__cdecl*)(
-    void* destination,
-    std::uint64_t packageDependencyContext,
-    const void* source,
-    std::uint64_t length);
+using TFnmemcpy_s = std::int32_t(__cdecl*)(void* dest, SizeT destSize, const void* src, SizeT count);
 /// @brief Dynamically resolves `memcpy_s` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnmemcpy_s, NativeError> Resolvememcpy_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnmemcpy_s>(s_cache, ModuleNames::NtDll, "memcpy_s");
 }
-[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokememcpy_s(
-    void* destination,
-    std::uint64_t packageDependencyContext,
-    const void* source,
-    std::uint64_t length) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokememcpy_s(void* dest, SizeT destSize, const void* src, SizeT count) noexcept
 {
     const auto fn = Resolvememcpy_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(destination, packageDependencyContext, source, length);
+    return (*fn)(dest, destSize, src, count);
 }
 
 /// @brief Exported ntdll routine `memmove` (SDK-verified, ordinal 2463, RVA 0x16BBC0).
@@ -2987,34 +2970,26 @@ using TFnmemmove = void*(__cdecl*)(void* dst, const void* src, SizeT size);
 }
 
 /// @brief Exported ntdll routine `memmove_s` (PDB-IPI-verified, ordinal 2464, RVA 0x133800).
-/// @param destination [in,out] Source type `PVOID`.
-/// @param unsignedlonglong [in] Source type `ULONG64`.
-/// @param source [in] Source type `PCVOID`.
-/// @param length [in] Source type `ULONG64`.
+/// @param dest [in,out] Source type `PVOID`.
+/// @param destSize [in] Source type `SIZE_T`.
+/// @param src [in] Source type `PCVOID`.
+/// @param count [in] Source type `SIZE_T`.
 /// @return `std::int32_t`.
-using TFnmemmove_s = std::int32_t(__cdecl*)(
-    void* destination,
-    std::uint64_t unsignedlonglong,
-    const void* source,
-    std::uint64_t length);
+using TFnmemmove_s = std::int32_t(__cdecl*)(void* dest, SizeT destSize, const void* src, SizeT count);
 /// @brief Dynamically resolves `memmove_s` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnmemmove_s, NativeError> Resolvememmove_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnmemmove_s>(s_cache, ModuleNames::NtDll, "memmove_s");
 }
-[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokememmove_s(
-    void* destination,
-    std::uint64_t unsignedlonglong,
-    const void* source,
-    std::uint64_t length) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokememmove_s(void* dest, SizeT destSize, const void* src, SizeT count) noexcept
 {
     const auto fn = Resolvememmove_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(destination, unsignedlonglong, source, length);
+    return (*fn)(dest, destSize, src, count);
 }
 
 /// @brief Exported ntdll routine `memset` (manual-audited, ordinal 2465, RVA 0x177030).
@@ -3286,25 +3261,25 @@ template<class... TArgs>
 }
 
 /// @brief Exported ntdll routine `strcat` (clean-room binary inference, ordinal 2475, RVA 0x16C230).
-/// @param inputBuffer [in] Source type `const ULONG64*`.
-/// @param inputBufferLength [in] Source type `ULONG_PTR`.
-/// @return `ULongPtr`.
+/// @param destination [in,out] Source type `PSTR`.
+/// @param source [in] Source type `PCSTR`.
+/// @return `char*`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=0B, callconv=__cdecl).
-using TFnstrcat = ULongPtr(__cdecl*)(const std::uint64_t* inputBuffer, ULongPtr inputBufferLength);
+using TFnstrcat = char*(__cdecl*)(char* destination, const char* source);
 /// @brief Dynamically resolves `strcat` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnstrcat, NativeError> Resolvestrcat() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnstrcat>(s_cache, ModuleNames::NtDll, "strcat");
 }
-[[nodiscard]] inline std::expected<ULongPtr, NativeError> Invokestrcat(const std::uint64_t* inputBuffer, ULongPtr inputBufferLength) noexcept
+[[nodiscard]] inline std::expected<char*, NativeError> Invokestrcat(char* destination, const char* source) noexcept
 {
     const auto fn = Resolvestrcat();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(inputBuffer, inputBufferLength);
+    return (*fn)(destination, source);
 }
 
 /// @brief Exported ntdll routine `strcat_s` (SDK-verified, ordinal 2476, RVA 0x133940).
@@ -3375,26 +3350,25 @@ using TFnstrcmp = std::int32_t(__cdecl*)(const char* str1, const char* str2);
 }
 
 /// @brief Exported ntdll routine `strcpy` (clean-room binary inference, ordinal 2479, RVA 0x16C2F0).
-/// @param strcpyContext [in] Source type `ULONG_PTR`.
-/// @param string2 [in] Source type `PCSTR`.
-/// @return `void`.
+/// @param destination [in,out] Source type `PSTR`.
+/// @param source [in] Source type `PCSTR`.
+/// @return `char*`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=0B, callconv=__cdecl).
-using TFnstrcpy = void(__cdecl*)(ULongPtr strcpyContext, const char* string2);
+using TFnstrcpy = char*(__cdecl*)(char* destination, const char* source);
 /// @brief Dynamically resolves `strcpy` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnstrcpy, NativeError> Resolvestrcpy() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnstrcpy>(s_cache, ModuleNames::NtDll, "strcpy");
 }
-[[nodiscard]] inline std::expected<void, NativeError> Invokestrcpy(ULongPtr strcpyContext, const char* string2) noexcept
+[[nodiscard]] inline std::expected<char*, NativeError> Invokestrcpy(char* destination, const char* source) noexcept
 {
     const auto fn = Resolvestrcpy();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(strcpyContext, string2);
-    return {};
+    return (*fn)(destination, source);
 }
 
 /// @brief Exported ntdll routine `strcpy_s` (SDK-verified, ordinal 2480, RVA 0x1339D0).
@@ -3463,32 +3437,26 @@ using TFnstrlen = SizeT(__cdecl*)(const char* str);
 }
 
 /// @brief Exported ntdll routine `strncat` (clean-room binary inference, ordinal 2483, RVA 0x16C570).
-/// @param inputBuffer [in] Source type `const ULONG64*`.
-/// @param inputBuffer2 [in] Source type `const ULONG64*`.
-/// @param inputBuffer2Length [in,optional] Source type `ULONG_PTR`.
-/// @return `ULongPtr`.
+/// @param destination [in,out] Source type `PSTR`.
+/// @param source [in] Source type `PCSTR`.
+/// @param maxCount [in] Source type `SIZE_T`.
+/// @return `char*`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=0B, callconv=__cdecl).
-using TFnstrncat = ULongPtr(__cdecl*)(
-    const std::uint64_t* inputBuffer,
-    const std::uint64_t* inputBuffer2,
-    ULongPtr inputBuffer2Length);
+using TFnstrncat = char*(__cdecl*)(char* destination, const char* source, SizeT maxCount);
 /// @brief Dynamically resolves `strncat` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnstrncat, NativeError> Resolvestrncat() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnstrncat>(s_cache, ModuleNames::NtDll, "strncat");
 }
-[[nodiscard]] inline std::expected<ULongPtr, NativeError> Invokestrncat(
-    const std::uint64_t* inputBuffer,
-    const std::uint64_t* inputBuffer2,
-    ULongPtr inputBuffer2Length) noexcept
+[[nodiscard]] inline std::expected<char*, NativeError> Invokestrncat(char* destination, const char* source, SizeT maxCount) noexcept
 {
     const auto fn = Resolvestrncat();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(inputBuffer, inputBuffer2, inputBuffer2Length);
+    return (*fn)(destination, source, maxCount);
 }
 
 /// @brief Exported ntdll routine `strncat_s` (SDK-verified, ordinal 2484, RVA 0x133A60).
@@ -3539,27 +3507,27 @@ using TFnstrncmp = std::int32_t(__cdecl*)(const char* str1, const char* str2, Si
 }
 
 /// @brief Exported ntdll routine `strncpy` (clean-room binary inference, ordinal 2486, RVA 0x16C810).
-/// @param strncpyContext [in] Source type `ULONG_PTR`.
-/// @param outputPointer [in,out] Source type `PVOID`.
-/// @param mode [in,optional] Source type `ULONG_PTR`.
-/// @return `ULongPtr`.
+/// @param destination [in,out] Source type `PSTR`.
+/// @param source [in] Source type `PCSTR`.
+/// @param maxCount [in] Source type `SIZE_T`.
+/// @return `char*`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=0B, callconv=__cdecl).
 /// @note Win32 callers: `gdi32full!PlayMetaFileRecord`
-using TFnstrncpy = ULongPtr(__cdecl*)(ULongPtr strncpyContext, void* outputPointer, ULongPtr mode);
+using TFnstrncpy = char*(__cdecl*)(char* destination, const char* source, SizeT maxCount);
 /// @brief Dynamically resolves `strncpy` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnstrncpy, NativeError> Resolvestrncpy() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnstrncpy>(s_cache, ModuleNames::NtDll, "strncpy");
 }
-[[nodiscard]] inline std::expected<ULongPtr, NativeError> Invokestrncpy(ULongPtr strncpyContext, void* outputPointer, ULongPtr mode) noexcept
+[[nodiscard]] inline std::expected<char*, NativeError> Invokestrncpy(char* destination, const char* source, SizeT maxCount) noexcept
 {
     const auto fn = Resolvestrncpy();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(strncpyContext, outputPointer, mode);
+    return (*fn)(destination, source, maxCount);
 }
 
 /// @brief Exported ntdll routine `strncpy_s` (SDK-verified, ordinal 2487, RVA 0x133B60).
@@ -4212,25 +4180,25 @@ using TFnwcslen = SizeT(__cdecl*)(const wchar_t* string);
 }
 
 /// @brief Exported ntdll routine `wcsncat` (PDB-IPI-verified, ordinal 2517, RVA 0x12D8F0).
-/// @param string [in,out] Source type `PWSTR`.
-/// @param string2 [in] Source type `PCWSTR`.
-/// @param maxCount [in] Source type `ULONG64`.
+/// @param dest [in,out] Source type `PWSTR`.
+/// @param src [in] Source type `PCWSTR`.
+/// @param maxCount [in] Source type `SIZE_T`.
 /// @return `wchar_t*`.
-using TFnwcsncat = wchar_t*(__cdecl*)(wchar_t* string, const wchar_t* string2, std::uint64_t maxCount);
+using TFnwcsncat = wchar_t*(__cdecl*)(wchar_t* dest, const wchar_t* src, SizeT maxCount);
 /// @brief Dynamically resolves `wcsncat` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnwcsncat, NativeError> Resolvewcsncat() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnwcsncat>(s_cache, ModuleNames::NtDll, "wcsncat");
 }
-[[nodiscard]] inline std::expected<wchar_t*, NativeError> Invokewcsncat(wchar_t* string, const wchar_t* string2, std::uint64_t maxCount) noexcept
+[[nodiscard]] inline std::expected<wchar_t*, NativeError> Invokewcsncat(wchar_t* dest, const wchar_t* src, SizeT maxCount) noexcept
 {
     const auto fn = Resolvewcsncat();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, string2, maxCount);
+    return (*fn)(dest, src, maxCount);
 }
 
 /// @brief Exported ntdll routine `wcsncat_s` (SDK-verified, ordinal 2518, RVA 0x133FF0).
@@ -4288,25 +4256,25 @@ using TFnwcsncmp = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t*
 }
 
 /// @brief Exported ntdll routine `wcsncpy` (PDB-IPI-verified, ordinal 2520, RVA 0x12D9A0).
-/// @param string [in,out] Source type `PWSTR`.
-/// @param string2 [in] Source type `PCWSTR`.
-/// @param maxCount [in] Source type `ULONG64`.
+/// @param dest [in,out] Source type `PWSTR`.
+/// @param src [in] Source type `PCWSTR`.
+/// @param maxCount [in] Source type `SIZE_T`.
 /// @return `wchar_t*`.
-using TFnwcsncpy = wchar_t*(__cdecl*)(wchar_t* string, const wchar_t* string2, std::uint64_t maxCount);
+using TFnwcsncpy = wchar_t*(__cdecl*)(wchar_t* dest, const wchar_t* src, SizeT maxCount);
 /// @brief Dynamically resolves `wcsncpy` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnwcsncpy, NativeError> Resolvewcsncpy() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnwcsncpy>(s_cache, ModuleNames::NtDll, "wcsncpy");
 }
-[[nodiscard]] inline std::expected<wchar_t*, NativeError> Invokewcsncpy(wchar_t* string, const wchar_t* string2, std::uint64_t maxCount) noexcept
+[[nodiscard]] inline std::expected<wchar_t*, NativeError> Invokewcsncpy(wchar_t* dest, const wchar_t* src, SizeT maxCount) noexcept
 {
     const auto fn = Resolvewcsncpy();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, string2, maxCount);
+    return (*fn)(dest, src, maxCount);
 }
 
 /// @brief Exported ntdll routine `wcsncpy_s` (SDK-verified, ordinal 2521, RVA 0x134100).
@@ -4495,25 +4463,25 @@ using TFnwcstol = std::int32_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr
 }
 
 /// @brief Exported ntdll routine `wcstombs` (PDB-IPI-verified, ordinal 2529, RVA 0x12E270).
-/// @param string [in,out,optional] Source type `PSTR`.
-/// @param string2 [in] Source type `PCWSTR`.
-/// @param unsignedlonglong [in] Source type `ULONG64`.
-/// @return `std::uint64_t`.
-using TFnwcstombs = std::uint64_t(__cdecl*)(char* string, const wchar_t* string2, std::uint64_t unsignedlonglong);
+/// @param dst [in,out,optional] Source type `PSTR`.
+/// @param src [in] Source type `PCWSTR`.
+/// @param maxCount [in] Source type `SIZE_T`.
+/// @return `SizeT`.
+using TFnwcstombs = SizeT(__cdecl*)(char* dst, const wchar_t* src, SizeT maxCount);
 /// @brief Dynamically resolves `wcstombs` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnwcstombs, NativeError> Resolvewcstombs() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnwcstombs>(s_cache, ModuleNames::NtDll, "wcstombs");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, NativeError> Invokewcstombs(char* string, const wchar_t* string2, std::uint64_t unsignedlonglong) noexcept
+[[nodiscard]] inline std::expected<SizeT, NativeError> Invokewcstombs(char* dst, const wchar_t* src, SizeT maxCount) noexcept
 {
     const auto fn = Resolvewcstombs();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, string2, unsignedlonglong);
+    return (*fn)(dst, src, maxCount);
 }
 
 /// @brief Exported ntdll routine `wcstoul` (SDK-verified, ordinal 2530, RVA 0x12E230).

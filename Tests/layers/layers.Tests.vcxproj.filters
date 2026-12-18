@@ -22,6 +22,117 @@
   <ItemGroup>
     <ClCompile Include="LayerCoexistenceAndAbiTests.cpp"><Filter>Source Files</Filter></ClCompile>
     <ClCompile Include="SdkAbiProofTests.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="Functional\FuncRaii_AdvApi32SecHost_AclSdToken.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_AdvApi32SecHost_EtwPerfCryptoEfs.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_AdvApi32SecHost_RegScmLsa.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_AdvApi32SecHost_SecHost.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_ComOle_ComBase.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_ComOle_Ole32.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_Crypto_BCryptNCrypt.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_Crypto_Crypt32_CmsOidSip.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_Crypto_Crypt32_Core.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_DbgCfg_CfgMgr32.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_DbgCfg_DbgHelp.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_Gdi32Full_DrawBitmapsRegions.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_Gdi32Full_MetafilesIcmAndEng.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_Gdi32Full_NtGdiAndDrop1Parity.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_Kernel32_FileVolumeIoIpc.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_Kernel32_MemoryHeapPsapi.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_Kernel32_NlsLocaleTimeRes.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_Kernel32_ProcessThreadSyncPss.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_Kernel32_RegistryProfileConsole.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_Kernel32_SecurityActCtxPkgBasep.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_KernelBase_FilePathVolumeIo.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_KernelBase_MemoryHeapPsapi.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_KernelBase_NlsLocaleTimeRes.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_KernelBase_PackageAndAppModel.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_KernelBase_ProcessSyncSystem.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_KernelBase_RegistryAndState.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_KernelBase_SecurityAclToken.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_NetDns_DnsApi.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_NetDns_Ws2WinHttp.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_RpcRt4_Core.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_ShellShlwApi_Shell32.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_ShellShlwApi_ShlwApi_Named.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_ShellShlwApi_ShlwApi_Ordinals.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_UcrtBase_CoreAndStrings.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_User32_InputRawClipDpi.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_User32_PointerOrdinalsAndParity.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncRaii_User32_WindowsControls.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="Functional\Func_Arguments_Characters.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -238,27 +349,6 @@
     <ClCompile Include="Functional\FuncMulti_Wave4_UcrtBase_StdioString.cpp"><Filter>Functional</Filter></ClCompile>
     <ClCompile Include="Functional\FuncMulti_Wave4_UcrtBase_OneCoreAndChild.cpp"><Filter>Functional</Filter></ClCompile>
     <ClCompile Include="Functional\FuncMulti_Wave4_UcrtBase_MathComplex.cpp"><Filter>Functional</Filter></ClCompile>
-    <ClCompile Include="Functional\FuncMulti_UcrtBase_Part2.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_UcrtBase_Part1.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_KernelBase_Part3.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_KernelBase_Part2.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_KernelBase_Part1.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_Kernel32_Part2.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_Kernel32_Part1.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="Functional\FuncMulti_Wave3_User32_Raii.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -268,134 +358,11 @@
     <ClCompile Include="Functional\FuncMulti_Wave3_AdvApi32_Raii.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_User32_Part2.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_User32_Part1.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_Gdi32Full_Part2.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_Gdi32Full_Part1.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_AdvApi32_Part2.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_AdvApi32_Part1.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_ShlwApi_Part2.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_ShlwApi_Part1.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_Shell32.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_ComBase.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_Ole32.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_RpcRt4.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="Functional\FuncMulti_Wave1_Raii.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Functional\FuncMulti_Wave2_Raii.cpp">
       <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_CfgMgr32.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_Crypt32.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_DbgHelp.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_SecHost.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_DnsApi.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_Ws2_32.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_NCrypt.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_WinHttp.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\FuncMulti_BCrypt.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\Func_Cap3_AdvApi32.cpp">
-      <Filter>Functional</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\Func_Cap3_BCrypt.cpp">
-      <Filter>Functional</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\Func_Cap3_CfgMgr32.cpp">
-      <Filter>Functional</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\Func_Cap3_ComBase.cpp">
-      <Filter>Functional</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\Func_Cap3_Crypt32.cpp">
-      <Filter>Functional</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\Func_Cap3_DbgHelp.cpp">
-      <Filter>Functional</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\Func_Cap3_DnsApi.cpp">
-      <Filter>Functional</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\Func_Cap3_Gdi32Full.cpp">
-      <Filter>Functional</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\Func_Cap3_Kernel32.cpp">
-      <Filter>Functional</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\Func_Cap3_KernelBase.cpp">
-      <Filter>Functional</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\Func_Cap3_NCrypt.cpp">
-      <Filter>Functional</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\Func_Cap3_Ole32.cpp">
-      <Filter>Functional</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\Func_Cap3_RpcRt4.cpp">
-      <Filter>Functional</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\Func_Cap3_SecHost.cpp">
-      <Filter>Functional</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\Func_Cap3_Shell32.cpp">
-      <Filter>Functional</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\Func_Cap3_ShlwApi.cpp">
-      <Filter>Functional</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\Func_Cap3_UcrtBase.cpp">
-      <Filter>Functional</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\Func_Cap3_User32.cpp">
-      <Filter>Functional</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\Func_Cap3_WinHttp.cpp">
-      <Filter>Functional</Filter>
-    </ClCompile>
-    <ClCompile Include="Functional\Func_Cap3_Ws2_32.cpp">
-      <Filter>Functional</Filter>
     </ClCompile>
     <ClCompile Include="Functional\Func_Cap3_ChildRepeats.cpp">
       <Filter>Functional</Filter>

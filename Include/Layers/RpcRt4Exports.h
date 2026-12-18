@@ -4,7 +4,7 @@
 /// @file RpcRt4Exports.h
 /// @brief Complete Build 10.0.26340.10032 C++23 export catalog & oracle-verified dynamic resolvers for rpcrt4.dll.
 /// @note Microsoft RPC runtime (NDR marshaling, ALPC/TCP bindings, UUIDs).
-///       Total exports: 557 | Typed wrappers: 549/549 (100.0%: 549 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 530 | Data: 8 | Untyped: 0 | Forwarded: 3 | Undocumented: 548 | Added in 26340: 0.
+///       Total exports: 557 | Typed wrappers: 549/549 (100.0%: 549 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 530 | Data: 8 | Untyped: 0 | Forwarded: 3 | Undocumented: 210 | Added in 26340: 0.
 
 #include "LayerCommon.h"
 
@@ -29,7 +29,7 @@ inline constexpr std::size_t kDataExportCount = 8U;
 inline constexpr std::size_t kRetiredForwarderCount = 0U;
 inline constexpr std::size_t kUntypedExportCount = 0U;
 inline constexpr std::size_t kForwardedCount = 3U;
-inline constexpr std::size_t kUndocumentedCount = 548U;
+inline constexpr std::size_t kUndocumentedCount = 210U;
 inline constexpr std::size_t kAddedIn26340Count = 0U;
 
 inline constexpr std::array<ExportDescriptor, 557U> kExports{{
@@ -45,112 +45,112 @@ inline constexpr std::array<ExportDescriptor, 557U> kExports{{
     ExportDescriptor{ "CStdStubBuffer_QueryInterface", 1030U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "CreateProxyFromTypeInfo", 1031U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
     ExportDescriptor{ "CreateStubFromTypeInfo", 1032U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "DceErrorInqTextA", 1033U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "DceErrorInqTextW", 1034U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "DllGetClassObject", 1035U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "DllRegisterServer", 1036U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "DceErrorInqTextA", 1033U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "DceErrorInqTextW", 1034U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "DllGetClassObject", 1035U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "DllRegisterServer", 1036U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
     ExportDescriptor{ "IUnknown_AddRef_Proxy", 1037U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "IUnknown_QueryInterface_Proxy", 1038U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "IUnknown_Release_Proxy", 1039U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "I_RpcAllocate", 1040U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "I_RpcAsyncAbortCall", 1041U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "I_RpcAsyncSetHandle", 1042U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "I_RpcAsyncAbortCall", 1041U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "I_RpcAsyncSetHandle", 1042U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "I_RpcBCacheAllocate", 1043U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "I_RpcBCacheFree", 1044U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::DecompOracleVerified, 4, false },
     ExportDescriptor{ "I_RpcBindingCopy", 1045U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "I_RpcBindingCreateNP", 1046U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "I_RpcBindingHandleToAsyncHandle", 1047U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "I_RpcBindingInqClientTokenAttributes", 1048U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "I_RpcBindingCreateNP", 1046U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "I_RpcBindingHandleToAsyncHandle", 1047U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "I_RpcBindingInqClientTokenAttributes", 1048U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "I_RpcBindingInqCurrentModifiedId", 1001U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "I_RpcBindingInqDynamicEndpoint", 1049U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 2, true, "RPCRT4.I_RpcBindingInqDynamicEndpointW", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "I_RpcBindingInqDynamicEndpointA", 1050U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "I_RpcBindingInqDynamicEndpointW", 1051U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "I_RpcBindingInqLocalClientPID", 1052U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "I_RpcBindingInqMarshalledTargetInfo", 1053U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "I_RpcBindingInqSecurityContext", 1054U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "I_RpcBindingInqSecurityContextKeyInfo", 1055U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "I_RpcBindingInqLocalClientPID", 1052U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "I_RpcBindingInqMarshalledTargetInfo", 1053U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "I_RpcBindingInqSecurityContext", 1054U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "I_RpcBindingInqSecurityContextKeyInfo", 1055U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "I_RpcBindingInqTransportType", 1056U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "I_RpcBindingInqWireIdForSnego", 1057U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "I_RpcBindingInqWireIdForSnego", 1057U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "I_RpcBindingIsClientLocal", 1058U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "I_RpcBindingIsServerLocal", 1059U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "I_RpcBindingSetPrivateOption", 1060U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "I_RpcBindingToStaticStringBindingW", 1061U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "I_RpcBindingIsServerLocal", 1059U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "I_RpcBindingSetPrivateOption", 1060U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "I_RpcBindingToStaticStringBindingW", 1061U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "I_RpcCertProcessAndProvision", 1062U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::DecompOracleVerified, 16, false },
-    ExportDescriptor{ "I_RpcClearMutex", 1063U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "I_RpcClearMutex", 1063U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "I_RpcCompleteAndFree", 1064U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::ManualOracleVerified, 12, false },
-    ExportDescriptor{ "I_RpcDeleteMutex", 1065U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "I_RpcDeleteMutex", 1065U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "I_RpcEnableWmiTrace", 1066U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::DecompOracleVerified, 8, false },
-    ExportDescriptor{ "I_RpcExceptionFilter", 1067U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "I_RpcExceptionFilter", 1067U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "I_RpcFilterDCOMActivation", 1068U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
     ExportDescriptor{ "I_RpcFixTransferSyntax", 1002U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::ManualOracleVerified, -1, false },
     ExportDescriptor{ "I_RpcFree", 1069U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "I_RpcFreeBuffer", 1070U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "I_RpcFreePipeBuffer", 1071U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "I_RpcFreeSystemHandle", 1072U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "I_RpcFreeSystemHandleCollection", 1073U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
+    ExportDescriptor{ "I_RpcFreeSystemHandle", 1072U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "I_RpcFreeSystemHandleCollection", 1073U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
     ExportDescriptor{ "I_RpcFwThisIsTheManager", 1003U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::PdbCppOracleVerified, 0, false },
     ExportDescriptor{ "I_RpcGetBuffer", 1074U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "I_RpcGetBufferWithObject", 1075U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "I_RpcGetCurrentCallHandle", 1076U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "I_RpcGetCurrentCallHandle", 1076U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
     ExportDescriptor{ "I_RpcGetDefaultSD", 1077U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "I_RpcGetExtendedError", 1078U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "I_RpcGetExtendedError", 1078U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
     ExportDescriptor{ "I_RpcGetPortAllocationData", 1079U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "I_RpcGetSystemHandle", 1080U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "I_RpcGetSystemHandle", 1080U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
     ExportDescriptor{ "I_RpcIfInqTransferSyntaxes", 1081U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "I_RpcInitFwImports", 1004U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbCppOracleVerified, 4, false },
     ExportDescriptor{ "I_RpcInitHttpImports", 1005U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbCppOracleVerified, 4, false },
     ExportDescriptor{ "I_RpcInitImports", 1006U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbCppOracleVerified, 4, false },
     ExportDescriptor{ "I_RpcInitNdrImports", 1007U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::PdbCppOracleVerified, 4, false },
     ExportDescriptor{ "I_RpcLogEvent", 1082U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::ManualOracleVerified, 28, false },
-    ExportDescriptor{ "I_RpcMapWin32Status", 1083U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "I_RpcMapWin32Status", 1083U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "I_RpcMarshalBindingHandleAndInterfaceForNDF", 1084U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::ManualOracleVerified, 24, false },
-    ExportDescriptor{ "I_RpcMgmtEnableDedicatedThreadPool", 1085U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "I_RpcMgmtEnableDedicatedThreadPool", 1085U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
     ExportDescriptor{ "I_RpcMgmtQueryDedicatedThreadPool", 1008U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::PdbCppOracleVerified, 0, false },
     ExportDescriptor{ "I_RpcNDRCGetWireRepresentation", 1086U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::DecompOracleVerified, 8, false },
     ExportDescriptor{ "I_RpcNDRSContextEmergencyCleanup", 1087U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "I_RpcNegotiateTransferSyntax", 1088U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "I_RpcNsBindingSetEntryName", 1089U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 3, true, "RPCRT4.I_RpcNsBindingSetEntryNameW", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "I_RpcNsBindingSetEntryNameA", 1090U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "I_RpcNsBindingSetEntryNameW", 1091U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "I_RpcNsInterfaceExported", 1092U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "I_RpcNsInterfaceUnexported", 1093U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "I_RpcOpenClientProcess", 1094U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "I_RpcNsBindingSetEntryName", 1089U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 3, true, "RPCRT4.I_RpcNsBindingSetEntryNameW", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "I_RpcNsBindingSetEntryNameA", 1090U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "I_RpcNsBindingSetEntryNameW", 1091U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "I_RpcNsInterfaceExported", 1092U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "I_RpcNsInterfaceUnexported", 1093U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "I_RpcOpenClientProcess", 1094U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "I_RpcOpenClientThread", 1009U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::PdbCppOracleVerified, 12, false },
     ExportDescriptor{ "I_RpcParseSecurity", 1095U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "I_RpcPauseExecution", 1096U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "I_RpcReallocPipeBuffer", 1097U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "I_RpcReceive", 1098U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "I_RpcRecordCalloutFailure", 1099U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "I_RpcRequestMutex", 1100U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "I_RpcPauseExecution", 1096U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "I_RpcReallocPipeBuffer", 1097U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "I_RpcReceive", 1098U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "I_RpcRecordCalloutFailure", 1099U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "I_RpcRequestMutex", 1100U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "I_RpcSNCHOption", 1101U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "I_RpcSend", 1102U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "I_RpcSend", 1102U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "I_RpcSendReceive", 1103U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "I_RpcServerAllocateIpPort", 1104U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "I_RpcServerCheckClientRestriction", 1105U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "I_RpcServerDisableExceptionFilter", 1106U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "I_RpcServerGetAssociationID", 1107U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "I_RpcServerInqAddressChangeFn", 1108U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "I_RpcServerInqLocalConnAddress", 1109U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "I_RpcServerInqRemoteConnAddress", 1110U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "I_RpcServerCheckClientRestriction", 1105U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "I_RpcServerDisableExceptionFilter", 1106U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "I_RpcServerGetAssociationID", 1107U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "I_RpcServerInqAddressChangeFn", 1108U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "I_RpcServerInqLocalConnAddress", 1109U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "I_RpcServerInqRemoteConnAddress", 1110U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "I_RpcServerInqTransportType", 1111U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "I_RpcServerIsClientDisconnected", 1112U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "I_RpcServerRegisterForwardFunction", 1113U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "I_RpcServerSetAddressChangeFn", 1114U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "I_RpcServerStartService", 1115U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "I_RpcServerSubscribeForDisconnectNotification", 1116U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "I_RpcServerSubscribeForDisconnectNotification2", 1117U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "I_RpcServerRegisterForwardFunction", 1113U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "I_RpcServerSetAddressChangeFn", 1114U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "I_RpcServerStartService", 1115U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "I_RpcServerSubscribeForDisconnectNotification", 1116U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "I_RpcServerSubscribeForDisconnectNotification2", 1117U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "I_RpcServerTurnOnOffKeepalives", 1010U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::PdbCppOracleVerified, 16, false },
-    ExportDescriptor{ "I_RpcServerUnsubscribeForDisconnectNotification", 1118U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "I_RpcServerUnsubscribeForDisconnectNotification", 1118U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "I_RpcServerUseProtseq2A", 1119U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "I_RpcServerUseProtseq2W", 1120U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "I_RpcServerUseProtseqEp2A", 1121U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "I_RpcServerUseProtseqEp2W", 1122U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "I_RpcSessionStrictContextHandle", 1123U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "I_RpcSessionStrictContextHandle", 1123U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
     ExportDescriptor{ "I_RpcSetDCOMAppId", 1124U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "I_RpcSetSystemHandle", 1125U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "I_RpcSsDontSerializeContext", 1126U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "I_RpcSetSystemHandle", 1125U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "I_RpcSsDontSerializeContext", 1126U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
     ExportDescriptor{ "I_RpcSystemFunction001", 1127U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "I_RpcSystemHandleTypeSpecificWork", 1128U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "I_RpcSystemHandleTypeSpecificWork", 1128U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "I_RpcTransConnectionAllocatePacket", 1129U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "I_RpcTransConnectionFreePacket", 1130U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::ManualOracleVerified, 8, false },
     ExportDescriptor{ "I_RpcTransConnectionReallocPacket", 1131U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
@@ -161,208 +161,208 @@ inline constexpr std::array<ExportDescriptor, 557U> kExports{{
     ExportDescriptor{ "I_RpcTransGetThreadEventThreadOptional", 1136U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::DecompOracleVerified, 0, false },
     ExportDescriptor{ "I_RpcTransIoCancelled", 1137U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::ManualOracleVerified, 8, false },
     ExportDescriptor{ "I_RpcTransServerNewConnection", 1138U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "I_RpcTurnOnEEInfoPropagation", 1139U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "I_RpcTurnOnEEInfoPropagation", 1139U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
     ExportDescriptor{ "I_RpcVerifierCorruptionExpected", 1011U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::PdbCppOracleVerified, 0, false },
     ExportDescriptor{ "I_UuidCreate", 1140U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "MesBufferHandleReset", 1141U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "MesDecodeBufferHandleCreate", 1142U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "MesDecodeIncrementalHandleCreate", 1143U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "MesEncodeDynBufferHandleCreate", 1144U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "MesEncodeFixedBufferHandleCreate", 1145U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "MesEncodeIncrementalHandleCreate", 1146U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "MesHandleFree", 1147U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "MesIncrementalHandleReset", 1148U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "MesInqProcEncodingId", 1149U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NDRCContextBinding", 1150U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
-    ExportDescriptor{ "NDRCContextMarshall", 1151U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
-    ExportDescriptor{ "NDRCContextUnmarshall", 1152U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NDRSContextMarshall", 1153U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NDRSContextMarshall2", 1154U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "NDRSContextMarshallEx", 1155U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NDRSContextUnmarshall", 1156U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NDRSContextUnmarshall2", 1157U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "NDRSContextUnmarshallEx", 1158U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "MesBufferHandleReset", 1141U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "MesDecodeBufferHandleCreate", 1142U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "MesDecodeIncrementalHandleCreate", 1143U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "MesEncodeDynBufferHandleCreate", 1144U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "MesEncodeFixedBufferHandleCreate", 1145U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "MesEncodeIncrementalHandleCreate", 1146U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "MesHandleFree", 1147U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "MesIncrementalHandleReset", 1148U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "MesInqProcEncodingId", 1149U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NDRCContextBinding", 1150U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
+    ExportDescriptor{ "NDRCContextMarshall", 1151U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
+    ExportDescriptor{ "NDRCContextUnmarshall", 1152U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NDRSContextMarshall", 1153U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NDRSContextMarshall2", 1154U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "NDRSContextMarshallEx", 1155U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NDRSContextUnmarshall", 1156U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NDRSContextUnmarshall2", 1157U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "NDRSContextUnmarshallEx", 1158U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "Ndr64AsyncClientCall", 1159U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkVariadic, -1, true },
-    ExportDescriptor{ "Ndr64AsyncServerCall64", 1160U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
-    ExportDescriptor{ "Ndr64AsyncServerCallAll", 1161U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
+    ExportDescriptor{ "Ndr64AsyncServerCall64", 1160U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
+    ExportDescriptor{ "Ndr64AsyncServerCallAll", 1161U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
     ExportDescriptor{ "Ndr64DcomAsyncClientCall", 1162U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkVariadic, -1, true },
-    ExportDescriptor{ "Ndr64DcomAsyncStubCall", 1163U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
-    ExportDescriptor{ "NdrAllocate", 1164U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "Ndr64DcomAsyncStubCall", 1163U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
+    ExportDescriptor{ "NdrAllocate", 1164U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "NdrAsyncClientCall", 1165U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkVariadic, 0, true },
-    ExportDescriptor{ "NdrAsyncServerCall", 1166U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "NdrByteCountPointerBufferSize", 1167U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrByteCountPointerFree", 1168U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrByteCountPointerMarshall", 1169U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrByteCountPointerUnmarshall", 1170U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
+    ExportDescriptor{ "NdrAsyncServerCall", 1166U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NdrByteCountPointerBufferSize", 1167U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrByteCountPointerFree", 1168U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrByteCountPointerMarshall", 1169U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrByteCountPointerUnmarshall", 1170U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
     ExportDescriptor{ "NdrCStdStubBuffer2_Release", 1171U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "NdrCStdStubBuffer_Release", 1172U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "NdrClearOutParameters", 1173U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrClearOutParameters", 1173U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "NdrClientCall2", 1174U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkVariadic, -1, true },
     ExportDescriptor{ "NdrClientCall3", 1175U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkVariadic, -1, true },
-    ExportDescriptor{ "NdrClientContextMarshall", 1176U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrClientContextUnmarshall", 1177U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrClientInitialize", 1178U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrClientInitializeNew", 1179U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrComplexArrayBufferSize", 1180U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrComplexArrayFree", 1181U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrComplexArrayMarshall", 1182U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrComplexArrayMemorySize", 1183U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
-    ExportDescriptor{ "NdrComplexArrayUnmarshall", 1184U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrComplexStructBufferSize", 1185U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrComplexStructFree", 1186U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrComplexStructMarshall", 1187U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrComplexStructMemorySize", 1188U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrComplexStructUnmarshall", 1189U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrConformantArrayBufferSize", 1190U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrConformantArrayFree", 1191U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrConformantArrayMarshall", 1192U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrConformantArrayMemorySize", 1193U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrConformantArrayUnmarshall", 1194U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrConformantStringBufferSize", 1195U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrConformantStringMarshall", 1196U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrConformantStringMemorySize", 1197U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrConformantStringUnmarshall", 1198U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrConformantStructBufferSize", 1199U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrConformantStructFree", 1200U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrConformantStructMarshall", 1201U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrConformantStructMemorySize", 1202U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrConformantStructUnmarshall", 1203U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrConformantVaryingArrayBufferSize", 1204U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrConformantVaryingArrayFree", 1205U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrConformantVaryingArrayMarshall", 1206U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrConformantVaryingArrayMemorySize", 1207U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrConformantVaryingArrayUnmarshall", 1208U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrConformantVaryingStructBufferSize", 1209U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrConformantVaryingStructFree", 1210U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrConformantVaryingStructMarshall", 1211U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrConformantVaryingStructMemorySize", 1212U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrConformantVaryingStructUnmarshall", 1213U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrContextHandleInitialize", 1214U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrContextHandleSize", 1215U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrConvert", 1216U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrConvert2", 1217U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrCorrelationFree", 1218U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "NdrCorrelationInitialize", 1219U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrCorrelationPass", 1220U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "NdrCreateServerInterfaceFromStub", 1221U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrClientContextMarshall", 1176U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrClientContextUnmarshall", 1177U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrClientInitialize", 1178U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrClientInitializeNew", 1179U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrComplexArrayBufferSize", 1180U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrComplexArrayFree", 1181U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrComplexArrayMarshall", 1182U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrComplexArrayMemorySize", 1183U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
+    ExportDescriptor{ "NdrComplexArrayUnmarshall", 1184U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrComplexStructBufferSize", 1185U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrComplexStructFree", 1186U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrComplexStructMarshall", 1187U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrComplexStructMemorySize", 1188U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrComplexStructUnmarshall", 1189U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrConformantArrayBufferSize", 1190U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrConformantArrayFree", 1191U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrConformantArrayMarshall", 1192U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrConformantArrayMemorySize", 1193U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrConformantArrayUnmarshall", 1194U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrConformantStringBufferSize", 1195U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrConformantStringMarshall", 1196U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrConformantStringMemorySize", 1197U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrConformantStringUnmarshall", 1198U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrConformantStructBufferSize", 1199U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrConformantStructFree", 1200U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrConformantStructMarshall", 1201U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrConformantStructMemorySize", 1202U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrConformantStructUnmarshall", 1203U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrConformantVaryingArrayBufferSize", 1204U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrConformantVaryingArrayFree", 1205U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrConformantVaryingArrayMarshall", 1206U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrConformantVaryingArrayMemorySize", 1207U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrConformantVaryingArrayUnmarshall", 1208U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrConformantVaryingStructBufferSize", 1209U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrConformantVaryingStructFree", 1210U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrConformantVaryingStructMarshall", 1211U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrConformantVaryingStructMemorySize", 1212U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrConformantVaryingStructUnmarshall", 1213U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrContextHandleInitialize", 1214U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrContextHandleSize", 1215U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrConvert", 1216U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrConvert2", 1217U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrCorrelationFree", 1218U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NdrCorrelationInitialize", 1219U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrCorrelationPass", 1220U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NdrCreateServerInterfaceFromStub", 1221U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "NdrDcomAsyncClientCall", 1222U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkVariadic, 0, true },
-    ExportDescriptor{ "NdrDcomAsyncStubCall", 1223U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrDllCanUnloadNow", 1224U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "NdrDllGetClassObject", 1225U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "NdrDllRegisterProxy", 1226U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrDllUnregisterProxy", 1227U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrEncapsulatedUnionBufferSize", 1228U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrEncapsulatedUnionFree", 1229U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrEncapsulatedUnionMarshall", 1230U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrEncapsulatedUnionMemorySize", 1231U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrEncapsulatedUnionUnmarshall", 1232U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrFixedArrayBufferSize", 1233U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrFixedArrayFree", 1234U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrFixedArrayMarshall", 1235U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrFixedArrayMemorySize", 1236U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrFixedArrayUnmarshall", 1237U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
-    ExportDescriptor{ "NdrFreeBuffer", 1238U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NdrDcomAsyncStubCall", 1223U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrDllCanUnloadNow", 1224U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NdrDllGetClassObject", 1225U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "NdrDllRegisterProxy", 1226U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrDllUnregisterProxy", 1227U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrEncapsulatedUnionBufferSize", 1228U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrEncapsulatedUnionFree", 1229U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrEncapsulatedUnionMarshall", 1230U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrEncapsulatedUnionMemorySize", 1231U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrEncapsulatedUnionUnmarshall", 1232U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrFixedArrayBufferSize", 1233U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrFixedArrayFree", 1234U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrFixedArrayMarshall", 1235U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrFixedArrayMemorySize", 1236U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrFixedArrayUnmarshall", 1237U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
+    ExportDescriptor{ "NdrFreeBuffer", 1238U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "NdrFullPointerFree", 1012U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::PdbCppOracleVerified, 8, false },
     ExportDescriptor{ "NdrFullPointerInsertRefId", 1013U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::PdbCppOracleVerified, -1, false },
     ExportDescriptor{ "NdrFullPointerQueryPointer", 1014U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::PdbCppOracleVerified, -1, false },
     ExportDescriptor{ "NdrFullPointerQueryRefId", 1015U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::PdbCppOracleVerified, -1, false },
-    ExportDescriptor{ "NdrFullPointerXlatFree", 1239U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "NdrFullPointerXlatInit", 1240U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrFullPointerXlatFree", 1239U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NdrFullPointerXlatInit", 1240U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "NdrGetBaseInterfaceFromStub", 1241U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "NdrGetBuffer", 1242U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrGetDcomProtocolVersion", 1243U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrGetBuffer", 1242U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrGetDcomProtocolVersion", 1243U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "NdrGetSimpleTypeBufferAlignment", 1244U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::DecompOracleVerified, 4, false },
     ExportDescriptor{ "NdrGetSimpleTypeBufferSize", 1245U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::DecompOracleVerified, 4, false },
     ExportDescriptor{ "NdrGetSimpleTypeMemorySize", 1246U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "NdrGetTypeFlags", 1247U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::DecompOracleVerified, 4, false },
-    ExportDescriptor{ "NdrGetUserMarshalInfo", 1248U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrInterfacePointerBufferSize", 1249U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrInterfacePointerFree", 1250U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrInterfacePointerMarshall", 1251U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrInterfacePointerMemorySize", 1252U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrInterfacePointerUnmarshall", 1253U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrMapCommAndFaultStatus", 1254U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrGetUserMarshalInfo", 1248U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrInterfacePointerBufferSize", 1249U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrInterfacePointerFree", 1250U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrInterfacePointerMarshall", 1251U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrInterfacePointerMemorySize", 1252U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrInterfacePointerUnmarshall", 1253U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrMapCommAndFaultStatus", 1254U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "NdrMesProcEncodeDecode", 1255U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::ManualOracleVerified, 0, true },
     ExportDescriptor{ "NdrMesProcEncodeDecode2", 1256U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::ManualOracleVerified, 0, true },
     ExportDescriptor{ "NdrMesProcEncodeDecode3", 1257U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::ManualOracleVerified, -1, true },
     ExportDescriptor{ "NdrMesSimpleTypeAlignSize", 1258U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "NdrMesSimpleTypeAlignSizeAll", 1259U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::ManualOracleVerified, -1, false },
-    ExportDescriptor{ "NdrMesSimpleTypeDecode", 1260U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrMesSimpleTypeDecodeAll", 1261U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::ManualOracleVerified, -1, false },
-    ExportDescriptor{ "NdrMesSimpleTypeEncode", 1262U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrMesSimpleTypeEncodeAll", 1263U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::ManualOracleVerified, -1, false },
-    ExportDescriptor{ "NdrMesTypeAlignSize", 1264U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrMesTypeAlignSize2", 1265U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "NdrMesSimpleTypeAlignSizeAll", 1259U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::ManualOracleVerified, -1, false },
+    ExportDescriptor{ "NdrMesSimpleTypeDecode", 1260U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrMesSimpleTypeDecodeAll", 1261U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::ManualOracleVerified, -1, false },
+    ExportDescriptor{ "NdrMesSimpleTypeEncode", 1262U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrMesSimpleTypeEncodeAll", 1263U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::ManualOracleVerified, -1, false },
+    ExportDescriptor{ "NdrMesTypeAlignSize", 1264U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrMesTypeAlignSize2", 1265U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "NdrMesTypeAlignSize3", 1266U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::ManualOracleVerified, -1, false },
-    ExportDescriptor{ "NdrMesTypeDecode", 1267U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrMesTypeDecode2", 1268U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "NdrMesTypeDecode", 1267U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrMesTypeDecode2", 1268U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "NdrMesTypeDecode3", 1269U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::ManualOracleVerified, -1, false },
-    ExportDescriptor{ "NdrMesTypeEncode", 1270U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrMesTypeEncode2", 1271U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "NdrMesTypeEncode", 1270U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrMesTypeEncode2", 1271U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "NdrMesTypeEncode3", 1272U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::ManualOracleVerified, -1, false },
-    ExportDescriptor{ "NdrMesTypeFree2", 1273U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "NdrMesTypeFree2", 1273U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "NdrMesTypeFree3", 1274U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::ManualOracleVerified, -1, false },
-    ExportDescriptor{ "NdrNonConformantStringBufferSize", 1275U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrNonConformantStringMarshall", 1276U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrNonConformantStringMemorySize", 1277U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrNonConformantStringUnmarshall", 1278U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrNonEncapsulatedUnionBufferSize", 1279U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrNonEncapsulatedUnionFree", 1280U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrNonEncapsulatedUnionMarshall", 1281U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrNonEncapsulatedUnionMemorySize", 1282U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrNonEncapsulatedUnionUnmarshall", 1283U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrNsGetBuffer", 1284U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrNsSendReceive", 1285U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrOleAllocate", 1286U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "NdrOleFree", 1287U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NdrNonConformantStringBufferSize", 1275U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrNonConformantStringMarshall", 1276U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrNonConformantStringMemorySize", 1277U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrNonConformantStringUnmarshall", 1278U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrNonEncapsulatedUnionBufferSize", 1279U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrNonEncapsulatedUnionFree", 1280U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrNonEncapsulatedUnionMarshall", 1281U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrNonEncapsulatedUnionMemorySize", 1282U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrNonEncapsulatedUnionUnmarshall", 1283U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrNsGetBuffer", 1284U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrNsSendReceive", 1285U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrOleAllocate", 1286U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NdrOleFree", 1287U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "NdrOutInit", 1288U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "NdrPartialIgnoreClientBufferSize", 1289U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrPartialIgnoreClientMarshall", 1290U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrPartialIgnoreServerInitialize", 1291U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrPartialIgnoreServerUnmarshall", 1292U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrPointerBufferSize", 1293U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrPointerFree", 1294U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrPointerMarshall", 1295U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrPointerMemorySize", 1296U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrPointerUnmarshall", 1297U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrProxyErrorHandler", 1298U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "NdrProxyFreeBuffer", 1299U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrProxyGetBuffer", 1300U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrProxyInitialize", 1301U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "NdrProxySendReceive", 1302U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrRangeUnmarshall", 1303U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrRpcSmClientAllocate", 1304U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "NdrRpcSmClientFree", 1305U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "NdrRpcSmSetClientToOsf", 1306U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "NdrRpcSsDefaultAllocate", 1307U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "NdrRpcSsDefaultFree", 1308U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "NdrRpcSsDisableAllocate", 1309U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "NdrRpcSsEnableAllocate", 1310U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "NdrSendReceive", 1311U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrServerCall2", 1312U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "NdrServerCallAll", 1313U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
-    ExportDescriptor{ "NdrServerCallNdr64", 1314U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
-    ExportDescriptor{ "NdrServerContextMarshall", 1315U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrServerContextNewMarshall", 1316U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrServerContextNewUnmarshall", 1317U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrServerContextUnmarshall", 1318U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "NdrServerInitialize", 1319U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrServerInitializeMarshall", 1320U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrServerInitializeNew", 1321U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrServerInitializePartial", 1322U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrServerInitializeUnmarshall", 1323U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrSimpleStructBufferSize", 1324U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrSimpleStructFree", 1325U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrSimpleStructMarshall", 1326U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrSimpleStructMemorySize", 1327U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrSimpleStructUnmarshall", 1328U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrSimpleTypeMarshall", 1329U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrSimpleTypeUnmarshall", 1330U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrStubCall2", 1331U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrStubCall3", 1332U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
+    ExportDescriptor{ "NdrPartialIgnoreClientBufferSize", 1289U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrPartialIgnoreClientMarshall", 1290U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrPartialIgnoreServerInitialize", 1291U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrPartialIgnoreServerUnmarshall", 1292U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrPointerBufferSize", 1293U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrPointerFree", 1294U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrPointerMarshall", 1295U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrPointerMemorySize", 1296U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrPointerUnmarshall", 1297U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrProxyErrorHandler", 1298U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NdrProxyFreeBuffer", 1299U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrProxyGetBuffer", 1300U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrProxyInitialize", 1301U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "NdrProxySendReceive", 1302U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrRangeUnmarshall", 1303U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrRpcSmClientAllocate", 1304U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NdrRpcSmClientFree", 1305U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NdrRpcSmSetClientToOsf", 1306U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NdrRpcSsDefaultAllocate", 1307U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NdrRpcSsDefaultFree", 1308U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NdrRpcSsDisableAllocate", 1309U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NdrRpcSsEnableAllocate", 1310U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NdrSendReceive", 1311U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrServerCall2", 1312U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NdrServerCallAll", 1313U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
+    ExportDescriptor{ "NdrServerCallNdr64", 1314U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
+    ExportDescriptor{ "NdrServerContextMarshall", 1315U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrServerContextNewMarshall", 1316U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrServerContextNewUnmarshall", 1317U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrServerContextUnmarshall", 1318U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NdrServerInitialize", 1319U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrServerInitializeMarshall", 1320U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrServerInitializeNew", 1321U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrServerInitializePartial", 1322U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrServerInitializeUnmarshall", 1323U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrSimpleStructBufferSize", 1324U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrSimpleStructFree", 1325U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrSimpleStructMarshall", 1326U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrSimpleStructMemorySize", 1327U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrSimpleStructUnmarshall", 1328U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrSimpleTypeMarshall", 1329U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrSimpleTypeUnmarshall", 1330U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrStubCall2", 1331U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrStubCall3", 1332U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
     ExportDescriptor{ "NdrStubForwardingFunction", 1333U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "NdrStubGetBuffer", 1334U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrStubInitialize", 1335U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrStubGetBuffer", 1334U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrStubInitialize", 1335U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "NdrStubInitializeMarshall", 1336U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::DecompOracleVerified, 12, false },
     ExportDescriptor{ "NdrTypeFlags", 1337U, ExportKind::Data, DocStatus::Undocumented, 26100U, -1, false, "", "General", AbiSource::PeDataExport, -1, false },
     ExportDescriptor{ "NdrTypeFree", 1338U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
@@ -370,22 +370,22 @@ inline constexpr std::array<ExportDescriptor, 557U> kExports{{
     ExportDescriptor{ "NdrTypeSize", 1340U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "NdrTypeUnmarshall", 1341U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "NdrUnmarshallBasetypeInline", 1342U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "NdrUserMarshalBufferSize", 1343U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrUserMarshalFree", 1344U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrUserMarshalMarshall", 1345U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrUserMarshalMemorySize", 1346U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
-    ExportDescriptor{ "NdrUserMarshalSimpleTypeConvert", 1347U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrUserMarshalUnmarshall", 1348U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrVaryingArrayBufferSize", 1349U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrVaryingArrayFree", 1350U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrVaryingArrayMarshall", 1351U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrVaryingArrayMemorySize", 1352U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrVaryingArrayUnmarshall", 1353U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NdrXmitOrRepAsBufferSize", 1354U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrXmitOrRepAsFree", 1355U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrXmitOrRepAsMarshall", 1356U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "NdrXmitOrRepAsMemorySize", 1357U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "NdrXmitOrRepAsUnmarshall", 1358U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrUserMarshalBufferSize", 1343U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrUserMarshalFree", 1344U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrUserMarshalMarshall", 1345U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrUserMarshalMemorySize", 1346U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
+    ExportDescriptor{ "NdrUserMarshalSimpleTypeConvert", 1347U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrUserMarshalUnmarshall", 1348U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrVaryingArrayBufferSize", 1349U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrVaryingArrayFree", 1350U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrVaryingArrayMarshall", 1351U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrVaryingArrayMemorySize", 1352U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrVaryingArrayUnmarshall", 1353U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NdrXmitOrRepAsBufferSize", 1354U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrXmitOrRepAsFree", 1355U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrXmitOrRepAsMarshall", 1356U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NdrXmitOrRepAsMemorySize", 1357U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "NdrXmitOrRepAsUnmarshall", 1358U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "NdrpClientCall2", 1016U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::ManualOracleVerified, -1, false },
     ExportDescriptor{ "NdrpCreateProxy", 1359U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "NdrpCreateStub", 1360U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
@@ -396,16 +396,16 @@ inline constexpr std::array<ExportDescriptor, 557U> kExports{{
     ExportDescriptor{ "NdrpReleaseTypeFormatString", 1365U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "NdrpReleaseTypeGenCookie", 1366U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "NdrpVarVtOfTypeDesc", 1367U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "RpcAsyncAbortCall", 1368U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcAsyncCancelCall", 1369U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcAsyncCompleteCall", 1370U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcAsyncGetCallStatus", 1371U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcAsyncInitializeHandle", 1372U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcAsyncRegisterInfo", 1373U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcBindingBind", 1374U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "RpcAsyncAbortCall", 1368U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcAsyncCancelCall", 1369U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcAsyncCompleteCall", 1370U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcAsyncGetCallStatus", 1371U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcAsyncInitializeHandle", 1372U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcAsyncRegisterInfo", 1373U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcBindingBind", 1374U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "RpcBindingCopy", 1375U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcBindingCreateA", 1376U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "RpcBindingCreateW", 1377U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "RpcBindingCreateA", 1376U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "RpcBindingCreateW", 1377U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "RpcBindingFree", 1378U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "RpcBindingFromStringBindingA", 1379U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "RpcBindingFromStringBindingW", 1380U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
@@ -417,73 +417,73 @@ inline constexpr std::array<ExportDescriptor, 557U> kExports{{
     ExportDescriptor{ "RpcBindingInqAuthInfoExA", 1386U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
     ExportDescriptor{ "RpcBindingInqAuthInfoExW", 1387U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
     ExportDescriptor{ "RpcBindingInqAuthInfoW", 1388U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "RpcBindingInqMaxCalls", 1389U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcBindingInqMaxCalls", 1389U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "RpcBindingInqObject", 1390U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcBindingInqOption", 1391U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "RpcBindingReset", 1392U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcBindingInqOption", 1391U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "RpcBindingReset", 1392U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "RpcBindingServerFromClient", 1393U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcBindingSetAuthInfoA", 1394U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "RpcBindingSetAuthInfoExA", 1395U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "RpcBindingSetAuthInfoExW", 1396U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "RpcBindingSetAuthInfoW", 1397U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "RpcBindingSetAuthInfoA", 1394U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "RpcBindingSetAuthInfoExA", 1395U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "RpcBindingSetAuthInfoExW", 1396U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "RpcBindingSetAuthInfoW", 1397U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "RpcBindingSetObject", 1398U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcBindingSetOption", 1399U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "RpcBindingSetOption", 1399U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "RpcBindingToStringBindingA", 1400U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "RpcBindingToStringBindingW", 1401U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcBindingUnbind", 1402U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcBindingUnbind", 1402U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "RpcBindingVectorFree", 1403U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcCancelThread", 1404U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcCancelThreadEx", 1405U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcCertGeneratePrincipalNameA", 1406U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "RpcCertGeneratePrincipalNameW", 1407U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "RpcCancelThread", 1404U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcCancelThreadEx", 1405U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcCertGeneratePrincipalNameA", 1406U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "RpcCertGeneratePrincipalNameW", 1407U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "RpcCertMatchPrincipalName", 1017U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::PdbCppOracleVerified, 8, false },
-    ExportDescriptor{ "RpcEpRegisterA", 1408U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "RpcEpRegisterNoReplaceA", 1409U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "RpcEpRegisterNoReplaceW", 1410U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "RpcEpRegisterW", 1411U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "RpcEpResolveBinding", 1412U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcEpUnregister", 1413U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "RpcErrorAddRecord", 1414U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcErrorClearInformation", 1415U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "RpcErrorEndEnumeration", 1416U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcErrorGetNextRecord", 1417U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "RpcErrorGetNumberOfRecords", 1418U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcErrorLoadErrorInfo", 1419U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "RpcErrorResetEnumeration", 1420U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcErrorSaveErrorInfo", 1421U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "RpcErrorStartEnumeration", 1422U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcExceptionFilter", 1423U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcFreeAuthorizationContext", 1424U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcGetAuthorizationContextForClient", 1425U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
+    ExportDescriptor{ "RpcEpRegisterA", 1408U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "RpcEpRegisterNoReplaceA", 1409U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "RpcEpRegisterNoReplaceW", 1410U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "RpcEpRegisterW", 1411U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "RpcEpResolveBinding", 1412U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcEpUnregister", 1413U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "RpcErrorAddRecord", 1414U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcErrorClearInformation", 1415U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "RpcErrorEndEnumeration", 1416U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcErrorGetNextRecord", 1417U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "RpcErrorGetNumberOfRecords", 1418U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcErrorLoadErrorInfo", 1419U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "RpcErrorResetEnumeration", 1420U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcErrorSaveErrorInfo", 1421U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
+    ExportDescriptor{ "RpcErrorStartEnumeration", 1422U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcExceptionFilter", 1423U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcFreeAuthorizationContext", 1424U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcGetAuthorizationContextForClient", 1425U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
     ExportDescriptor{ "RpcIfIdVectorFree", 1426U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "RpcIfInqId", 1427U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcImpersonateClient", 1428U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcImpersonateClient2", 1429U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcImpersonateClientContainer", 1430U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcMgmtEnableIdleCleanup", 1431U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "RpcImpersonateClient", 1428U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcImpersonateClient2", 1429U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcImpersonateClientContainer", 1430U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcMgmtEnableIdleCleanup", 1431U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
     ExportDescriptor{ "RpcMgmtEpEltInqBegin", 1432U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "RpcMgmtEpEltInqDone", 1433U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "RpcMgmtEpEltInqNextA", 1434U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "RpcMgmtEpEltInqNextW", 1435U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "RpcMgmtEpUnregister", 1436U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "RpcMgmtInqComTimeout", 1437U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcMgmtInqDefaultProtectLevel", 1438U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcMgmtInqDefaultProtectLevel", 1438U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "RpcMgmtInqIfIds", 1439U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "RpcMgmtInqServerPrincNameA", 1440U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "RpcMgmtInqServerPrincNameW", 1441U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "RpcMgmtInqStats", 1442U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcMgmtIsServerListening", 1443U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcMgmtSetAuthorizationFn", 1444U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcMgmtSetCancelTimeout", 1445U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcMgmtSetComTimeout", 1446U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcMgmtSetServerStackSize", 1447U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcMgmtStatsVectorFree", 1448U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcMgmtStopServerListening", 1449U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcMgmtWaitServerListen", 1450U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "RpcMgmtInqStats", 1442U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcMgmtIsServerListening", 1443U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcMgmtSetAuthorizationFn", 1444U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcMgmtSetCancelTimeout", 1445U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcMgmtSetComTimeout", 1446U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcMgmtSetServerStackSize", 1447U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcMgmtStatsVectorFree", 1448U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcMgmtStopServerListening", 1449U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcMgmtWaitServerListen", 1450U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
     ExportDescriptor{ "RpcNetworkInqProtseqsA", 1451U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "RpcNetworkInqProtseqsW", 1452U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcNetworkIsProtseqValidA", 1453U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcNetworkIsProtseqValidW", 1454U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcNetworkIsProtseqValidA", 1453U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcNetworkIsProtseqValidW", 1454U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "RpcNsBindingInqEntryNameA", 1455U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "RpcNsBindingInqEntryNameW", 1456U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "RpcObjectInqType", 1457U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
@@ -491,16 +491,16 @@ inline constexpr std::array<ExportDescriptor, 557U> kExports{{
     ExportDescriptor{ "RpcObjectSetType", 1459U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "RpcProtseqVectorFreeA", 1460U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "RpcProtseqVectorFreeW", 1461U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcRaiseException", 1462U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcRevertContainerImpersonation", 1463U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "RpcRevertToSelf", 1464U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "RpcRevertToSelfEx", 1465U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcServerCompleteSecurityCallback", 1466U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcServerInqBindingHandle", 1467U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcRaiseException", 1462U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcRevertContainerImpersonation", 1463U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "RpcRevertToSelf", 1464U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "RpcRevertToSelfEx", 1465U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcServerCompleteSecurityCallback", 1466U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcServerInqBindingHandle", 1467U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "RpcServerInqBindings", 1468U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "RpcServerInqBindingsEx", 1469U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcServerInqCallAttributesA", 1470U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcServerInqCallAttributesW", 1471U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcServerInqCallAttributesA", 1470U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcServerInqCallAttributesW", 1471U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "RpcServerInqDefaultPrincNameA", 1472U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "RpcServerInqDefaultPrincNameW", 1473U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "RpcServerInqIf", 1474U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
@@ -510,18 +510,18 @@ inline constexpr std::array<ExportDescriptor, 557U> kExports{{
     ExportDescriptor{ "RpcServerInterfaceGroupCreateW", 1478U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
     ExportDescriptor{ "RpcServerInterfaceGroupDeactivate", 1479U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "RpcServerInterfaceGroupInqBindings", 1480U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcServerListen", 1481U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "RpcServerListen", 1481U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "RpcServerRegisterAuthInfoA", 1482U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "RpcServerRegisterAuthInfoW", 1483U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "RpcServerRegisterIf", 1484U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "RpcServerRegisterIf2", 1485U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "RpcServerRegisterIf2", 1485U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
     ExportDescriptor{ "RpcServerRegisterIf3", 1486U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
     ExportDescriptor{ "RpcServerRegisterIfEx", 1487U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "RpcServerSubscribeForNotification", 1488U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "RpcServerTestCancel", 1489U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcServerSubscribeForNotification", 1488U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "RpcServerTestCancel", 1489U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "RpcServerUnregisterIf", 1490U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "RpcServerUnregisterIfEx", 1491U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "RpcServerUnsubscribeForNotification", 1492U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "RpcServerUnsubscribeForNotification", 1492U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "RpcServerUseAllProtseqs", 1493U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "RpcServerUseAllProtseqsEx", 1494U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "RpcServerUseAllProtseqsIf", 1495U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
@@ -538,38 +538,38 @@ inline constexpr std::array<ExportDescriptor, 557U> kExports{{
     ExportDescriptor{ "RpcServerUseProtseqIfExW", 1506U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "RpcServerUseProtseqIfW", 1507U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "RpcServerUseProtseqW", 1508U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "RpcServerYield", 1509U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "RpcSmAllocate", 1510U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcSmClientFree", 1511U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcSmDestroyClientContext", 1512U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcSmDisableAllocate", 1513U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "RpcSmEnableAllocate", 1514U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "RpcSmFree", 1515U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcSmGetThreadHandle", 1516U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcSmSetClientAllocFree", 1517U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcSmSetThreadHandle", 1518U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcSmSwapClientAllocFree", 1519U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "RpcSsAllocate", 1520U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcSsContextLockExclusive", 1521U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcSsContextLockShared", 1522U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcSsDestroyClientContext", 1523U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcSsDisableAllocate", 1524U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "RpcSsDontSerializeContext", 1525U, ExportKind::Forwarded, DocStatus::Undocumented, 26100U, 0, true, "RPCRT4.I_RpcSsDontSerializeContext", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "RpcSsEnableAllocate", 1526U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "RpcSsFree", 1527U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcServerYield", 1509U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "RpcSmAllocate", 1510U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcSmClientFree", 1511U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcSmDestroyClientContext", 1512U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcSmDisableAllocate", 1513U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "RpcSmEnableAllocate", 1514U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "RpcSmFree", 1515U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcSmGetThreadHandle", 1516U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcSmSetClientAllocFree", 1517U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcSmSetThreadHandle", 1518U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcSmSwapClientAllocFree", 1519U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "RpcSsAllocate", 1520U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcSsContextLockExclusive", 1521U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcSsContextLockShared", 1522U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcSsDestroyClientContext", 1523U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcSsDisableAllocate", 1524U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "RpcSsDontSerializeContext", 1525U, ExportKind::Forwarded, DocStatus::Documented, 26100U, 0, true, "RPCRT4.I_RpcSsDontSerializeContext", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "RpcSsEnableAllocate", 1526U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "RpcSsFree", 1527U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "RpcSsGetContextBinding", 1528U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcSsGetThreadHandle", 1529U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "RpcSsSetClientAllocFree", 1530U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcSsSetThreadHandle", 1531U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcSsSwapClientAllocFree", 1532U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "RpcSsGetThreadHandle", 1529U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "RpcSsSetClientAllocFree", 1530U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcSsSetThreadHandle", 1531U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcSsSwapClientAllocFree", 1532U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "RpcStringBindingComposeA", 1533U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "RpcStringBindingComposeW", 1534U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "RpcStringBindingParseA", 1535U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "RpcStringBindingParseW", 1536U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "RpcStringFreeA", 1537U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "RpcStringFreeW", 1538U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcTestCancel", 1539U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "RpcUserFree", 1540U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcTestCancel", 1539U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "RpcUserFree", 1540U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "SimpleTypeAlignment", 1541U, ExportKind::Data, DocStatus::Undocumented, 26100U, -1, false, "", "General", AbiSource::PeDataExport, -1, false },
     ExportDescriptor{ "SimpleTypeBufferSize", 1542U, ExportKind::Data, DocStatus::Undocumented, 26100U, -1, false, "", "General", AbiSource::PeDataExport, -1, false },
     ExportDescriptor{ "SimpleTypeMemorySize", 1543U, ExportKind::Data, DocStatus::Undocumented, 26100U, -1, false, "", "General", AbiSource::PeDataExport, -1, false },
@@ -981,13 +981,13 @@ using TFnI_RpcBCacheFree = void(CBNT_WINAPI*)(void* context);
     return {};
 }
 /// @brief Dynamic wrapper for `I_RpcBindingCopy` (ord=1045 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnI_RpcBindingCopy = std::int32_t(CBNT_WINAPI*)(void* sourceBinding, void* destinationBinding);
+using TFnI_RpcBindingCopy = std::int32_t(CBNT_WINAPI*)(void* sourceBinding, void** destinationBinding);
 [[nodiscard]] inline std::expected<TFnI_RpcBindingCopy, LoadError> ResolveI_RpcBindingCopy() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnI_RpcBindingCopy>(s_cache, ModuleName, "I_RpcBindingCopy");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeI_RpcBindingCopy(void* sourceBinding, void* destinationBinding) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeI_RpcBindingCopy(void* sourceBinding, void** destinationBinding) noexcept
 {
     const auto fn = ResolveI_RpcBindingCopy();
     if (!fn)
@@ -997,13 +997,13 @@ using TFnI_RpcBindingCopy = std::int32_t(CBNT_WINAPI*)(void* sourceBinding, void
     return (*fn)(sourceBinding, destinationBinding);
 }
 /// @brief Dynamic wrapper for `I_RpcBindingCreateNP` (ord=1046 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnI_RpcBindingCreateNP = std::int32_t(CBNT_WINAPI*)(std::uint16_t* serverName, std::uint16_t* serviceName, std::uint16_t* networkOptions, void* binding);
+using TFnI_RpcBindingCreateNP = std::int32_t(CBNT_WINAPI*)(std::uint16_t* serverName, std::uint16_t* serviceName, std::uint16_t* networkOptions, void** binding);
 [[nodiscard]] inline std::expected<TFnI_RpcBindingCreateNP, LoadError> ResolveI_RpcBindingCreateNP() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnI_RpcBindingCreateNP>(s_cache, ModuleName, "I_RpcBindingCreateNP");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeI_RpcBindingCreateNP(std::uint16_t* serverName, std::uint16_t* serviceName, std::uint16_t* networkOptions, void* binding) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeI_RpcBindingCreateNP(std::uint16_t* serverName, std::uint16_t* serviceName, std::uint16_t* networkOptions, void** binding) noexcept
 {
     const auto fn = ResolveI_RpcBindingCreateNP();
     if (!fn)
@@ -2020,13 +2020,13 @@ using TFnI_RpcRecordCalloutFailure = void(CBNT_WINAPI*)(std::int32_t rpcStatus, 
     return {};
 }
 /// @brief Dynamic wrapper for `I_RpcRequestMutex` (ord=1100 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnI_RpcRequestMutex = void(CBNT_WINAPI*)(void* mutex);
+using TFnI_RpcRequestMutex = void(CBNT_WINAPI*)(void** mutex);
 [[nodiscard]] inline std::expected<TFnI_RpcRequestMutex, LoadError> ResolveI_RpcRequestMutex() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnI_RpcRequestMutex>(s_cache, ModuleName, "I_RpcRequestMutex");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeI_RpcRequestMutex(void* mutex) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeI_RpcRequestMutex(void** mutex) noexcept
 {
     const auto fn = ResolveI_RpcRequestMutex();
     if (!fn)
@@ -2729,13 +2729,13 @@ using TFnMesBufferHandleReset = std::int32_t(CBNT_WINAPI*)(void* handle, std::ui
     return (*fn)(handle, handleStyle, operation, pBuffer, bufferSize, pEncodedSize);
 }
 /// @brief Dynamic wrapper for `MesDecodeBufferHandleCreate` (ord=1142 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnMesDecodeBufferHandleCreate = std::int32_t(CBNT_WINAPI*)(char* buffer, std::uint32_t bufferSize, void* pHandle);
+using TFnMesDecodeBufferHandleCreate = std::int32_t(CBNT_WINAPI*)(char* buffer, std::uint32_t bufferSize, void** pHandle);
 [[nodiscard]] inline std::expected<TFnMesDecodeBufferHandleCreate, LoadError> ResolveMesDecodeBufferHandleCreate() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnMesDecodeBufferHandleCreate>(s_cache, ModuleName, "MesDecodeBufferHandleCreate");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeMesDecodeBufferHandleCreate(char* buffer, std::uint32_t bufferSize, void* pHandle) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeMesDecodeBufferHandleCreate(char* buffer, std::uint32_t bufferSize, void** pHandle) noexcept
 {
     const auto fn = ResolveMesDecodeBufferHandleCreate();
     if (!fn)
@@ -2745,13 +2745,13 @@ using TFnMesDecodeBufferHandleCreate = std::int32_t(CBNT_WINAPI*)(char* buffer, 
     return (*fn)(buffer, bufferSize, pHandle);
 }
 /// @brief Dynamic wrapper for `MesDecodeIncrementalHandleCreate` (ord=1143 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnMesDecodeIncrementalHandleCreate = std::int32_t(CBNT_WINAPI*)(void* userState, void* readFn, void* pHandle);
+using TFnMesDecodeIncrementalHandleCreate = std::int32_t(CBNT_WINAPI*)(void* userState, void* readFn, void** pHandle);
 [[nodiscard]] inline std::expected<TFnMesDecodeIncrementalHandleCreate, LoadError> ResolveMesDecodeIncrementalHandleCreate() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnMesDecodeIncrementalHandleCreate>(s_cache, ModuleName, "MesDecodeIncrementalHandleCreate");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeMesDecodeIncrementalHandleCreate(void* userState, void* readFn, void* pHandle) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeMesDecodeIncrementalHandleCreate(void* userState, void* readFn, void** pHandle) noexcept
 {
     const auto fn = ResolveMesDecodeIncrementalHandleCreate();
     if (!fn)
@@ -2761,13 +2761,13 @@ using TFnMesDecodeIncrementalHandleCreate = std::int32_t(CBNT_WINAPI*)(void* use
     return (*fn)(userState, readFn, pHandle);
 }
 /// @brief Dynamic wrapper for `MesEncodeDynBufferHandleCreate` (ord=1144 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnMesEncodeDynBufferHandleCreate = std::int32_t(CBNT_WINAPI*)(char** pBuffer, std::uint32_t* pEncodedSize, void* pHandle);
+using TFnMesEncodeDynBufferHandleCreate = std::int32_t(CBNT_WINAPI*)(char** pBuffer, std::uint32_t* pEncodedSize, void** pHandle);
 [[nodiscard]] inline std::expected<TFnMesEncodeDynBufferHandleCreate, LoadError> ResolveMesEncodeDynBufferHandleCreate() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnMesEncodeDynBufferHandleCreate>(s_cache, ModuleName, "MesEncodeDynBufferHandleCreate");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeMesEncodeDynBufferHandleCreate(char** pBuffer, std::uint32_t* pEncodedSize, void* pHandle) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeMesEncodeDynBufferHandleCreate(char** pBuffer, std::uint32_t* pEncodedSize, void** pHandle) noexcept
 {
     const auto fn = ResolveMesEncodeDynBufferHandleCreate();
     if (!fn)
@@ -2777,13 +2777,13 @@ using TFnMesEncodeDynBufferHandleCreate = std::int32_t(CBNT_WINAPI*)(char** pBuf
     return (*fn)(pBuffer, pEncodedSize, pHandle);
 }
 /// @brief Dynamic wrapper for `MesEncodeFixedBufferHandleCreate` (ord=1145 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnMesEncodeFixedBufferHandleCreate = std::int32_t(CBNT_WINAPI*)(char* pBuffer, std::uint32_t bufferSize, std::uint32_t* pEncodedSize, void* pHandle);
+using TFnMesEncodeFixedBufferHandleCreate = std::int32_t(CBNT_WINAPI*)(char* pBuffer, std::uint32_t bufferSize, std::uint32_t* pEncodedSize, void** pHandle);
 [[nodiscard]] inline std::expected<TFnMesEncodeFixedBufferHandleCreate, LoadError> ResolveMesEncodeFixedBufferHandleCreate() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnMesEncodeFixedBufferHandleCreate>(s_cache, ModuleName, "MesEncodeFixedBufferHandleCreate");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeMesEncodeFixedBufferHandleCreate(char* pBuffer, std::uint32_t bufferSize, std::uint32_t* pEncodedSize, void* pHandle) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeMesEncodeFixedBufferHandleCreate(char* pBuffer, std::uint32_t bufferSize, std::uint32_t* pEncodedSize, void** pHandle) noexcept
 {
     const auto fn = ResolveMesEncodeFixedBufferHandleCreate();
     if (!fn)
@@ -2793,13 +2793,13 @@ using TFnMesEncodeFixedBufferHandleCreate = std::int32_t(CBNT_WINAPI*)(char* pBu
     return (*fn)(pBuffer, bufferSize, pEncodedSize, pHandle);
 }
 /// @brief Dynamic wrapper for `MesEncodeIncrementalHandleCreate` (ord=1146 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnMesEncodeIncrementalHandleCreate = std::int32_t(CBNT_WINAPI*)(void* userState, void* allocFn, void* writeFn, void* pHandle);
+using TFnMesEncodeIncrementalHandleCreate = std::int32_t(CBNT_WINAPI*)(void* userState, void* allocFn, void* writeFn, void** pHandle);
 [[nodiscard]] inline std::expected<TFnMesEncodeIncrementalHandleCreate, LoadError> ResolveMesEncodeIncrementalHandleCreate() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnMesEncodeIncrementalHandleCreate>(s_cache, ModuleName, "MesEncodeIncrementalHandleCreate");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeMesEncodeIncrementalHandleCreate(void* userState, void* allocFn, void* writeFn, void* pHandle) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeMesEncodeIncrementalHandleCreate(void* userState, void* allocFn, void* writeFn, void** pHandle) noexcept
 {
     const auto fn = ResolveMesEncodeIncrementalHandleCreate();
     if (!fn)
@@ -2890,13 +2890,13 @@ using TFnNDRCContextMarshall = void(CBNT_WINAPI*)(void* CContext, void* pBuff);
     return {};
 }
 /// @brief Dynamic wrapper for `NDRCContextUnmarshall` (ord=1152 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnNDRCContextUnmarshall = void(CBNT_WINAPI*)(void* pCContext, void* hBinding, void* pBuff, std::uint32_t dataRepresentation);
+using TFnNDRCContextUnmarshall = void(CBNT_WINAPI*)(void** pCContext, void* hBinding, void* pBuff, std::uint32_t dataRepresentation);
 [[nodiscard]] inline std::expected<TFnNDRCContextUnmarshall, LoadError> ResolveNDRCContextUnmarshall() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnNDRCContextUnmarshall>(s_cache, ModuleName, "NDRCContextUnmarshall");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeNDRCContextUnmarshall(void* pCContext, void* hBinding, void* pBuff, std::uint32_t dataRepresentation) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeNDRCContextUnmarshall(void** pCContext, void* hBinding, void* pBuff, std::uint32_t dataRepresentation) noexcept
 {
     const auto fn = ResolveNDRCContextUnmarshall();
     if (!fn)
@@ -3306,13 +3306,13 @@ using TFnNdrClientContextMarshall = void(CBNT_WINAPI*)(void* pStubMsg, void* con
     return {};
 }
 /// @brief Dynamic wrapper for `NdrClientContextUnmarshall` (ord=1177 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnNdrClientContextUnmarshall = void(CBNT_WINAPI*)(void* pStubMsg, void* pContextHandle, void* bindHandle);
+using TFnNdrClientContextUnmarshall = void(CBNT_WINAPI*)(void* pStubMsg, void** pContextHandle, void* bindHandle);
 [[nodiscard]] inline std::expected<TFnNdrClientContextUnmarshall, LoadError> ResolveNdrClientContextUnmarshall() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnNdrClientContextUnmarshall>(s_cache, ModuleName, "NdrClientContextUnmarshall");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeNdrClientContextUnmarshall(void* pStubMsg, void* pContextHandle, void* bindHandle) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeNdrClientContextUnmarshall(void* pStubMsg, void** pContextHandle, void* bindHandle) noexcept
 {
     const auto fn = ResolveNdrClientContextUnmarshall();
     if (!fn)
@@ -5149,13 +5149,13 @@ using TFnNdrNsGetBuffer = std::uint8_t*(CBNT_WINAPI*)(void* pStubMsg, std::uint3
     return (*fn)(pStubMsg, bufferLength, handle);
 }
 /// @brief Dynamic wrapper for `NdrNsSendReceive` (ord=1285 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnNdrNsSendReceive = std::uint8_t*(CBNT_WINAPI*)(void* pStubMsg, std::uint8_t* pBufferEnd, void* pAutoHandle);
+using TFnNdrNsSendReceive = std::uint8_t*(CBNT_WINAPI*)(void* pStubMsg, std::uint8_t* pBufferEnd, void** pAutoHandle);
 [[nodiscard]] inline std::expected<TFnNdrNsSendReceive, LoadError> ResolveNdrNsSendReceive() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnNdrNsSendReceive>(s_cache, ModuleName, "NdrNsSendReceive");
 }
-[[nodiscard]] inline std::expected<std::uint8_t*, LoadError> InvokeNdrNsSendReceive(void* pStubMsg, std::uint8_t* pBufferEnd, void* pAutoHandle) noexcept
+[[nodiscard]] inline std::expected<std::uint8_t*, LoadError> InvokeNdrNsSendReceive(void* pStubMsg, std::uint8_t* pBufferEnd, void** pAutoHandle) noexcept
 {
     const auto fn = ResolveNdrNsSendReceive();
     if (!fn)
@@ -6639,13 +6639,13 @@ using TFnRpcBindingBind = std::int32_t(CBNT_WINAPI*)(void* pAsync, void* binding
     return (*fn)(pAsync, binding, ifSpec);
 }
 /// @brief Dynamic wrapper for `RpcBindingCopy` (ord=1375 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnRpcBindingCopy = std::int32_t(CBNT_WINAPI*)(void* sourceBinding, void* destinationBinding);
+using TFnRpcBindingCopy = std::int32_t(CBNT_WINAPI*)(void* sourceBinding, void** destinationBinding);
 [[nodiscard]] inline std::expected<TFnRpcBindingCopy, LoadError> ResolveRpcBindingCopy() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcBindingCopy>(s_cache, ModuleName, "RpcBindingCopy");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingCopy(void* sourceBinding, void* destinationBinding) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingCopy(void* sourceBinding, void** destinationBinding) noexcept
 {
     const auto fn = ResolveRpcBindingCopy();
     if (!fn)
@@ -6655,13 +6655,13 @@ using TFnRpcBindingCopy = std::int32_t(CBNT_WINAPI*)(void* sourceBinding, void* 
     return (*fn)(sourceBinding, destinationBinding);
 }
 /// @brief Dynamic wrapper for `RpcBindingCreateA` (ord=1376 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnRpcBindingCreateA = std::int32_t(CBNT_WINAPI*)(void* context, void* security, void* options, void* binding);
+using TFnRpcBindingCreateA = std::int32_t(CBNT_WINAPI*)(void* context, void* security, void* options, void** binding);
 [[nodiscard]] inline std::expected<TFnRpcBindingCreateA, LoadError> ResolveRpcBindingCreateA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcBindingCreateA>(s_cache, ModuleName, "RpcBindingCreateA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingCreateA(void* context, void* security, void* options, void* binding) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingCreateA(void* context, void* security, void* options, void** binding) noexcept
 {
     const auto fn = ResolveRpcBindingCreateA();
     if (!fn)
@@ -6671,13 +6671,13 @@ using TFnRpcBindingCreateA = std::int32_t(CBNT_WINAPI*)(void* context, void* sec
     return (*fn)(context, security, options, binding);
 }
 /// @brief Dynamic wrapper for `RpcBindingCreateW` (ord=1377 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnRpcBindingCreateW = std::int32_t(CBNT_WINAPI*)(void* context, void* security, void* options, void* binding);
+using TFnRpcBindingCreateW = std::int32_t(CBNT_WINAPI*)(void* context, void* security, void* options, void** binding);
 [[nodiscard]] inline std::expected<TFnRpcBindingCreateW, LoadError> ResolveRpcBindingCreateW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcBindingCreateW>(s_cache, ModuleName, "RpcBindingCreateW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingCreateW(void* context, void* security, void* options, void* binding) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingCreateW(void* context, void* security, void* options, void** binding) noexcept
 {
     const auto fn = ResolveRpcBindingCreateW();
     if (!fn)
@@ -6687,13 +6687,13 @@ using TFnRpcBindingCreateW = std::int32_t(CBNT_WINAPI*)(void* context, void* sec
     return (*fn)(context, security, options, binding);
 }
 /// @brief Dynamic wrapper for `RpcBindingFree` (ord=1378 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnRpcBindingFree = std::int32_t(CBNT_WINAPI*)(void* binding);
+using TFnRpcBindingFree = std::int32_t(CBNT_WINAPI*)(void** binding);
 [[nodiscard]] inline std::expected<TFnRpcBindingFree, LoadError> ResolveRpcBindingFree() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcBindingFree>(s_cache, ModuleName, "RpcBindingFree");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingFree(void* binding) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingFree(void** binding) noexcept
 {
     const auto fn = ResolveRpcBindingFree();
     if (!fn)
@@ -6703,13 +6703,13 @@ using TFnRpcBindingFree = std::int32_t(CBNT_WINAPI*)(void* binding);
     return (*fn)(binding);
 }
 /// @brief Dynamic wrapper for `RpcBindingFromStringBindingA` (ord=1379 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnRpcBindingFromStringBindingA = std::int32_t(CBNT_WINAPI*)(std::uint8_t* stringBinding, void* binding);
+using TFnRpcBindingFromStringBindingA = std::int32_t(CBNT_WINAPI*)(std::uint8_t* stringBinding, void** binding);
 [[nodiscard]] inline std::expected<TFnRpcBindingFromStringBindingA, LoadError> ResolveRpcBindingFromStringBindingA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcBindingFromStringBindingA>(s_cache, ModuleName, "RpcBindingFromStringBindingA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingFromStringBindingA(std::uint8_t* stringBinding, void* binding) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingFromStringBindingA(std::uint8_t* stringBinding, void** binding) noexcept
 {
     const auto fn = ResolveRpcBindingFromStringBindingA();
     if (!fn)
@@ -6719,13 +6719,13 @@ using TFnRpcBindingFromStringBindingA = std::int32_t(CBNT_WINAPI*)(std::uint8_t*
     return (*fn)(stringBinding, binding);
 }
 /// @brief Dynamic wrapper for `RpcBindingFromStringBindingW` (ord=1380 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnRpcBindingFromStringBindingW = std::int32_t(CBNT_WINAPI*)(std::uint16_t* stringBinding, void* binding);
+using TFnRpcBindingFromStringBindingW = std::int32_t(CBNT_WINAPI*)(std::uint16_t* stringBinding, void** binding);
 [[nodiscard]] inline std::expected<TFnRpcBindingFromStringBindingW, LoadError> ResolveRpcBindingFromStringBindingW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcBindingFromStringBindingW>(s_cache, ModuleName, "RpcBindingFromStringBindingW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingFromStringBindingW(std::uint16_t* stringBinding, void* binding) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingFromStringBindingW(std::uint16_t* stringBinding, void** binding) noexcept
 {
     const auto fn = ResolveRpcBindingFromStringBindingW();
     if (!fn)
@@ -6735,13 +6735,13 @@ using TFnRpcBindingFromStringBindingW = std::int32_t(CBNT_WINAPI*)(std::uint16_t
     return (*fn)(stringBinding, binding);
 }
 /// @brief Dynamic wrapper for `RpcBindingInqAuthClientA` (ord=1381 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnRpcBindingInqAuthClientA = std::int32_t(CBNT_WINAPI*)(void* clientBinding, void* privs, void* serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc);
+using TFnRpcBindingInqAuthClientA = std::int32_t(CBNT_WINAPI*)(void* clientBinding, void** privs, std::uint8_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc);
 [[nodiscard]] inline std::expected<TFnRpcBindingInqAuthClientA, LoadError> ResolveRpcBindingInqAuthClientA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcBindingInqAuthClientA>(s_cache, ModuleName, "RpcBindingInqAuthClientA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingInqAuthClientA(void* clientBinding, void* privs, void* serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingInqAuthClientA(void* clientBinding, void** privs, std::uint8_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc) noexcept
 {
     const auto fn = ResolveRpcBindingInqAuthClientA();
     if (!fn)
@@ -6751,13 +6751,13 @@ using TFnRpcBindingInqAuthClientA = std::int32_t(CBNT_WINAPI*)(void* clientBindi
     return (*fn)(clientBinding, privs, serverPrincName, authnLevel, authnSvc, authzSvc);
 }
 /// @brief Dynamic wrapper for `RpcBindingInqAuthClientExA` (ord=1382 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnRpcBindingInqAuthClientExA = std::int32_t(CBNT_WINAPI*)(void* clientBinding, void* privs, std::uint8_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc, std::uint32_t flags);
+using TFnRpcBindingInqAuthClientExA = std::int32_t(CBNT_WINAPI*)(void* clientBinding, void** privs, std::uint8_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc, std::uint32_t flags);
 [[nodiscard]] inline std::expected<TFnRpcBindingInqAuthClientExA, LoadError> ResolveRpcBindingInqAuthClientExA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcBindingInqAuthClientExA>(s_cache, ModuleName, "RpcBindingInqAuthClientExA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingInqAuthClientExA(void* clientBinding, void* privs, std::uint8_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingInqAuthClientExA(void* clientBinding, void** privs, std::uint8_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc, std::uint32_t flags) noexcept
 {
     const auto fn = ResolveRpcBindingInqAuthClientExA();
     if (!fn)
@@ -6767,13 +6767,13 @@ using TFnRpcBindingInqAuthClientExA = std::int32_t(CBNT_WINAPI*)(void* clientBin
     return (*fn)(clientBinding, privs, serverPrincName, authnLevel, authnSvc, authzSvc, flags);
 }
 /// @brief Dynamic wrapper for `RpcBindingInqAuthClientExW` (ord=1383 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnRpcBindingInqAuthClientExW = std::int32_t(CBNT_WINAPI*)(void* clientBinding, void* privs, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc, std::uint32_t flags);
+using TFnRpcBindingInqAuthClientExW = std::int32_t(CBNT_WINAPI*)(void* clientBinding, void** privs, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc, std::uint32_t flags);
 [[nodiscard]] inline std::expected<TFnRpcBindingInqAuthClientExW, LoadError> ResolveRpcBindingInqAuthClientExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcBindingInqAuthClientExW>(s_cache, ModuleName, "RpcBindingInqAuthClientExW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingInqAuthClientExW(void* clientBinding, void* privs, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingInqAuthClientExW(void* clientBinding, void** privs, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc, std::uint32_t flags) noexcept
 {
     const auto fn = ResolveRpcBindingInqAuthClientExW();
     if (!fn)
@@ -6783,13 +6783,13 @@ using TFnRpcBindingInqAuthClientExW = std::int32_t(CBNT_WINAPI*)(void* clientBin
     return (*fn)(clientBinding, privs, serverPrincName, authnLevel, authnSvc, authzSvc, flags);
 }
 /// @brief Dynamic wrapper for `RpcBindingInqAuthClientW` (ord=1384 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnRpcBindingInqAuthClientW = std::int32_t(CBNT_WINAPI*)(void* clientBinding, void* privs, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc);
+using TFnRpcBindingInqAuthClientW = std::int32_t(CBNT_WINAPI*)(void* clientBinding, void** privs, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc);
 [[nodiscard]] inline std::expected<TFnRpcBindingInqAuthClientW, LoadError> ResolveRpcBindingInqAuthClientW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcBindingInqAuthClientW>(s_cache, ModuleName, "RpcBindingInqAuthClientW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingInqAuthClientW(void* clientBinding, void* privs, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingInqAuthClientW(void* clientBinding, void** privs, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc) noexcept
 {
     const auto fn = ResolveRpcBindingInqAuthClientW();
     if (!fn)
@@ -6799,13 +6799,13 @@ using TFnRpcBindingInqAuthClientW = std::int32_t(CBNT_WINAPI*)(void* clientBindi
     return (*fn)(clientBinding, privs, serverPrincName, authnLevel, authnSvc, authzSvc);
 }
 /// @brief Dynamic wrapper for `RpcBindingInqAuthInfoA` (ord=1385 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnRpcBindingInqAuthInfoA = std::int32_t(CBNT_WINAPI*)(void* binding, void* serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void* authIdentity, std::uint32_t* authzSvc);
+using TFnRpcBindingInqAuthInfoA = std::int32_t(CBNT_WINAPI*)(void* binding, std::uint8_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void** authIdentity, std::uint32_t* authzSvc);
 [[nodiscard]] inline std::expected<TFnRpcBindingInqAuthInfoA, LoadError> ResolveRpcBindingInqAuthInfoA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcBindingInqAuthInfoA>(s_cache, ModuleName, "RpcBindingInqAuthInfoA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingInqAuthInfoA(void* binding, void* serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void* authIdentity, std::uint32_t* authzSvc) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingInqAuthInfoA(void* binding, std::uint8_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void** authIdentity, std::uint32_t* authzSvc) noexcept
 {
     const auto fn = ResolveRpcBindingInqAuthInfoA();
     if (!fn)
@@ -6815,13 +6815,13 @@ using TFnRpcBindingInqAuthInfoA = std::int32_t(CBNT_WINAPI*)(void* binding, void
     return (*fn)(binding, serverPrincName, authnLevel, authnSvc, authIdentity, authzSvc);
 }
 /// @brief Dynamic wrapper for `RpcBindingInqAuthInfoExA` (ord=1386 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnRpcBindingInqAuthInfoExA = std::int32_t(CBNT_WINAPI*)(void* binding, std::uint8_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void* authIdentity, std::uint32_t* authzSvc, std::uint32_t rpcQosVersion, void* securityQOS);
+using TFnRpcBindingInqAuthInfoExA = std::int32_t(CBNT_WINAPI*)(void* binding, std::uint8_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void** authIdentity, std::uint32_t* authzSvc, std::uint32_t rpcQosVersion, void* securityQOS);
 [[nodiscard]] inline std::expected<TFnRpcBindingInqAuthInfoExA, LoadError> ResolveRpcBindingInqAuthInfoExA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcBindingInqAuthInfoExA>(s_cache, ModuleName, "RpcBindingInqAuthInfoExA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingInqAuthInfoExA(void* binding, std::uint8_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void* authIdentity, std::uint32_t* authzSvc, std::uint32_t rpcQosVersion, void* securityQOS) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingInqAuthInfoExA(void* binding, std::uint8_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void** authIdentity, std::uint32_t* authzSvc, std::uint32_t rpcQosVersion, void* securityQOS) noexcept
 {
     const auto fn = ResolveRpcBindingInqAuthInfoExA();
     if (!fn)
@@ -6831,13 +6831,13 @@ using TFnRpcBindingInqAuthInfoExA = std::int32_t(CBNT_WINAPI*)(void* binding, st
     return (*fn)(binding, serverPrincName, authnLevel, authnSvc, authIdentity, authzSvc, rpcQosVersion, securityQOS);
 }
 /// @brief Dynamic wrapper for `RpcBindingInqAuthInfoExW` (ord=1387 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnRpcBindingInqAuthInfoExW = std::int32_t(CBNT_WINAPI*)(void* binding, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void* authIdentity, std::uint32_t* authzSvc, std::uint32_t rpcQosVersion, void* securityQOS);
+using TFnRpcBindingInqAuthInfoExW = std::int32_t(CBNT_WINAPI*)(void* binding, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void** authIdentity, std::uint32_t* authzSvc, std::uint32_t rpcQosVersion, void* securityQOS);
 [[nodiscard]] inline std::expected<TFnRpcBindingInqAuthInfoExW, LoadError> ResolveRpcBindingInqAuthInfoExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcBindingInqAuthInfoExW>(s_cache, ModuleName, "RpcBindingInqAuthInfoExW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingInqAuthInfoExW(void* binding, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void* authIdentity, std::uint32_t* authzSvc, std::uint32_t rpcQosVersion, void* securityQOS) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingInqAuthInfoExW(void* binding, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void** authIdentity, std::uint32_t* authzSvc, std::uint32_t rpcQosVersion, void* securityQOS) noexcept
 {
     const auto fn = ResolveRpcBindingInqAuthInfoExW();
     if (!fn)
@@ -6847,13 +6847,13 @@ using TFnRpcBindingInqAuthInfoExW = std::int32_t(CBNT_WINAPI*)(void* binding, st
     return (*fn)(binding, serverPrincName, authnLevel, authnSvc, authIdentity, authzSvc, rpcQosVersion, securityQOS);
 }
 /// @brief Dynamic wrapper for `RpcBindingInqAuthInfoW` (ord=1388 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnRpcBindingInqAuthInfoW = std::int32_t(CBNT_WINAPI*)(void* binding, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void* authIdentity, std::uint32_t* authzSvc);
+using TFnRpcBindingInqAuthInfoW = std::int32_t(CBNT_WINAPI*)(void* binding, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void** authIdentity, std::uint32_t* authzSvc);
 [[nodiscard]] inline std::expected<TFnRpcBindingInqAuthInfoW, LoadError> ResolveRpcBindingInqAuthInfoW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcBindingInqAuthInfoW>(s_cache, ModuleName, "RpcBindingInqAuthInfoW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingInqAuthInfoW(void* binding, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void* authIdentity, std::uint32_t* authzSvc) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingInqAuthInfoW(void* binding, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void** authIdentity, std::uint32_t* authzSvc) noexcept
 {
     const auto fn = ResolveRpcBindingInqAuthInfoW();
     if (!fn)
@@ -6927,13 +6927,13 @@ using TFnRpcBindingReset = std::int32_t(CBNT_WINAPI*)(void* binding);
     return (*fn)(binding);
 }
 /// @brief Dynamic wrapper for `RpcBindingServerFromClient` (ord=1393 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnRpcBindingServerFromClient = std::int32_t(CBNT_WINAPI*)(void* clientBinding, void* serverBinding);
+using TFnRpcBindingServerFromClient = std::int32_t(CBNT_WINAPI*)(void* clientBinding, void** serverBinding);
 [[nodiscard]] inline std::expected<TFnRpcBindingServerFromClient, LoadError> ResolveRpcBindingServerFromClient() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcBindingServerFromClient>(s_cache, ModuleName, "RpcBindingServerFromClient");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingServerFromClient(void* clientBinding, void* serverBinding) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingServerFromClient(void* clientBinding, void** serverBinding) noexcept
 {
     const auto fn = ResolveRpcBindingServerFromClient();
     if (!fn)
@@ -7039,13 +7039,13 @@ using TFnRpcBindingSetOption = std::int32_t(CBNT_WINAPI*)(void* hBinding, std::u
     return (*fn)(hBinding, option, optionValue);
 }
 /// @brief Dynamic wrapper for `RpcBindingToStringBindingA` (ord=1400 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnRpcBindingToStringBindingA = std::int32_t(CBNT_WINAPI*)(void* binding, void* stringBinding);
+using TFnRpcBindingToStringBindingA = std::int32_t(CBNT_WINAPI*)(void* binding, std::uint8_t** stringBinding);
 [[nodiscard]] inline std::expected<TFnRpcBindingToStringBindingA, LoadError> ResolveRpcBindingToStringBindingA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcBindingToStringBindingA>(s_cache, ModuleName, "RpcBindingToStringBindingA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingToStringBindingA(void* binding, void* stringBinding) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingToStringBindingA(void* binding, std::uint8_t** stringBinding) noexcept
 {
     const auto fn = ResolveRpcBindingToStringBindingA();
     if (!fn)
@@ -7392,13 +7392,13 @@ using TFnRpcErrorResetEnumeration = std::int32_t(CBNT_WINAPI*)(void* enumHandle)
     return (*fn)(enumHandle);
 }
 /// @brief Dynamic wrapper for `RpcErrorSaveErrorInfo` (ord=1421 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
-using TFnRpcErrorSaveErrorInfo = std::int32_t(CBNT_WINAPI*)(void* enumHandle, void* errorBlob, std::size_t* blobSize);
+using TFnRpcErrorSaveErrorInfo = std::int32_t(CBNT_WINAPI*)(void* enumHandle, void** errorBlob, std::size_t* blobSize);
 [[nodiscard]] inline std::expected<TFnRpcErrorSaveErrorInfo, LoadError> ResolveRpcErrorSaveErrorInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcErrorSaveErrorInfo>(s_cache, ModuleName, "RpcErrorSaveErrorInfo");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcErrorSaveErrorInfo(void* enumHandle, void* errorBlob, std::size_t* blobSize) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcErrorSaveErrorInfo(void* enumHandle, void** errorBlob, std::size_t* blobSize) noexcept
 {
     const auto fn = ResolveRpcErrorSaveErrorInfo();
     if (!fn)
@@ -7568,13 +7568,13 @@ using TFnRpcMgmtEnableIdleCleanup = std::int32_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `RpcMgmtEpEltInqBegin` (ord=1432 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnRpcMgmtEpEltInqBegin = std::int32_t(CBNT_WINAPI*)(void* epBinding, std::uint32_t inquiryType, void* ifId, std::uint32_t versOption, GUID* objectUuid, void* inquiryContext);
+using TFnRpcMgmtEpEltInqBegin = std::int32_t(CBNT_WINAPI*)(void* epBinding, std::uint32_t inquiryType, void* ifId, std::uint32_t versOption, GUID* objectUuid, void*** inquiryContext);
 [[nodiscard]] inline std::expected<TFnRpcMgmtEpEltInqBegin, LoadError> ResolveRpcMgmtEpEltInqBegin() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcMgmtEpEltInqBegin>(s_cache, ModuleName, "RpcMgmtEpEltInqBegin");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcMgmtEpEltInqBegin(void* epBinding, std::uint32_t inquiryType, void* ifId, std::uint32_t versOption, GUID* objectUuid, void* inquiryContext) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcMgmtEpEltInqBegin(void* epBinding, std::uint32_t inquiryType, void* ifId, std::uint32_t versOption, GUID* objectUuid, void*** inquiryContext) noexcept
 {
     const auto fn = ResolveRpcMgmtEpEltInqBegin();
     if (!fn)
@@ -7584,13 +7584,13 @@ using TFnRpcMgmtEpEltInqBegin = std::int32_t(CBNT_WINAPI*)(void* epBinding, std:
     return (*fn)(epBinding, inquiryType, ifId, versOption, objectUuid, inquiryContext);
 }
 /// @brief Dynamic wrapper for `RpcMgmtEpEltInqDone` (ord=1433 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnRpcMgmtEpEltInqDone = std::int32_t(CBNT_WINAPI*)(void* inquiryContext);
+using TFnRpcMgmtEpEltInqDone = std::int32_t(CBNT_WINAPI*)(void*** inquiryContext);
 [[nodiscard]] inline std::expected<TFnRpcMgmtEpEltInqDone, LoadError> ResolveRpcMgmtEpEltInqDone() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcMgmtEpEltInqDone>(s_cache, ModuleName, "RpcMgmtEpEltInqDone");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcMgmtEpEltInqDone(void* inquiryContext) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcMgmtEpEltInqDone(void*** inquiryContext) noexcept
 {
     const auto fn = ResolveRpcMgmtEpEltInqDone();
     if (!fn)
@@ -7600,13 +7600,13 @@ using TFnRpcMgmtEpEltInqDone = std::int32_t(CBNT_WINAPI*)(void* inquiryContext);
     return (*fn)(inquiryContext);
 }
 /// @brief Dynamic wrapper for `RpcMgmtEpEltInqNextA` (ord=1434 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnRpcMgmtEpEltInqNextA = std::int32_t(CBNT_WINAPI*)(void* inquiryContext, void* ifId, void* binding, GUID* objectUuid, std::uint8_t** annotation);
+using TFnRpcMgmtEpEltInqNextA = std::int32_t(CBNT_WINAPI*)(void** inquiryContext, void* ifId, void** binding, GUID* objectUuid, std::uint8_t** annotation);
 [[nodiscard]] inline std::expected<TFnRpcMgmtEpEltInqNextA, LoadError> ResolveRpcMgmtEpEltInqNextA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcMgmtEpEltInqNextA>(s_cache, ModuleName, "RpcMgmtEpEltInqNextA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcMgmtEpEltInqNextA(void* inquiryContext, void* ifId, void* binding, GUID* objectUuid, std::uint8_t** annotation) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcMgmtEpEltInqNextA(void** inquiryContext, void* ifId, void** binding, GUID* objectUuid, std::uint8_t** annotation) noexcept
 {
     const auto fn = ResolveRpcMgmtEpEltInqNextA();
     if (!fn)
@@ -7616,13 +7616,13 @@ using TFnRpcMgmtEpEltInqNextA = std::int32_t(CBNT_WINAPI*)(void* inquiryContext,
     return (*fn)(inquiryContext, ifId, binding, objectUuid, annotation);
 }
 /// @brief Dynamic wrapper for `RpcMgmtEpEltInqNextW` (ord=1435 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnRpcMgmtEpEltInqNextW = std::int32_t(CBNT_WINAPI*)(void* inquiryContext, void* ifId, void* binding, GUID* objectUuid, std::uint16_t** annotation);
+using TFnRpcMgmtEpEltInqNextW = std::int32_t(CBNT_WINAPI*)(void** inquiryContext, void* ifId, void** binding, GUID* objectUuid, std::uint16_t** annotation);
 [[nodiscard]] inline std::expected<TFnRpcMgmtEpEltInqNextW, LoadError> ResolveRpcMgmtEpEltInqNextW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcMgmtEpEltInqNextW>(s_cache, ModuleName, "RpcMgmtEpEltInqNextW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcMgmtEpEltInqNextW(void* inquiryContext, void* ifId, void* binding, GUID* objectUuid, std::uint16_t** annotation) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcMgmtEpEltInqNextW(void** inquiryContext, void* ifId, void** binding, GUID* objectUuid, std::uint16_t** annotation) noexcept
 {
     const auto fn = ResolveRpcMgmtEpEltInqNextW();
     if (!fn)
@@ -7696,13 +7696,13 @@ using TFnRpcMgmtInqIfIds = std::int32_t(CBNT_WINAPI*)(void* binding, void** ifId
     return (*fn)(binding, ifIdVector);
 }
 /// @brief Dynamic wrapper for `RpcMgmtInqServerPrincNameA` (ord=1440 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnRpcMgmtInqServerPrincNameA = std::int32_t(CBNT_WINAPI*)(void* binding, std::uint32_t authnSvc, void* serverPrincName);
+using TFnRpcMgmtInqServerPrincNameA = std::int32_t(CBNT_WINAPI*)(void* binding, std::uint32_t authnSvc, std::uint8_t** serverPrincName);
 [[nodiscard]] inline std::expected<TFnRpcMgmtInqServerPrincNameA, LoadError> ResolveRpcMgmtInqServerPrincNameA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcMgmtInqServerPrincNameA>(s_cache, ModuleName, "RpcMgmtInqServerPrincNameA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcMgmtInqServerPrincNameA(void* binding, std::uint32_t authnSvc, void* serverPrincName) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcMgmtInqServerPrincNameA(void* binding, std::uint32_t authnSvc, std::uint8_t** serverPrincName) noexcept
 {
     const auto fn = ResolveRpcMgmtInqServerPrincNameA();
     if (!fn)
@@ -7936,13 +7936,13 @@ using TFnRpcNetworkIsProtseqValidW = std::int32_t(CBNT_WINAPI*)(std::uint16_t* p
     return (*fn)(protseq);
 }
 /// @brief Dynamic wrapper for `RpcNsBindingInqEntryNameA` (ord=1455 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnRpcNsBindingInqEntryNameA = std::int32_t(CBNT_WINAPI*)(void* binding, std::uint32_t entryNameSyntax, void* entryName);
+using TFnRpcNsBindingInqEntryNameA = std::int32_t(CBNT_WINAPI*)(void* binding, std::uint32_t entryNameSyntax, std::uint8_t** entryName);
 [[nodiscard]] inline std::expected<TFnRpcNsBindingInqEntryNameA, LoadError> ResolveRpcNsBindingInqEntryNameA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcNsBindingInqEntryNameA>(s_cache, ModuleName, "RpcNsBindingInqEntryNameA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcNsBindingInqEntryNameA(void* binding, std::uint32_t entryNameSyntax, void* entryName) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcNsBindingInqEntryNameA(void* binding, std::uint32_t entryNameSyntax, std::uint8_t** entryName) noexcept
 {
     const auto fn = ResolveRpcNsBindingInqEntryNameA();
     if (!fn)
@@ -8129,13 +8129,13 @@ using TFnRpcServerCompleteSecurityCallback = std::int32_t(CBNT_WINAPI*)(void* bi
     return (*fn)(bindingHandle, status);
 }
 /// @brief Dynamic wrapper for `RpcServerInqBindingHandle` (ord=1467 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnRpcServerInqBindingHandle = std::int32_t(CBNT_WINAPI*)(void* binding);
+using TFnRpcServerInqBindingHandle = std::int32_t(CBNT_WINAPI*)(void** binding);
 [[nodiscard]] inline std::expected<TFnRpcServerInqBindingHandle, LoadError> ResolveRpcServerInqBindingHandle() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcServerInqBindingHandle>(s_cache, ModuleName, "RpcServerInqBindingHandle");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcServerInqBindingHandle(void* binding) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcServerInqBindingHandle(void** binding) noexcept
 {
     const auto fn = ResolveRpcServerInqBindingHandle();
     if (!fn)
@@ -8209,13 +8209,13 @@ using TFnRpcServerInqCallAttributesW = std::int32_t(CBNT_WINAPI*)(void* clientBi
     return (*fn)(clientBinding, rpcCallAttributes);
 }
 /// @brief Dynamic wrapper for `RpcServerInqDefaultPrincNameA` (ord=1472 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnRpcServerInqDefaultPrincNameA = std::int32_t(CBNT_WINAPI*)(std::uint32_t authnSvc, void* princName);
+using TFnRpcServerInqDefaultPrincNameA = std::int32_t(CBNT_WINAPI*)(std::uint32_t authnSvc, std::uint8_t** princName);
 [[nodiscard]] inline std::expected<TFnRpcServerInqDefaultPrincNameA, LoadError> ResolveRpcServerInqDefaultPrincNameA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcServerInqDefaultPrincNameA>(s_cache, ModuleName, "RpcServerInqDefaultPrincNameA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcServerInqDefaultPrincNameA(std::uint32_t authnSvc, void* princName) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcServerInqDefaultPrincNameA(std::uint32_t authnSvc, std::uint8_t** princName) noexcept
 {
     const auto fn = ResolveRpcServerInqDefaultPrincNameA();
     if (!fn)
@@ -9111,13 +9111,13 @@ using TFnRpcSsFree = void(CBNT_WINAPI*)(void* nodeToFree);
     return {};
 }
 /// @brief Dynamic wrapper for `RpcSsGetContextBinding` (ord=1528 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnRpcSsGetContextBinding = std::int32_t(CBNT_WINAPI*)(void* contextHandle, void* binding);
+using TFnRpcSsGetContextBinding = std::int32_t(CBNT_WINAPI*)(void* contextHandle, void** binding);
 [[nodiscard]] inline std::expected<TFnRpcSsGetContextBinding, LoadError> ResolveRpcSsGetContextBinding() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcSsGetContextBinding>(s_cache, ModuleName, "RpcSsGetContextBinding");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcSsGetContextBinding(void* contextHandle, void* binding) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcSsGetContextBinding(void* contextHandle, void** binding) noexcept
 {
     const auto fn = ResolveRpcSsGetContextBinding();
     if (!fn)
@@ -9194,13 +9194,13 @@ using TFnRpcSsSwapClientAllocFree = void(CBNT_WINAPI*)(void* clientAlloc, void* 
     return {};
 }
 /// @brief Dynamic wrapper for `RpcStringBindingComposeA` (ord=1533 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnRpcStringBindingComposeA = std::int32_t(CBNT_WINAPI*)(std::uint8_t* objUuid, std::uint8_t* protSeq, std::uint8_t* networkAddr, std::uint8_t* endpoint, std::uint8_t* options, void* stringBinding);
+using TFnRpcStringBindingComposeA = std::int32_t(CBNT_WINAPI*)(std::uint8_t* objUuid, std::uint8_t* protSeq, std::uint8_t* networkAddr, std::uint8_t* endpoint, std::uint8_t* options, std::uint8_t** stringBinding);
 [[nodiscard]] inline std::expected<TFnRpcStringBindingComposeA, LoadError> ResolveRpcStringBindingComposeA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcStringBindingComposeA>(s_cache, ModuleName, "RpcStringBindingComposeA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcStringBindingComposeA(std::uint8_t* objUuid, std::uint8_t* protSeq, std::uint8_t* networkAddr, std::uint8_t* endpoint, std::uint8_t* options, void* stringBinding) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcStringBindingComposeA(std::uint8_t* objUuid, std::uint8_t* protSeq, std::uint8_t* networkAddr, std::uint8_t* endpoint, std::uint8_t* options, std::uint8_t** stringBinding) noexcept
 {
     const auto fn = ResolveRpcStringBindingComposeA();
     if (!fn)
@@ -9226,13 +9226,13 @@ using TFnRpcStringBindingComposeW = std::int32_t(CBNT_WINAPI*)(std::uint16_t* ob
     return (*fn)(objUuid, protSeq, networkAddr, endpoint, options, stringBinding);
 }
 /// @brief Dynamic wrapper for `RpcStringBindingParseA` (ord=1535 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnRpcStringBindingParseA = std::int32_t(CBNT_WINAPI*)(std::uint8_t* stringBinding, void* objUuid, void* protseq, void* networkAddr, void* endpoint, void* networkOptions);
+using TFnRpcStringBindingParseA = std::int32_t(CBNT_WINAPI*)(std::uint8_t* stringBinding, std::uint8_t** objUuid, std::uint8_t** protseq, std::uint8_t** networkAddr, std::uint8_t** endpoint, std::uint8_t** networkOptions);
 [[nodiscard]] inline std::expected<TFnRpcStringBindingParseA, LoadError> ResolveRpcStringBindingParseA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcStringBindingParseA>(s_cache, ModuleName, "RpcStringBindingParseA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcStringBindingParseA(std::uint8_t* stringBinding, void* objUuid, void* protseq, void* networkAddr, void* endpoint, void* networkOptions) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcStringBindingParseA(std::uint8_t* stringBinding, std::uint8_t** objUuid, std::uint8_t** protseq, std::uint8_t** networkAddr, std::uint8_t** endpoint, std::uint8_t** networkOptions) noexcept
 {
     const auto fn = ResolveRpcStringBindingParseA();
     if (!fn)
@@ -9258,13 +9258,13 @@ using TFnRpcStringBindingParseW = std::int32_t(CBNT_WINAPI*)(std::uint16_t* stri
     return (*fn)(stringBinding, objUuid, protseq, networkAddr, endpoint, networkOptions);
 }
 /// @brief Dynamic wrapper for `RpcStringFreeA` (ord=1537 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnRpcStringFreeA = std::int32_t(CBNT_WINAPI*)(void* string);
+using TFnRpcStringFreeA = std::int32_t(CBNT_WINAPI*)(std::uint8_t** string);
 [[nodiscard]] inline std::expected<TFnRpcStringFreeA, LoadError> ResolveRpcStringFreeA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcStringFreeA>(s_cache, ModuleName, "RpcStringFreeA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcStringFreeA(void* string) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcStringFreeA(std::uint8_t** string) noexcept
 {
     const auto fn = ResolveRpcStringFreeA();
     if (!fn)

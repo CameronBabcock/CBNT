@@ -24,7 +24,7 @@ By-ordinal export `PathFileExistsDefExtA` (ordinal #3) in `shlwapi.dll` implemen
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char ansiBufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_3(ansiBufferBuf, 0U);
@@ -74,7 +74,7 @@ Searches for on path ex a within the Win32/Shell path utility (ANSI narrow-chara
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_ENVVAR_NOT_FOUND`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_SOME_NOT_MAPPED`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ENVVAR_NOT_FOUND`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_SOME_NOT_MAPPED`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char ansiBufferBuf[64]{};
 const char* paramOut = nullptr;
@@ -101,7 +101,7 @@ Searches for on path ex w within the Win32/Shell path utility (UTF-16 wide-chara
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `RPC_E_SERVER_CANTUNMARSHAL_DATA`, `ERROR_INVALID_HANDLE`, `S_FALSE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ENVVAR_NOT_FOUND`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `RPC_E_SERVER_CANTUNMARSHAL_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ENVVAR_NOT_FOUND`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 wchar_t bufferBuf[64]{};
 const wchar_t* paramOut = nullptr;
@@ -159,7 +159,7 @@ By-ordinal export `SHWriteDataBlockList` (ordinal #17) in `shlwapi.dll` writes d
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shcore!IStream_Write`
 - **Callers (1 across corpus):** `windows.storage!CShellLink::Save`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_17(void* context, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_17(void* context, std::uint32_t* pv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -184,7 +184,7 @@ By-ordinal export `SHReadDataBlockList` (ordinal #18) in `shlwapi.dll` reads dat
 - **Direct Callees:** `kernelbase!LocalAlloc`, `kernelbase!LocalReAlloc`, `ntdll!memmove`, `kernelbase!LocalFree`, `shlwapi!IDListContainerIsConsistent`, `shlwapi!StringCbLengthW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `windows.storage!CShellLink::_LoadFromStream`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_18(std::int64_t* param, void* context)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_18(std::int64_t* shlwDataPtr, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -192,7 +192,7 @@ By-ordinal export `SHReadDataBlockList` (ordinal #18) in `shlwapi.dll` reads dat
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`, `S_OK`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::int64_t paramVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_18(&paramVal, nullptr);
@@ -216,7 +216,7 @@ Frees the specified local memory object and invalidates its handle. Note The loc
 | 0 | `hMem` | `HLOCAL` | `in` | `8/4B` | A handle to the local memory object. This handle is returned by either the LocalAlloc or LocalReAlloc function. It is not safe to free memory allocated with GlobalAlloc . |
 
 - **Returns:** If the function succeeds, the return value is NULL . If the function fails, the return value is equal to a handle to the local memory object. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_19(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -240,7 +240,7 @@ By-ordinal export `SHAddDataBlock` (ordinal #20) in `shlwapi.dll` adds data bloc
 | 1 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_20(&outPointerOut, L"");
@@ -265,7 +265,7 @@ By-ordinal export `SHRemoveDataBlock` (ordinal #21) in `shlwapi.dll` removes dat
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_21(nullptr, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -279,7 +279,7 @@ By-ordinal export `SHFindDataBlock` (ordinal #22) in `shlwapi.dll` searches for 
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (14 across corpus):** `windows.storage!CShellLink::CopyDataBlock`, `windows.storage!CShellLink::GetPath`, `windows.storage!CShellLink::GetValue`, `windows.storage!CShellLink::OnCreating`, `windows.storage!CShellLink::_DecodeSpecialFolder`, `windows.storage!CShellLink::_EncodeSpecialFolder`
-- **Signature:** `std::uint32_t* CBNT_WINAPI Ordinal_22(std::uint32_t* outValue, std::int32_t value)`
+- **Signature:** `std::uint32_t* CBNT_WINAPI Ordinal_22(std::uint32_t* shlwValueOut, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -327,7 +327,7 @@ By-ordinal export `SHStringFromGUIDW` (ordinal #24) in `shlwapi.dll` implements 
 
 - **Internal Behavior / Modes:** Executes 11 conditional branch(es) and 1 loop(s) across ~160 decompiled lines.
 - **Callers (157 across corpus):** `accessibilitycpl!CControlPanelPage::Notify`, `actioncentercpl!CControlPanelPage::Notify`, `appresolver!sub_180031174`, `autoplay!sub_18000C6B0`, `comdlg32!CFileOpenSave::SetClientGuid`, `dxp!sub_180007214`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_24(const void* inputBuffer, std::uint16_t* param, std::int32_t value)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_24(const void* inputBuffer, std::uint16_t* pwszSrc, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -336,7 +336,7 @@ By-ordinal export `SHStringFromGUIDW` (ordinal #24) in `shlwapi.dll` implements 
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_FAIL`, `S_OK`
+- **Possible Error / Status Codes:** `E_FAIL`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_24(nullptr, nullptr, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -354,9 +354,9 @@ Determines whether a character is an alphabetical character. This determination 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR The character to be tested. |
+| 0 | `ch` | `wchar_t` | `in` | `2/2B` | The character to be tested. |
 
-- **Returns:** Type: BOOL If the character is alphabetical, the return value is nonzero. If the character is not alphabetical, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the character is alphabetical, the return value is nonzero. If the character is not alphabetical, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_25(wchar_t{});
@@ -375,9 +375,9 @@ Determines whether a character is uppercase. This determination is based on the 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR The character to be tested. |
+| 0 | `ch` | `wchar_t` | `in` | `2/2B` | The character to be tested. |
 
-- **Returns:** Type: BOOL If the character is uppercase, the return value is nonzero. If the character is not uppercase, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the character is uppercase, the return value is nonzero. If the character is not uppercase, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_26(wchar_t{});
@@ -417,9 +417,9 @@ Determines whether a character is either an alphabetical or a numeric character.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR The character to be tested. |
+| 0 | `ch` | `wchar_t` | `in` | `2/2B` | The character to be tested. |
 
-- **Returns:** Type: BOOL If the character is alphanumeric, the return value is nonzero. If the character is not alphanumeric, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the character is alphanumeric, the return value is nonzero. If the character is not alphanumeric, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_28(wchar_t{});
@@ -538,7 +538,7 @@ if (res.has_value()) { /* consume *res */ }
 Retrieves string type3 ex w within the Shell lightweight utilities (UTF-16 wide-character variant) (exported by ordinal `#35`; PDB symbol `GetStringType3ExW`); operates directly in `shlwapi.dll` with `3` parameter(s).
 
 - **Internal Behavior / Modes:** Dispatches `switch (v10)` across 3 case(s) (incl. `8192`, `12288`, `65280`).
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_35(std::uint16_t* param, std::int32_t value, std::uint16_t* outputWords)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_35(std::uint16_t* shlwDataPtr, std::int32_t value, std::uint16_t* outputWords)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -565,12 +565,12 @@ Appends a new item to the end of the specified menu bar, drop-down menu, submenu
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu bar, drop-down menu, submenu, or shortcut menu to be changed. |
-| 1 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Controls the appearance and behavior of the new menu item. This parameter can be a combination of the following values. |
-| 2 | `uIDNewItem` | `std::uintptr_t` | `in` | `8/4B` | Type: UINT_PTR The identifier of the new menu item or, if the uFlags parameter is set to MF_POPUP , a handle to the drop-down menu or submenu. |
-| 3 | `newItem` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The content of the new menu item. The interpretation of lpNewItem depends on whether the uFlags parameter includes the following values. |
+| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | A handle to the menu bar, drop-down menu, submenu, or shortcut menu to be changed. |
+| 1 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Controls the appearance and behavior of the new menu item. This parameter can be a combination of the following values. |
+| 2 | `uIDNewItem` | `std::uintptr_t` | `in` | `8/4B` | The identifier of the new menu item or, if the uFlags parameter is set to MF_POPUP , a handle to the drop-down menu or submenu. |
+| 3 | `newItem` | `const wchar_t*` | `in, opt` | `8/4B` | The content of the new menu item. The interpretation of lpNewItem depends on whether the uFlags parameter includes the following values. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_36(nullptr, 0U, 0ULL, L"");
@@ -590,14 +590,14 @@ Passes message information to the specified window procedure. (Forwarded directl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `prevWndFunc` | `void*` | `in` | `8/4B` | Type: WNDPROC The previous window procedure. If this value is obtained by calling the GetWindowLong function with the nIndex parameter set to GWL_WNDPROC or DWL_DLGPROC , it is actually either the address of a window or dialog box procedure, or a special... |
-| 1 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window procedure to receive the message. |
-| 2 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message. |
-| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. The contents of this parameter depend on the value of the Msg parameter. |
-| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. The contents of this parameter depend on the value of the Msg parameter. |
+| 0 | `prevWndFunc` | `void*` | `in` | `8/4B` | The previous window procedure. If this value is obtained by calling the GetWindowLong function with the nIndex parameter set to GWL_WNDPROC or DWL_DLGPROC , it is actually either the address of a window or dialog box procedure, or a special... |
+| 1 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window procedure to receive the message. |
+| 2 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message. |
+| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. The contents of this parameter depend on the value of the Msg parameter. |
+| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. The contents of this parameter depend on the value of the Msg parameter. |
 
-- **Returns:** Type: LRESULT The return value specifies the result of the message processing and depends on the message sent.
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** The return value specifies the result of the message processing and depends on the message sent.
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_37(nullptr, nullptr, 0U, 0ULL, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -616,10 +616,10 @@ Converts a character string or a single character to lowercase. If the operand i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `str` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A null-terminated string, or specifies a single character. If the high-order word of this parameter is zero, the low-order word must contain a single character to be converted. |
+| 0 | `str` | `wchar_t*` | `inout` | `8/4B` | A null-terminated string, or specifies a single character. If the high-order word of this parameter is zero, the low-order word must contain a single character to be converted. |
 
-- **Returns:** Type: LPTSTR If the operand is a character string, the function returns a pointer to the converted string.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the operand is a character string, the function returns a pointer to the converted string.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t strBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_38(strBuf);
@@ -639,11 +639,11 @@ Converts uppercase characters in a buffer to lowercase characters. The function 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `str` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A buffer containing one or more characters to be processed. |
-| 1 | `cchLength` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The size, in characters, of the buffer pointed to by lpsz . The function examines each character, and converts uppercase characters to lowercase characters. |
+| 0 | `str` | `wchar_t*` | `inout` | `8/4B` | A buffer containing one or more characters to be processed. |
+| 1 | `cchLength` | `std::uint32_t` | `in` | `4/4B` | The size, in characters, of the buffer pointed to by lpsz . The function examines each character, and converts uppercase characters to lowercase characters. |
 
-- **Returns:** Type: DWORD The return value is the number of characters processed. For example, if CharLowerBuff ("Acme of Operating Systems", 10) succeeds, the return value is 10.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** The return value is the number of characters processed. For example, if CharLowerBuff ("Acme of Operating Systems", 10) succeeds, the return value is 10.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t strBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_39(strBuf, 0U);
@@ -663,10 +663,10 @@ Retrieves a pointer to the next character in a string. This function can handle 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `str` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A character in a null-terminated string. |
+| 0 | `str` | `const wchar_t*` | `in` | `8/4B` | A character in a null-terminated string. |
 
-- **Returns:** Type: LPTSTR The return value is a pointer to the next character in the string, or to the terminating null character if at the end of the string. If lpsz points to the terminating null character, the return value is equal to lpsz .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** The return value is a pointer to the next character in the string, or to the terminating null character if at the end of the string. If lpsz points to the terminating null character, the return value is equal to lpsz .
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_40(L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -685,11 +685,11 @@ Retrieves a pointer to the preceding character in a string. This function can ha
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `start` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The beginning of the string. |
-| 1 | `current` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A character in a null-terminated string. |
+| 0 | `start` | `const wchar_t*` | `in` | `8/4B` | The beginning of the string. |
+| 1 | `current` | `const wchar_t*` | `in` | `8/4B` | A character in a null-terminated string. |
 
-- **Returns:** Type: LPTSTR The return value is a pointer to the preceding character in the string, or to the first character in the string if the lpszCurrent parameter equals the lpszStart parameter.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** The return value is a pointer to the preceding character in the string, or to the first character in the string if the lpszCurrent parameter equals the lpszStart parameter.
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_41(L"", L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -708,11 +708,11 @@ Translates a string into the OEM-defined character set. Warning Do not use. See 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pSrc` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The null-terminated string to be translated. |
-| 1 | `pDst` | `char*` | `out` | `8/4B` | Type: LPSTR The destination buffer, which receives the translated string. If the CharToOem function is being used as an ANSI function, the string can be translated in place by setting the lpszDst parameter to the same address as the lpszSrc parameter. |
+| 0 | `pSrc` | `const wchar_t*` | `in` | `8/4B` | The null-terminated string to be translated. |
+| 1 | `pDst` | `char*` | `out` | `8/4B` | The destination buffer, which receives the translated string. If the CharToOem function is being used as an ANSI function, the string can be translated in place by setting the lpszDst parameter to the same address as the lpszSrc parameter. |
 
-- **Returns:** Type: BOOL The return value is always nonzero except when you pass the same address to lpszSrc and lpszDst in the wide-character version of the function. In this case the function returns zero and GetLastError returns ERROR_INVALID_ADDRESS .
-- **Possible Error / Status Codes:** `ERROR_INVALID_ADDRESS`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Returns:** The return value is always nonzero except when you pass the same address to lpszSrc and lpszDst in the wide-character version of the function. In this case the function returns zero and GetLastError returns ERROR_INVALID_ADDRESS .
+- **Possible Error / Status Codes:** `ERROR_INVALID_ADDRESS`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 char pDstBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_42(L"", pDstBuf);
@@ -732,10 +732,10 @@ Converts a character string or a single character to uppercase. If the operand i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `str` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A null-terminated string, or a single character. If the high-order word of this parameter is zero, the low-order word must contain a single character to be converted. |
+| 0 | `str` | `wchar_t*` | `inout` | `8/4B` | A null-terminated string, or a single character. If the high-order word of this parameter is zero, the low-order word must contain a single character to be converted. |
 
-- **Returns:** Type: LPTSTR If the operand is a character string, the function returns a pointer to the converted string.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the operand is a character string, the function returns a pointer to the converted string.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t strBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_43(strBuf);
@@ -755,11 +755,11 @@ Converts lowercase characters in a buffer to uppercase characters. The function 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `str` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A buffer containing one or more characters to be processed. |
-| 1 | `cchLength` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The size, in characters, of the buffer pointed to by lpsz . The function examines each character, and converts lowercase characters to uppercase characters. |
+| 0 | `str` | `wchar_t*` | `inout` | `8/4B` | A buffer containing one or more characters to be processed. |
+| 1 | `cchLength` | `std::uint32_t` | `in` | `4/4B` | The size, in characters, of the buffer pointed to by lpsz . The function examines each character, and converts lowercase characters to uppercase characters. |
 
-- **Returns:** Type: DWORD The return value is the number of characters processed. For example, if CharUpperBuff ("Zenith of API Sets", 10) succeeds, the return value is 10.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** The return value is the number of characters processed. For example, if CharUpperBuff ("Zenith of API Sets", 10) succeeds, the return value is 10.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t strBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_44(strBuf, 0U);
@@ -787,7 +787,7 @@ Compares two character strings, for a locale specified by identifier. Caution Us
 | 5 | `cchCount2` | `std::int32_t` | `in` | `4/4B` | Length of the string indicated by lpString2 , excluding the terminating null character. |
 
 - **Returns:** Returns the values described for CompareStringEx .
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_45(0U, 0U, L"", 0, L"", 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -806,11 +806,11 @@ Copies the specified accelerator table. This function is used to obtain the acce
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hAccelSrc` | `HACCEL` | `in` | `8/4B` | Type: HACCEL A handle to the accelerator table to copy. |
-| 1 | `accelDst` | `void*` | `out, opt` | `8/4B` | Type: LPACCEL An array of ACCEL structures that receives the accelerator-table information. |
-| 2 | `cAccelEntries` | `std::int32_t` | `in` | `4/4B` | Type: int The number of ACCEL structures to copy to the buffer pointed to by the lpAccelDst parameter. |
+| 0 | `hAccelSrc` | `HACCEL` | `in` | `8/4B` | A handle to the accelerator table to copy. |
+| 1 | `accelDst` | `void*` | `out, opt` | `8/4B` | An array of ACCEL structures that receives the accelerator-table information. |
+| 2 | `cAccelEntries` | `std::int32_t` | `in` | `4/4B` | The number of ACCEL structures to copy to the buffer pointed to by the lpAccelDst parameter. |
 
-- **Returns:** Type: int If lpAccelDst is NULL , the return value specifies the number of accelerator-table entries in the original table. Otherwise, it specifies the number of accelerator-table entries that were copied.
+- **Returns:** If lpAccelDst is NULL , the return value specifies the number of accelerator-table entries in the original table. Otherwise, it specifies the number of accelerator-table entries that were copied.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_46(nullptr, nullptr, 0);
@@ -830,10 +830,10 @@ Creates an accelerator table. (Forwarded directly from `shlwapi!Ordinal_47` to `
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `paccel` | `void*` | `in` | `8/4B` | Type: LPACCEL An array of ACCEL structures that describes the accelerator table. |
-| 1 | `cAccel` | `std::int32_t` | `in` | `4/4B` | Type: int The number of ACCEL structures in the array. This must be within the range 1 to 32767 or the function will fail. |
+| 0 | `paccel` | `void*` | `in` | `8/4B` | An array of ACCEL structures that describes the accelerator table. |
+| 1 | `cAccel` | `std::int32_t` | `in` | `4/4B` | The number of ACCEL structures in the array. This must be within the range 1 to 32767 or the function will fail. |
 
-- **Returns:** Type: HACCEL If the function succeeds, the return value is the handle to the created accelerator table; otherwise, it is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the handle to the created accelerator table; otherwise, it is NULL . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_47(nullptr, 0);
@@ -877,14 +877,14 @@ Creates a modeless dialog box from a dialog box template resource. Before displa
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module which contains the dialog box template. If this parameter is NULL, then the current executable is used. |
-| 1 | `templateName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The dialog box template. This parameter is either the pointer to a null-terminated character string that specifies the name of the dialog box template or an integer value that specifies the resource identifier of the dialog box template. |
-| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window that owns the dialog box. |
-| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | Type: DLGPROC A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
-| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The value to be passed to the dialog box procedure in the lParam parameter in the WM_INITDIALOG message. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module which contains the dialog box template. If this parameter is NULL, then the current executable is used. |
+| 1 | `templateName` | `const wchar_t*` | `in` | `8/4B` | The dialog box template. This parameter is either the pointer to a null-terminated character string that specifies the name of the dialog box template or an integer value that specifies the resource identifier of the dialog box template. |
+| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | A handle to the window that owns the dialog box. |
+| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
+| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | The value to be passed to the dialog box procedure in the lParam parameter in the WM_INITDIALOG message. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is the window handle to the dialog box. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is the window handle to the dialog box. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_49(nullptr, L"", nullptr, nullptr, 0LL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -907,7 +907,7 @@ Creates a new directory. If the underlying file system supports security on file
 | 1 | `securityAttributes` | `void*` | `in, opt` | `8/4B` | A pointer to a SECURITY_ATTRIBUTES structure. The lpSecurityDescriptor member of the structure specifies a security descriptor for the new directory. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . Possible errors include the following.
-- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_PATH_NOT_FOUND`, `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`
+- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_PATH_NOT_FOUND`, `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_50(L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -932,7 +932,7 @@ Creates or opens a named or unnamed event object. To specify an access mask for 
 | 3 | `name` | `const wchar_t*` | `in, opt` | `8/4B` | The name of the event object. The name is limited to MAX_PATH characters. Name comparison is case sensitive. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the event object. If the named event object existed before the function call, the function returns a handle to the existing object and GetLastError returns ERROR_ALREADY_EXISTS .
-- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER_4`
+- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER_4`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_51(nullptr, 0, 0, L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1022,20 +1022,20 @@ Creates an overlapped, pop-up, or child window with an extended window style; ot
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `dwExStyle` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The extended window style of the window being created. For a list of possible values, see Extended Window Styles . |
-| 1 | `className` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCWSTR A null -terminated string or a class atom. If a null -terminated string, it specifies the window class name. |
-| 2 | `windowName` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCWSTR The window name. If the window style specifies a title bar, the window title pointed to by lpWindowName is displayed in the title bar. |
-| 3 | `dwStyle` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The style of the window being created. This parameter can be a combination of the window style values , plus the control styles indicated in the Remarks section. |
-| 4 | `x` | `std::int32_t` | `in` | `4/4B` | Type: int The initial horizontal position of the window. For an overlapped or pop-up window, the x parameter is the initial x-coordinate of the window's upper-left corner, in screen coordinates. |
-| 5 | `y` | `std::int32_t` | `in` | `4/4B` | Type: int The initial vertical position of the window. For an overlapped or pop-up window, the y parameter is the initial y-coordinate of the window's upper-left corner, in screen coordinates. |
-| 6 | `nWidth` | `std::int32_t` | `in` | `4/4B` | Type: int The width, in device units, of the window. For overlapped windows, nWidth is the window's width, in screen coordinates, or CW_USEDEFAULT . |
-| 7 | `nHeight` | `std::int32_t` | `in` | `4/4B` | Type: int The height, in device units, of the window. For overlapped windows, nHeight is the window's height, in screen coordinates. If the nWidth parameter is set to CW_USEDEFAULT , the system ignores nHeight . |
-| 8 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the parent or owner window of the window being created. To create a child window or an owned window, supply a valid window handle. |
-| 9 | `hMenu` | `HMENU` | `in, opt` | `8/4B` | Type: HMENU A handle to a menu, or specifies a child-window identifier, depending on the window style. |
-| 10 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the instance of the module to be associated with the window. |
-| 11 | `param` | `void*` | `in, opt` | `8/4B` | Type: LPVOID Pointer to a value to be passed to the window through the CREATESTRUCT structure ( lpCreateParams member) pointed to by the lParam param of the WM_CREATE message. |
+| 0 | `dwExStyle` | `std::uint32_t` | `in` | `4/4B` | The extended window style of the window being created. For a list of possible values, see Extended Window Styles . |
+| 1 | `className` | `const wchar_t*` | `in, opt` | `8/4B` | A null -terminated string or a class atom. If a null -terminated string, it specifies the window class name. |
+| 2 | `windowName` | `const wchar_t*` | `in, opt` | `8/4B` | The window name. If the window style specifies a title bar, the window title pointed to by lpWindowName is displayed in the title bar. |
+| 3 | `dwStyle` | `std::uint32_t` | `in` | `4/4B` | The style of the window being created. This parameter can be a combination of the window style values , plus the control styles indicated in the Remarks section. |
+| 4 | `x` | `std::int32_t` | `in` | `4/4B` | The initial horizontal position of the window. For an overlapped or pop-up window, the x parameter is the initial x-coordinate of the window's upper-left corner, in screen coordinates. |
+| 5 | `y` | `std::int32_t` | `in` | `4/4B` | The initial vertical position of the window. For an overlapped or pop-up window, the y parameter is the initial y-coordinate of the window's upper-left corner, in screen coordinates. |
+| 6 | `nWidth` | `std::int32_t` | `in` | `4/4B` | The width, in device units, of the window. For overlapped windows, nWidth is the window's width, in screen coordinates, or CW_USEDEFAULT . |
+| 7 | `nHeight` | `std::int32_t` | `in` | `4/4B` | The height, in device units, of the window. For overlapped windows, nHeight is the window's height, in screen coordinates. If the nWidth parameter is set to CW_USEDEFAULT , the system ignores nHeight . |
+| 8 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | A handle to the parent or owner window of the window being created. To create a child window or an owned window, supply a valid window handle. |
+| 9 | `hMenu` | `HMENU` | `in, opt` | `8/4B` | A handle to a menu, or specifies a child-window identifier, depending on the window style. |
+| 10 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the instance of the module to be associated with the window. |
+| 11 | `param` | `void*` | `in, opt` | `8/4B` | Pointer to a value to be passed to the window through the CREATESTRUCT structure ( lpCreateParams member) pointed to by the lParam param of the WM_CREATE message. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is a handle to the new window.
+- **Returns:** If the function succeeds, the return value is a handle to the new window.
 - **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_55(0U, L"", L"", 0U, 0, 0, 0, 0, nullptr, nullptr, nullptr, nullptr);
@@ -1053,8 +1053,8 @@ Calls the default window procedure to provide default processing for any window 
 - **Syscall Reach:** `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`, `NtTraceEvent`, `NtTerminateProcess`
 - **Signature:** `void CBNT_WINAPI Ordinal_56()`
 
-- **Returns:** Type: LRESULT The return value is the result of the message processing and depends on the message.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`
+- **Returns:** The return value is the result of the message processing and depends on the message.
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_56(); !res.has_value()) { /* handle load error */ }
 ```
@@ -1092,13 +1092,13 @@ Creates a modal dialog box from a dialog box template in memory. Before displayi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module that creates the dialog box. |
-| 1 | `hDialogTemplate` | `const void*` | `in` | `8/4B` | Type: LPCDLGTEMPLATE The template that DialogBoxIndirectParam uses to create the dialog box. |
-| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window that owns the dialog box. |
-| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | Type: DLGPROC A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
-| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module that creates the dialog box. |
+| 1 | `hDialogTemplate` | `const void*` | `in` | `8/4B` | The template that DialogBoxIndirectParam uses to create the dialog box. |
+| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | A handle to the window that owns the dialog box. |
+| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
+| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
 
-- **Returns:** Type: INT_PTR If the function succeeds, the return value is the nResult parameter specified in the call to the EndDialog function that was used to terminate the dialog box.
+- **Returns:** If the function succeeds, the return value is the nResult parameter specified in the call to the EndDialog function that was used to terminate the dialog box.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_58(nullptr, nullptr, nullptr, nullptr, 0LL);
@@ -1118,14 +1118,14 @@ Creates a modal dialog box from a dialog box template resource. Before displayin
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module which contains the dialog box template. If this parameter is NULL, then the current executable is used. |
-| 1 | `templateName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The dialog box template. This parameter is either the pointer to a null-terminated character string that specifies the name of the dialog box template or an integer value that specifies the resource identifier of the dialog box template. |
-| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window that owns the dialog box. |
-| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | Type: DLGPROC A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
-| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module which contains the dialog box template. If this parameter is NULL, then the current executable is used. |
+| 1 | `templateName` | `const wchar_t*` | `in` | `8/4B` | The dialog box template. This parameter is either the pointer to a null-terminated character string that specifies the name of the dialog box template or an integer value that specifies the resource identifier of the dialog box template. |
+| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | A handle to the window that owns the dialog box. |
+| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
+| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
 
-- **Returns:** Type: INT_PTR If the function succeeds, the return value is the value of the nResult parameter specified in the call to the EndDialog function used to terminate the dialog box.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is the value of the nResult parameter specified in the call to the EndDialog function used to terminate the dialog box.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_59(nullptr, L"", nullptr, nullptr, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -1143,9 +1143,9 @@ Dispatches a message to a window procedure. It is typically used to dispatch a m
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `msg` | `const void*` | `in` | `8/4B` | Type: const MSG * A pointer to a structure that contains the message. |
+| 0 | `msg` | `const void*` | `in` | `8/4B` | A pointer to a structure that contains the message. |
 
-- **Returns:** Type: LRESULT The return value specifies the value returned by the window procedure. Although its meaning depends on the message being dispatched, the return value generally is ignored.
+- **Returns:** The return value specifies the value returned by the window procedure. Although its meaning depends on the message being dispatched, the return value generally is ignored.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_60(nullptr);
@@ -1290,7 +1290,7 @@ Export `Ordinal_66` in `shlwapi.dll` implements ordinal 66; it resolves at load 
 | 2 | `type` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying type. |
 
 - **Returns:** Returns `HRSRC`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_66(nullptr, L"", L"");
 if (res.has_value()) { /* consume *res */ }
@@ -1309,10 +1309,10 @@ Retrieves a handle to the top-level window whose class name and window name matc
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `className` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The class name or a class atom created by a previous call to the RegisterClass or RegisterClassEx function. |
-| 1 | `windowName` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The window name (the window's title). If this parameter is NULL , all window names match. |
+| 0 | `className` | `const wchar_t*` | `in, opt` | `8/4B` | The class name or a class atom created by a previous call to the RegisterClass or RegisterClassEx function. |
+| 1 | `windowName` | `const wchar_t*` | `in, opt` | `8/4B` | The window name (the window's title). If this parameter is NULL , all window names match. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is a handle to the window that has the specified class name and window name. If the function fails, the return value is NULL . This function does not modify the last error value.
+- **Returns:** If the function succeeds, the return value is a handle to the window that has the specified class name and window name. If the function fails, the return value is NULL . This function does not modify the last error value.
 - **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_67(L"", L"");
@@ -1360,12 +1360,12 @@ Retrieves information about a window class. Note The GetClassInfo function has b
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the instance of the application that created the class. To retrieve information about classes defined by the system (such as buttons or list boxes), set this parameter to NULL . |
-| 1 | `className` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The class name. The name must be that of a preregistered class or a class registered by a previous call to the RegisterClass or RegisterClassEx function. |
-| 2 | `wndClass` | `void*` | `out` | `8/4B` | Type: LPWNDCLASS A pointer to a WNDCLASS structure that receives the information about the class. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the instance of the application that created the class. To retrieve information about classes defined by the system (such as buttons or list boxes), set this parameter to NULL . |
+| 1 | `className` | `const wchar_t*` | `in` | `8/4B` | The class name. The name must be that of a preregistered class or a class registered by a previous call to the RegisterClass or RegisterClassEx function. |
+| 2 | `wndClass` | `void*` | `out` | `8/4B` | A pointer to a WNDCLASS structure that receives the information about the class. |
 
-- **Returns:** Type: BOOL If the function finds a matching class and successfully copies the data, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_PROC_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`
+- **Returns:** If the function finds a matching class and successfully copies the data, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_PROC_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_69(nullptr, L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1384,11 +1384,11 @@ Retrieves the specified 32-bit ( DWORD ) value from the WNDCLASSEX structure ass
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The value to be retrieved. To retrieve a value from the extra class memory, specify the positive, zero-based byte offset of the value to be retrieved. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window and, indirectly, the class to which the window belongs. |
+| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | The value to be retrieved. To retrieve a value from the extra class memory, specify the positive, zero-based byte offset of the value to be retrieved. |
 
-- **Returns:** Type: DWORD If the function succeeds, the return value is the requested value. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_INDEX`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is the requested value. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_INDEX`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_70(nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -1407,11 +1407,11 @@ Retrieves the name of the class to which the specified window belongs. (Forwarde
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `className` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The class name string. |
-| 2 | `nMaxCount` | `std::int32_t` | `in` | `4/4B` | Type: int The length of the *lpClassName* buffer, in characters. The buffer must be large enough to include the terminating null character; otherwise, the class name string is truncated to nMaxCount-1 characters. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window and, indirectly, the class to which the window belongs. |
+| 1 | `className` | `wchar_t*` | `out` | `8/4B` | The class name string. |
+| 2 | `nMaxCount` | `std::int32_t` | `in` | `4/4B` | The length of the *lpClassName* buffer, in characters. The buffer must be large enough to include the terminating null character; otherwise, the class name string is truncated to nMaxCount-1 characters. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the number of characters copied to the buffer, not including the terminating null character. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the number of characters copied to the buffer, not including the terminating null character. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t classNameBuf[64]{};
@@ -1432,11 +1432,11 @@ Retrieves from the clipboard the name of the specified registered format. The fu
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `format` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The type of format to be retrieved. This parameter must not specify any of the predefined clipboard formats. |
-| 1 | `formatName` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The buffer that is to receive the format name. |
-| 2 | `cchMaxCount` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum length, in characters, of the string to be copied to the buffer. If the name exceeds this limit, it is truncated. |
+| 0 | `format` | `std::uint32_t` | `in` | `4/4B` | The type of format to be retrieved. This parameter must not specify any of the predefined clipboard formats. |
+| 1 | `formatName` | `wchar_t*` | `out` | `8/4B` | The buffer that is to receive the format name. |
+| 2 | `cchMaxCount` | `std::int32_t` | `in` | `4/4B` | The maximum length, in characters, of the string to be copied to the buffer. If the name exceeds this limit, it is truncated. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the length, in characters, of the string copied to the buffer. If the function fails, the return value is zero, indicating that the requested format does not exist or is predefined. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the length, in characters, of the string copied to the buffer. If the function fails, the return value is zero, indicating that the requested format does not exist or is predefined. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t formatNameBuf[64]{};
@@ -1461,7 +1461,7 @@ Retrieves the current directory for the current process. (Forwarded directly fro
 | 1 | `buffer` | `wchar_t*` | `out` | `8/4B` | A pointer to the buffer that receives the current directory string. This null-terminated string specifies the absolute path to the current directory. To determine the required buffer size, set this parameter to NULL and the nBufferLength parameter to 0. |
 
 - **Returns:** If the function succeeds, the return value specifies the number of characters that are written to the buffer, not including the terminating null character.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_73(0U, bufferBuf);
@@ -1481,13 +1481,13 @@ Retrieves the title or text associated with a control in a dialog box. (Forwarde
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box that contains the control. |
-| 1 | `nIDDlgItem` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of the control whose title or text is to be retrieved. |
-| 2 | `string` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The buffer to receive the title or text. |
-| 3 | `cchMax` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum length, in characters, of the string to be copied to the buffer pointed to by lpString . If the length of the string, including the null character, exceeds the limit, the string is truncated. |
+| 0 | `hDlg` | `HWND` | `in` | `8/4B` | A handle to the dialog box that contains the control. |
+| 1 | `nIDDlgItem` | `std::int32_t` | `in` | `4/4B` | The identifier of the control whose title or text is to be retrieved. |
+| 2 | `string` | `wchar_t*` | `out` | `8/4B` | The buffer to receive the title or text. |
+| 3 | `cchMax` | `std::int32_t` | `in` | `4/4B` | The maximum length, in characters, of the string to be copied to the buffer pointed to by lpString . If the length of the string, including the null character, exceeds the limit, the string is truncated. |
 
-- **Returns:** Type: UINT If the function succeeds, the return value specifies the number of characters copied to the buffer, not including the terminating null character. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value specifies the number of characters copied to the buffer, not including the terminating null character. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t stringBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_74(nullptr, 0, stringBuf, 0);
@@ -1510,7 +1510,7 @@ Retrieves file system attributes for a specified file or directory. To get more 
 | 0 | `fileName` | `const wchar_t*` | `in` | `8/4B` | The name of the file or directory. By default, the name is limited to MAX_PATH characters. |
 
 - **Returns:** If the function succeeds, the return value contains the attributes of the specified file or directory.
-- **Possible Error / Status Codes:** `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_PATH_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_NAME_TOO_LONG`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SECURITY_DESCR`
+- **Possible Error / Status Codes:** `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_PATH_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SECURITY_DESCR`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_75(L"");
 if (res.has_value()) { /* consume *res */ }
@@ -1561,7 +1561,7 @@ Retrieves information about a locale specified by identifier. Note For interoper
 | 3 | `cchData` | `std::int32_t` | `in` | `4/4B` | Size, in TCHAR values, of the data buffer indicated by lpLCData . Alternatively, the application can set this parameter to 0. |
 
 - **Returns:** Returns the number of characters retrieved in the locale data buffer if successful and cchData is a nonzero value.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 wchar_t LCDataBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_77(0U, 0U, LCDataBuf, 0);
@@ -1580,13 +1580,13 @@ Copies the text string of the specified menu item into the specified buffer. Not
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu. |
-| 1 | `uIDItem` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The menu item to be changed, as determined by the uFlag parameter. |
-| 2 | `string` | `wchar_t*` | `out, opt` | `8/4B` | Type: LPTSTR The buffer that receives the null-terminated string. If the string is as long or longer than lpString , the string is truncated and the terminating null character is added. If lpString is NULL , the function returns the length of the menu string. |
-| 3 | `cchMax` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum length, in characters, of the string to be copied. If the string is longer than the maximum specified in the nMaxCount parameter, the extra characters are truncated. If nMaxCount is 0, the function returns the length of the menu string. |
-| 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Indicates how the uIDItem parameter is interpreted. This parameter must be one of the following values. |
+| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | A handle to the menu. |
+| 1 | `uIDItem` | `std::uint32_t` | `in` | `4/4B` | The menu item to be changed, as determined by the uFlag parameter. |
+| 2 | `string` | `wchar_t*` | `out, opt` | `8/4B` | The buffer that receives the null-terminated string. If the string is as long or longer than lpString , the string is truncated and the terminating null character is added. If lpString is NULL , the function returns the length of the menu string. |
+| 3 | `cchMax` | `std::int32_t` | `in` | `4/4B` | The maximum length, in characters, of the string to be copied. If the string is longer than the maximum specified in the nMaxCount parameter, the extra characters are truncated. If nMaxCount is 0, the function returns the length of the menu string. |
+| 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Indicates how the uIDItem parameter is interpreted. This parameter must be one of the following values. |
 
-- **Returns:** Type: int If the function succeeds, the return value specifies the number of characters copied to the buffer, not including the terminating null character. If the function fails, the return value is zero. If the specified item is not of type MIIM_STRING or MFT_STRING , then the return value is zero.
+- **Returns:** If the function succeeds, the return value specifies the number of characters copied to the buffer, not including the terminating null character. If the function fails, the return value is zero. If the specified item is not of type MIIM_STRING or MFT_STRING , then the return value is zero.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t stringBuf[64]{};
@@ -1607,13 +1607,13 @@ Retrieves a message from the calling thread's message queue. The function dispat
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `msg` | `void*` | `out` | `8/4B` | Type: LPMSG A pointer to an MSG structure that receives message information from the thread's message queue. |
-| 1 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window whose messages are to be retrieved. The window must belong to the current thread. |
-| 2 | `wMsgFilterMin` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The integer value of the lowest message value to be retrieved. Use WM_KEYFIRST (0x0100) to specify the first keyboard message or WM_MOUSEFIRST (0x0200) to specify the first mouse message. |
-| 3 | `wMsgFilterMax` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The integer value of the highest message value to be retrieved. Use WM_KEYLAST to specify the last keyboard message or WM_MOUSELAST to specify the last mouse message. |
+| 0 | `msg` | `void*` | `out` | `8/4B` | A pointer to an MSG structure that receives message information from the thread's message queue. |
+| 1 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the window whose messages are to be retrieved. The window must belong to the current thread. |
+| 2 | `wMsgFilterMin` | `std::uint32_t` | `in` | `4/4B` | The integer value of the lowest message value to be retrieved. Use WM_KEYFIRST (0x0100) to specify the first keyboard message or WM_MOUSEFIRST (0x0200) to specify the first mouse message. |
+| 3 | `wMsgFilterMax` | `std::uint32_t` | `in` | `4/4B` | The integer value of the highest message value to be retrieved. Use WM_KEYLAST to specify the last keyboard message or WM_MOUSELAST to specify the last mouse message. |
 
-- **Returns:** Type: BOOL If the function retrieves a message other than WM_QUIT , the return value is nonzero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function retrieves a message other than WM_QUIT , the return value is nonzero.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_79(nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1637,7 +1637,7 @@ Retrieves the fully qualified path for the file that contains the specified modu
 | 2 | `nSize` | `std::uint32_t` | `in` | `4/4B` | The size of the lpFilename buffer, in WCHARs . |
 
 - **Returns:** If the function succeeds, the return value is the length of the string that is copied to the buffer, in characters, not including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_SUCCESS`, `ERROR_MOD_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_MOD_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 wchar_t filenameBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_80(nullptr, filenameBuf, 0U);
@@ -1711,7 +1711,7 @@ Retrieves a module handle for the specified module. The module must have been lo
 | 0 | `moduleName` | `const wchar_t*` | `in, opt` | `8/4B` | The name of the loaded module (either a .dll or .exe file). If the file name extension is omitted, the default library extension .dll is appended. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the specified module. If the function fails, the return value is NULL. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_83(L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1759,7 +1759,7 @@ Retrieves an integer associated with a key in the specified section of an initia
 | 3 | `fileName` | `const wchar_t*` | `in` | `8/4B` | The name of the initialization file. If this parameter does not contain a full path to the file, the system searches for the file in the Windows directory. |
 
 - **Returns:** The return value is the integer equivalent of the string following the specified key name in the specified initialization file. If the key is not found, the return value is the specified default value.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_MORE_PROCESSING_REQUIRED`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_MORE_PROCESSING_REQUIRED`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_85(L"", L"", 0, L"");
 if (res.has_value()) { /* consume *res */ }
@@ -1785,7 +1785,7 @@ Retrieves the string associated with a key in the specified section of the Win.i
 | 4 | `nSize` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer pointed to by the lpReturnedString parameter, in characters. |
 
 - **Returns:** The return value is the number of characters copied to the buffer, not including the null -terminating character.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_MORE_PROCESSING_REQUIRED`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_MORE_PROCESSING_REQUIRED`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 wchar_t returnedStringBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_86(L"", L"", L"", returnedStringBuf, 0U);
@@ -1805,11 +1805,11 @@ Retrieves a data handle from the property list of the specified window. The char
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose property list is to be searched. |
-| 1 | `string` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR An atom that identifies a string. If this parameter is an atom, it must have been created by using the GlobalAddAtom function. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose property list is to be searched. |
+| 1 | `string` | `const wchar_t*` | `in` | `8/4B` | An atom that identifies a string. If this parameter is an atom, it must have been created by using the GlobalAddAtom function. |
 
-- **Returns:** Type: HANDLE If the property list contains the string, the return value is the associated data handle. Otherwise, the return value is NULL .
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_IO_PENDING`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the property list contains the string, the return value is the associated data handle. Otherwise, the return value is NULL .
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_IO_PENDING`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_87(nullptr, L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1835,7 +1835,7 @@ Retrieves character type information for the characters in the specified source 
 | 4 | `charType` | `std::uint16_t*` | `out` | `8/4B` | Pointer to an array of 16-bit values. The length of this array must be large enough to receive one 16-bit value for each character in the source string. |
 
 - **Returns:** Returns a nonzero value if successful, or 0 otherwise. To get extended error information, the application can call GetLastError , which can return one of the following error codes: ERROR_INVALID_FLAGS .
-- **Possible Error / Status Codes:** `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_88(0U, 0U, L"", 0, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1860,7 +1860,7 @@ Creates a name for a temporary file. If a unique file name is generated, an empt
 | 3 | `tempFileName` | `wchar_t*` | `out` | `8/4B` | A pointer to the buffer that receives the temporary file name. This buffer should be MAX_PATH characters to accommodate the path plus the terminating null character. |
 
 - **Returns:** If the function succeeds, the return value specifies the unique numeric value used in the temporary file name.
-- **Possible Error / Status Codes:** `ERROR_BUFFER_OVERFLOW`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_INVALID_PARAMETER`, `STATUS_FILE_IS_A_DIRECTORY`, `STATUS_DELETE_PENDING`, `STATUS_NAME_TOO_LONG`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`
+- **Possible Error / Status Codes:** `ERROR_BUFFER_OVERFLOW`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_INVALID_PARAMETER`, `STATUS_FILE_IS_A_DIRECTORY`, `STATUS_DELETE_PENDING`, `STATUS_NAME_TOO_LONG`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`
 ```cpp
 wchar_t tempFileNameBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_89(L"", L"", 0U, tempFileNameBuf);
@@ -1884,7 +1884,7 @@ Retrieves the path of the directory designated for temporary files. (Forwarded d
 | 1 | `buffer` | `wchar_t*` | `out` | `8/4B` | A pointer to a string buffer that receives the null-terminated string specifying the temporary file path. The returned string ends with a backslash, for example, "C:\\TEMP\\". |
 
 - **Returns:** If the function succeeds, the return value is the length, in TCHARs , of the string copied to lpBuffer , not including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_90(0U, bufferBuf);
@@ -1974,11 +1974,11 @@ Retrieves information about the specified window. The function also retrieves th
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The zero-based offset to the value to be retrieved. Valid values are in the range zero through the number of bytes of extra window memory, minus four; for example, if you specified 12 or more bytes of extra memory, a value of 8 would be an index to... |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window and, indirectly, the class to which the window belongs. |
+| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | The zero-based offset to the value to be retrieved. Valid values are in the range zero through the number of bytes of extra window memory, minus four; for example, if you specified 12 or more bytes of extra memory, a value of 8 would be an index to... |
 
-- **Returns:** Type: LONG If the function succeeds, the return value is the requested value. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is the requested value. If the function fails, the return value is zero.
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_94(nullptr, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1997,12 +1997,12 @@ Copies the text of the specified window's title bar (if it has one) into a buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window or control containing the text. |
-| 1 | `string` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The buffer that will receive the text. If the string is as long or longer than the buffer, the string is truncated and terminated with a null character. |
-| 2 | `nMaxCount` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum number of characters to copy to the buffer, including the null character. If the text exceeds this limit, it is truncated. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window or control containing the text. |
+| 1 | `string` | `wchar_t*` | `out` | `8/4B` | The buffer that will receive the text. If the string is as long or longer than the buffer, the string is truncated and terminated with a null character. |
+| 2 | `nMaxCount` | `std::int32_t` | `in` | `4/4B` | The maximum number of characters to copy to the buffer, including the null character. If the text exceeds this limit, it is truncated. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the length, in characters, of the copied string, not including the terminating null character.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is the length, in characters, of the copied string, not including the terminating null character.
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t stringBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_95(nullptr, stringBuf, 0);
@@ -2021,9 +2021,9 @@ Retrieves the length, in characters, of the specified window's title bar text (i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window or control. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window or control. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the length, in characters, of the text.
+- **Returns:** If the function succeeds, the return value is the length, in characters, of the text.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_96(nullptr);
@@ -2065,13 +2065,13 @@ Inserts a new menu item into a menu, moving other items down the menu. Note The 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu to be changed. |
-| 1 | `uPosition` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The menu item before which the new menu item is to be inserted, as determined by the uFlags parameter. |
-| 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Controls the interpretation of the uPosition parameter and the content, appearance, and behavior of the new menu item. |
-| 3 | `uIDNewItem` | `std::uintptr_t` | `in` | `8/4B` | Type: UINT_PTR The identifier of the new menu item or, if the uFlags parameter has the MF_POPUP flag set, a handle to the drop-down menu or submenu. |
-| 4 | `newItem` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The content of the new menu item. The interpretation of lpNewItem depends on whether the uFlags parameter includes the MF_BITMAP , MF_OWNERDRAW , or MF_STRING flag, as follows. |
+| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | A handle to the menu to be changed. |
+| 1 | `uPosition` | `std::uint32_t` | `in` | `4/4B` | The menu item before which the new menu item is to be inserted, as determined by the uFlags parameter. |
+| 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Controls the interpretation of the uPosition parameter and the content, appearance, and behavior of the new menu item. |
+| 3 | `uIDNewItem` | `std::uintptr_t` | `in` | `8/4B` | The identifier of the new menu item or, if the uFlags parameter has the MF_POPUP flag set, a handle to the drop-down menu or submenu. |
+| 4 | `newItem` | `const wchar_t*` | `in, opt` | `8/4B` | The content of the new menu item. The interpretation of lpNewItem depends on whether the uFlags parameter includes the MF_BITMAP , MF_OWNERDRAW , or MF_STRING flag, as follows. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_98(nullptr, 0U, 0U, 0ULL, L"");
@@ -2091,11 +2091,11 @@ Determines whether a message is intended for the specified dialog box and, if it
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box. |
-| 1 | `msg` | `void*` | `in` | `8/4B` | Type: LPMSG A pointer to an MSG structure that contains the message to be checked. |
+| 0 | `hDlg` | `HWND` | `in` | `8/4B` | A handle to the dialog box. |
+| 1 | `msg` | `void*` | `in` | `8/4B` | A pointer to an MSG structure that contains the message to be checked. |
 
-- **Returns:** Type: BOOL If the message has been processed, the return value is nonzero. If the message has not been processed, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_MESSAGE_SYNC_ONLY`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the message has been processed, the return value is nonzero. If the message has not been processed, the return value is zero.
+- **Possible Error / Status Codes:** `ERROR_MESSAGE_SYNC_ONLY`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_99(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2114,11 +2114,11 @@ Loads the specified accelerator table. (Forwarded directly from `shlwapi!Ordinal
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module whose executable file contains the accelerator table to be loaded. |
-| 1 | `tableName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The name of the accelerator table to be loaded. Alternatively, this parameter can specify the resource identifier of an accelerator-table resource in the low-order word and zero in the high-order word. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module whose executable file contains the accelerator table to be loaded. |
+| 1 | `tableName` | `const wchar_t*` | `in` | `8/4B` | The name of the accelerator table to be loaded. Alternatively, this parameter can specify the resource identifier of an accelerator-table resource in the low-order word and zero in the high-order word. |
 
-- **Returns:** Type: HACCEL If the function succeeds, the return value is a handle to the loaded accelerator table. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is a handle to the loaded accelerator table. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_100(nullptr, L"");
 if (res.has_value()) { /* consume *res */ }
@@ -2158,10 +2158,10 @@ Loads the specified cursor resource from the executable (.exe) file associated w
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module of either a DLL or executable (.exe) file that contains the cursor to be loaded. For more information, see GetModuleHandle . To load a predefined system cursor, set this parameter to NULL . |
-| 1 | `cursorName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR If hInstance is non- NULL , lpCursorName specifies the cursor resource either by name or ordinal. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module of either a DLL or executable (.exe) file that contains the cursor to be loaded. For more information, see GetModuleHandle . To load a predefined system cursor, set this parameter to NULL . |
+| 1 | `cursorName` | `const wchar_t*` | `in` | `8/4B` | If hInstance is non- NULL , lpCursorName specifies the cursor resource either by name or ordinal. |
 
-- **Returns:** Type: HCURSOR If the function succeeds, the return value is the handle to the newly loaded cursor. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the handle to the newly loaded cursor. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_102(nullptr, L"");
@@ -2180,10 +2180,10 @@ Loads the specified icon resource from the executable (.exe) file associated wit
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module of either a DLL or executable (.exe) file that contains the icon to be loaded. For more information, see GetModuleHandle . To load a predefined system icon, set this parameter to NULL . |
-| 1 | `iconName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR If hInstance is non- NULL , lpIconName specifies the icon resource either by name or ordinal. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module of either a DLL or executable (.exe) file that contains the icon to be loaded. For more information, see GetModuleHandle . To load a predefined system icon, set this parameter to NULL . |
+| 1 | `iconName` | `const wchar_t*` | `in` | `8/4B` | If hInstance is non- NULL , lpIconName specifies the icon resource either by name or ordinal. |
 
-- **Returns:** Type: HICON If the function succeeds, the return value is a handle to the newly loaded icon. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is a handle to the newly loaded icon. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_103(nullptr, L"");
@@ -2202,14 +2202,14 @@ Loads an icon, cursor, animated cursor, or bitmap. (Forwarded directly from `shl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInst` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module of either a DLL or executable (.exe) that contains the image to be loaded. |
-| 1 | `name` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The image to be loaded. If the hInst parameter is non- NULL and the fuLoad parameter omits LR_LOADFROMFILE , name specifies the image resource in the hInst module. |
-| 2 | `type` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The type of image to be loaded. This parameter can be one of the following values: \| Value \| Meaning \| \|---\|---\| \| IMAGE\_BITMAP \| Loads a bitmap. \| \| IMAGE\_CURSOR \| Loads a cursor. \| \| IMAGE\_ICON \| Loads an icon. \| |
-| 3 | `cx` | `std::int32_t` | `in` | `4/4B` | Type: int The width, in pixels, of the icon or cursor. If this parameter is zero and the fuLoad parameter is LR_DEFAULTSIZE , the function uses the SM_CXICON or SM_CXCURSOR system metric value to set the width. |
-| 4 | `cy` | `std::int32_t` | `in` | `4/4B` | Type: int The height, in pixels, of the icon or cursor. If this parameter is zero and the fuLoad parameter is LR_DEFAULTSIZE , the function uses the SM_CYICON or SM_CYCURSOR system metric value to set the height. |
-| 5 | `fuLoad` | `std::uint32_t` | `in` | `4/4B` | Type: UINT This parameter can be one or more of the following values. |
+| 0 | `hInst` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module of either a DLL or executable (.exe) that contains the image to be loaded. |
+| 1 | `name` | `const wchar_t*` | `in` | `8/4B` | The image to be loaded. If the hInst parameter is non- NULL and the fuLoad parameter omits LR_LOADFROMFILE , name specifies the image resource in the hInst module. |
+| 2 | `type` | `std::uint32_t` | `in` | `4/4B` | The type of image to be loaded. This parameter can be one of the following values: \| Value \| Meaning \| \|---\|---\| \| IMAGE\_BITMAP \| Loads a bitmap. \| \| IMAGE\_CURSOR \| Loads a cursor. \| \| IMAGE\_ICON \| Loads an icon. \| |
+| 3 | `cx` | `std::int32_t` | `in` | `4/4B` | The width, in pixels, of the icon or cursor. If this parameter is zero and the fuLoad parameter is LR_DEFAULTSIZE , the function uses the SM_CXICON or SM_CXCURSOR system metric value to set the width. |
+| 4 | `cy` | `std::int32_t` | `in` | `4/4B` | The height, in pixels, of the icon or cursor. If this parameter is zero and the fuLoad parameter is LR_DEFAULTSIZE , the function uses the SM_CYICON or SM_CYCURSOR system metric value to set the height. |
+| 5 | `fuLoad` | `std::uint32_t` | `in` | `4/4B` | This parameter can be one or more of the following values. |
 
-- **Returns:** Type: HANDLE If the function succeeds, the return value is the handle of the newly loaded image. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the handle of the newly loaded image. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_104(nullptr, L"", 0U, 0, 0, 0U);
@@ -2253,11 +2253,11 @@ Loads the specified menu resource from the executable (.exe) file associated wit
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module containing the menu resource to be loaded. |
-| 1 | `menuName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The name of the menu resource. Alternatively, this parameter can consist of the resource identifier in the low-order word and zero in the high-order word. To create this value, use the MAKEINTRESOURCE macro. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module containing the menu resource to be loaded. |
+| 1 | `menuName` | `const wchar_t*` | `in` | `8/4B` | The name of the menu resource. Alternatively, this parameter can consist of the resource identifier in the low-order word and zero in the high-order word. To create this value, use the MAKEINTRESOURCE macro. |
 
-- **Returns:** Type: HMENU If the function succeeds, the return value is a handle to the menu resource. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If the function succeeds, the return value is a handle to the menu resource. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_106(nullptr, L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -2276,12 +2276,12 @@ Loads a string resource from the executable file associated with a specified mod
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to an instance of the module whose executable file contains the string resource. To get the handle to the application itself, call the GetModuleHandle function with NULL . |
-| 1 | `uID` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The identifier of the string to be loaded. |
-| 2 | `buffer` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The buffer to receive the string (if *cchBufferMax* is non-zero) or a read-only pointer to the string resource itself (if *cchBufferMax* is zero). Must be of sufficient length to hold a pointer (8 bytes). |
-| 3 | `cchBufferMax` | `std::int32_t` | `in` | `4/4B` | Type: int The size of the buffer, in characters. The string is truncated and null-terminated if it is longer than the number of characters specified. If this parameter is 0, then lpBuffer receives a read-only pointer to the string resource itself. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to an instance of the module whose executable file contains the string resource. To get the handle to the application itself, call the GetModuleHandle function with NULL . |
+| 1 | `uID` | `std::uint32_t` | `in` | `4/4B` | The identifier of the string to be loaded. |
+| 2 | `buffer` | `wchar_t*` | `out` | `8/4B` | The buffer to receive the string (if *cchBufferMax* is non-zero) or a read-only pointer to the string resource itself (if *cchBufferMax* is zero). Must be of sufficient length to hold a pointer (8 bytes). |
+| 3 | `cchBufferMax` | `std::int32_t` | `in` | `4/4B` | The size of the buffer, in characters. The string is truncated and null-terminated if it is longer than the number of characters specified. If this parameter is 0, then lpBuffer receives a read-only pointer to the string resource itself. |
 
-- **Returns:** Type: int If the function succeeds, the return value is one of the following: The number of characters copied into the buffer (if *cchBufferMax* is non-zero), not including the terminating null character.
+- **Returns:** If the function succeeds, the return value is one of the following: The number of characters copied into the buffer (if *cchBufferMax* is non-zero), not including the terminating null character.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_BAD_EXE_FORMAT`, `ERROR_NOT_SUPPORTED`, `ERROR_RESOURCE_DATA_NOT_FOUND`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_IMAGE_FORMAT`, `STATUS_NOT_SUPPORTED`, `STATUS_RESOURCE_DATA_NOT_FOUND`, `STATUS_NOT_IMPLEMENTED`, `STATUS_INVALID_VIEW_SIZE`, `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_PARAMETER_3`
 ```cpp
 wchar_t bufferBuf[64]{};
@@ -2301,9 +2301,9 @@ Creates, displays, and operates a message box. The message box contains applicat
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `mbp` | `const void*` | `in` | `8/4B` | Type: const LPMSGBOXPARAMS A pointer to a MSGBOXPARAMS structure that contains information used to display the message box. |
+| 0 | `mbp` | `const void*` | `in` | `8/4B` | A pointer to a MSGBOXPARAMS structure that contains information used to display the message box. |
 
-- **Returns:** Type: int If the function succeeds, the return value is one of the following menu-item values.
+- **Returns:** If the function succeeds, the return value is one of the following menu-item values.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_108(nullptr);
@@ -2322,13 +2322,13 @@ Changes an existing menu item. This function is used to specify the content, app
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMnu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu to be changed. |
-| 1 | `uPosition` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The menu item to be changed, as determined by the uFlags parameter. |
-| 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Controls the interpretation of the uPosition parameter and the content, appearance, and behavior of the menu item. |
-| 3 | `uIDNewItem` | `std::uintptr_t` | `in` | `8/4B` | Type: UINT_PTR The identifier of the modified menu item or, if the uFlags parameter has the MF_POPUP flag set, a handle to the drop-down menu or submenu. |
-| 4 | `newItem` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The contents of the changed menu item. The interpretation of this parameter depends on whether the uFlags parameter includes the MF_BITMAP , MF_OWNERDRAW , or MF_STRING flag. |
+| 0 | `hMnu` | `HMENU` | `in` | `8/4B` | A handle to the menu to be changed. |
+| 1 | `uPosition` | `std::uint32_t` | `in` | `4/4B` | The menu item to be changed, as determined by the uFlags parameter. |
+| 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Controls the interpretation of the uPosition parameter and the content, appearance, and behavior of the menu item. |
+| 3 | `uIDNewItem` | `std::uintptr_t` | `in` | `8/4B` | The identifier of the modified menu item or, if the uFlags parameter has the MF_POPUP flag set, a handle to the drop-down menu or submenu. |
+| 4 | `newItem` | `const wchar_t*` | `in, opt` | `8/4B` | The contents of the changed menu item. The interpretation of this parameter depends on whether the uFlags parameter includes the MF_BITMAP , MF_OWNERDRAW , or MF_STRING flag. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_109(nullptr, 0U, 0U, 0ULL, L"");
@@ -2446,11 +2446,11 @@ Translates a string from the OEM-defined character set into either an ANSI or a 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pSrc` | `const char*` | `in` | `8/4B` | Type: LPCSTR A null-terminated string of characters from the OEM-defined character set. |
-| 1 | `pDst` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The destination buffer, which receives the translated string. If the OemToChar function is being used as an ANSI function, the string can be translated in place by setting the lpszDst parameter to the same address as the lpszSrc parameter. |
+| 0 | `pSrc` | `const char*` | `in` | `8/4B` | A null-terminated string of characters from the OEM-defined character set. |
+| 1 | `pDst` | `wchar_t*` | `out` | `8/4B` | The destination buffer, which receives the translated string. If the OemToChar function is being used as an ANSI function, the string can be translated in place by setting the lpszDst parameter to the same address as the lpszSrc parameter. |
 
-- **Returns:** Type: BOOL The return value is always nonzero except when you pass the same address to lpszSrc and lpszDst in the wide-character version of the function. In this case the function returns zero and GetLastError returns ERROR_INVALID_ADDRESS .
-- **Possible Error / Status Codes:** `ERROR_INVALID_ADDRESS`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Returns:** The return value is always nonzero except when you pass the same address to lpszSrc and lpszDst in the wide-character version of the function. In this case the function returns zero and GetLastError returns ERROR_INVALID_ADDRESS .
+- **Possible Error / Status Codes:** `ERROR_INVALID_ADDRESS`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 wchar_t pDstBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_114("", pDstBuf);
@@ -2473,7 +2473,7 @@ Sends a string to the debugger for display. (Forwarded directly from `shlwapi!Or
 | 0 | `outputString` | `const wchar_t*` | `in, opt` | `8/4B` | The null-terminated string to be displayed. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `WAIT_ABANDONED`, `STATUS_DBG_PRINTEXCEPTION_WIDE_C`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_115(L""); !res.has_value()) { /* handle load error */ }
 ```
@@ -2491,14 +2491,14 @@ Dispatches incoming nonqueued messages, checks the thread message queue for a po
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `msg` | `void*` | `out` | `8/4B` | Type: LPMSG A pointer to an MSG structure that receives message information. |
-| 1 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window whose messages are to be retrieved. The window must belong to the current thread. |
-| 2 | `wMsgFilterMin` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The value of the first message in the range of messages to be examined. |
-| 3 | `wMsgFilterMax` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The value of the last message in the range of messages to be examined. |
-| 4 | `wRemoveMsg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies how messages are to be handled. This parameter can be one or more of the following values. |
+| 0 | `msg` | `void*` | `out` | `8/4B` | A pointer to an MSG structure that receives message information. |
+| 1 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the window whose messages are to be retrieved. The window must belong to the current thread. |
+| 2 | `wMsgFilterMin` | `std::uint32_t` | `in` | `4/4B` | The value of the first message in the range of messages to be examined. |
+| 3 | `wMsgFilterMax` | `std::uint32_t` | `in` | `4/4B` | The value of the last message in the range of messages to be examined. |
+| 4 | `wRemoveMsg` | `std::uint32_t` | `in` | `4/4B` | Specifies how messages are to be handled. This parameter can be one or more of the following values. |
 
-- **Returns:** Type: BOOL If a message is available, the return value is nonzero. If no messages are available, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_YIELD_PERFORMED`
+- **Returns:** If a message is available, the return value is nonzero. If no messages are available, the return value is zero.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_YIELD_PERFORMED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_116(nullptr, nullptr, 0U, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2517,13 +2517,13 @@ Places (posts) a message in the message queue associated with the thread that cr
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window whose window procedure is to receive the message. |
-| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be posted. For lists of the system-provided messages, see System-Defined Messages . |
-| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the window whose window procedure is to receive the message. |
+| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message to be posted. For lists of the system-provided messages, see System-Defined Messages . |
+| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_117(nullptr, 0U, 0ULL, 0LL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2542,13 +2542,13 @@ Posts a message to the message queue of the specified thread. It returns without
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idThread` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The identifier of the thread to which the message is to be posted. The function fails if the specified thread does not have a message queue. |
-| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The type of message to be posted. |
-| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `idThread` | `std::uint32_t` | `in` | `4/4B` | The identifier of the thread to which the message is to be posted. The function fails if the specified thread does not have a message queue. |
+| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | The type of message to be posted. |
+| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_THREAD_ID`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_INVALID_MESSAGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
+- **Possible Error / Status Codes:** `ERROR_INVALID_THREAD_ID`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_INVALID_MESSAGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_118(0U, 0U, 0ULL, 0LL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2594,7 +2594,7 @@ Creates the specified registry key. If the key already exists, the function open
 | 8 | `outValue` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives one of the following disposition values. If lpdwDisposition is NULL , no disposition information is returned. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t bufferBuf[64]{};
 std::uint32_t outValueVal{};
@@ -2619,7 +2619,7 @@ By-ordinal export `RegDeleteKeyWrapW` (ordinal #121) in `shlwapi.dll` deletes ke
 | 1 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_121(nullptr, L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2650,7 +2650,7 @@ By-ordinal export `RegEnumKeyExWrapW` (ordinal #123) in `shlwapi.dll` enumerates
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!RegEnumKeyExW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_123(HKEY hKey, std::uint32_t dwIndex, wchar_t* name, std::uint32_t* name2, std::uint32_t* reserved, wchar_t* wideBuffer, std::uint32_t* outValue, void* lastWriteTime)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_123(HKEY hKey, std::uint32_t dwIndex, wchar_t* name, std::uint32_t* name2, std::uint32_t* reserved, wchar_t* wideBuffer, std::uint32_t* shlwValueOut, void* lastWriteTime)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2664,7 +2664,7 @@ By-ordinal export `RegEnumKeyExWrapW` (ordinal #123) in `shlwapi.dll` enumerates
 | 7 | `lastWriteTime` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing last write time storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t nameBuf[64]{};
 std::uint32_t name2Val{};
@@ -2684,7 +2684,7 @@ By-ordinal export `RegOpenKeyWrapW` (ordinal #124) in `shlwapi.dll` opens key wr
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!RegOpenKeyExW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_124(HKEY key, const wchar_t* text, HKEY* param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_124(HKEY key, const wchar_t* text, HKEY* shlwDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2693,7 +2693,7 @@ By-ordinal export `RegOpenKeyWrapW` (ordinal #124) in `shlwapi.dll` opens key wr
 | 2 | `shlwDataPtr` | `HKEY*` | `in` | `8/4B` | `HKEY*` Shell utility argument consumed by `Ordinal_124` when dispatching through `RegOpenKeyExW`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_124(nullptr, L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2719,7 +2719,7 @@ Opens the specified registry key. Note that key names are not case sensitive. To
 | 4 | `phkResult` | `HKEY*` | `out` | `8/4B` | A pointer to a variable that receives a handle to the opened key. If the key is not one of the predefined registry keys, call the RegCloseKey function after you have finished using the handle. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_125(nullptr, L"", 0U, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2734,7 +2734,7 @@ Queries info key wrap w within the Windows Registry (UTF-16 wide-character varia
 - **Internal Behavior / Modes:** Straight-line execution (~31 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!RegQueryInfoKeyW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_126(HKEY key, wchar_t* buffer, std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3, std::uint32_t* outValue4, std::uint32_t* outValue5, std::uint32_t* outValue6, std::uint32_t* outValue7, std::uint32_t* outValue8, std::uint32_t* outValue9, void* context)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_126(HKEY key, wchar_t* buffer, std::uint32_t* shlwValueOut, std::uint32_t* shlwValueOutPrimary, std::uint32_t* shlwValueOutSecondary, std::uint32_t* shlwValueOutTertiary, std::uint32_t* shlwValueOutQuaternary, std::uint32_t* shlwValueOutExtra, std::uint32_t* shlwValueOutAux, std::uint32_t* shlwValueOutAlt, std::uint32_t* shlwValueOutNext, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2752,7 +2752,7 @@ Queries info key wrap w within the Windows Registry (UTF-16 wide-character varia
 | 11 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_GEN_FAILURE`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_GEN_FAILURE`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t bufferBuf[64]{};
 std::uint32_t outValueVal{};
@@ -2787,7 +2787,7 @@ By-ordinal export `RegQueryValueWrapW` (ordinal #127) in `shlwapi.dll` queries v
 | 3 | `data2` | `std::int32_t*` | `inout` | `8/4B` | Pointer (`std::int32_t*`) referencing data2 storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t dataBuf[64]{};
 std::int32_t data2Val{};
@@ -2816,7 +2816,7 @@ Retrieves the type and data for the specified value name associated with an open
 | 5 | `data2` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a variable that specifies the size of the buffer pointed to by the lpData parameter, in bytes. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a system error code .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t reservedVal{};
 std::uint32_t typeVal{};
@@ -2862,7 +2862,7 @@ Sets the data and type of a specified value under a registry key. (Exported by o
 | 5 | `cbData` | `std::uint32_t` | `in` | `4/4B` | The size of the information pointed to by the lpData parameter, in bytes. If the data is of type REG_SZ, REG_EXPAND_SZ, or REG_MULTI_SZ, cbData must include the size of the terminating null character or characters. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_130(nullptr, L"", 0U, 0U, nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2880,9 +2880,9 @@ Registers a window class for subsequent use in calls to the CreateWindow or Crea
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `wndClass` | `const void*` | `in` | `8/4B` | Type: const WNDCLASS* A pointer to a WNDCLASS structure. You must fill the structure with the appropriate class attributes before passing it to the function. |
+| 0 | `wndClass` | `const void*` | `in` | `8/4B` | A pointer to a WNDCLASS structure. You must fill the structure with the appropriate class attributes before passing it to the function. |
 
-- **Returns:** Type: ATOM If the function succeeds, the return value is a class atom that uniquely identifies the class being registered.
+- **Returns:** If the function succeeds, the return value is a class atom that uniquely identifies the class being registered.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_131(nullptr);
@@ -2902,9 +2902,9 @@ Registers a new clipboard format. This format can then be used as a valid clipbo
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `format` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The name of the new format. |
+| 0 | `format` | `const wchar_t*` | `in` | `8/4B` | The name of the new format. |
 
-- **Returns:** Type: UINT If the function succeeds, the return value identifies the registered clipboard format. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value identifies the registered clipboard format. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_132(L"");
@@ -2924,9 +2924,9 @@ Defines a new window message that is guaranteed to be unique throughout the syst
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The message to be registered. |
+| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | The message to be registered. |
 
-- **Returns:** Type: UINT If the message is successfully registered, the return value is a message identifier in the range 0xC000 through 0xFFFF. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the message is successfully registered, the return value is a message identifier in the range 0xC000 through 0xFFFF. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_133(L"");
@@ -2946,10 +2946,10 @@ Removes an entry from the property list of the specified window. The specified c
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose property list is to be changed. |
-| 1 | `string` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A null-terminated character string or an atom that identifies a string. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose property list is to be changed. |
+| 1 | `string` | `const wchar_t*` | `in` | `8/4B` | A null-terminated character string or an atom that identifies a string. |
 
-- **Returns:** Type: HANDLE The return value identifies the specified data. If the data cannot be found in the specified property list, the return value is NULL .
+- **Returns:** The return value identifies the specified data. If the data cannot be found in the specified property list, the return value is NULL .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_134(nullptr, L"");
@@ -2969,14 +2969,14 @@ Sends a message to the specified control in a dialog box. (Forwarded directly fr
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box that contains the control. |
-| 1 | `nIDDlgItem` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of the control that receives the message. |
-| 2 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
-| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `hDlg` | `HWND` | `in` | `8/4B` | A handle to the dialog box that contains the control. |
+| 1 | `nIDDlgItem` | `std::int32_t` | `in` | `4/4B` | The identifier of the control that receives the message. |
+| 2 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
+| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
 
-- **Returns:** Type: LRESULT The return value specifies the result of the message processing and depends on the message sent.
-- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** The return value specifies the result of the message processing and depends on the message sent.
+- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_135(nullptr, 0, 0U, 0ULL, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -2995,13 +2995,13 @@ Sends the specified message to a window or windows. The SendMessage function cal
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose window procedure will receive the message. |
-| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
-| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose window procedure will receive the message. |
+| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
+| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
 
-- **Returns:** Type: LRESULT The return value specifies the result of the message processing; it depends on the message sent.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** The return value specifies the result of the message processing; it depends on the message sent.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_136(nullptr, 0U, 0ULL, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -3023,7 +3023,7 @@ Changes the current directory for the current process. (Forwarded directly from 
 | 0 | `pathName` | `const wchar_t*` | `in` | `8/4B` | The path to the new current directory. This parameter may specify a relative path or a full path. |
 
 - **Returns:** If the function succeeds, then the return value is non-zero. If the function fails, then the return value is zero. To get extended error information, call GetLastError.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_DIRECTORY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_NAME`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NAME_TOO_LONG`, `STATUS_NOT_A_DIRECTORY`, `STATUS_NO_MEMORY`, `STATUS_INTEGER_OVERFLOW`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_DIRECTORY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_NAME`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NAME_TOO_LONG`, `STATUS_NOT_A_DIRECTORY`, `STATUS_NO_MEMORY`, `STATUS_INTEGER_OVERFLOW`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_137(L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3042,12 +3042,12 @@ Sets the title or text of a control in a dialog box. (Forwarded directly from `s
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box that contains the control. |
-| 1 | `nIDDlgItem` | `std::int32_t` | `in` | `4/4B` | Type: int The control with a title or text to be set. |
-| 2 | `string` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The text to be copied to the control. |
+| 0 | `hDlg` | `HWND` | `in` | `8/4B` | A handle to the dialog box that contains the control. |
+| 1 | `nIDDlgItem` | `std::int32_t` | `in` | `4/4B` | The control with a title or text to be set. |
+| 2 | `string` | `const wchar_t*` | `in` | `8/4B` | The text to be copied to the control. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_138(nullptr, 0, L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3065,12 +3065,12 @@ Changes information about a menu item. (Forwarded directly from `shlwapi!Ordinal
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hmenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu that contains the menu item. |
-| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The identifier or position of the menu item to change. The meaning of this parameter depends on the value of fByPositon . |
-| 2 | `fByPositon` | `std::int32_t` | `in` | `4/4B` | Type: BOOL The meaning of Item . If this parameter is FALSE , Item is a menu item identifier. Otherwise, it is a menu item position. See About Menus for more information. (_Note: this parameter is misspelled in the header; it should be used as shown here._) |
-| 3 | `mii` | `const void*` | `in` | `8/4B` | Type: LPMENUITEMINFO A pointer to a MENUITEMINFO structure that contains information about the menu item and specifies which menu item attributes to change. |
+| 0 | `hmenu` | `HMENU` | `in` | `8/4B` | A handle to the menu that contains the menu item. |
+| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | The identifier or position of the menu item to change. The meaning of this parameter depends on the value of fByPositon . |
+| 2 | `fByPositon` | `std::int32_t` | `in` | `4/4B` | The meaning of Item . If this parameter is FALSE , Item is a menu item identifier. Otherwise, it is a menu item position. See About Menus for more information. (_Note: this parameter is misspelled in the header; it should be used as shown here._) |
+| 3 | `mii` | `const void*` | `in` | `8/4B` | A pointer to a MENUITEMINFO structure that contains information about the menu item and specifies which menu item attributes to change. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_139(nullptr, 0U, 0, nullptr);
@@ -3090,12 +3090,12 @@ Adds a new entry or changes an existing entry in the property list of the specif
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose property list receives the new entry. |
-| 1 | `string` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A null-terminated string or an atom that identifies a string. If this parameter is an atom, it must be a global atom created by a previous call to the GlobalAddAtom function. |
-| 2 | `hData` | `HANDLE` | `in, opt` | `8/4B` | Type: HANDLE A handle to the data to be copied to the property list. The data handle can identify any value useful to the application. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose property list receives the new entry. |
+| 1 | `string` | `const wchar_t*` | `in` | `8/4B` | A null-terminated string or an atom that identifies a string. If this parameter is an atom, it must be a global atom created by a previous call to the GlobalAddAtom function. |
+| 2 | `hData` | `HANDLE` | `in, opt` | `8/4B` | A handle to the data to be copied to the property list. The data handle can identify any value useful to the application. |
 
-- **Returns:** Type: BOOL If the data handle and string are added to the property list, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_WAS_LOCKED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`, `STATUS_WAS_LOCKED`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** If the data handle and string are added to the property list, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_WAS_LOCKED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`, `STATUS_WAS_LOCKED`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_140(nullptr, L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3114,12 +3114,12 @@ Changes an attribute of the specified window. The function also sets the 32-bit 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The zero-based offset to the value to be set. Valid values are in the range zero through the number of bytes of extra window memory, minus the size of an integer. |
-| 2 | `dwNewLong` | `std::int32_t` | `in` | `4/4B` | Type: LONG The replacement value. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window and, indirectly, the class to which the window belongs. |
+| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | The zero-based offset to the value to be set. Valid values are in the range zero through the number of bytes of extra window memory, minus the size of an integer. |
+| 2 | `dwNewLong` | `std::int32_t` | `in` | `4/4B` | The replacement value. |
 
-- **Returns:** Type: LONG If the function succeeds, the return value is the previous value of the specified 32-bit integer.
-- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** If the function succeeds, the return value is the previous value of the specified 32-bit integer.
+- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_141(nullptr, 0, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3138,13 +3138,13 @@ Installs an application-defined hook procedure into a hook chain. You would inst
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idHook` | `std::int32_t` | `in` | `4/4B` | Type: int The type of hook procedure to be installed. This parameter can be one of the following values. |
-| 1 | `callback` | `void*` | `in` | `8/4B` | Type: HOOKPROC A pointer to the hook procedure. If the dwThreadId parameter is zero or specifies the identifier of a thread created by a different process, the lpfn parameter must point to a hook procedure in a DLL. |
-| 2 | `hmod` | `HINSTANCE` | `in` | `8/4B` | Type: HINSTANCE A handle to the DLL containing the hook procedure pointed to by the lpfn parameter. |
-| 3 | `dwThreadId` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The identifier of the thread with which the hook procedure is to be associated. |
+| 0 | `idHook` | `std::int32_t` | `in` | `4/4B` | The type of hook procedure to be installed. This parameter can be one of the following values. |
+| 1 | `callback` | `void*` | `in` | `8/4B` | A pointer to the hook procedure. If the dwThreadId parameter is zero or specifies the identifier of a thread created by a different process, the lpfn parameter must point to a hook procedure in a DLL. |
+| 2 | `hmod` | `HINSTANCE` | `in` | `8/4B` | A handle to the DLL containing the hook procedure pointed to by the lpfn parameter. |
+| 3 | `dwThreadId` | `std::uint32_t` | `in` | `4/4B` | The identifier of the thread with which the hook procedure is to be associated. |
 
-- **Returns:** Type: HHOOK If the function succeeds, the return value is the handle to the hook procedure. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_SUCCESS`, `ERROR_MOD_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`
+- **Returns:** If the function succeeds, the return value is the handle to the hook procedure. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_MOD_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_142(0, nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -3162,10 +3162,10 @@ Changes the text of the specified window's title bar (if it has one). If the spe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window or control whose text is to be changed. |
-| 1 | `string` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCWSTR The new title or control text. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window or control whose text is to be changed. |
+| 1 | `string` | `const wchar_t*` | `in, opt` | `8/4B` | The new title or control text. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_143(nullptr, L"");
@@ -3207,12 +3207,12 @@ Retrieves or sets the value of one of the system-wide parameters. This function 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `uiAction` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The system-wide parameter to be retrieved or set. The possible values are organized in the following tables of related parameters: Accessibility parameters Desktop parameters Icon parameters Input parameters Menu parameters Power parameters Screen... |
-| 1 | `uiParam` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A parameter whose usage and format depends on the system parameter being queried or set. For more information about system-wide parameters, see the uiAction parameter. If not otherwise indicated, you must specify zero for this parameter. |
-| 2 | `pvParam` | `void*` | `inout` | `8/4B` | Type: PVOID A parameter whose usage and format depends on the system parameter being queried or set. |
-| 3 | `fWinIni` | `std::uint32_t` | `in` | `4/4B` | Type: UINT If a system parameter is being set, specifies whether the user profile is to be updated, and if so, whether the WM_SETTINGCHANGE message is to be broadcast to all top-level windows to notify them of the change. |
+| 0 | `uiAction` | `std::uint32_t` | `in` | `4/4B` | The system-wide parameter to be retrieved or set. The possible values are organized in the following tables of related parameters: Accessibility parameters Desktop parameters Icon parameters Input parameters Menu parameters Power parameters Screen... |
+| 1 | `uiParam` | `std::uint32_t` | `in` | `4/4B` | A parameter whose usage and format depends on the system parameter being queried or set. For more information about system-wide parameters, see the uiAction parameter. If not otherwise indicated, you must specify zero for this parameter. |
+| 2 | `pvParam` | `void*` | `inout` | `8/4B` | A parameter whose usage and format depends on the system parameter being queried or set. |
+| 3 | `fWinIni` | `std::uint32_t` | `in` | `4/4B` | If a system parameter is being set, specifies whether the user profile is to be updated, and if so, whether the WM_SETTINGCHANGE message is to be broadcast to all top-level windows to notify them of the change. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is a nonzero value. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is a nonzero value. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_145(0U, 0U, nullptr, 0U);
@@ -3232,11 +3232,11 @@ Processes accelerator keys for menu commands. The function translates a WM_KEYDO
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose messages are to be translated. |
-| 1 | `hAccTable` | `HACCEL` | `in` | `8/4B` | Type: HACCEL A handle to the accelerator table. The accelerator table must have been loaded by a call to the LoadAccelerators function or created by a call to the CreateAcceleratorTable function. |
-| 2 | `msg` | `void*` | `in` | `8/4B` | Type: LPMSG A pointer to an MSG structure that contains message information retrieved from the calling thread's message queue using the GetMessage or PeekMessage function. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose messages are to be translated. |
+| 1 | `hAccTable` | `HACCEL` | `in` | `8/4B` | A handle to the accelerator table. The accelerator table must have been loaded by a call to the LoadAccelerators function or created by a call to the CreateAcceleratorTable function. |
+| 2 | `msg` | `void*` | `in` | `8/4B` | A pointer to an MSG structure that contains message information retrieved from the calling thread's message queue using the GetMessage or PeekMessage function. |
 
-- **Returns:** Type: int If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_146(nullptr, nullptr, nullptr);
@@ -3256,11 +3256,11 @@ Unregisters a window class, freeing the memory required for the class. (Forwarde
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `className` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A null-terminated string or a class atom. If lpClassName is a string, it specifies the window class name. |
-| 1 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the instance of the module that created the class. |
+| 0 | `className` | `const wchar_t*` | `in` | `8/4B` | A null-terminated string or a class atom. If lpClassName is a string, it specifies the window class name. |
+| 1 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the instance of the module that created the class. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the class could not be found or if a window still exists that was created with the class, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** If the function succeeds, the return value is nonzero. If the class could not be found or if a window still exists that was created with the class, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_147(L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3279,9 +3279,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR The character to be translated into a virtual-key code. |
+| 0 | `ch` | `wchar_t` | `in` | `2/2B` | The character to be translated into a virtual-key code. |
 
-- **Returns:** Type: SHORT If the function succeeds, the low-order byte of the return value contains the virtual-key code and the high-order byte contains the shift state, which can be a combination of the following flag bits.
+- **Returns:** If the function succeeds, the low-order byte of the return value contains the virtual-key code and the high-order byte contains the shift state, which can be a combination of the following flag bits.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_148(wchar_t{});
@@ -3301,13 +3301,13 @@ Launches Windows Help (Winhelp.exe) and passes additional data that indicates th
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWndMain` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window requesting help. The WinHelp function uses this handle to keep track of which applications have requested help. |
-| 1 | `help` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The address of a null-terminated string containing the path, if necessary, and the name of the Help file that WinHelp is to display. |
-| 2 | `uCommand` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The type of help requested. For a list of possible values and how they affect the value to place in the dwData parameter, see the Remarks section. |
-| 3 | `dwData` | `std::uintptr_t` | `in` | `8/4B` | Type: ULONG_PTR Additional data. The value used depends on the value of the uCommand parameter. For a list of possible dwData values, see the Remarks section. |
+| 0 | `hWndMain` | `HWND` | `in` | `8/4B` | A handle to the window requesting help. The WinHelp function uses this handle to keep track of which applications have requested help. |
+| 1 | `help` | `const wchar_t*` | `in` | `8/4B` | The address of a null-terminated string containing the path, if necessary, and the name of the Help file that WinHelp is to display. |
+| 2 | `uCommand` | `std::uint32_t` | `in` | `4/4B` | The type of help requested. For a list of possible values and how they affect the value to place in the dwData parameter, see the Remarks section. |
+| 3 | `dwData` | `std::uintptr_t` | `in` | `8/4B` | Additional data. The value used depends on the value of the uCommand parameter. For a list of possible dwData values, see the Remarks section. |
 
-- **Returns:** Type: BOOL Returns nonzero if successful, or zero otherwise. To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`
+- **Returns:** Returns nonzero if successful, or zero otherwise. To retrieve extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_149(nullptr, L"", 0U, 0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3326,12 +3326,12 @@ Writes formatted data to the specified buffer using a pointer to a list of argum
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `wideBuffer` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The buffer that is to receive the formatted output. The maximum size of the buffer is 1025 bytes (1024 characters and space for a null-terminator). |
-| 1 | `wideText` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The format-control specifications. In addition to ordinary ASCII characters, a format specification for each argument appears in this string. For more information about the format specification, see the wsprintf function. |
-| 2 | `arglist` | `char*` | `in` | `8/4B` | Type: va_list Each element of this list specifies an argument for the format-control string. The number, type, and interpretation of the arguments depend on the corresponding format-control specifications in the lpFmt parameter. |
+| 0 | `wideBuffer` | `wchar_t*` | `out` | `8/4B` | The buffer that is to receive the formatted output. The maximum size of the buffer is 1025 bytes (1024 characters and space for a null-terminator). |
+| 1 | `wideText` | `const wchar_t*` | `in` | `8/4B` | The format-control specifications. In addition to ordinary ASCII characters, a format specification for each argument appears in this string. For more information about the format specification, see the wsprintf function. |
+| 2 | `arglist` | `char*` | `in` | `8/4B` | Each element of this list specifies an argument for the format-control string. The number, type, and interpretation of the arguments depend on the corresponding format-control specifications in the lpFmt parameter. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the number of characters stored in the buffer, not counting the terminating null character. If the function fails, the return value is less than the length of the expected output. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** If the function succeeds, the return value is the number of characters stored in the buffer, not counting the terminating null character. If the function fails, the return value is less than the length of the expected output. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 wchar_t wideBufferBuf[64]{};
 char arglistBuf[64]{};
@@ -3360,7 +3360,7 @@ Compares two character strings, for a locale specified by identifier. Caution Us
 | 5 | `cchCount2` | `std::int32_t` | `in` | `4/4B` | Length of the string indicated by lpString2 , excluding the terminating null character. |
 
 - **Returns:** Returns the values described for CompareStringEx .
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_159(0U, 0U, L"", 0, L"", 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3383,7 +3383,7 @@ Performs `shlwapi` `sh about info a` operation in `shlwapi.dll` (exported by ord
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char bufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_160(bufferBuf, 0U);
@@ -3423,7 +3423,7 @@ By-ordinal export `SHTruncateString` (ordinal #162) in `shlwapi.dll` implements 
 | 1 | `nSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of size. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char dstBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_162(dstBuf, 0U);
@@ -3450,7 +3450,7 @@ By-ordinal export `SHSetWindowBits` (ordinal #165) in `shlwapi.dll` configures w
 | 3 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_165(nullptr, 0, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -3495,7 +3495,7 @@ By-ordinal export `SHSetParentHwnd` (ordinal #167) in `shlwapi.dll` configures p
 | 1 | `window2` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window2. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_WINDOW_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_WINDOW_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_167(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3545,7 +3545,7 @@ By-ordinal export `IUnknown_SetOwner` (ordinal #173) in `shlwapi.dll` implements
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (7 across corpus):** `explorerframe!CAddressBand::SetSite`, `explorerframe!CAddressBand::_EnsureAddressEditBox`, `shell32!CSFToolbar::~CSFToolbar`, `shell32!CISFBand::CloseDW`, `shell32!CDefView::SetAutomationObject`, `shell32!CISFBand::SetSite`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_173(void* context, std::uintptr_t param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_173(void* context, std::uintptr_t shlwAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3599,7 +3599,7 @@ By-ordinal export `SHLoadMenuPopup` (ordinal #177) in `shlwapi.dll` loads menu p
 | 1 | `wordValue` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying word value. |
 
 - **Returns:** `HMENU`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_177(nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3615,7 +3615,7 @@ By-ordinal export `SHPropagateMessage` (ordinal #178) in `shlwapi.dll` implement
 - **Direct Callees:** `user32!IsWindowUnicode`, `user32!EnumChildWindows`
 - **Syscall Reach:** `NtUserBuildHwndList`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
 - **Callers (4 across corpus):** `comdlg32!CFileOpenSave::s_OpenSaveDlgProc`, `explorerframe!CShellBrowser::_PropagateMessage`, `explorerframe!CExplorerFrame::v_WndProc`, `shell32!CBackPropSheetPage::_BackgroundDlgProc`
-- **Signature:** `void CBNT_WINAPI Ordinal_178(HWND window, std::int32_t value, std::uintptr_t param, std::uintptr_t contextValue, std::int32_t value2)`
+- **Signature:** `void CBNT_WINAPI Ordinal_178(HWND window, std::int32_t value, std::uintptr_t shlwControl, std::uintptr_t shlwExtent, std::int32_t value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3626,7 +3626,7 @@ By-ordinal export `SHPropagateMessage` (ordinal #178) in `shlwapi.dll` implement
 | 4 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_178(nullptr, 0, 0ULL, 0ULL, 0); !res.has_value()) { /* handle load error */ }
 ```
@@ -3741,7 +3741,7 @@ By-ordinal export `SHRegisterClassA` (ordinal #183) in `shlwapi.dll` registers c
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_PROC_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_PROC_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_183(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3755,7 +3755,7 @@ By-ordinal export `SHSimulateDrop` (ordinal #186) in `shlwapi.dll` implements si
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (15 across corpus):** `cabview!CCabExtract::_DoDragDrop`, `explorerframe!_MergeBS`, `printui!CPrintQueueDT::ThreadProc_PrintFiles`, `prnfldr!sub_18002C230`, `shell32!CPFDropTarget::Drop`, `shell32!CCommonPlaceFolder::_AddItem`
-- **Signature:** `std::uint32_t CBNT_WINAPI Ordinal_186(std::uintptr_t param, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::int64_t* outInt64, std::int32_t* outStatus)`
+- **Signature:** `std::uint32_t CBNT_WINAPI Ordinal_186(std::uintptr_t shlwSubject, std::uintptr_t shlwAttribute, std::uintptr_t shlwControl, std::int64_t* outInt64, std::int32_t* outStatus)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3782,7 +3782,7 @@ By-ordinal export `SHLoadFromPropertyBag` (ordinal #187) in `shlwapi.dll` loads 
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~21 decompiled lines.
 - **Callers (4 across corpus):** `explorerframe!CShellBrowser::_GetBrowserBar`, `shdocvw!CInstClassFactory::CreateInstance`, `shell32!CInstClassFactory::CreateInstance`, `windows.storage!CInstClassFactory::CreateInstance`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_187(void* context, std::uintptr_t param)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_187(void* context, std::uintptr_t shlwAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3837,7 +3837,7 @@ By-ordinal export `IUnknown_HandleIRestrict` (ordinal #190) in `shlwapi.dll` imp
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~27 decompiled lines.
 - **Direct Callees:** `shcore!IUnknown_QueryService`
 - **Callers (3 across corpus):** `explorerframe!CBandSite::DragEnter`, `explorerframe!CDeskBar::IsRestricted`, `explorerframe!CBandSite::_IsRestricted`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_190(void* context, std::uintptr_t param, std::uint32_t flags, std::uintptr_t contextValue, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_190(void* context, std::uintptr_t shlwAttribute, std::uint32_t flags, std::uintptr_t shlwExtent, std::uint32_t* shlwValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3927,7 +3927,7 @@ By-ordinal export `SHIsExpandableFolder` (ordinal #195) in `shlwapi.dll` tests w
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~31 decompiled lines.
 - **Callers (1 across corpus):** `shell32!CMenuSFToolbar::_GetInfo`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_195(std::int64_t* param, std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_195(std::int64_t* shlwDataPtr, std::uintptr_t shlwAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3990,7 +3990,7 @@ By-ordinal export `SHSearchMapInt` (ordinal #198) in `shlwapi.dll` implements se
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 1 loop(s) across ~15 decompiled lines.
 - **Callers (2 across corpus):** `explorerframe!CBandSite::_OnBSCommand`, `explorerframe!CShellBrowser::_OnCommand`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_198(std::uint32_t* outValue, std::uint32_t* outValue2, std::int32_t value, std::uintptr_t param)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_198(std::uint32_t* shlwValueOut, std::uint32_t* shlwValueOutPrimary, std::int32_t value, std::uintptr_t shlwExtent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4017,7 +4017,7 @@ By-ordinal export `MayQSForward` (ordinal #200) in `shlwapi.dll` implements may 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~31 decompiled lines.
 - **Direct Callees:** `shlwapi!IsQSForward`, `shlwapi!IUnknown_QueryStatus`
 - **Callers (3 across corpus):** `explorerframe!CBandSite::QueryStatus`, `explorerframe!CBaseBar::QueryStatus`, `shell32!CBaseBar::QueryStatus`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_200(void* context, std::int32_t value, std::uint64_t* param, std::uint32_t flags, std::uint32_t* outValue, std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_200(void* context, std::int32_t value, std::uint64_t* shlwDataPtr, std::uint32_t flags, std::uint32_t* shlwValueOut, std::uintptr_t shlwAuxData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4029,7 +4029,7 @@ By-ordinal export `MayQSForward` (ordinal #200) in `shlwapi.dll` implements may 
 | 5 | `shlwAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_200` when dispatching through `IsQSForward`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `OLE_E_OLEVERB`, `OLE_E_NOCONNECTION`, `S_OK`, `E_FAIL`
+- **Possible Error / Status Codes:** `OLE_E_OLEVERB`, `OLE_E_NOCONNECTION`, `E_FAIL`
 ```cpp
 std::uint64_t paramVal{};
 std::uint32_t outValueVal{};
@@ -4059,7 +4059,7 @@ By-ordinal export `MayExecForward` (ordinal #201) in `shlwapi.dll` implements ma
 | 6 | `context4` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context4 storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `OLE_E_OLEVERB`, `OLE_E_NOCONNECTION`, `S_OK`, `E_FAIL`
+- **Possible Error / Status Codes:** `OLE_E_OLEVERB`, `OLE_E_NOCONNECTION`, `E_FAIL`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_201(nullptr, 0, nullptr, 0U, 0U, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4073,7 +4073,7 @@ By-ordinal export `IsQSForward` (ordinal #202) in `shlwapi.dll` tests whether QS
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (3 across corpus):** `explorerframe!CBandSite::Exec`, `shlwapi!MayExecForward`, `shlwapi!MayQSForward`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_202(std::uint64_t* param, std::int32_t value, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_202(std::uint64_t* shlwDataPtr, std::int32_t value, std::uint32_t* shlwValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4082,7 +4082,7 @@ By-ordinal export `IsQSForward` (ordinal #202) in `shlwapi.dll` tests whether QS
 | 2 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_202` with Shell utility output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `OLE_E_OLEVERB`, `OLE_E_NOCONNECTION`
+- **Possible Error / Status Codes:** `OLE_E_OLEVERB`, `OLE_E_NOCONNECTION`
 ```cpp
 std::uint64_t paramVal{};
 std::uint32_t outValueVal{};
@@ -4098,7 +4098,7 @@ Export `Ordinal_205` in `shlwapi.dll` implements ordinal 205; it resolves at loa
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#124`.
 - **Direct Callees:** `shcore!#124`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_205(HKEY key, const char* ansiText, const char* ansiText2, std::uint32_t* outValue, void* context, std::uint32_t* outValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_205(HKEY key, const char* ansiText, const char* ansiText2, std::uint32_t* shlwValueOut, void* context, std::uint32_t* shlwValueOutPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4126,7 +4126,7 @@ Export `Ordinal_206` in `shlwapi.dll` implements ordinal 206; it resolves at loa
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#125`.
 - **Direct Callees:** `shcore!#125`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_206(HKEY key, const wchar_t* text, const wchar_t* text2, std::uint32_t* outValue, void* context, std::uint32_t* outValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_206(HKEY key, const wchar_t* text, const wchar_t* text2, std::uint32_t* shlwValueOut, void* context, std::uint32_t* shlwValueOutPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4171,7 +4171,7 @@ By-ordinal export `FDSA_Initialize` (ordinal #208) in `shlwapi.dll` implements i
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`
 - **Callers (78 across corpus):** `explorerframe!CShellBrowser::_Initialize`, `findnetprinters!sub_180003D60`, `pmcsnap!sub_180004934`, `pmcsnap!sub_1800068A4`, `pmcsnap!sub_18001B7C4`, `pmcsnap!sub_18001B8A4`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_208(std::int32_t value, std::int32_t value2, std::uintptr_t param, void* context, std::int32_t value3)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_208(std::int32_t value, std::int32_t value2, std::uintptr_t shlwControl, void* context, std::int32_t value3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4198,14 +4198,14 @@ By-ordinal export `FDSA_Destroy` (ordinal #209) in `shlwapi.dll` implements dest
 - **Direct Callees:** `kernelbase!LocalFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (158 across corpus):** `explorerframe!CShellBrowser::~CShellBrowser`, `findnetprinters!dllmain_raw`, `findnetprinters!sub_1800038EC`, `pmcsnap!Concurrency::details::SchedulingNode::~SchedulingNod`, `pmcsnap!sub_180004610`, `pmcsnap!sub_180005048`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_209(std::uintptr_t param)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_209(std::uintptr_t shlwSubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `shlwSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_209` when dispatching through `LocalFree`. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_209(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -4220,7 +4220,7 @@ By-ordinal export `FDSA_InsertItem` (ordinal #210) in `shlwapi.dll` implements i
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!_LocalReAlloc`, `ntdll!memmove`
 - **Callers (75 across corpus):** `explorerframe!CShellBrowser::_AllocToolbarItem`, `findnetprinters!sub_180003D60`, `pmcsnap!sub_1800047D0`, `pmcsnap!sub_180004828`, `pmcsnap!sub_180005B4C`, `pmcsnap!sub_1800068A4`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_210(std::uintptr_t param, std::int32_t value, wchar_t* buffer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_210(std::uintptr_t shlwSubject, std::int32_t value, wchar_t* buffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4303,7 +4303,7 @@ By-ordinal export `SHSetDefaultDialogFont` (ordinal #220) in `shlwapi.dll` confi
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `char`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_WINDOW_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_IO_PENDING`, `ERROR_INVALID_HANDLE`, `ERROR_WAS_LOCKED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_WINDOW_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_IO_PENDING`, `ERROR_INVALID_HANDLE`, `ERROR_WAS_LOCKED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_220(nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -4326,7 +4326,7 @@ By-ordinal export `SHRemoveDefaultDialogFont` (ordinal #221) in `shlwapi.dll` re
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
 
 - **Returns:** `HANDLE`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_IO_PENDING`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_IO_PENDING`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_221(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4420,7 +4420,7 @@ By-ordinal export `ZoneCheckUrlA` (ordinal #228) in `shlwapi.dll` implements zon
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!SHAnsiToUnicode`, `shlwapi!ZoneCheckUrlExCacheW`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_228(const char* ansiText, std::uint32_t flags, std::int32_t value, std::uintptr_t param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_228(const char* ansiText, std::uint32_t flags, std::int32_t value, std::uintptr_t shlwExtent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4445,7 +4445,7 @@ By-ordinal export `ZoneCheckUrlW` (ordinal #229) in `shlwapi.dll` implements zon
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!ZoneCheckUrlExCacheW`
 - **Callers (1 across corpus):** `msieftp!ZoneCheckUrlAction`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_229(std::uintptr_t param, std::uint32_t flags, std::int32_t value, std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_229(std::uintptr_t shlwSubject, std::uint32_t flags, std::int32_t value, std::uintptr_t shlwExtent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4469,7 +4469,7 @@ By-ordinal export `ZoneCheckUrlExA` (ordinal #230) in `shlwapi.dll` implements z
 
 - **Internal Behavior / Modes:** Straight-line execution (~18 decompiled lines, zero internal branches).
 - **Direct Callees:** `shcore!SHAnsiToUnicode`, `shlwapi!ZoneCheckUrlExCacheW`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_230(const char* ansiText, std::int32_t* outStatus, std::int32_t value, std::int32_t* outStatus2, std::int32_t value2, std::uint32_t flags, std::int32_t value3, std::uintptr_t param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_230(const char* ansiText, std::int32_t* outStatus, std::int32_t value, std::int32_t* outStatus2, std::int32_t value2, std::uint32_t flags, std::int32_t value3, std::uintptr_t shlwExtra)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4499,8 +4499,8 @@ By-ordinal export `ZoneCheckUrlExW` (ordinal #231) in `shlwapi.dll` implements z
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `shlwapi!ZoneCheckUrlExCacheW`
-- **Callers (7 across corpus):** `shdocvw!CAttachmentServices::_ZoneCheck`, `shdocvw!SafeOpenPromptForAttachment`, `shdocvw!`anonymous namespace'::IsUntrustedLocation`, `shell32!MountDiscImage`, `windows.storage!CInvokeCreateProcessVerb::CallCreateProcess`, `windows.storage!ZoneCheckFile`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_231(std::uintptr_t param, std::int32_t* outStatus, std::int32_t value, void* context, std::int32_t value2, std::uint32_t flags, std::int32_t value3, std::uintptr_t contextValue)`
+- **Callers (7 across corpus):** `shdocvw!CAttachmentServices::_ZoneCheck`, `shdocvw!SafeOpenPromptForAttachment`, `` shdocvw!`anonymous namespace'::IsUntrustedLocation ``, `shell32!MountDiscImage`, `windows.storage!CInvokeCreateProcessVerb::CallCreateProcess`, `windows.storage!ZoneCheckFile`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_231(std::uintptr_t shlwSubject, std::int32_t* outStatus, std::int32_t value, void* context, std::int32_t value2, std::uint32_t flags, std::int32_t value3, std::uintptr_t shlwExtra)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4529,7 +4529,7 @@ By-ordinal export `ZoneCheckUrlExCacheA` (ordinal #232) in `shlwapi.dll` impleme
 
 - **Internal Behavior / Modes:** Straight-line execution (~19 decompiled lines, zero internal branches).
 - **Direct Callees:** `shcore!SHAnsiToUnicode`, `shlwapi!ZoneCheckUrlExCacheW`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_232(const char* ansiText, std::int32_t* outStatus, std::int32_t value, std::int32_t* outStatus2, std::int32_t value2, std::uint32_t flags, std::int32_t value3, std::uintptr_t param, std::uint64_t* outQword)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_232(const char* ansiText, std::int32_t* outStatus, std::int32_t value, std::int32_t* outStatus2, std::int32_t value2, std::uint32_t flags, std::int32_t value3, std::uintptr_t shlwExtra, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4562,7 +4562,7 @@ By-ordinal export `ZoneCheckUrlExCacheW` (ordinal #233) in `shlwapi.dll` impleme
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoCreateInstance`
 - **Callers (7 across corpus):** `shell32!AllowPreviewForItem`, `shell32!CSecurityZoneChecker::_CheckSecurityZonesStepOne`, `shlwapi!ZoneCheckUrlA`, `shlwapi!ZoneCheckUrlExA`, `shlwapi!ZoneCheckUrlExCacheA`, `shlwapi!ZoneCheckUrlExW`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_233(std::uintptr_t param, std::int32_t* outStatus, std::int32_t value, std::int32_t* outStatus2, std::int32_t value2, std::uint32_t flags, std::int32_t value3, std::uintptr_t contextValue, std::uint64_t* outQword)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_233(std::uintptr_t pwszDst, std::int32_t* outStatus, std::int32_t value, std::int32_t* outStatus2, std::int32_t value2, std::uint32_t flags, std::int32_t value3, std::uintptr_t shlwExtra, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4577,7 +4577,7 @@ By-ordinal export `ZoneCheckUrlExCacheW` (ordinal #233) in `shlwapi.dll` impleme
 | 8 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `E_POINTER`, `E_ACCESSDENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `E_POINTER`, `E_ACCESSDENIED`
 ```cpp
 std::int32_t outStatusVal{};
 std::int32_t outStatus2Val{};
@@ -4595,7 +4595,7 @@ By-ordinal export `ZoneCheckHost` (ordinal #234) in `shlwapi.dll` implements zon
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!ZoneCheckHostEx`
 - **Callers (1 across corpus):** `msieftp!ZoneCheckUrlAction`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_234(std::int64_t* param, std::uint32_t flags, std::int32_t value)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_234(std::int64_t* shlwDataPtr, std::uint32_t flags, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4619,7 +4619,7 @@ By-ordinal export `ZoneCheckHostEx` (ordinal #235) in `shlwapi.dll` implements z
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (2 across corpus):** `shell32!CSecurityZoneChecker::_CheckSecurityZonesStepOne`, `shlwapi!ZoneCheckHost`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_235(std::int64_t* param, std::int32_t* outStatus, std::uint32_t flags, std::int32_t* outStatus2, std::int32_t value, std::uint32_t flags2, std::int32_t value2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_235(std::int64_t* shlwDataPtr, std::int32_t* outStatus, std::uint32_t flags, std::int32_t* outStatus2, std::int32_t value, std::uint32_t flags2, std::int32_t value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4680,7 +4680,7 @@ By-ordinal export `SHUnregisterClassesA` (ordinal #238) in `shlwapi.dll` unregis
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uint8_t`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_238(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -4705,7 +4705,7 @@ By-ordinal export `SHUnregisterClassesW` (ordinal #239) in `shlwapi.dll` unregis
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uint8_t`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_239(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -4721,7 +4721,7 @@ By-ordinal export `SHDefWindowProc` (ordinal #240) in `shlwapi.dll` implements d
 - **Direct Callees:** `user32!IsWindowUnicode`, `ntdll!NtdllDefWindowProc_W`, `ntdll!NtdllDefWindowProc_A`
 - **Syscall Reach:** `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`, `NtTraceEvent`, `NtTerminateProcess`
 - **Callers (6 across corpus):** `applicationframe!sub_18002A110`, `explorerframe!CShellBrowser::WndProcBS`, `shell32!CDesktopBrowser::_WndProcBS`, `shell32!CBasicWallpaperWindow::v_WndProc`, `shell32!CDesktopWallpaper::v_WndProc`, `shell32!CWallpaperWindow::v_WndProc`
-- **Signature:** `std::intptr_t CBNT_WINAPI Ordinal_240(HWND window, std::uint32_t flags, std::uintptr_t param, std::intptr_t signedParam)`
+- **Signature:** `std::intptr_t CBNT_WINAPI Ordinal_240(HWND window, std::uint32_t flags, std::uintptr_t wParam, std::intptr_t signedParam)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4731,7 +4731,7 @@ By-ordinal export `SHDefWindowProc` (ordinal #240) in `shlwapi.dll` implements d
 | 3 | `signedParam` | `std::intptr_t` | `in` | `8/4B` | Value parameter (`std::intptr_t`) specifying signed param. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`
+- **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_240(nullptr, 0U, 0ULL, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -4985,7 +4985,7 @@ By-ordinal export `SHCreateWorkerWindowA` (ordinal #257) in `shlwapi.dll` create
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!LoadCursorW`, `shlwapi!IsBiDiLocalizedSystemEx`, `shlwapi!SHRegisterClassA`, `user32!CreateWindowExA`, `user32!SetWindowLongPtrW`
-- **Signature:** `HWND CBNT_WINAPI Ordinal_257(std::intptr_t param, HWND window, std::int32_t value, std::uint32_t flags, HMENU menu, std::intptr_t signedParam)`
+- **Signature:** `HWND CBNT_WINAPI Ordinal_257(std::intptr_t dwNewLong, HWND window, std::int32_t value, std::uint32_t flags, HMENU menu, std::intptr_t signedParam)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5043,7 +5043,7 @@ Export `Ordinal_260` in `shlwapi.dll` implements ordinal 260; it resolves at loa
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#162`.
 - **Direct Callees:** `shcore!#162`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_260(wchar_t* buffer, HMODULE module, std::uintptr_t param, std::uintptr_t contextValue, std::int32_t value, const char* ansiText, char ch)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_260(wchar_t* buffer, HMODULE module, std::uintptr_t shlwControl, std::uintptr_t shlwExtent, std::int32_t value, const char* ansiText, char ch)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5104,7 +5104,7 @@ By-ordinal export `SHSetTimerQueueTimer` (ordinal #263) in `shlwapi.dll` configu
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~23 decompiled lines.
 - **Direct Callees:** `kernelbase!CreateTimerQueueTimer`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtDuplicateToken`, `NtOpenThreadToken`, `NtQueryPerformanceCounter`, `NtSetInformationThread`, `NtSetInformationWorkerFactory`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_263(HANDLE handle, void* context, void* context2, std::uint32_t flags, std::uint32_t flags2, std::int32_t value, char param)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_263(HANDLE handle, void* context, void* context2, std::uint32_t flags, std::uint32_t flags2, std::int32_t value, char shlwTag)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5117,7 +5117,7 @@ By-ordinal export `SHSetTimerQueueTimer` (ordinal #263) in `shlwapi.dll` configu
 | 6 | `shlwTag` | `char` | `in` | `1/1B` | `char` Shell utility argument consumed by `Ordinal_263` when dispatching through `CreateTimerQueueTimer`. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_GEN_FAILURE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_TOKEN`, `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_NO_TOKEN`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_GEN_FAILURE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_TOKEN`, `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`, `STATUS_NO_MEMORY`, `STATUS_NO_TOKEN`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_263(nullptr, nullptr, nullptr, 0U, 0U, 0, char{});
 if (res.has_value()) { /* consume *res */ }
@@ -5156,7 +5156,7 @@ By-ordinal export `SHCancelTimerQueueTimer` (ordinal #265) in `shlwapi.dll` canc
 | 1 | `handle2` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target handle2. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `INVALID_HANDLE_VALUE`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_TOKEN`, `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_GEN_FAILURE`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_PENDING`, `STATUS_INVALID_PARAMETER_1`, `STATUS_INVALID_PARAMETER_2`, `STATUS_SUCCESS`, `STATUS_NO_TOKEN`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_UNSUCCESSFUL`
+- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `INVALID_HANDLE_VALUE`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_TOKEN`, `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_GEN_FAILURE`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_PENDING`, `STATUS_INVALID_PARAMETER_1`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_TOKEN`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_UNSUCCESSFUL`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_265(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5173,7 +5173,7 @@ By-ordinal export `SHRestrictionLookup` (ordinal #266) in `shlwapi.dll` implemen
 - **Direct Callees:** `shcore!SHGlobalCounterGetValue`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ucrtbase!memset`, `kernelbase!PathCombineW`, `shcore!SHGetValueW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
 - **Callers (5 across corpus):** `comdlg32!CFileNameComboBox::InitializeControl`, `comdlg32!NewGetFileName`, `comdlg32!CFileToolbar::_CreateOldToolbar`, `comdlg32!CFileToolbar::_UpdateBackForward`, `windows.storage!SHRestricted`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_266(std::uint32_t flags, const wchar_t* text, std::uintptr_t param, std::uint32_t* outValue, std::uint32_t flags2, std::int32_t* outStatus)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_266(std::uint32_t flags, const wchar_t* text, std::uintptr_t shlwControl, std::uint32_t* Dst, std::uint32_t flags2, std::int32_t* outStatus)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5185,7 +5185,7 @@ By-ordinal export `SHRestrictionLookup` (ordinal #266) in `shlwapi.dll` implemen
 | 5 | `outStatus` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out status on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `RPC_E_SERVER_CANTUNMARSHAL_DATA`, `ERROR_INVALID_HANDLE`, `S_FALSE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `RPC_E_SERVER_CANTUNMARSHAL_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t outValueVal{};
 std::int32_t outStatusVal{};
@@ -5201,7 +5201,7 @@ By-ordinal export `SHWeakQueryInterface` (ordinal #267) in `shlwapi.dll` impleme
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (12 across corpus):** `explorerframe!CBandSite::CBandSite`, `networkexplorer!sub_1800059D0`, `shell32!CAppSuggestedLocationsFolder::Initialize`, `shell32!CCommonPlaceFolder::Initialize`, `shell32!CPublishedItemsFolder::Initialize`, `shell32!CMyDocsFolder::_GetFolder2`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_267(std::uintptr_t param, void* context, std::uintptr_t contextValue, std::uint64_t* outQword)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_267(std::uintptr_t shlwSubject, void* context, std::uintptr_t shlwControl, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5211,7 +5211,7 @@ By-ordinal export `SHWeakQueryInterface` (ordinal #267) in `shlwapi.dll` impleme
 | 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_NOINTERFACE`, `S_OK`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`
 ```cpp
 std::uint64_t outQwordVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_267(0ULL, nullptr, 0ULL, &outQwordVal);
@@ -5226,7 +5226,7 @@ By-ordinal export `SHWeakReleaseInterface` (ordinal #268) in `shlwapi.dll` imple
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (23 across corpus):** `explorerframe!CBandSite::~CBandSite`, `fontext!CFontFolderBase::~CFontFolderBase`, `networkexplorer!sub_1800059D0`, `networkexplorer!sub_180005D30`, `shell32!CAppSuggestedLocationsFolder::~CAppSuggestedLocation`, `shell32!CCommonPlaceFolder::~CCommonPlaceFolder`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_268(std::uintptr_t param, std::int64_t* outInt64)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_268(std::uintptr_t shlwSubject, std::int64_t* outInt64)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5283,7 +5283,7 @@ By-ordinal export `SHGetRestriction` (ordinal #271) in `shlwapi.dll` retrieves r
 | 2 | `text3` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text3. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `RPC_E_SERVER_CANTUNMARSHAL_DATA`, `ERROR_INVALID_HANDLE`, `S_FALSE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `RPC_E_SERVER_CANTUNMARSHAL_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_271(L"", L"", L"");
 if (res.has_value()) { /* consume *res */ }
@@ -5378,13 +5378,13 @@ By-ordinal export `SHInvokeDefaultCommand` (ordinal #279) in `shlwapi.dll` invok
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!SHInvokeCommandWithFlagsAndSite`
 - **Callers (1 across corpus):** `shell32!ConflictItemElement::_InvokeDefaultVerb`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_279(HWND window, std::int64_t* param, std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_279(HWND window, std::int64_t* shlwDataPtr, std::uintptr_t shlwControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
 | 1 | `shlwDataPtr` | `std::int64_t*` | `in` | `8/4B` | `std::int64_t*` Shell utility argument consumed by `Ordinal_279` when dispatching through `SHInvokeCommandWithFlagsAndSite`. |
-| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Shell utility routine `Ordinal_279`. |
+| 2 | `shlwControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_279` when dispatching through `SHInvokeCommandWithFlagsAndSite`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -5412,7 +5412,7 @@ By-ordinal export `SHPackDispParams` (ordinal #282) in `shlwapi.dll` implements 
 | 2 | `argCount` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of arg count. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 if (auto fn = CbNt::Layers::ShlwApi::ResolveOrdinal_282(); fn.has_value())
 {
@@ -5429,7 +5429,7 @@ By-ordinal export `IConnectionPoint_InvokeWithCancel` (ordinal #283) in `shlwapi
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!memset`, `shlwapi!IConnectionPoint_InvokeIndirect`
 - **Callers (2 across corpus):** `explorerframe!DoInvokeParamHelper`, `shell32!CExplorerBrowser::_NavigateNotifySuccess`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_283(std::uintptr_t param, std::int32_t value, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_283(std::uintptr_t shlwSubject, std::int32_t value, std::uintptr_t shlwControl, std::uintptr_t shlwExtent, std::uintptr_t shlwContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5455,13 +5455,13 @@ By-ordinal export `IConnectionPoint_SimpleInvoke` (ordinal #284) in `shlwapi.dll
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Direct Callees:** `shlwapi!IConnectionPoint_InvokeIndirect`
 - **Callers (7 across corpus):** `explorerframe!DoInvokeParamHelper`, `explorerframe!CSDWindows::_DoInvokeCookie`, `explorerframe!CShellBrowser::_NotifyCommandStateChange`, `explorerframe!CShellBrowser::_UpdateBackForwardStateNow`, `shell32!CExplorerBrowser::Exec`, `shell32!CExplorerBrowser::_NavigateNotifySuccess`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_284(std::uintptr_t param, std::int32_t value, std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_284(std::uintptr_t shlwSubject, std::int32_t value, std::uintptr_t shlwControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Shell utility routine `Ordinal_284`. |
+| 0 | `shlwSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_284` when dispatching through `IConnectionPoint_InvokeIndirect`. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for Shell utility routine `Ordinal_284`. |
+| 2 | `shlwControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_284` when dispatching through `IConnectionPoint_InvokeIndirect`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -5552,7 +5552,7 @@ By-ordinal export `IUnknown_CPContainerInvokeIndirect` (ordinal #288) in `shlwap
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!EnumInvokeCallback`
 - **Callers (4 across corpus):** `explorerframe!CShellBrowser::_UpdateProgress`, `shell32!CDViewEvents::Invoke`, `shell32!CDefView::OnExplorerWindowReady`, `shell32!CDefView::_FireEvent`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_288(void* context, std::uintptr_t param, std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_288(void* context, std::uintptr_t shlwAttribute, std::uintptr_t shlwControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5561,7 +5561,7 @@ By-ordinal export `IUnknown_CPContainerInvokeIndirect` (ordinal #288) in `shlwap
 | 2 | `shlwControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_288` when dispatching through `EnumInvokeCallback`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_NOINTERFACE`, `S_OK`
+- **Possible Error / Status Codes:** `E_NOINTERFACE`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_288(nullptr, 0ULL, 0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5615,20 +5615,20 @@ By-ordinal export `SHMessageBoxCheckExA` (ordinal #291) in `shlwapi.dll` impleme
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~33 decompiled lines.
 - **Direct Callees:** `shlwapi!GetMsgBoxCheckRegPath`, `shcore!SHAnsiToUnicode`, `shcore!SHRegGetBoolValueFromHKCUHKLM`, `shlwapi!SHActivateContext`, `user32!DialogBoxParamA`, `shlwapi!SHDeactivateContext`
 - **Syscall Reach:** `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`, `NtOpenFile`, `NtQueryAttributesFile`, `NtQueryDefaultLocale`, `NtQueryPerformanceCounter`, `NtQueryValueKey`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_291(HWND window, HINSTANCE instance, const char* ansiText, std::uintptr_t param, std::uintptr_t contextValue, std::int32_t value, const char* ansiText2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_291(HWND window, HINSTANCE instance, const char* ansiText, std::uintptr_t shlwExtent, std::uintptr_t shlwContext, std::int32_t value, const char* ansiText2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
 | 1 | `instance` | `HINSTANCE` | `in` | `8/4B` | Handle (`HINSTANCE`) identifying the target instance. |
 | 2 | `ansiText` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying ansi text. |
-| 3 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Shell utility routine `Ordinal_291`. |
-| 4 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for Shell utility routine `Ordinal_291`. |
+| 3 | `shlwExtent` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_291` when dispatching through `GetMsgBoxCheckRegPath`. |
+| 4 | `shlwContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_291` when dispatching through `GetMsgBoxCheckRegPath`. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 6 | `ansiText2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying ansi text2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_WMI_ALREADY_DISABLED`, `ERROR_SHUTDOWN_IN_PROGRESS`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_WMI_ALREADY_DISABLED`, `STATUS_SHUTDOWN_IN_PROGRESS`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_WMI_ALREADY_DISABLED`, `ERROR_SHUTDOWN_IN_PROGRESS`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_WMI_ALREADY_DISABLED`, `STATUS_SHUTDOWN_IN_PROGRESS`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_291(nullptr, nullptr, "", 0ULL, 0ULL, 0, "");
 if (res.has_value()) { /* consume *res */ }
@@ -5641,23 +5641,23 @@ if (res.has_value()) { /* consume *res */ }
 By-ordinal export `SHMessageBoxCheckExW` (ordinal #292) in `shlwapi.dll` implements message box check extended (UTF-16 wide-character variant); invokes `shlwapi!GetMsgBoxCheckRegPath`, `shcore!SHRegGetBoolValueFromHKCUHKLM`, `shlwapi!SHActivateContext`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
-- **Direct Callees:** `shlwapi!GetMsgBoxCheckRegPath`, `shcore!SHRegGetBoolValueFromHKCUHKLM`, `shlwapi!SHActivateContext`, `shlwapi!`anonymous namespace'::TextScaleDialogTemplate`, `user32!DialogBoxIndirectParamW`, `user32!DialogBoxParamW`, `shlwapi!SHDeactivateContext`, `shlwapi!wil::details::unique_storage<wil::details::resource_poli`
+- **Direct Callees:** `shlwapi!GetMsgBoxCheckRegPath`, `shcore!SHRegGetBoolValueFromHKCUHKLM`, `shlwapi!SHActivateContext`, `` shlwapi!`anonymous namespace'::TextScaleDialogTemplate ``, `user32!DialogBoxIndirectParamW`, `user32!DialogBoxParamW`, `shlwapi!SHDeactivateContext`, `shlwapi!wil::details::unique_storage<wil::details::resource_poli`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (2 across corpus):** `msieftp!DisplayBlockingProxyDialog`, `shell32!WarnUserAboutDecryptedParentFolder`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_292(HWND window, HINSTANCE instance, const wchar_t* text, std::uintptr_t param, std::uintptr_t contextValue, std::int32_t value, const wchar_t* text2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_292(HWND window, HINSTANCE instance, const wchar_t* text, std::uintptr_t shlwExtent, std::uintptr_t shlwContext, std::int32_t value, const wchar_t* text2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
 | 1 | `instance` | `HINSTANCE` | `in` | `8/4B` | Handle (`HINSTANCE`) identifying the target instance. |
 | 2 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
-| 3 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Shell utility routine `Ordinal_292`. |
-| 4 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for Shell utility routine `Ordinal_292`. |
+| 3 | `shlwExtent` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_292` when dispatching through `GetMsgBoxCheckRegPath`. |
+| 4 | `shlwContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_292` when dispatching through `GetMsgBoxCheckRegPath`. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 6 | `text2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `S_OK`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_SUPPORTED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_292(nullptr, nullptr, L"", 0ULL, 0ULL, 0, L"");
 if (res.has_value()) { /* consume *res */ }
@@ -5716,7 +5716,7 @@ By-ordinal export `SHSetIniStringW` (ordinal #295) in `shlwapi.dll` configures i
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!CStrSectionX::CStrSectionX`, `ucrtbase!memset`, `shlwapi!CStrUTF7::SetUnicode`, `shlwapi!WritePrivateProfileStringMultiW`, `shlwapi!operator delete`
 - **Callers (1 across corpus):** `windows.storage!CPrivateProfile::WriteString`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_295(wchar_t* buffer, const std::uint16_t* param, const wchar_t* text, const std::uint16_t* inputWords)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_295(wchar_t* buffer, const std::uint16_t* lpKeyName, const wchar_t* text, const std::uint16_t* inputWords)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5891,12 +5891,12 @@ Retrieves information about a menu item. (Forwarded directly from `shlwapi!Ordin
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hmenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu that contains the menu item. |
-| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The identifier or position of the menu item to get information about. The meaning of this parameter depends on the value of fByPosition . |
-| 2 | `fByPosition` | `std::int32_t` | `in` | `4/4B` | Type: BOOL The meaning of Item . If this parameter is FALSE , Item is a menu item identifier. Otherwise, it is a menu item position. See Accessing Menu Items Programmatically for more information. |
-| 3 | `mii` | `void*` | `inout` | `8/4B` | Type: LPMENUITEMINFO A pointer to a MENUITEMINFO structure that specifies the information to retrieve and receives information about the menu item. Note that you must set the cbSize member to sizeof(MENUITEMINFO) before calling this function. |
+| 0 | `hmenu` | `HMENU` | `in` | `8/4B` | A handle to the menu that contains the menu item. |
+| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | The identifier or position of the menu item to get information about. The meaning of this parameter depends on the value of fByPosition . |
+| 2 | `fByPosition` | `std::int32_t` | `in` | `4/4B` | The meaning of Item . If this parameter is FALSE , Item is a menu item identifier. Otherwise, it is a menu item position. See Accessing Menu Items Programmatically for more information. |
+| 3 | `mii` | `void*` | `inout` | `8/4B` | A pointer to a MENUITEMINFO structure that specifies the information to retrieve and receives information about the menu item. Note that you must set the cbSize member to sizeof(MENUITEMINFO) before calling this function. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_302(nullptr, 0U, 0, nullptr);
@@ -5915,12 +5915,12 @@ Inserts a new menu item at the specified position in a menu. (Forwarded directly
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hmenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu in which the new menu item is inserted. |
-| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The identifier or position of the menu item before which to insert the new item. The meaning of this parameter depends on the value of fByPosition . |
-| 2 | `fByPosition` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Controls the meaning of item . If this parameter is FALSE , item is a menu item identifier. Otherwise, it is a menu item position. See Accessing Menu Items Programmatically for more information. |
-| 3 | `mi` | `const void*` | `in` | `8/4B` | Type: LPCMENUITEMINFO A pointer to a MENUITEMINFO structure that contains information about the new menu item. |
+| 0 | `hmenu` | `HMENU` | `in` | `8/4B` | A handle to the menu in which the new menu item is inserted. |
+| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | The identifier or position of the menu item before which to insert the new item. The meaning of this parameter depends on the value of fByPosition . |
+| 2 | `fByPosition` | `std::int32_t` | `in` | `4/4B` | Controls the meaning of item . If this parameter is FALSE , item is a menu item identifier. Otherwise, it is a menu item position. See Accessing Menu Items Programmatically for more information. |
+| 3 | `mi` | `const void*` | `in` | `8/4B` | A pointer to a MENUITEMINFO structure that contains information about the new menu item. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_303(nullptr, 0U, 0, nullptr);
@@ -5966,7 +5966,7 @@ Creates or opens a named or unnamed mutex object. To specify an access mask for 
 | 2 | `name` | `const wchar_t*` | `in, opt` | `8/4B` | The name of the mutex object. The name is limited to MAX_PATH characters. Name comparison is case sensitive. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the newly created mutex object.
-- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_QUOTA`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`
+- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_QUOTA`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_305(nullptr, 0, L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6016,7 +6016,7 @@ Creates or opens a named or unnamed semaphore object. To specify an access mask 
 | 3 | `name` | `const wchar_t*` | `in, opt` | `8/4B` | The name of the semaphore object. The name is limited to MAX_PATH characters. Name comparison is case sensitive. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the semaphore object. If the named semaphore object existed before the function call, the function returns a handle to the existing object and GetLastError returns ERROR_ALREADY_EXISTS .
-- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_GEN_FAILURE`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_QUOTA_EXCEEDED`
+- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_GEN_FAILURE`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_QUOTA_EXCEEDED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_307(nullptr, 0, 0, L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6087,7 +6087,7 @@ Formats time as a time string for a locale specified by identifier. The function
 | 5 | `cchTime` | `std::int32_t` | `in` | `4/4B` | Size, in TCHAR values, for the time string buffer indicated by lpTimeStr . Alternatively, the application can set this parameter to 0. In this case, the function returns the required size for the time string buffer, and does not use the lpTimeStr parameter. |
 
 - **Returns:** Returns the number of TCHAR values retrieved in the buffer indicated by lpTimeStr .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_OUTOFMEMORY`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_OUTOFMEMORY`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 wchar_t timeStrBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_310(0U, 0U, nullptr, L"", timeStrBuf, 0);
@@ -6115,7 +6115,7 @@ Formats a date as a date string for a locale specified by the locale identifier.
 | 5 | `cchDate` | `std::int32_t` | `in` | `4/4B` | Size, in characters, of the lpDateStr buffer. The application can set this parameter to 0 to return the buffer size required to hold the formatted date string. In this case, the buffer indicated by lpDateStr is not used. |
 
 - **Returns:** Returns the number of characters written to the lpDateStr buffer if successful. If the cchDate parameter is set to 0, the function returns the number of characters required to hold the formatted date string, including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_NO_INHERITANCE`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_NO_INHERITANCE`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`
 ```cpp
 wchar_t dateStrBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_311(0U, 0U, nullptr, L"", dateStrBuf, 0);
@@ -6143,7 +6143,7 @@ Retrieves a string from the specified section in an initialization file. Note Th
 | 5 | `fileName` | `const wchar_t*` | `in` | `8/4B` | The name of the initialization file. If this parameter does not contain a full path to the file, the system searches for the file in the Windows directory. |
 
 - **Returns:** The return value is the number of characters copied to the buffer, not including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_MORE_PROCESSING_REQUIRED`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_MORE_PROCESSING_REQUIRED`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 wchar_t returnedStringBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_312(L"", L"", L"", returnedStringBuf, 0U, L"");
@@ -6162,13 +6162,13 @@ Retrieves information about an object in the file system, such as a file, folder
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null -terminated string of maximum length MAX_PATH that contains the path and file name. |
-| 1 | `dwFileAttributes` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD A combination of one or more file attribute flags (FILE_ATTRIBUTE_ values as defined in Winnt.h). If uFlags does not include the SHGFI_USEFILEATTRIBUTES flag, this parameter is ignored. |
-| 2 | `psfi` | `void*` | `inout` | `8/4B` | Type: SHFILEINFO * Pointer to a SHFILEINFO structure to receive the file information. |
-| 3 | `cbFileInfo` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size, in bytes, of the SHFILEINFO structure pointed to by the psfi parameter. |
-| 4 | `uFlags` | `std::uint32_t` | `inout` | `4/4B` | Type: UINT The flags that specify the file information to retrieve. This parameter can be a combination of the following values. |
+| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null -terminated string of maximum length MAX_PATH that contains the path and file name. |
+| 1 | `dwFileAttributes` | `std::uint32_t` | `in` | `4/4B` | A combination of one or more file attribute flags (FILE_ATTRIBUTE_ values as defined in Winnt.h). If uFlags does not include the SHGFI_USEFILEATTRIBUTES flag, this parameter is ignored. |
+| 2 | `psfi` | `void*` | `inout` | `8/4B` | Pointer to a SHFILEINFO structure to receive the file information. |
+| 3 | `cbFileInfo` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the SHFILEINFO structure pointed to by the psfi parameter. |
+| 4 | `uFlags` | `std::uint32_t` | `inout` | `4/4B` | The flags that specify the file information to retrieve. This parameter can be a combination of the following values. |
 
-- **Returns:** Type: DWORD_PTR Returns a value whose meaning depends on the uFlags parameter. If uFlags does not contain SHGFI_EXETYPE or SHGFI_SYSICONINDEX , the return value is nonzero if successful, or zero otherwise.
+- **Returns:** Returns a value whose meaning depends on the uFlags parameter. If uFlags does not contain SHGFI_EXETYPE or SHGFI_SYSICONINDEX , the return value is nonzero if successful, or zero otherwise.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_313(L"", 0U, nullptr, 0U, 0U);
@@ -6188,10 +6188,10 @@ Registers a window class for subsequent use in calls to the CreateWindow or Crea
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `inputBuffer` | `const void*` | `in` | `8/4B` | Type: const WNDCLASSEX* A pointer to a WNDCLASSEX structure. You must fill the structure with the appropriate class attributes before passing it to the function. |
+| 0 | `inputBuffer` | `const void*` | `in` | `8/4B` | A pointer to a WNDCLASSEX structure. You must fill the structure with the appropriate class attributes before passing it to the function. |
 
-- **Returns:** Type: ATOM If the function succeeds, the return value is a class atom that uniquely identifies the class being registered.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If the function succeeds, the return value is a class atom that uniquely identifies the class being registered.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_314(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6210,12 +6210,12 @@ Retrieves information about a window class, including a handle to the small icon
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the instance of the application that created the class. To retrieve information about classes defined by the system (such as buttons or list boxes), set this parameter to NULL . |
-| 1 | `wideText` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The class name. The name must be that of a preregistered class or a class registered by a previous call to the RegisterClass or RegisterClassEx function. |
-| 2 | `wndClassEx` | `void*` | `out` | `8/4B` | Type: LPWNDCLASSEX A pointer to a WNDCLASSEX structure that receives the information about the class. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the instance of the application that created the class. To retrieve information about classes defined by the system (such as buttons or list boxes), set this parameter to NULL . |
+| 1 | `wideText` | `const wchar_t*` | `in` | `8/4B` | The class name. The name must be that of a preregistered class or a class registered by a previous call to the RegisterClass or RegisterClassEx function. |
+| 2 | `wndClassEx` | `void*` | `out` | `8/4B` | A pointer to a WNDCLASSEX structure that receives the information about the class. |
 
-- **Returns:** Type: BOOL If the function finds a matching class and successfully copies the data, the return value is nonzero. If the function does not find a matching class and successfully copy the data, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_PROC_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`
+- **Returns:** If the function finds a matching class and successfully copies the data, the return value is nonzero. If the function does not find a matching class and successfully copy the data, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_PROC_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_315(nullptr, L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6230,14 +6230,14 @@ By-ordinal export `IShellFolder_GetDisplayNameOf` (ordinal #316) in `shlwapi.dll
 - **Internal Behavior / Modes:** Executes 5 conditional branch(es) and 1 loop(s) across ~43 decompiled lines.
 - **Direct Callees:** `shlwapi!IsBogusHRESULT`
 - **Callers (2 across corpus):** `starttiledata!winrt::WindowsInternal::Shell::JumpList::Broker::imp`, `windows.storage!CShellItem::GetDisplayName`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_316(std::uintptr_t param, std::uintptr_t contextValue, std::uint32_t flags, std::uintptr_t contextValue2, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_316(std::uintptr_t shlwSubject, std::uintptr_t shlwAttribute, std::uint32_t flags, std::uintptr_t shlwExtent, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Shell utility routine `Ordinal_316`. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for Shell utility routine `Ordinal_316`. |
+| 0 | `shlwSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_316` when dispatching through `IsBogusHRESULT`. |
+| 1 | `shlwAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_316` when dispatching through `IsBogusHRESULT`. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for Shell utility routine `Ordinal_316`. |
+| 3 | `shlwExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_316` when dispatching through `IsBogusHRESULT`. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -6290,12 +6290,12 @@ Retrieves the names of dropped files that result from a successful drag-and-drop
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDrop` | `void*` | `in` | `8/4B` | Type: HDROP Identifier of the structure that contains the file names of the dropped files. |
-| 1 | `iFile` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Index of the file to query. If the value of this parameter is 0xFFFFFFFF, DragQueryFile returns a count of the files dropped. |
-| 2 | `file` | `wchar_t*` | `in` | `8/4B` | Type: UINT Index of the file to query. If the value of this parameter is 0xFFFFFFFF, DragQueryFile returns a count of the files dropped. |
-| 3 | `cch` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size, in characters, of the lpszFile buffer. |
+| 0 | `hDrop` | `void*` | `in` | `8/4B` | Identifier of the structure that contains the file names of the dropped files. |
+| 1 | `iFile` | `std::uint32_t` | `in` | `4/4B` | Index of the file to query. If the value of this parameter is 0xFFFFFFFF, DragQueryFile returns a count of the files dropped. |
+| 2 | `file` | `wchar_t*` | `in` | `8/4B` | Index of the file to query. If the value of this parameter is 0xFFFFFFFF, DragQueryFile returns a count of the files dropped. |
+| 3 | `cch` | `std::uint32_t` | `in` | `4/4B` | The size, in characters, of the lpszFile buffer. |
 
-- **Returns:** Type: UINT A nonzero value indicates a successful call. When the function copies a file name to the buffer, the return value is a count of the characters copied, not including the terminating null character.
+- **Returns:** A nonzero value indicates a successful call. When the function copies a file name to the buffer, the return value is a count of the characters copied, not including the terminating null character.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t fileBuf[64]{};
@@ -6316,12 +6316,12 @@ Retrieves a handle to a window whose class name and window name match the specif
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the parent window whose child windows are to be searched. If hwndParent is NULL , the function uses the desktop window as the parent window. |
-| 1 | `hWndChildAfter` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to a child window. The search begins with the next child window in the Z order. |
-| 2 | `wideText` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCWSTR The class name or a class atom created by a previous call to the RegisterClass or RegisterClassEx function. |
-| 3 | `window` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCWSTR The window name (the window's title). If this parameter is NULL , all window names match. |
+| 0 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | A handle to the parent window whose child windows are to be searched. If hwndParent is NULL , the function uses the desktop window as the parent window. |
+| 1 | `hWndChildAfter` | `HWND` | `in, opt` | `8/4B` | A handle to a child window. The search begins with the next child window in the Z order. |
+| 2 | `wideText` | `const wchar_t*` | `in, opt` | `8/4B` | The class name or a class atom created by a previous call to the RegisterClass or RegisterClassEx function. |
+| 3 | `window` | `const wchar_t*` | `in, opt` | `8/4B` | The window name (the window's title). If this parameter is NULL , all window names match. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is a handle to the window that has the specified class and window names. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is a handle to the window that has the specified class and window names. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_319(nullptr, nullptr, L"", L"");
@@ -6542,10 +6542,10 @@ Passes the specified message and hook code to the hook procedures associated wit
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `msg` | `void*` | `in` | `8/4B` | Type: LPMSG A pointer to an MSG structure that contains the message to be passed to the hook procedures. |
-| 1 | `nCode` | `std::int32_t` | `in` | `4/4B` | Type: int An application-defined code used by the hook procedure to determine how to process the message. The code must not have the same value as system-defined hook codes (MSGF_ and HC_) associated with the WH_SYSMSGFILTER and WH_MSGFILTER hooks. |
+| 0 | `msg` | `void*` | `in` | `8/4B` | A pointer to an MSG structure that contains the message to be passed to the hook procedures. |
+| 1 | `nCode` | `std::int32_t` | `in` | `4/4B` | An application-defined code used by the hook procedure to determine how to process the message. The code must not have the same value as system-defined hook codes (MSGF_ and HC_) associated with the WH_SYSMSGFILTER and WH_MSGFILTER hooks. |
 
-- **Returns:** Type: BOOL If the application should process the message further, the return value is zero. If the application should not process the message further, the return value is nonzero.
+- **Returns:** If the application should process the message further, the return value is zero. If the application should not process the message further, the return value is nonzero.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_332(nullptr, 0);
@@ -6564,10 +6564,10 @@ Displays a dialog box that enables the user to select a Shell folder. (Forwarded
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `bitmapInfo` | `void*` | `in` | `8/4B` | Type: LPBROWSEINFO A pointer to a BROWSEINFO structure that contains information used to display the dialog box. |
+| 0 | `bitmapInfo` | `void*` | `in` | `8/4B` | A pointer to a BROWSEINFO structure that contains information used to display the dialog box. |
 
-- **Returns:** Type: PIDLIST_ABSOLUTE Returns a PIDL that specifies the location of the selected folder relative to the root of the namespace.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** Returns a PIDL that specifies the location of the selected folder relative to the root of the namespace.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_333(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6585,10 +6585,10 @@ Converts an item identifier list to a file system path. (Forwarded directly from
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pidl` | `const void*` | `in` | `8/4B` | Type: PCIDLIST_ABSOLUTE The address of an item identifier list that specifies a file or directory location relative to the root of the namespace (the desktop). |
-| 1 | `pszPath` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The address of a buffer to receive the file system path. This buffer must be at least MAX_PATH characters in size. |
+| 0 | `pidl` | `const void*` | `in` | `8/4B` | The address of an item identifier list that specifies a file or directory location relative to the root of the namespace (the desktop). |
+| 1 | `pszPath` | `wchar_t*` | `out` | `8/4B` | The address of a buffer to receive the file system path. This buffer must be at least MAX_PATH characters in size. |
 
-- **Returns:** Type: BOOL Returns TRUE if successful; otherwise, FALSE .
+- **Returns:** Returns TRUE if successful; otherwise, FALSE .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszPathBuf[64]{};
@@ -6608,9 +6608,9 @@ Performs an operation on a specified file. (Forwarded directly from `shlwapi!Ord
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pExecInfo` | `void*` | `inout` | `8/4B` | Type: SHELLEXECUTEINFOW* A pointer to a SHELLEXECUTEINFO structure that contains and receives information about the application being executed. |
+| 0 | `pExecInfo` | `void*` | `inout` | `8/4B` | A pointer to a SHELLEXECUTEINFO structure that contains and receives information about the application being executed. |
 
-- **Returns:** Type: BOOL Returns TRUE if successful; otherwise, FALSE . Call GetLastError for extended error information.
+- **Returns:** Returns TRUE if successful; otherwise, FALSE . Call GetLastError for extended error information.
 - **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_PATH_NOT_FOUND`, `ERROR_DDE_FAIL`, `ERROR_NO_ASSOCIATION`, `ERROR_ACCESS_DENIED`, `ERROR_DLL_NOT_FOUND`, `ERROR_CANCELLED`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_SHARING_VIOLATION`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_335(nullptr);
@@ -6629,9 +6629,9 @@ Copies, moves, renames, or deletes a file system object. This function has been 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `fileOp` | `void*` | `inout` | `8/4B` | Type: LPSHFILEOPSTRUCT A pointer to an SHFILEOPSTRUCT structure that contains information this function needs to carry out the specified operation. |
+| 0 | `fileOp` | `void*` | `inout` | `8/4B` | A pointer to an SHFILEOPSTRUCT structure that contains information this function needs to carry out the specified operation. |
 
-- **Returns:** Type: int Returns zero if successful; otherwise nonzero. Applications normally should simply check for zero or nonzero.
+- **Returns:** Returns zero if successful; otherwise nonzero. Applications normally should simply check for zero or nonzero.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_336(nullptr);
@@ -6650,13 +6650,13 @@ The ExtractIconEx function creates an array of handles to large or small icons e
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `file` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR Pointer to a null-terminated string that specifies the name of an executable file, DLL, or icon file from which icons will be extracted. |
-| 1 | `nIconIndex` | `std::int32_t` | `in` | `4/4B` | Type: int Specifies the zero-based index of the first icon to extract. For example, if this value is zero, the function extracts the first icon in the specified file. |
-| 2 | `phiconLarge` | `void*` | `out` | `8/4B` | Type: HICON* Pointer to an array of icon handles that receives handles to the large icons extracted from the file. If this parameter is NULL , no large icons are extracted from the file. |
-| 3 | `phiconSmall` | `void*` | `out` | `8/4B` | Type: HICON* Pointer to an array of icon handles that receives handles to the small icons extracted from the file. If this parameter is NULL , no small icons are extracted from the file. |
-| 4 | `nIcons` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The number of icons to extract from the file. |
+| 0 | `file` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated string that specifies the name of an executable file, DLL, or icon file from which icons will be extracted. |
+| 1 | `nIconIndex` | `std::int32_t` | `in` | `4/4B` | Specifies the zero-based index of the first icon to extract. For example, if this value is zero, the function extracts the first icon in the specified file. |
+| 2 | `phiconLarge` | `void*` | `out` | `8/4B` | Pointer to an array of icon handles that receives handles to the large icons extracted from the file. If this parameter is NULL , no large icons are extracted from the file. |
+| 3 | `phiconSmall` | `void*` | `out` | `8/4B` | Pointer to an array of icon handles that receives handles to the small icons extracted from the file. If this parameter is NULL , no small icons are extracted from the file. |
+| 4 | `nIcons` | `std::uint32_t` | `in` | `4/4B` | The number of icons to extract from the file. |
 
-- **Returns:** Type: UINT If the *nIconIndex* parameter is -1 and both the *phiconLarge* and *phiconSmall* parameters are NULL, then the return value is the number of icons contained in the specified file.
+- **Returns:** If the *nIconIndex* parameter is -1 and both the *phiconLarge* and *phiconSmall* parameters are NULL, then the return value is the number of icons contained in the specified file.
 - **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_337(L"", 0, nullptr, nullptr, 0U);
@@ -6706,7 +6706,7 @@ Formats a number string as a number string customized for a locale specified by 
 | 5 | `cchNumber` | `std::int32_t` | `in` | `4/4B` | Size, in TCHAR values, for the number string buffer indicated by lpNumberStr . Alternatively, the application can set this parameter to 0. |
 
 - **Returns:** Returns the number of TCHAR values retrieved in the buffer indicated by lpNumberStr if successful.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 wchar_t numberStrBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_339(0U, 0U, L"", nullptr, numberStrBuf, 0);
@@ -6726,13 +6726,13 @@ Displays a modal dialog box that contains a system icon, a set of buttons, and a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the owner window of the message box to be created. If this parameter is NULL , the message box has no owner window. |
-| 1 | `text` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The message to be displayed. If the string consists of more than one line, you can separate the lines using a carriage return and/or linefeed character between each line. |
-| 2 | `caption` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The dialog box title. If this parameter is NULL , the default title is Error . |
-| 3 | `uType` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The contents and behavior of the dialog box. This parameter can be a combination of flags from the following groups of flags. |
+| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A handle to the owner window of the message box to be created. If this parameter is NULL , the message box has no owner window. |
+| 1 | `text` | `const wchar_t*` | `in, opt` | `8/4B` | The message to be displayed. If the string consists of more than one line, you can separate the lines using a carriage return and/or linefeed character between each line. |
+| 2 | `caption` | `const wchar_t*` | `in, opt` | `8/4B` | The dialog box title. If this parameter is NULL , the default title is Error . |
+| 3 | `uType` | `std::uint32_t` | `in` | `4/4B` | The contents and behavior of the dialog box. This parameter can be a combination of flags from the following groups of flags. |
 
-- **Returns:** Type: int If a message box has a Cancel button, the function returns the IDCANCEL value if either the ESC key is pressed or the Cancel button is selected.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** If a message box has a Cancel button, the function returns the IDCANCEL value if either the ESC key is pressed or the Cancel button is selected.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_340(nullptr, L"", L"", 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6755,7 +6755,7 @@ Continues a file search from a previous call to the FindFirstFile , FindFirstFil
 | 1 | `findFileData` | `void*` | `out` | `8/4B` | A pointer to the WIN32_FIND_DATA structure that receives information about the found file or subdirectory. |
 
 - **Returns:** If the function succeeds, the return value is nonzero and the lpFindFileData parameter contains information about the next file or directory found.
-- **Possible Error / Status Codes:** `ERROR_NO_MORE_FILES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_MORE_DATA`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MORE_FILES`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`
+- **Possible Error / Status Codes:** `ERROR_NO_MORE_FILES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_MORE_DATA`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MORE_FILES`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_341(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6769,13 +6769,13 @@ By-ordinal export `SHInterlockedCompareExchange` (ordinal #342) in `shlwapi.dll`
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Synchronization / Locks:** `Interlocked Atomic`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_342(std::int64_t* param, std::uintptr_t contextValue, std::uintptr_t contextValue2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_342(std::int64_t* shlwDataPtr, std::uintptr_t shlwAttribute, std::uintptr_t shlwControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `shlwDataPtr` | `std::int64_t*` | `in` | `8/4B` | `std::int64_t*` Shell utility argument supplied to `Ordinal_342` (slot 0). |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Shell utility routine `Ordinal_342`. |
-| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for Shell utility routine `Ordinal_342`. |
+| 1 | `shlwAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument supplied to `Ordinal_342` (slot 1). |
+| 2 | `shlwControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument supplied to `Ordinal_342` (slot 2). |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -6845,7 +6845,7 @@ Removes a named value from the specified registry key. Note that value names are
 | 1 | `valueName` | `const wchar_t*` | `in, opt` | `8/4B` | The registry value to be removed. If this parameter is NULL or an empty string, the value set by the RegSetValue function is removed. For more information, see Registry Element Size Limits . |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to get a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_FILE_NOT_FOUND`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_FILE_NOT_FOUND`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_347(nullptr, L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6861,7 +6861,7 @@ By-ordinal export `SHGetFileDescriptionW` (ordinal #348) in `shlwapi.dll` retrie
 - **Direct Callees:** `kernelbase!PathIsUNCServerW`, `kernelbase!PathIsUNCServerShareW`, `kernelbase!GetFileVersionInfoSizeExW`, `kernelbase!LocalAlloc`, `shlwapi!PrettifyFileDescription`, `kernel32!lstrlenWStub`, `kernelbase!LocalFree`, `kernelbase!SetErrorMode`, `kernelbase!GetFileAttributesW`, `kernelbase!GetFileVersionInfoExW`
 - **Syscall Reach:** `NtQueryInformationProcess`, `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`, `NtCreateEvent`, `NtManageHotPatch`, `NtQueryDebugFilterState`
 - **Callers (14 across corpus):** `capabilityaccessmanager!Windows::Internal::CapabilityAccess::Private::GetFil`, `radarrs!sub_180002CAC`, `rstrtmgr!RMDisplayName::Resolve`, `settingshandlers_camera!SystemSettings::Camera::GetExecutableFriendlyNames`, `sndvolsso!sub_180013B0C`, `storagecontexthandler!XGpuEject::GetProcessDisplayName`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_348(wchar_t* buffer, char* ansiBuffer, const std::uint16_t* param, char* ansiBuffer2, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_348(wchar_t* buffer, char* ansiBuffer, const std::uint16_t* shlwDataPtr, char* ansiBuffer2, std::uint32_t* shlwValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6872,7 +6872,7 @@ By-ordinal export `SHGetFileDescriptionW` (ordinal #348) in `shlwapi.dll` retrie
 | 4 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_348` with Shell utility output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_BAD_NETPATH`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_BAD_NETPATH`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
 ```cpp
 wchar_t bufferBuf[64]{};
 char ansiBufferBuf[64]{};
@@ -6891,7 +6891,7 @@ By-ordinal export `SHGetFileDescriptionA` (ordinal #349) in `shlwapi.dll` retrie
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `ppv & 0x10`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `shlwapi!PathFileExistsAndAttributesA`, `shlwapi!StringCchCopyA`, `kernelbase!PathIsUNCServerA`, `kernelbase!PathIsUNCServerShareA`, `kernelbase!GetFileVersionInfoSizeExA`, `kernelbase!LocalAlloc`, `kernelbase!GetFileVersionInfoExA`, `kernelbase!VerQueryValueA`, `shlwapi!StringCchPrintfA`, `shlwapi!SHCreateSkipBindCtx`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_349(char* ansiBuffer, const char* ansiText, const char* ansiText2, char* ansiBuffer2, std::uint32_t* outValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_349(char* ansiBuffer, const char* ansiText, const char* ansiText2, char* ansiBuffer2, std::uint32_t* shlwValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6902,7 +6902,7 @@ By-ordinal export `SHGetFileDescriptionA` (ordinal #349) in `shlwapi.dll` retrie
 | 4 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_349` with Shell utility output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `S_OK`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `E_FAIL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `E_FAIL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char ansiBufferBuf[64]{};
 char ansiBuffer2Buf[64]{};
@@ -6920,7 +6920,7 @@ Retrieves file version info size wrap w within the Shell lightweight utilities (
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!GetFileVersionInfoSizeExW`
 - **Syscall Reach:** `NtQueryInformationProcess`, `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`, `NtCreateEvent`, `NtManageHotPatch`, `NtQueryDebugFilterState`
-- **Signature:** `std::uint32_t CBNT_WINAPI Ordinal_350(const wchar_t* text, std::uint32_t* outValue)`
+- **Signature:** `std::uint32_t CBNT_WINAPI Ordinal_350(const wchar_t* text, std::uint32_t* lpdwHandle)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6928,7 +6928,7 @@ Retrieves file version info size wrap w within the Shell lightweight utilities (
 | 1 | `lpdwHandle` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_350` with Shell utility output data. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_350(L"", &outValueVal);
@@ -6954,7 +6954,7 @@ Retrieves file version info wrap w within the Shell lightweight utilities (UTF-1
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_351(L"", 0U, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6972,12 +6972,12 @@ Retrieves specified version information from the specified version-information r
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pBlock` | `const void*` | `in` | `8/4B` | Type: LPCVOID The version-information resource returned by the GetFileVersionInfo function. |
-| 1 | `subBlock` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The version-information value to be retrieved. The string must consist of names separated by backslashes (\\) and it must have one of the following forms. |
-| 2 | `buffer` | `void*` | `out` | `8/4B` | Type: LPVOID* When this method returns, contains the address of a pointer to the requested version information in the buffer pointed to by pBlock . The memory pointed to by lplpBuffer is freed when the associated pBlock memory is freed. |
-| 3 | `puLen` | `std::uint32_t*` | `out` | `8/4B` | Type: PUINT When this method returns, contains a pointer to the size of the requested data pointed to by lplpBuffer : for version information values, the length in characters of the string stored at lplpBuffer ; for translation array values, the size in bytes... |
+| 0 | `pBlock` | `const void*` | `in` | `8/4B` | The version-information resource returned by the GetFileVersionInfo function. |
+| 1 | `subBlock` | `const wchar_t*` | `in` | `8/4B` | The version-information value to be retrieved. The string must consist of names separated by backslashes (\\) and it must have one of the following forms. |
+| 2 | `buffer` | `void*` | `out` | `8/4B` | When this method returns, contains the address of a pointer to the requested version information in the buffer pointed to by pBlock . The memory pointed to by lplpBuffer is freed when the associated pBlock memory is freed. |
+| 3 | `puLen` | `std::uint32_t*` | `out` | `8/4B` | When this method returns, contains a pointer to the size of the requested data pointed to by lplpBuffer : for version information values, the length in characters of the string stored at lplpBuffer ; for translation array values, the size in bytes... |
 
-- **Returns:** Type: BOOL If the specified version-information structure exists, and version information is available, the return value is nonzero.
+- **Returns:** If the specified version-information structure exists, and version information is available, the return value is nonzero.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t puLenVal{};
@@ -7035,13 +7035,13 @@ Creates a name for a new shortcut based on the shortcut's proposed target. This 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszLinkTo` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to the path and file name of the shortcut's target. If uFlags does not contain the SHGNLI_PIDL value, this parameter is the address of a null-terminated string that contains the target. |
-| 1 | `pszDir` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that contains the path of the folder in which the shortcut would be created. |
-| 2 | `pszName` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR A pointer to a string that receives the null-terminated path and file name for the shortcut. This buffer is assumed to be at least MAX_PATH characters in size. |
-| 3 | `pfMustCopy` | `std::int32_t*` | `out` | `8/4B` | Type: BOOL* The address of a BOOL value that receives a flag indicating whether the shortcut would be copied. |
-| 4 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The options for the function. This can be zero or a combination of the following values. |
+| 0 | `pszLinkTo` | `const wchar_t*` | `in` | `8/4B` | A pointer to the path and file name of the shortcut's target. If uFlags does not contain the SHGNLI_PIDL value, this parameter is the address of a null-terminated string that contains the target. |
+| 1 | `pszDir` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string that contains the path of the folder in which the shortcut would be created. |
+| 2 | `pszName` | `wchar_t*` | `out` | `8/4B` | A pointer to a string that receives the null-terminated path and file name for the shortcut. This buffer is assumed to be at least MAX_PATH characters in size. |
+| 3 | `pfMustCopy` | `std::int32_t*` | `out` | `8/4B` | The address of a BOOL value that receives a flag indicating whether the shortcut would be copied. |
+| 4 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | The options for the function. This can be zero or a combination of the following values. |
 
-- **Returns:** Type: BOOL Returns TRUE if successful; otherwise, FALSE .
+- **Returns:** Returns TRUE if successful; otherwise, FALSE .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszNameBuf[64]{};
@@ -7062,15 +7062,15 @@ Provides a default handler to extract an icon from a file. (Forwarded directly f
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszIconFile` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated buffer that contains the path and name of the file from which the icon is extracted. |
-| 1 | `iIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The location of the icon within the file named in pszIconFile . If this is a positive number, it refers to the zero-based position of the icon in the file. |
-| 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A flag that controls the icon extraction. GIL_SIMULATEDOC Overlays the extracted icon on the default document icon to create the final icon. This icon can be used when no more appropriate icon can be found or retrieved. |
-| 3 | `phiconLarge` | `void*` | `out, opt` | `8/4B` | Type: HICON* A pointer to an HICON that, when this function returns successfully, receives the handle of the large version of the icon specified in the LOWORD of nIconSize . This value can be NULL . |
-| 4 | `phiconSmall` | `void*` | `out, opt` | `8/4B` | Type: HICON* A pointer to an HICON that, when this function returns successfully, receives the handle of the small version of the icon specified in the HIWORD of nIconSize . |
-| 5 | `nIconSize` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A value that contains the large icon size in its LOWORD and the small icon size in its HIWORD . |
+| 0 | `pszIconFile` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated buffer that contains the path and name of the file from which the icon is extracted. |
+| 1 | `iIndex` | `std::int32_t` | `in` | `4/4B` | The location of the icon within the file named in pszIconFile . If this is a positive number, it refers to the zero-based position of the icon in the file. |
+| 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | A flag that controls the icon extraction. GIL_SIMULATEDOC Overlays the extracted icon on the default document icon to create the final icon. This icon can be used when no more appropriate icon can be found or retrieved. |
+| 3 | `phiconLarge` | `void*` | `out, opt` | `8/4B` | A pointer to an HICON that, when this function returns successfully, receives the handle of the large version of the icon specified in the LOWORD of nIconSize . This value can be NULL . |
+| 4 | `phiconSmall` | `void*` | `out, opt` | `8/4B` | A pointer to an HICON that, when this function returns successfully, receives the handle of the small version of the icon specified in the HIWORD of nIconSize . |
+| 5 | `nIconSize` | `std::uint32_t` | `in` | `4/4B` | A value that contains the large icon size in its LOWORD and the small icon size in its HIWORD . |
 
-- **Returns:** Type: HRESULT This function can return one of these values.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_FAIL`
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `E_FAIL`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_358(L"", 0, 0U, nullptr, nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -7094,7 +7094,7 @@ Opens an existing named event object. (Forwarded directly from `shlwapi!Ordinal_
 | 2 | `name` | `const wchar_t*` | `in` | `8/4B` | The name of the event to be opened. Name comparisons are case sensitive. This function can open objects in a private namespace. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the event object. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_PATH_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_PATH_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_359(0U, 0, L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -7139,7 +7139,7 @@ Retrieves the short path form of the specified path. For more information about 
 | 2 | `cchBuffer` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer that lpszShortPath points to, in TCHARs . Set this parameter to zero if lpszShortPath is set to NULL . |
 
 - **Returns:** If the function succeeds, the return value is the length, in TCHARs , of the string that is copied to lpszShortPath , not including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t shortPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_361(L"", shortPathBuf, 0U);
@@ -7171,7 +7171,7 @@ By-ordinal export `SHInvokeCommand` (ordinal #363) in `shlwapi.dll` invokes comm
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!SHInvokeCommandWithFlagsAndSite`
 - **Callers (2 across corpus):** `shell32!CMenuSFToolbar::_DeleteItem`, `synccenter!ConfirmCannotResolveConflict`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_363(HWND window, std::int64_t* param, std::uintptr_t contextValue, const char* ansiText)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_363(HWND window, std::int64_t* shlwDataPtr, std::uintptr_t shlwControl, const char* ansiText)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7260,7 +7260,7 @@ By-ordinal export `RegEnumValueWrapW` (ordinal #366) in `shlwapi.dll` enumerates
 | 7 | `data2` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) referencing data2 storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t valueNameBuf[64]{};
 std::uint32_t valueName2Val{};
@@ -7317,7 +7317,7 @@ Retrieves the data associated with a key in the specified section of an initiali
 | 4 | `szFile` | `const wchar_t*` | `in` | `8/4B` | The name of the initialization file. If this parameter does not contain a full path to the file, the system searches for the file in the Windows directory. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_368(L"", L"", nullptr, 0U, L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -7348,7 +7348,7 @@ Creates a new process and its primary thread. The new process runs in the securi
 | 9 | `processInformation` | `void*` | `out` | `8/4B` | A pointer to a PROCESS_INFORMATION structure that receives identification information about the new process. Handles in PROCESS_INFORMATION must be closed with CloseHandle when they are no longer needed. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_PROCESS_NOT_IN_JOB`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_HANDLE_REVOKED`, `ERROR_PROCESS_IN_JOB`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_PROCESS_NOT_IN_JOB`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_HANDLE_REVOKED`, `ERROR_PROCESS_IN_JOB`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t commandLineBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_369(L"", commandLineBuf, nullptr, nullptr, 0, 0U, nullptr, L"", nullptr, nullptr);
@@ -7367,11 +7367,11 @@ Gets a handle to an icon from the specified executable file, DLL, or icon file. 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInst` | `HINSTANCE` | `in` | `8/4B` | Type: HINSTANCE Handle to the instance of the application that calls the function. |
-| 1 | `pszExeFileName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR Pointer to a null-terminated string that specifies the name of an executable file, DLL, or icon file. |
-| 2 | `nIconIndex` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies the zero-based index of the icon to retrieve. For example, if this value is 0, the function returns a handle to the first icon in the specified file. |
+| 0 | `hInst` | `HINSTANCE` | `in` | `8/4B` | Handle to the instance of the application that calls the function. |
+| 1 | `pszExeFileName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated string that specifies the name of an executable file, DLL, or icon file. |
+| 2 | `nIconIndex` | `std::uint32_t` | `in` | `4/4B` | Specifies the zero-based index of the icon to retrieve. For example, if this value is 0, the function returns a handle to the first icon in the specified file. |
 
-- **Returns:** Type: HICON The return value is a handle to an icon. If the file specified was not an executable file, DLL, or icon file, the return is 1. If no icons were found in the file, the return value is NULL .
+- **Returns:** The return value is a handle to an icon. If the file specified was not an executable file, DLL, or icon file, the return is 1. If no icons were found in the file, the return value is NULL .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_370(nullptr, L"", 0U);
@@ -7390,12 +7390,12 @@ Registers an application with the Dynamic Data Exchange Management Library (DDEM
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pidInst` | `std::uint32_t*` | `inout` | `8/4B` | Type: LPDWORD The application instance identifier. At initialization, this parameter should point to 0. |
-| 1 | `pfnCallback` | `void*` | `in` | `8/4B` | Type: PFNCALLBACK A pointer to the application-defined DDE callback function. This function processes DDE transactions sent by the system. For more information, see the DdeCallback callback function. |
-| 2 | `afCmd` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD A set of APPCMD_ , CBF_ , and MF_ flags. The APPCMD_ flags provide special instructions to DdeInitialize . |
-| 3 | `ulRes` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Reserved; must be set to zero. |
+| 0 | `pidInst` | `std::uint32_t*` | `inout` | `8/4B` | The application instance identifier. At initialization, this parameter should point to 0. |
+| 1 | `pfnCallback` | `void*` | `in` | `8/4B` | A pointer to the application-defined DDE callback function. This function processes DDE transactions sent by the system. For more information, see the DdeCallback callback function. |
+| 2 | `afCmd` | `std::uint32_t` | `in` | `4/4B` | A set of APPCMD_ , CBF_ , and MF_ flags. The APPCMD_ flags provide special instructions to DdeInitialize . |
+| 3 | `ulRes` | `std::uint32_t` | `in` | `4/4B` | Reserved; must be set to zero. |
 
-- **Returns:** Type: UINT If the function succeeds, the return value is DMLERR_NO_ERROR . If the function fails, the return value is one of the following values:
+- **Returns:** If the function succeeds, the return value is DMLERR_NO_ERROR . If the function fails, the return value is one of the documented status/error codes listed below.
 - **Possible Error / Status Codes:** `DMLERR_NO_ERROR`, `DMLERR_REENTRANCY`
 ```cpp
 std::uint32_t pidInstVal{};
@@ -7415,11 +7415,11 @@ Creates a handle that identifies the specified string. A Dynamic Data Exchange (
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The application instance identifier obtained by a previous call to the DdeInitialize function. |
-| 1 | `psz` | `const wchar_t*` | `in` | `8/4B` | Type: LPTSTR The null-terminated string for which a handle is to be created. This string can be up to 255 characters. The reason for this limit is that DDEML string management functions are implemented using atoms. |
-| 2 | `iCodePage` | `std::int32_t` | `in` | `4/4B` | Type: int The code page to be used to render the string. This value should be either CP_WINANSI (the default code page) or CP_WINUNICODE, depending on whether the ANSI or Unicode version of DdeInitialize was called by the client application. |
+| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | The application instance identifier obtained by a previous call to the DdeInitialize function. |
+| 1 | `psz` | `const wchar_t*` | `in` | `8/4B` | The null-terminated string for which a handle is to be created. This string can be up to 255 characters. The reason for this limit is that DDEML string management functions are implemented using atoms. |
+| 2 | `iCodePage` | `std::int32_t` | `in` | `4/4B` | The code page to be used to render the string. This value should be either CP_WINANSI (the default code page) or CP_WINUNICODE, depending on whether the ANSI or Unicode version of DdeInitialize was called by the client application. |
 
-- **Returns:** Type: HSZ If the function succeeds, the return value is a string handle. If the function fails, the return value is 0L. The DdeGetLastError function can be used to get the error code, which can be one of the following values:
+- **Returns:** If the function succeeds, the return value is a string handle. If the function fails, the return value is 0L. The DdeGetLastError function can be used to get the error code, which can be one of the documented status/error codes listed below.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_372(0U, L"", 0);
@@ -7438,13 +7438,13 @@ Copies text associated with a string handle into a buffer. (Forwarded directly f
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The application instance identifier obtained by a previous call to the DdeInitialize function. |
-| 1 | `hsz` | `HSZ` | `in` | `8/4B` | Type: HSZ A handle to the string to copy. This handle must have been created by a previous call to the DdeCreateStringHandle function. |
-| 2 | `psz` | `wchar_t*` | `out, opt` | `8/4B` | Type: LPTSTR A pointer to a buffer that receives the string. To obtain the length of the string, this parameter should be set to NULL . |
-| 3 | `cchMax` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The length, in characters, of the buffer pointed to by the psz parameter. |
-| 4 | `iCodePage` | `std::int32_t` | `in` | `4/4B` | Type: int The code page used to render the string. This value should be either CP_WINANSI or CP_WINUNICODE . |
+| 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | The application instance identifier obtained by a previous call to the DdeInitialize function. |
+| 1 | `hsz` | `HSZ` | `in` | `8/4B` | A handle to the string to copy. This handle must have been created by a previous call to the DdeCreateStringHandle function. |
+| 2 | `psz` | `wchar_t*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the string. To obtain the length of the string, this parameter should be set to NULL . |
+| 3 | `cchMax` | `std::uint32_t` | `in` | `4/4B` | The length, in characters, of the buffer pointed to by the psz parameter. |
+| 4 | `iCodePage` | `std::int32_t` | `in` | `4/4B` | The code page used to render the string. This value should be either CP_WINANSI or CP_WINUNICODE . |
 
-- **Returns:** Type: DWORD If the psz parameter specified a valid pointer, the return value is the length, in characters, of the returned text (not including the terminating null character).
+- **Returns:** If the psz parameter specified a valid pointer, the return value is the length, in characters, of the returned text (not including the terminating null character).
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszBuf[64]{};
@@ -7515,10 +7515,10 @@ if (res.has_value()) { /* consume *res */ }
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszIconPath` | `const wchar_t*` | `in` | `8/4B` | TBD |
-| 1 | `iIconIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The index of the image within the file named at pwszIconPath . |
-| 2 | `uIconFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Not used. - pwszIconPath [in] Type: PCWSTR A pointer to a buffer that contains the path to the image file. |
+| 1 | `iIconIndex` | `std::int32_t` | `in` | `4/4B` | The index of the image within the file named at pwszIconPath . |
+| 2 | `uIconFlags` | `std::uint32_t` | `in` | `4/4B` | Not used. - pwszIconPath [in] Type: PCWSTR A pointer to a buffer that contains the path to the image file. |
 
-- **Returns:** Type: int Returns the index of the image, or –1 on failure.
+- **Returns:** Returns the index of the image, or –1 on failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_379(L"", 0, 0U);
@@ -7538,10 +7538,10 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszIconPath` | `const char*` | `in` | `8/4B` | TBD |
-| 1 | `iIconIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The index of the image within the file named at pwszIconPath . |
-| 2 | `uIconFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Not used. - pwszIconPath [in] Type: PCWSTR A pointer to a buffer that contains the path to the image file. |
+| 1 | `iIconIndex` | `std::int32_t` | `in` | `4/4B` | The index of the image within the file named at pwszIconPath . |
+| 2 | `uIconFlags` | `std::uint32_t` | `in` | `4/4B` | Not used. - pwszIconPath [in] Type: PCWSTR A pointer to a buffer that contains the path to the image file. |
 
-- **Returns:** Type: int Returns the index of the image, or –1 on failure.
+- **Returns:** Returns the index of the image, or –1 on failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_380("", 0, 0U);
@@ -7589,7 +7589,7 @@ By-ordinal export `ZoneComputePaneSize` (ordinal #382) in `shlwapi.dll` implemen
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_382(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7767,11 +7767,11 @@ Destroys a modal dialog box, causing the system to end any processing for the di
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box to be destroyed. |
-| 1 | `nResult` | `std::intptr_t` | `in` | `8/4B` | Type: INT_PTR The value to be returned to the application from the function that created the dialog box. |
+| 0 | `hDlg` | `HWND` | `in` | `8/4B` | A handle to the dialog box to be destroyed. |
+| 1 | `nResult` | `std::intptr_t` | `in` | `8/4B` | The value to be returned to the application from the function that created the dialog box. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_392(nullptr, 0LL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -7789,13 +7789,13 @@ Creates a modeless dialog box from a dialog box template in memory. Before displ
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the module which contains the dialog box template. If this parameter is NULL, then the current executable is used. |
-| 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Type: LPCDLGTEMPLATE The template CreateDialogIndirectParam uses to create the dialog box. |
-| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window that owns the dialog box. |
-| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | Type: DLGPROC A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
-| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
+| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | A handle to the module which contains the dialog box template. If this parameter is NULL, then the current executable is used. |
+| 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | The template CreateDialogIndirectParam uses to create the dialog box. |
+| 2 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | A handle to the window that owns the dialog box. |
+| 3 | `dialogFunc` | `void*` | `in, opt` | `8/4B` | A pointer to the dialog box procedure. For more information about the dialog box procedure, see DialogProc . |
+| 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is the window handle to the dialog box. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the window handle to the dialog box. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_393(nullptr, nullptr, nullptr, nullptr, 0LL);
@@ -7814,10 +7814,10 @@ Notifies the system of an event that an application has performed. An applicatio
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `wEventId` | `std::int32_t` | `in` | `4/4B` | Type: LONG Describes the event that has occurred. Typically, only one event is specified at a time. |
-| 1 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Flags that, when combined bitwise with SHCNF_TYPE , indicate the meaning of the dwItem1 and dwItem2 parameters. |
-| 2 | `dwItem1` | `const void*` | `in, opt` | `8/4B` | Type: LPCVOID Optional. First event-dependent value. |
-| 3 | `dwItem2` | `const void*` | `in, opt` | `8/4B` | Type: LPCVOID Optional. Second event-dependent value. |
+| 0 | `wEventId` | `std::int32_t` | `in` | `4/4B` | Describes the event that has occurred. Typically, only one event is specified at a time. |
+| 1 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that, when combined bitwise with SHCNF_TYPE , indicate the meaning of the dwItem1 and dwItem2 parameters. |
+| 2 | `dwItem1` | `const void*` | `in, opt` | `8/4B` | Optional. First event-dependent value. |
+| 3 | `dwItem2` | `const void*` | `in, opt` | `8/4B` | Optional. Second event-dependent value. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -7838,13 +7838,13 @@ Launches Windows Help (Winhelp.exe) and passes additional data that indicates th
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWndMain` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window requesting help. The WinHelp function uses this handle to keep track of which applications have requested help. |
-| 1 | `help` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The address of a null-terminated string containing the path, if necessary, and the name of the Help file that WinHelp is to display. |
-| 2 | `uCommand` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The type of help requested. For a list of possible values and how they affect the value to place in the dwData parameter, see the Remarks section. |
-| 3 | `dwData` | `std::uintptr_t` | `in` | `8/4B` | Type: ULONG_PTR Additional data. The value used depends on the value of the uCommand parameter. For a list of possible dwData values, see the Remarks section. |
+| 0 | `hWndMain` | `HWND` | `in` | `8/4B` | A handle to the window requesting help. The WinHelp function uses this handle to keep track of which applications have requested help. |
+| 1 | `help` | `const char*` | `in` | `8/4B` | The address of a null-terminated string containing the path, if necessary, and the name of the Help file that WinHelp is to display. |
+| 2 | `uCommand` | `std::uint32_t` | `in` | `4/4B` | The type of help requested. For a list of possible values and how they affect the value to place in the dwData parameter, see the Remarks section. |
+| 3 | `dwData` | `std::uintptr_t` | `in` | `8/4B` | Additional data. The value used depends on the value of the uCommand parameter. For a list of possible dwData values, see the Remarks section. |
 
-- **Returns:** Type: BOOL Returns nonzero if successful, or zero otherwise. To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns nonzero if successful, or zero otherwise. To retrieve extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_395(nullptr, "", 0U, 0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -7879,13 +7879,13 @@ Launches Windows Help (Winhelp.exe) and passes additional data that indicates th
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWndMain` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window requesting help. The WinHelp function uses this handle to keep track of which applications have requested help. |
-| 1 | `help` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The address of a null-terminated string containing the path, if necessary, and the name of the Help file that WinHelp is to display. |
-| 2 | `uCommand` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The type of help requested. For a list of possible values and how they affect the value to place in the dwData parameter, see the Remarks section. |
-| 3 | `dwData` | `std::uintptr_t` | `in` | `8/4B` | Type: ULONG_PTR Additional data. The value used depends on the value of the uCommand parameter. For a list of possible dwData values, see the Remarks section. |
+| 0 | `hWndMain` | `HWND` | `in` | `8/4B` | A handle to the window requesting help. The WinHelp function uses this handle to keep track of which applications have requested help. |
+| 1 | `help` | `const wchar_t*` | `in` | `8/4B` | The address of a null-terminated string containing the path, if necessary, and the name of the Help file that WinHelp is to display. |
+| 2 | `uCommand` | `std::uint32_t` | `in` | `4/4B` | The type of help requested. For a list of possible values and how they affect the value to place in the dwData parameter, see the Remarks section. |
+| 3 | `dwData` | `std::uintptr_t` | `in` | `8/4B` | Additional data. The value used depends on the value of the uCommand parameter. For a list of possible dwData values, see the Remarks section. |
 
-- **Returns:** Type: BOOL Returns nonzero if successful, or zero otherwise. To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`
+- **Returns:** Returns nonzero if successful, or zero otherwise. To retrieve extended error information, call GetLastError .
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_397(nullptr, L"", 0U, 0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -7915,7 +7915,7 @@ By-ordinal export `StrCpyNXA` (ordinal #399) in `shlwapi.dll` implements cpy NXA
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!StrCpyNXA`
-- **Signature:** `std::uint8_t* CBNT_WINAPI Ordinal_399(std::uint8_t* outputBytes, std::uintptr_t contextValue, std::int32_t value)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI Ordinal_399(std::uint8_t* outputBytes, std::uintptr_t shlwAttribute, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8075,7 +8075,7 @@ By-ordinal export `AssocMakeProgid` (ordinal #407) in `shlwapi.dll` implements m
 - **Direct Callees:** `kernelbase!PathFileExistsW`, `kernelbase!RegCreateKeyExW`, `shlwapi!_AssocOpenRegKey`, `kernel32!lstrlenWStub`, `shcore!SHSetValueW`, `shlwapi!AssocMakeShell`, `kernelbase!RegCloseKey`
 - **Syscall Reach:** `NtQueryInformationProcess`, `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`
 - **Callers (1 across corpus):** `windows.storage!CAssocHandler::TryRegisterApplicationAssoc`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_407(std::uint32_t flags, wchar_t* buffer, std::uintptr_t param, HKEY* outKey)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_407(std::uint32_t flags, wchar_t* buffer, std::uintptr_t shlwControl, HKEY* outKey)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8085,7 +8085,7 @@ By-ordinal export `AssocMakeProgid` (ordinal #407) in `shlwapi.dll` implements m
 | 3 | `outKey` | `HKEY*` | `out, opt` | `8/4B` | Pointer (`HKEY*`) to caller-supplied storage receiving out key on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_407(0U, bufferBuf, 0ULL, nullptr);
@@ -8102,7 +8102,7 @@ By-ordinal export `AssocMakeShell` (ordinal #408) in `shlwapi.dll` implements ma
 - **Direct Callees:** `shlwapi!StringCchPrintfW`, `kernel32!lstrlenWStub`, `shcore!SHSetValueW`, `shlwapi!_AssocOpenRegKey`, `shcore!SHDeleteKeyW`, `kernelbase!RegCloseKey`, `shlwapi!_AssocMakeCommand`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtSetEvent`, `NtTraceControl`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`
 - **Callers (1 across corpus):** `shlwapi!AssocMakeProgid`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_408(std::uint32_t flags, HKEY key, wchar_t* buffer, std::uintptr_t param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_408(std::uint32_t flags, HKEY key, wchar_t* buffer, std::uintptr_t shlwExtent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8112,7 +8112,7 @@ By-ordinal export `AssocMakeShell` (ordinal #408) in `shlwapi.dll` implements ma
 | 3 | `shlwExtent` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_408` when dispatching through `StringCchPrintfW`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_SUCCESS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `STATUS_SINGLE_STEP`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `STATUS_SINGLE_STEP`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_408(0U, nullptr, bufferBuf, 0ULL);
@@ -8129,7 +8129,7 @@ Constructs application by key w within the Shell file-association (UTF-16 wide-c
 - **Direct Callees:** `shlwapi!AssocCreate`, `kernelbase!StrCmpW`, `kernelbase!PathFindFileNameW`, `shlwapi!_IsMSIPerUserInstall`, `shlwapi!AssocQueryStringW`, `shlwapi!_AssocCreateAppKey`, `shlwapi!_AllowExeVerb`, `shlwapi!_AssocOpenRegKey`, `shlwapi!_AssocCopyVerb`, `kernelbase!RegCloseKey`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`
 - **Callers (2 across corpus):** `shlwapi!AssocMakeApplicationByKeyA`, `windows.storage!OpenWithListRegister`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_409(char param, HKEY key, const std::uint16_t* inputWords)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_409(char shlwSubject, HKEY key, const std::uint16_t* inputWords)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8138,7 +8138,7 @@ Constructs application by key w within the Shell file-association (UTF-16 wide-c
 | 2 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_NO_ASSOCIATION`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `E_INVALIDARG`, `E_POINTER`, `S_FALSE`, `ERROR_SUCCESS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `ERROR_NO_ASSOCIATION`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `E_INVALIDARG`, `E_POINTER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_409(char{}, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -8152,7 +8152,7 @@ Constructs application by key a within the Shell file-association (ANSI narrow-c
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!AssocMakeApplicationByKeyW`, `shlwapi!ShStrW::Reset`, `shlwapi!ShStrW::_SetStr`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_410(char param, HKEY key, const char* ansiText)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_410(char shlwSubject, HKEY key, const char* ansiText)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8410,11 +8410,11 @@ Deletes an item from the specified menu. If the menu item opens a menu or submen
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu to be changed. |
-| 1 | `uPosition` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The menu item to be deleted, as determined by the uFlags parameter. |
-| 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Indicates how the uPosition parameter is interpreted. This parameter must be one of the following values. |
+| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | A handle to the menu to be changed. |
+| 1 | `uPosition` | `std::uint32_t` | `in` | `4/4B` | The menu item to be deleted, as determined by the uFlags parameter. |
+| 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Indicates how the uPosition parameter is interpreted. This parameter must be one of the following values. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_425(nullptr, 0U, 0U);
@@ -8434,9 +8434,9 @@ Destroys the specified menu and frees any memory that the menu occupies. (Forwar
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu to be destroyed. |
+| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | A handle to the menu to be destroyed. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_426(nullptr);
@@ -8456,15 +8456,15 @@ Displays a shortcut menu at the specified location and tracks the selection of i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the shortcut menu to be displayed. The handle can be obtained by calling CreatePopupMenu to create a new shortcut menu, or by calling GetSubMenu to retrieve a handle to a submenu associated with an existing menu item. |
-| 1 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Use zero of more of these flags to specify function options. Use one of the following flags to specify how the function positions the shortcut menu horizontally. |
-| 2 | `x` | `std::int32_t` | `in` | `4/4B` | Type: int The horizontal location of the shortcut menu, in screen coordinates. |
-| 3 | `y` | `std::int32_t` | `in` | `4/4B` | Type: int The vertical location of the shortcut menu, in screen coordinates. |
-| 4 | `nReserved` | `std::int32_t` | `in` | `4/4B` | Type: int Reserved; must be zero. |
-| 5 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window that owns the shortcut menu. This window receives all messages from the menu. |
-| 6 | `prcRect` | `const void*` | `in, opt` | `8/4B` | Type: const RECT* Ignored. |
+| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | A handle to the shortcut menu to be displayed. The handle can be obtained by calling CreatePopupMenu to create a new shortcut menu, or by calling GetSubMenu to retrieve a handle to a submenu associated with an existing menu item. |
+| 1 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Use zero of more of these flags to specify function options. Use one of the following flags to specify how the function positions the shortcut menu horizontally. |
+| 2 | `x` | `std::int32_t` | `in` | `4/4B` | The horizontal location of the shortcut menu, in screen coordinates. |
+| 3 | `y` | `std::int32_t` | `in` | `4/4B` | The vertical location of the shortcut menu, in screen coordinates. |
+| 4 | `nReserved` | `std::int32_t` | `in` | `4/4B` | Reserved; must be zero. |
+| 5 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window that owns the shortcut menu. This window receives all messages from the menu. |
+| 6 | `prcRect` | `const void*` | `in, opt` | `8/4B` | Ignored. |
 
-- **Returns:** Type: BOOL If you specify TPM_RETURNCMD in the uFlags parameter, the return value is the menu-item identifier of the item that the user selected.
+- **Returns:** If you specify TPM_RETURNCMD in the uFlags parameter, the return value is the menu-item identifier of the item that the user selected.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_427(nullptr, 0U, 0, 0, 0, nullptr, nullptr);
@@ -8484,14 +8484,14 @@ Displays a shortcut menu at the specified location and tracks the selection of i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the shortcut menu to be displayed. This handle can be obtained by calling the CreatePopupMenu function to create a new shortcut menu or by calling the GetSubMenu function to retrieve a handle to a submenu associated with an existing... |
-| 1 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies function options. Use one of the following flags to specify how the function positions the shortcut menu horizontally. |
-| 2 | `x` | `std::int32_t` | `in` | `4/4B` | Type: int The horizontal location of the shortcut menu, in screen coordinates. |
-| 3 | `y` | `std::int32_t` | `in` | `4/4B` | Type: int The vertical location of the shortcut menu, in screen coordinates. |
-| 4 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window that owns the shortcut menu. This window receives all messages from the menu. |
-| 5 | `trackPopupParams` | `void*` | `in, opt` | `8/4B` | Type: LPTPMPARAMS A pointer to a TPMPARAMS structure that specifies an area of the screen the menu should not overlap. This parameter can be NULL . |
+| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | A handle to the shortcut menu to be displayed. This handle can be obtained by calling the CreatePopupMenu function to create a new shortcut menu or by calling the GetSubMenu function to retrieve a handle to a submenu associated with an existing... |
+| 1 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Specifies function options. Use one of the following flags to specify how the function positions the shortcut menu horizontally. |
+| 2 | `x` | `std::int32_t` | `in` | `4/4B` | The horizontal location of the shortcut menu, in screen coordinates. |
+| 3 | `y` | `std::int32_t` | `in` | `4/4B` | The vertical location of the shortcut menu, in screen coordinates. |
+| 4 | `hwnd` | `HWND` | `in` | `8/4B` | A handle to the window that owns the shortcut menu. This window receives all messages from the menu. |
+| 5 | `trackPopupParams` | `void*` | `in, opt` | `8/4B` | A pointer to a TPMPARAMS structure that specifies an area of the screen the menu should not overlap. This parameter can be NULL . |
 
-- **Returns:** Type: BOOL If you specify TPM_RETURNCMD in the fuFlags parameter, the return value is the menu-item identifier of the item that the user selected.
+- **Returns:** If you specify TPM_RETURNCMD in the fuFlags parameter, the return value is the menu-item identifier of the item that the user selected.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_428(nullptr, 0U, 0, 0, nullptr, nullptr);
@@ -8559,16 +8559,16 @@ Sends the specified message to one or more windows. (Forwarded directly from `sh
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose window procedure will receive the message. |
-| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
-| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Any additional message-specific information. |
-| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Any additional message-specific information. |
-| 4 | `fuFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The behavior of this function. This parameter can be one or more of the following values. |
-| 5 | `uTimeout` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The duration of the time-out period, in milliseconds. If the message is a broadcast message, each window can use the full time-out period. |
-| 6 | `result` | `std::uintptr_t*` | `out, opt` | `8/4B` | Type: PDWORD_PTR The result of the message processing. The value of this parameter depends on the message that is specified. |
+| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose window procedure will receive the message. |
+| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
+| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Any additional message-specific information. |
+| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Any additional message-specific information. |
+| 4 | `fuFlags` | `std::uint32_t` | `in` | `4/4B` | The behavior of this function. This parameter can be one or more of the following values. |
+| 5 | `uTimeout` | `std::uint32_t` | `in` | `4/4B` | The duration of the time-out period, in milliseconds. If the message is a broadcast message, each window can use the full time-out period. |
+| 6 | `result` | `std::uintptr_t*` | `out, opt` | `8/4B` | The result of the message processing. The value of this parameter depends on the message that is specified. |
 
-- **Returns:** Type: LRESULT If the function succeeds, the return value is nonzero. SendMessageTimeout does not provide information about individual windows timing out if HWND_BROADCAST is used.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** If the function succeeds, the return value is nonzero. SendMessageTimeout does not provide information about individual windows timing out if HWND_BROADCAST is used.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 std::uintptr_t resultVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_434(nullptr, 0U, 0ULL, 0LL, 0U, 0U, &resultVal);
@@ -8591,7 +8591,7 @@ By-ordinal export `CLSIDFromProgIDWrap` (ordinal #435) in `shlwapi.dll` implemen
 | 1 | `clsid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying clsid input data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `CO_E_CLASSSTRING`, `REGDB_E_WRITEREGDB`, `E_INVALIDARG`, `E_UNEXPECTED`
+- **Possible Error / Status Codes:** `CO_E_CLASSSTRING`, `REGDB_E_WRITEREGDB`, `E_INVALIDARG`, `E_UNEXPECTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_435(L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -8627,11 +8627,11 @@ By-ordinal export `SHLoadRegUIStringA` (ordinal #438) in `shlwapi.dll` loads reg
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Direct Callees:** `shlwapi!CStrInW::CStrInW`, `shlwapi!CStrOutW::CStrOutW`, `shcore!SHLoadRegUIStringW`, `shlwapi!CStrOutW::~CStrOutW`, `shlwapi!CConvertStrW::Free`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_438(std::uintptr_t param, const char* ansiText, char* ansiBuffer, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_438(std::uintptr_t shlwSubject, const char* ansiText, char* ansiBuffer, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Shell utility routine `Ordinal_438`. |
+| 0 | `shlwSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_438` when dispatching through `CStrInW::CStrInW`. |
 | 1 | `ansiText` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying ansi text. |
 | 2 | `ansiBuffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for ansi buffer. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
@@ -8719,7 +8719,7 @@ Retrieves the contents of the specified variable from the environment block of t
 | 2 | `nSize` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer pointed to by the lpBuffer parameter, including the null-terminating character, in characters. |
 
 - **Returns:** If the function succeeds, the return value is the number of characters stored in the buffer pointed to by lpBuffer , not including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_ENVVAR_NOT_FOUND`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_GEN_FAILURE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_BAD_LENGTH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_UNSUCCESSFUL`, `STATUS_VARIABLE_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_INFO_CLASS`, `STATUS_DATATYPE_MISALIGNMENT`
+- **Possible Error / Status Codes:** `ERROR_ENVVAR_NOT_FOUND`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_GEN_FAILURE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_BAD_LENGTH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_UNSUCCESSFUL`, `STATUS_VARIABLE_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_INFO_CLASS`, `STATUS_DATATYPE_MISALIGNMENT`
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_442(L"", bufferBuf, 0U);
@@ -8742,7 +8742,7 @@ Retrieves the path of the shared Windows directory on a multi-user system. This 
 | 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | The maximum size of the buffer specified by the lpBuffer parameter, in TCHARs . |
 
 - **Returns:** If the function succeeds, the return value is the length of the string copied to the buffer, in TCHARs , not including the terminating null character.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 char bufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_443(bufferBuf, 0U);
@@ -8782,7 +8782,7 @@ By-ordinal export `PathFileExistsAndAttributesA` (ordinal #445) in `shlwapi.dll`
 - **Direct Callees:** `kernelbase!SetErrorMode`, `kernelbase!GetFileAttributesA`, `kernelbase!PathIsUNCServerA`, `kernelbase!PathIsUNCServerShareA`, `mpr!WNetGetResourceInformationA`
 - **Syscall Reach:** `NtQueryInformationProcess`, `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`
 - **Callers (3 across corpus):** `shlwapi!PathFileExistsDefExtAndAttributesA`, `shlwapi!SHGetFileDescriptionA`, `windows.storage!PathFileExists`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_445(char* ansiBuffer, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_445(char* ansiBuffer, std::uint32_t* shlwValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8790,7 +8790,7 @@ By-ordinal export `PathFileExistsAndAttributesA` (ordinal #445) in `shlwapi.dll`
 | 1 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_445` with Shell utility output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
 ```cpp
 char ansiBufferBuf[64]{};
 std::uint32_t outValueVal{};
@@ -8814,7 +8814,7 @@ By-ordinal export `FixSlashesAndColonA` (ordinal #447) in `shlwapi.dll` implemen
 | 0 | `ansiBuffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for ansi buffer. |
 
 - **Returns:** `char*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char ansiBufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_447(ansiBufferBuf);
@@ -8829,7 +8829,7 @@ By-ordinal export `FixSlashesAndColonW` (ordinal #448) in `shlwapi.dll` implemen
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 1 loop(s) across ~18 decompiled lines.
 - **Callers (6 across corpus):** `settingshandlers_batteryusage!GetFilePathNoMRTProtocol`, `settingshandlers_nt!GetFilePathNoMRTProtocol`, `shell32!ParseWallpaperFilenameForAppcompat`, `themeui!sub_180064A58`, `twinui!GetFilePathNoMRTProtocol`, `windows.storage!PathQualifyDef`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_448(std::uint16_t* param)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_448(std::uint16_t* shlwDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8852,7 +8852,7 @@ By-ordinal export `NextPathA` (ordinal #449) in `shlwapi.dll` implements next pa
 - **Direct Callees:** `shlwapi!StringCopyWorkerA`, `kernelbase!PathRemoveBlanksA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `shlwapi!PathFindOnPathExA`
-- **Signature:** `const char* CBNT_WINAPI Ordinal_449(const char* ansiText, char* ansiBuffer, std::size_t* param)`
+- **Signature:** `const char* CBNT_WINAPI Ordinal_449(const char* ansiText, char* ansiBuffer, int cchDest)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8861,7 +8861,7 @@ By-ordinal export `NextPathA` (ordinal #449) in `shlwapi.dll` implements next pa
 | 2 | `cchDest` | `int` | `in` | `4/4B` | Character capacity of `ansiBuffer` passed by value to `NextPathA` (`shlwapi!Ordinal_449`); values `<= 0` or `> 0x7FFFFFFF` empty `ansiBuffer` and return `nullptr`. |
 
 - **Returns:** `const char*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char ansiBufferBuf[64]{};
 std::size_t paramVal{};
@@ -8878,7 +8878,7 @@ By-ordinal export `NextPathW` (ordinal #450) in `shlwapi.dll` implements next pa
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!StringCchCopyNW`, `kernelbase!PathRemoveBlanksW`
 - **Callers (1 across corpus):** `shlwapi!PathFindOnPathExW`
-- **Signature:** `std::size_t* CBNT_WINAPI Ordinal_450(std::size_t* param, wchar_t* buffer, std::size_t size)`
+- **Signature:** `std::size_t* CBNT_WINAPI Ordinal_450(std::size_t* PathW, wchar_t* buffer, std::size_t size)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9011,7 +9011,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 Tests whether valid char w within the Win32/Shell path utility (UTF-16 wide-character variant) (exported by ordinal `#456`; PDB symbol `PathIsValidCharW`); operates directly in `shlwapi.dll` with `2` parameter(s).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_456(std::uint16_t wordValue, std::int16_t param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_456(std::uint16_t wordValue, std::int16_t shlwAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9043,7 +9043,7 @@ Converts the specified path to its long form. To perform this operation as a tra
 | 2 | `cchBuffer` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer lpszLongPath points to, in TCHARs . |
 
 - **Returns:** If the function succeeds, the return value is the length, in TCHARs , of the string copied to lpszLongPath , not including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
 ```cpp
 wchar_t longPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_457(L"", longPathBuf, 0U);
@@ -9068,7 +9068,7 @@ Converts the specified path to its long form. To perform this operation as a tra
 | 2 | `cchBuffer` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer lpszLongPath points to, in TCHARs . |
 
 - **Returns:** If the function succeeds, the return value is the length, in TCHARs , of the string copied to lpszLongPath , not including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_MORE_DATA`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NAME_TOO_LONG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_MORE_DATA`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NAME_TOO_LONG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 char longPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_458("", longPathBuf, 0U);
@@ -9241,7 +9241,7 @@ By-ordinal export `PathUnExpandEnvStringsForUserW` (ordinal #466) in `shlwapi.dl
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 char ansiBufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_466(nullptr, L"", ansiBufferBuf, 0U);
@@ -9257,7 +9257,7 @@ By-ordinal export `RunIndirectRegCommand` (ordinal #468) in `shlwapi.dll` runs i
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!StringCchPrintfW`, `shlwapi!RunRegCommand`
 - **Callers (1 across corpus):** `shlwapi!SHRunIndirectRegClientCommand`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_468(HWND window, HKEY key, std::uintptr_t param, const wchar_t* text)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_468(HWND window, HKEY key, std::uintptr_t SubKey, const wchar_t* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9292,7 +9292,7 @@ By-ordinal export `RunRegCommand` (ordinal #469) in `shlwapi.dll` runs reg comma
 | 2 | `ansiBuffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for ansi buffer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_FAIL`, `S_OK`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_FAIL`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 char ansiBufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_469(nullptr, nullptr, ansiBufferBuf);
@@ -9336,7 +9336,7 @@ By-ordinal export `SHCreatePropertyBagOnRegKey` (ordinal #471) in `shlwapi.dll` 
 | 4 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_BADKEY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_BADKEY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_471(nullptr, L"", 0, nullptr, &outPointerOut);
@@ -9352,7 +9352,7 @@ By-ordinal export `SHCreatePropertyBagOnProfileSection` (ordinal #472) in `shlwa
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!operator new`, `shlwapi!CIniPropertyBag::CIniPropertyBag`, `shlwapi!SHGetCachedPrivateProfile`, `shcore!SHStrDupW`
 - **Callers (1 across corpus):** `windows.storage!CFSFolderPropertyBag::Init`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_472(const std::uint16_t* param, const wchar_t* text, std::int32_t value, std::uintptr_t contextValue, std::uint64_t* outQword)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_472(const std::uint16_t* shlwDataPtr, const wchar_t* text, std::int32_t value, std::uintptr_t shlwExtent, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9448,7 +9448,7 @@ By-ordinal export `SHCreatePropertyBagOnMemory` (ordinal #477) in `shlwapi.dll` 
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSCreateMemoryPropertyStore`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_477(std::uintptr_t param, const void* inputBuffer, void** outPointer)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_477(std::uintptr_t shlwSubject, const void* inputBuffer, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9472,7 +9472,7 @@ By-ordinal export `IUnknown_TranslateAcceleratorIO` (ordinal #478) in `shlwapi.d
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (10 across corpus):** `comdlg32!CFileOpenSave::s_KeyboardHookProc`, `explorerframe!CBandSite::TranslateAcceleratorIO`, `explorerframe!CBaseBar::TranslateAcceleratorIO`, `explorerframe!CDeskBarApp::TranslateAcceleratorIO`, `explorerframe!CNavBar::TranslateAcceleratorIO`, `explorerframe!CShellBrowser::_MayTranslateAccelerator`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_478(void* context, std::uintptr_t param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_478(void* context, std::uintptr_t shlwAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9494,7 +9494,7 @@ By-ordinal export `IUnknown_UIActivateIO` (ordinal #479) in `shlwapi.dll` implem
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (22 across corpus):** `comdlg32!CFileOpenSave::MoveFocusFromBrowser`, `comdlg32!CFileOpenSave::s_KeyboardHookProc`, `explorerframe!CBandSite::Exec`, `explorerframe!CUniversalSearchBand::Exec`, `explorerframe!CShellBrowser::OnViewWindowActive`, `explorerframe!CBandSite::UIActivateIO`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_479(void* context, std::uint32_t flags, std::uintptr_t param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_479(void* context, std::uint32_t flags, std::uintptr_t shlwControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9587,7 +9587,7 @@ By-ordinal export `IUnknown_QueryServiceExec` (ordinal #484) in `shlwapi.dll` im
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~24 decompiled lines.
 - **Direct Callees:** `shcore!IUnknown_QueryService`
 - **Callers (27 across corpus):** `explorerframe!CBrowserMenuCallback::CallbackSM`, `explorerframe!ToolbarMenu_Popup`, `explorerframe!CBrowserMenuCallback::_Init`, `explorerframe!CBrowserMenuCallback::_SelectItem`, `shell32!CMenuSFToolbar::DragEnter`, `shell32!CMenuSFToolbar::DragLeave`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_484(void* context, const void* inputBuffer, std::uintptr_t param, std::uint32_t flags, std::uint32_t flags2, std::uintptr_t contextValue, std::uintptr_t contextValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_484(void* context, const void* inputBuffer, std::uintptr_t shlwControl, std::uint32_t flags, std::uint32_t flags2, std::uintptr_t shlwAuxData, std::uintptr_t shlwTag)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9635,7 +9635,7 @@ Export `Ordinal_486` in `shlwapi.dll` implements ordinal 486; it resolves at loa
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#104`.
 - **Direct Callees:** `shcore!#104`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_486(std::int32_t value, std::int32_t value2, std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_486(std::int32_t value, std::int32_t value2, std::uint32_t* shlwValueOut, std::uint32_t* shlwValueOutPrimary, std::uint32_t* shlwValueOutSecondary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9683,9 +9683,9 @@ Adds a character string to the global atom table and returns a unique value (an 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The null-terminated string to be added. The string can have a maximum size of 255 bytes. |
+| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | The null-terminated string to be added. The string can have a maximum size of 255 bytes. |
 
-- **Returns:** Type: ATOM If the function succeeds, the return value is the newly created atom. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the newly created atom. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_489(L"");
@@ -9704,9 +9704,9 @@ Searches the global atom table for the specified character string and retrieves 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The null-terminated character string for which to search. Alternatively, you can use an integer atom that has been converted using the MAKEINTATOM macro. See the Remarks for more information. |
+| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | The null-terminated character string for which to search. Alternatively, you can use an integer atom that has been converted using the MAKEINTATOM macro. See the Remarks for more information. |
 
-- **Returns:** Type: ATOM If the function succeeds, the return value is the global atom associated with the given string. If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is the global atom associated with the given string. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_490(L"");
@@ -10075,7 +10075,7 @@ By-ordinal export `SHPropertyBag_ReadDWORD` (ordinal #507) in `shlwapi.dll` impl
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_ReadDWORD`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_507(void* context, const wchar_t* text, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_507(void* context, const wchar_t* text, std::uint32_t* shlwValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10122,7 +10122,7 @@ By-ordinal export `IUnknown_OnFocusChangeIS` (ordinal #509) in `shlwapi.dll` imp
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (26 across corpus):** `explorerframe!CSearchManager::OnFocus`, `explorerframe!CAddressBand::OnFocusChangeIS`, `explorerframe!CBandSite::OnFocusChangeIS`, `explorerframe!CDockingBar::OnFocusChangeIS`, `explorerframe!CInternetToolbar::OnFocusChangeIS`, `explorerframe!CNavBar::OnFocusChangeIS`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_509(void* context, std::uintptr_t param, std::uint32_t flags)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_509(void* context, std::uintptr_t shlwAttribute, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10170,7 +10170,7 @@ By-ordinal export `PathFileExistsDefExtAndAttributesW` (ordinal #511) in `shlwap
 - **Direct Callees:** `kernelbase!PathFindExtensionW`, `kernelbase!SetErrorMode`, `kernelbase!GetFileAttributesW`, `kernelbase!PathIsUNCServerW`, `kernelbase!PathIsUNCServerShareW`, `mpr!WNetGetResourceInformationW`, `ucrtbase!memset`, `shlwapi!ApplyDefaultExts`, `kernelbase!PathIsRelativeW`
 - **Syscall Reach:** `NtQueryInformationProcess`, `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`
 - **Callers (3 across corpus):** `shlwapi!PathFileExistsDefExtW`, `shlwapi!PathFindOnPathExW`, `windows.storage!_PathExeExists`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_511(wchar_t* buffer, std::uint32_t flags, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_511(wchar_t* buffer, std::uint32_t flags, std::uint32_t* shlwValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10179,7 +10179,7 @@ By-ordinal export `PathFileExistsDefExtAndAttributesW` (ordinal #511) in `shlwap
 | 2 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_511` with Shell utility output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
 ```cpp
 wchar_t bufferBuf[64]{};
 std::uint32_t outValueVal{};
@@ -10195,7 +10195,7 @@ Export `Ordinal_514` in `shlwapi.dll` implements ordinal 514; it resolves at loa
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#140`.
 - **Direct Callees:** `shcore!#140`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_514(void* context, std::uintptr_t param, std::uintptr_t contextValue, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_514(void* context, std::uintptr_t shlwAttribute, std::uintptr_t shlwControl, std::uint32_t* shlwValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10222,7 +10222,7 @@ By-ordinal export `SKGetValueW` (ordinal #516) in `shlwapi.dll` implements SK ge
 - **Direct Callees:** `shlwapi!SHGetShellKeyEx`, `shcore!SHQueryValueExW`, `kernelbase!RegCloseKey`, `shlwapi!ResultFromKnownLastError`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtSetEvent`, `NtTraceControl`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`
 - **Callers (16 across corpus):** `explorerframe!_InitDefaultFolderSettings`, `shdocvw!GetAttachmentUserOverride`, `shell32!GetRegColor`, `shell32!CDrivesDefragmentCommand::TryGetDefragmentPathFromRe`, `shell32!CDrivesDefragmentCommand::_CheckAndGetDefragmentPath`, `shell32!_DiskToolsCommand`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_516(std::int32_t value, const wchar_t* text, const wchar_t* text2, std::uint32_t* outValue, void* context, std::uint32_t* outValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_516(std::int32_t value, const wchar_t* text, const wchar_t* text2, std::uint32_t* pdwType, void* context, std::uint32_t* pcbData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10234,7 +10234,7 @@ By-ordinal export `SKGetValueW` (ordinal #516) in `shlwapi.dll` implements SK ge
 | 5 | `pcbData` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_516` with Shell utility output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `STATUS_SINGLE_STEP`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `STATUS_SINGLE_STEP`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -10264,7 +10264,7 @@ By-ordinal export `SKSetValueW` (ordinal #517) in `shlwapi.dll` implements SK se
 | 5 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_517(0, L"", L"", 0U, nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10288,7 +10288,7 @@ By-ordinal export `SKDeleteValueW` (ordinal #518) in `shlwapi.dll` implements SK
 | 2 | `text2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text2. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_FILE_NOT_FOUND`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_FILE_NOT_FOUND`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_518(0, L"", L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10304,7 +10304,7 @@ By-ordinal export `SKAllocValueW` (ordinal #519) in `shlwapi.dll` implements SK 
 - **Direct Callees:** `shlwapi!SHGetShellKeyEx`, `shcore!SHQueryValueExW`, `kernelbase!LocalAlloc`, `kernelbase!LocalFree`, `kernelbase!RegCloseKey`, `kernelbase!GetLastError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (2 across corpus):** `windows.storage!<lambda_e516d36163394751c2dfb92be8f1386a>::operator(`, `windows.storage!IsPathInOpenWithKillList`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_519(std::int32_t value, const wchar_t* text, const wchar_t* text2, std::uint32_t* outValue, void* context, std::uint32_t* outValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_519(std::int32_t value, const wchar_t* text, const wchar_t* text2, std::uint32_t* pdwType, void* context, std::uint32_t* shlwValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10316,7 +10316,7 @@ By-ordinal export `SKAllocValueW` (ordinal #519) in `shlwapi.dll` implements SK 
 | 5 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_519` with Shell utility output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_FAIL`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_SUCCESS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_FAIL`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -10493,7 +10493,7 @@ By-ordinal export `SHPropertyBag_ReadSHORT` (ordinal #527) in `shlwapi.dll` impl
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_ReadSHORT`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_527(void* context, const wchar_t* text, std::int16_t* param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_527(void* context, const wchar_t* text, std::int16_t* shlwDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10516,7 +10516,7 @@ By-ordinal export `SHPropertyBag_WriteSHORT` (ordinal #528) in `shlwapi.dll` imp
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_WriteSHORT`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_528(void* context, const wchar_t* text, std::int16_t param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_528(void* context, const wchar_t* text, std::int16_t shlwControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10705,7 +10705,7 @@ By-ordinal export `IUnknown_QueryServicePropertyBag` (ordinal #536) in `shlwapi.
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~25 decompiled lines.
 - **Direct Callees:** `shcore!IUnknown_QueryService`
 - **Callers (3 across corpus):** `windows.storage!CViewSettings::SaveViewSettings`, `windows.storage!CViewSettings::_GetPropertyBagFromBrowser`, `windows.storage!CViewSettings::_GetViewStateStream`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_536(void* context, std::uint32_t flags, std::uintptr_t param, std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_536(void* context, std::uint32_t flags, std::uintptr_t shlwControl, std::uintptr_t shlwExtent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10730,7 +10730,7 @@ By-ordinal export `SHBoolSystemParametersInfo` (ordinal #537) in `shlwapi.dll` i
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!SHBoolSystemParametersInfoEx`
 - **Callers (1 across corpus):** `shell32!CRegTreeOptions::_RegGetSetSetting`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_537(std::uint32_t flags, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_537(std::uint32_t flags, std::uint32_t* shlwValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10754,7 +10754,7 @@ By-ordinal export `IUnknown_QueryServiceForWebBrowserApp` (ordinal #538) in `shl
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `shcore!IUnknown_QueryService`
 - **Callers (28 across corpus):** `actioncentercpl!CNavigateButton::NavigateBack`, `autoplay!sub_1800073D0`, `diagcpl!CNavigateButton::NavigateBack`, `dxp!sub_18003079C`, `dxptasksync!sub_180018C44`, `dxptasksync!sub_180024F10`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_538(void* context, void* context2, std::uint64_t* param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_538(void* context, void* context2, std::uint64_t* shlwDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10892,15 +10892,15 @@ By-ordinal export `QuerySourceCreateFromKey` (ordinal #544) in `shlwapi.dll` imp
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `shcore!QuerySourceCreateFromKeyEx`
 - **Callers (41 across corpus):** `autoplay!sub_180008764`, `settingshandlers_nt!SystemSettings::DataModel::CAutoplayDxpDeviceHandler`, `settingshandlers_nt!SystemSettings::DataModel::CAutoplayKnownDevices::Ge`, `shell32!MigrateToHashRotationV2EnterpriseAtKey<...>`, `shell32!MigrateUserChoicesConsumerAtKey<...>`, `shell32!CAutoplayDeviceHandler::InitializeByID`
-- **Signature:** `const char* CBNT_WINAPI Ordinal_544(std::uintptr_t param, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4)`
+- **Signature:** `const char* CBNT_WINAPI Ordinal_544(std::uintptr_t shlwSubject, std::uintptr_t shlwAttribute, std::uintptr_t shlwControl, std::uintptr_t shlwExtent, std::uintptr_t shlwContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Shell utility routine `Ordinal_544`. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for Shell utility routine `Ordinal_544`. |
-| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for Shell utility routine `Ordinal_544`. |
-| 3 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Tertiary`) recovered from cross-module export declaration for Shell utility routine `Ordinal_544`. |
-| 4 | `__int64Quaternary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Quaternary`) recovered from cross-module export declaration for Shell utility routine `Ordinal_544`. |
+| 0 | `shlwSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_544` when dispatching through `QuerySourceCreateFromKeyEx`. |
+| 1 | `shlwAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_544` when dispatching through `QuerySourceCreateFromKeyEx`. |
+| 2 | `shlwControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_544` when dispatching through `QuerySourceCreateFromKeyEx`. |
+| 3 | `shlwExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_544` when dispatching through `QuerySourceCreateFromKeyEx`. |
+| 4 | `shlwContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_544` when dispatching through `QuerySourceCreateFromKeyEx`. |
 
 - **Returns:** `const char*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -10917,7 +10917,7 @@ By-ordinal export `SHForwardContextMenuMsg` (ordinal #545) in `shlwapi.dll` impl
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (5 across corpus):** `explorerframe!CNscTree::_SubClassTreeWndProc`, `shell32!CDefView::_ForwardMenuMessages`, `shell32!CDefView::_OnMenuMessage`, `shell32!_TrackContextMenuWndProc`, `windows.storage!CShellLink::HandleMenuMsg2`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_545(void* context, std::uint32_t flags, std::uintptr_t param, std::uintptr_t contextValue, std::uint64_t* outQword, std::int32_t value)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_545(void* context, std::uint32_t flags, std::uintptr_t shlwControl, std::uintptr_t shlwExtent, std::uint64_t* outQword, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10929,7 +10929,7 @@ By-ordinal export `SHForwardContextMenuMsg` (ordinal #545) in `shlwapi.dll` impl
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_FAIL`, `S_FALSE`
+- **Possible Error / Status Codes:** `E_FAIL`
 ```cpp
 std::uint64_t outQwordVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_545(nullptr, 0U, 0ULL, 0ULL, &outQwordVal, 0);
@@ -11020,7 +11020,7 @@ By-ordinal export `SHCoCreateInstanceAC` (ordinal #549) in `shlwapi.dll` impleme
 | 4 | `context4` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context4 storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_ACCESSDENIED`, `S_OK`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `E_POINTER`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_ACCESSDENIED`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `E_POINTER`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_549(nullptr, nullptr, 0U, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -11178,7 +11178,7 @@ Export `Ordinal_560` in `shlwapi.dll` implements ordinal 560; it resolves at loa
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#191`.
 - **Direct Callees:** `shcore!#191`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_560(void* context, std::uint32_t* outValue, std::uint32_t* outValue2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_560(void* context, std::uint32_t* shlwValueOut, std::uint32_t* shlwValueOutPrimary)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11212,7 +11212,7 @@ By-ordinal export `AssocGetUrlAction` (ordinal #561) in `shlwapi.dll` retrieves 
 | 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_561(L"");
 if (res.has_value()) { /* consume *res */ }
@@ -11229,7 +11229,7 @@ Determines whether Windows Internet Explorer is in the Enhanced Security Configu
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
 - **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_562()`
 
-- **Returns:** Type: BOOL Returns TRUE if Internet Explorer is in the Enhanced Security Configuration, and FALSE otherwise.
+- **Returns:** Returns TRUE if Internet Explorer is in the Enhanced Security Configuration, and FALSE otherwise.
 - **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_562();
@@ -11309,7 +11309,7 @@ By-ordinal export `SHInvokeCommandWithFlagsAndSite` (ordinal #571) in `shlwapi.d
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!SHInvokeCommandOnContextMenu2`
 - **Callers (7 across corpus):** `explorerframe!CNscTree::_DeleteHotItem`, `explorerframe!CNscTree::_RefreshHotItem`, `shell32!CSplitButton::_DoAction`, `shell32!CCommandModuleInner::s_WndProc`, `shell32!CMenuSFToolbar::v_ExecItem`, `shlwapi!SHInvokeCommand`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_571(HWND window, void* context, std::int64_t* param, std::uintptr_t contextValue, std::int32_t value, const char* ansiText, void* context2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_571(HWND window, void* context, std::int64_t* shlwDataPtr, std::uintptr_t shlwExtent, std::int32_t value, const char* ansiText, void* context2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11395,7 +11395,7 @@ By-ordinal export `IWebBrowser_Navigate2` (ordinal #575) in `shlwapi.dll` implem
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `oleaut32!SysAllocString`, `oleaut32!SysFreeString`
 - **Callers (1 across corpus):** `shell32!CBandProxy::NavigateToURL`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_575(void* context, const wchar_t* text, std::uintptr_t param, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_575(void* context, const wchar_t* text, std::uintptr_t shlwControl, std::uintptr_t shlwExtent, std::uintptr_t shlwContext, std::uintptr_t shlwAuxData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11448,7 +11448,7 @@ By-ordinal export `SHPropertyBag_ReadULONGLONG` (ordinal #577) in `shlwapi.dll` 
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_ReadULONGLONG`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_577(void* context, const wchar_t* text, std::uint64_t* param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_577(void* context, const wchar_t* text, std::uint64_t* shlwDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11497,7 +11497,7 @@ By-ordinal export `ConvertDIBSECTIONToThumbnail` (ordinal #580) in `shlwapi.dll`
 - **Direct Callees:** `shlwapi!CalculateAspectRatio`, `shlwapi!operator new`, `shlwapi!CThumbnailMaker::Init`, `shlwapi!CThumbnailMaker::AddDIBSECTION`, `shlwapi!CThumbnailMaker::GetSharpenedBITMAPINFO`, `shlwapi!CThumbnailMaker::~CThumbnailMaker`, `shlwapi!operator delete`, `shlwapi!CreateSizedDIBSECTION`, `shlwapi!CalcBitmapSize`, `ntdll!memmove`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `shell32!CreateThumbnailFromClipboardProperty`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_580(void* context, void* context2, void* context3, std::int32_t* outStatus, std::uint32_t flags, HPALETTE param, std::uint32_t flags2, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_580(void* context, void* context2, void* context3, std::int32_t* outStatus, std::uint32_t flags, HPALETTE hPal, std::uint32_t flags2, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11511,7 +11511,7 @@ By-ordinal export `ConvertDIBSECTIONToThumbnail` (ordinal #580) in `shlwapi.dll`
 | 7 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::int32_t outStatusVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_580(nullptr, nullptr, nullptr, &outStatusVal, 0U, HPALETTE{}, 0U, 0);
@@ -11572,7 +11572,7 @@ By-ordinal export `FactorAspectRatio` (ordinal #582) in `shlwapi.dll` implements
 | 11 | `reserved` | `std::uint32_t` | `in, opt` | `4/4B` | Reserved ABI parameter (`std::uint32_t`); ignored by the retired stub. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_POINTER`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::int32_t outWidthVal{};
 std::int32_t outHeightVal{};
@@ -11590,7 +11590,7 @@ By-ordinal export `CreateSizedDIBSECTION` (ordinal #583) in `shlwapi.dll` create
 - **Direct Callees:** `user32!GetDC`, `gdi32!CreateCompatibleDCStub`, `ucrtbase!memset`, `shlwapi!CalcBitmapSize`, `ntdll!memmove`, `gdi32!DeleteDC`, `gdi32!SelectPaletteStub`, `gdi32!RealizePaletteStub`, `gdi32!GetPaletteEntriesStub`, `gdi32!CreateDIBSectionStub`
 - **Syscall Reach:** `NtUserGetDC`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (3 across corpus):** `shell32!CreateMetaFileFromClipboardProperty`, `shlwapi!ConvertDIBSECTIONToThumbnail`, `shlwapi!FactorAspectRatio`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_583(std::int32_t* outStatus, std::uint32_t flags, HPALETTE param, void* context, void* context2, void* context3, void* context4)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_583(std::int32_t* outStatus, std::uint32_t flags, HPALETTE hPal, void* context, void* context2, void* context3, void* context4)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11603,7 +11603,7 @@ By-ordinal export `CreateSizedDIBSECTION` (ordinal #583) in `shlwapi.dll` create
 | 6 | `context4` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context4 storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::int32_t outStatusVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_583(&outStatusVal, 0U, HPALETTE{}, nullptr, nullptr, nullptr, nullptr);
@@ -11848,7 +11848,7 @@ By-ordinal export `SHClearViewStatePropertyBag` (ordinal #616) in `shlwapi.dll` 
 - **Direct Callees:** `shlwapi!SHGetShellKeyEx`, `shlwapi!wil::details::FeatureImpl<...>::__private_IsEnabled`, `combase!CoCreateInstance`, `shlwapi!wil::AcquireSRWLockExclusive`, `shlwapi!CViewStatePropertyBag::s_GetMRUSize`, `shlwapi!wil::com_ptr_t<...>::~com_ptr_t<...>`, `shlwapi!wil::details::unique_storage<wil::details::resource_poli`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `shlwapi!CViewStatePropertyBag::s_GetRegKey`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
 - **Callers (5 across corpus):** `explorerframe!ClearViewSettingsForTopView`, `shell32!ClearViewSettingsForTopView`, `shell32!CSaveLocationsTask::_RefreshTopView`, `windows.storage!CViewSettings::ResetToFolderTypeDefault`, `windows.storage!CViewSettings::_ClearPerFolderViewStateBag`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_616(const void* inputBuffer, const std::uint16_t* param, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_616(const void* inputBuffer, const std::uint16_t* shlwDataPtr, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11857,7 +11857,7 @@ By-ordinal export `SHClearViewStatePropertyBag` (ordinal #616) in `shlwapi.dll` 
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `S_OK`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `E_POINTER`, `E_ACCESSDENIED`, `E_INVALIDARG`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `E_POINTER`, `E_ACCESSDENIED`, `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_616(nullptr, nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -11881,7 +11881,7 @@ By-ordinal export `DupWideToAnsi` (ordinal #617) in `shlwapi.dll` implements dup
 | 1 | `param` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned param. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 char* paramOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_617(L"", &paramOut);
@@ -11939,7 +11939,7 @@ By-ordinal export `SHCreatePropertyStoreOnXML` (ordinal #621) in `shlwapi.dll` c
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!operator new`, `shlwapi!wil::com_ptr_t<...>::~com_ptr_t<...>`
 - **Callers (1 across corpus):** `windows.storage!CXMLPropertyStore_CreateInstance`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_621(std::uintptr_t param, std::uint32_t flags, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint64_t* outQword)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_621(std::uintptr_t shlwSubject, std::uint32_t flags, std::uintptr_t shlwControl, std::uintptr_t shlwExtent, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11950,7 +11950,7 @@ By-ordinal export `SHCreatePropertyStoreOnXML` (ordinal #621) in `shlwapi.dll` c
 | 4 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`
 ```cpp
 std::uint64_t outQwordVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_621(0ULL, 0U, 0ULL, 0ULL, &outQwordVal);
@@ -11966,7 +11966,7 @@ By-ordinal export `SHCreatePropertyBagOnCachedProfileSection` (ordinal #626) in 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!operator new`, `shlwapi!CIniPropertyBag::CIniPropertyBag`, `shcore!SHStrDupW`
 - **Callers (1 across corpus):** `shell32!CFolderCustomize::_GetPropBagForDesktopIni`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_626(std::uintptr_t param, const wchar_t* text, std::int32_t value, std::uintptr_t contextValue, std::uint64_t* outQword)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_626(std::uintptr_t shlwSubject, const wchar_t* text, std::int32_t value, std::uintptr_t shlwExtent, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11977,7 +11977,7 @@ By-ordinal export `SHCreatePropertyBagOnCachedProfileSection` (ordinal #626) in 
 | 4 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`
 ```cpp
 std::uint64_t outQwordVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_626(0ULL, L"", 0, 0ULL, &outQwordVal);
@@ -11992,7 +11992,7 @@ Export `Ordinal_627` in `shlwapi.dll` implements ordinal 627; it resolves at loa
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#110`.
 - **Direct Callees:** `shcore!#110`
-- **Signature:** `std::uint32_t CBNT_WINAPI Ordinal_627(const wchar_t* text, const wchar_t* text2, const wchar_t* text3, std::int64_t* param)`
+- **Signature:** `std::uint32_t CBNT_WINAPI Ordinal_627(const wchar_t* text, const wchar_t* text2, const wchar_t* text3, std::int64_t* shlwDataPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12146,7 +12146,7 @@ By-ordinal export `SHGetShellKeyEx` (ordinal #635) in `shlwapi.dll` retrieves sh
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HKEY`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_TOKEN`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_GEN_FAILURE`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_IO_PENDING`, `STATUS_SUCCESS`, `STATUS_NO_TOKEN`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_UNSUCCESSFUL`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_TOKEN`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_GEN_FAILURE`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_IO_PENDING`, `STATUS_NO_TOKEN`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_UNSUCCESSFUL`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_635(0, L"", 0, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -12208,7 +12208,7 @@ By-ordinal export `IUnknown_TranslateAcceleratorGlobal` (ordinal #638) in `shlwa
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (3 across corpus):** `comdlg32!CFileOpenSave::s_KeyboardHookProc`, `explorerframe!CInputObjectContainer::TranslateAcceleratorGlobal`, `explorerframe!CNavBar::TranslateAcceleratorGlobal`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_638(void* context, std::uintptr_t param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_638(void* context, std::uintptr_t shlwAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12231,7 +12231,7 @@ By-ordinal export `SHInvokeCommandOnContextMenuEx` (ordinal #639) in `shlwapi.dl
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Direct Callees:** `shlwapi!SHInvokeCommandOnContextMenu2`
 - **Callers (6 across corpus):** `explorerframe!_InvokeCommandOnChildIDs`, `fontext!_InvokeCommandOnChildIDs`, `shell32!_InvokeCommandOnChildIDs`, `shell32!CISFBand::_TrySimpleInvoke`, `windows.fileexplorer.common!_InvokeCommandOnChildIDs`, `windows.storage!_InvokeCommandOnChildIDs`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_639(HWND window, void* context, void* context2, std::int32_t value, std::uint32_t flags, const char* ansiText, const std::uint16_t* param)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_639(HWND window, void* context, void* context2, std::int32_t value, std::uint32_t flags, const char* ansiText, const std::uint16_t* pwszSrc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12324,7 +12324,7 @@ By-ordinal export `PathUnExpandSystemEnvStringsW` (ordinal #643) in `shlwapi.dll
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `shlwapi!_PathUnExpandEnvStrings`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_643(const std::uint16_t* param, char* ansiBuffer, std::uint32_t flags)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_643(const std::uint16_t* shlwDataPtr, char* ansiBuffer, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12371,7 +12371,7 @@ Export `Ordinal_645` in `shlwapi.dll` implements ordinal 645; it resolves at loa
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#108`.
 - **Direct Callees:** `shcore!#108`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_645(std::uintptr_t param, std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_645(std::uintptr_t shlwSubject, std::uintptr_t shlwAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12472,17 +12472,17 @@ if (res.has_value()) { /* consume *res */ }
 Returns a pointer to an IQueryAssociations object. In `shlwapi.dll`, it accepts 3 parameter(s) (`clsid`, `riid`, `ppv`); returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
-- **Callers (84 across corpus):** `appresolver!sub_180025A1C`, `appresolver!sub_180027B10`, `browserbroker!IsTrustedPackagedApp`, `browserbroker!`anonymous namespace'::ExtensionHandlerSupportsDirec`, `cabview!CCabFolder::GetUIObjectOf`, `dlnashext!CContentDirectoryFolder::_GetQueryAssociations`
+- **Callers (84 across corpus):** `appresolver!sub_180025A1C`, `appresolver!sub_180027B10`, `browserbroker!IsTrustedPackagedApp`, `` browserbroker!`anonymous namespace'::ExtensionHandlerSupportsDirec ``, `cabview!CCabFolder::GetUIObjectOf`, `dlnashext!CContentDirectoryFolder::_GetQueryAssociations`
 - **Signature:** `std::int32_t CBNT_WINAPI AssocCreate(GUID clsid, const GUID* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `clsid` | `GUID` | `in` | `16/16B` | Type: CLSID The CLSID of the object that exposes the interface. This parameter must be set to CLSID_QueryAssociations, which is defined in Shlguid.h. |
-| 1 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID Reference to the IID IID_IQueryAssociations, which is defined in Shlguid.h. |
-| 2 | `ppv` | `void**` | `out` | `8/4B` | Type: void* When this method returns, contains the IQueryAssociations interface pointer requested in riid . |
+| 0 | `clsid` | `GUID` | `in` | `16/16B` | The CLSID of the object that exposes the interface. This parameter must be set to CLSID_QueryAssociations, which is defined in Shlguid.h. |
+| 1 | `riid` | `const GUID*` | `in` | `8/4B` | Reference to the IID IID_IQueryAssociations, which is defined in Shlguid.h. |
+| 2 | `ppv` | `void**` | `out` | `8/4B` | When this method returns, contains the IQueryAssociations interface pointer requested in riid . |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeAssocCreate(GUID{}, nullptr, &ppvOut);
@@ -12503,13 +12503,13 @@ Retrieves a file's perceived type based on its extension. In `shlwapi.dll`, it a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszExt` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR A pointer to a buffer that contains the file's extension. This should include the leading period, for example ".txt". |
-| 1 | `ptype` | `void*` | `out` | `8/4B` | Type: PERCEIVED * A pointer to a PERCEIVED value that indicates the perceived type. |
-| 2 | `pflag` | `void*` | `out` | `8/4B` | Type: PERCEIVEDFLAG* A pointer to a value that indicates the source of the perceived type information. |
-| 3 | `ppszType` | `wchar_t**` | `out, opt` | `8/4B` | Type: PWSTR* If the function returns a success code, this contains the address of a pointer to a buffer that receives the perceived type string, for instance "text" or "video". This value can be NULL . |
+| 0 | `pszExt` | `const wchar_t*` | `in` | `8/4B` | A pointer to a buffer that contains the file's extension. This should include the leading period, for example ".txt". |
+| 1 | `ptype` | `void*` | `out` | `8/4B` | A pointer to a PERCEIVED value that indicates the perceived type. |
+| 2 | `pflag` | `void*` | `out` | `8/4B` | A pointer to a value that indicates the source of the perceived type information. |
+| 3 | `ppszType` | `wchar_t**` | `out, opt` | `8/4B` | If the function returns a success code, this contains the address of a pointer to a buffer that receives the perceived type string, for instance "text" or "video". This value can be NULL . |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_FAIL`, `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `E_FAIL`, `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeAssocGetPerceivedType(L"", nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12523,14 +12523,14 @@ Determines whether a file type is considered a potential security risk.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!AssocGetUrlAction`
-- **Callers (20 across corpus):** `browserbroker!`anonymous namespace'::BlockFileType`, `edgehtml!CPDFHelper::HandleFileAttachment`, `edgehtml!IsDangerousChmMime`, `ieframe!FileDownloadExecuteThreadProc`, `ieframe!CDownloadUtilities::IsFileExtensionSafeForShellExec`, `ieframe!CDownloadUtilities::MayOpenSafeOpenDialog`
+- **Callers (20 across corpus):** `` browserbroker!`anonymous namespace'::BlockFileType ``, `edgehtml!CPDFHelper::HandleFileAttachment`, `edgehtml!IsDangerousChmMime`, `ieframe!FileDownloadExecuteThreadProc`, `ieframe!CDownloadUtilities::IsFileExtensionSafeForShellExec`, `ieframe!CDownloadUtilities::MayOpenSafeOpenDialog`
 - **Signature:** `std::int32_t CBNT_WINAPI AssocIsDangerous(const wchar_t* pszAssoc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszAssoc` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR A pointer to a string that contains the type of file in question. This may be either an extension such as ".exe" or a progid such as "exefile". |
+| 0 | `pszAssoc` | `const wchar_t*` | `in` | `8/4B` | A pointer to a string that contains the type of file in question. This may be either an extension such as ".exe" or a progid such as "exefile". |
 
-- **Returns:** Type: BOOL Returns TRUE if the file type is considered dangerous; otherwise, FALSE .
+- **Returns:** Returns TRUE if the file type is considered dangerous; otherwise, FALSE .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeAssocIsDangerous(L"");
@@ -12549,14 +12549,14 @@ Searches for and retrieves a key related to a file or protocol association from 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: ASSOCF The flags that can be used to control the search. It can be any combination of ASSOCF values, except that only one ASSOCF_INIT value can be included. |
-| 1 | `key` | `std::uint32_t` | `in` | `4/4B` | Type: ASSOCKEY The ASSOCKEY value that specifies the type of key that is to be returned. |
-| 2 | `pszAssoc` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that is used to determine the root key. |
-| 3 | `pszExtra` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR A pointer to an optional null-terminated string with additional information about the location of the string. It is normally set to a Shell verb such as open . Set this parameter to NULL if it is not used. |
-| 4 | `phkeyOut` | `HKEY*` | `out` | `8/4B` | Type: HKEY* A pointer to the key's HKEY value. |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | The flags that can be used to control the search. It can be any combination of ASSOCF values, except that only one ASSOCF_INIT value can be included. |
+| 1 | `key` | `std::uint32_t` | `in` | `4/4B` | The ASSOCKEY value that specifies the type of key that is to be returned. |
+| 2 | `pszAssoc` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string that is used to determine the root key. |
+| 3 | `pszExtra` | `const char*` | `in, opt` | `8/4B` | A pointer to an optional null-terminated string with additional information about the location of the string. It is normally set to a Shell verb such as open . Set this parameter to NULL if it is not used. |
+| 4 | `phkeyOut` | `HKEY*` | `out` | `8/4B` | A pointer to the key's HKEY value. |
 
-- **Returns:** Type: HRESULT Returns S_OK if successful, or a COM error value otherwise.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`
+- **Returns:** Returns S_OK if successful, or a COM error value otherwise.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeAssocQueryKeyA(0U, 0U, "", "", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12574,14 +12574,14 @@ Searches for and retrieves a key related to a file or protocol association from 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: ASSOCF The flags that can be used to control the search. It can be any combination of ASSOCF values, except that only one ASSOCF_INIT value can be included. |
-| 1 | `key` | `std::uint32_t` | `in` | `4/4B` | Type: ASSOCKEY The ASSOCKEY value that specifies the type of key that is to be returned. |
-| 2 | `pszAssoc` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that is used to determine the root key. |
-| 3 | `pszExtra` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR A pointer to an optional null-terminated string with additional information about the location of the string. It is normally set to a Shell verb such as open . Set this parameter to NULL if it is not used. |
-| 4 | `phkeyOut` | `HKEY*` | `out` | `8/4B` | Type: HKEY* A pointer to the key's HKEY value. - pszAssoc.CLSID A CLSID GUID in the standard "{GUID}" format. |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | The flags that can be used to control the search. It can be any combination of ASSOCF values, except that only one ASSOCF_INIT value can be included. |
+| 1 | `key` | `std::uint32_t` | `in` | `4/4B` | The ASSOCKEY value that specifies the type of key that is to be returned. |
+| 2 | `pszAssoc` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string that is used to determine the root key. |
+| 3 | `pszExtra` | `const wchar_t*` | `in, opt` | `8/4B` | A pointer to an optional null-terminated string with additional information about the location of the string. It is normally set to a Shell verb such as open . Set this parameter to NULL if it is not used. |
+| 4 | `phkeyOut` | `HKEY*` | `out` | `8/4B` | A pointer to the key's HKEY value. - pszAssoc.CLSID A CLSID GUID in the standard "{GUID}" format. |
 
-- **Returns:** Type: HRESULT Returns S_OK if successful, or a COM error value otherwise.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** Returns S_OK if successful, or a COM error value otherwise.
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeAssocQueryKeyW(0U, 0U, L"", L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12600,15 +12600,15 @@ Searches for and retrieves a file or protocol association-related string from th
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: ASSOCF The flags that can be used to control the search. It can be any combination of ASSOCF values, except that only one ASSOCF_INIT value can be included. |
-| 1 | `str` | `std::uint32_t` | `in` | `4/4B` | Type: ASSOCSTR The ASSOCSTR value that specifies the type of string that is to be returned. |
-| 2 | `pszAssoc` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that is used to determine the root key. |
-| 3 | `pszExtra` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR An optional null-terminated string with additional information about the location of the string. It is typically set to a Shell verb such as open . Set this parameter to NULL if it is not used. |
-| 4 | `pszOut` | `char*` | `out, opt` | `8/4B` | Type: LPTSTR Pointer to a null-terminated string that, when this function returns successfully, receives the requested string. Set this parameter to NULL to retrieve the required buffer size. |
-| 5 | `pcchOut` | `std::uint32_t*` | `inout` | `8/4B` | Type: DWORD* A pointer to a value that, when calling the function, is set to the number of characters in the pszOut buffer. |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | The flags that can be used to control the search. It can be any combination of ASSOCF values, except that only one ASSOCF_INIT value can be included. |
+| 1 | `str` | `std::uint32_t` | `in` | `4/4B` | The ASSOCSTR value that specifies the type of string that is to be returned. |
+| 2 | `pszAssoc` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string that is used to determine the root key. |
+| 3 | `pszExtra` | `const char*` | `in, opt` | `8/4B` | An optional null-terminated string with additional information about the location of the string. It is typically set to a Shell verb such as open . Set this parameter to NULL if it is not used. |
+| 4 | `pszOut` | `char*` | `out, opt` | `8/4B` | Pointer to a null-terminated string that, when this function returns successfully, receives the requested string. Set this parameter to NULL to retrieve the required buffer size. |
+| 5 | `pcchOut` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a value that, when calling the function, is set to the number of characters in the pszOut buffer. |
 
-- **Returns:** Type: HRESULT Returns a standard COM error value, including the following:
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `S_FALSE`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+- **Returns:** Returns a standard COM error value, including the following:
+- **Possible Error / Status Codes:** `E_POINTER`, `E_INVALIDARG`, `E_OUTOFMEMORY`
 ```cpp
 char pszOutBuf[64]{};
 std::uint32_t pcchOutVal{};
@@ -12628,15 +12628,15 @@ Searches for and retrieves a file association-related string from the registry s
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: ASSOCF The flags that can be used to control the search. It can be any combination of ASSOCF values, except that only one ASSOCF_INIT value can be included. |
-| 1 | `str` | `std::uint32_t` | `in` | `4/4B` | Type: ASSOCSTR The ASSOCSTR value that specifies the type of string that is to be returned. |
-| 2 | `hkAssoc` | `HKEY` | `in` | `8/4B` | Type: HKEY The HKEY value of the key that will be used as a root key. The search looks only below this key. |
-| 3 | `pszExtra` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR A pointer to an optional null-terminated string with additional information about the location of the string. It is normally set to a Shell verb such as open . Set this parameter to NULL if it is not used. |
-| 4 | `pszOut` | `char*` | `out, opt` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string used to return the requested string. Set this parameter to NULL to retrieve the required buffer size. |
-| 5 | `pcchOut` | `std::uint32_t*` | `inout` | `8/4B` | Type: DWORD* A pointer to a value that, on entry, specifies the number of characters in the pszOut buffer. |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | The flags that can be used to control the search. It can be any combination of ASSOCF values, except that only one ASSOCF_INIT value can be included. |
+| 1 | `str` | `std::uint32_t` | `in` | `4/4B` | The ASSOCSTR value that specifies the type of string that is to be returned. |
+| 2 | `hkAssoc` | `HKEY` | `in` | `8/4B` | The HKEY value of the key that will be used as a root key. The search looks only below this key. |
+| 3 | `pszExtra` | `const char*` | `in, opt` | `8/4B` | A pointer to an optional null-terminated string with additional information about the location of the string. It is normally set to a Shell verb such as open . Set this parameter to NULL if it is not used. |
+| 4 | `pszOut` | `char*` | `out, opt` | `8/4B` | A pointer to a null-terminated string used to return the requested string. Set this parameter to NULL to retrieve the required buffer size. |
+| 5 | `pcchOut` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a value that, on entry, specifies the number of characters in the pszOut buffer. |
 
-- **Returns:** Type: HRESULT Returns a standard COM error value, including the following:
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `S_FALSE`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+- **Returns:** Returns a standard COM error value, including the following:
+- **Possible Error / Status Codes:** `E_POINTER`, `E_INVALIDARG`, `E_OUTOFMEMORY`
 ```cpp
 char pszOutBuf[64]{};
 std::uint32_t pcchOutVal{};
@@ -12651,20 +12651,20 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 Searches for and retrieves a file association-related string from the registry starting from a specified key.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~43 decompiled lines.
-- **Callers (11 across corpus):** `ieframe!CanVerifyHandlersAssociatedWithRegKey`, `ieframe!CEditVerb::_AddSingleVerb`, `ieframe!CEditVerb::_GetDescription`, `ieframe!`anonymous namespace'::_AddToOpenWithList`, `ieframe!`anonymous namespace'::_AdjustExePath`, `ieframe!`anonymous namespace'::_HandleEditWith`
+- **Callers (11 across corpus):** `ieframe!CanVerifyHandlersAssociatedWithRegKey`, `ieframe!CEditVerb::_AddSingleVerb`, `ieframe!CEditVerb::_GetDescription`, `` ieframe!`anonymous namespace'::_AddToOpenWithList ``, `` ieframe!`anonymous namespace'::_AdjustExePath ``, `` ieframe!`anonymous namespace'::_HandleEditWith ``
 - **Signature:** `std::int32_t CBNT_WINAPI AssocQueryStringByKeyW(std::uint32_t flags, std::uint32_t str, HKEY hkAssoc, const wchar_t* pszExtra, wchar_t* pszOut, std::uint32_t* pcchOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: ASSOCF The flags that can be used to control the search. It can be any combination of ASSOCF values, except that only one ASSOCF_INIT value can be included. |
-| 1 | `str` | `std::uint32_t` | `in` | `4/4B` | Type: ASSOCSTR The ASSOCSTR value that specifies the type of string that is to be returned. |
-| 2 | `hkAssoc` | `HKEY` | `in` | `8/4B` | Type: HKEY The HKEY value of the key that will be used as a root key. The search looks only below this key. |
-| 3 | `pszExtra` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR A pointer to an optional null-terminated string with additional information about the location of the string. It is normally set to a Shell verb such as open . Set this parameter to NULL if it is not used. |
-| 4 | `pszOut` | `wchar_t*` | `out, opt` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string used to return the requested string. Set this parameter to NULL to retrieve the required buffer size. |
-| 5 | `pcchOut` | `std::uint32_t*` | `inout` | `8/4B` | Type: DWORD* A pointer to a value that, on entry, specifies the number of characters in the pszOut buffer. |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | The flags that can be used to control the search. It can be any combination of ASSOCF values, except that only one ASSOCF_INIT value can be included. |
+| 1 | `str` | `std::uint32_t` | `in` | `4/4B` | The ASSOCSTR value that specifies the type of string that is to be returned. |
+| 2 | `hkAssoc` | `HKEY` | `in` | `8/4B` | The HKEY value of the key that will be used as a root key. The search looks only below this key. |
+| 3 | `pszExtra` | `const wchar_t*` | `in, opt` | `8/4B` | A pointer to an optional null-terminated string with additional information about the location of the string. It is normally set to a Shell verb such as open . Set this parameter to NULL if it is not used. |
+| 4 | `pszOut` | `wchar_t*` | `out, opt` | `8/4B` | A pointer to a null-terminated string used to return the requested string. Set this parameter to NULL to retrieve the required buffer size. |
+| 5 | `pcchOut` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a value that, on entry, specifies the number of characters in the pszOut buffer. |
 
-- **Returns:** Type: HRESULT Returns a standard COM error value, including the following:
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `S_FALSE`
+- **Returns:** Returns a standard COM error value, including the following:
+- **Possible Error / Status Codes:** `E_POINTER`
 ```cpp
 wchar_t pszOutBuf[64]{};
 std::uint32_t pcchOutVal{};
@@ -12684,15 +12684,15 @@ Searches for and retrieves a file or protocol association-related string from th
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: ASSOCF The flags that can be used to control the search. It can be any combination of ASSOCF values, except that only one ASSOCF_INIT value can be included. |
-| 1 | `str` | `std::uint32_t` | `in` | `4/4B` | Type: ASSOCSTR The ASSOCSTR value that specifies the type of string that is to be returned. |
-| 2 | `pszAssoc` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that is used to determine the root key. |
-| 3 | `pszExtra` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR An optional null-terminated string with additional information about the location of the string. It is typically set to a Shell verb such as open . Set this parameter to NULL if it is not used. |
-| 4 | `pszOut` | `wchar_t*` | `out, opt` | `8/4B` | Type: LPTSTR Pointer to a null-terminated string that, when this function returns successfully, receives the requested string. Set this parameter to NULL to retrieve the required buffer size. |
-| 5 | `pcchOut` | `std::uint32_t*` | `inout` | `8/4B` | Type: DWORD* A pointer to a value that, when calling the function, is set to the number of characters in the pszOut buffer. |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | The flags that can be used to control the search. It can be any combination of ASSOCF values, except that only one ASSOCF_INIT value can be included. |
+| 1 | `str` | `std::uint32_t` | `in` | `4/4B` | The ASSOCSTR value that specifies the type of string that is to be returned. |
+| 2 | `pszAssoc` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string that is used to determine the root key. |
+| 3 | `pszExtra` | `const wchar_t*` | `in, opt` | `8/4B` | An optional null-terminated string with additional information about the location of the string. It is typically set to a Shell verb such as open . Set this parameter to NULL if it is not used. |
+| 4 | `pszOut` | `wchar_t*` | `out, opt` | `8/4B` | Pointer to a null-terminated string that, when this function returns successfully, receives the requested string. Set this parameter to NULL to retrieve the required buffer size. |
+| 5 | `pcchOut` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a value that, when calling the function, is set to the number of characters in the pszOut buffer. |
 
-- **Returns:** Type: HRESULT Returns a standard COM error value, including the following:
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `S_FALSE`
+- **Returns:** Returns a standard COM error value, including the following:
+- **Possible Error / Status Codes:** `E_POINTER`
 ```cpp
 wchar_t pszOutBuf[64]{};
 std::uint32_t pcchOutVal{};
@@ -12714,11 +12714,11 @@ Performs a comparison between two characters. The comparison is not case-sensiti
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `w1` | `std::uint16_t` | `in` | `2/2B` | Type: WORD The first character to be compared. |
-| 1 | `w2` | `std::uint16_t` | `in` | `2/2B` | Type: WORD The second character to be compared. |
+| 0 | `w1` | `std::uint16_t` | `in` | `2/2B` | The first character to be compared. |
+| 1 | `w2` | `std::uint16_t` | `in` | `2/2B` | The second character to be compared. |
 
-- **Returns:** Type: BOOL Returns zero if the two characters are the same, or nonzero otherwise.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_THREAD_WAS_SUSPENDED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** Returns zero if the two characters are the same, or nonzero otherwise.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_THREAD_WAS_SUSPENDED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeChrCmpIA(0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12738,11 +12738,11 @@ Performs a comparison between two characters. The comparison is not case-sensiti
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `w1` | `wchar_t` | `in` | `2/2B` | Type: WCHAR The first character to be compared. |
-| 1 | `w2` | `wchar_t` | `in` | `2/2B` | Type: WCHAR The second character to be compared. |
+| 0 | `w1` | `wchar_t` | `in` | `2/2B` | The first character to be compared. |
+| 1 | `w2` | `wchar_t` | `in` | `2/2B` | The second character to be compared. |
 
-- **Returns:** Type: BOOL Returns zero if the two characters are the same, or nonzero otherwise.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns zero if the two characters are the same, or nonzero otherwise.
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeChrCmpIW(wchar_t{}, wchar_t{});
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12760,11 +12760,11 @@ Changes the luminance of a RGB value. Hue and saturation are not affected.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `clrRGB` | `std::uint32_t` | `in` | `4/4B` | Type: COLORREF The initial RGB value. |
-| 1 | `n` | `std::int32_t` | `in` | `4/4B` | Type: int The luminance in units of 0.1 percent of the total range. For example, a value of n = 50 corresponds to 5 percent of the maximum luminance. |
-| 2 | `fScale` | `std::int32_t` | `in` | `4/4B` | Type: BOOL If fScale is set to TRUE , n specifies how much to increment or decrement the current luminance. If fScale is set to FALSE , n specifies the absolute luminance. |
+| 0 | `clrRGB` | `std::uint32_t` | `in` | `4/4B` | The initial RGB value. |
+| 1 | `n` | `std::int32_t` | `in` | `4/4B` | The luminance in units of 0.1 percent of the total range. For example, a value of n = 50 corresponds to 5 percent of the maximum luminance. |
+| 2 | `fScale` | `std::int32_t` | `in` | `4/4B` | If fScale is set to TRUE , n specifies how much to increment or decrement the current luminance. If fScale is set to FALSE , n specifies the absolute luminance. |
 
-- **Returns:** Type: COLORREF Returns the modified RGB value.
+- **Returns:** Returns the modified RGB value.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeColorAdjustLuma(0U, 0, 0);
@@ -12784,11 +12784,11 @@ Converts colors from hue-luminance-saturation (HLS) to RGB format. In `shlwapi.d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `wHue` | `std::uint16_t` | `in` | `2/2B` | Type: WORD The original HLS hue value. Can range from 0 to 240. |
-| 1 | `wLuminance` | `std::uint16_t` | `in` | `2/2B` | Type: WORD The original HLS luminance value. Can range from 0 to 240. |
-| 2 | `wSaturation` | `std::uint16_t` | `in` | `2/2B` | Type: WORD The original HLS saturation value. Can range from 0 to 240. |
+| 0 | `wHue` | `std::uint16_t` | `in` | `2/2B` | The original HLS hue value. Can range from 0 to 240. |
+| 1 | `wLuminance` | `std::uint16_t` | `in` | `2/2B` | The original HLS luminance value. Can range from 0 to 240. |
+| 2 | `wSaturation` | `std::uint16_t` | `in` | `2/2B` | The original HLS saturation value. Can range from 0 to 240. |
 
-- **Returns:** Type: COLORREF Returns the RGB value.
+- **Returns:** Returns the RGB value.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeColorHLSToRGB(0U, 0U, 0U);
@@ -12807,10 +12807,10 @@ Converts colors from RGB to hue-luminance-saturation (HLS) format. In `shlwapi.d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `clrRGB` | `std::uint32_t` | `in` | `4/4B` | Type: COLORREF The original RGB color. |
-| 1 | `pwHue` | `std::uint16_t*` | `out` | `8/4B` | Type: WORD* A pointer to a value that, when this method returns successfully, receives the HLS hue value. Can range from 0 to 240. |
-| 2 | `pwLuminance` | `std::uint16_t*` | `out` | `8/4B` | Type: WORD* A pointer to a value that, when this method returns successfully, receives the HLS luminance value. Can range from 0 to 240. |
-| 3 | `pwSaturation` | `std::uint16_t*` | `out` | `8/4B` | Type: WORD* A pointer to a value that, when this method returns successfully, receives the HLS saturation value. Can range from 0 to 240. |
+| 0 | `clrRGB` | `std::uint32_t` | `in` | `4/4B` | The original RGB color. |
+| 1 | `pwHue` | `std::uint16_t*` | `out` | `8/4B` | A pointer to a value that, when this method returns successfully, receives the HLS hue value. Can range from 0 to 240. |
+| 2 | `pwLuminance` | `std::uint16_t*` | `out` | `8/4B` | A pointer to a value that, when this method returns successfully, receives the HLS luminance value. Can range from 0 to 240. |
+| 3 | `pwSaturation` | `std::uint16_t*` | `out` | `8/4B` | A pointer to a value that, when this method returns successfully, receives the HLS saturation value. Can range from 0 to 240. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -12822,7 +12822,7 @@ if (auto res = CbNt::Layers::ShlwApi::InvokeColorRGBToHLS(0U, nullptr, nullptr, 
 
 **Kind:** `Function` | **Ordinal:** `168` | **RVA:** `0xA550` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-connecttoconnectionpoint)
 
-[This function is available through Windows XP and Windows Server 2003. It might be altered or unavailable in subsequent versions of Windows.] Establishes or terminates a connection between a client's sink and a connection point container.
+Establishes or terminates a connection between a client's sink and a connection point container.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (64 across corpus):** `actioncentercpl!CHealthCenterCPLPage::OnNavigateAway`, `actioncentercpl!CControlPanelPage::RegisterWindowReadyEvent`, `comdlg32!CNavigationTargetImpl::ChainNavigationTarget`, `comdlg32!CNavigationTargetImpl::CBrowserEventSink::Connect`, `dxp!sub_180014D28`, `explorerframe!CNavigationTargetImpl::CBrowserEventSink::Connect`
@@ -12830,15 +12830,15 @@ if (auto res = CbNt::Layers::ShlwApi::InvokeColorRGBToHLS(0U, nullptr, nullptr, 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `punk` | `void*` | `in, opt` | `8/4B` | Type: IUnknown * A pointer to the IUnknown interface of the object to be connected to the connection point container. If you set fConnect to FALSE to indicate that you are disconnecting the object, this parameter is ignored and can be set to NULL . |
-| 1 | `riidEvent` | `const GUID*` | `in` | `8/4B` | Type: REFIID The IID of the interface on the connection point container whose connection point object is being requested. |
-| 2 | `fConnect` | `std::int32_t` | `in` | `4/4B` | Type: BOOL TRUE if a connection is being established; FALSE if a connection is being broken. |
-| 3 | `punkTarget` | `void*` | `in` | `8/4B` | Type: IUnknown * A pointer to the connection point container's IUnknown interface. |
-| 4 | `pdwCookie` | `std::uint32_t*` | `out` | `8/4B` | Type: DWORD* A connection token. If you set fConnect to TRUE to make a new connection, this parameter receives a token that uniquely identifies the connection. |
-| 5 | `ppcpOut` | `void**` | `out, opt` | `8/4B` | Type: IConnectionPoint A pointer to the connection point container's IConnectionPoint interface, if the operation was successful. |
+| 0 | `punk` | `void*` | `in, opt` | `8/4B` | A pointer to the IUnknown interface of the object to be connected to the connection point container. If you set fConnect to FALSE to indicate that you are disconnecting the object, this parameter is ignored and can be set to NULL . |
+| 1 | `riidEvent` | `const GUID*` | `in` | `8/4B` | The IID of the interface on the connection point container whose connection point object is being requested. |
+| 2 | `fConnect` | `std::int32_t` | `in` | `4/4B` | TRUE if a connection is being established; FALSE if a connection is being broken. |
+| 3 | `punkTarget` | `void*` | `in` | `8/4B` | A pointer to the connection point container's IUnknown interface. |
+| 4 | `pdwCookie` | `std::uint32_t*` | `out` | `8/4B` | A connection token. If you set fConnect to TRUE to make a new connection, this parameter receives a token that uniquely identifies the connection. |
+| 5 | `ppcpOut` | `void**` | `out, opt` | `8/4B` | A pointer to the connection point container's IConnectionPoint interface, if the operation was successful. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_FAIL`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `E_FAIL`
 ```cpp
 std::uint32_t pdwCookieVal{};
 void* ppcpOutOut = nullptr;
@@ -12863,7 +12863,7 @@ Routine `DelayLoadFailureHook` in the Shell Lightweight Utility library (`shlwap
 | 1 | `delayLoadInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing delay load info storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `ERROR_MOD_NOT_FOUND`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_MOD_NOT_FOUND`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeDelayLoadFailureHook(0U, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -12885,8 +12885,8 @@ Retrieves the class object from a DLL object handler or object application. OLE 
 | 1 | `riid` | `const GUID*` | `in` | `8/4B` | A reference to the identifier of the interface that the caller is to use to communicate with the class object. Usually, this is IID_IClassFactory (defined in the OLE headers as the interface identifier for IClassFactory ). |
 | 2 | `ppv` | `void**` | `out` | `8/4B` | The address of a pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppv contains the requested interface pointer. If an error occurs, the interface pointer is NULL . |
 
-- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CLASS_E_CLASSNOTAVAILABLE`
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the documented status/error codes listed below.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `CLASS_E_CLASSNOTAVAILABLE`
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeDllGetClassObject(nullptr, nullptr, &ppvOut);
@@ -12901,14 +12901,14 @@ Routine `DllGetVersion` in the Shell Lightweight Utility library (`shlwapi.dll`)
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memmove`, `ucrtbase!memset`, `shlwapi!RtlGetVersionResource`
-- **Signature:** `std::int32_t CBNT_WINAPI DllGetVersion(std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI DllGetVersion(std::uint32_t* loaderValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `loaderValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `DllGetVersion` with module loader output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeDllGetVersion(&outValueVal);
@@ -12951,11 +12951,11 @@ Retrieves a string used with websites when specifying language preferences.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `psz` | `char*` | `out` | `8/4B` | Type: LPTSTR A pointer to a string that, when this function returns successfully, receives the language preferences information. |
-| 1 | `pcch` | `std::uint32_t*` | `inout` | `8/4B` | Type: DWORD* A pointer to the size, in characters, of the string at pszLanguages . |
+| 0 | `psz` | `char*` | `out` | `8/4B` | A pointer to a string that, when this function returns successfully, receives the language preferences information. |
+| 1 | `pcch` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to the size, in characters, of the string at pszLanguages . |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 char pszBuf[64]{};
 std::uint32_t pcchVal{};
@@ -12977,11 +12977,11 @@ Retrieves a string used with websites when specifying language preferences.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `psz` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR A pointer to a string that, when this function returns successfully, receives the language preferences information. |
-| 1 | `pcch` | `std::uint32_t*` | `inout` | `8/4B` | Type: DWORD* A pointer to the size, in characters, of the string at pszLanguages . |
+| 0 | `psz` | `wchar_t*` | `out` | `8/4B` | A pointer to a string that, when this function returns successfully, receives the language preferences information. |
+| 1 | `pcch` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to the size, in characters, of the string at pszLanguages . |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `S_FALSE`, `ERROR_SUCCESS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_INVALID_PARAMETER`, `STATUS_INTERNAL_ERROR`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_SINGLE_STEP`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_INVALID_PARAMETER`, `STATUS_INTERNAL_ERROR`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_INVALID_HANDLE`, `STATUS_ACCESS_DENIED`, `STATUS_SINGLE_STEP`
 ```cpp
 wchar_t pszBuf[64]{};
 std::uint32_t pcchVal{};
@@ -13002,10 +13002,10 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hmenu` | `HMENU` | `in` | `8/4B` | Type: HMENU The handle of the menu. |
-| 1 | `id` | `std::uint32_t` | `in` | `4/4B` | Type: UINT An application-defined 16-bit value that identifies the menu item. |
+| 0 | `hmenu` | `HMENU` | `in` | `8/4B` | The handle of the menu. |
+| 1 | `id` | `std::uint32_t` | `in` | `4/4B` | An application-defined 16-bit value that identifies the menu item. |
 
-- **Returns:** Type: int The item's zero-based position in the menu.
+- **Returns:** The item's zero-based position in the menu.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeGetMenuPosFromID(nullptr, 0U);
@@ -13025,13 +13025,13 @@ Hashes an array of data. In `shlwapi.dll`, it accepts 4 parameter(s) (`pbData`, 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pbData` | `std::uint8_t*` | `in` | `8/4B` | Type: BYTE* A pointer to the data array. |
-| 1 | `cbData` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The number of elements in the array at pbData . |
-| 2 | `pbHash` | `std::uint8_t*` | `out` | `8/4B` | Type: BYTE* A pointer to a value that, when this function returns successfully, receives the hashed array. |
-| 3 | `cbHash` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The number of elements in pbHash . It should be no larger than 256. |
+| 0 | `pbData` | `std::uint8_t*` | `in` | `8/4B` | A pointer to the data array. |
+| 1 | `cbData` | `std::uint32_t` | `in` | `4/4B` | The number of elements in the array at pbData . |
+| 2 | `pbHash` | `std::uint8_t*` | `out` | `8/4B` | A pointer to a value that, when this function returns successfully, receives the hashed array. |
+| 3 | `cbHash` | `std::uint32_t` | `in` | `4/4B` | The number of elements in pbHash . It should be no larger than 256. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeHashData(nullptr, 0U, nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13050,12 +13050,12 @@ Copies a stream to another stream. In `shlwapi.dll`, it accepts 3 parameter(s) (
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pstmFrom` | `void*` | `in` | `8/4B` | Type: IStream * A pointer to the source stream. |
-| 1 | `pstmTo` | `void*` | `in` | `8/4B` | Type: IStream * A pointer to the destination stream. |
-| 2 | `cb` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The number of bytes to copy from the source stream. |
+| 0 | `pstmFrom` | `void*` | `in` | `8/4B` | A pointer to the source stream. |
+| 1 | `pstmTo` | `void*` | `in` | `8/4B` | A pointer to the destination stream. |
+| 2 | `cb` | `std::uint32_t` | `in` | `4/4B` | The number of bytes to copy from the source stream. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeIStream_Copy(nullptr, nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13074,12 +13074,12 @@ Reads bytes from a specified stream and returns a value that indicates whether a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pstm` | `void*` | `in` | `8/4B` | Type: IStream * A pointer to the IStream interface of the stream from which to read. |
-| 1 | `pv` | `void*` | `out` | `8/4B` | Type: VOID* A pointer to a buffer to receive the stream data from pstm . This buffer must be at least cb bytes in size. |
-| 2 | `cb` | `std::uint32_t` | `in` | `4/4B` | Type: ULONG The number of bytes of data that the function should attempt to read from the input stream. |
+| 0 | `pstm` | `void*` | `in` | `8/4B` | A pointer to the IStream interface of the stream from which to read. |
+| 1 | `pv` | `void*` | `out` | `8/4B` | A pointer to a buffer to receive the stream data from pstm . This buffer must be at least cb bytes in size. |
+| 2 | `cb` | `std::uint32_t` | `in` | `4/4B` | The number of bytes of data that the function should attempt to read from the input stream. |
 
-- **Returns:** Type: HRESULT Returns S_OK if the function successfully reads the specified number of bytes from the stream, or a COM failure code otherwise. In particular, if the read attempt was successful but fewer than cb bytes were read, the function returns E_FAIL .
-- **Possible Error / Status Codes:** `S_OK`, `E_FAIL`
+- **Returns:** Returns S_OK if the function successfully reads the specified number of bytes from the stream, or a COM failure code otherwise. In particular, if the read attempt was successful but fewer than cb bytes were read, the function returns E_FAIL .
+- **Possible Error / Status Codes:** `E_FAIL`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeIStream_Read(nullptr, nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13099,11 +13099,11 @@ Reads a pointer to an item identifier list (PIDL) from an IStream object into a 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pstm` | `void*` | `in` | `8/4B` | Type: IStream* A pointer to the IStream from which the PIDL is read. |
-| 1 | `ppidlOut` | `void*` | `out` | `8/4B` | Type: PIDLIST_RELATIVE* A pointer to the resulting PIDL. |
+| 0 | `pstm` | `void*` | `in` | `8/4B` | A pointer to the IStream from which the PIDL is read. |
+| 1 | `ppidlOut` | `void*` | `out` | `8/4B` | A pointer to the resulting PIDL. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `RPC_E_SERVER_CANTMARSHAL_DATA`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `RPC_E_SERVER_CANTMARSHAL_DATA`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeIStream_ReadPidl(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13122,11 +13122,11 @@ Reads from a stream and writes into a string. In `shlwapi.dll`, it accepts 2 par
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pstm` | `void*` | `in` | `8/4B` | Type: IStream * A pointer to the stream from which to read. |
-| 1 | `ppsz` | `wchar_t**` | `out` | `8/4B` | Type: PWSTR* A pointer to the null-terminated, Unicode string into which the stream is written. |
+| 0 | `pstm` | `void*` | `in` | `8/4B` | A pointer to the stream from which to read. |
+| 1 | `ppsz` | `wchar_t**` | `out` | `8/4B` | A pointer to the null-terminated, Unicode string into which the stream is written. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeIStream_ReadStr(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13145,10 +13145,10 @@ Moves the seek position in a specified stream to the beginning of the stream.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pstm` | `void*` | `in` | `8/4B` | Type: IStream * A pointer to the IStream interface of the stream whose position is to be reset. |
+| 0 | `pstm` | `void*` | `in` | `8/4B` | A pointer to the IStream interface of the stream whose position is to be reset. |
 
-- **Returns:** Type: HRESULT Returns S_OK on success or a COM failure code otherwise. See IStream::Seek for further discussion of possible error codes.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** Returns S_OK on success or a COM failure code otherwise. See IStream::Seek for further discussion of possible error codes.
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeIStream_Reset(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13167,11 +13167,11 @@ Retrieves the size, in bytes, of a specified stream. In `shlwapi.dll`, it accept
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pstm` | `void*` | `in` | `8/4B` | Type: IStream * A pointer to the IStream interface of the stream whose size is to be determined. |
-| 1 | `pui` | `ULARGE_INTEGER*` | `out` | `8/4B` | Type: ULARGE_INTEGER * A pointer to a ULARGE_INTEGER structure to receive the size of the stream. |
+| 0 | `pstm` | `void*` | `in` | `8/4B` | A pointer to the IStream interface of the stream whose size is to be determined. |
+| 1 | `pui` | `ULARGE_INTEGER*` | `out` | `8/4B` | A pointer to a ULARGE_INTEGER structure to receive the size of the stream. |
 
-- **Returns:** Type: HRESULT Returns S_OK on success or a COM failure code otherwise. See IStream::Stat for further discussion of possible error codes.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** Returns S_OK on success or a COM failure code otherwise. See IStream::Stat for further discussion of possible error codes.
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeIStream_Size(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13190,12 +13190,12 @@ Writes data of unknown format from a buffer to a specified stream. In `shlwapi.d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pstm` | `void*` | `in` | `8/4B` | Type: IStream * An IStream pointer that specifies the target stream. |
-| 1 | `pv` | `const void*` | `in` | `8/4B` | Type: const void* Pointer to a buffer that holds the data to send to the target stream. This buffer must be at least cb bytes in size. |
-| 2 | `cb` | `std::uint32_t` | `in` | `4/4B` | Type: ULONG The number of bytes of data to write to the target stream. |
+| 0 | `pstm` | `void*` | `in` | `8/4B` | An IStream pointer that specifies the target stream. |
+| 1 | `pv` | `const void*` | `in` | `8/4B` | Pointer to a buffer that holds the data to send to the target stream. This buffer must be at least cb bytes in size. |
+| 2 | `cb` | `std::uint32_t` | `in` | `4/4B` | The number of bytes of data to write to the target stream. |
 
-- **Returns:** Type: HRESULT Returns S_OK if the function successfully wrote the specified number of bytes to the stream, or an error value otherwise. In particular, if less than cb bytes was written to the target stream, even if some data was successfully written, the function returns E_FAIL.
-- **Possible Error / Status Codes:** `S_OK`, `E_FAIL`
+- **Returns:** Returns S_OK if the function successfully wrote the specified number of bytes to the stream, or an error value otherwise. In particular, if less than cb bytes was written to the target stream, even if some data was successfully written, the function returns E_FAIL.
+- **Possible Error / Status Codes:** `E_FAIL`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeIStream_Write(nullptr, nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13214,11 +13214,11 @@ Writes a pointer to an item identifier list (PIDL) from a PCUIDLIST_RELATIVE obj
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pstm` | `void*` | `in` | `8/4B` | Type: IStream* A pointer to the IStream object in which to write. |
-| 1 | `pidlWrite` | `const void*` | `in` | `8/4B` | Type: PCUIDLIST_RELATIVE The source PIDL. |
+| 0 | `pstm` | `void*` | `in` | `8/4B` | A pointer to the IStream object in which to write. |
+| 1 | `pidlWrite` | `const void*` | `in` | `8/4B` | The source PIDL. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeIStream_WritePidl(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13236,11 +13236,11 @@ Reads from a string and writes into a stream. In `shlwapi.dll`, it accepts 2 par
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pstm` | `void*` | `in` | `8/4B` | Type: IStream * A pointer to the stream in which to write. |
-| 1 | `psz` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR A pointer to a null-terminated, Unicode string from which to read. |
+| 0 | `pstm` | `void*` | `in` | `8/4B` | A pointer to the stream in which to write. |
+| 1 | `psz` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated, Unicode string from which to read. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeIStream_WriteStr(nullptr, L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13259,7 +13259,7 @@ Releases a Component Object Model (COM) pointer and sets it to NULL .
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ppunk` | `void**` | `inout, opt` | `8/4B` | Type: void The address of a pointer to a COM interface. |
+| 0 | `ppunk` | `void**` | `inout, opt` | `8/4B` | The address of a pointer to a COM interface. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -13276,7 +13276,7 @@ Routine `IUnknown_Exec` in the Shell Lightweight Utility library (`shlwapi.dll`)
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (92 across corpus):** `comdlg32!CFileOpenSave::EnableControlsForHostedPickerProvider`, `comdlg32!CFileOpenSave::Exec`, `comdlg32!CFileOpenSave::HideControlsForHostedPickerProviderAp`, `comdlg32!CFileOpenSave::OnEnterpriseIdChanged`, `comdlg32!CFileOpenSave::_HandleCancel`, `explorerframe!DBC_ExecDrag`
-- **Signature:** `std::int32_t CBNT_WINAPI IUnknown_Exec(void* context, std::uintptr_t contextValue, std::uint32_t flags, std::uint32_t flags2, std::uintptr_t contextValue2, std::uintptr_t contextValue3)`
+- **Signature:** `std::int32_t CBNT_WINAPI IUnknown_Exec(void* context, std::uintptr_t shlwAttribute, std::uint32_t flags, std::uint32_t flags2, std::uintptr_t shlwContext, std::uintptr_t shlwAuxData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13307,12 +13307,12 @@ Calls the specified object's IObjectWithSite::GetSite method. In `shlwapi.dll`, 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `punk` | `void*` | `in` | `8/4B` | Type: IUnknown * A pointer to the COM object whose IObjectWithSite::GetSite method is to be called. |
-| 1 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID The IID of the interface pointer that should be returned in ppvSite . |
-| 2 | `ppv` | `void**` | `out` | `8/4B` | Type: VOID The address of the pointer to receive the requested interface pointer. |
+| 0 | `punk` | `void*` | `in` | `8/4B` | A pointer to the COM object whose IObjectWithSite::GetSite method is to be called. |
+| 1 | `riid` | `const GUID*` | `in` | `8/4B` | The IID of the interface pointer that should be returned in ppvSite . |
+| 2 | `ppv` | `void**` | `out` | `8/4B` | The address of the pointer to receive the requested interface pointer. |
 
-- **Returns:** Type: HRESULT Returns S_OK if the site was successfully retrieved or a COM error code otherwise.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** Returns S_OK if the site was successfully retrieved or a COM error code otherwise.
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeIUnknown_GetSite(nullptr, nullptr, &ppvOut);
@@ -13331,11 +13331,11 @@ Attempts to retrieve a window handle from a Component Object Model (COM) object 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `punk` | `void*` | `in` | `8/4B` | Type: IUnknown * A pointer to the COM object from which this function will attempt to obtain a window handle. |
-| 1 | `phwnd` | `HWND*` | `out` | `8/4B` | Type: HWND* A pointer to a HWND that, when this function returns successfully, receives the window handle. If a window handle was not obtained, this parameter is set to NULL . |
+| 0 | `punk` | `void*` | `in` | `8/4B` | A pointer to the COM object from which this function will attempt to obtain a window handle. |
+| 1 | `phwnd` | `HWND*` | `out` | `8/4B` | A pointer to a HWND that, when this function returns successfully, receives the window handle. If a window handle was not obtained, this parameter is set to NULL . |
 
-- **Returns:** Type: HRESULT Returns S_OK if a window handle was successfully returned, or a COM error code otherwise. If no suitable interface was found, the function returns E_NOINTERFACE. Otherwise, the function returns the HRESULT returned by the corresponding interface's GetWindow method.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `E_FAIL`
+- **Returns:** Returns S_OK if a window handle was successfully returned, or a COM error code otherwise. If no suitable interface was found, the function returns E_NOINTERFACE. Otherwise, the function returns the HRESULT returned by the corresponding interface's GetWindow method.
+- **Possible Error / Status Codes:** `E_NOINTERFACE`, `E_FAIL`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeIUnknown_GetWindow(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13354,13 +13354,13 @@ Retrieves an interface for a service from a specified object. In `shlwapi.dll`, 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `punk` | `void*` | `in` | `8/4B` | Type: IUnknown * A pointer to the IUnknown instance of the COM object that supports the service. |
-| 1 | `guidService` | `const GUID*` | `in` | `8/4B` | Type: REFGUID The service's unique identifier (SID). |
-| 2 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID The IID of the desired service interface. |
-| 3 | `ppvOut` | `void**` | `out` | `8/4B` | Type: void When this method returns, contains the interface pointer requested riid . |
+| 0 | `punk` | `void*` | `in` | `8/4B` | A pointer to the IUnknown instance of the COM object that supports the service. |
+| 1 | `guidService` | `const GUID*` | `in` | `8/4B` | The service's unique identifier (SID). |
+| 2 | `riid` | `const GUID*` | `in` | `8/4B` | The IID of the desired service interface. |
+| 3 | `ppvOut` | `void**` | `out` | `8/4B` | When this method returns, contains the interface pointer requested riid . |
 
-- **Returns:** Type: HRESULT Returns S_OK if successful. Returns E_FAIL if the object does not support IServiceProvider . Otherwise, the function returns the HRESULT returned by the object's QueryService method.
-- **Possible Error / Status Codes:** `S_OK`, `E_FAIL`
+- **Returns:** Returns S_OK if successful. Returns E_FAIL if the object does not support IServiceProvider . Otherwise, the function returns the HRESULT returned by the object's QueryService method.
+- **Possible Error / Status Codes:** `E_FAIL`
 ```cpp
 void* ppvOutOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeIUnknown_QueryService(nullptr, nullptr, nullptr, &ppvOutOut);
@@ -13375,7 +13375,7 @@ Routine `IUnknown_QueryStatus` in the Shell Lightweight Utility library (`shlwap
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (15 across corpus):** `comdlg32!CFileOpenSave::QueryStatus`, `explorerframe!PopulateItbarToolbarBands`, `explorerframe!CAddressBand::QueryStatus`, `explorerframe!CBandSite::QueryStatus`, `explorerframe!CExplorerFrame::QueryStatus`, `explorerframe!CNavBar::QueryStatus`
-- **Signature:** `std::int32_t CBNT_WINAPI IUnknown_QueryStatus(void* objectContext, std::uintptr_t contextValue, std::uint32_t flags, std::uintptr_t contextValue2, std::uintptr_t contextValue3)`
+- **Signature:** `std::int32_t CBNT_WINAPI IUnknown_QueryStatus(void* objectContext, std::uintptr_t shlwAttribute, std::uint32_t flags, std::uintptr_t shlwExtent, std::uintptr_t shlwContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13405,8 +13405,8 @@ Changes the value of a Component Object Model (COM) interface pointer and releas
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ppunk` | `void**` | `inout` | `8/4B` | Type: IUnknown The address of a COM interface pointer to receive the pointer assigned to punk . If the previous value of the pointer is non- NULL , the function releases that interface by calling its IUnkown::Release method. |
-| 1 | `punk` | `void*` | `in, opt` | `8/4B` | Type: IUnknown * The interface pointer to be copied to ppunk . If the value is non- NULL , the function increments the interface's reference count. |
+| 0 | `ppunk` | `void**` | `inout` | `8/4B` | The address of a COM interface pointer to receive the pointer assigned to punk . If the previous value of the pointer is non- NULL , the function releases that interface by calling its IUnkown::Release method. |
+| 1 | `punk` | `void*` | `in, opt` | `8/4B` | The interface pointer to be copied to ppunk . If the value is non- NULL , the function increments the interface's reference count. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -13428,11 +13428,11 @@ Sets the specified object's site by calling its IObjectWithSite::SetSite method.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `punk` | `void*` | `in` | `8/4B` | Type: IUnknown * A pointer to the IUnknown interface of the object whose site is to be changed. |
-| 1 | `punkSite` | `void*` | `in` | `8/4B` | Type: IUnknown * A pointer to the IUnknown interface of the new site. |
+| 0 | `punk` | `void*` | `in` | `8/4B` | A pointer to the IUnknown interface of the object whose site is to be changed. |
+| 1 | `punkSite` | `void*` | `in` | `8/4B` | A pointer to the IUnknown interface of the new site. |
 
-- **Returns:** Type: HRESULT Returns S_OK if the site was successfully set, or a COM error code otherwise.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** Returns S_OK if the site was successfully set, or a COM error code otherwise.
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeIUnknown_SetSite(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13451,13 +13451,13 @@ Compares a specified number of characters from the beginning of two localized st
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `fCaseSens` | `std::int32_t` | `in` | `4/4B` | Type: BOOL A value that is set to TRUE for a case-sensitive comparison, or to FALSE for a case-insensitive comparison. |
-| 1 | `string1` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string. |
-| 2 | `string2` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string. |
-| 3 | `nChar` | `std::int32_t` | `in` | `4/4B` | Type: int The number of characters to be compared, starting from the beginning of the strings. |
+| 0 | `fCaseSens` | `std::int32_t` | `in` | `4/4B` | A value that is set to TRUE for a case-sensitive comparison, or to FALSE for a case-insensitive comparison. |
+| 1 | `string1` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string. |
+| 2 | `string2` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string. |
+| 3 | `nChar` | `std::int32_t` | `in` | `4/4B` | The number of characters to be compared, starting from the beginning of the strings. |
 
-- **Returns:** Type: BOOL Returns TRUE if the first nChar characters are identical, or FALSE otherwise.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Returns:** Returns TRUE if the first nChar characters are identical, or FALSE otherwise.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeIntlStrEqWorkerA(0, "", "", 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13477,13 +13477,13 @@ Compares a specified number of characters from the beginning of two localized st
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `fCaseSens` | `std::int32_t` | `in` | `4/4B` | Type: BOOL A value that is set to TRUE for a case-sensitive comparison, or to FALSE for a case-insensitive comparison. |
-| 1 | `string1` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string. |
-| 2 | `string2` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string. |
-| 3 | `nChar` | `std::int32_t` | `in` | `4/4B` | Type: int The number of characters to be compared, starting from the beginning of the strings. |
+| 0 | `fCaseSens` | `std::int32_t` | `in` | `4/4B` | A value that is set to TRUE for a case-sensitive comparison, or to FALSE for a case-insensitive comparison. |
+| 1 | `string1` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string. |
+| 2 | `string2` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string. |
+| 3 | `nChar` | `std::int32_t` | `in` | `4/4B` | The number of characters to be compared, starting from the beginning of the strings. |
 
-- **Returns:** Type: BOOL Returns TRUE if the first nChar characters are identical, or FALSE otherwise.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Returns:** Returns TRUE if the first nChar characters are identical, or FALSE otherwise.
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeIntlStrEqWorkerW(0, L"", L"", 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13544,7 +13544,7 @@ Determines whether Windows Internet Explorer is in the Enhanced Security Configu
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
 - **Signature:** `std::int32_t CBNT_WINAPI IsInternetESCEnabled()`
 
-- **Returns:** Type: BOOL Returns TRUE if Internet Explorer is in the Enhanced Security Configuration, and FALSE otherwise.
+- **Returns:** Returns TRUE if Internet Explorer is in the Enhanced Security Configuration, and FALSE otherwise.
 - **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeIsInternetESCEnabled();
@@ -13564,9 +13564,9 @@ Checks for specified operating systems and operating system features.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `dwOS` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD A value that specifies which operating system or operating system feature to check for. One of the following values (you cannot combine values). |
+| 0 | `dwOS` | `std::uint32_t` | `in` | `4/4B` | A value that specifies which operating system or operating system feature to check for. One of the following values (you cannot combine values). |
 
-- **Returns:** Type: BOOL Returns a nonzero value if the specified operating system or operating system feature is detected, otherwise FALSE .
+- **Returns:** Returns a nonzero value if the specified operating system or operating system feature is detected, otherwise FALSE .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeIsOS(0U);
@@ -13634,11 +13634,11 @@ Performs rudimentary parsing of a URL. In `shlwapi.dll`, it accepts 2 parameter(
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pcszURL` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string containing the URL to be parsed. |
-| 1 | `ppu` | `void*` | `inout` | `8/4B` | Type: PARSEDURL * A pointer to a PARSEDURL structure that receives the parsed results. The calling application must set the structure's cbSize member to the size of the structure before calling ParseURL . |
+| 0 | `pcszURL` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string containing the URL to be parsed. |
+| 1 | `ppu` | `void*` | `inout` | `8/4B` | A pointer to a PARSEDURL structure that receives the parsed results. The calling application must set the structure's cbSize member to the size of the structure before calling ParseURL . |
 
-- **Returns:** Type: HRESULT Returns S_OK on success, or a COM error code otherwise. The function returns URL_E_INVALID_SYNTAX (defined in Intshcut.h) if the string could not be parsed as a URL.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `OLE_E_ADVF`
+- **Returns:** Returns S_OK on success, or a COM error code otherwise. The function returns URL_E_INVALID_SYNTAX (defined in Intshcut.h) if the string could not be parsed as a URL.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `OLE_E_ADVF`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeParseURLA("", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13657,11 +13657,11 @@ Performs rudimentary parsing of a URL. In `shlwapi.dll`, it accepts 2 parameter(
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pcszURL` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string containing the URL to be parsed. |
-| 1 | `ppu` | `void*` | `inout` | `8/4B` | Type: PARSEDURL * A pointer to a PARSEDURL structure that receives the parsed results. The calling application must set the structure's cbSize member to the size of the structure before calling ParseURL . |
+| 0 | `pcszURL` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string containing the URL to be parsed. |
+| 1 | `ppu` | `void*` | `inout` | `8/4B` | A pointer to a PARSEDURL structure that receives the parsed results. The calling application must set the structure's cbSize member to the size of the structure before calling ParseURL . |
 
-- **Returns:** Type: HRESULT Returns S_OK on success, or a COM error code otherwise. The function returns URL_E_INVALID_SYNTAX (defined in Intshcut.h) if the string could not be parsed as a URL.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `OLE_E_ADVF`
+- **Returns:** Returns S_OK on success, or a COM error code otherwise. The function returns URL_E_INVALID_SYNTAX (defined in Intshcut.h) if the string could not be parsed as a URL.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `OLE_E_ADVF`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeParseURLW(L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13821,10 +13821,10 @@ Creates a root path from a given drive number. In `shlwapi.dll`, it accepts 2 pa
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszRoot` | `char*` | `out` | `8/4B` | Type: LPTSTR A pointer to the string that receives the constructed root path. This buffer must be at least four characters in size. |
-| 1 | `iDrive` | `std::int32_t` | `in` | `4/4B` | Type: int A variable of type int that indicates the desired drive number. It should be between 0 and 25. |
+| 0 | `pszRoot` | `char*` | `out` | `8/4B` | A pointer to the string that receives the constructed root path. This buffer must be at least four characters in size. |
+| 1 | `iDrive` | `std::int32_t` | `in` | `4/4B` | A variable of type int that indicates the desired drive number. It should be between 0 and 25. |
 
-- **Returns:** Type: LPTSTR Returns the address of the constructed root path. If the call fails for any reason (for example, an invalid drive number), szRoot is returned unchanged.
+- **Returns:** Returns the address of the constructed root path. If the call fails for any reason (for example, an invalid drive number), szRoot is returned unchanged.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszRootBuf[64]{};
@@ -13845,10 +13845,10 @@ Creates a root path from a given drive number. In `shlwapi.dll`, it accepts 2 pa
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszRoot` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR A pointer to the string that receives the constructed root path. This buffer must be at least four characters in size. |
-| 1 | `iDrive` | `std::int32_t` | `in` | `4/4B` | Type: int A variable of type int that indicates the desired drive number. It should be between 0 and 25. |
+| 0 | `pszRoot` | `wchar_t*` | `out` | `8/4B` | A pointer to the string that receives the constructed root path. This buffer must be at least four characters in size. |
+| 1 | `iDrive` | `std::int32_t` | `in` | `4/4B` | A variable of type int that indicates the desired drive number. It should be between 0 and 25. |
 
-- **Returns:** Type: LPTSTR Returns the address of the constructed root path. If the call fails for any reason (for example, an invalid drive number), szRoot is returned unchanged.
+- **Returns:** Returns the address of the constructed root path. If the call fails for any reason (for example, an invalid drive number), szRoot is returned unchanged.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszRootBuf[64]{};
@@ -14022,12 +14022,12 @@ Truncates a file path to fit across a given pixel width by replacing path compon
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDC` | `HDC` | `in` | `8/4B` | Type: HDC A handle to the device context used for font metrics. This value can be NULL . |
-| 1 | `pszPath` | `char*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the path to be modified. On return, this buffer will contain the modified string. |
-| 2 | `dx` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The width, in pixels, in which the string must fit. |
+| 0 | `hDC` | `HDC` | `in` | `8/4B` | A handle to the device context used for font metrics. This value can be NULL . |
+| 1 | `pszPath` | `char*` | `inout` | `8/4B` | A pointer to a null-terminated string of length MAX_PATH that contains the path to be modified. On return, this buffer will contain the modified string. |
+| 2 | `dx` | `std::uint32_t` | `in` | `4/4B` | The width, in pixels, in which the string must fit. |
 
-- **Returns:** Type: BOOL Returns TRUE if the path was successfully compacted to the specified width. Returns FALSE on failure, or if the base portion of the path would not fit the specified width.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns TRUE if the path was successfully compacted to the specified width. Returns FALSE on failure, or if the base portion of the path would not fit the specified width.
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathCompactPathA(nullptr, pszPathBuf, 0U);
@@ -14047,13 +14047,13 @@ Truncates a path to fit across a certain number of characters by replacing path 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszOut` | `char*` | `out` | `8/4B` | Type: LPTSTR The address of the string that has been altered. |
-| 1 | `pszSrc` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of length MAX_PATH that contains the path to be altered. |
-| 2 | `cchMax` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The maximum number of characters to be contained in the new string, including the terminating null character. For example, if cchMax = 8, the resulting string can contain a maximum of 7 characters plus the terminating null character. |
-| 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD |
+| 0 | `pszOut` | `char*` | `out` | `8/4B` | The address of the string that has been altered. |
+| 1 | `pszSrc` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string of length MAX_PATH that contains the path to be altered. |
+| 2 | `cchMax` | `std::uint32_t` | `in` | `4/4B` | The maximum number of characters to be contained in the new string, including the terminating null character. For example, if cchMax = 8, the resulting string can contain a maximum of 7 characters plus the terminating null character. |
+| 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | `DWORD` argument supplied to `PathCompactPathExA`. |
 
-- **Returns:** Type: BOOL Returns TRUE if successful, or FALSE otherwise.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns TRUE if successful, or FALSE otherwise.
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char pszOutBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathCompactPathExA(pszOutBuf, "", 0U, 0U);
@@ -14073,12 +14073,12 @@ Truncates a path to fit across a certain number of characters by replacing path 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszOut` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The address of the string that has been altered. |
-| 1 | `pszSrc` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of length MAX_PATH that contains the path to be altered. |
-| 2 | `cchMax` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The maximum number of characters to be contained in the new string, including the terminating null character. For example, if cchMax = 8, the resulting string can contain a maximum of 7 characters plus the terminating null character. |
-| 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD |
+| 0 | `pszOut` | `wchar_t*` | `out` | `8/4B` | The address of the string that has been altered. |
+| 1 | `pszSrc` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string of length MAX_PATH that contains the path to be altered. |
+| 2 | `cchMax` | `std::uint32_t` | `in` | `4/4B` | The maximum number of characters to be contained in the new string, including the terminating null character. For example, if cchMax = 8, the resulting string can contain a maximum of 7 characters plus the terminating null character. |
+| 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | `DWORD` argument supplied to `PathCompactPathExW`. |
 
-- **Returns:** Type: BOOL Returns TRUE if successful, or FALSE otherwise.
+- **Returns:** Returns TRUE if successful, or FALSE otherwise.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszOutBuf[64]{};
@@ -14100,11 +14100,11 @@ Truncates a file path to fit across a given pixel width by replacing path compon
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDC` | `HDC` | `in` | `8/4B` | Type: HDC A handle to the device context used for font metrics. This value can be NULL . |
-| 1 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the path to be modified. On return, this buffer will contain the modified string. |
-| 2 | `dx` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The width, in pixels, in which the string must fit. |
+| 0 | `hDC` | `HDC` | `in` | `8/4B` | A handle to the device context used for font metrics. This value can be NULL . |
+| 1 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | A pointer to a null-terminated string of length MAX_PATH that contains the path to be modified. On return, this buffer will contain the modified string. |
+| 2 | `dx` | `std::uint32_t` | `in` | `4/4B` | The width, in pixels, in which the string must fit. |
 
-- **Returns:** Type: BOOL Returns TRUE if the path was successfully compacted to the specified width. Returns FALSE on failure, or if the base portion of the path would not fit the specified width.
+- **Returns:** Returns TRUE if the path was successfully compacted to the specified width. Returns FALSE on failure, or if the base portion of the path would not fit the specified width.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszPathBuf[64]{};
@@ -14131,7 +14131,7 @@ Converts a file URL into a drive-qualified path. An undersized destination repor
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Reserved. Set this parameter to NULL . |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
+- **Possible Error / Status Codes:** `E_POINTER`
 ```cpp
 char pszPathBuf[64]{};
 std::uint32_t pcchPathVal{};
@@ -14152,12 +14152,12 @@ Creates a path from a file URL. In `shlwapi.dll`, it accepts 3 parameter(s) (`ps
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszIn` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR A pointer to the URL of a file, represented as a null-terminated, Unicode string. |
-| 1 | `ppszOut` | `wchar_t**` | `out` | `8/4B` | Type: PWSTR* The address of a pointer to a buffer of length MAX_PATH that, when this function returns successfully, receives the file path. |
-| 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Reserved, must be 0. |
+| 0 | `pszIn` | `const wchar_t*` | `in` | `8/4B` | A pointer to the URL of a file, represented as a null-terminated, Unicode string. |
+| 1 | `ppszOut` | `wchar_t**` | `out` | `8/4B` | The address of a pointer to a buffer of length MAX_PATH that, when this function returns successfully, receives the file path. |
+| 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved, must be 0. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathCreateFromUrlAlloc(L"", nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14183,7 +14183,7 @@ Converts a file URL into a drive-qualified path. An undersized destination repor
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Reserved. Set this parameter to NULL . |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
+- **Possible Error / Status Codes:** `E_POINTER`
 ```cpp
 wchar_t pszPathBuf[64]{};
 std::uint32_t pcchPathVal{};
@@ -14205,10 +14205,10 @@ Determines whether a path to a file system object such as a file or folder is va
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the full path of the object to verify. |
+| 0 | `pszPath` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string of maximum length MAX_PATH that contains the full path of the object to verify. |
 
-- **Returns:** Type: BOOL TRUE if the file exists; otherwise, FALSE . Call GetLastError for extended error information.
-- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Returns:** TRUE if the file exists; otherwise, FALSE . Call GetLastError for extended error information.
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathFileExistsA("");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14224,7 +14224,7 @@ Routine `PathFileExistsAndAttributesW` in the Shell Lightweight Utility library 
 - **Direct Callees:** `kernelbase!SetErrorMode`, `kernelbase!GetFileAttributesW`, `kernelbase!PathIsUNCServerW`, `kernelbase!PathIsUNCServerShareW`, `mpr!WNetGetResourceInformationW`
 - **Syscall Reach:** `NtQueryInformationProcess`, `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`
 - **Callers (31 across corpus):** `shdocvw!CAttachmentServices::_OpValidateLocalPath`, `shell32!CheckRunInSeparateThreadProc`, `shell32!DDE_CreateGroup`, `shell32!DDE_DeleteGroup`, `shell32!DDE_ShowGroup`, `shell32!CNewMenu::_CopyTemplate`
-- **Signature:** `std::uintptr_t CBNT_WINAPI PathFileExistsAndAttributesW(wchar_t* pszPath, std::uint32_t* outValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI PathFileExistsAndAttributesW(wchar_t* pszPath, std::uint32_t* shellValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14232,7 +14232,7 @@ Routine `PathFileExistsAndAttributesW` in the Shell Lightweight Utility library 
 | 1 | `shellValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `PathFileExistsAndAttributesW` with Shell item, path, or association output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
 ```cpp
 wchar_t pszPathBuf[64]{};
 std::uint32_t outValueVal{};
@@ -14254,10 +14254,10 @@ Determines whether a path to a file system object such as a file or folder is va
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the full path of the object to verify. |
+| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string of maximum length MAX_PATH that contains the full path of the object to verify. |
 
-- **Returns:** Type: BOOL TRUE if the file exists; otherwise, FALSE . Call GetLastError for extended error information. If the file does not exist, GetLastError will return ERROR_FILE_NOT_FOUND .
-- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Returns:** TRUE if the file exists; otherwise, FALSE . Call GetLastError for extended error information. If the file does not exist, GetLastError will return ERROR_FILE_NOT_FOUND .
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathFileExistsW(L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14408,10 +14408,10 @@ Searches for a file. In `shlwapi.dll`, it accepts 2 parameter(s) (`pszPath`, `pp
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `char*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the file name for which to search. If the search is successful, this parameter is used to return the fully qualified path name. |
-| 1 | `ppszOtherDirs` | `void*` | `in, opt` | `8/4B` | Type: LPCTSTR* An optional, null-terminated array of directories to be searched first. This value can be NULL . |
+| 0 | `pszPath` | `char*` | `inout` | `8/4B` | A pointer to a null-terminated string of length MAX_PATH that contains the file name for which to search. If the search is successful, this parameter is used to return the fully qualified path name. |
+| 1 | `ppszOtherDirs` | `void*` | `in, opt` | `8/4B` | An optional, null-terminated array of directories to be searched first. This value can be NULL . |
 
-- **Returns:** Type: BOOL Returns TRUE if successful, or FALSE otherwise.
+- **Returns:** Returns TRUE if successful, or FALSE otherwise.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszPathBuf[64]{};
@@ -14432,10 +14432,10 @@ Searches for a file. In `shlwapi.dll`, it accepts 2 parameter(s) (`pszPath`, `pp
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the file name for which to search. If the search is successful, this parameter is used to return the fully qualified path name. |
-| 1 | `ppszOtherDirs` | `void*` | `in, opt` | `8/4B` | Type: LPCTSTR* An optional, null-terminated array of directories to be searched first. This value can be NULL . |
+| 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | A pointer to a null-terminated string of length MAX_PATH that contains the file name for which to search. If the search is successful, this parameter is used to return the fully qualified path name. |
+| 1 | `ppszOtherDirs` | `void*` | `in, opt` | `8/4B` | An optional, null-terminated array of directories to be searched first. This value can be NULL . |
 
-- **Returns:** Type: BOOL Returns TRUE if successful, or FALSE otherwise.
+- **Returns:** Returns TRUE if successful, or FALSE otherwise.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszPathBuf[64]{};
@@ -14456,12 +14456,12 @@ Determines whether a given file name has one of a list of suffixes. In `shlwapi.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the file name to be tested. A full path can be used. |
-| 1 | `apszSuffix` | `const void*` | `in` | `8/4B` | Type: const LPCTSTR* An array of iArraySize string pointers. Each string pointed to is null-terminated and contains one suffix. The strings can be of variable lengths. |
-| 2 | `iArraySize` | `std::int32_t` | `in` | `4/4B` | Type: int The number of elements in the array pointed to by apszSuffix . |
+| 0 | `pszPath` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string of maximum length MAX_PATH that contains the file name to be tested. A full path can be used. |
+| 1 | `apszSuffix` | `const void*` | `in` | `8/4B` | An array of iArraySize string pointers. Each string pointed to is null-terminated and contains one suffix. The strings can be of variable lengths. |
+| 2 | `iArraySize` | `std::int32_t` | `in` | `4/4B` | The number of elements in the array pointed to by apszSuffix . |
 
-- **Returns:** Type: LPCTSTR Returns a pointer to a string with the matching suffix if successful, or NULL if pszPath does not end with one of the specified suffixes.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns a pointer to a string with the matching suffix if successful, or NULL if pszPath does not end with one of the specified suffixes.
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathFindSuffixArrayA("", nullptr, 0);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14481,12 +14481,12 @@ Determines whether a given file name has one of a list of suffixes. In `shlwapi.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the file name to be tested. A full path can be used. |
-| 1 | `apszSuffix` | `const void*` | `in` | `8/4B` | Type: const LPCTSTR* An array of iArraySize string pointers. Each string pointed to is null-terminated and contains one suffix. The strings can be of variable lengths. |
-| 2 | `iArraySize` | `std::int32_t` | `in` | `4/4B` | Type: int The number of elements in the array pointed to by apszSuffix . |
+| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string of maximum length MAX_PATH that contains the file name to be tested. A full path can be used. |
+| 1 | `apszSuffix` | `const void*` | `in` | `8/4B` | An array of iArraySize string pointers. Each string pointed to is null-terminated and contains one suffix. The strings can be of variable lengths. |
+| 2 | `iArraySize` | `std::int32_t` | `in` | `4/4B` | The number of elements in the array pointed to by apszSuffix . |
 
-- **Returns:** Type: LPCTSTR Returns a pointer to a string with the matching suffix if successful, or NULL if pszPath does not end with one of the specified suffixes.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns a pointer to a string with the matching suffix if successful, or NULL if pszPath does not end with one of the specified suffixes.
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathFindSuffixArrayW(L"", nullptr, 0);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14637,11 +14637,11 @@ Determines if a file's registered content type matches the specified content typ
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the file whose content type will be compared. |
-| 1 | `pszContentType` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The address of a character buffer that contains the null-terminated content type string to which the file's registered content type will be compared. |
+| 0 | `pszPath` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string of maximum length MAX_PATH that contains the file whose content type will be compared. |
+| 1 | `pszContentType` | `const char*` | `in` | `8/4B` | The address of a character buffer that contains the null-terminated content type string to which the file's registered content type will be compared. |
 
-- **Returns:** Type: BOOL Returns nonzero if the file's registered content type matches pszContentType , or zero otherwise.
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `S_FALSE`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+- **Returns:** Returns nonzero if the file's registered content type matches pszContentType , or zero otherwise.
+- **Possible Error / Status Codes:** `E_POINTER`, `E_INVALIDARG`, `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsContentTypeA("", "");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14660,11 +14660,11 @@ Determines if a file's registered content type matches the specified content typ
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the file whose content type will be compared. |
-| 1 | `pszContentType` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The address of a character buffer that contains the null-terminated content type string to which the file's registered content type will be compared. |
+| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string of maximum length MAX_PATH that contains the file whose content type will be compared. |
+| 1 | `pszContentType` | `const wchar_t*` | `in` | `8/4B` | The address of a character buffer that contains the null-terminated content type string to which the file's registered content type will be compared. |
 
-- **Returns:** Type: BOOL Returns nonzero if the file's registered content type matches pszContentType , or zero otherwise.
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `S_FALSE`
+- **Returns:** Returns nonzero if the file's registered content type matches pszContentType , or zero otherwise.
+- **Possible Error / Status Codes:** `E_POINTER`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsContentTypeW(L"", L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14684,10 +14684,10 @@ Verifies that a path is a valid directory. In `shlwapi.dll`, it accepts 1 parame
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to verify. |
+| 0 | `pszPath` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to verify. |
 
-- **Returns:** Type: BOOL Returns (BOOL)FILE_ATTRIBUTE_DIRECTORY if the path is a valid directory; otherwise, FALSE .
-- **Possible Error / Status Codes:** `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns (BOOL)FILE_ATTRIBUTE_DIRECTORY if the path is a valid directory; otherwise, FALSE .
+- **Possible Error / Status Codes:** `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsDirectoryA("");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14706,10 +14706,10 @@ Determines whether a specified path is an empty directory. In `shlwapi.dll`, it 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be tested. |
+| 0 | `pszPath` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be tested. |
 
-- **Returns:** Type: BOOL Returns TRUE if pszPath is an empty directory. Returns FALSE if pszPath is not a directory, or if it contains at least one file other than "." or "..".
-- **Possible Error / Status Codes:** `INVALID_HANDLE_VALUE`, `ERROR_FILE_NOT_FOUND`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_TOKEN_TYPE`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NO_MORE_FILES`, `ERROR_MORE_DATA`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** Returns TRUE if pszPath is an empty directory. Returns FALSE if pszPath is not a directory, or if it contains at least one file other than "." or "..".
+- **Possible Error / Status Codes:** `INVALID_HANDLE_VALUE`, `ERROR_FILE_NOT_FOUND`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_TOKEN_TYPE`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NO_MORE_FILES`, `ERROR_MORE_DATA`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsDirectoryEmptyA("");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14729,10 +14729,10 @@ Determines whether a specified path is an empty directory. In `shlwapi.dll`, it 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be tested. |
+| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be tested. |
 
-- **Returns:** Type: BOOL Returns TRUE if pszPath is an empty directory. Returns FALSE if pszPath is not a directory, or if it contains at least one file other than "." or "..".
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `RPC_E_SERVER_CANTUNMARSHAL_DATA`, `ERROR_INVALID_HANDLE`, `S_FALSE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `INVALID_HANDLE_VALUE`, `ERROR_FILE_NOT_FOUND`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** Returns TRUE if pszPath is an empty directory. Returns FALSE if pszPath is not a directory, or if it contains at least one file other than "." or "..".
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `RPC_E_SERVER_CANTUNMARSHAL_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `INVALID_HANDLE_VALUE`, `ERROR_FILE_NOT_FOUND`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsDirectoryEmptyW(L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14752,10 +14752,10 @@ Verifies that a path is a valid directory. In `shlwapi.dll`, it accepts 1 parame
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to verify. |
+| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to verify. |
 
-- **Returns:** Type: BOOL Returns (BOOL)FILE_ATTRIBUTE_DIRECTORY if the path is a valid directory; otherwise, FALSE .
-- **Possible Error / Status Codes:** `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_PATH_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_NAME_TOO_LONG`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SECURITY_DESCR`
+- **Returns:** Returns (BOOL)FILE_ATTRIBUTE_DIRECTORY if the path is a valid directory; otherwise, FALSE .
+- **Possible Error / Status Codes:** `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_PATH_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SECURITY_DESCR`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsDirectoryW(L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14863,9 +14863,9 @@ Determines whether a path string represents a network resource. In `shlwapi.dll`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path. |
+| 0 | `pszPath` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string of maximum length MAX_PATH that contains the path. |
 
-- **Returns:** Type: BOOL Returns TRUE if the string represents a network resource, or FALSE otherwise.
+- **Returns:** Returns TRUE if the string represents a network resource, or FALSE otherwise.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsNetworkPathA("");
@@ -14885,9 +14885,9 @@ Determines whether a path string represents a network resource. In `shlwapi.dll`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path. |
+| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string of maximum length MAX_PATH that contains the path. |
 
-- **Returns:** Type: BOOL Returns TRUE if the string represents a network resource, or FALSE otherwise.
+- **Returns:** Returns TRUE if the string represents a network resource, or FALSE otherwise.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsNetworkPathW(L"");
@@ -15090,11 +15090,11 @@ Determines if an existing folder contains the attributes that make it a system f
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the name of an existing folder. |
-| 1 | `dwAttrb` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The file attributes to be compared. Used only if pszPath is NULL . In that case, the attributes passed in this value are compared with those that qualify a folder as a system folder. |
+| 0 | `pszPath` | `const char*` | `in, opt` | `8/4B` | A pointer to a null-terminated string of maximum length MAX_PATH that contains the name of an existing folder. |
+| 1 | `dwAttrb` | `std::uint32_t` | `in` | `4/4B` | The file attributes to be compared. Used only if pszPath is NULL . In that case, the attributes passed in this value are compared with those that qualify a folder as a system folder. |
 
-- **Returns:** Type: BOOL Returns nonzero if the pszPath or dwAttrb represent a system folder, or zero otherwise.
-- **Possible Error / Status Codes:** `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NAME_TOO_LONG`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`
+- **Returns:** Returns nonzero if the pszPath or dwAttrb represent a system folder, or zero otherwise.
+- **Possible Error / Status Codes:** `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NAME_TOO_LONG`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsSystemFolderA("", 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -15114,11 +15114,11 @@ Determines if an existing folder contains the attributes that make it a system f
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the name of an existing folder. |
-| 1 | `dwAttrb` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The file attributes to be compared. Used only if pszPath is NULL . In that case, the attributes passed in this value are compared with those that qualify a folder as a system folder. |
+| 0 | `pszPath` | `const wchar_t*` | `in, opt` | `8/4B` | A pointer to a null-terminated string of maximum length MAX_PATH that contains the name of an existing folder. |
+| 1 | `dwAttrb` | `std::uint32_t` | `in` | `4/4B` | The file attributes to be compared. Used only if pszPath is NULL . In that case, the attributes passed in this value are compared with those that qualify a folder as a system folder. |
 
-- **Returns:** Type: BOOL Returns nonzero if the pszPath or dwAttrb represent a system folder, or zero otherwise.
-- **Possible Error / Status Codes:** `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_PATH_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_NAME_TOO_LONG`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SECURITY_DESCR`
+- **Returns:** Returns nonzero if the pszPath or dwAttrb represent a system folder, or zero otherwise.
+- **Possible Error / Status Codes:** `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_PATH_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SECURITY_DESCR`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsSystemFolderW(L"", 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -15312,10 +15312,10 @@ Converts an all-uppercase path to all lowercase characters to give the path a co
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `char*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the path to be converted. |
+| 0 | `pszPath` | `char*` | `inout` | `8/4B` | A pointer to a null-terminated string of length MAX_PATH that contains the path to be converted. |
 
-- **Returns:** Type: BOOL Returns TRUE if the path has been converted, or FALSE otherwise.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns TRUE if the path has been converted, or FALSE otherwise.
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathMakePrettyA(pszPathBuf);
@@ -15335,9 +15335,9 @@ Converts an all-uppercase path to all lowercase characters to give the path a co
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the path to be converted. |
+| 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | A pointer to a null-terminated string of length MAX_PATH that contains the path to be converted. |
 
-- **Returns:** Type: BOOL Returns TRUE if the path has been converted, or FALSE otherwise.
+- **Returns:** Returns TRUE if the path has been converted, or FALSE otherwise.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszPathBuf[64]{};
@@ -15358,10 +15358,10 @@ Gives an existing folder the proper attributes to become a system folder.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the name of an existing folder that will be made into a system folder. |
+| 0 | `pszPath` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string of length MAX_PATH that contains the name of an existing folder that will be made into a system folder. |
 
-- **Returns:** Type: BOOL Returns nonzero if successful, or zero otherwise.
-- **Possible Error / Status Codes:** `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `INVALID_HANDLE_VALUE`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NAME_TOO_LONG`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`
+- **Returns:** Returns nonzero if successful, or zero otherwise.
+- **Possible Error / Status Codes:** `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `INVALID_HANDLE_VALUE`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NAME_TOO_LONG`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathMakeSystemFolderA("");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -15381,10 +15381,10 @@ Gives an existing folder the proper attributes to become a system folder.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the name of an existing folder that will be made into a system folder. |
+| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string of length MAX_PATH that contains the name of an existing folder that will be made into a system folder. |
 
-- **Returns:** Type: BOOL Returns nonzero if successful, or zero otherwise.
-- **Possible Error / Status Codes:** `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_PATH_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `INVALID_HANDLE_VALUE`, `ERROR_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_NAME_TOO_LONG`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SECURITY_DESCR`
+- **Returns:** Returns nonzero if successful, or zero otherwise.
+- **Possible Error / Status Codes:** `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_PATH_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `INVALID_HANDLE_VALUE`, `ERROR_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SECURITY_DESCR`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathMakeSystemFolderW(L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -15430,7 +15430,7 @@ Matches a file name against a single pattern or a semicolon-separated list. A ma
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Modifies the search condition. The following are valid flags. PMSF_NORMAL (0x00000000) The pszSpec parameter points to a single file name pattern to be matched. |
 
 - **Returns:** Type: HRESULT Returns one of the following values.
-- **Possible Error / Status Codes:** `S_FALSE`, `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathMatchSpecExA("", "", 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -15454,7 +15454,7 @@ Matches a file name against a single pattern or a semicolon-separated list. A ma
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Modifies the search condition. The following are valid flags. PMSF_NORMAL (0x00000000) The pszSpec parameter points to a single file name pattern to be matched. |
 
 - **Returns:** Type: HRESULT Returns one of the following values.
-- **Possible Error / Status Codes:** `S_FALSE`, `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathMatchSpecExW(L"", L"", 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -15917,12 +15917,12 @@ Determines if a given path is correctly formatted and fully qualified.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to search. |
-| 1 | `pszBuf` | `char*` | `out` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the path to be referenced. |
-| 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size of the buffer pointed to by pszFullyQualifiedPath , in characters. |
+| 0 | `pszPath` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to search. |
+| 1 | `pszBuf` | `char*` | `out` | `8/4B` | A pointer to a null-terminated string of length MAX_PATH that contains the path to be referenced. |
+| 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer pointed to by pszFullyQualifiedPath , in characters. |
 
-- **Returns:** Type: BOOL Returns TRUE if the path is qualified, or FALSE otherwise.
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_FILE_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns TRUE if the path is qualified, or FALSE otherwise.
+- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_FILE_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char pszBufBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathSearchAndQualifyA("", pszBufBuf, 0U);
@@ -15942,11 +15942,11 @@ Determines if a given path is correctly formatted and fully qualified.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to search. |
-| 1 | `pszBuf` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the path to be referenced. |
-| 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size of the buffer pointed to by pszFullyQualifiedPath , in characters. |
+| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to search. |
+| 1 | `pszBuf` | `wchar_t*` | `out` | `8/4B` | A pointer to a null-terminated string of length MAX_PATH that contains the path to be referenced. |
+| 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer pointed to by pszFullyQualifiedPath , in characters. |
 
-- **Returns:** Type: BOOL Returns TRUE if the path is qualified, or FALSE otherwise.
+- **Returns:** Returns TRUE if the path is qualified, or FALSE otherwise.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_FILE_NOT_FOUND`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INTERNAL_ERROR`, `ERROR_SXS_KEY_NOT_FOUND`, `ERROR_SHARING_VIOLATION`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NAME_TOO_LONG`, `STATUS_NO_SUCH_FILE`, `STATUS_NO_MEMORY`, `STATUS_INTERNAL_ERROR`, `STATUS_SXS_KEY_NOT_FOUND`, `STATUS_SHARING_VIOLATION`
 ```cpp
 wchar_t pszBufBuf[64]{};
@@ -15967,12 +15967,12 @@ Sets the text of a child control in a window or dialog box, using PathCompactPat
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box or window. |
-| 1 | `id` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of the control. |
-| 2 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPCSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to set in the control. |
+| 0 | `hDlg` | `HWND` | `in` | `8/4B` | A handle to the dialog box or window. |
+| 1 | `id` | `std::int32_t` | `in` | `4/4B` | The identifier of the control. |
+| 2 | `pszPath` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to set in the control. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ShlwApi::InvokePathSetDlgItemPathA(nullptr, 0, ""); !res.has_value()) { /* handle load error */ }
 ```
@@ -15991,12 +15991,12 @@ Sets the text of a child control in a window or dialog box, using PathCompactPat
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box or window. |
-| 1 | `id` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of the control. |
-| 2 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to set in the control. |
+| 0 | `hDlg` | `HWND` | `in` | `8/4B` | A handle to the dialog box or window. |
+| 1 | `id` | `std::int32_t` | `in` | `4/4B` | The identifier of the control. |
+| 2 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to set in the control. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::ShlwApi::InvokePathSetDlgItemPathW(nullptr, 0, L""); !res.has_value()) { /* handle load error */ }
 ```
@@ -16147,11 +16147,11 @@ Replaces certain folder names in a fully qualified path with their associated en
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be unexpanded. |
-| 1 | `pszBuf` | `char*` | `out` | `8/4B` | Type: LPTSTR A pointer to a buffer that, when this method returns successfully, receives the unexpanded string. The size of this buffer must be set to MAX_PATH to ensure that it is large enough to hold the returned string. |
-| 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size, in characters, in the pszBuf buffer. |
+| 0 | `pszPath` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be unexpanded. |
+| 1 | `pszBuf` | `char*` | `out` | `8/4B` | A pointer to a buffer that, when this method returns successfully, receives the unexpanded string. The size of this buffer must be set to MAX_PATH to ensure that it is large enough to hold the returned string. |
+| 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | The size, in characters, in the pszBuf buffer. |
 
-- **Returns:** Type: BOOL Returns TRUE if successful; otherwise, FALSE .
+- **Returns:** Returns TRUE if successful; otherwise, FALSE .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszBufBuf[64]{};
@@ -16172,11 +16172,11 @@ Replaces certain folder names in a fully qualified path with their associated en
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be unexpanded. |
-| 1 | `pszBuf` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR A pointer to a buffer that, when this method returns successfully, receives the unexpanded string. The size of this buffer must be set to MAX_PATH to ensure that it is large enough to hold the returned string. |
-| 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size, in characters, in the pszBuf buffer. |
+| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be unexpanded. |
+| 1 | `pszBuf` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer that, when this method returns successfully, receives the unexpanded string. The size of this buffer must be set to MAX_PATH to ensure that it is large enough to hold the returned string. |
+| 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | The size, in characters, in the pszBuf buffer. |
 
-- **Returns:** Type: BOOL Returns TRUE if successful; otherwise, FALSE .
+- **Returns:** Returns TRUE if successful; otherwise, FALSE .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszBufBuf[64]{};
@@ -16196,7 +16196,7 @@ Removes the decoration from a path string. In `shlwapi.dll`, it accepts 1 parame
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `char*` | `inout` | `8/4B` | Type: LPTSTR A null-terminated string of length MAX_PATH that contains the path. When the function returns, pszPath points to the undecorated string. |
+| 0 | `pszPath` | `char*` | `inout` | `8/4B` | A null-terminated string of length MAX_PATH that contains the path. When the function returns, pszPath points to the undecorated string. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -16218,7 +16218,7 @@ Removes the decoration from a path string. In `shlwapi.dll`, it accepts 1 parame
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A null-terminated string of length MAX_PATH that contains the path. When the function returns, pszPath points to the undecorated string. |
+| 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | A null-terminated string of length MAX_PATH that contains the path. When the function returns, pszPath points to the undecorated string. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -16240,10 +16240,10 @@ Removes the attributes from a folder that make it a system folder. This folder m
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the name of an existing folder that will have the system folder attributes removed. |
+| 0 | `pszPath` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string of maximum length MAX_PATH that contains the name of an existing folder that will have the system folder attributes removed. |
 
-- **Returns:** Type: BOOL Returns nonzero if successful, or zero otherwise.
-- **Possible Error / Status Codes:** `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NAME_TOO_LONG`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`
+- **Returns:** Returns nonzero if successful, or zero otherwise.
+- **Possible Error / Status Codes:** `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NAME_TOO_LONG`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathUnmakeSystemFolderA("");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -16262,10 +16262,10 @@ Removes the attributes from a folder that make it a system folder. This folder m
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the name of an existing folder that will have the system folder attributes removed. |
+| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string of maximum length MAX_PATH that contains the name of an existing folder that will have the system folder attributes removed. |
 
-- **Returns:** Type: BOOL Returns nonzero if successful, or zero otherwise.
-- **Possible Error / Status Codes:** `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_PATH_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_NAME_TOO_LONG`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SECURITY_DESCR`
+- **Returns:** Returns nonzero if successful, or zero otherwise.
+- **Possible Error / Status Codes:** `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_PATH_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SECURITY_DESCR`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathUnmakeSystemFolderW(L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -16329,13 +16329,13 @@ A table-driven implementation of the IUnknown::QueryInterface method.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `that` | `void*` | `in` | `8/4B` | Type: void* A pointer to the base of a COM object. |
-| 1 | `pqit` | `const void*` | `in` | `8/4B` | Type: LPCQITAB An array of QITAB structures. The last structure in the array must have its piid member set to NULL and its dwOffset member set to 0. |
-| 2 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the interface to retrieve through ppv . |
-| 3 | `ppv` | `void**` | `out` | `8/4B` | Type: void When this method returns successfully, contains the interface pointer requested in riid . |
+| 0 | `that` | `void*` | `in` | `8/4B` | A pointer to the base of a COM object. |
+| 1 | `pqit` | `const void*` | `in` | `8/4B` | An array of QITAB structures. The last structure in the array must have its piid member set to NULL and its dwOffset member set to 0. |
+| 2 | `riid` | `const GUID*` | `in` | `8/4B` | A reference to the IID of the interface to retrieve through ppv . |
+| 3 | `ppv` | `void**` | `out` | `8/4B` | When this method returns successfully, contains the interface pointer requested in riid . |
 
-- **Returns:** Type: HRESULT Returns S_OK if the requested interface was found in the table or if the requested interface was IUnknown. Returns E_NOINTERFACE if the requested interface was not found. Returns E_POINTER if that or ppv is NULL .
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `E_POINTER`
+- **Returns:** Returns S_OK if the requested interface was found in the table or if the requested interface was IUnknown. Returns E_NOINTERFACE if the requested interface was not found. Returns E_POINTER if that or ppv is NULL .
+- **Possible Error / Status Codes:** `E_NOINTERFACE`, `E_POINTER`
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeQISearch(nullptr, nullptr, nullptr, &ppvOut);
@@ -16355,11 +16355,11 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pvData` | `const void*` | `in, opt` | `8/4B` | Type: const void* A pointer to the memory block in the calling process that is to be copied. You can set this parameter to NULL if you want to share a block of memory without copying any data to it. |
-| 1 | `dwSize` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The size, in bytes, of the memory block pointed to by pvData . |
-| 2 | `dwProcessId` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The process ID of the process that will share memory block specified by pvData . |
+| 0 | `pvData` | `const void*` | `in, opt` | `8/4B` | A pointer to the memory block in the calling process that is to be copied. You can set this parameter to NULL if you want to share a block of memory without copying any data to it. |
+| 1 | `dwSize` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the memory block pointed to by pvData . |
+| 2 | `dwProcessId` | `std::uint32_t` | `in` | `4/4B` | The process ID of the process that will share memory block specified by pvData . |
 
-- **Returns:** Type: HANDLE Returns a handle to the shared memory for the process specified by dwDestinationProcessId . Returns NULL if unsuccessful.
+- **Returns:** Returns a handle to the shared memory for the process specified by dwDestinationProcessId . Returns NULL if unsuccessful.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHAllocShared(nullptr, 0U, 0U);
@@ -16370,7 +16370,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `345` | **RVA:** `0x19670` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-shansitoansi)
 
-[This function is available through Windows XP and Windows Server 2003. It might be altered or unavailable in subsequent versions of Windows.] Copies an ANSI string.
+Routine `SHAnsiToAnsi` in the Shell Lightweight Utility library (`shlwapi.dll`) implements ANSI to ANSI; invokes `shcore!SHAnsiToAnsi`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!SHAnsiToAnsi`
@@ -16378,11 +16378,11 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszSrc` | `const char*` | `in` | `8/4B` | Type: LPCSTR A pointer to a null-terminated ANSI string to be converted to Unicode. |
-| 1 | `pszDst` | `char*` | `out` | `8/4B` | Type: LPWSTR A pointer to a buffer that, when this function returns successfully, receives the characters copied from pszSrc . |
-| 2 | `cchBuf` | `std::int32_t` | `in` | `4/4B` | Type: int The number of characters that can be contained by the buffer pointed to by pszDst . This parameter must be greater than zero. |
+| 0 | `pszSrc` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated ANSI string to be converted to Unicode. |
+| 1 | `pszDst` | `char*` | `out` | `8/4B` | A pointer to a buffer that, when this function returns successfully, receives the characters copied from pszSrc . |
+| 2 | `cchBuf` | `std::int32_t` | `in` | `4/4B` | The number of characters that can be contained by the buffer pointed to by pszDst . This parameter must be greater than zero. |
 
-- **Returns:** Type: int Returns the number of characters written to pszDst , including the terminating null character. Returns 0 if unsuccessful.
+- **Returns:** Returns the number of characters written to pszDst , including the terminating null character. Returns 0 if unsuccessful.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszDstBuf[64]{};
@@ -16394,7 +16394,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `215` | **RVA:** `0xF8C0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-shansitounicode)
 
-[This function is available through Windows XP and Windows Server 2003. It might be altered or unavailable in subsequent versions of Windows.] Converts a string from the ANSI code page to the Unicode code page.
+Converts a string from the ANSI code page to the Unicode code page.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!SHAnsiToUnicode`
@@ -16403,11 +16403,11 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszSrc` | `const char*` | `in` | `8/4B` | Type: PCSTR A pointer to a null-terminated ANSI string to be converted to Unicode. |
-| 1 | `pwszDst` | `wchar_t*` | `out` | `8/4B` | Type: PWSTR A pointer to a buffer that, when this function returns successfully, receives the string specified by pszSrc , after the ANSI characters have been converted to Unicode (WCHAR). |
-| 2 | `cwchBuf` | `std::int32_t` | `in` | `4/4B` | Type: int The number of Unicode characters that can be contained by the buffer pointed to by pwszDst . This parameter must be greater than zero. |
+| 0 | `pszSrc` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated ANSI string to be converted to Unicode. |
+| 1 | `pwszDst` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer that, when this function returns successfully, receives the string specified by pszSrc , after the ANSI characters have been converted to Unicode (WCHAR). |
+| 2 | `cwchBuf` | `std::int32_t` | `in` | `4/4B` | The number of Unicode characters that can be contained by the buffer pointed to by pwszDst . This parameter must be greater than zero. |
 
-- **Returns:** Type: int Returns the number of Unicode characters written to pwszDst , including the terminating null character. Returns 0 if unsuccessful.
+- **Returns:** Returns the number of Unicode characters written to pwszDst , including the terminating null character. Returns 0 if unsuccessful.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pwszDstBuf[64]{};
@@ -16429,11 +16429,11 @@ Instructs system edit controls to use AutoComplete to help complete URLs or file
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwndEdit` | `HWND` | `in` | `8/4B` | Type: HWND The window handle of a system edit control. Typically, this parameter is the handle of an edit control or the edit control embedded in a ComboBoxEx control. |
-| 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The flags to control the operation of SHAutoComplete . The first four flags are used to override the Internet Explorer registry settings. |
+| 0 | `hwndEdit` | `HWND` | `in` | `8/4B` | The window handle of a system edit control. Typically, this parameter is the handle of an edit control or the edit control embedded in a ComboBoxEx control. |
+| 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | The flags to control the operation of SHAutoComplete . The first four flags are used to override the Internet Explorer registry settings. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_FAIL`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `E_POINTER`, `E_ACCESSDENIED`, `E_INVALIDARG`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_FAIL`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `E_POINTER`, `E_ACCESSDENIED`, `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHAutoComplete(nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -16451,13 +16451,13 @@ Recursively copies the subkeys and values of the source subkey to the destinatio
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkeySrc` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to the source key (for example, HKEY_CURRENT_USER ). |
-| 1 | `pszSrcSubKey` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The subkey whose subkeys and values are to be copied. |
-| 2 | `hkeyDest` | `HKEY` | `in` | `8/4B` | Type: HKEY The destination key. |
-| 3 | `fReserved` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Reserved. Must be 0. |
+| 0 | `hkeySrc` | `HKEY` | `in` | `8/4B` | A handle to the source key (for example, HKEY_CURRENT_USER ). |
+| 1 | `pszSrcSubKey` | `const char*` | `in, opt` | `8/4B` | The subkey whose subkeys and values are to be copied. |
+| 2 | `hkeyDest` | `HKEY` | `in` | `8/4B` | The destination key. |
+| 3 | `fReserved` | `std::uint32_t` | `in` | `4/4B` | Reserved. Must be 0. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or one of the nonzero error codes defined in Winerror.h otherwise. Use FormatMessage with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or one of the nonzero error codes defined in Winerror.h otherwise. Use FormatMessage with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHCopyKeyA(nullptr, "", nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -16476,13 +16476,13 @@ Recursively copies the subkeys and values of the source subkey to the destinatio
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkeySrc` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to the source key (for example, HKEY_CURRENT_USER ). |
-| 1 | `pszSrcSubKey` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The subkey whose subkeys and values are to be copied. |
-| 2 | `hkeyDest` | `HKEY` | `in` | `8/4B` | Type: HKEY The destination key. |
-| 3 | `fReserved` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Reserved. Must be 0. |
+| 0 | `hkeySrc` | `HKEY` | `in` | `8/4B` | A handle to the source key (for example, HKEY_CURRENT_USER ). |
+| 1 | `pszSrcSubKey` | `const wchar_t*` | `in, opt` | `8/4B` | The subkey whose subkeys and values are to be copied. |
+| 2 | `hkeyDest` | `HKEY` | `in` | `8/4B` | The destination key. |
+| 3 | `fReserved` | `std::uint32_t` | `in` | `4/4B` | Reserved. Must be 0. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or one of the nonzero error codes defined in Winerror.h otherwise. Use FormatMessage with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or one of the nonzero error codes defined in Winerror.h otherwise. Use FormatMessage with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHCopyKeyW(nullptr, L"", nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -16501,11 +16501,11 @@ Creates a memory stream using a similar process to CreateStreamOnHGlobal .
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pInit` | `const std::uint8_t*` | `in, opt` | `8/4B` | Type: const BYTE* A pointer to a buffer of size cbInit . The contents of this buffer are used to set the initial contents of the memory stream. If this parameter is NULL , the returned memory stream does not have any initial content. |
-| 1 | `cbInit` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The number of bytes in the buffer pointed to by pInit . If pInit is set to NULL , cbInit must be zero. |
+| 0 | `pInit` | `const std::uint8_t*` | `in, opt` | `8/4B` | A pointer to a buffer of size cbInit . The contents of this buffer are used to set the initial contents of the memory stream. If this parameter is NULL , the returned memory stream does not have any initial content. |
+| 1 | `cbInit` | `std::uint32_t` | `in` | `4/4B` | The number of bytes in the buffer pointed to by pInit . If pInit is set to NULL , cbInit must be zero. |
 
-- **Returns:** Type: IStream * On success, returns a pointer to the created memory stream. Returns NULL if the stream object could not be allocated.
-- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_FALSE`, `S_OK`
+- **Returns:** On success, returns a pointer to the created memory stream. Returns NULL if the stream object could not be allocated.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHCreateMemStream(nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -16524,9 +16524,9 @@ Creates a halftone palette for the specified device context. In `shlwapi.dll`, i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hdc` | `HDC` | `in, opt` | `8/4B` | Type: HDC The device context. |
+| 0 | `hdc` | `HDC` | `in, opt` | `8/4B` | The device context. |
 
-- **Returns:** Type: HPALETTE Returns the palette if successful; otherwise 0.
+- **Returns:** Returns the palette if successful; otherwise 0.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHCreateShellPalette(nullptr);
@@ -16545,12 +16545,12 @@ if (res.has_value()) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszFile` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that specifies the file name. |
-| 1 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD One or more STGM values that are used to specify the file access mode and how the object that exposes the stream is created and deleted. |
-| 2 | `ppstm` | `void**` | `out` | `8/4B` | Type: IStream Receives an IStream interface pointer for the stream associated with the file. |
+| 0 | `pszFile` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string that specifies the file name. |
+| 1 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | One or more STGM values that are used to specify the file access mode and how the object that exposes the stream is created and deleted. |
+| 2 | `ppstm` | `void**` | `out` | `8/4B` | Receives an IStream interface pointer for the stream associated with the file. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 void* ppstmOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeSHCreateStreamOnFileA("", 0U, &ppstmOut);
@@ -16570,15 +16570,15 @@ Opens or creates a file and retrieves a stream to read or write to that file.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszFile` | `const wchar_t*` | `in` | `8/4B` | Type: LPCWSTR A pointer to a null-terminated string that specifies the file name. |
-| 1 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD One or more STGM values that are used to specify the file access mode and how the object that exposes the stream is created and deleted. |
-| 2 | `dwAttributes` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD One or more flag values that specify file attributes in the case that a new file is created. For a complete list of possible values, see the dwFlagsAndAttributes parameter of the CreateFile function. |
-| 3 | `fCreate` | `std::int32_t` | `in` | `4/4B` | Type: BOOL A BOOL value that helps specify, in conjunction with grfMode , how existing files should be treated when creating the stream. See Remarks for details. |
-| 4 | `pstmTemplate` | `void*` | `in, opt` | `8/4B` | Type: IStream * Reserved. |
-| 5 | `ppstm` | `void**` | `out` | `8/4B` | Type: IStream Receives an IStream interface pointer for the stream associated with the file. |
+| 0 | `pszFile` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string that specifies the file name. |
+| 1 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | One or more STGM values that are used to specify the file access mode and how the object that exposes the stream is created and deleted. |
+| 2 | `dwAttributes` | `std::uint32_t` | `in` | `4/4B` | One or more flag values that specify file attributes in the case that a new file is created. For a complete list of possible values, see the dwFlagsAndAttributes parameter of the CreateFile function. |
+| 3 | `fCreate` | `std::int32_t` | `in` | `4/4B` | A BOOL value that helps specify, in conjunction with grfMode , how existing files should be treated when creating the stream. See Remarks for details. |
+| 4 | `pstmTemplate` | `void*` | `in, opt` | `8/4B` | Reserved. |
+| 5 | `ppstm` | `void**` | `out` | `8/4B` | Receives an IStream interface pointer for the stream associated with the file. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 void* ppstmOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeSHCreateStreamOnFileEx(L"", 0U, 0U, 0, nullptr, &ppstmOut);
@@ -16598,12 +16598,12 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszFile` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that specifies the file name. |
-| 1 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD One or more STGM values that are used to specify the file access mode and how the object that exposes the stream is created and deleted. |
-| 2 | `ppstm` | `void**` | `out` | `8/4B` | Type: IStream Receives an IStream interface pointer for the stream associated with the file. |
+| 0 | `pszFile` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string that specifies the file name. |
+| 1 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | One or more STGM values that are used to specify the file access mode and how the object that exposes the stream is created and deleted. |
+| 2 | `ppstm` | `void**` | `out` | `8/4B` | Receives an IStream interface pointer for the stream associated with the file. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 void* ppstmOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeSHCreateStreamOnFileW(L"", 0U, &ppstmOut);
@@ -16671,11 +16671,11 @@ Creates a per-thread reference to a Component Object Model (COM) object.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pcRef` | `std::int32_t*` | `in` | `8/4B` | Type: LONG* A pointer to a value, usually a local variable in the thread's ThreadProc , that is used by the interface in ppunk as a reference counter. |
-| 1 | `ppunk` | `void**` | `out` | `8/4B` | Type: IUnknown The address of a pointer to an IUnknown interface. If successful, this parameter holds the thread's IUnknown pointer on return. Your application is responsible for freeing the pointer when it is finished. |
+| 0 | `pcRef` | `std::int32_t*` | `in` | `8/4B` | A pointer to a value, usually a local variable in the thread's ThreadProc , that is used by the interface in ppunk as a reference counter. |
+| 1 | `ppunk` | `void**` | `out` | `8/4B` | The address of a pointer to an IUnknown interface. If successful, this parameter holds the thread's IUnknown pointer on return. Your application is responsible for freeing the pointer when it is finished. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 std::int32_t pcRefVal{};
 void* ppunkOut = nullptr;
@@ -16761,11 +16761,11 @@ Deletes an empty key. In `shlwapi.dll`, it accepts 2 parameter(s) (`hkey`, `pszS
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to an open registry key, or one of the following predefined keys : HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
-| 1 | `pszSubKey` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The address of a null-terminated string specifying the name of the key to delete. |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | A handle to an open registry key, or one of the following predefined keys : HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
+| 1 | `pszSubKey` | `const char*` | `in, opt` | `8/4B` | The address of a null-terminated string specifying the name of the key to delete. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHDeleteEmptyKeyA(nullptr, "");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -16784,11 +16784,11 @@ Deletes an empty key. In `shlwapi.dll`, it accepts 2 parameter(s) (`hkey`, `pszS
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to an open registry key, or one of the following predefined keys : HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
-| 1 | `pszSubKey` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The address of a null-terminated string specifying the name of the key to delete. - hkey.HKEY_CLASSES_ROOT - hkey.HKEY_CURRENT_CONFIG - hkey.HKEY_CURRENT_USER - hkey.HKEY_LOCAL_MACHINE - hkey.HKEY_PERFORMANCE_DATA - hkey.HKEY_USERS |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | A handle to an open registry key, or one of the following predefined keys : HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
+| 1 | `pszSubKey` | `const wchar_t*` | `in, opt` | `8/4B` | The address of a null-terminated string specifying the name of the key to delete. - hkey.HKEY_CLASSES_ROOT - hkey.HKEY_CURRENT_CONFIG - hkey.HKEY_CURRENT_USER - hkey.HKEY_LOCAL_MACHINE - hkey.HKEY_PERFORMANCE_DATA - hkey.HKEY_USERS |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHDeleteEmptyKeyW(nullptr, L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -16806,11 +16806,11 @@ Deletes a subkey and all its descendants. This function removes the key and all 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to an open registry key, or one of the following predefined keys : HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
-| 1 | `pszSubKey` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The address of a null-terminated string specifying the name of the key to delete. |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | A handle to an open registry key, or one of the following predefined keys : HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
+| 1 | `pszSubKey` | `const char*` | `in, opt` | `8/4B` | The address of a null-terminated string specifying the name of the key to delete. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHDeleteKeyA(nullptr, "");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -16829,11 +16829,11 @@ Deletes a subkey and all its descendants. This function removes the key and all 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to an open registry key, or one of the following predefined keys : HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
-| 1 | `pszSubKey` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The address of a null-terminated string specifying the name of the key to delete. - hkey.HKEY_CLASSES_ROOT - hkey.HKEY_CURRENT_CONFIG - hkey.HKEY_CURRENT_USER - hkey.HKEY_LOCAL_MACHINE - hkey.HKEY_PERFORMANCE_DATA - hkey.HKEY_USERS |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | A handle to an open registry key, or one of the following predefined keys : HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
+| 1 | `pszSubKey` | `const wchar_t*` | `in, opt` | `8/4B` | The address of a null-terminated string specifying the name of the key to delete. - hkey.HKEY_CLASSES_ROOT - hkey.HKEY_CURRENT_CONFIG - hkey.HKEY_CURRENT_USER - hkey.HKEY_LOCAL_MACHINE - hkey.HKEY_PERFORMANCE_DATA - hkey.HKEY_USERS |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHDeleteKeyW(nullptr, L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -16883,12 +16883,12 @@ Deletes a named value from the specified registry key. In `shlwapi.dll`, it acce
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
-| 1 | `pszSubKey` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The address of a null-terminated string specifying the name of the subkey for which to change the value. |
-| 2 | `pszValue` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The address of the value to be deleted. |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
+| 1 | `pszSubKey` | `const char*` | `in` | `8/4B` | The address of a null-terminated string specifying the name of the subkey for which to change the value. |
+| 2 | `pszValue` | `const char*` | `in` | `8/4B` | The address of the value to be deleted. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHDeleteValueA(nullptr, "", "");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -16907,12 +16907,12 @@ Deletes a named value from the specified registry key. In `shlwapi.dll`, it acce
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
-| 1 | `pszSubKey` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The address of a null-terminated string specifying the name of the subkey for which to change the value. |
-| 2 | `pszValue` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The address of the value to be deleted. - hkey.HKEY_CLASSES_ROOT - hkey.HKEY_CURRENT_CONFIG - hkey.HKEY_CURRENT_USER - hkey.HKEY_LOCAL_MACHINE - hkey.HKEY_PERFORMANCE_DATA - hkey.HKEY_USERS |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
+| 1 | `pszSubKey` | `const wchar_t*` | `in` | `8/4B` | The address of a null-terminated string specifying the name of the subkey for which to change the value. |
+| 2 | `pszValue` | `const wchar_t*` | `in` | `8/4B` | The address of the value to be deleted. - hkey.HKEY_CLASSES_ROOT - hkey.HKEY_CURRENT_CONFIG - hkey.HKEY_CURRENT_USER - hkey.HKEY_LOCAL_MACHINE - hkey.HKEY_PERFORMANCE_DATA - hkey.HKEY_USERS |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHDeleteValueW(nullptr, L"", L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -16930,13 +16930,13 @@ Enumerates the subkeys of the specified open registry key. In `shlwapi.dll`, it 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
-| 1 | `dwIndex` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The index of the subkey to retrieve. This parameter should be zero for the first call and incremented for subsequent calls. |
-| 2 | `pszName` | `char*` | `out` | `8/4B` | Type: LPTSTR The address of a character buffer that receives the enumerated key name. |
-| 3 | `pcchName` | `std::uint32_t*` | `in` | `8/4B` | Type: LPDWORD The address of a DWORD that, on entry, contains the size of the buffer at pszName , in characters. On exit, this contains the number of characters that were copied to pszName . |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
+| 1 | `dwIndex` | `std::uint32_t` | `in` | `4/4B` | The index of the subkey to retrieve. This parameter should be zero for the first call and incremented for subsequent calls. |
+| 2 | `pszName` | `char*` | `out` | `8/4B` | The address of a character buffer that receives the enumerated key name. |
+| 3 | `pcchName` | `std::uint32_t*` | `inout` | `8/4B` | The address of a DWORD that, on entry, contains the size of the buffer at pszName , in characters. On exit, this contains the number of characters that were copied to pszName . |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 char pszNameBuf[64]{};
 std::uint32_t pcchNameVal{};
@@ -16957,13 +16957,13 @@ Enumerates the subkeys of the specified open registry key. In `shlwapi.dll`, it 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
-| 1 | `dwIndex` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The index of the subkey to retrieve. This parameter should be zero for the first call and incremented for subsequent calls. |
-| 2 | `pszName` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The address of a character buffer that receives the enumerated key name. |
-| 3 | `pcchName` | `std::uint32_t*` | `in` | `8/4B` | Type: LPDWORD The address of a DWORD that, on entry, contains the size of the buffer at pszName , in characters. |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
+| 1 | `dwIndex` | `std::uint32_t` | `in` | `4/4B` | The index of the subkey to retrieve. This parameter should be zero for the first call and incremented for subsequent calls. |
+| 2 | `pszName` | `wchar_t*` | `out` | `8/4B` | The address of a character buffer that receives the enumerated key name. |
+| 3 | `pcchName` | `std::uint32_t*` | `inout` | `8/4B` | The address of a DWORD that, on entry, contains the size of the buffer at pszName , in characters. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 wchar_t pszNameBuf[64]{};
 std::uint32_t pcchNameVal{};
@@ -16983,16 +16983,16 @@ Enumerates the values of the specified open registry key. In `shlwapi.dll`, it a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
-| 1 | `dwIndex` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The index of the value to retrieve. This parameter should be zero for the first call and incremented for subsequent calls. |
-| 2 | `pszValueName` | `char*` | `out` | `8/4B` | Type: LPTSTR The address of a character buffer that receives the enumerated value name. The size of this buffer is specified in pcchValueName . |
-| 3 | `pcchValueName` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: LPDWORD The address of a DWORD that, on entry, contains the size of the buffer at pszValueName , in characters. On exit, this contains the number of characters that were copied to pszValueName . |
-| 4 | `pdwType` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD The address of a DWORD that receives the data type of the value. These are the same values as those described under the lpType parameter of RegEnumValue . |
-| 5 | `pvData` | `void*` | `out` | `8/4B` | Type: LPVOID The address of a buffer that receives the data for the value entry. The size of this buffer is specified in pcbData . This parameter can be NULL if the data is not required. |
-| 6 | `pcbData` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: LPDWORD The address of a DWORD that, on entry, contains the size of the buffer at pvData , in bytes. On exit, this contains the number of bytes that were copied to pvData . |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
+| 1 | `dwIndex` | `std::uint32_t` | `in` | `4/4B` | The index of the value to retrieve. This parameter should be zero for the first call and incremented for subsequent calls. |
+| 2 | `pszValueName` | `char*` | `out` | `8/4B` | The address of a character buffer that receives the enumerated value name. The size of this buffer is specified in pcchValueName . |
+| 3 | `pcchValueName` | `std::uint32_t*` | `inout, opt` | `8/4B` | The address of a DWORD that, on entry, contains the size of the buffer at pszValueName , in characters. On exit, this contains the number of characters that were copied to pszValueName . |
+| 4 | `pdwType` | `std::uint32_t*` | `out, opt` | `8/4B` | The address of a DWORD that receives the data type of the value. These are the same values as those described under the lpType parameter of RegEnumValue . |
+| 5 | `pvData` | `void*` | `out` | `8/4B` | The address of a buffer that receives the data for the value entry. The size of this buffer is specified in pcbData . This parameter can be NULL if the data is not required. |
+| 6 | `pcbData` | `std::uint32_t*` | `inout, opt` | `8/4B` | The address of a DWORD that, on entry, contains the size of the buffer at pvData , in bytes. On exit, this contains the number of bytes that were copied to pvData . |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 char pszValueNameBuf[64]{};
 std::uint32_t pcchValueNameVal{};
@@ -17015,16 +17015,16 @@ Enumerates the values of the specified open registry key. In `shlwapi.dll`, it a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
-| 1 | `dwIndex` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The index of the value to retrieve. This parameter should be zero for the first call and incremented for subsequent calls. |
-| 2 | `pszValueName` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The address of a character buffer that receives the enumerated value name. The size of this buffer is specified in pcchValueName . |
-| 3 | `pcchValueName` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: LPDWORD The address of a DWORD that, on entry, contains the size of the buffer at pszValueName , in characters. On exit, this contains the number of characters that were copied to pszValueName . |
-| 4 | `pdwType` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD The address of a DWORD that receives the data type of the value. These are the same values as those described under the lpType parameter of RegEnumValue . |
-| 5 | `pvData` | `void*` | `out` | `8/4B` | Type: LPVOID The address of a buffer that receives the data for the value entry. The size of this buffer is specified in pcbData . This parameter can be NULL if the data is not required. |
-| 6 | `pcbData` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: LPDWORD The address of a DWORD that, on entry, contains the size of the buffer at pvData , in bytes. |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
+| 1 | `dwIndex` | `std::uint32_t` | `in` | `4/4B` | The index of the value to retrieve. This parameter should be zero for the first call and incremented for subsequent calls. |
+| 2 | `pszValueName` | `wchar_t*` | `out` | `8/4B` | The address of a character buffer that receives the enumerated value name. The size of this buffer is specified in pcchValueName . |
+| 3 | `pcchValueName` | `std::uint32_t*` | `inout, opt` | `8/4B` | The address of a DWORD that, on entry, contains the size of the buffer at pszValueName , in characters. On exit, this contains the number of characters that were copied to pszValueName . |
+| 4 | `pdwType` | `std::uint32_t*` | `out, opt` | `8/4B` | The address of a DWORD that receives the data type of the value. These are the same values as those described under the lpType parameter of RegEnumValue . |
+| 5 | `pvData` | `void*` | `out` | `8/4B` | The address of a buffer that receives the data for the value entry. The size of this buffer is specified in pcbData . This parameter can be NULL if the data is not required. |
+| 6 | `pcbData` | `std::uint32_t*` | `inout, opt` | `8/4B` | The address of a DWORD that, on entry, contains the size of the buffer at pvData , in bytes. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 wchar_t pszValueNameBuf[64]{};
 std::uint32_t pcchValueNameVal{};
@@ -17046,12 +17046,12 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pft` | `const FILETIME*` | `in` | `8/4B` | Type: const FILETIME UNALIGNED* A pointer to the FILETIME structure whose time is to be converted to a string. |
-| 1 | `pdwFlags` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: DWORD* A pointer to a DWORD value that contains bitwise flags that specify the date and time format. |
-| 2 | `pszBuf` | `char*` | `out` | `8/4B` | Type: LPTSTR A pointer to a buffer that receives the formatted date and time. The buffer must be large enough to contain the number of TCHAR characters specified by the cchBuf parameter, including a terminating null character. |
-| 3 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The number of TCHARs that can be contained by the buffer pointed to by pszBuf . |
+| 0 | `pft` | `const FILETIME*` | `in` | `8/4B` | UNALIGNED* A pointer to the FILETIME structure whose time is to be converted to a string. |
+| 1 | `pdwFlags` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a DWORD value that contains bitwise flags that specify the date and time format. |
+| 2 | `pszBuf` | `char*` | `out` | `8/4B` | A pointer to a buffer that receives the formatted date and time. The buffer must be large enough to contain the number of TCHAR characters specified by the cchBuf parameter, including a terminating null character. |
+| 3 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | The number of TCHARs that can be contained by the buffer pointed to by pszBuf . |
 
-- **Returns:** Type: int Returns the number of TCHARs written to the buffer, including the terminating null character. On failure, this value is 0.
+- **Returns:** Returns the number of TCHARs written to the buffer, including the terminating null character. On failure, this value is 0.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pdwFlagsVal{};
@@ -17073,12 +17073,12 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pft` | `const FILETIME*` | `in` | `8/4B` | Type: const FILETIME UNALIGNED* A pointer to the FILETIME structure whose time is to be converted to a string. |
-| 1 | `pdwFlags` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: DWORD* A pointer to a DWORD value that contains bitwise flags that specify the date and time format. |
-| 2 | `pszBuf` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR A pointer to a buffer that receives the formatted date and time. The buffer must be large enough to contain the number of TCHAR characters specified by the cchBuf parameter, including a terminating null character. |
-| 3 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The number of TCHARs that can be contained by the buffer pointed to by pszBuf . |
+| 0 | `pft` | `const FILETIME*` | `in` | `8/4B` | UNALIGNED* A pointer to the FILETIME structure whose time is to be converted to a string. |
+| 1 | `pdwFlags` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a DWORD value that contains bitwise flags that specify the date and time format. |
+| 2 | `pszBuf` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer that receives the formatted date and time. The buffer must be large enough to contain the number of TCHAR characters specified by the cchBuf parameter, including a terminating null character. |
+| 3 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | The number of TCHARs that can be contained by the buffer pointed to by pszBuf . |
 
-- **Returns:** Type: int Returns the number of TCHARs written to the buffer, including the terminating null character. On failure, this value is 0.
+- **Returns:** Returns the number of TCHARs written to the buffer, including the terminating null character. On failure, this value is 0.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pdwFlagsVal{};
@@ -17100,10 +17100,10 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hData` | `HANDLE` | `in` | `8/4B` | Type: HANDLE A handle to the mapped memory. |
-| 1 | `dwProcessId` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The process ID of the process from which the memory was allocated. |
+| 0 | `hData` | `HANDLE` | `in` | `8/4B` | A handle to the mapped memory. |
+| 1 | `dwProcessId` | `std::uint32_t` | `in` | `4/4B` | The process ID of the process from which the memory was allocated. |
 
-- **Returns:** Type: BOOL Returns TRUE if successful; otherwise, FALSE . To get extended error information, call GetLastError .
+- **Returns:** Returns TRUE if successful; otherwise, FALSE . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHFreeShared(nullptr, 0U);
@@ -17114,7 +17114,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `781` | **RVA:** `0x244D0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-shgetinversecmap)
 
-[This function is available through Windows XP and Windows Server 2003. It might be altered or unavailable in subsequent versions of Windows.] Retrieves the inverse color table mapping for the halftone palette.
+Retrieves the inverse color table mapping for the halftone palette.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memmove`
@@ -17123,11 +17123,11 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pbMap` | `std::uint8_t*` | `out` | `8/4B` | Type: BYTE* A pointer to an array of BYTE s that receives the inverse color table mapping, or a pointer to an LPBYTE which receives a pointer to a cached copy of the inverse color table mapping, depending on the value of the cbMap parameter. |
-| 1 | `cbMap` | `std::uint32_t` | `in` | `4/4B` | Type: ULONG The size of the buffer pointed to by pbMap , which also defines its contents. |
+| 0 | `pbMap` | `std::uint8_t*` | `out` | `8/4B` | A pointer to an array of BYTE s that receives the inverse color table mapping, or a pointer to an LPBYTE which receives a pointer to a cached copy of the inverse color table mapping, depending on the value of the cbMap parameter. |
+| 1 | `cbMap` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer pointed to by pbMap , which also defines its contents. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `E_INVALIDARG`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `E_POINTER`, `E_INVALIDARG`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHGetInverseCMAP(nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -17146,10 +17146,10 @@ Retrieves the per-thread object reference set by SHSetThreadRef . In `shlwapi.dl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ppunk` | `void**` | `in` | `8/4B` | Type: IUnknown The address of a pointer that, when this function returns successfully, points to the object whose reference is stored. Your application is responsible for freeing this resource when it is no longer needed. |
+| 0 | `ppunk` | `void**` | `in` | `8/4B` | The address of a pointer that, when this function returns successfully, points to the object whose reference is stored. Your application is responsible for freeing this resource when it is no longer needed. |
 
-- **Returns:** Type: HRESULT Returns S_OK if the object reference exists, or E_NOINTERFACE otherwise.
-- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`
+- **Returns:** Returns S_OK if the object reference exists, or E_NOINTERFACE otherwise.
+- **Possible Error / Status Codes:** `E_NOINTERFACE`
 ```cpp
 void* ppunkOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeSHGetThreadRef(&ppunkOut);
@@ -17169,15 +17169,15 @@ Retrieves a registry value. In `shlwapi.dll`, it accepts 6 parameter(s) (`hkey`,
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
-| 1 | `pszSubKey` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The address of a null-terminated string that specifies the name of the subkey from which to retrieve the value. |
-| 2 | `pszValue` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The address of the value. |
-| 3 | `pdwType` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD The type of value. For more information, see Registry Data Types . |
-| 4 | `pvData` | `void*` | `out, opt` | `8/4B` | Type: LPVOID The address of the destination data buffer. |
-| 5 | `pcbData` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: LPDWORD The size of the destination data buffer. |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
+| 1 | `pszSubKey` | `const char*` | `in, opt` | `8/4B` | The address of a null-terminated string that specifies the name of the subkey from which to retrieve the value. |
+| 2 | `pszValue` | `const char*` | `in, opt` | `8/4B` | The address of the value. |
+| 3 | `pdwType` | `std::uint32_t*` | `out, opt` | `8/4B` | The type of value. For more information, see Registry Data Types . |
+| 4 | `pvData` | `void*` | `out, opt` | `8/4B` | The address of the destination data buffer. |
+| 5 | `pcbData` | `std::uint32_t*` | `inout, opt` | `8/4B` | The size of the destination data buffer. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 std::uint32_t pdwTypeVal{};
 std::uint32_t pcbDataVal{};
@@ -17198,15 +17198,15 @@ Retrieves a registry value. In `shlwapi.dll`, it accepts 6 parameter(s) (`hkey`,
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
-| 1 | `pszSubKey` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The address of a null-terminated string that specifies the name of the subkey from which to retrieve the value. |
-| 2 | `pszValue` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The address of the value. |
-| 3 | `pdwType` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD The type of value. For more information, see Registry Data Types . |
-| 4 | `pvData` | `void*` | `out, opt` | `8/4B` | Type: LPVOID The address of the destination data buffer. |
-| 5 | `pcbData` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: LPDWORD The size of the destination data buffer. - hkey.HKEY_CLASSES_ROOT - hkey.HKEY_CURRENT_CONFIG - hkey.HKEY_CURRENT_USER - hkey.HKEY_LOCAL_MACHINE - hkey.HKEY_PERFORMANCE_DATA - hkey.HKEY_USERS |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
+| 1 | `pszSubKey` | `const wchar_t*` | `in, opt` | `8/4B` | The address of a null-terminated string that specifies the name of the subkey from which to retrieve the value. |
+| 2 | `pszValue` | `const wchar_t*` | `in, opt` | `8/4B` | The address of the value. |
+| 3 | `pdwType` | `std::uint32_t*` | `out, opt` | `8/4B` | The type of value. For more information, see Registry Data Types . |
+| 4 | `pvData` | `void*` | `out, opt` | `8/4B` | The address of the destination data buffer. |
+| 5 | `pcbData` | `std::uint32_t*` | `inout, opt` | `8/4B` | The size of the destination data buffer. - hkey.HKEY_CLASSES_ROOT - hkey.HKEY_CURRENT_CONFIG - hkey.HKEY_CURRENT_USER - hkey.HKEY_LOCAL_MACHINE - hkey.HKEY_PERFORMANCE_DATA - hkey.HKEY_USERS |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 std::uint32_t pdwTypeVal{};
 std::uint32_t pcbDataVal{};
@@ -17228,14 +17228,14 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pidl` | `const void*` | `in, opt` | `8/4B` | Type: PCIDLIST_ABSOLUTE A PIDL of the folder for which you are requesting properties. This parameter must be NULL if the SHGVSPB_ALLFOLDERS flag is passed. |
-| 1 | `pszBagName` | `const wchar_t*` | `in, opt` | `8/4B` | Type: PCWSTR A pointer to a string that contains the name of the requested property bag. |
-| 2 | `dwFlags` | `std::uint32_t` | `in, opt` | `4/4B` | Type: DWORD A value that specifies a combination of the following flags. One value from the following set of flags is required. |
-| 3 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the interface to retrieve through ppv . |
-| 4 | `ppv` | `void**` | `out` | `8/4B` | Type: void When this method returns successfully, contains the interface pointer requested in riid . |
+| 0 | `pidl` | `const void*` | `in, opt` | `8/4B` | A PIDL of the folder for which you are requesting properties. This parameter must be NULL if the SHGVSPB_ALLFOLDERS flag is passed. |
+| 1 | `pszBagName` | `const wchar_t*` | `in, opt` | `8/4B` | A pointer to a string that contains the name of the requested property bag. |
+| 2 | `dwFlags` | `std::uint32_t` | `in, opt` | `4/4B` | A value that specifies a combination of the following flags. One value from the following set of flags is required. |
+| 3 | `riid` | `const GUID*` | `in` | `8/4B` | A reference to the IID of the interface to retrieve through ppv . |
+| 4 | `ppv` | `void**` | `out` | `8/4B` | When this method returns successfully, contains the interface pointer requested in riid . |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 void* ppvOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeSHGetViewStatePropertyBag(nullptr, L"", 0U, nullptr, &ppvOut);
@@ -17260,7 +17260,7 @@ Routine `SHIsChildOrSelf` in the Shell Lightweight Utility library (`shlwapi.dll
 | 1 | `hWnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHIsChildOrSelf(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -17277,9 +17277,9 @@ Not supported. In `shlwapi.dll`, it accepts 1 parameter(s) (`dwType`); returns `
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `dwType` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The type of machine being examined. The following is the only recognized value. ILMM_IE4 An older (circa 1997), low-end machine. Since system resources in general were lower on these older machines, the low-memory threshold is accordingly lower. |
+| 0 | `dwType` | `std::uint32_t` | `in` | `4/4B` | The type of machine being examined. The following is the only recognized value. ILMM_IE4 An older (circa 1997), low-end machine. Since system resources in general were lower on these older machines, the low-memory threshold is accordingly lower. |
 
-- **Returns:** Type: BOOL TRUE if the machine is considered low on resources, FALSE otherwise. Note Always returns FALSE under Windows XP.
+- **Returns:** TRUE if the machine is considered low on resources, FALSE otherwise. Note Always returns FALSE under Windows XP.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHIsLowMemoryMachine(0U);
@@ -17300,13 +17300,13 @@ Extracts a specified text resource when given that resource in the form of an in
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszSource` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR A pointer to a buffer that contains the indirect string from which the resource will be retrieved. |
-| 1 | `pszOutBuf` | `wchar_t*` | `out` | `8/4B` | Type: PWSTR A pointer to a buffer that, when this function returns successfully, receives the text resource. Both pszOutBuf and pszSource can point to the same buffer, in which case the original string will be overwritten. |
-| 2 | `cchOutBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size of the buffer pointed to by pszOutBuf , in characters. |
-| 3 | `ppvReserved` | `void**` | `in` | `8/4B` | Type: void Not used; set to NULL . |
+| 0 | `pszSource` | `const wchar_t*` | `in` | `8/4B` | A pointer to a buffer that contains the indirect string from which the resource will be retrieved. |
+| 1 | `pszOutBuf` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer that, when this function returns successfully, receives the text resource. Both pszOutBuf and pszSource can point to the same buffer, in which case the original string will be overwritten. |
+| 2 | `cchOutBuf` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer pointed to by pszOutBuf , in characters. |
+| 3 | `ppvReserved` | `void**` | `in` | `8/4B` | Not used; set to NULL . |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_FAIL`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_FAIL`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 wchar_t pszOutBufBuf[64]{};
 void* ppvReservedOut = nullptr;
@@ -17327,8 +17327,8 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hData` | `HANDLE` | `in` | `8/4B` | Type: HANDLE A handle to the memory you want to map into the calling process. |
-| 1 | `dwProcessId` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The process ID of the process from which you want to map the block of memory. |
+| 0 | `hData` | `HANDLE` | `in` | `8/4B` | A handle to the memory you want to map into the calling process. |
+| 1 | `dwProcessId` | `std::uint32_t` | `in` | `4/4B` | The process ID of the process from which you want to map the block of memory. |
 
 - **Returns:** Returns a void pointer to the shared memory. Returns NULL if unsuccessful.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -17350,15 +17350,15 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND The window handle to the message box's owner. This value can be NULL . |
-| 1 | `pszText` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that contains the message to be displayed. |
-| 2 | `pszCaption` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that contains the title of the message box. If this parameter is set to NULL , the title is set to Error! . |
-| 3 | `uType` | `std::uint32_t` | `in, opt` | `4/4B` | Type: UINT The flags that specify the contents and behavior of the message box. This function supports only a subset of the flags supported by MessageBox . |
-| 4 | `iDefault` | `std::int32_t` | `in` | `4/4B` | Type: int The value that the function returns when the user has opted not to have the message box displayed again. If the user has not opted to suppress the message box, the message box is displayed and the function ignores iDefault . |
-| 5 | `pszRegVal` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that contains a unique string value to associate with this message. |
+| 0 | `hwnd` | `HWND` | `in, opt` | `8/4B` | The window handle to the message box's owner. This value can be NULL . |
+| 1 | `pszText` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string that contains the message to be displayed. |
+| 2 | `pszCaption` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string that contains the title of the message box. If this parameter is set to NULL , the title is set to Error! . |
+| 3 | `uType` | `std::uint32_t` | `in, opt` | `4/4B` | The flags that specify the contents and behavior of the message box. This function supports only a subset of the flags supported by MessageBox . |
+| 4 | `iDefault` | `std::int32_t` | `in` | `4/4B` | The value that the function returns when the user has opted not to have the message box displayed again. If the user has not opted to suppress the message box, the message box is displayed and the function ignores iDefault . |
+| 5 | `pszRegVal` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string that contains a unique string value to associate with this message. |
 
-- **Returns:** Type: int If the user has already chosen to suppress the message box, the function immediately returns the value assigned to iDefault .
-- **Possible Error / Status Codes:** `S_OK`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If the user has already chosen to suppress the message box, the function immediately returns the value assigned to iDefault .
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHMessageBoxCheckA(nullptr, "", "", 0U, 0, "");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -17378,15 +17378,15 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND The window handle to the message box's owner. This value can be NULL . |
-| 1 | `pszText` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that contains the message to be displayed. |
-| 2 | `pszCaption` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that contains the title of the message box. If this parameter is set to NULL , the title is set to Error! . |
-| 3 | `uType` | `std::uint32_t` | `in, opt` | `4/4B` | Type: UINT The flags that specify the contents and behavior of the message box. This function supports only a subset of the flags supported by MessageBox . |
-| 4 | `iDefault` | `std::int32_t` | `in` | `4/4B` | Type: int The value that the function returns when the user has opted not to have the message box displayed again. If the user has not opted to suppress the message box, the message box is displayed and the function ignores iDefault . |
-| 5 | `pszRegVal` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that contains a unique string value to associate with this message. |
+| 0 | `hwnd` | `HWND` | `in, opt` | `8/4B` | The window handle to the message box's owner. This value can be NULL . |
+| 1 | `pszText` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string that contains the message to be displayed. |
+| 2 | `pszCaption` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string that contains the title of the message box. If this parameter is set to NULL , the title is set to Error! . |
+| 3 | `uType` | `std::uint32_t` | `in, opt` | `4/4B` | The flags that specify the contents and behavior of the message box. This function supports only a subset of the flags supported by MessageBox . |
+| 4 | `iDefault` | `std::int32_t` | `in` | `4/4B` | The value that the function returns when the user has opted not to have the message box displayed again. If the user has not opted to suppress the message box, the message box is displayed and the function ignores iDefault . |
+| 5 | `pszRegVal` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string that contains a unique string value to associate with this message. |
 
-- **Returns:** Type: int If the user has already chosen to suppress the message box, the function immediately returns the value assigned to iDefault .
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** If the user has already chosen to suppress the message box, the function immediately returns the value assigned to iDefault .
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHMessageBoxCheckW(nullptr, L"", L"", 0U, 0, L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -17404,12 +17404,12 @@ Opens a registry value and supplies a stream that can be used to read from or wr
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY Required. The subtree, such as HKEY_LOCAL_MACHINE, that contains the value. |
-| 1 | `pszSubkey` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR Optional. Pointer to a null-terminated string that specifies the subkey that contains the value. This value can be NULL . |
-| 2 | `pszValue` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR Pointer to a null-terminated string that specifies the value to be accessed. This value can be NULL . |
-| 3 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The type of access for the stream. This can be one of the following values: STGM_READ Open the stream for reading. STGM_WRITE Open the stream for writing. STGM_READWRITE Open the stream for reading and writing. |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Required. The subtree, such as HKEY_LOCAL_MACHINE, that contains the value. |
+| 1 | `pszSubkey` | `const char*` | `in, opt` | `8/4B` | Optional. Pointer to a null-terminated string that specifies the subkey that contains the value. This value can be NULL . |
+| 2 | `pszValue` | `const char*` | `in, opt` | `8/4B` | Pointer to a null-terminated string that specifies the value to be accessed. This value can be NULL . |
+| 3 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | The type of access for the stream. This can be one of the following values: STGM_READ Open the stream for reading. STGM_WRITE Open the stream for writing. STGM_READWRITE Open the stream for reading and writing. |
 
-- **Returns:** Type: IStream * Returns an IStream interface pointer if successful; otherwise, NULL .
+- **Returns:** Returns an IStream interface pointer if successful; otherwise, NULL .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHOpenRegStream2A(nullptr, "", "", 0U);
@@ -17429,12 +17429,12 @@ Opens a registry value and supplies a stream that can be used to read from or wr
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY Required. The subtree, such as HKEY_LOCAL_MACHINE, that contains the value. |
-| 1 | `pszSubkey` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR Optional. Pointer to a null-terminated string that specifies the subkey that contains the value. This value can be NULL . |
-| 2 | `pszValue` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR Pointer to a null-terminated string that specifies the value to be accessed. This value can be NULL . |
-| 3 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The type of access for the stream. This can be one of the following values: STGM_READ Open the stream for reading. |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Required. The subtree, such as HKEY_LOCAL_MACHINE, that contains the value. |
+| 1 | `pszSubkey` | `const wchar_t*` | `in, opt` | `8/4B` | Optional. Pointer to a null-terminated string that specifies the subkey that contains the value. This value can be NULL . |
+| 2 | `pszValue` | `const wchar_t*` | `in, opt` | `8/4B` | Pointer to a null-terminated string that specifies the value to be accessed. This value can be NULL . |
+| 3 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | The type of access for the stream. This can be one of the following values: STGM_READ Open the stream for reading. |
 
-- **Returns:** Type: IStream * Returns an IStream interface pointer if successful; otherwise, NULL .
+- **Returns:** Returns an IStream interface pointer if successful; otherwise, NULL .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHOpenRegStream2W(nullptr, L"", L"", 0U);
@@ -17445,7 +17445,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `788` | **RVA:** `0x198B0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-shopenregstreama)
 
-Deprecated. Opens a registry value and supplies a stream that can be used to read from or write to the value. Note This function has been replaced by SHOpenRegStream2 . It is recommended that you use SHOpenRegStream2 at all times.
+Opens a registry value and supplies a stream that can be used to read from or write to the value. Note This function has been replaced by SHOpenRegStream2 . It is recommended that you use SHOpenRegStream2 at all times.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!SHOpenRegStreamA`
@@ -17453,12 +17453,12 @@ Deprecated. Opens a registry value and supplies a stream that can be used to rea
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY Required. The subtree, such as HKEY_LOCAL_MACHINE, that contains the value. |
-| 1 | `pszSubkey` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR Optional. Pointer to a null-terminated string that specifies the subkey that contains the value. This value can be NULL . |
-| 2 | `pszValue` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR Pointer to a null-terminated string that specifies the value to be accessed. This value can be NULL . |
-| 3 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The type of access for the stream. This can be one of the following values: STGM_READ Open the stream for reading. STGM_WRITE Open the stream for writing. STGM_READWRITE Open the stream for both reading and writing. |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Required. The subtree, such as HKEY_LOCAL_MACHINE, that contains the value. |
+| 1 | `pszSubkey` | `const char*` | `in, opt` | `8/4B` | Optional. Pointer to a null-terminated string that specifies the subkey that contains the value. This value can be NULL . |
+| 2 | `pszValue` | `const char*` | `in, opt` | `8/4B` | Pointer to a null-terminated string that specifies the value to be accessed. This value can be NULL . |
+| 3 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | The type of access for the stream. This can be one of the following values: STGM_READ Open the stream for reading. STGM_WRITE Open the stream for writing. STGM_READWRITE Open the stream for both reading and writing. |
 
-- **Returns:** Type: IStream * Returns an IStream interface pointer if successful; otherwise, NULL .
+- **Returns:** Returns an IStream interface pointer if successful; otherwise, NULL .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHOpenRegStreamA(nullptr, "", "", 0U);
@@ -17469,7 +17469,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `789` | **RVA:** `0x198D0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-shopenregstreamw)
 
-Deprecated. Opens a registry value and supplies a stream that can be used to read from or write to the value. Note This function has been replaced by SHOpenRegStream2 . It is recommended that you use SHOpenRegStream2 at all times.
+Opens a registry value and supplies a stream that can be used to read from or write to the value. Note This function has been replaced by SHOpenRegStream2 . It is recommended that you use SHOpenRegStream2 at all times.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!SHOpenRegStreamW`
@@ -17477,12 +17477,12 @@ Deprecated. Opens a registry value and supplies a stream that can be used to rea
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY Required. The subtree, such as HKEY_LOCAL_MACHINE, that contains the value. |
-| 1 | `pszSubkey` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR Optional. Pointer to a null-terminated string that specifies the subkey that contains the value. This value can be NULL . |
-| 2 | `pszValue` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR Pointer to a null-terminated string that specifies the value to be accessed. This value can be NULL . |
-| 3 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The type of access for the stream. This can be one of the following values: STGM_READ Open the stream for reading. |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Required. The subtree, such as HKEY_LOCAL_MACHINE, that contains the value. |
+| 1 | `pszSubkey` | `const wchar_t*` | `in, opt` | `8/4B` | Optional. Pointer to a null-terminated string that specifies the subkey that contains the value. This value can be NULL . |
+| 2 | `pszValue` | `const wchar_t*` | `in, opt` | `8/4B` | Pointer to a null-terminated string that specifies the value to be accessed. This value can be NULL . |
+| 3 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | The type of access for the stream. This can be one of the following values: STGM_READ Open the stream for reading. |
 
-- **Returns:** Type: IStream * Returns an IStream interface pointer if successful; otherwise, NULL .
+- **Returns:** Returns an IStream interface pointer if successful; otherwise, NULL .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHOpenRegStreamW(nullptr, L"", L"", 0U);
@@ -17498,7 +17498,7 @@ Routine `SHPackDispParamsV` in the Shell Lightweight Utility library (`shlwapi.d
 - **Internal Behavior / Modes:** Dispatches `switch (v9)` across 3 case(s) (incl. `9`, `13`, `11`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`
 - **Callers (3 across corpus):** `explorerframe!DoInvokeParamHelper`, `shlwapi!IConnectionPoint_InvokeParamV`, `shlwapi!SHPackDispParams`
-- **Signature:** `std::int32_t CBNT_WINAPI SHPackDispParamsV(std::uintptr_t contextValue, void* dst, std::uint32_t flags, std::uint16_t* va)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHPackDispParamsV(std::uintptr_t shellState, void* dst, std::uint32_t flags, std::uint16_t* va)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17508,7 +17508,7 @@ Routine `SHPackDispParamsV` in the Shell Lightweight Utility library (`shlwapi.d
 | 3 | `va` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for va. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHPackDispParamsV(0ULL, nullptr, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -17531,7 +17531,7 @@ Routine `SHPinDllOfCLSID` in the Shell Lightweight Utility library (`shlwapi.dll
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HMODULE`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `S_OK`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_SOME_NOT_MAPPED`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_SOME_NOT_MAPPED`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHPinDllOfCLSID(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -17596,14 +17596,14 @@ Retrieves information about a specified registry key. In `shlwapi.dll`, it accep
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
-| 1 | `pcSubKeys` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD The address of a DWORD that receives the number of subkeys under the specified key. |
-| 2 | `pcchMaxSubKeyLen` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD The address of a DWORD that receives the number of characters in the name of the subkey with the largest name. |
-| 3 | `pcValues` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD The address of a DWORD that receives the number of values under the specified key. |
-| 4 | `pcchMaxValueNameLen` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD The address of a DWORD that receives the number of characters in the name of the value with the largest name. |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
+| 1 | `pcSubKeys` | `std::uint32_t*` | `out, opt` | `8/4B` | The address of a DWORD that receives the number of subkeys under the specified key. |
+| 2 | `pcchMaxSubKeyLen` | `std::uint32_t*` | `out, opt` | `8/4B` | The address of a DWORD that receives the number of characters in the name of the subkey with the largest name. |
+| 3 | `pcValues` | `std::uint32_t*` | `out, opt` | `8/4B` | The address of a DWORD that receives the number of values under the specified key. |
+| 4 | `pcchMaxValueNameLen` | `std::uint32_t*` | `out, opt` | `8/4B` | The address of a DWORD that receives the number of characters in the name of the value with the largest name. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 std::uint32_t pcSubKeysVal{};
 std::uint32_t pcchMaxSubKeyLenVal{};
@@ -17626,14 +17626,14 @@ Retrieves information about a specified registry key. In `shlwapi.dll`, it accep
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
-| 1 | `pcSubKeys` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD The address of a DWORD that receives the number of subkeys under the specified key. |
-| 2 | `pcchMaxSubKeyLen` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD The address of a DWORD that receives the number of characters in the name of the subkey with the largest name. |
-| 3 | `pcValues` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD The address of a DWORD that receives the number of values under the specified key. |
-| 4 | `pcchMaxValueNameLen` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD The address of a DWORD that receives the number of characters in the name of the value with the largest name. |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
+| 1 | `pcSubKeys` | `std::uint32_t*` | `out, opt` | `8/4B` | The address of a DWORD that receives the number of subkeys under the specified key. |
+| 2 | `pcchMaxSubKeyLen` | `std::uint32_t*` | `out, opt` | `8/4B` | The address of a DWORD that receives the number of characters in the name of the subkey with the largest name. |
+| 3 | `pcValues` | `std::uint32_t*` | `out, opt` | `8/4B` | The address of a DWORD that receives the number of values under the specified key. |
+| 4 | `pcchMaxValueNameLen` | `std::uint32_t*` | `out, opt` | `8/4B` | The address of a DWORD that receives the number of characters in the name of the value with the largest name. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 std::uint32_t pcSubKeysVal{};
 std::uint32_t pcchMaxSubKeyLenVal{};
@@ -17655,15 +17655,15 @@ Opens a registry key and queries it for a specific value. In `shlwapi.dll`, it a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
-| 1 | `pszValue` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The address of the null -terminated string that contains the name of the value to be queried. |
-| 2 | `pdwReserved` | `std::uint32_t*` | `in` | `8/4B` | Type: LPDWORD Reserved. Must be NULL . |
-| 3 | `pdwType` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD The address of the variable that receives the key's value type. For more information, see Registry Data Types . |
-| 4 | `pvData` | `void*` | `out, opt` | `8/4B` | Type: LPVOID The address of the buffer that receives the value's data. This parameter can be NULL if the data is not required. |
-| 5 | `pcbData` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: LPDWORD The address of the variable that specifies the size, in bytes, of the buffer pointed to by the pvData parameter. When the function returns, this variable contains the size of the data copied to pvData . |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
+| 1 | `pszValue` | `const char*` | `in, opt` | `8/4B` | The address of the null -terminated string that contains the name of the value to be queried. |
+| 2 | `pdwReserved` | `std::uint32_t*` | `out` | `8/4B` | Reserved. Must be NULL . |
+| 3 | `pdwType` | `std::uint32_t*` | `out, opt` | `8/4B` | The address of the variable that receives the key's value type. For more information, see Registry Data Types . |
+| 4 | `pvData` | `void*` | `out, opt` | `8/4B` | The address of the buffer that receives the value's data. This parameter can be NULL if the data is not required. |
+| 5 | `pcbData` | `std::uint32_t*` | `inout, opt` | `8/4B` | The address of the variable that specifies the size, in bytes, of the buffer pointed to by the pvData parameter. When the function returns, this variable contains the size of the data copied to pvData . |
 
-- **Returns:** Type: DWORD Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 std::uint32_t pdwReservedVal{};
 std::uint32_t pdwTypeVal{};
@@ -17685,15 +17685,15 @@ Opens a registry key and queries it for a specific value. In `shlwapi.dll`, it a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
-| 1 | `pszValue` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The address of the null -terminated string that contains the name of the value to be queried. |
-| 2 | `pdwReserved` | `std::uint32_t*` | `in` | `8/4B` | Type: LPDWORD Reserved. Must be NULL . |
-| 3 | `pdwType` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD The address of the variable that receives the key's value type. For more information, see Registry Data Types . |
-| 4 | `pvData` | `void*` | `out, opt` | `8/4B` | Type: LPVOID The address of the buffer that receives the value's data. This parameter can be NULL if the data is not required. |
-| 5 | `pcbData` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: LPDWORD The address of the variable that specifies the size, in bytes, of the buffer pointed to by the pvData parameter. |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
+| 1 | `pszValue` | `const wchar_t*` | `in, opt` | `8/4B` | The address of the null -terminated string that contains the name of the value to be queried. |
+| 2 | `pdwReserved` | `std::uint32_t*` | `out` | `8/4B` | Reserved. Must be NULL . |
+| 3 | `pdwType` | `std::uint32_t*` | `out, opt` | `8/4B` | The address of the variable that receives the key's value type. For more information, see Registry Data Types . |
+| 4 | `pvData` | `void*` | `out, opt` | `8/4B` | The address of the buffer that receives the value's data. This parameter can be NULL if the data is not required. |
+| 5 | `pcbData` | `std::uint32_t*` | `inout, opt` | `8/4B` | The address of the variable that specifies the size, in bytes, of the buffer pointed to by the pvData parameter. |
 
-- **Returns:** Type: DWORD Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 std::uint32_t pdwReservedVal{};
 std::uint32_t pdwTypeVal{};
@@ -17716,10 +17716,10 @@ Closes a handle to a user-specific registry subkey in a user-specific subtree (H
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hUSKey` | `void*` | `in` | `8/4B` | Type: HUSKEY A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
+| 0 | `hUSKey` | `void*` | `in` | `8/4B` | A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. Use FormatMessage with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `STATUS_SINGLE_STEP`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. Use FormatMessage with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `STATUS_SINGLE_STEP`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegCloseUSKey(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -17738,14 +17738,14 @@ Creates or opens a registry subkey in a user-specific subtree (HKEY_CURRENT_USER
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that contains the subkey to be created or opened. If a value with this name is already present in the subkey, it will be opened. |
-| 1 | `samDesired` | `std::uint32_t` | `in` | `4/4B` | Type: REGSAM The desired security access. For more information on security access, see REGSAM . |
-| 2 | `hRelativeUSKey` | `void*` | `in, opt` | `8/4B` | Type: HUSKEY The key to be used as a base for relative paths. If pszPath is a relative path, the key it specifies will be relative to hRelativeUSKey . |
-| 3 | `phNewUSKey` | `void*` | `out` | `8/4B` | Type: PHUSKEY A pointer to an HUSKEY that will receive the handle to the new key. |
-| 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The base key under which the key should be opened. This can be one or more of the following values. |
+| 0 | `pszPath` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string that contains the subkey to be created or opened. If a value with this name is already present in the subkey, it will be opened. |
+| 1 | `samDesired` | `std::uint32_t` | `in` | `4/4B` | The desired security access. For more information on security access, see REGSAM . |
+| 2 | `hRelativeUSKey` | `void*` | `in, opt` | `8/4B` | The key to be used as a base for relative paths. If pszPath is a relative path, the key it specifies will be relative to hRelativeUSKey . |
+| 3 | `phNewUSKey` | `void*` | `out` | `8/4B` | A pointer to an HUSKEY that will receive the handle to the new key. |
+| 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | The base key under which the key should be opened. This can be one or more of the following values. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegCreateUSKeyA("", 0U, nullptr, nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -17766,13 +17766,13 @@ Creates or opens a registry subkey in a user-specific subtree (HKEY_CURRENT_USER
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pwzPath` | `const wchar_t*` | `in` | `8/4B` | TBD |
-| 1 | `samDesired` | `std::uint32_t` | `in` | `4/4B` | Type: REGSAM The desired security access. For more information on security access, see REGSAM . |
-| 2 | `hRelativeUSKey` | `void*` | `in, opt` | `8/4B` | Type: HUSKEY The key to be used as a base for relative paths. If pszPath is a relative path, the key it specifies will be relative to hRelativeUSKey . |
-| 3 | `phNewUSKey` | `void*` | `out` | `8/4B` | Type: PHUSKEY A pointer to an HUSKEY that will receive the handle to the new key. |
-| 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The base key under which the key should be opened. This can be one or more of the following values. |
+| 1 | `samDesired` | `std::uint32_t` | `in` | `4/4B` | The desired security access. For more information on security access, see REGSAM . |
+| 2 | `hRelativeUSKey` | `void*` | `in, opt` | `8/4B` | The key to be used as a base for relative paths. If pszPath is a relative path, the key it specifies will be relative to hRelativeUSKey . |
+| 3 | `phNewUSKey` | `void*` | `out` | `8/4B` | A pointer to an HUSKEY that will receive the handle to the new key. |
+| 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | The base key under which the key should be opened. This can be one or more of the following values. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegCreateUSKeyW(L"", 0U, nullptr, nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -17791,12 +17791,12 @@ Deletes an empty registry subkey in a user-specific subtree (HKEY_CURRENT_USER o
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hUSKey` | `void*` | `in` | `8/4B` | Type: HUSKEY A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
-| 1 | `pszSubKey` | `const char*` | `in` | `8/4B` | Type: LPCSTR A pointer to the null-terminated string that specifies the empty user-defined registry subkey to be deleted. |
-| 2 | `delRegFlags` | `std::uint32_t` | `in` | `4/4B` | Type: SHREGDEL_FLAGS One of the SHREGDEL_FLAGS that specifies from which base key the subkey will be deleted. |
+| 0 | `hUSKey` | `void*` | `in` | `8/4B` | A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
+| 1 | `pszSubKey` | `const char*` | `in` | `8/4B` | A pointer to the null-terminated string that specifies the empty user-defined registry subkey to be deleted. |
+| 2 | `delRegFlags` | `std::uint32_t` | `in` | `4/4B` | One of the SHREGDEL_FLAGS that specifies from which base key the subkey will be deleted. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegDeleteEmptyUSKeyA(nullptr, "", 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -17814,12 +17814,12 @@ Deletes an empty registry subkey in a user-specific subtree (HKEY_CURRENT_USER o
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hUSKey` | `void*` | `in` | `8/4B` | Type: HUSKEY A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
+| 0 | `hUSKey` | `void*` | `in` | `8/4B` | A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
 | 1 | `pwzSubKey` | `const wchar_t*` | `in` | `8/4B` | TBD |
-| 2 | `delRegFlags` | `std::uint32_t` | `in` | `4/4B` | Type: SHREGDEL_FLAGS One of the SHREGDEL_FLAGS that specifies from which base key the subkey will be deleted. - pszSubKey [in] Type: LPCSTR A pointer to the null-terminated string that specifies the empty user-defined registry subkey to be deleted. |
+| 2 | `delRegFlags` | `std::uint32_t` | `in` | `4/4B` | One of the SHREGDEL_FLAGS that specifies from which base key the subkey will be deleted. - pszSubKey [in] Type: LPCSTR A pointer to the null-terminated string that specifies the empty user-defined registry subkey to be deleted. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegDeleteEmptyUSKeyW(nullptr, L"", 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -17838,12 +17838,12 @@ Deletes a registry subkey value in a user-specific subtree (HKEY_CURRENT_USER or
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hUSKey` | `void*` | `in` | `8/4B` | Type: HUSKEY A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
-| 1 | `pszValue` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to the null-terminated string that names the value to remove. |
-| 2 | `delRegFlags` | `std::uint32_t` | `in` | `4/4B` | Type: SHREGDEL_FLAGS One of the SHREGDEL_FLAGS that specifies from which base key the value will be deleted. |
+| 0 | `hUSKey` | `void*` | `in` | `8/4B` | A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
+| 1 | `pszValue` | `const char*` | `in` | `8/4B` | A pointer to the null-terminated string that names the value to remove. |
+| 2 | `delRegFlags` | `std::uint32_t` | `in` | `4/4B` | One of the SHREGDEL_FLAGS that specifies from which base key the value will be deleted. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegDeleteUSValueA(nullptr, "", 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -17861,12 +17861,12 @@ Deletes a registry subkey value in a user-specific subtree (HKEY_CURRENT_USER or
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hUSKey` | `void*` | `in` | `8/4B` | Type: HUSKEY A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
+| 0 | `hUSKey` | `void*` | `in` | `8/4B` | A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
 | 1 | `pwzValue` | `const wchar_t*` | `in` | `8/4B` | TBD |
-| 2 | `delRegFlags` | `std::uint32_t` | `in` | `4/4B` | Type: SHREGDEL_FLAGS One of the SHREGDEL_FLAGS that specifies from which base key the value will be deleted. - pszValue [in] Type: LPCTSTR A pointer to the null-terminated string that names the value to remove. |
+| 2 | `delRegFlags` | `std::uint32_t` | `in` | `4/4B` | One of the SHREGDEL_FLAGS that specifies from which base key the value will be deleted. - pszValue [in] Type: LPCTSTR A pointer to the null-terminated string that names the value to remove. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegDeleteUSValueW(nullptr, L"", 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -17884,9 +17884,9 @@ Duplicates a registry key's HKEY handle. In `shlwapi.dll`, it accepts 1 paramete
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY The HKEY handle to be duplicated. |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | The HKEY handle to be duplicated. |
 
-- **Returns:** Type: HKEY Returns a duplicate of the handle specified in hkey .
+- **Returns:** Returns a duplicate of the handle specified in hkey .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegDuplicateHKey(nullptr);
@@ -17906,14 +17906,14 @@ Enumerates the subkeys of a registry subkey in a user-specific subtree (HKEY_CUR
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hUSKey` | `void*` | `in` | `8/4B` | Type: HUSKEY A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
-| 1 | `dwIndex` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The index of the subkey to retrieve. This parameter should be zero for the first call and incremented for subsequent calls. |
-| 2 | `pszName` | `char*` | `out` | `8/4B` | Type: LPTSTR A pointer to a character buffer that receives the enumerated key name. |
-| 3 | `pcchName` | `std::uint32_t*` | `inout` | `8/4B` | Type: LPDWORD A pointer to a DWORD that, on entry, contains the size of the buffer at pszName , in characters. On exit, this contains the number of characters that were copied to pszName . |
-| 4 | `enumRegFlags` | `std::uint32_t` | `in` | `4/4B` | Type: SHREGENUM_FLAGS A SHREGENUM_FLAGS that specifies the base key in which the enumeration should take place. |
+| 0 | `hUSKey` | `void*` | `in` | `8/4B` | A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
+| 1 | `dwIndex` | `std::uint32_t` | `in` | `4/4B` | The index of the subkey to retrieve. This parameter should be zero for the first call and incremented for subsequent calls. |
+| 2 | `pszName` | `char*` | `out` | `8/4B` | A pointer to a character buffer that receives the enumerated key name. |
+| 3 | `pcchName` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that, on entry, contains the size of the buffer at pszName , in characters. On exit, this contains the number of characters that were copied to pszName . |
+| 4 | `enumRegFlags` | `std::uint32_t` | `in` | `4/4B` | A SHREGENUM_FLAGS that specifies the base key in which the enumeration should take place. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 char pszNameBuf[64]{};
 std::uint32_t pcchNameVal{};
@@ -17935,14 +17935,14 @@ Enumerates the subkeys of a registry subkey in a user-specific subtree (HKEY_CUR
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hUSKey` | `void*` | `in` | `8/4B` | Type: HUSKEY A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
-| 1 | `dwIndex` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The index of the subkey to retrieve. This parameter should be zero for the first call and incremented for subsequent calls. |
+| 0 | `hUSKey` | `void*` | `in` | `8/4B` | A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
+| 1 | `dwIndex` | `std::uint32_t` | `in` | `4/4B` | The index of the subkey to retrieve. This parameter should be zero for the first call and incremented for subsequent calls. |
 | 2 | `pwzName` | `wchar_t*` | `in` | `8/4B` | TBD |
-| 3 | `pcchName` | `std::uint32_t*` | `inout` | `8/4B` | Type: LPDWORD A pointer to a DWORD that, on entry, contains the size of the buffer at pszName , in characters. On exit, this contains the number of characters that were copied to pszName . |
-| 4 | `enumRegFlags` | `std::uint32_t` | `in` | `4/4B` | Type: SHREGENUM_FLAGS A SHREGENUM_FLAGS that specifies the base key in which the enumeration should take place. - pszName [out] Type: LPTSTR A pointer to a character buffer that receives the enumerated key name. |
+| 3 | `pcchName` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that, on entry, contains the size of the buffer at pszName , in characters. On exit, this contains the number of characters that were copied to pszName . |
+| 4 | `enumRegFlags` | `std::uint32_t` | `in` | `4/4B` | A SHREGENUM_FLAGS that specifies the base key in which the enumeration should take place. - pszName [out] Type: LPTSTR A pointer to a character buffer that receives the enumerated key name. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t pwzNameBuf[64]{};
 std::uint32_t pcchNameVal{};
@@ -17963,17 +17963,17 @@ Enumerates the values of the specified registry subkey in a user-specific subtre
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hUSkey` | `void*` | `in` | `8/4B` | Type: HUSKEY A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
-| 1 | `dwIndex` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The index of the value to retrieve. This parameter should be zero for the first call and incremented for subsequent calls. |
-| 2 | `pszValueName` | `char*` | `out` | `8/4B` | Type: LPTSTR A pointer to a character buffer that receives the enumerated value name. The size of this buffer is specified in pcchValueNameLen . |
-| 3 | `pcchValueName` | `std::uint32_t*` | `inout` | `8/4B` | Type: LPDWORD A pointer to a DWORD that, on entry, contains the size of the buffer at pszValueName , in characters. On exit, this contains the number of characters that were copied to pszValueName . |
-| 4 | `pdwType` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD A pointer to a DWORD that receives the data type of the value. These are the same values as those described under the lpType parameter of RegEnumValue . |
-| 5 | `pvData` | `void*` | `out, opt` | `8/4B` | Type: void* A pointer to a buffer that receives the data for the value entry. The size of this buffer is specified in pcbData . This parameter can be NULL if the data is not required. |
-| 6 | `pcbData` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: LPDWORD A pointer to a DWORD that, on entry, contains the size of the buffer at pvData . On exit, this contains the number of bytes that were copied to pvData . |
-| 7 | `enumRegFlags` | `std::uint32_t` | `in` | `4/4B` | Type: SHREGENUM_FLAGS One of the SHREGENUM_FLAGS that specifies the base key in which the enumeration should take place. |
+| 0 | `hUSkey` | `void*` | `in` | `8/4B` | A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
+| 1 | `dwIndex` | `std::uint32_t` | `in` | `4/4B` | The index of the value to retrieve. This parameter should be zero for the first call and incremented for subsequent calls. |
+| 2 | `pszValueName` | `char*` | `out` | `8/4B` | A pointer to a character buffer that receives the enumerated value name. The size of this buffer is specified in pcchValueNameLen . |
+| 3 | `pcchValueName` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that, on entry, contains the size of the buffer at pszValueName , in characters. On exit, this contains the number of characters that were copied to pszValueName . |
+| 4 | `pdwType` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a DWORD that receives the data type of the value. These are the same values as those described under the lpType parameter of RegEnumValue . |
+| 5 | `pvData` | `void*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the data for the value entry. The size of this buffer is specified in pcbData . This parameter can be NULL if the data is not required. |
+| 6 | `pcbData` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a DWORD that, on entry, contains the size of the buffer at pvData . On exit, this contains the number of bytes that were copied to pvData . |
+| 7 | `enumRegFlags` | `std::uint32_t` | `in` | `4/4B` | One of the SHREGENUM_FLAGS that specifies the base key in which the enumeration should take place. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 char pszValueNameBuf[64]{};
 std::uint32_t pcchValueNameVal{};
@@ -17996,17 +17996,17 @@ Enumerates the values of the specified registry subkey in a user-specific subtre
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hUSkey` | `void*` | `in` | `8/4B` | Type: HUSKEY A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
-| 1 | `dwIndex` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The index of the value to retrieve. This parameter should be zero for the first call and incremented for subsequent calls. |
-| 2 | `pszValueName` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR A pointer to a character buffer that receives the enumerated value name. The size of this buffer is specified in pcchValueNameLen . |
-| 3 | `pcchValueName` | `std::uint32_t*` | `inout` | `8/4B` | Type: LPDWORD A pointer to a DWORD that, on entry, contains the size of the buffer at pszValueName , in characters. On exit, this contains the number of characters that were copied to pszValueName . |
-| 4 | `pdwType` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD A pointer to a DWORD that receives the data type of the value. These are the same values as those described under the lpType parameter of RegEnumValue . |
-| 5 | `pvData` | `void*` | `out, opt` | `8/4B` | Type: void* A pointer to a buffer that receives the data for the value entry. The size of this buffer is specified in pcbData . This parameter can be NULL if the data is not required. |
-| 6 | `pcbData` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: LPDWORD A pointer to a DWORD that, on entry, contains the size of the buffer at pvData . On exit, this contains the number of bytes that were copied to pvData . |
-| 7 | `enumRegFlags` | `std::uint32_t` | `in` | `4/4B` | Type: SHREGENUM_FLAGS One of the SHREGENUM_FLAGS that specifies the base key in which the enumeration should take place. |
+| 0 | `hUSkey` | `void*` | `in` | `8/4B` | A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
+| 1 | `dwIndex` | `std::uint32_t` | `in` | `4/4B` | The index of the value to retrieve. This parameter should be zero for the first call and incremented for subsequent calls. |
+| 2 | `pszValueName` | `wchar_t*` | `out` | `8/4B` | A pointer to a character buffer that receives the enumerated value name. The size of this buffer is specified in pcchValueNameLen . |
+| 3 | `pcchValueName` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that, on entry, contains the size of the buffer at pszValueName , in characters. On exit, this contains the number of characters that were copied to pszValueName . |
+| 4 | `pdwType` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a DWORD that receives the data type of the value. These are the same values as those described under the lpType parameter of RegEnumValue . |
+| 5 | `pvData` | `void*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the data for the value entry. The size of this buffer is specified in pcbData . This parameter can be NULL if the data is not required. |
+| 6 | `pcbData` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a DWORD that, on entry, contains the size of the buffer at pvData . On exit, this contains the number of bytes that were copied to pvData . |
+| 7 | `enumRegFlags` | `std::uint32_t` | `in` | `4/4B` | One of the SHREGENUM_FLAGS that specifies the base key in which the enumeration should take place. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_NOT_OWNER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_NOT_OWNER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t pszValueNameBuf[64]{};
 std::uint32_t pcchValueNameVal{};
@@ -18030,13 +18030,13 @@ Retrieves a Boolean value from a registry subkey in a user-specific subtree (HKE
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszSubKey` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string with the name of the subkey relative to HKEY_LOCAL_MACHINE and HKEY_CURRENT_USER . For example, "Software\MyCompany\MyProduct". |
-| 1 | `pszValue` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that specifies the name of the value. This value can be NULL . |
-| 2 | `fIgnoreHKCU` | `std::int32_t` | `in` | `4/4B` | Type: BOOL A variable that specifies which key to look under. When set to TRUE , SHRegGetUSValue ignores HKEY_CURRENT_USER and returns a value from HKEY_LOCAL_MACHINE . |
-| 3 | `fDefault` | `std::int32_t` | `in` | `4/4B` | Type: BOOL A value that is returned if there is no registry value. |
+| 0 | `pszSubKey` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string with the name of the subkey relative to HKEY_LOCAL_MACHINE and HKEY_CURRENT_USER . For example, "Software\MyCompany\MyProduct". |
+| 1 | `pszValue` | `const char*` | `in, opt` | `8/4B` | A pointer to a null-terminated string that specifies the name of the value. This value can be NULL . |
+| 2 | `fIgnoreHKCU` | `std::int32_t` | `in` | `4/4B` | A variable that specifies which key to look under. When set to TRUE , SHRegGetUSValue ignores HKEY_CURRENT_USER and returns a value from HKEY_LOCAL_MACHINE . |
+| 3 | `fDefault` | `std::int32_t` | `in` | `4/4B` | A value that is returned if there is no registry value. |
 
-- **Returns:** Type: BOOL Returns either the value from the registry, or fDefault if none is found.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Returns:** Returns either the value from the registry, or fDefault if none is found.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegGetBoolUSValueA("", "", 0, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -18056,13 +18056,13 @@ Retrieves a Boolean value from a registry subkey in a user-specific subtree (HKE
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszSubKey` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string with the name of the subkey relative to HKEY_LOCAL_MACHINE and HKEY_CURRENT_USER . For example, "Software\MyCompany\MyProduct". |
-| 1 | `pszValue` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that specifies the name of the value. This value can be NULL . |
-| 2 | `fIgnoreHKCU` | `std::int32_t` | `in` | `4/4B` | Type: BOOL A variable that specifies which key to look under. When set to TRUE , SHRegGetUSValue ignores HKEY_CURRENT_USER and returns a value from HKEY_LOCAL_MACHINE . |
-| 3 | `fDefault` | `std::int32_t` | `in` | `4/4B` | Type: BOOL A value that is returned if there is no registry value. |
+| 0 | `pszSubKey` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string with the name of the subkey relative to HKEY_LOCAL_MACHINE and HKEY_CURRENT_USER . For example, "Software\MyCompany\MyProduct". |
+| 1 | `pszValue` | `const wchar_t*` | `in, opt` | `8/4B` | A pointer to a null-terminated string that specifies the name of the value. This value can be NULL . |
+| 2 | `fIgnoreHKCU` | `std::int32_t` | `in` | `4/4B` | A variable that specifies which key to look under. When set to TRUE , SHRegGetUSValue ignores HKEY_CURRENT_USER and returns a value from HKEY_LOCAL_MACHINE . |
+| 3 | `fDefault` | `std::int32_t` | `in` | `4/4B` | A value that is returned if there is no registry value. |
 
-- **Returns:** Type: BOOL Returns either the value from the registry, or fDefault if none is found.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
+- **Returns:** Returns either the value from the registry, or fDefault if none is found.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegGetBoolUSValueW(L"", L"", 0, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -18072,7 +18072,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `630` | **RVA:** `0x14680` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-shreggetboolvaluefromhkcuhklm)
 
-[This function is no longer supported.] Evaluates a registry key value and returns a boolean value that reflects whether the value exists and the expected state matches the actual state.
+Evaluates a registry key value and returns a boolean value that reflects whether the value exists and the expected state matches the actual state.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!SHRegGetBoolValueFromHKCUHKLM`
@@ -18081,11 +18081,11 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszKey` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR A pointer to a null-terminated Unicode string that specifies the path to the key to be checked. |
-| 1 | `pszValue` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR A pointer to a null-terminated Unicode string that specifies the value to be evaluated. |
-| 2 | `fDefault` | `std::int32_t` | `in` | `4/4B` | Type: BOOL The expected state of the evaluation, as defined by the calling function. |
+| 0 | `pszKey` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated Unicode string that specifies the path to the key to be checked. |
+| 1 | `pszValue` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated Unicode string that specifies the value to be evaluated. |
+| 2 | `fDefault` | `std::int32_t` | `in` | `4/4B` | The expected state of the evaluation, as defined by the calling function. |
 
-- **Returns:** Type: BOOL TRUE if the evaluation matches the fDefault value; otherwise, FALSE .
+- **Returns:** TRUE if the evaluation matches the fDefault value; otherwise, FALSE .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegGetBoolValueFromHKCUHKLM(L"", L"", 0);
@@ -18104,11 +18104,11 @@ Reads a numeric string value from the registry and converts it to an integer.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hk` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to the registry key that specifies the value to be read. |
-| 1 | `pwzKey` | `const wchar_t*` | `in` | `8/4B` | Type: LPCWSTR A pointer to a string value that specifies the name of the value to be read. The string must be null-terminated. |
-| 2 | `iDefault` | `std::int32_t` | `in` | `4/4B` | Type: int An int that specifies the value returned if the registry value cannot be retrieved successfully. |
+| 0 | `hk` | `HKEY` | `in` | `8/4B` | A handle to the registry key that specifies the value to be read. |
+| 1 | `pwzKey` | `const wchar_t*` | `in` | `8/4B` | A pointer to a string value that specifies the name of the value to be read. The string must be null-terminated. |
+| 2 | `iDefault` | `std::int32_t` | `in` | `4/4B` | An int that specifies the value returned if the registry value cannot be retrieved successfully. |
 
-- **Returns:** Type: int Returns the converted string as an int , or the default value specified by nDefault .
+- **Returns:** Returns the converted string as an int , or the default value specified by nDefault .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegGetIntW(nullptr, L"", 0);
@@ -18127,14 +18127,14 @@ Retrieves a file path from the registry, expanding environment variables as need
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hKey` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to a key that is currently open, or a registry root key. |
-| 1 | `pcszSubKey` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that contains the name of the subkey. |
-| 2 | `pcszValue` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that contains the name of the value that holds the unexpanded path string. |
-| 3 | `pszPath` | `char*` | `out` | `8/4B` | Type: LPTSTR A buffer to hold the expanded path. You should set the size of this buffer to MAX_PATH to ensure that it is large enough to hold the returned string. |
-| 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Reserved. |
+| 0 | `hKey` | `HKEY` | `in` | `8/4B` | A handle to a key that is currently open, or a registry root key. |
+| 1 | `pcszSubKey` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string that contains the name of the subkey. |
+| 2 | `pcszValue` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string that contains the name of the value that holds the unexpanded path string. |
+| 3 | `pszPath` | `char*` | `out` | `8/4B` | A buffer to hold the expanded path. You should set the size of this buffer to MAX_PATH to ensure that it is large enough to hold the returned string. |
+| 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a Windows error code otherwise.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a Windows error code otherwise.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 char pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegGetPathA(nullptr, "", "", pszPathBuf, 0U);
@@ -18153,14 +18153,14 @@ Retrieves a file path from the registry, expanding environment variables as need
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hKey` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to a key that is currently open, or a registry root key. |
-| 1 | `pcszSubKey` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that contains the name of the subkey. |
-| 2 | `pcszValue` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that contains the name of the value that holds the unexpanded path string. |
-| 3 | `pszPath` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR A buffer to hold the expanded path. You should set the size of this buffer to MAX_PATH to ensure that it is large enough to hold the returned string. |
-| 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Reserved. |
+| 0 | `hKey` | `HKEY` | `in` | `8/4B` | A handle to a key that is currently open, or a registry root key. |
+| 1 | `pcszSubKey` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string that contains the name of the subkey. |
+| 2 | `pcszValue` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string that contains the name of the value that holds the unexpanded path string. |
+| 3 | `pszPath` | `wchar_t*` | `out` | `8/4B` | A buffer to hold the expanded path. You should set the size of this buffer to MAX_PATH to ensure that it is large enough to hold the returned string. |
+| 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a Windows error code otherwise.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a Windows error code otherwise.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 wchar_t pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegGetPathW(nullptr, L"", L"", pszPathBuf, 0U);
@@ -18181,17 +18181,17 @@ Retrieves a value from a registry subkey in a user-specific subtree (HKEY_CURREN
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszSubKey` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string with the name of the subkey relative to HKEY_LOCAL_MACHINE and HKEY_CURRENT_USER . For example: "Software\MyCompany\MyProduct". |
-| 1 | `pszValue` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string with the name of the value. This value can be NULL . |
-| 2 | `pdwType` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: DWORD* A pointer to a DWORD that receives the type of data stored in the retrieved value. |
-| 3 | `pvData` | `void*` | `out, opt` | `8/4B` | Type: void* A pointer to a buffer that receives the value's data. |
-| 4 | `pcbData` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: DWORD* A pointer to a variable that specifies the size, in bytes, of the buffer pointed to by pvData . When SHRegGetUSValue returns, pcbData contains the size of the data copied to pvData . |
-| 5 | `fIgnoreHKCU` | `std::int32_t` | `in` | `4/4B` | Type: BOOL A variable that specifies which key to look under. When set to TRUE , SHRegGetUSValue ignores HKEY_CURRENT_USER and returns the value from the key under HKEY_LOCAL_MACHINE . |
-| 6 | `pvDefaultData` | `void*` | `in, opt` | `8/4B` | Type: void* A pointer to a buffer that receives the value's default data. |
-| 7 | `dwDefaultDataSize` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The length, in bytes, of the buffer pointed to by pvDefaultData . |
+| 0 | `pszSubKey` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string with the name of the subkey relative to HKEY_LOCAL_MACHINE and HKEY_CURRENT_USER . For example: "Software\MyCompany\MyProduct". |
+| 1 | `pszValue` | `const char*` | `in, opt` | `8/4B` | A pointer to a null-terminated string with the name of the value. This value can be NULL . |
+| 2 | `pdwType` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a DWORD that receives the type of data stored in the retrieved value. |
+| 3 | `pvData` | `void*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the value's data. |
+| 4 | `pcbData` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a variable that specifies the size, in bytes, of the buffer pointed to by pvData . When SHRegGetUSValue returns, pcbData contains the size of the data copied to pvData . |
+| 5 | `fIgnoreHKCU` | `std::int32_t` | `in` | `4/4B` | A variable that specifies which key to look under. When set to TRUE , SHRegGetUSValue ignores HKEY_CURRENT_USER and returns the value from the key under HKEY_LOCAL_MACHINE . |
+| 6 | `pvDefaultData` | `void*` | `in, opt` | `8/4B` | A pointer to a buffer that receives the value's default data. |
+| 7 | `dwDefaultDataSize` | `std::uint32_t` | `in` | `4/4B` | The length, in bytes, of the buffer pointed to by pvDefaultData . |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 std::uint32_t pdwTypeVal{};
 std::uint32_t pcbDataVal{};
@@ -18213,17 +18213,17 @@ Retrieves a value from a registry subkey in a user-specific subtree (HKEY_CURREN
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszSubKey` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string with the name of the subkey relative to HKEY_LOCAL_MACHINE and HKEY_CURRENT_USER . For example: "Software\MyCompany\MyProduct". |
-| 1 | `pszValue` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string with the name of the value. This value can be NULL . |
-| 2 | `pdwType` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: DWORD* A pointer to a DWORD that receives the type of data stored in the retrieved value. |
-| 3 | `pvData` | `void*` | `out, opt` | `8/4B` | Type: void* A pointer to a buffer that receives the value's data. |
-| 4 | `pcbData` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: DWORD* A pointer to a variable that specifies the size, in bytes, of the buffer pointed to by pvData . When SHRegGetUSValue returns, pcbData contains the size of the data copied to pvData . |
-| 5 | `fIgnoreHKCU` | `std::int32_t` | `in` | `4/4B` | Type: BOOL A variable that specifies which key to look under. When set to TRUE , SHRegGetUSValue ignores HKEY_CURRENT_USER and returns the value from the key under HKEY_LOCAL_MACHINE . |
-| 6 | `pvDefaultData` | `void*` | `in, opt` | `8/4B` | Type: void* A pointer to a buffer that receives the value's default data. |
-| 7 | `dwDefaultDataSize` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The length, in bytes, of the buffer pointed to by pvDefaultData . |
+| 0 | `pszSubKey` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string with the name of the subkey relative to HKEY_LOCAL_MACHINE and HKEY_CURRENT_USER . For example: "Software\MyCompany\MyProduct". |
+| 1 | `pszValue` | `const wchar_t*` | `in, opt` | `8/4B` | A pointer to a null-terminated string with the name of the value. This value can be NULL . |
+| 2 | `pdwType` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a DWORD that receives the type of data stored in the retrieved value. |
+| 3 | `pvData` | `void*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the value's data. |
+| 4 | `pcbData` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a variable that specifies the size, in bytes, of the buffer pointed to by pvData . When SHRegGetUSValue returns, pcbData contains the size of the data copied to pvData . |
+| 5 | `fIgnoreHKCU` | `std::int32_t` | `in` | `4/4B` | A variable that specifies which key to look under. When set to TRUE , SHRegGetUSValue ignores HKEY_CURRENT_USER and returns the value from the key under HKEY_LOCAL_MACHINE . |
+| 6 | `pvDefaultData` | `void*` | `in, opt` | `8/4B` | A pointer to a buffer that receives the value's default data. |
+| 7 | `dwDefaultDataSize` | `std::uint32_t` | `in` | `4/4B` | The length, in bytes, of the buffer pointed to by pvDefaultData . |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
 ```cpp
 std::uint32_t pdwTypeVal{};
 std::uint32_t pcbDataVal{};
@@ -18244,16 +18244,16 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `key` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
-| 1 | `subKey` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null -terminated string that specifies the relative path from hkey to the subkey to retrieve the value from. This parameter can be NULL or an empty string, in which case the data is retrieved from the hkey location. |
-| 2 | `valueName` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null -terminated string that contains the name of the value. This parameter can be NULL or an empty string, in which case the data is retrieved from the Default value. |
-| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: SRRF One or more of the SRRF flags that restricts the data to be retrieved. At least one type restriction (SRRF_RT) value must be specified. |
-| 4 | `type` | `std::uint32_t*` | `inout` | `8/4B` | Type: LPDWORD A pointer to a DWORD that receives the type of data stored in the retrieved value. |
-| 5 | `data` | `void*` | `inout` | `8/4B` | Type: LPDWORD A pointer to a DWORD that, on entry, contains the size of the destination data buffer pvData , in bytes. This value can be NULL only if pvData is NULL . On exit, pcbData points to one of these values. |
-| 6 | `dataBytes` | `std::uint32_t*` | `inout` | `8/4B` | Type: LPDWORD A pointer to a DWORD that, on entry, contains the size of the destination data buffer pvData , in bytes. This value can be NULL only if pvData is NULL . On exit, pcbData points to one of these values. |
+| 0 | `key` | `HKEY` | `in` | `8/4B` | A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
+| 1 | `subKey` | `const char*` | `in` | `8/4B` | A pointer to a null -terminated string that specifies the relative path from hkey to the subkey to retrieve the value from. This parameter can be NULL or an empty string, in which case the data is retrieved from the hkey location. |
+| 2 | `valueName` | `const char*` | `in` | `8/4B` | A pointer to a null -terminated string that contains the name of the value. This parameter can be NULL or an empty string, in which case the data is retrieved from the Default value. |
+| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | One or more of the SRRF flags that restricts the data to be retrieved. At least one type restriction (SRRF_RT) value must be specified. |
+| 4 | `type` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that receives the type of data stored in the retrieved value. |
+| 5 | `data` | `void*` | `inout` | `8/4B` | A pointer to a DWORD that, on entry, contains the size of the destination data buffer pvData , in bytes. This value can be NULL only if pvData is NULL . On exit, pcbData points to one of these values. |
+| 6 | `dataBytes` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that, on entry, contains the size of the destination data buffer pvData , in bytes. This value can be NULL only if pvData is NULL . On exit, pcbData points to one of these values. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 std::uint32_t typeVal{};
 std::uint32_t dataBytesVal{};
@@ -18265,7 +18265,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `629` | **RVA:** `0x13D80` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-shreggetvaluefromhkcuhklm)
 
-[This function is no longer supported.] Obtains specified information from the registry. This function will check HKEY_CURRENT_USER for the requested information in the specified subkey. If the information does not exist under the HKEY_CURRENT_USER subtree, the function checks the HKEY_LOCAL_MACHINE subtree for the same information.
+Obtains specified information from the registry. This function will check HKEY_CURRENT_USER for the requested information in the specified subkey. If the information does not exist under the HKEY_CURRENT_USER subtree, the function checks the HKEY_LOCAL_MACHINE subtree for the same information.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!SHRegGetValueFromHKCUHKLM`
@@ -18274,15 +18274,15 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `keyPath` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR A pointer to a null -terminated Unicode string that specifies the path to the registry key. |
-| 1 | `valueName` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR A pointer to a null -terminated Unicode string that specifies the key value. This value can be NULL , in which case data is retrieved from the Default value. |
-| 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: SRRF The SRRF flag constants. If more than one flag is used they can be combined using a bitwise OR. These flags are used to restrict the type of data returned. This value cannot be 0. |
-| 3 | `type` | `std::uint32_t*` | `out` | `8/4B` | Type: DWORD* When this function returns, contains a pointer to a DWORD which receives a code that indicates the type of data stored in the specified value. |
-| 4 | `data` | `void*` | `inout` | `8/4B` | Type: DWORD* When this function returns, contains a pointer to the size of the data, in bytes. |
-| 5 | `dataBytes` | `std::uint32_t*` | `inout` | `8/4B` | Type: DWORD* When this function returns, contains a pointer to the size of the data, in bytes. |
+| 0 | `keyPath` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null -terminated Unicode string that specifies the path to the registry key. |
+| 1 | `valueName` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null -terminated Unicode string that specifies the key value. This value can be NULL , in which case data is retrieved from the Default value. |
+| 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | The SRRF flag constants. If more than one flag is used they can be combined using a bitwise OR. These flags are used to restrict the type of data returned. This value cannot be 0. |
+| 3 | `type` | `std::uint32_t*` | `out` | `8/4B` | When this function returns, contains a pointer to a DWORD which receives a code that indicates the type of data stored in the specified value. |
+| 4 | `data` | `void*` | `inout` | `8/4B` | When this function returns, contains a pointer to the size of the data, in bytes. |
+| 5 | `dataBytes` | `std::uint32_t*` | `inout` | `8/4B` | When this function returns, contains a pointer to the size of the data, in bytes. |
 
-- **Returns:** Type: LONG If successful, this function returns ERROR_SUCCESS and all out parameters requested.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`
+- **Returns:** If successful, this function returns ERROR_SUCCESS and all out parameters requested.
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`
 ```cpp
 std::uint32_t typeVal{};
 std::uint32_t dataBytesVal{};
@@ -18303,16 +18303,16 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `key` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
-| 1 | `subKey` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null -terminated string that specifies the relative path from hkey to the subkey to retrieve the value from. This parameter can be NULL or an empty string, in which case the data is retrieved from the hkey location. |
-| 2 | `valueName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null -terminated string that contains the name of the value. This parameter can be NULL or an empty string, in which case the data is retrieved from the Default value. |
-| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: SRRF One or more of the SRRF flags that restricts the data to be retrieved. At least one type restriction (SRRF_RT) value must be specified. |
-| 4 | `type` | `std::uint32_t*` | `inout` | `8/4B` | Type: LPDWORD A pointer to a DWORD that receives the type of data stored in the retrieved value. |
-| 5 | `data` | `void*` | `inout` | `8/4B` | Type: LPDWORD A pointer to a DWORD that, on entry, contains the size of the destination data buffer pvData , in bytes. |
-| 6 | `dataBytes` | `std::uint32_t*` | `inout` | `8/4B` | Type: LPDWORD A pointer to a DWORD that, on entry, contains the size of the destination data buffer pvData , in bytes. |
+| 0 | `key` | `HKEY` | `in` | `8/4B` | A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
+| 1 | `subKey` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null -terminated string that specifies the relative path from hkey to the subkey to retrieve the value from. This parameter can be NULL or an empty string, in which case the data is retrieved from the hkey location. |
+| 2 | `valueName` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null -terminated string that contains the name of the value. This parameter can be NULL or an empty string, in which case the data is retrieved from the Default value. |
+| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | One or more of the SRRF flags that restricts the data to be retrieved. At least one type restriction (SRRF_RT) value must be specified. |
+| 4 | `type` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that receives the type of data stored in the retrieved value. |
+| 5 | `data` | `void*` | `inout` | `8/4B` | A pointer to a DWORD that, on entry, contains the size of the destination data buffer pvData , in bytes. |
+| 6 | `dataBytes` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that, on entry, contains the size of the destination data buffer pvData , in bytes. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 std::uint32_t typeVal{};
 std::uint32_t dataBytesVal{};
@@ -18333,14 +18333,14 @@ Opens a registry subkey in a user-specific subtree (HKEY_CURRENT_USER or HKEY_LO
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string with the name of the subkey. |
-| 1 | `samDesired` | `std::uint32_t` | `in` | `4/4B` | Type: REGSAM The desired security access. For more information on security access, see REGSAM . |
-| 2 | `hRelativeUSKey` | `void*` | `in, opt` | `8/4B` | Type: HUSKEY The key to be used as a base for relative paths. If pszPath is a relative path, the key it specifies will be relative to hRelativeUSKey . If pszPath is an absolute path, set hRelativeUSKey to NULL . |
-| 3 | `phNewUSKey` | `void*` | `out` | `8/4B` | Type: PHUSKEY A pointer to the handle of the opened key. |
-| 4 | `fIgnoreHKCU` | `std::int32_t` | `in` | `4/4B` | Type: BOOL The variable that specifies which key to look under. When set to TRUE , SHRegOpenUSKey ignores HKEY_CURRENT_USER and returns a value from HKEY_LOCAL_MACHINE . |
+| 0 | `pszPath` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string with the name of the subkey. |
+| 1 | `samDesired` | `std::uint32_t` | `in` | `4/4B` | The desired security access. For more information on security access, see REGSAM . |
+| 2 | `hRelativeUSKey` | `void*` | `in, opt` | `8/4B` | The key to be used as a base for relative paths. If pszPath is a relative path, the key it specifies will be relative to hRelativeUSKey . If pszPath is an absolute path, set hRelativeUSKey to NULL . |
+| 3 | `phNewUSKey` | `void*` | `out` | `8/4B` | A pointer to the handle of the opened key. |
+| 4 | `fIgnoreHKCU` | `std::int32_t` | `in` | `4/4B` | The variable that specifies which key to look under. When set to TRUE , SHRegOpenUSKey ignores HKEY_CURRENT_USER and returns a value from HKEY_LOCAL_MACHINE . |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegOpenUSKeyA("", 0U, nullptr, nullptr, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -18361,13 +18361,13 @@ Opens a registry subkey in a user-specific subtree (HKEY_CURRENT_USER or HKEY_LO
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pwzPath` | `const wchar_t*` | `in` | `8/4B` | TBD |
-| 1 | `samDesired` | `std::uint32_t` | `in` | `4/4B` | Type: REGSAM The desired security access. For more information on security access, see REGSAM . |
-| 2 | `hRelativeUSKey` | `void*` | `in, opt` | `8/4B` | Type: HUSKEY The key to be used as a base for relative paths. If pszPath is a relative path, the key it specifies will be relative to hRelativeUSKey . If pszPath is an absolute path, set hRelativeUSKey to NULL . |
-| 3 | `phNewUSKey` | `void*` | `out` | `8/4B` | Type: PHUSKEY A pointer to the handle of the opened key. |
-| 4 | `fIgnoreHKCU` | `std::int32_t` | `in` | `4/4B` | Type: BOOL The variable that specifies which key to look under. When set to TRUE , SHRegOpenUSKey ignores HKEY_CURRENT_USER and returns a value from HKEY_LOCAL_MACHINE . |
+| 1 | `samDesired` | `std::uint32_t` | `in` | `4/4B` | The desired security access. For more information on security access, see REGSAM . |
+| 2 | `hRelativeUSKey` | `void*` | `in, opt` | `8/4B` | The key to be used as a base for relative paths. If pszPath is a relative path, the key it specifies will be relative to hRelativeUSKey . If pszPath is an absolute path, set hRelativeUSKey to NULL . |
+| 3 | `phNewUSKey` | `void*` | `out` | `8/4B` | A pointer to the handle of the opened key. |
+| 4 | `fIgnoreHKCU` | `std::int32_t` | `in` | `4/4B` | The variable that specifies which key to look under. When set to TRUE , SHRegOpenUSKey ignores HKEY_CURRENT_USER and returns a value from HKEY_LOCAL_MACHINE . |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegOpenUSKeyW(L"", 0U, nullptr, nullptr, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -18386,15 +18386,15 @@ Retrieves information about a specified registry subkey in a user-specific subtr
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hUSKey` | `void*` | `in` | `8/4B` | Type: HUSKEY A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
-| 1 | `pcSubKeys` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD A pointer to a DWORD that receives the number of subkeys under the specified key. |
-| 2 | `pcchMaxSubKeyLen` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD A pointer to a DWORD that receives the number of characters in the largest subkey name. |
-| 3 | `pcValues` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD A pointer to a DWORD that receives the number of values under the specified key. |
-| 4 | `pcchMaxValueNameLen` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD A pointer to a DWORD that receives the number of characters in the largest value name. |
-| 5 | `enumRegFlags` | `std::uint32_t` | `in` | `4/4B` | Type: SHREGENUM_FLAGS One of the SHREGENUM_FLAGS that specifies the base key in which the query should take place. |
+| 0 | `hUSKey` | `void*` | `in` | `8/4B` | A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
+| 1 | `pcSubKeys` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a DWORD that receives the number of subkeys under the specified key. |
+| 2 | `pcchMaxSubKeyLen` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a DWORD that receives the number of characters in the largest subkey name. |
+| 3 | `pcValues` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a DWORD that receives the number of values under the specified key. |
+| 4 | `pcchMaxValueNameLen` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a DWORD that receives the number of characters in the largest value name. |
+| 5 | `enumRegFlags` | `std::uint32_t` | `in` | `4/4B` | One of the SHREGENUM_FLAGS that specifies the base key in which the query should take place. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t pcSubKeysVal{};
 std::uint32_t pcchMaxSubKeyLenVal{};
@@ -18418,15 +18418,15 @@ Retrieves information about a specified registry subkey in a user-specific subtr
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hUSKey` | `void*` | `in` | `8/4B` | Type: HUSKEY A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
-| 1 | `pcSubKeys` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD A pointer to a DWORD that receives the number of subkeys under the specified key. |
-| 2 | `pcchMaxSubKeyLen` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD A pointer to a DWORD that receives the number of characters in the largest subkey name. |
-| 3 | `pcValues` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD A pointer to a DWORD that receives the number of values under the specified key. |
-| 4 | `pcchMaxValueNameLen` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD A pointer to a DWORD that receives the number of characters in the largest value name. |
-| 5 | `enumRegFlags` | `std::uint32_t` | `in` | `4/4B` | Type: SHREGENUM_FLAGS One of the SHREGENUM_FLAGS that specifies the base key in which the query should take place. |
+| 0 | `hUSKey` | `void*` | `in` | `8/4B` | A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
+| 1 | `pcSubKeys` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a DWORD that receives the number of subkeys under the specified key. |
+| 2 | `pcchMaxSubKeyLen` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a DWORD that receives the number of characters in the largest subkey name. |
+| 3 | `pcValues` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a DWORD that receives the number of values under the specified key. |
+| 4 | `pcchMaxValueNameLen` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a DWORD that receives the number of characters in the largest value name. |
+| 5 | `enumRegFlags` | `std::uint32_t` | `in` | `4/4B` | One of the SHREGENUM_FLAGS that specifies the base key in which the query should take place. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a textual description of the error.
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t pcSubKeysVal{};
 std::uint32_t pcchMaxSubKeyLenVal{};
@@ -18449,17 +18449,17 @@ Retrieves the type and data for a specified name associated with an open registr
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hUSKey` | `void*` | `in` | `8/4B` | Type: HUSKEY A handle to a currently open registry subkey, or one of the following predefined values. |
-| 1 | `pszValue` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR A pointer to the null -terminated string that contains the name of the value to be queried. |
-| 2 | `pdwType` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: LPDWORD* A pointer to the variable that sets or receives the key's value type. For more information, see Registry Data Types . This parameter can be NULL . |
-| 3 | `pvData` | `void*` | `out, opt` | `8/4B` | Type: LPVOID* A pointer to the buffer that receives the value's data. This parameter can be NULL if the data is not required. |
-| 4 | `pcbData` | `std::uint32_t*` | `inout` | `8/4B` | Type: LPDWORD* A pointer to the variable that specifies the size, in bytes, of the buffer pointed to by the pvData parameter. When the function returns, this variable contains the size of the data copied to pvData . |
-| 5 | `fIgnoreHKCU` | `std::int32_t` | `in` | `4/4B` | Type: BOOL The variable that specifies which key to look under. When set to TRUE , SHRegQueryUSValue ignores HKEY_CURRENT_USER and returns the value from the key under HKEY_LOCAL_MACHINE . |
-| 6 | `pvDefaultData` | `void*` | `in, opt` | `8/4B` | Type: LPVOID* A pointer to the default data. |
-| 7 | `dwDefaultDataSize` | `std::uint32_t` | `in, opt` | `4/4B` | Type: DWORD The length, in bytes, of the default data. |
+| 0 | `hUSKey` | `void*` | `in` | `8/4B` | A handle to a currently open registry subkey, or one of the following predefined values. |
+| 1 | `pszValue` | `const char*` | `in, opt` | `8/4B` | A pointer to the null -terminated string that contains the name of the value to be queried. |
+| 2 | `pdwType` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to the variable that sets or receives the key's value type. For more information, see Registry Data Types . This parameter can be NULL . |
+| 3 | `pvData` | `void*` | `out, opt` | `8/4B` | A pointer to the buffer that receives the value's data. This parameter can be NULL if the data is not required. |
+| 4 | `pcbData` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to the variable that specifies the size, in bytes, of the buffer pointed to by the pvData parameter. When the function returns, this variable contains the size of the data copied to pvData . |
+| 5 | `fIgnoreHKCU` | `std::int32_t` | `in` | `4/4B` | The variable that specifies which key to look under. When set to TRUE , SHRegQueryUSValue ignores HKEY_CURRENT_USER and returns the value from the key under HKEY_LOCAL_MACHINE . |
+| 6 | `pvDefaultData` | `void*` | `in, opt` | `8/4B` | A pointer to the default data. |
+| 7 | `dwDefaultDataSize` | `std::uint32_t` | `in, opt` | `4/4B` | The length, in bytes, of the default data. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t pdwTypeVal{};
 std::uint32_t pcbDataVal{};
@@ -18481,17 +18481,17 @@ Retrieves the type and data for a specified name associated with an open registr
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hUSKey` | `void*` | `in` | `8/4B` | Type: HUSKEY A handle to a currently open registry subkey, or one of the following predefined values. |
-| 1 | `pszValue` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR A pointer to the null -terminated string that contains the name of the value to be queried. |
-| 2 | `pdwType` | `std::uint32_t*` | `inout, opt` | `8/4B` | Type: LPDWORD* A pointer to the variable that sets or receives the key's value type. For more information, see Registry Data Types . This parameter can be NULL . |
-| 3 | `pvData` | `void*` | `out, opt` | `8/4B` | Type: LPVOID* A pointer to the buffer that receives the value's data. This parameter can be NULL if the data is not required. |
-| 4 | `pcbData` | `std::uint32_t*` | `inout` | `8/4B` | Type: LPDWORD* A pointer to the variable that specifies the size, in bytes, of the buffer pointed to by the pvData parameter. When the function returns, this variable contains the size of the data copied to pvData . |
-| 5 | `fIgnoreHKCU` | `std::int32_t` | `in` | `4/4B` | Type: BOOL The variable that specifies which key to look under. When set to TRUE , SHRegQueryUSValue ignores HKEY_CURRENT_USER and returns the value from the key under HKEY_LOCAL_MACHINE . |
-| 6 | `pvDefaultData` | `void*` | `in, opt` | `8/4B` | Type: LPVOID* A pointer to the default data. |
-| 7 | `dwDefaultDataSize` | `std::uint32_t` | `in, opt` | `4/4B` | Type: DWORD The length, in bytes, of the default data. - hUSKey.HKEY_CLASSES_ROOT - hUSKey.HKEY_CURRENT_CONFIG - hUSKey.HKEY_CURRENT_USER - hUSKey.HKEY_LOCAL_MACHINE - hUSKey.HKEY_PERFORMANCE_DATA - hUSKey.HKEY_USERS |
+| 0 | `hUSKey` | `void*` | `in` | `8/4B` | A handle to a currently open registry subkey, or one of the following predefined values. |
+| 1 | `pszValue` | `const wchar_t*` | `in, opt` | `8/4B` | A pointer to the null -terminated string that contains the name of the value to be queried. |
+| 2 | `pdwType` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to the variable that sets or receives the key's value type. For more information, see Registry Data Types . This parameter can be NULL . |
+| 3 | `pvData` | `void*` | `out, opt` | `8/4B` | A pointer to the buffer that receives the value's data. This parameter can be NULL if the data is not required. |
+| 4 | `pcbData` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to the variable that specifies the size, in bytes, of the buffer pointed to by the pvData parameter. When the function returns, this variable contains the size of the data copied to pvData . |
+| 5 | `fIgnoreHKCU` | `std::int32_t` | `in` | `4/4B` | The variable that specifies which key to look under. When set to TRUE , SHRegQueryUSValue ignores HKEY_CURRENT_USER and returns the value from the key under HKEY_LOCAL_MACHINE . |
+| 6 | `pvDefaultData` | `void*` | `in, opt` | `8/4B` | A pointer to the default data. |
+| 7 | `dwDefaultDataSize` | `std::uint32_t` | `in, opt` | `4/4B` | The length, in bytes, of the default data. - hUSKey.HKEY_CLASSES_ROOT - hUSKey.HKEY_CURRENT_CONFIG - hUSKey.HKEY_CURRENT_USER - hUSKey.HKEY_LOCAL_MACHINE - hUSKey.HKEY_PERFORMANCE_DATA - hUSKey.HKEY_USERS |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t pdwTypeVal{};
 std::uint32_t pcbDataVal{};
@@ -18511,14 +18511,14 @@ Takes a file path, replaces folder names with environment strings, and places th
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hKey` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to a key that is currently open, or a registry root key. |
-| 1 | `pcszSubKey` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string containing the name of an existing subkey. If the subkey does not exist, SHRegSetPath will fail. |
-| 2 | `pcszValue` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string with the name of the value to hold the path string. |
-| 3 | `pcszPath` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string with a fully qualified file path. |
-| 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Reserved. |
+| 0 | `hKey` | `HKEY` | `in` | `8/4B` | A handle to a key that is currently open, or a registry root key. |
+| 1 | `pcszSubKey` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string containing the name of an existing subkey. If the subkey does not exist, SHRegSetPath will fail. |
+| 2 | `pcszValue` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string with the name of the value to hold the path string. |
+| 3 | `pcszPath` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string with a fully qualified file path. |
+| 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a Windows error code otherwise.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a Windows error code otherwise.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegSetPathA(nullptr, "", "", "", 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -18536,14 +18536,14 @@ Takes a file path, replaces folder names with environment strings, and places th
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hKey` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to a key that is currently open, or a registry root key. |
-| 1 | `pcszSubKey` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string containing the name of an existing subkey. If the subkey does not exist, SHRegSetPath will fail. |
-| 2 | `pcszValue` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string with the name of the value to hold the path string. |
-| 3 | `pcszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string with a fully qualified file path. |
-| 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Reserved. |
+| 0 | `hKey` | `HKEY` | `in` | `8/4B` | A handle to a key that is currently open, or a registry root key. |
+| 1 | `pcszSubKey` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string containing the name of an existing subkey. If the subkey does not exist, SHRegSetPath will fail. |
+| 2 | `pcszValue` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string with the name of the value to hold the path string. |
+| 3 | `pcszPath` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string with a fully qualified file path. |
+| 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a Windows error code otherwise.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a Windows error code otherwise.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegSetPathW(nullptr, L"", L"", L"", 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -18562,15 +18562,15 @@ Sets a registry subkey value in a user-specific subtree (HKEY_CURRENT_USER or HK
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszSubKey` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string with the name of the subkey. |
-| 1 | `pszValue` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that specifies the name of the value. |
-| 2 | `dwType` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Type of data to be stored. This parameter must be the REG_SZ type. For more information, see Registry Data Types . |
-| 3 | `pvData` | `const void*` | `in, opt` | `8/4B` | Type: LPVOID* Apointer to a null-terminated string that contains the value to be set for the specified key. |
-| 4 | `cbData` | `std::uint32_t` | `in, opt` | `4/4B` | Type: DWORD Length, in bytes, of the string pointed to by the pvData parameter, not including the terminating null character. |
-| 5 | `dwFlags` | `std::uint32_t` | `in, opt` | `4/4B` | Type: DWORD Flags indicating where the data should be written. SHREGSET_HKCU Write to HKEY_CURRENT_USER if empty. |
+| 0 | `pszSubKey` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string with the name of the subkey. |
+| 1 | `pszValue` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string that specifies the name of the value. |
+| 2 | `dwType` | `std::uint32_t` | `in` | `4/4B` | Type of data to be stored. This parameter must be the REG_SZ type. For more information, see Registry Data Types . |
+| 3 | `pvData` | `const void*` | `in, opt` | `8/4B` | Apointer to a null-terminated string that contains the value to be set for the specified key. |
+| 4 | `cbData` | `std::uint32_t` | `in, opt` | `4/4B` | Length, in bytes, of the string pointed to by the pvData parameter, not including the terminating null character. |
+| 5 | `dwFlags` | `std::uint32_t` | `in, opt` | `4/4B` | Flags indicating where the data should be written. SHREGSET_HKCU Write to HKEY_CURRENT_USER if empty. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegSetUSValueA("", "", 0U, nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -18591,13 +18591,13 @@ Sets a registry subkey value in a user-specific subtree (HKEY_CURRENT_USER or HK
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pwzSubKey` | `const wchar_t*` | `in` | `8/4B` | TBD |
 | 1 | `pwzValue` | `const wchar_t*` | `in` | `8/4B` | TBD |
-| 2 | `dwType` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Type of data to be stored. This parameter must be the REG_SZ type. For more information, see Registry Data Types . |
-| 3 | `pvData` | `const void*` | `in, opt` | `8/4B` | Type: LPVOID* Apointer to a null-terminated string that contains the value to be set for the specified key. |
-| 4 | `cbData` | `std::uint32_t` | `in, opt` | `4/4B` | Type: DWORD Length, in bytes, of the string pointed to by the pvData parameter, not including the terminating null character. |
-| 5 | `dwFlags` | `std::uint32_t` | `in, opt` | `4/4B` | Type: DWORD Flags indicating where the data should be written. SHREGSET_HKCU Write to HKEY_CURRENT_USER if empty. |
+| 2 | `dwType` | `std::uint32_t` | `in` | `4/4B` | Type of data to be stored. This parameter must be the REG_SZ type. For more information, see Registry Data Types . |
+| 3 | `pvData` | `const void*` | `in, opt` | `8/4B` | Apointer to a null-terminated string that contains the value to be set for the specified key. |
+| 4 | `cbData` | `std::uint32_t` | `in, opt` | `4/4B` | Length, in bytes, of the string pointed to by the pvData parameter, not including the terminating null character. |
+| 5 | `dwFlags` | `std::uint32_t` | `in, opt` | `4/4B` | Flags indicating where the data should be written. SHREGSET_HKCU Write to HKEY_CURRENT_USER if empty. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** Returns ERROR_SUCCESS if successful, or a nonzero error code defined in Winerror.h otherwise. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegSetUSValueW(L"", L"", 0U, nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -18616,15 +18616,15 @@ Writes a value to a registry subkey in a user-specific subtree (HKEY_CURRENT_USE
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hUSKey` | `void*` | `in` | `8/4B` | Type: HUSKEY A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
-| 1 | `pszValue` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that specifies the name of the value. |
-| 2 | `dwType` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The type of the data to be stored in the value specified by pszValue . |
-| 3 | `pvData` | `const void*` | `in` | `8/4B` | Type: const void* A pointer to the data to be set for the value specified by pszValue . |
-| 4 | `cbData` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The size, in bytes, of the data pointed to by the pvData parameter. If the data is of type REG_SZ, REG_EXPAND_SZ, or REG_MULTI_SZ, cbData must include the size of the terminating null character or characters. |
-| 5 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Flags that indicate the subtree to which the data should be written. One or more of the following values: SHREGSET_HKCU (0x00000001) Write to HKEY_CURRENT_USER only if a value of the name specified in pszValue does not currently exist under the... |
+| 0 | `hUSKey` | `void*` | `in` | `8/4B` | A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
+| 1 | `pszValue` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string that specifies the name of the value. |
+| 2 | `dwType` | `std::uint32_t` | `in` | `4/4B` | The type of the data to be stored in the value specified by pszValue . |
+| 3 | `pvData` | `const void*` | `in` | `8/4B` | A pointer to the data to be set for the value specified by pszValue . |
+| 4 | `cbData` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the data pointed to by the pvData parameter. If the data is of type REG_SZ, REG_EXPAND_SZ, or REG_MULTI_SZ, cbData must include the size of the terminating null character or characters. |
+| 5 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that indicate the subtree to which the data should be written. One or more of the following values: SHREGSET_HKCU (0x00000001) Write to HKEY_CURRENT_USER only if a value of the name specified in pszValue does not currently exist under the... |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful; otherwise, a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** Returns ERROR_SUCCESS if successful; otherwise, a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegWriteUSValueA(nullptr, "", 0U, nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -18644,15 +18644,15 @@ Writes a value to a registry subkey in a user-specific subtree (HKEY_CURRENT_USE
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hUSKey` | `void*` | `in` | `8/4B` | Type: HUSKEY A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
+| 0 | `hUSKey` | `void*` | `in` | `8/4B` | A handle to a currently open registry subkey. The subkey must have been opened with the KEY_SET_VALUE access right. |
 | 1 | `pwzValue` | `const wchar_t*` | `in` | `8/4B` | TBD |
-| 2 | `dwType` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The type of the data to be stored in the value specified by pszValue . |
-| 3 | `pvData` | `const void*` | `in` | `8/4B` | Type: const void* A pointer to the data to be set for the value specified by pszValue . |
-| 4 | `cbData` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The size, in bytes, of the data pointed to by the pvData parameter. If the data is of type REG_SZ, REG_EXPAND_SZ, or REG_MULTI_SZ, cbData must include the size of the terminating null character or characters. |
-| 5 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Flags that indicate the subtree to which the data should be written. One or more of the following values: SHREGSET_HKCU (0x00000001) Write to HKEY_CURRENT_USER only if a value of the name specified in pszValue does not currently exist under the... |
+| 2 | `dwType` | `std::uint32_t` | `in` | `4/4B` | The type of the data to be stored in the value specified by pszValue . |
+| 3 | `pvData` | `const void*` | `in` | `8/4B` | A pointer to the data to be set for the value specified by pszValue . |
+| 4 | `cbData` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the data pointed to by the pvData parameter. If the data is of type REG_SZ, REG_EXPAND_SZ, or REG_MULTI_SZ, cbData must include the size of the terminating null character or characters. |
+| 5 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that indicate the subtree to which the data should be written. One or more of the following values: SHREGSET_HKCU (0x00000001) Write to HKEY_CURRENT_USER only if a value of the name specified in pszValue does not currently exist under the... |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful; otherwise, a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** Returns ERROR_SUCCESS if successful; otherwise, a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegWriteUSValueW(nullptr, L"", 0U, nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -18675,7 +18675,7 @@ Routine `SHRegisterValidateTemplate` in the Shell Lightweight Utility library (`
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_SUCCESS`, `ERROR_MOD_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_MOD_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegisterValidateTemplate(L"", 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -18691,8 +18691,8 @@ Releases a thread reference before the thread procedure returns. In `shlwapi.dll
 - **Direct Callees:** `shcore!SHReleaseThreadRef`
 - **Signature:** `std::int32_t CBNT_WINAPI SHReleaseThreadRef()`
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHReleaseThreadRef();
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -18707,7 +18707,7 @@ Routine `SHRunIndirectRegClientCommand` in the Shell Lightweight Utility library
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_CURRENT_USER`, `HKEY_LOCAL_MACHINE`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!StringCchPrintfW`, `advapi32!RegQueryValueW`, `kernelbase!RegOpenKeyExW`, `kernelbase!RegCloseKey`, `shlwapi!RunIndirectRegCommand`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
-- **Signature:** `std::int32_t CBNT_WINAPI SHRunIndirectRegClientCommand(HWND window, std::uintptr_t contextValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHRunIndirectRegClientCommand(HWND window, std::uintptr_t shellAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18715,7 +18715,7 @@ Routine `SHRunIndirectRegClientCommand` in the Shell Lightweight Utility library
 | 1 | `shellAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `SHRunIndirectRegClientCommand` directly into `StringCchPrintfW` (slot 3) during Shell item, path, or association processing. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `S_OK`, `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_FILE_NOT_FOUND`, `ERROR_NOACCESS`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_FILE_NOT_FOUND`, `ERROR_NOACCESS`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRunIndirectRegClientCommand(nullptr, 0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -18725,7 +18725,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `432` | **RVA:** `0x279D0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-shsendmessagebroadcasta)
 
-[This function is available through Windows XP and Windows Server 2003. It might be altered or unavailable in subsequent versions of Windows.] Sends a message to all top-level windows in the system.
+Sends a message to all top-level windows in the system.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `user32!SendNotifyMessageA`
@@ -18734,11 +18734,11 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `uMsg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to send. |
-| 1 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 2 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `uMsg` | `std::uint32_t` | `in` | `4/4B` | The message to send. |
+| 1 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 2 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
 
-- **Returns:** Type: LRESULT The return value is not meaningful.
+- **Returns:** The return value is not meaningful.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHSendMessageBroadcastA(0U, 0ULL, 0LL);
@@ -18749,7 +18749,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `433` | **RVA:** `0x27A00` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-shsendmessagebroadcastw)
 
-[This function is available through Windows XP and Windows Server 2003. It might be altered or unavailable in subsequent versions of Windows.] Sends a message to all top-level windows in the system.
+Sends a message to all top-level windows in the system.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `user32!SendNotifyMessageW`
@@ -18759,11 +18759,11 @@ if (res.has_value()) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `uMsg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to send. |
-| 1 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 2 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `uMsg` | `std::uint32_t` | `in` | `4/4B` | The message to send. |
+| 1 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Additional message-specific information. |
+| 2 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Additional message-specific information. |
 
-- **Returns:** Type: LRESULT The return value is not meaningful.
+- **Returns:** The return value is not meaningful.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHSendMessageBroadcastW(0U, 0ULL, 0LL);
@@ -18783,10 +18783,10 @@ Stores a per-thread reference to a Component Object Model (COM) object. This all
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `punk` | `void*` | `in, opt` | `8/4B` | Type: IUnknown * A pointer to the IUnknown of the object for which you want to store a reference. This value can be NULL . |
+| 0 | `punk` | `void*` | `in, opt` | `8/4B` | A pointer to the IUnknown of the object for which you want to store a reference. This value can be NULL . |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHSetThreadRef(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -18805,15 +18805,15 @@ Sets the value of a registry key. In `shlwapi.dll`, it accepts 6 parameter(s) (`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
-| 1 | `pszSubKey` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The address of a null-terminated string that specifies the name of the subkey with which a value is associated. This can be NULL or a pointer to an empty string. In this case, the value is added to the key identified by the hkey parameter. |
-| 2 | `pszValue` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The address of a null-terminated string that specifies the value. This value can be NULL . |
-| 3 | `dwType` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Type of data to be stored. This parameter must be the REG_SZ type. For more information, see Registry Data Types . |
-| 4 | `pvData` | `const void*` | `in, opt` | `8/4B` | Type: LPCVOID Pointer to a buffer that contains the data to set for the specified value. This value can be NULL . |
-| 5 | `cbData` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Length, in bytes, of the buffer pointed to by the pvData parameter. If the data is a null-terminated string, this length includes the terminating null character. |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
+| 1 | `pszSubKey` | `const char*` | `in, opt` | `8/4B` | The address of a null-terminated string that specifies the name of the subkey with which a value is associated. This can be NULL or a pointer to an empty string. In this case, the value is added to the key identified by the hkey parameter. |
+| 2 | `pszValue` | `const char*` | `in, opt` | `8/4B` | The address of a null-terminated string that specifies the value. This value can be NULL . |
+| 3 | `dwType` | `std::uint32_t` | `in` | `4/4B` | Type of data to be stored. This parameter must be the REG_SZ type. For more information, see Registry Data Types . |
+| 4 | `pvData` | `const void*` | `in, opt` | `8/4B` | Pointer to a buffer that contains the data to set for the specified value. This value can be NULL . |
+| 5 | `cbData` | `std::uint32_t` | `in` | `4/4B` | Length, in bytes, of the buffer pointed to by the pvData parameter. If the data is a null-terminated string, this length includes the terminating null character. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful; otherwise, a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful; otherwise, a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHSetValueA(nullptr, "", "", 0U, nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -18832,15 +18832,15 @@ Sets the value of a registry key. In `shlwapi.dll`, it accepts 6 parameter(s) (`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
-| 1 | `pszSubKey` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The address of a null-terminated string that specifies the name of the subkey with which a value is associated. This can be NULL or a pointer to an empty string. In this case, the value is added to the key identified by the hkey parameter. |
-| 2 | `pszValue` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The address of a null-terminated string that specifies the value. This value can be NULL . |
-| 3 | `dwType` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Type of data to be stored. This parameter must be the REG_SZ type. For more information, see Registry Data Types . |
-| 4 | `pvData` | `const void*` | `in, opt` | `8/4B` | Type: LPCVOID Pointer to a buffer that contains the data to set for the specified value. This value can be NULL . |
-| 5 | `cbData` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Length, in bytes, of the buffer pointed to by the pvData parameter. If the data is a null-terminated string, this length includes the terminating null character. |
+| 0 | `hkey` | `HKEY` | `in` | `8/4B` | A handle to the currently open key, or any of the following predefined values. HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS |
+| 1 | `pszSubKey` | `const wchar_t*` | `in, opt` | `8/4B` | The address of a null-terminated string that specifies the name of the subkey with which a value is associated. This can be NULL or a pointer to an empty string. In this case, the value is added to the key identified by the hkey parameter. |
+| 2 | `pszValue` | `const wchar_t*` | `in, opt` | `8/4B` | The address of a null-terminated string that specifies the value. This value can be NULL . |
+| 3 | `dwType` | `std::uint32_t` | `in` | `4/4B` | Type of data to be stored. This parameter must be the REG_SZ type. For more information, see Registry Data Types . |
+| 4 | `pvData` | `const void*` | `in, opt` | `8/4B` | Pointer to a buffer that contains the data to set for the specified value. This value can be NULL . |
+| 5 | `cbData` | `std::uint32_t` | `in` | `4/4B` | Length, in bytes, of the buffer pointed to by the pvData parameter. If the data is a null-terminated string, this length includes the terminating null character. |
 
-- **Returns:** Type: LSTATUS Returns ERROR_SUCCESS if successful; otherwise, a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_SUCCESS if successful; otherwise, a nonzero error code defined in Winerror.h. You can use the FormatMessage function with the FORMAT_MESSAGE_FROM_SYSTEM flag to retrieve a generic description of the error.
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHSetValueW(nullptr, L"", L"", 0U, nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -18859,10 +18859,10 @@ Checks a bind context to see if it is safe to bind to a particular component obj
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pbc` | `void*` | `in, opt` | `8/4B` | Type: IBindCtx * A pointer to an IBindCtx interface that specifies the bind context you want to check. This value can be NULL . |
-| 1 | `pclsid` | `const GUID*` | `in` | `8/4B` | Type: const CLSID* A pointer to a variable that specifies the CLSID of the object being tested to see if it must be skipped. Typically, this is the CLSID of the object that IShellFolder::BindToObject is about to create. |
+| 0 | `pbc` | `void*` | `in, opt` | `8/4B` | A pointer to an IBindCtx interface that specifies the bind context you want to check. This value can be NULL . |
+| 1 | `pclsid` | `const GUID*` | `in` | `8/4B` | A pointer to a variable that specifies the CLSID of the object being tested to see if it must be skipped. Typically, this is the CLSID of the object that IShellFolder::BindToObject is about to create. |
 
-- **Returns:** Type: BOOL Returns TRUE if the object specified by pclsid must be skipped, or FALSE otherwise.
+- **Returns:** Returns TRUE if the object specified by pclsid must be skipped, or FALSE otherwise.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHSkipJunction(nullptr, nullptr);
@@ -18971,7 +18971,7 @@ const auto result = CbNt::Layers::ShlwApi::InvokeSHStripMneumonicW(label).value(
 
 **Kind:** `Function` | **Ordinal:** `217` | **RVA:** `0x19AB0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-shunicodetoansi)
 
-[This function is available through Windows XP and Windows Server 2003. It might be altered or unavailable in subsequent versions of Windows.] Converts a string from the Unicode code page to the ANSI code page.
+Converts a string from the Unicode code page to the ANSI code page.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!SHUnicodeToAnsi`
@@ -18980,11 +18980,11 @@ const auto result = CbNt::Layers::ShlwApi::InvokeSHStripMneumonicW(label).value(
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pwszSrc` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR A pointer to the null-terminated Unicode string to be converted to ANSI. |
-| 1 | `pszDst` | `char*` | `out` | `8/4B` | Type: PSTR A pointer to a buffer that, when this function returns successfully, receives the converted characters. |
-| 2 | `cchBuf` | `std::int32_t` | `in` | `4/4B` | Type: int The number of CHAR values that can be contained by the buffer pointed to by pszDst . The value assigned to parameter must be greater than zero. |
+| 0 | `pwszSrc` | `const wchar_t*` | `in` | `8/4B` | A pointer to the null-terminated Unicode string to be converted to ANSI. |
+| 1 | `pszDst` | `char*` | `out` | `8/4B` | A pointer to a buffer that, when this function returns successfully, receives the converted characters. |
+| 2 | `cchBuf` | `std::int32_t` | `in` | `4/4B` | The number of CHAR values that can be contained by the buffer pointed to by pszDst . The value assigned to parameter must be greater than zero. |
 
-- **Returns:** Type: int Returns the number of CHAR values written to the output buffer, including the terminating null character. Returns 0 if unsuccessful.
+- **Returns:** Returns the number of CHAR values written to the output buffer, including the terminating null character. Returns 0 if unsuccessful.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszDstBuf[64]{};
@@ -19021,7 +19021,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `346` | **RVA:** `0x19AD0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-shunicodetounicode)
 
-[This function is available through Windows XP and Windows Server 2003. It might be altered or unavailable in subsequent versions of Windows.] Copies a Unicode string.
+Routine `SHUnicodeToUnicode` in the Shell Lightweight Utility library (`shlwapi.dll`) implements unicode to unicode; invokes `shcore!SHUnicodeToUnicode`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!SHUnicodeToUnicode`
@@ -19030,11 +19030,11 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pwzSrc` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR A pointer to a null-terminated Unicode string to be copied to the output buffer. |
-| 1 | `pwzDst` | `wchar_t*` | `out` | `8/4B` | Type: PWSTR A pointer to an output buffer to receive the copied characters. The buffer must be large enough to contain the number of WCHAR characters specified by cwchBuf , including room for a terminating null character. |
-| 2 | `cwchBuf` | `std::int32_t` | `in` | `4/4B` | Type: int The number of WCHAR characters that can be contained by the buffer pointed to by pwzDst parameter. This parameter must be greater than zero. |
+| 0 | `pwzSrc` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated Unicode string to be copied to the output buffer. |
+| 1 | `pwzDst` | `wchar_t*` | `out` | `8/4B` | A pointer to an output buffer to receive the copied characters. The buffer must be large enough to contain the number of WCHAR characters specified by cwchBuf , including room for a terminating null character. |
+| 2 | `cwchBuf` | `std::int32_t` | `in` | `4/4B` | The number of WCHAR characters that can be contained by the buffer pointed to by pwzDst parameter. This parameter must be greater than zero. |
 
-- **Returns:** Type: int Returns the number of WCHAR characters written to the output buffer, including the terminating null character. Returns 0 if unsuccessful.
+- **Returns:** Returns the number of WCHAR characters written to the output buffer, including the terminating null character. Returns 0 if unsuccessful.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pwzDstBuf[64]{};
@@ -19055,9 +19055,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pvData` | `void*` | `in` | `8/4B` | Type: void* A pointer to the shared memory block returned by SHLockShared . |
+| 0 | `pvData` | `void*` | `in` | `8/4B` | A pointer to the shared memory block returned by SHLockShared . |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is TRUE and all modified pages within the specified range are written to the disk with low priority. If the function fails, the return value is FALSE . To get extended error information, call GetLastError .
+- **Returns:** If the function succeeds, the return value is TRUE and all modified pages within the specified range are written to the disk with low priority. If the function fails, the return value is FALSE . To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHUnlockShared(nullptr);
@@ -19077,13 +19077,13 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `appInst` | `HINSTANCE` | `in` | `8/4B` | Type: HINSTANCE The handle of the module from which to load a string resource named in pszTitle . If pszTitle does not name a string resource, this parameter is ignored. This value must be valid if pszMsg or pszTitle is a resource ID. |
-| 1 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the owner window of the message box to be created. If this variable is not NULL , the title of the owner window is used as the title of the message box. |
+| 0 | `appInst` | `HINSTANCE` | `in` | `8/4B` | The handle of the module from which to load a string resource named in pszTitle . If pszTitle does not name a string resource, this parameter is ignored. This value must be valid if pszMsg or pszTitle is a resource ID. |
+| 1 | `hwnd` | `HWND` | `in` | `8/4B` | A handle to the owner window of the message box to be created. If this variable is not NULL , the title of the owner window is used as the title of the message box. |
 | 2 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
 | 3 | `title` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying title. |
 | 4 | `style` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying style. |
 
-- **Returns:** Type: int An integer value indicating a button that was pressed in the message box. For specific values, see MessageBox . If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** An integer value indicating a button that was pressed in the message box. For specific values, see MessageBox . If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 if (auto fn = CbNt::Layers::ShlwApi::ResolveShellMessageBoxA(); fn.has_value())
@@ -19134,13 +19134,13 @@ if (auto fn = CbNt::Layers::ShlwApi::ResolveShellMessageBoxInternal(); fn.has_va
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `appInst` | `HINSTANCE` | `in` | `8/4B` | Type: HINSTANCE The handle of the module from which to load a string resource named in pszTitle . If pszTitle does not name a string resource, this parameter is ignored. This value must be valid if pszMsg or pszTitle is a resource ID. |
-| 1 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the owner window of the message box to be created. If this variable is not NULL , the title of the owner window is used as the title of the message box. |
+| 0 | `appInst` | `HINSTANCE` | `in` | `8/4B` | The handle of the module from which to load a string resource named in pszTitle . If pszTitle does not name a string resource, this parameter is ignored. This value must be valid if pszMsg or pszTitle is a resource ID. |
+| 1 | `hwnd` | `HWND` | `in` | `8/4B` | A handle to the owner window of the message box to be created. If this variable is not NULL , the title of the owner window is used as the title of the message box. |
 | 2 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 | 3 | `title` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying title. |
 | 4 | `style` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying style. |
 
-- **Returns:** Type: int An integer value indicating a button that was pressed in the message box. For specific values, see MessageBox . If the function fails, the return value is zero. To get extended error information, call GetLastError .
+- **Returns:** An integer value indicating a button that was pressed in the message box. For specific values, see MessageBox . If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 if (auto fn = CbNt::Layers::ShlwApi::ResolveShellMessageBoxW(); fn.has_value())
@@ -19941,11 +19941,11 @@ Converts a numeric value into a string that represents the number expressed as a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `qdw` | `std::int64_t` | `in` | `8/8B` | Type: LONGLONG The numeric value to be converted. |
-| 1 | `pszBuf` | `char*` | `out` | `8/4B` | Type: PSTR A pointer to a buffer that, when this function returns successfully, receives the converted number. |
-| 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size of the buffer pointed to by pszBuf , in characters. |
+| 0 | `qdw` | `std::int64_t` | `in` | `8/8B` | The numeric value to be converted. |
+| 1 | `pszBuf` | `char*` | `out` | `8/4B` | A pointer to a buffer that, when this function returns successfully, receives the converted number. |
+| 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer pointed to by pszBuf , in characters. |
 
-- **Returns:** Type: PSTR Returns a pointer to the converted string, or NULL if the conversion fails.
+- **Returns:** Returns a pointer to the converted string, or NULL if the conversion fails.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszBufBuf[64]{};
@@ -19965,11 +19965,11 @@ Converts a numeric value into a string that represents the number expressed as a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `dw` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The numeric value to be converted. |
-| 1 | `pszBuf` | `char*` | `out` | `8/4B` | Type: PSTR A pointer to a buffer that receives the converted string. |
-| 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size of the buffer pointed to by pszBuf , in characters. |
+| 0 | `dw` | `std::uint32_t` | `in` | `4/4B` | The numeric value to be converted. |
+| 1 | `pszBuf` | `char*` | `out` | `8/4B` | A pointer to a buffer that receives the converted string. |
+| 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer pointed to by pszBuf , in characters. |
 
-- **Returns:** Type: PSTR Returns a pointer to the converted string, or NULL if the conversion fails.
+- **Returns:** Returns a pointer to the converted string, or NULL if the conversion fails.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszBufBuf[64]{};
@@ -19990,13 +19990,13 @@ Converts a numeric value into a string that represents the number in bytes, kilo
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ull` | `std::uint64_t` | `in` | `8/8B` | Type: ULONGLONG The numeric value to be converted. |
-| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: SFBS_FLAGS One of the SFBS_FLAGS enumeration values that specifies whether to round or truncate undisplayed digits. This value cannot be NULL. |
-| 2 | `pszBuf` | `wchar_t*` | `out` | `8/4B` | Type: PWSTR A pointer to a buffer that receives the converted string. |
-| 3 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size of the buffer pointed to by pszBuf , in characters. |
+| 0 | `ull` | `std::uint64_t` | `in` | `8/8B` | The numeric value to be converted. |
+| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | One of the SFBS_FLAGS enumeration values that specifies whether to round or truncate undisplayed digits. This value cannot be NULL. |
+| 2 | `pszBuf` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer that receives the converted string. |
+| 3 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer pointed to by pszBuf , in characters. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 wchar_t pszBufBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrFormatByteSizeEx(0ULL, 0U, pszBufBuf, 0U);
@@ -20016,11 +20016,11 @@ Converts a numeric value into a string that represents the number expressed as a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `qdw` | `std::int64_t` | `in` | `8/8B` | Type: LONGLONG The numeric value to be converted. |
-| 1 | `pszBuf` | `wchar_t*` | `out` | `8/4B` | Type: PWSTR A pointer to a buffer that, when this function returns successfully, receives the converted number. |
-| 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size of the buffer pointed to by pszBuf , in characters. |
+| 0 | `qdw` | `std::int64_t` | `in` | `8/8B` | The numeric value to be converted. |
+| 1 | `pszBuf` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer that, when this function returns successfully, receives the converted number. |
+| 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer pointed to by pszBuf , in characters. |
 
-- **Returns:** Type: PWSTR Returns a pointer to the converted string, or NULL if the conversion fails.
+- **Returns:** Returns a pointer to the converted string, or NULL if the conversion fails.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszBufBuf[64]{};
@@ -20041,11 +20041,11 @@ Converts a numeric value into a string that represents the number expressed as a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `qdw` | `std::int64_t` | `in` | `8/8B` | Type: LONGLONG The numeric value to be converted. |
-| 1 | `pszBuf` | `char*` | `out` | `8/4B` | Type: PTSTR A pointer to a buffer that, when this function returns successfully, receives the converted number. |
-| 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size of pszBuf , in characters. |
+| 0 | `qdw` | `std::int64_t` | `in` | `8/8B` | The numeric value to be converted. |
+| 1 | `pszBuf` | `char*` | `out` | `8/4B` | A pointer to a buffer that, when this function returns successfully, receives the converted number. |
+| 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | The size of pszBuf , in characters. |
 
-- **Returns:** Type: PTSTR Returns a pointer to the converted string, or NULL if the conversion fails.
+- **Returns:** Returns a pointer to the converted string, or NULL if the conversion fails.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszBufBuf[64]{};
@@ -20066,11 +20066,11 @@ Converts a numeric value into a string that represents the number expressed as a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `qdw` | `std::int64_t` | `in` | `8/8B` | Type: LONGLONG The numeric value to be converted. |
-| 1 | `pszBuf` | `wchar_t*` | `out` | `8/4B` | Type: PTSTR A pointer to a buffer that, when this function returns successfully, receives the converted number. |
-| 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size of pszBuf , in characters. |
+| 0 | `qdw` | `std::int64_t` | `in` | `8/8B` | The numeric value to be converted. |
+| 1 | `pszBuf` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer that, when this function returns successfully, receives the converted number. |
+| 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | The size of pszBuf , in characters. |
 
-- **Returns:** Type: PTSTR Returns a pointer to the converted string, or NULL if the conversion fails.
+- **Returns:** Returns a pointer to the converted string, or NULL if the conversion fails.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszBufBuf[64]{};
@@ -20090,12 +20090,12 @@ Converts a time interval, specified in milliseconds, to a string. In `shlwapi.dl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszOut` | `char*` | `out` | `8/4B` | Type: PTSTR A pointer to a buffer that, when this function returns successfully, receives the converted number. |
-| 1 | `cchMax` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size of pszOut , in characters. If cchMax is set to zero, StrFromTimeInterval will return the minimum size of the character buffer needed to hold the converted string. In this case, pszOut will not contain the converted string. |
-| 2 | `dwTimeMS` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The time interval, in milliseconds. |
-| 3 | `digits` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum number of significant digits to be represented in pszOut . Some examples are: |
+| 0 | `pszOut` | `char*` | `out` | `8/4B` | A pointer to a buffer that, when this function returns successfully, receives the converted number. |
+| 1 | `cchMax` | `std::uint32_t` | `in` | `4/4B` | The size of pszOut , in characters. If cchMax is set to zero, StrFromTimeInterval will return the minimum size of the character buffer needed to hold the converted string. In this case, pszOut will not contain the converted string. |
+| 2 | `dwTimeMS` | `std::uint32_t` | `in` | `4/4B` | The time interval, in milliseconds. |
+| 3 | `digits` | `std::int32_t` | `in` | `4/4B` | The maximum number of significant digits to be represented in pszOut . Some examples are: |
 
-- **Returns:** Type: int Returns the number of characters in pszOut , excluding the terminating NULL character.
+- **Returns:** Returns the number of characters in pszOut , excluding the terminating NULL character.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszOutBuf[64]{};
@@ -20116,12 +20116,12 @@ Converts a time interval, specified in milliseconds, to a string. In `shlwapi.dl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszOut` | `wchar_t*` | `out` | `8/4B` | Type: PTSTR A pointer to a buffer that, when this function returns successfully, receives the converted number. |
-| 1 | `cchMax` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size of pszOut , in characters. If cchMax is set to zero, StrFromTimeInterval will return the minimum size of the character buffer needed to hold the converted string. In this case, pszOut will not contain the converted string. |
-| 2 | `dwTimeMS` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The time interval, in milliseconds. |
-| 3 | `digits` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum number of significant digits to be represented in pszOut . Some examples are: |
+| 0 | `pszOut` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer that, when this function returns successfully, receives the converted number. |
+| 1 | `cchMax` | `std::uint32_t` | `in` | `4/4B` | The size of pszOut , in characters. If cchMax is set to zero, StrFromTimeInterval will return the minimum size of the character buffer needed to hold the converted string. In this case, pszOut will not contain the converted string. |
+| 2 | `dwTimeMS` | `std::uint32_t` | `in` | `4/4B` | The time interval, in milliseconds. |
+| 3 | `digits` | `std::int32_t` | `in` | `4/4B` | The maximum number of significant digits to be represented in pszOut . Some examples are: |
 
-- **Returns:** Type: int Returns the number of characters in pszOut , excluding the terminating NULL character.
+- **Returns:** Returns the number of characters in pszOut , excluding the terminating NULL character.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszOutBuf[64]{};
@@ -20192,11 +20192,11 @@ Appends a specified number of characters from the beginning of one string to the
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `psz1` | `char*` | `inout` | `8/4B` | Type: PTSTR A pointer to a null-terminated string to which the function appends the characters from psz2 . It must be large enough to hold the combined strings plus the terminating null character. |
-| 1 | `psz2` | `const char*` | `in` | `8/4B` | Type: PCTSTR A pointer to the null-terminated string to be appended. |
-| 2 | `cchMax` | `std::int32_t` | `in` | `4/4B` | Type: int The number of characters to be appended to psz1 from the beginning of psz2 . |
+| 0 | `psz1` | `char*` | `inout` | `8/4B` | A pointer to a null-terminated string to which the function appends the characters from psz2 . It must be large enough to hold the combined strings plus the terminating null character. |
+| 1 | `psz2` | `const char*` | `in` | `8/4B` | A pointer to the null-terminated string to be appended. |
+| 2 | `cchMax` | `std::int32_t` | `in` | `4/4B` | The number of characters to be appended to psz1 from the beginning of psz2 . |
 
-- **Returns:** Type: PTSTR Returns a pointer to psz1 , which holds the combined string.
+- **Returns:** Returns a pointer to psz1 , which holds the combined string.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char psz1Buf[64]{};
@@ -20216,11 +20216,11 @@ Appends a specified number of characters from the beginning of one string to the
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `psz1` | `wchar_t*` | `inout` | `8/4B` | Type: PTSTR A pointer to a null-terminated string to which the function appends the characters from psz2 . It must be large enough to hold the combined strings plus the terminating null character. |
-| 1 | `psz2` | `const wchar_t*` | `in` | `8/4B` | Type: PCTSTR A pointer to the null-terminated string to be appended. |
-| 2 | `cchMax` | `std::int32_t` | `in` | `4/4B` | Type: int The number of characters to be appended to psz1 from the beginning of psz2 . |
+| 0 | `psz1` | `wchar_t*` | `inout` | `8/4B` | A pointer to a null-terminated string to which the function appends the characters from psz2 . It must be large enough to hold the combined strings plus the terminating null character. |
+| 1 | `psz2` | `const wchar_t*` | `in` | `8/4B` | A pointer to the null-terminated string to be appended. |
+| 2 | `cchMax` | `std::int32_t` | `in` | `4/4B` | The number of characters to be appended to psz1 from the beginning of psz2 . |
 
-- **Returns:** Type: PTSTR Returns a pointer to psz1 , which holds the combined string.
+- **Returns:** Returns a pointer to psz1 , which holds the combined string.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t psz1Buf[64]{};
@@ -20433,12 +20433,12 @@ Accepts a STRRET structure returned by IShellFolder::GetDisplayNameOf that conta
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pstr` | `void*` | `inout` | `8/4B` | Type: STRRET * A pointer to a STRRET structure. When the function returns, this pointer is longer valid. |
-| 1 | `pidl` | `const void*` | `in` | `8/4B` | Type: PCUITEMID_CHILD A pointer to an ITEMIDLIST that uniquely identifies a file object or subfolder relative to the parent folder. This value can be NULL . |
-| 2 | `pbstr` | `void*` | `out` | `8/4B` | Type: BSTR * A pointer to a variable of type BSTR that receives the converted string. |
+| 0 | `pstr` | `void*` | `inout` | `8/4B` | A pointer to a STRRET structure. When the function returns, this pointer is longer valid. |
+| 1 | `pidl` | `const void*` | `in` | `8/4B` | A pointer to an ITEMIDLIST that uniquely identifies a file object or subfolder relative to the parent folder. This value can be NULL . |
+| 2 | `pbstr` | `void*` | `out` | `8/4B` | A pointer to a variable of type BSTR that receives the converted string. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrRetToBSTR(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -20458,13 +20458,13 @@ Converts an STRRET structure returned by IShellFolder::GetDisplayNameOf to a str
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pstr` | `void*` | `inout` | `8/4B` | Type: STRRET * A pointer to the STRRET structure. When the function returns, this pointer will no longer be valid. |
-| 1 | `pidl` | `const void*` | `in` | `8/4B` | Type: PCUITEMID_CHILD A pointer to the item's ITEMIDLIST structure. |
-| 2 | `pszBuf` | `char*` | `out` | `8/4B` | Type: LPTSTR A buffer to hold the display name. It will be returned as a null-terminated string. If cchBuf is too small, the name will be truncated to fit. |
-| 3 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size of pszBuf , in characters. If cchBuf is too small, the string will be truncated to fit. |
+| 0 | `pstr` | `void*` | `inout` | `8/4B` | A pointer to the STRRET structure. When the function returns, this pointer will no longer be valid. |
+| 1 | `pidl` | `const void*` | `in` | `8/4B` | A pointer to the item's ITEMIDLIST structure. |
+| 2 | `pszBuf` | `char*` | `out` | `8/4B` | A buffer to hold the display name. It will be returned as a null-terminated string. If cchBuf is too small, the name will be truncated to fit. |
+| 3 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | The size of pszBuf , in characters. If cchBuf is too small, the string will be truncated to fit. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_FAIL`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `E_FAIL`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 char pszBufBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrRetToBufA(nullptr, nullptr, pszBufBuf, 0U);
@@ -20484,13 +20484,13 @@ Converts an STRRET structure returned by IShellFolder::GetDisplayNameOf to a str
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pstr` | `void*` | `inout` | `8/4B` | Type: STRRET * A pointer to the STRRET structure. When the function returns, this pointer will no longer be valid. |
-| 1 | `pidl` | `const void*` | `in` | `8/4B` | Type: PCUITEMID_CHILD A pointer to the item's ITEMIDLIST structure. |
-| 2 | `pszBuf` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR A buffer to hold the display name. It will be returned as a null-terminated string. If cchBuf is too small, the name will be truncated to fit. |
-| 3 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size of pszBuf , in characters. If cchBuf is too small, the string will be truncated to fit. |
+| 0 | `pstr` | `void*` | `inout` | `8/4B` | A pointer to the STRRET structure. When the function returns, this pointer will no longer be valid. |
+| 1 | `pidl` | `const void*` | `in` | `8/4B` | A pointer to the item's ITEMIDLIST structure. |
+| 2 | `pszBuf` | `wchar_t*` | `out` | `8/4B` | A buffer to hold the display name. It will be returned as a null-terminated string. If cchBuf is too small, the name will be truncated to fit. |
+| 3 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | The size of pszBuf , in characters. If cchBuf is too small, the string will be truncated to fit. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 wchar_t pszBufBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrRetToBufW(nullptr, nullptr, pszBufBuf, 0U);
@@ -20510,12 +20510,12 @@ Takes an STRRET structure returned by IShellFolder::GetDisplayNameOf and returns
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pstr` | `void*` | `inout` | `8/4B` | Type: STRRET * A pointer to the STRRET structure. When the function returns, this pointer will no longer be valid. |
-| 1 | `pidl` | `const void*` | `in, opt` | `8/4B` | Type: PCUITEMID_CHILD A pointer to the item's ITEMIDLIST structure. This value can be NULL . |
-| 2 | `ppsz` | `void*` | `out` | `8/4B` | Type: LPTSTR* A pointer to an allocated string containing the result. StrRetToStr allocates memory for this string with CoTaskMemAlloc . You should free the string with CoTaskMemFree when it is no longer needed. |
+| 0 | `pstr` | `void*` | `inout` | `8/4B` | A pointer to the STRRET structure. When the function returns, this pointer will no longer be valid. |
+| 1 | `pidl` | `const void*` | `in, opt` | `8/4B` | A pointer to the item's ITEMIDLIST structure. This value can be NULL . |
+| 2 | `ppsz` | `void*` | `out` | `8/4B` | A pointer to an allocated string containing the result. StrRetToStr allocates memory for this string with CoTaskMemAlloc . You should free the string with CoTaskMemFree when it is no longer needed. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_FAIL`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_FAIL`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrRetToStrA(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -20534,12 +20534,12 @@ Takes an STRRET structure returned by IShellFolder::GetDisplayNameOf and returns
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pstr` | `void*` | `inout` | `8/4B` | Type: STRRET * A pointer to the STRRET structure. When the function returns, this pointer will no longer be valid. |
-| 1 | `pidl` | `const void*` | `in, opt` | `8/4B` | Type: PCUITEMID_CHILD A pointer to the item's ITEMIDLIST structure. This value can be NULL . |
-| 2 | `ppsz` | `wchar_t**` | `out` | `8/4B` | Type: LPTSTR* A pointer to an allocated string containing the result. StrRetToStr allocates memory for this string with CoTaskMemAlloc . You should free the string with CoTaskMemFree when it is no longer needed. |
+| 0 | `pstr` | `void*` | `inout` | `8/4B` | A pointer to the STRRET structure. When the function returns, this pointer will no longer be valid. |
+| 1 | `pidl` | `const void*` | `in, opt` | `8/4B` | A pointer to the item's ITEMIDLIST structure. This value can be NULL . |
+| 2 | `ppsz` | `wchar_t**` | `out` | `8/4B` | A pointer to an allocated string containing the result. StrRetToStr allocates memory for this string with CoTaskMemAlloc . You should free the string with CoTaskMemFree when it is no longer needed. |
 
-- **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Status and boundary behavior** Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrRetToStrW(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -20949,7 +20949,7 @@ Adds a default scheme when text lacks one. An undersized destination reports the
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The flags that specify how to determine the scheme. The following flags can be combined. |
 
 - **Returns:** Type: HRESULT Returns a standard COM return value, including the following.
-- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
+- **Possible Error / Status Codes:** `E_POINTER`
 ```cpp
 char pszOutBuf[64]{};
 std::uint32_t pcchOutVal{};
@@ -20977,7 +20977,7 @@ Adds a default scheme when text lacks one. An undersized destination reports the
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The flags that specify how to determine the scheme. The following flags can be combined. |
 
 - **Returns:** Type: HRESULT Returns a standard COM return value, including the following.
-- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
+- **Possible Error / Status Codes:** `E_POINTER`
 ```cpp
 wchar_t pszOutBuf[64]{};
 std::uint32_t pcchOutVal{};
@@ -21005,7 +21005,7 @@ Removes a parent component from a URL. An undersized destination reports the cap
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The flags that specify how the URL is converted to canonical form. The following flags can be combined. |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
+- **Possible Error / Status Codes:** `E_POINTER`
 ```cpp
 char pszCanonicalizedBuf[64]{};
 std::uint32_t pcchCanonicalizedVal{};
@@ -21033,7 +21033,7 @@ Removes a parent component from a URL. An undersized destination reports the cap
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The flags that specify how the URL is converted to canonical form. The following flags can be combined. |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
+- **Possible Error / Status Codes:** `E_POINTER`
 ```cpp
 wchar_t pszCanonicalizedBuf[64]{};
 std::uint32_t pcchCanonicalizedVal{};
@@ -21060,7 +21060,7 @@ Resolves a relative URL against the base address. An undersized destination repo
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Flags that specify how the URL is converted to canonical form. The following flags can be combined. |
 
 - **Returns:** Type: HRESULT Returns standard COM error codes, including the following.
-- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
+- **Possible Error / Status Codes:** `E_POINTER`
 ```cpp
 char pszCombinedBuf[64]{};
 std::uint32_t pcchCombinedVal{};
@@ -21088,7 +21088,7 @@ Resolves a relative URL against the base address. An undersized destination repo
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Flags that specify how the URL is converted to canonical form. The following flags can be combined. |
 
 - **Returns:** Type: HRESULT Returns standard COM error codes, including the following.
-- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
+- **Possible Error / Status Codes:** `E_POINTER`
 ```cpp
 wchar_t pszCombinedBuf[64]{};
 std::uint32_t pcchCombinedVal{};
@@ -21163,7 +21163,7 @@ Encodes a drive path as a file URL. An undersized destination reports the capaci
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Reserved. Set this parameter to NULL . |
 
 - **Returns:** Type: HRESULT Returns S_FALSE if pszPath is already in URL format. In this case, pszPath will simply be copied to pszUrl . Otherwise, it returns S_OK if successful or a standard COM error value if not.
-- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
+- **Possible Error / Status Codes:** `E_POINTER`
 ```cpp
 char pszUrlBuf[64]{};
 std::uint32_t pcchUrlVal{};
@@ -21191,7 +21191,7 @@ Encodes a drive path as a file URL. An undersized destination reports the capaci
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Reserved. Set this parameter to NULL . |
 
 - **Returns:** Type: HRESULT Returns S_FALSE if pszPath is already in URL format. In this case, pszPath will simply be copied to pszUrl . Otherwise, it returns S_OK if successful or a standard COM error value if not.
-- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
+- **Possible Error / Status Codes:** `E_POINTER`
 ```cpp
 wchar_t pszUrlBuf[64]{};
 std::uint32_t pcchUrlVal{};
@@ -21217,7 +21217,7 @@ Encodes a space in the URL as %20. An undersized destination reports the capacit
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The flags that indicate which portion of the URL is being provided in pszURL and which characters in that string should be converted to their escape sequences. |
 
 - **Returns:** Type: HRESULT Returns S_OK if successful. If the pcchEscaped buffer was too small to contain the result, E_POINTER is returned, and the value pointed to by pcchEscaped is set to the required buffer size. Otherwise, a standard error value is returned.
-- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
+- **Possible Error / Status Codes:** `E_POINTER`
 ```cpp
 char pszEscapedBuf[64]{};
 std::uint32_t pcchEscapedVal{};
@@ -21245,7 +21245,7 @@ Encodes a space in the URL as %20. An undersized destination reports the capacit
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The flags that indicate which portion of the URL is being provided in pszURL and which characters in that string should be converted to their escape sequences. |
 
 - **Returns:** Type: HRESULT Returns S_OK if successful. If the pcchEscaped buffer was too small to contain the result, E_POINTER is returned, and the value pointed to by pcchEscaped is set to the required buffer size. Otherwise, a standard error value is returned.
-- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
+- **Possible Error / Status Codes:** `E_POINTER`
 ```cpp
 wchar_t pszEscapedBuf[64]{};
 std::uint32_t pcchEscapedVal{};
@@ -21266,12 +21266,12 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pcszUrl` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR A pointer to a null -terminated string that contains the URL to be corrected. This string must not exceed INTERNET_MAX_PATH_LENGTH characters in length, including the terminating NULL character. |
-| 1 | `pszTranslatedUrl` | `wchar_t*` | `out` | `8/4B` | Type: PWSTR A pointer to a buffer that, when this function returns successfully, receives the copied characters. |
-| 2 | `cchMax` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The number of WCHAR characters that can be contained in the buffer pointed to by pszTranslatedUrl . This parameter must be greater than zero. |
+| 0 | `pcszUrl` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null -terminated string that contains the URL to be corrected. This string must not exceed INTERNET_MAX_PATH_LENGTH characters in length, including the terminating NULL character. |
+| 1 | `pszTranslatedUrl` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer that, when this function returns successfully, receives the copied characters. |
+| 2 | `cchMax` | `std::uint32_t` | `in` | `4/4B` | The number of WCHAR characters that can be contained in the buffer pointed to by pszTranslatedUrl . This parameter must be greater than zero. |
 
-- **Returns:** Type: HRESULT Returns S_OK if the proposed URL was already acceptable or was successfully corrected.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_OUTOFMEMORY`, `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** Returns S_OK if the proposed URL was already acceptable or was successfully corrected.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 wchar_t pszTranslatedUrlBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeUrlFixupW(L"", pszTranslatedUrlBuf, 0U);
@@ -21342,7 +21342,7 @@ Extracts the requested URL component. The host may retain the scheme prefix. A s
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Zero for the component alone or URL_PARTFLAG_KEEPSCHEME to retain the scheme prefix. |
 
 - **Returns:** S_OK reports the character count without the null terminator. E_POINTER reports the required capacity including the terminator. This build returned E_INVALIDARG for selector zero and E_UNEXPECTED for selector 0x7FFFFFFF.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_POINTER`, `E_UNEXPECTED`, `S_OK`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_POINTER`, `E_UNEXPECTED`
 ```cpp
 char pszOutBuf[64]{};
 std::uint32_t pcchOutVal{};
@@ -21372,7 +21372,7 @@ Extracts the requested URL component. The host may retain the scheme prefix. A s
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Zero for the component alone or URL_PARTFLAG_KEEPSCHEME to retain the scheme prefix. |
 
 - **Returns:** S_OK reports the character count without the null terminator. E_POINTER reports the required capacity including the terminator. This build returned E_INVALIDARG for selector zero and E_UNEXPECTED for selector 0x7FFFFFFF.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_POINTER`, `E_UNEXPECTED`, `S_OK`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_POINTER`, `E_UNEXPECTED`
 ```cpp
 wchar_t pszOutBuf[64]{};
 std::uint32_t pcchOutVal{};
@@ -21397,7 +21397,7 @@ Hashes a URL into the caller's byte array. Repeating the same input yields ident
 | 2 | `cbHash` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The number of elements in the array at pbHash . It should be no larger than 256. |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Status and boundary behavior** S_OK. Changing the last path character changed the result with S_OK.
+- **Status and boundary behavior** Changing the last path character changed the result with S_OK.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeUrlHashA("", nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -21421,7 +21421,7 @@ Hashes a URL into the caller's byte array. Repeating the same input yields ident
 | 2 | `cbHash` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The number of elements in the array at pbHash . It should be no larger than 256. |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Status and boundary behavior** S_OK. Changing the last path character changed the result with S_OK.
+- **Status and boundary behavior** Changing the last path character changed the result with S_OK.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeUrlHashW(L"", nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -21583,7 +21583,7 @@ Decodes percent escapes. With a separate destination the capacity includes the f
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Flags that control which characters are unescaped. It can be a combination of the following flags. |
 
 - **Returns:** Type: HRESULT Returns S_OK if successful. If the URL_UNESCAPE_INPLACE flag is not set, the value pointed to by pcchUnescaped will be set to the number of characters in the output buffer pointed to by pszUnescaped .
-- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
+- **Possible Error / Status Codes:** `E_POINTER`
 ```cpp
 char pszUrlBuf[64]{};
 char pszUnescapedBuf[64]{};
@@ -21612,7 +21612,7 @@ Decodes percent escapes. With a separate destination the capacity includes the f
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Flags that control which characters are unescaped. It can be a combination of the following flags. |
 
 - **Returns:** Type: HRESULT Returns S_OK if successful. If the URL_UNESCAPE_INPLACE flag is not set, the value pointed to by pcchUnescaped will be set to the number of characters in the output buffer pointed to by pszUnescaped .
-- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
+- **Possible Error / Status Codes:** `E_POINTER`
 ```cpp
 wchar_t pszUrlBuf[64]{};
 wchar_t pszUnescapedBuf[64]{};
@@ -21630,7 +21630,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `std::uint32_t CBNT_WINAPI WhichPlatform()`
 
-- **Returns:** Type: UINT
+- **Returns:** Returns `UINT`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeWhichPlatform();
@@ -21649,11 +21649,11 @@ Takes a variable-length argument list and returns the values of the arguments as
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `dest` | `char*` | `out` | `8/4B` | Type: PTSTR A pointer to a buffer that, when this function returns successfully, receives the output string. |
+| 0 | `dest` | `char*` | `out` | `8/4B` | A pointer to a buffer that, when this function returns successfully, receives the output string. |
 | 1 | `destChars` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying dest chars. |
 | 2 | `format` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying format. |
 
-- **Returns:** Type: int Returns the number of characters written to the buffer, excluding any terminating NULL characters. A negative value is returned if an error occurs.
+- **Returns:** Returns the number of characters written to the buffer, excluding any terminating NULL characters. A negative value is returned if an error occurs.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 if (auto fn = CbNt::Layers::ShlwApi::ResolvewnsprintfA(); fn.has_value())
@@ -21676,11 +21676,11 @@ Takes a variable-length argument list and returns the values of the arguments as
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `dest` | `wchar_t*` | `out` | `8/4B` | Type: PTSTR A pointer to a buffer that, when this function returns successfully, receives the output string. |
+| 0 | `dest` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer that, when this function returns successfully, receives the output string. |
 | 1 | `destChars` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying dest chars. |
 | 2 | `format` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying format. |
 
-- **Returns:** Type: int Returns the number of characters written to the buffer, excluding any terminating NULL characters. A negative value is returned if an error occurs.
+- **Returns:** Returns the number of characters written to the buffer, excluding any terminating NULL characters. A negative value is returned if an error occurs.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 if (auto fn = CbNt::Layers::ShlwApi::ResolvewnsprintfW(); fn.has_value())
@@ -21702,12 +21702,12 @@ Takes a list of arguments and returns the values of the arguments as a printf -s
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszDest` | `char*` | `out` | `8/4B` | Type: PTSTR A pointer to a buffer that, when this function returns successfully, receives the output string. |
-| 1 | `cchDest` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum number of characters allowed in pszDest . |
-| 2 | `pszFmt` | `const char*` | `in` | `8/4B` | Type: PCTSTR A printf -style format string. The %s format identifier should never be used in an unbounded form. To avoid potential buffer overruns, always specify a size; for instance "%32s". |
-| 3 | `arglist` | `char*` | `in` | `8/4B` | Type: va_list A pointer to a list of command-line parameters used to customize the output. |
+| 0 | `pszDest` | `char*` | `out` | `8/4B` | A pointer to a buffer that, when this function returns successfully, receives the output string. |
+| 1 | `cchDest` | `std::int32_t` | `in` | `4/4B` | The maximum number of characters allowed in pszDest . |
+| 2 | `pszFmt` | `const char*` | `in` | `8/4B` | A printf -style format string. The %s format identifier should never be used in an unbounded form. To avoid potential buffer overruns, always specify a size; for instance "%32s". |
+| 3 | `arglist` | `char*` | `in` | `8/4B` | A pointer to a list of command-line parameters used to customize the output. |
 
-- **Returns:** Type: int Returns the number of characters written to the buffer, excluding any terminating NULL characters. A negative value is returned if an error occurs.
+- **Returns:** Returns the number of characters written to the buffer, excluding any terminating NULL characters. A negative value is returned if an error occurs.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszDestBuf[64]{};
@@ -21728,12 +21728,12 @@ Takes a list of arguments and returns the values of the arguments as a printf -s
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszDest` | `wchar_t*` | `out` | `8/4B` | Type: PTSTR A pointer to a buffer that, when this function returns successfully, receives the output string. |
-| 1 | `cchDest` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum number of characters allowed in pszDest . |
-| 2 | `pszFmt` | `const wchar_t*` | `in` | `8/4B` | Type: PCTSTR A printf -style format string. The %s format identifier should never be used in an unbounded form. To avoid potential buffer overruns, always specify a size; for instance "%32s". |
-| 3 | `arglist` | `char*` | `in` | `8/4B` | Type: va_list A pointer to a list of command-line parameters used to customize the output. |
+| 0 | `pszDest` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer that, when this function returns successfully, receives the output string. |
+| 1 | `cchDest` | `std::int32_t` | `in` | `4/4B` | The maximum number of characters allowed in pszDest . |
+| 2 | `pszFmt` | `const wchar_t*` | `in` | `8/4B` | A printf -style format string. The %s format identifier should never be used in an unbounded form. To avoid potential buffer overruns, always specify a size; for instance "%32s". |
+| 3 | `arglist` | `char*` | `in` | `8/4B` | A pointer to a list of command-line parameters used to customize the output. |
 
-- **Returns:** Type: int Returns the number of characters written to the buffer, excluding any terminating NULL characters. A negative value is returned if an error occurs.
+- **Returns:** Returns the number of characters written to the buffer, excluding any terminating NULL characters. A negative value is returned if an error occurs.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszDestBuf[64]{};

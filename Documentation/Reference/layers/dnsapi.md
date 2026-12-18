@@ -37,7 +37,7 @@ Routine `AdaptiveTimeout_ResetAdaptiveTimeout` in the Windows DNS client library
 - **Signature:** `void CBNT_WINAPI AdaptiveTimeout_ResetAdaptiveTimeout()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeAdaptiveTimeout_ResetAdaptiveTimeout(); !res.has_value()) { /* handle load error */ }
 ```
@@ -52,13 +52,13 @@ Routine `AddRefQueryBlobEx` in the Windows DNS client library (`dnsapi.dll`) add
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!WPP_SF_lsdqd`
 - **Callers (25 across corpus):** `dnsapi!DnsNbt_ResolveAddr`, `dnsapi!DnsNbt_ResolveName`, `dnsapi!NetworkQuery_BuildNetworkQueryBlob`, `dnsapi!NetworkQuery_QueueParallelQuery`, `dnsapi!Query_AllocateQueryBlob`, `dnsapi!Query_BroadcastStart`
-- **Signature:** `void CBNT_WINAPI AddRefQueryBlobEx(std::int32_t* mem, const char* text, std::uintptr_t contextValue, std::int32_t value)`
+- **Signature:** `void CBNT_WINAPI AddRefQueryBlobEx(std::int32_t* mem, const char* text, std::uintptr_t dnsControl, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `mem` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing mem storage. |
 | 1 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
-| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for DNS client routine `AddRefQueryBlobEx`. |
+| 2 | `dnsControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` DNS client argument consumed by `AddRefQueryBlobEx` when dispatching through `Dns_IsCallerDns`. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
@@ -160,7 +160,7 @@ Routine `DeRefQueryBlobEx` in the Windows DNS client library (`dnsapi.dll`) impl
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!WPP_SF_lsdqd`, `dnsapi!DnsApiFree`, `kernelbase!CloseHandle`, `dnsapi!Query_RemoveFromGlobalList`, `dnsapi!Dns_RecordListFree_New`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (36 across corpus):** `dnsapi!DeRefMDNSContext`, `dnsapi!DnsNbt_Cancel`, `dnsapi!DnsNbt_Close`, `dnsapi!DnsNbt_IoCompletionCallback`, `dnsapi!InProc_ProcessQueryCallback`, `dnsapi!NetworkQuery_ProcessComplete`
-- **Signature:** `void CBNT_WINAPI DeRefQueryBlobEx(std::int32_t* mem, const char* text, std::uintptr_t contextValue, std::int32_t value)`
+- **Signature:** `void CBNT_WINAPI DeRefQueryBlobEx(std::int32_t* mem, const char* text, std::uintptr_t dnsControl, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -170,7 +170,7 @@ Routine `DeRefQueryBlobEx` in the Windows DNS client library (`dnsapi.dll`) impl
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::int32_t memVal{};
 if (auto res = CbNt::Layers::DnsApi::InvokeDeRefQueryBlobEx(&memVal, "", 0ULL, 0); !res.has_value()) { /* handle load error */ }
@@ -362,7 +362,7 @@ Routine `DnsApiAlloc` in the Windows DNS client library (`dnsapi.dll`) implement
 | 0 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsApiAlloc(0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -385,7 +385,7 @@ Routine `DnsApiAllocZero` in the Windows DNS client library (`dnsapi.dll`) imple
 | 0 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsApiAllocZero(0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -408,7 +408,7 @@ Routine `DnsApiFree` in the Windows DNS client library (`dnsapi.dll`) implements
 | 0 | `mem` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing mem storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsApiFree(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -475,7 +475,7 @@ Routine `DnsApiRealloc` in the Windows DNS client library (`dnsapi.dll`) impleme
 | 1 | `dwBytes` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of bytes. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsApiRealloc(nullptr, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -607,7 +607,7 @@ The DnsCancelQuery function can be used to cancel a pending query to the DNS nam
 | 0 | `pCancelHandle` | `void*` | `in` | `8/4B` | A pointer to a DNS_QUERY_CANCEL structure used to cancel an asynchronous DNS query. The structure must have been returned in the pCancelHandle parameter of a previous call to DnsQueryEx . |
 
 - **Returns:** Returns success confirmation upon successful completion. Otherwise, it returns the appropriate DNS-specific error code as defined in Winerror.h.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsCancelQuery(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -630,7 +630,7 @@ Routine `DnsCancelQueryRaw` in the Windows DNS client library (`dnsapi.dll`) can
 | 0 | `cancelHandle` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing cancel handle storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsCancelQueryRaw(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -783,7 +783,7 @@ Routine `DnsConnectionDeleteProxyInfo` in the Windows DNS client library (`dnsap
 | 1 | `type` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying type. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionDeleteProxyInfo(L"", 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -847,7 +847,7 @@ Routine `DnsConnectionFreeProxyInfoEx` in the Windows DNS client library (`dnsap
 | 0 | `pProxyInfoEx` | `void*` | `inout, opt` | `8/4B` | Pointer (`void*`) referencing proxy info ex storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionFreeProxyInfoEx(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -881,7 +881,7 @@ Routine `DnsConnectionGetHandleForHostUrlPrivate` in the Windows DNS client libr
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_SS`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgWriteTemplate<...>::Write<_tlgWrapperByVal<...>,_tlg`, `dnsapi!DnsConnectionManager::InitializeOnce`, `dnsapi!DnsConnectionManager::GetConnectionHandleForUrl`, `dnsapi!WPP_SF_d`, `dnsapi!WX_WIN32_FROM_HR`
 - **Callers (1 across corpus):** `dnsapi!FixNetworkInfoForConnectionPolicy`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsConnectionGetHandleForHostUrlPrivate(const wchar_t* wideText, const wchar_t* stringCopy_W, void* context, std::uint32_t flags, std::uint32_t* outValue, void** outPointer)`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsConnectionGetHandleForHostUrlPrivate(const wchar_t* wideText, const wchar_t* stringCopy_W, void* context, std::uint32_t flags, std::uint32_t* dnsValueOut, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -893,7 +893,7 @@ Routine `DnsConnectionGetHandleForHostUrlPrivate` in the Windows DNS client libr
 | 5 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `S_OK`, `ERROR_CALL_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`
 ```cpp
 std::uint32_t outValueVal{};
 void* outPointerOut = nullptr;
@@ -917,7 +917,7 @@ Routine `DnsConnectionGetNameList` in the Windows DNS client library (`dnsapi.dl
 | 0 | `pNameList` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing name list storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NO_MORE_ITEMS`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NO_MORE_ITEMS`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionGetNameList(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -941,7 +941,7 @@ Routine `DnsConnectionGetProxyInfo` in the Windows DNS client library (`dnsapi.d
 | 2 | `pProxyInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing proxy info storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionGetProxyInfo(L"", 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -966,7 +966,7 @@ Routine `DnsConnectionGetProxyInfoForHostUrl` in the Windows DNS client library 
 | 4 | `pProxyInfoEx` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing proxy info ex storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionGetProxyInfoForHostUrl(L"", nullptr, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -993,7 +993,7 @@ Routine `DnsConnectionGetProxyInfoForHostUrlEx` in the Windows DNS client librar
 | 5 | `pProxyInfoEx` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing proxy info ex storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 wchar_t pwszHostUrlBuf[64]{};
 const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionGetProxyInfoForHostUrlEx(pwszHostUrlBuf, nullptr, 0U, 0U, nullptr, nullptr);
@@ -1017,7 +1017,7 @@ Routine `DnsConnectionGetProxyList` in the Windows DNS client library (`dnsapi.d
 | 1 | `pProxyList` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing proxy list storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NO_MORE_ITEMS`, `EINVAL`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NO_MORE_ITEMS`, `EINVAL`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionGetProxyList(L"", nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1088,7 +1088,7 @@ Routine `DnsConnectionSetProxyInfo` in the Windows DNS client library (`dnsapi.d
 | 2 | `pProxyInfo` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying proxy info input data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionSetProxyInfo(L"", 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1110,7 +1110,7 @@ Routine `DnsConnectionUpdateIfIndexTable` in the Windows DNS client library (`dn
 | 0 | `pConnectionIfIndexEntries` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing connection if index entries storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `S_OK`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow.
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionUpdateIfIndexTable(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1255,7 +1255,7 @@ Routine `DnsDeleteWellKnownServerProperty` in the Windows DNS client library (`d
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
 - **Callers (1 across corpus):** `nshdnsclient!NshDnsDeleteEncryption`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsDeleteWellKnownServerProperty(std::uintptr_t contextValue, std::int32_t value)`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsDeleteWellKnownServerProperty(std::uintptr_t dnsTarget, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1280,14 +1280,14 @@ Routine `DnsDhcpRegisterAddrs` in the Windows DNS client library (`dnsapi.dll`) 
 - **Direct Callees:** `dnsapi!DnsDhcpTriggerAdapterRegistration`, `kernelbase!SetEvent`, `dnsapi!WPP_SF_qSSqD`
 - **Syscall Reach:** `NtSetEvent`
 - **Callers (4 across corpus):** `dhcpcore!DhcpDynDnsDeregisterAdapter`, `dhcpcore!DhcpDynDnsRegisterAdapter`, `dhcpcore6!Dhcpv6DynDnsDeregisterAdapter`, `dhcpcore6!Dhcpv6DynDnsRegisterAdapter`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsDhcpRegisterAddrs(std::uintptr_t param)`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsDhcpRegisterAddrs(std::uintptr_t dnsSubject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dnsSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` DNS query or adapter configuration argument consumed by `DnsDhcpRegisterAddrs` when dispatching through `DnsDhcpTriggerAdapterRegistration`. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpRegisterAddrs(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1404,11 +1404,11 @@ Routine `DnsDhcpSrvRegisterHostAddrEx` in the Windows DNS client library (`dnsap
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `dnsapi!DhcpSrv_RegisterHostAddr`
 - **Callers (1 across corpus):** `dnsapi!DnsDhcpSrvRegisterHostNameEx`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsDhcpSrvRegisterHostAddrEx(std::uintptr_t contextValue)`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsDhcpSrvRegisterHostAddrEx(std::uintptr_t dnsState)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `DnsDhcpSrvRegisterHostAddrEx` to read DNS query or adapter configuration fields. |
+| 0 | `dnsState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `DnsDhcpSrvRegisterHostAddrEx` to read DNS query or adapter configuration fields. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
@@ -1475,7 +1475,7 @@ Routine `DnsDhcpSrvRegisterHostNameEx` in the Windows DNS client library (`dnsap
 | 10 | `credentials` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing credentials storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpSrvRegisterHostNameEx(CbNt::Layers::HostAddrEntry20{}, L"", 0U, 0U, nullptr, nullptr, L"", 0U, 0, 0, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1522,7 +1522,7 @@ Routine `DnsDhcpSrvRegisterInitEx` in the Windows DNS client library (`dnsapi.dl
 | 2 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_REPARSE_OBJECT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_REPARSE_OBJECT`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpSrvRegisterInitEx(nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1562,7 +1562,7 @@ Routine `DnsDhcpSrvRegisterTerm` in the Windows DNS client library (`dnsapi.dll`
 - **Signature:** `std::uintptr_t CBNT_WINAPI DnsDhcpSrvRegisterTerm()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `WAIT_ABANDONED`, `WAIT_OBJECT_0`, `WAIT_TIMEOUT`, `WAIT_FAILED`, `WAIT_IO_COMPLETION`, `ERROR_ALERTED`, `ERROR_SXS_CORRUPT_ACTIVATION_STACK`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `WAIT_ABANDONED`, `WAIT_OBJECT_0`, `WAIT_TIMEOUT`, `WAIT_FAILED`, `WAIT_IO_COMPLETION`, `ERROR_ALERTED`, `ERROR_SXS_CORRUPT_ACTIVATION_STACK`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpSrvRegisterTerm();
 if (res.has_value()) { /* consume *res */ }
@@ -1586,7 +1586,7 @@ Routine `DnsDisableIdnEncoding` in the Windows DNS client library (`dnsapi.dll`)
 | 1 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_NAME`, `DNS_ERROR_NUMERIC_NAME`, `DNS_ERROR_NON_RFC_NAME`, `DNS_ERROR_INVALID_NAME_CHAR`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_NAME`, `DNS_ERROR_NUMERIC_NAME`, `DNS_ERROR_NON_RFC_NAME`, `DNS_ERROR_INVALID_NAME_CHAR`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsDisableIdnEncoding(0, L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1692,7 +1692,7 @@ Routine `DnsFlushResolverCache` in the Windows DNS client library (`dnsapi.dll`)
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`, `dnsapi!WPP_SF_d`, `dnsapi!ReleaseDnsRpcBindingHandle`
-- **Callers (3 across corpus):** `dnsapi!BuildSearchList`, `netprofmsvc!HttpsProbes::ProcessCallbackResult`, `netprofmsvc!std::_Func_impl_no_alloc<``NetworkListManager::Trigg`
+- **Callers (3 across corpus):** `dnsapi!BuildSearchList`, `netprofmsvc!HttpsProbes::ProcessCallbackResult`, ``` netprofmsvc!std::_Func_impl_no_alloc<``NetworkListManager::Trigg ```
 - **Signature:** `std::uintptr_t CBNT_WINAPI DnsFlushResolverCache()`
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -1785,7 +1785,7 @@ The DnsFree function frees memory allocated for DNS records that was obtained us
 | 1 | `freeType` | `std::uint32_t` | `in` | `4/4B` | A value that specifies the type of DNS data in pData . For more information and a list of values, see the DNS_FREE_TYPE enumeration. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsFree(nullptr, 0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -1808,7 +1808,7 @@ Routine `DnsFreeAdaptersInfo` in the Windows DNS client library (`dnsapi.dll`) f
 | 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     void* outPointerOut = nullptr;
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeAdaptersInfo(0U, &outPointerOut); !res.has_value()) { /* handle load error */ }
@@ -1845,7 +1845,7 @@ Routine `DnsFreeCustomServers` in the Windows DNS client library (`dnsapi.dll`) 
 - **Direct Callees:** `ntdll!RtlFreeHeap`, `kernelbase!GetProcessHeap`, `dnsapi!DnsApiFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (10 across corpus):** `dnsapi!ConvertAddrArrayToCustomServers`, `dnsapi!ConvertZtTrustedServersToCustomServers`, `dnsapi!CopyCustomServers`, `dnsapi!DeRefRpcAsyncContext`, `dnsapi!DnsQueryRaw`, `dnsapi!DnsSetApplicationSettings`
-- **Signature:** `std::int32_t CBNT_WINAPI DnsFreeCustomServers(std::uint32_t* outValue, void** outPointer)`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsFreeCustomServers(std::uint32_t* dnsValueOut, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1853,7 +1853,7 @@ Routine `DnsFreeCustomServers` in the Windows DNS client library (`dnsapi.dll`) 
 | 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t outValueVal{};
 void* outPointerOut = nullptr;
@@ -1870,7 +1870,7 @@ Routine `DnsFreeNetworkServers` in the Windows DNS client library (`dnsapi.dll`)
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!DnsApiFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `void CBNT_WINAPI DnsFreeNetworkServers(std::uint32_t* outValue, void** outPointer)`
+- **Signature:** `void CBNT_WINAPI DnsFreeNetworkServers(std::uint32_t* dnsValueOut, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1878,7 +1878,7 @@ Routine `DnsFreeNetworkServers` in the Windows DNS client library (`dnsapi.dll`)
 | 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t outValueVal{};
     void* outPointerOut = nullptr;
@@ -1902,7 +1902,7 @@ Routine `DnsFreeNrptRule` in the Windows DNS client library (`dnsapi.dll`) frees
 | 0 | `mem` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying mem. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeNrptRule(0ULL); !res.has_value()) { /* handle load error */ }
 ```
@@ -1925,7 +1925,7 @@ Routine `DnsFreeNrptRuleNamesList` in the Windows DNS client library (`dnsapi.dl
 | 1 | `cSubKeys` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying c sub keys. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeNrptRuleNamesList(nullptr, 0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -1947,7 +1947,7 @@ Routine `DnsFreePolicyConfig` in the Windows DNS client library (`dnsapi.dll`) f
 | 0 | `mem` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying mem. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreePolicyConfig(0ULL); !res.has_value()) { /* handle load error */ }
 ```
@@ -2037,7 +2037,7 @@ Routine `DnsFreeWellKnownServers` in the Windows DNS client library (`dnsapi.dll
 | 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     void* outPointerOut = nullptr;
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeWellKnownServers(0U, &outPointerOut); !res.has_value()) { /* handle load error */ }
@@ -2060,7 +2060,7 @@ Routine `DnsFreeZtClientCertConfig` in the Windows DNS client library (`dnsapi.d
 | 0 | `mem` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing mem storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeZtClientCertConfig(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -2082,7 +2082,7 @@ Routine `DnsFreeZtConfig` in the Windows DNS client library (`dnsapi.dll`) frees
 | 0 | `targetObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing target object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeZtConfig(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -2105,7 +2105,7 @@ Routine `DnsFreeZtRules` in the Windows DNS client library (`dnsapi.dll`) frees 
 | 1 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     char bufferBuf[64]{};
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeZtRules(0U, bufferBuf); !res.has_value()) { /* handle load error */ }
@@ -2128,7 +2128,7 @@ Routine `DnsFreeZtSettings` in the Windows DNS client library (`dnsapi.dll`) fre
 | 0 | `mem` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing mem storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::uint32_t memVal{};
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeZtSettings(&memVal); !res.has_value()) { /* handle load error */ }
@@ -2151,7 +2151,7 @@ Routine `DnsFreeZtTrustedCa` in the Windows DNS client library (`dnsapi.dll`) fr
 | 0 | `mem` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing mem storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeZtTrustedCa(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -2174,7 +2174,7 @@ Routine `DnsFreeZtTrustedServers` in the Windows DNS client library (`dnsapi.dll
 | 1 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     char bufferBuf[64]{};
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeZtTrustedServers(0U, bufferBuf); !res.has_value()) { /* handle load error */ }
@@ -2239,7 +2239,7 @@ Routine `DnsGetApplicationSettings` in the Windows DNS client library (`dnsapi.d
 - **Synchronization / Locks:** `AcquireSRWLockShared`, `SRW Lock`
 - **Direct Callees:** `dnsapi!WPP_SF_qq`, `dnsapi!WPP_SF_Dd`, `ntdll!RtlAcquireSRWLockShared`, `dnsapi!CopyCustomServers`, `dnsapi!WPP_SF_d`, `ntdll!RtlReleaseSRWLockShared`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtRaiseException`
-- **Signature:** `std::uintptr_t CBNT_WINAPI DnsGetApplicationSettings(std::uint32_t* outValue, std::uint64_t* outQword, std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsGetApplicationSettings(std::uint32_t* lpMem, std::uint64_t* outQword, std::uintptr_t dnsState)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2248,7 +2248,7 @@ Routine `DnsGetApplicationSettings` in the Windows DNS client library (`dnsapi.d
 | 2 | `dnsState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `DnsGetApplicationSettings` to read DNS query or adapter configuration fields. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`
 ```cpp
 std::uint32_t outValueVal{};
 std::uint64_t outQwordVal{};
@@ -2358,7 +2358,7 @@ Routine `DnsGetDdrInfo` in the Windows DNS client library (`dnsapi.dll`) retriev
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_qqq`, `dnsapi!WPP_SF_Sddd`, `dnsapi!DnsGetDdrInfoPrivate`, `dnsapi!WX_WIN32_FROM_HR`, `dnsapi!WPP_SF_Dd`
 - **Callers (1 across corpus):** `networkmobilesettings!SystemSettings::DataModel::CIpFamilyConfig::Register`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetDdrInfo(wchar_t* wideBuffer, std::uint32_t* parameter, void* pCancelHandle)`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetDdrInfo(wchar_t* wideBuffer, std::uint32_t* dnsDataPtr, void* pCancelHandle)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2384,7 +2384,7 @@ Routine `DnsGetDdrInfoCancel` in the Windows DNS client library (`dnsapi.dll`) r
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
 - **Direct Callees:** `dnsapi!WPP_SF_q`, `dnsapi!DnsCancelQuery`, `dnsapi!WPP_SF_d`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
-- **Callers (6 across corpus):** `networkmobilesettings!wil::unique_struct<...>::~unique_struct<...>`, `networkmobilesettings!SystemSettings::DataModel::CIpFamilyConfig::~CIpFami`, `networkmobilesettings!SystemSettings::DataModel::CIpFamilyConfig::Register`, `networkmobilesettings!wil::unique_struct<...>::reset`, `networkmobilesettings!`SystemSettings::DataModel::CIpFamilyConfig::CIpFami`
+- **Callers (6 across corpus):** `networkmobilesettings!wil::unique_struct<...>::~unique_struct<...>`, `networkmobilesettings!SystemSettings::DataModel::CIpFamilyConfig::~CIpFami`, `networkmobilesettings!SystemSettings::DataModel::CIpFamilyConfig::Register`, `networkmobilesettings!wil::unique_struct<...>::reset`, `` networkmobilesettings!`SystemSettings::DataModel::CIpFamilyConfig::CIpFami ``
 - **Signature:** `std::uintptr_t CBNT_WINAPI DnsGetDdrInfoCancel(void* pCancelHandle)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -2392,7 +2392,7 @@ Routine `DnsGetDdrInfoCancel` in the Windows DNS client library (`dnsapi.dll`) r
 | 0 | `pCancelHandle` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing cancel handle storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsGetDdrInfoCancel(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2572,7 +2572,7 @@ Routine `DnsGetNrptRule` in the Windows DNS client library (`dnsapi.dll`) retrie
 | 1 | `dst` | `void*` | `out, opt` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving dst on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsGetNrptRule(L"", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2588,7 +2588,7 @@ Routine `DnsGetNrptRuleNamesList` in the Windows DNS client library (`dnsapi.dll
 - **Direct Callees:** `ucrtbase!memset`, `ntdll!RtlGetPersistedStateLocation`, `dnsapi!StringCbCopyW`, `dnsapi!WX_WIN32_FROM_HR`, `kernelbase!RegCloseKey`, `kernelbase!RegQueryInfoKeyW`, `dnsapi!Dns_Allocate`, `kernelbase!RegEnumKeyExW`, `kernelbase!RegOpenKeyExInternalW`, `dnsapi!DnsFreeNrptRuleNamesList`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtOpenKey`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtQueryValueKey`
 - **Callers (4 across corpus):** `firewallapi!RasRemoveNrptRules`, `mpssvc!RasRemoveNrptRules`, `rascustom!RasRemoveNrptRules`, `rasmans!RasRemoveNrptRules`
-- **Signature:** `std::int32_t CBNT_WINAPI DnsGetNrptRuleNamesList(std::uint64_t* outQword, std::uint32_t* outValue)`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsGetNrptRuleNamesList(std::uint64_t* outQword, std::uint32_t* dnsValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2596,7 +2596,7 @@ Routine `DnsGetNrptRuleNamesList` in the Windows DNS client library (`dnsapi.dll
 | 1 | `dnsValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `DnsGetNrptRuleNamesList` with DNS query or adapter configuration output data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `ERROR_MORE_DATA`, `ERROR_NOACCESS`, `STATUS_INVALID_PARAMETER_3`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `ERROR_MORE_DATA`, `ERROR_NOACCESS`, `STATUS_INVALID_PARAMETER_3`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 std::uint64_t outQwordVal{};
 std::uint32_t outValueVal{};
@@ -2686,7 +2686,7 @@ Routine `DnsGetProxyInfoPrivate` in the Windows DNS client library (`dnsapi.dll`
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_IsCallerDns`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_StringToDnsAddrEx`, `dnsapi!Dns_AddressToReverseName_W`, `kernelbase!GetLastError`, `dnsapi!FindDnsPolicyConfigInfoPrivate`, `dnsapi!DnsPolicyGetProxyType`
 - **Callers (1 across corpus):** `dnsrslvr!R_DnsGetProxyInformation`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetProxyInfoPrivate(wchar_t* addressString, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint32_t* outValue)`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetProxyInfoPrivate(wchar_t* addressString, std::uintptr_t dnsState, std::uintptr_t dnsStatePrimary, std::uint32_t* dnsValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2725,7 +2725,7 @@ The DnsGetProxyInformation function returns the proxy information for a DNS serv
 | 4 | `completionContext` | `void*` | `in, opt` | `8/4B` | Reserved. Do not use. |
 
 - **Returns:** The DnsGetProxyInformation function returns the appropriate DNS-specific error code as defined in Winerror.h. The following are possible return values:
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsGetProxyInformation(L"", nullptr, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2754,7 +2754,7 @@ Routine `DnsGetProxyInformationEx` in the Windows DNS client library (`dnsapi.dl
 | 5 | `completionContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing completion context storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsGetProxyInformationEx(L"", 0ULL, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2794,7 +2794,7 @@ Routine `DnsGetSettings` in the Windows DNS client library (`dnsapi.dll`) retrie
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`
 - **Callers (1 across corpus):** `iphlpapi!GetDnsSettings`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetSettings(std::uintptr_t contextValue)`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetSettings(std::uintptr_t dnsTarget)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2816,7 +2816,7 @@ Routine `DnsGetWellKnownServerProperty` in the Windows DNS client library (`dnsa
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`
 - **Callers (8 across corpus):** `ethernetmediamanager!sub_1800402B4`, `mbmediamanager!GetWellKnownDnsServerTemplate`, `networkmobilesettings!GetFormattedDnsString`, `networkmobilesettings!GetWellKnownDnsServerTemplate`, `networkuxbroker!sub_18003D154`, `nshdnsclient!NshDnsShowEncryption`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetWellKnownServerProperty(std::uintptr_t contextValue, std::int32_t value, std::uint64_t* outQword)`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetWellKnownServerProperty(std::uintptr_t dnsTarget, std::int32_t value, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2903,7 +2903,7 @@ Routine `DnsGetZtConfig` in the Windows DNS client library (`dnsapi.dll`) retrie
 | 2 | `pAuthData` | `std::uint64_t*` | `out, opt` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving auth data on output. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint64_t pAuthDataVal{};
 const auto res = CbNt::Layers::DnsApi::InvokeDnsGetZtConfig(0, 0, &pAuthDataVal);
@@ -2918,7 +2918,7 @@ Routine `DnsGetZtFilterIds` in the Windows DNS client library (`dnsapi.dll`) ret
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetZtFilterIds(std::uintptr_t contextValue, std::uintptr_t contextValue2)`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetZtFilterIds(std::uintptr_t dnsTarget, std::uintptr_t dnsAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3262,7 +3262,7 @@ Routine `DnsIsZtEnabled` in the Windows DNS client library (`dnsapi.dll`) tests 
 - **Signature:** `std::int32_t CBNT_WINAPI DnsIsZtEnabled()`
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsIsZtEnabled();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3288,7 +3288,7 @@ Routine `DnsLogEvent` in the Windows DNS client library (`dnsapi.dll`) records e
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     std::int64_t outInt64Val{};
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsLogEvent(nullptr, 0U, &outInt64Val, 0); !res.has_value()) { /* handle load error */ }
@@ -3449,7 +3449,7 @@ Routine `DnsNameCompareEx_W` in the Windows DNS client library (`dnsapi.dll`) im
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dnsapi!Dns_NameCompareEx`
 - **Callers (1 across corpus):** `netid!sub_180010C14`
-- **Signature:** `std::uintptr_t CBNT_WINAPI DnsNameCompareEx_W(const wchar_t* wideCharStr, const wchar_t* string2, std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsNameCompareEx_W(const wchar_t* wideCharStr, const wchar_t* string2, std::uintptr_t dnsControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3503,7 +3503,7 @@ Routine `DnsNameCompare_UTF8` in the Windows DNS client library (`dnsapi.dll`) i
 | 1 | `string2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string2. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsNameCompare_UTF8(L"", L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3527,7 +3527,7 @@ The DnsNameCompare function compares two DNS names. Like many DNS functions, the
 | 1 | `pName2` | `const wchar_t*` | `in` | `8/4B` | A pointer to a string that represents the second DNS name of the comparison pair. |
 
 - **Returns:** Returns TRUE if the compared names are equivalent, FALSE if they are not.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsNameCompare_W(L"", L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3642,7 +3642,7 @@ Routine `DnsNotifyProxyConfigChangePrivate` in the Windows DNS client library (`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsNotifyProxyConfigChangePrivate()`
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_WAIT_1`, `STATUS_NOT_IMPLEMENTED`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_WAIT_1`, `STATUS_NOT_IMPLEMENTED`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsNotifyProxyConfigChangePrivate();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3701,15 +3701,15 @@ Routine `DnsNotifyResolverEx` in the Windows DNS client library (`dnsapi.dll`) d
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dnsapi!DnsResolverOp`, `dnsapi!WPP_SF_DDDq`
-- **Callers (3 across corpus):** `dnsapi!DnsSetConfigValue`, `ncsi!DnsPoke`, `netprofmsvc!std::_Func_impl_no_alloc<``NetworkListManager::Trigg`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsNotifyResolverEx(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4)`
+- **Callers (3 across corpus):** `dnsapi!DnsSetConfigValue`, `ncsi!DnsPoke`, ``` netprofmsvc!std::_Func_impl_no_alloc<``NetworkListManager::Trigg ```
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsNotifyResolverEx(std::uintptr_t dnsSubject, std::uintptr_t ch, std::uintptr_t dnsControl, std::uintptr_t dnsExtent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsNotifyResolverEx` directly into `DnsResolverOp` (slot 0) during DNS query or adapter configuration processing. |
-| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsNotifyResolverEx` directly into `DnsResolverOp` (slot 1) during DNS query or adapter configuration processing. |
-| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for DNS query or adapter configuration routine `DnsNotifyResolverEx`. |
-| 3 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Tertiary`) recovered from cross-module export declaration for DNS query or adapter configuration routine `DnsNotifyResolverEx`. |
+| 0 | `dnsSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsNotifyResolverEx` directly into `DnsResolverOp` (slot 0) during DNS query or adapter configuration processing. |
+| 1 | `ch` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsNotifyResolverEx` directly into `DnsResolverOp` (slot 1) during DNS query or adapter configuration processing. |
+| 2 | `dnsControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` DNS query or adapter configuration argument consumed by `DnsNotifyResolverEx` when dispatching through `DnsResolverOp`. |
+| 3 | `dnsExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` DNS query or adapter configuration argument consumed by `DnsNotifyResolverEx` when dispatching through `DnsResolverOp`. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -3740,7 +3740,7 @@ The DnsQueryConfig function enables application programmers to query for the con
 | 5 | `pBufLen` | `std::uint32_t*` | `inout` | `8/4B` | The length of the buffer, in bytes. If the buffer provided is not sufficient, an error is returned and pBufferLength contains the minimum necessary buffer size. Ignored on input if Flag is set to TRUE . |
 
 - **Returns:** Returns success confirmation upon successful completion. Otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 std::uint32_t pBufLenVal{};
 const auto res = CbNt::Layers::DnsApi::InvokeDnsQueryConfig(0U, 0U, L"", nullptr, nullptr, &pBufLenVal);
@@ -3757,7 +3757,7 @@ Routine `DnsQueryConfigAllocEx` in the Windows DNS client library (`dnsapi.dll`)
 - **Direct Callees:** `dnsapi!WPP_SF_dDSd`, `dnsapi!DnsQueryConfig`, `dnsapi!DnsGetConfigRpc`, `dnsapi!Dns_GetNetinfoProperties`, `dnsapi!Config_GetSearchList`, `dnsapi!DnsFreeConfigRpc`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (7 across corpus):** `ipnathlp!DhcpRmBindInterface`, `ipnathlp!V2DhcpRmBindInterface`, `ipnathlp!NatQuerySharedConnectionDomainName`, `mswsock!Dns_NSPStartup`, `mswsock!Rnr_DoHostnameLookup`, `mswsock!SaBlob_Query`
-- **Signature:** `std::uintptr_t CBNT_WINAPI DnsQueryConfigAllocEx(std::uint32_t config, const wchar_t* pwsAdapterName, std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsQueryConfigAllocEx(std::uint32_t config, const wchar_t* pwsAdapterName, std::uintptr_t dnsControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3766,7 +3766,7 @@ Routine `DnsQueryConfigAllocEx` in the Windows DNS client library (`dnsapi.dll`)
 | 2 | `dnsControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` DNS query or adapter configuration argument consumed by `DnsQueryConfigAllocEx` when dispatching through `WPP_SF_dDSd`. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsQueryConfigAllocEx(0U, L"", 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -3814,7 +3814,7 @@ The DnsQueryEx function is the asynchronous generic query interface to the DNS n
 | 2 | `pCancelHandle` | `void*` | `inout, opt` | `8/4B` | A pointer to a DNS_QUERY_CANCEL structure that can be used to cancel a pending asynchronous query. Note An application should not free this structure until the DNS_QUERY_COMPLETION_ROUTINE callback is invoked. |
 
 - **Returns:** The DnsQueryEx function has the following possible return values:
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `DNS_INFO_NO_RECORDS`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_SUCCESS`, `STATUS_WX86_EXCEPTION_CONTINUE`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `DNS_INFO_NO_RECORDS`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_WX86_EXCEPTION_CONTINUE`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsQueryEx(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3898,7 +3898,7 @@ Routine `DnsQueryRaw` in the Windows DNS client library (`dnsapi.dll`) queries r
 | 1 | `cancelHandle` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing cancel handle storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_NOTHING_TO_TERMINATE`, `STATUS_SUCCESS`, `STATUS_WX86_EXCEPTION_CONTINUE`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Possible Error / Status Codes:** `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_NOTHING_TO_TERMINATE`, `STATUS_WX86_EXCEPTION_CONTINUE`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsQueryRaw(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3921,7 +3921,7 @@ Routine `DnsQueryRawResultFree` in the Windows DNS client library (`dnsapi.dll`)
 | 0 | `queryResults` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving query results on output. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsQueryRawResultFree(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -4004,7 +4004,7 @@ The DnsQuery function type is the generic query interface to the DNS namespace, 
 | 5 | `pReserved` | `void**` | `out, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
 
 - **Returns:** Returns success confirmation upon successful completion. Otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_WX86_EXCEPTION_CONTINUE`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Possible Error / Status Codes:** `STATUS_WX86_EXCEPTION_CONTINUE`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
 ```cpp
 void* pReservedOut = nullptr;
 const auto res = CbNt::Layers::DnsApi::InvokeDnsQuery_W(L"", 0U, 0U, nullptr, nullptr, &pReservedOut);
@@ -4046,20 +4046,20 @@ Routine `DnsRecordBuild_W` in the Windows DNS client library (`dnsapi.dll`) impl
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_qSdddd`, `dnsapi!Dns_AllocateRecord`, `dnsapi!DnsPrint_Record`, `dnsapi!Dns_RecordTableIndexForType`, `kernelbase!GetLastError`, `dnsapi!WPP_SF_Dd`, `ntdll!RtlSetLastWin32Error`, `dnsapi!WPP_SF_d`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::uint16_t* CBNT_WINAPI DnsRecordBuild_W(std::uintptr_t contextValue, const wchar_t* wideText, std::uintptr_t contextValue2, std::int32_t value, std::uint8_t byteValue, std::uint32_t flags, std::uintptr_t contextValue3)`
+- **Signature:** `std::uint16_t* CBNT_WINAPI DnsRecordBuild_W(std::uintptr_t dnsSubject, const wchar_t* wideText, std::uintptr_t dnsControl, std::int32_t value, std::uint8_t byteValue, std::uint32_t flags, std::uintptr_t dnsTag)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsRecordBuild_W` directly into `Dns_RecordBuild_W` (slot 0) during DNS query or adapter configuration processing. |
+| 0 | `dnsSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsRecordBuild_W` directly into `Dns_RecordBuild_W` (slot 0) during DNS query or adapter configuration processing. |
 | 1 | `wideText` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide text. |
-| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsRecordBuild_W` directly into `Dns_RecordBuild_W` (slot 2) during DNS query or adapter configuration processing. |
+| 2 | `dnsControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsRecordBuild_W` directly into `Dns_RecordBuild_W` (slot 2) during DNS query or adapter configuration processing. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 4 | `byteValue` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying byte value. |
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 6 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsRecordBuild_W` directly into `Dns_RecordBuild_W` (slot 6) during DNS query or adapter configuration processing. |
+| 6 | `dnsTag` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsRecordBuild_W` directly into `Dns_RecordBuild_W` (slot 6) during DNS query or adapter configuration processing. |
 
 - **Returns:** `std::uint16_t*`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `DNS_ERROR_INVALID_TYPE`, `ERROR_INVALID_DATA`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `DNS_ERROR_INVALID_TYPE`, `ERROR_INVALID_DATA`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsRecordBuild_W(0ULL, L"", 0ULL, 0, 0U, 0U, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4139,7 +4139,7 @@ Routine `DnsRecordListUnmapV4MappedAAAAInPlace` in the Windows DNS client librar
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 1 loop(s) across ~23 decompiled lines.
 - **Direct Callees:** `dnsapi!IP6_IS_ADDR_V4MAPPED`, `dnsapi!WPP_SF_q`, `dnsapi!Dns_UnmapV4MappedToARecord`
-- **Signature:** `std::uintptr_t CBNT_WINAPI DnsRecordListUnmapV4MappedAAAAInPlace(std::uintptr_t param)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsRecordListUnmapV4MappedAAAAInPlace(std::uintptr_t lpMem)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4216,7 +4216,7 @@ The DnsRecordSetDetach function detaches the first record set from a specified l
 | 0 | `pRecordList` | `void*` | `inout` | `8/4B` | A pointer, on input, to a DNS_RECORD structure that contains the list prior to the detachment of the first DNS record in the list of DNS records. |
 
 - **Returns:** On return, the DnsRecordSetDetach function points to the detached DNS record set.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsRecordSetDetach(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4345,7 +4345,7 @@ Routine `DnsRemoveNrptRule` in the Windows DNS client library (`dnsapi.dll`) rem
 | 0 | `subKey` | `const wchar_t*` | `in, opt` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying sub key. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_SUCCESS`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER_3`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER_3`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsRemoveNrptRule(L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4477,7 +4477,7 @@ Routine `DnsResolverOp` in the Windows DNS client library (`dnsapi.dll`) impleme
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`, `dnsapi!WPP_SF_DDS`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`
 - **Callers (5 across corpus):** `dnsapi!DnsDhcpRemoveRegistrations`, `dnsapi!DnsDhcpTriggerAdapterRegistration`, `dnsapi!DnsNotifyResolverEx`, `ncsi!DnsUpdateCaptivePortal`, `tcpipcfg!CTcpip6cfg::HrReconfigDns`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsResolverOp(std::uintptr_t contextValue, std::uintptr_t contextValue2, const wchar_t* wideText)`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsResolverOp(std::uintptr_t dnsSubject, std::uintptr_t ch, const wchar_t* wideText)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4501,7 +4501,7 @@ Routine `DnsResolverQueryHvsi` in the Windows DNS client library (`dnsapi.dll`) 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlQueryPerformanceCounter`, `dnsapi!WPP_SF_SDDDD`, `dnsapi!SyncResolverQueryRpc`, `dnsapi!WPP_SF_Dd`, `dnsapi!WPP_SF_d`, `dnsapi!Dns_FreeMsgBufRpc`, `dnsapi!Trace_LogQueryDuration`
 - **Syscall Reach:** `NtQueryPerformanceCounter`
-- **Signature:** `std::int32_t CBNT_WINAPI DnsResolverQueryHvsi(const wchar_t* wideText, std::uint16_t codeUnit, std::int32_t value, std::int32_t value2, std::int32_t value3, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3)`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsResolverQueryHvsi(const wchar_t* wideText, std::uint16_t codeUnit, std::int32_t value, std::int32_t value2, std::int32_t value3, std::uintptr_t dnsAuxData, std::uintptr_t dnsTag, std::uintptr_t dnsExtra)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4515,7 +4515,7 @@ Routine `DnsResolverQueryHvsi` in the Windows DNS client library (`dnsapi.dll`) 
 | 7 | `dnsExtra` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsResolverQueryHvsi` directly into `SyncResolverQueryRpc` (slot 10) during DNS query or adapter configuration processing. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_WX86_EXCEPTION_CONTINUE`, `STATUS_DATATYPE_MISALIGNMENT`
+- **Possible Error / Status Codes:** `STATUS_WX86_EXCEPTION_CONTINUE`, `STATUS_DATATYPE_MISALIGNMENT`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsResolverQueryHvsi(L"", 0U, 0, 0, 0, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4561,7 +4561,7 @@ Used to initiate a DNS-SD discovery for services running on the local network.
 | 1 | `pCancel` | `void*` | `in` | `8/4B` | A pointer to a DNS_SERVICE_CANCEL structure that can be used to cancel a pending asynchronous browsing operation. This handle must remain valid until the query is canceled. |
 
 - **Returns:** If successful, returns DNS_REQUEST_PENDING; otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h. For extended error information, call GetLastError.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_GEN_FAILURE`, `ERROR_WRITE_PROTECT`, `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_ALERTED`, `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_UNSUCCESSFUL`, `STATUS_TOO_LATE`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`
+- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_GEN_FAILURE`, `ERROR_WRITE_PROTECT`, `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_ALERTED`, `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_UNSUCCESSFUL`, `STATUS_TOO_LATE`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsServiceBrowse(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4583,7 +4583,7 @@ Used to cancel a running DNS-SD discovery query. In `dnsapi.dll`, it accepts 1 p
 | 0 | `pCancelHandle` | `void*` | `in` | `8/4B` | A pointer to the DNS_SERVICE_CANCEL structure that was passed to the DnsServiceBrowse call that is to be cancelled. |
 
 - **Returns:** If successful, returns ERROR_SUCCESS; otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h. For extended error information, call GetLastError.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_CANCELLED`, `ERROR_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_CANCELLED`, `ERROR_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsServiceBrowseCancel(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4615,7 +4615,7 @@ Used to build a DNS_SERVICE_INSTANCE structure from data that describes it.
 | 9 | `values` | `const wchar_t**` | `in` | `8/4B` | A pointer to an array of string values that represent the corresponding property values. |
 
 - **Returns:** A pointer to a newly allocated DNS_SERVICE_INSTANCE structure, built from the passed-in parameters. Your application is responsible for freeing the associated memory by calling DnsServiceFreeInstance.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsServiceConstructInstance(L"", L"", nullptr, nullptr, 0U, 0U, 0U, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4638,7 +4638,7 @@ Used to copy a DNS_SERVICE_INSTANCE structure. In `dnsapi.dll`, it accepts 1 par
 | 0 | `pOrig` | `void*` | `in` | `8/4B` | A pointer to the DNS_SERVICE_INSTANCE structure that is to be copied. |
 
 - **Returns:** A pointer to a newly allocated DNS_SERVICE_INSTANCE structure that's a copy of pOrig. Your application is responsible for freeing the associated memory by calling DnsServiceFreeInstance.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsServiceCopyInstance(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4684,7 +4684,7 @@ Used to free the resources associated with a DNS_SERVICE_INSTANCE structure.
 | 0 | `pInstance` | `void*` | `in` | `8/4B` | A pointer to the DNS_SERVICE_INSTANCE structure that is to be freed. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsServiceFreeInstance(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -4728,7 +4728,7 @@ Used to cancel a pending registration operation. In `dnsapi.dll`, it accepts 1 p
 | 0 | `pCancelHandle` | `void*` | `in` | `8/4B` | A pointer to the DNS_SERVICE_CANCEL structure that was passed to the DnsServiceRegister call that is to be cancelled. |
 
 - **Returns:** If successful, returns ERROR_SUCCESS. Returns ERROR_CANCELLED if the operation was already cancelled, or ERROR_INVALID_PARAMETER if the handle is invalid.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_CANCELLED`, `ERROR_INVALID_PARAMETER`
+- **Possible Error / Status Codes:** `ERROR_CANCELLED`, `ERROR_INVALID_PARAMETER`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsServiceRegisterCancel(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4773,7 +4773,7 @@ Used to cancel a running DNS-SD resolve query. In `dnsapi.dll`, it accepts 1 par
 | 0 | `pCancelHandle` | `void*` | `in` | `8/4B` | A pointer to the DNS_SERVICE_CANCEL structure that was passed to the DnsServiceResolve call that is to be cancelled. |
 
 - **Returns:** If successful, returns ERROR_SUCCESS; otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h. For extended error information, call GetLastError.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_CANCELLED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_CANCELLED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsServiceResolveCancel(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4789,7 +4789,7 @@ Routine `DnsSetApplicationSettings` in the Windows DNS client library (`dnsapi.d
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
 - **Direct Callees:** `dnsapi!WPP_SF_dqq`, `dnsapi!TraceCustomServers`, `dnsapi!ValidateCustomServers`, `dnsapi!WPP_SF_Di`, `dnsapi!WPP_SF_Dd`, `dnsapi!CopyCustomServers`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `dnsapi!WPP_SF_d`, `dnsapi!DnsFreeCustomServers`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
-- **Signature:** `std::uintptr_t CBNT_WINAPI DnsSetApplicationSettings(std::int32_t value, const wchar_t* mem, std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsSetApplicationSettings(std::int32_t value, const wchar_t* mem, std::uintptr_t dnsState)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4798,7 +4798,7 @@ Routine `DnsSetApplicationSettings` in the Windows DNS client library (`dnsapi.d
 | 2 | `dnsState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `DnsSetApplicationSettings` to read DNS query or adapter configuration fields. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsSetApplicationSettings(0, L"", 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -4909,7 +4909,7 @@ Routine `DnsSetNrptRules` in the Windows DNS client library (`dnsapi.dll`) confi
 - **Direct Callees:** `dnsapi!WPP_SF_dqql`, `dnsapi!Dns_SetNrptRulesPrivate`, `dnsapi!WPP_SF_d`, `dnsapi!Dns_CheckNrptRuleIntegrity`, `dnsapi!Dns_Allocate`, `dnsapi!CopyNrptRule`, `dnsapi!PrepareNrptRuleForRpc`, `dnsapi!DnsSetNrptRulesRpc`, `dnsapi!DnsFreeNrptRule`, `dnsapi!DnsApiFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (5 across corpus):** `dnsrslvr!R_DnsSetNrptRules`, `firewallapi!RasAddNrptRulesEx`, `mpssvc!RasAddNrptRulesEx`, `rascustom!RasAddNrptRulesEx`, `rasmans!RasAddNrptRulesEx`
-- **Signature:** `std::int32_t CBNT_WINAPI DnsSetNrptRules(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uint32_t flags)`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsSetNrptRules(std::uintptr_t dnsTarget, std::uintptr_t dnsAttribute, std::uintptr_t dnsControl, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4919,7 +4919,7 @@ Routine `DnsSetNrptRules` in the Windows DNS client library (`dnsapi.dll`) confi
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsSetNrptRules(0ULL, 0ULL, 0ULL, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4959,7 +4959,7 @@ Routine `DnsSetSettings` in the Windows DNS client library (`dnsapi.dll`) config
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
 - **Callers (1 across corpus):** `iphlpapi!SetDnsSettings`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsSetSettings(std::uintptr_t contextValue)`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsSetSettings(std::uintptr_t dnsTarget)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4981,7 +4981,7 @@ Routine `DnsSetWellKnownServerProperty` in the Windows DNS client library (`dnsa
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
 - **Callers (2 across corpus):** `nshdnsclient!ApplyDohEncryption`, `nshdnsclient!ApplyDotEncryption`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsSetWellKnownServerProperty(std::uintptr_t contextValue, std::int32_t value, std::uintptr_t contextValue2)`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsSetWellKnownServerProperty(std::uintptr_t dnsTarget, std::int32_t value, std::uintptr_t dnsControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5059,7 +5059,7 @@ Used to register a discoverable service on this device. In `dnsapi.dll`, it acce
 | 1 | `pHandle` | `void*` | `in` | `8/4B` | A pointer to an MDNS_QUERY_HANDLE structure that will be populated with the necessary data. This structure is to be passed later to DnsStopMulticastQuery to stop the query. |
 
 - **Returns:** If successful, returns ERROR_SUCCESS; otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h. For extended error information, call GetLastError.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_GEN_FAILURE`, `ERROR_WRITE_PROTECT`, `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_ALERTED`, `WAIT_TIMEOUT`, `ERROR_KERNEL_APC`, `ERROR_INVALID_PARAMETER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_GEN_FAILURE`, `ERROR_WRITE_PROTECT`, `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_ALERTED`, `WAIT_TIMEOUT`, `ERROR_KERNEL_APC`, `ERROR_INVALID_PARAMETER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsStartMulticastQuery(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5093,7 +5093,7 @@ if (res.has_value()) { /* consume *res */ }
 Used to stop a running DnsStartMulticastQuery operation. In `dnsapi.dll`, it accepts 1 parameter(s) (`pHandle`); transitions via `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `ucrtbase!memset`, `dnsapi!RemoveMDnsMQueryEntry`, `dnsapi!CopyMdnsQueryHandleToRpcQueryHandle`, `dnsapi!DnsStopMdnsQuery`, `ntdll!RtlUnsubscribeWnfNotificationWaitForCompletion`, `dnsapi!WnfParams::`scalar deleting destructor'`, `dnsapi!WPP_SF_`, `rpcrt4!RpcSmDestroyClientContext`, `ntdll!RtlNtStatusToDosError`, `dnsapi!WPP_SF_d`
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!RemoveMDnsMQueryEntry`, `dnsapi!CopyMdnsQueryHandleToRpcQueryHandle`, `dnsapi!DnsStopMdnsQuery`, `ntdll!RtlUnsubscribeWnfNotificationWaitForCompletion`, `` dnsapi!WnfParams::`scalar deleting destructor' ``, `dnsapi!WPP_SF_`, `rpcrt4!RpcSmDestroyClientContext`, `ntdll!RtlNtStatusToDosError`, `dnsapi!WPP_SF_d`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtSubscribeWnfStateChange`, `NtTraceEvent`, `NtUnsubscribeWnfStateChange`
 - **Callers (7 across corpus):** `dnsapi!BrowseContext::CancelQuery`, `dnsapi!ResolveContext::CancelQuery`, `dnsapi!DnsStartMulticastQuery`, `dnsapi!Dns_RegisterLocal`, `dnsapi!Query_MDNSComplete`, `dnsapi!Query_MDNSStartSerialDual`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsStopMulticastQuery(void* pHandle)`
@@ -5103,7 +5103,7 @@ Used to stop a running DnsStartMulticastQuery operation. In `dnsapi.dll`, it acc
 | 0 | `pHandle` | `void*` | `in` | `8/4B` | A pointer to the MDNS_QUERY_HANDLE structure that was passed to the DnsStartMulticastQuery call that is to be stopped. |
 
 - **Returns:** If successful, returns ERROR_SUCCESS; otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h. For extended error information, call GetLastError.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_GEN_FAILURE`, `ERROR_WRITE_PROTECT`, `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_ALERTED`, `WAIT_TIMEOUT`, `ERROR_KERNEL_APC`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_GEN_FAILURE`, `ERROR_WRITE_PROTECT`, `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_ALERTED`, `WAIT_TIMEOUT`, `ERROR_KERNEL_APC`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsStopMulticastQuery(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5153,7 +5153,7 @@ Routine `DnsStringToAddress` in the Windows DNS client library (`dnsapi.dll`) im
 | 5 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t terminatorVal{};
 std::int32_t outIntVal{};
@@ -5182,7 +5182,7 @@ Routine `DnsTraceServerConfig` in the Windows DNS client library (`dnsapi.dll`) 
 | 2 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     void* outPointerOut = nullptr;
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsTraceServerConfig(&outPointerOut, 0, 0); !res.has_value()) { /* handle load error */ }
@@ -5253,7 +5253,7 @@ Routine `DnsUpdateCaptivePortalPresence` in the Windows DNS client library (`dns
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsUpdateCaptivePortalPresence(0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -5272,7 +5272,7 @@ Routine `DnsUpdateMachinePresence` in the Windows DNS client library (`dnsapi.dl
 - **Signature:** `std::uint32_t CBNT_WINAPI DnsUpdateMachinePresence()`
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsUpdateMachinePresence();
 if (res.has_value()) { /* consume *res */ }
@@ -5297,7 +5297,7 @@ Routine `DnsUpdateTest_A` in the Windows DNS client library (`dnsapi.dll`) updat
 | 3 | `pExtra` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing extra storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_NAME`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_NAME`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t pExtraVal{};
 const auto res = CbNt::Layers::DnsApi::InvokeDnsUpdateTest_A(nullptr, "", 0, &pExtraVal);
@@ -5323,7 +5323,7 @@ Routine `DnsUpdateTest_UTF8` in the Windows DNS client library (`dnsapi.dll`) up
 | 3 | `pExtra` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing extra storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_NAME`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_NAME`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t pExtraVal{};
 const auto res = CbNt::Layers::DnsApi::InvokeDnsUpdateTest_UTF8(nullptr, "", 0, &pExtraVal);
@@ -5418,7 +5418,7 @@ The DnsValidateName function validates the status of a specified DNS name. Like 
 | 1 | `format` | `std::uint32_t` | `in` | `4/4B` | A DNS_NAME_FORMAT value that specifies the format of the name to be examined. |
 
 - **Returns:** The DnsValidateName function has the following possible return values:
-- **Possible Error / Status Codes:** `ERROR_INVALID_NAME`, `DNS_ERROR_NUMERIC_NAME`, `DNS_ERROR_NON_RFC_NAME`, `DNS_ERROR_INVALID_NAME_CHAR`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_NAME`, `DNS_ERROR_NUMERIC_NAME`, `DNS_ERROR_NON_RFC_NAME`, `DNS_ERROR_INVALID_NAME_CHAR`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsValidateName_A("", 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5442,7 +5442,7 @@ The DnsValidateName function validates the status of a specified DNS name. Like 
 | 1 | `format` | `std::uint32_t` | `in` | `4/4B` | A DNS_NAME_FORMAT value that specifies the format of the name to be examined. |
 
 - **Returns:** The DnsValidateName function has the following possible return values:
-- **Possible Error / Status Codes:** `ERROR_INVALID_NAME`, `DNS_ERROR_NUMERIC_NAME`, `DNS_ERROR_NON_RFC_NAME`, `DNS_ERROR_INVALID_NAME_CHAR`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_NAME`, `DNS_ERROR_NUMERIC_NAME`, `DNS_ERROR_NON_RFC_NAME`, `DNS_ERROR_INVALID_NAME_CHAR`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsValidateName_UTF8("", 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5467,7 +5467,7 @@ The DnsValidateName function validates the status of a specified DNS name. Like 
 | 1 | `format` | `std::uint32_t` | `in` | `4/4B` | A DNS_NAME_FORMAT value that specifies the format of the name to be examined. |
 
 - **Returns:** The DnsValidateName function has the following possible return values:
-- **Possible Error / Status Codes:** `ERROR_INVALID_NAME`, `DNS_ERROR_NUMERIC_NAME`, `DNS_ERROR_NON_RFC_NAME`, `DNS_ERROR_INVALID_NAME_CHAR`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_NAME`, `DNS_ERROR_NUMERIC_NAME`, `DNS_ERROR_NON_RFC_NAME`, `DNS_ERROR_INVALID_NAME_CHAR`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsValidateName_W(L"", 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5482,7 +5482,7 @@ Routine `DnsValidateServerArray_A` in the Windows DNS client library (`dnsapi.dl
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_Allocate`, `dnsapi!Dns_StringCopyU`, `dnsapi!DnsValidateServerArray_W`, `dnsapi!DnsApiFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsValidateServerArray_A(std::uintptr_t contextValue, const wchar_t* wideCharStr, std::int32_t value)`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsValidateServerArray_A(std::uintptr_t dnsSubject, const wchar_t* wideCharStr, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5507,7 +5507,7 @@ Routine `DnsValidateServerArray_W` in the Windows DNS client library (`dnsapi.dl
 - **Direct Callees:** `dnsapi!DnsValidateServer_W`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `dnsapi!DnsValidateServerArray_A`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsValidateServerArray_W(std::uintptr_t contextValue, const wchar_t* addressString, std::int32_t value)`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsValidateServerArray_W(std::uintptr_t dnsState, const wchar_t* addressString, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5556,7 +5556,7 @@ Routine `DnsValidateServer_A` in the Windows DNS client library (`dnsapi.dll`) v
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_Allocate`, `dnsapi!Dns_StringCopyU`, `dnsapi!DnsValidateServer_W`, `dnsapi!DnsApiFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsValidateServer_A(std::uintptr_t contextValue, const wchar_t* wideCharStr, std::int32_t value)`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsValidateServer_A(std::uintptr_t dnsSubject, const wchar_t* wideCharStr, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5581,7 +5581,7 @@ Routine `DnsValidateServer_W` in the Windows DNS client library (`dnsapi.dll`) v
 - **Direct Callees:** `ucrtbase!memset`, `kernelbase!GetTickCount`, `dnsapi!Query_Shim`, `dnsapi!DnsFree`, `dnsapi!McTemplateU0qbr0_EtwEventWriteTransfer`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (4 across corpus):** `dnsapi!DnsValidateServerArray_W`, `dnsapi!DnsValidateServerStatus`, `dnsapi!DnsValidateServer_A`, `nshdnsclient!ValidateDnsServer`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsValidateServer_W(std::uintptr_t contextValue, const wchar_t* addressString, std::int32_t value)`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsValidateServer_W(std::uintptr_t dnsState, const wchar_t* addressString, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5590,7 +5590,7 @@ Routine `DnsValidateServer_W` in the Windows DNS client library (`dnsapi.dll`) v
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_RESOURCE_REQUIREMENTS_CHANGED`, `STATUS_RESOURCEMANAGER_READ_ONLY`, `STATUS_ALERTED`, `STATUS_REPARSE`, `STATUS_DATA_OVERWRITTEN`, `STATUS_ABANDONED`, `STATUS_INTERRUPT_STILL_CONNECTED`, `STATUS_PROCESS_CLONED`, `STATUS_VALID_CATALOG_HASH`, `STATUS_RING_PREVIOUSLY_FULL`, `STATUS_TRANSLATION_COMPLETE`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_RESOURCE_REQUIREMENTS_CHANGED`, `STATUS_RESOURCEMANAGER_READ_ONLY`, `STATUS_ALERTED`, `STATUS_REPARSE`, `STATUS_DATA_OVERWRITTEN`, `STATUS_ABANDONED`, `STATUS_INTERRUPT_STILL_CONNECTED`, `STATUS_PROCESS_CLONED`, `STATUS_VALID_CATALOG_HASH`, `STATUS_RING_PREVIOUSLY_FULL`, `STATUS_TRANSLATION_COMPLETE`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsValidateServer_W(0ULL, L"", 0);
 if (res.has_value()) { /* consume *res */ }
@@ -5750,7 +5750,7 @@ Routine `DnsZtHelperProcessClientCerts` in the Windows DNS client library (`dnsa
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetZtHelperRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindZtHelperRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseZtHelperRpcBindingHandle`
 - **Callers (1 across corpus):** `dnsrslvr!ZtCertUpdateAclIfNeeded`
-- **Signature:** `std::uintptr_t CBNT_WINAPI DnsZtHelperProcessClientCerts(std::uint32_t flags, std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsZtHelperProcessClientCerts(std::uint32_t flags, std::uintptr_t dnsAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5773,7 +5773,7 @@ Routine `DnsZtHelperPromoteConfig` in the Windows DNS client library (`dnsapi.dl
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetZtHelperRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindZtHelperRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseZtHelperRpcBindingHandle`
 - **Callers (3 across corpus):** `dnsrslvr!ZtProbeThread`, `dnsrslvr!ZtNotifySettingsChange`, `dnsrslvr!ZtNotifySettingsChange_Old`
-- **Signature:** `std::uintptr_t CBNT_WINAPI DnsZtHelperPromoteConfig(std::uintptr_t param, std::uint32_t* outValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsZtHelperPromoteConfig(std::uintptr_t dnsSubject, std::uint32_t* dnsValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5797,7 +5797,7 @@ Routine `DnsZtNotifyDnscache` in the Windows DNS client library (`dnsapi.dll`) i
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_dqq`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
 - **Callers (1 across corpus):** `zthelper!ZtNotifyDnscache`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsZtNotifyDnscache(std::uintptr_t contextValue, const wchar_t* wideText, std::uintptr_t contextValue2)`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsZtNotifyDnscache(std::uintptr_t dnsSubject, const wchar_t* wideText, std::uintptr_t dnsControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5897,7 +5897,7 @@ Routine `Dns_CacheServiceCleanup` in the Windows DNS client library (`dnsapi.dll
 - **Signature:** `std::uintptr_t CBNT_WINAPI Dns_CacheServiceCleanup()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSANOTINITIALISED`, `WSAENETDOWN`, `WSAEINPROGRESS`, `WSA_OPERATION_ABORTED`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSANOTINITIALISED`, `WSAENETDOWN`, `WSAEINPROGRESS`, `WSA_OPERATION_ABORTED`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDns_CacheServiceCleanup();
 if (res.has_value()) { /* consume *res */ }
@@ -5940,7 +5940,7 @@ Routine `Dns_CacheServiceInitEx` in the Windows DNS client library (`dnsapi.dll`
 | 2 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_GEN_FAILURE`, `WSASYSNOTREADY`, `WSAVERNOTSUPPORTED`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_QUOTA_EXCEEDED`
+- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_GEN_FAILURE`, `WSASYSNOTREADY`, `WSAVERNOTSUPPORTED`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_QUOTA_EXCEEDED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDns_CacheServiceInitEx(0, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -6151,7 +6151,7 @@ Routine `Dns_FreeMsgBuf` in the Windows DNS client library (`dnsapi.dll`) implem
 | 0 | `mem` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for mem. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     char memBuf[64]{};
 if (auto res = CbNt::Layers::DnsApi::InvokeDns_FreeMsgBuf(memBuf); !res.has_value()) { /* handle load error */ }
@@ -6277,7 +6277,7 @@ Routine `Dns_ParseMessage` in the Windows DNS client library (`dnsapi.dll`) impl
 | 4 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::int64_t dstVal{};
 const auto res = CbNt::Layers::DnsApi::InvokeDns_ParseMessage(&dstVal, 0ULL, 0, 0U, 0);
@@ -6417,7 +6417,7 @@ Routine `Dns_RecvTcp` in the Windows DNS client library (`dnsapi.dll`) implement
 | 0 | `mem` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing mem storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `SOCKET_ERROR`, `WSANOTINITIALISED`, `WSAEFAULT`, `WSAENETDOWN`, `WSAEINVAL`, `WSAEINTR`, `WSAEINPROGRESS`, `WSAENOTSOCK`, `WSA_IO_PENDING`, `WSAECONNABORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `SOCKET_ERROR`, `WSANOTINITIALISED`, `WSAEFAULT`, `WSAENETDOWN`, `WSAEINVAL`, `WSAEINTR`, `WSAEINPROGRESS`, `WSAENOTSOCK`, `WSA_IO_PENDING`, `WSAECONNABORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDns_RecvTcp(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6799,7 +6799,7 @@ Routine `FlushDnsPolicyUnreachableStatus` in the Windows DNS client library (`dn
 - **Signature:** `void CBNT_WINAPI FlushDnsPolicyUnreachableStatus()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeFlushDnsPolicyUnreachableStatus(); !res.has_value()) { /* handle load error */ }
 ```
@@ -6931,7 +6931,7 @@ Routine `Local_GetRecordsForLocalNameEx` in the Windows DNS client library (`dns
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!local_GetLocalPtrRecord`, `dnsapi!local_GetLocalAddressRecord`
 - **Callers (2 across corpus):** `dnsapi!Query_SingleNamePrivate`, `dnsrslvr!Mcast_Query`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Local_GetRecordsForLocalNameEx(std::int32_t* mem, wchar_t string2, const wchar_t* wideText, std::uintptr_t contextValue, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Local_GetRecordsForLocalNameEx(std::int32_t* mem, wchar_t string2, const wchar_t* wideText, std::uintptr_t dnsExtent, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6979,7 +6979,7 @@ Routine `NetInfo_BuildEx` in the Windows DNS client library (`dnsapi.dll`) imple
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `g_NetInfo_BuildExState_B72C & 0x10000000`; Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!NetInfo_BuildEx2`, `dnsapi!WPP_SF_d`, `dnsapi!Reg_OpenSession`, `dnsapi!WPP_SF_`, `dnsapi!Reg_ReadGlobalInfo`
 - **Callers (2 across corpus):** `dnsapi!NetInfo_Get`, `dnsrslvr!GrabNetworkInfo`
-- **Signature:** `std::int32_t CBNT_WINAPI NetInfo_BuildEx(std::uint32_t flags, std::uint32_t* outValue, void* context)`
+- **Signature:** `std::int32_t CBNT_WINAPI NetInfo_BuildEx(std::uint32_t flags, std::uint32_t* dnsValueOut, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7130,7 +7130,7 @@ Routine `NetInfo_GetAdapterByAddress` in the Windows DNS client library (`dnsapi
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_GetAdapterByAddress(0ULL, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7155,7 +7155,7 @@ Routine `NetInfo_GetAdapterByInterfaceIndex` in the Windows DNS client library (
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_GetAdapterByInterfaceIndex(nullptr, 0U, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7179,7 +7179,7 @@ Routine `NetInfo_GetAdapterByName` in the Windows DNS client library (`dnsapi.dl
 | 1 | `wideText` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide text. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 void* memOut = nullptr;
 const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_GetAdapterByName(&memOut, L"");
@@ -7240,14 +7240,14 @@ Routine `NetInfo_IsTcpipConfigChange` in the Windows DNS client library (`dnsapi
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!AdapterInfo_GetStaticDnsServerConfig`, `dnsapi!wcsicmp_ThatWorks`, `dnsapi!DnsApiFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `dnsrslvr!NotifyThread`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NetInfo_IsTcpipConfigChange(std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NetInfo_IsTcpipConfigChange(std::uintptr_t dnsState)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dnsState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `NetInfo_IsTcpipConfigChange` to read DNS query or adapter configuration fields. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_IsTcpipConfigChange(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -7286,7 +7286,7 @@ Routine `NetInfo_UpdateDnsInterfaceConfigChange` in the Windows DNS client libra
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!AdapterInfo_UpdateDnsInterfaceConfig`
 - **Callers (1 across corpus):** `dnsrslvr!NotifyThread`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NetInfo_UpdateDnsInterfaceConfigChange(std::uintptr_t contextValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NetInfo_UpdateDnsInterfaceConfigChange(std::uintptr_t dnsState)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7308,7 +7308,7 @@ Routine `NetInfo_UpdateNetworkProperties` in the Windows DNS client library (`dn
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!WPP_SF_`, `dnsapi!WPP_SF_d`, `dnsapi!NetInfo_GetPerNetworkAdapter`
 - **Callers (1 across corpus):** `dnsrslvr!UpdateNetworkProperties`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NetInfo_UpdateNetworkProperties(std::uint32_t flags, std::int32_t value, std::int32_t value2, void* context, std::uintptr_t contextValue, std::int64_t* outInt64, std::uint32_t* outValue)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NetInfo_UpdateNetworkProperties(std::uint32_t flags, std::int32_t value, std::int32_t value2, void* context, std::uintptr_t dnsState, std::int64_t* outInt64, std::uint32_t* dnsValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7316,7 +7316,7 @@ Routine `NetInfo_UpdateNetworkProperties` in the Windows DNS client library (`dn
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 2 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 4 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `NetInfo_UpdateNetworkProperties` to read DNS query or adapter configuration fields. |
+| 4 | `dnsState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `NetInfo_UpdateNetworkProperties` to read DNS query or adapter configuration fields. |
 | 5 | `outInt64` | `std::int64_t*` | `out` | `8/4B` | Pointer (`std::int64_t*`) to caller-supplied storage receiving out int64 on output. |
 | 6 | `dnsValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `NetInfo_UpdateNetworkProperties` with DNS query or adapter configuration output data. |
 
@@ -7338,7 +7338,7 @@ Routine `NetInfo_UpdateServerReachability` in the Windows DNS client library (`d
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!WPP_SF_qD`, `dnsapi!netinfo_StrikeOutUnreachableDnsServers`, `dnsapi!WPP_SF_d`
 - **Callers (2 across corpus):** `dnsapi!NetInfo_Get`, `dnsrslvr!UpdateNetInfoReachableServers`
-- **Signature:** `std::uintptr_t CBNT_WINAPI NetInfo_UpdateServerReachability(std::uintptr_t mem, std::uintptr_t contextValue, char* buffer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NetInfo_UpdateServerReachability(std::uintptr_t mem, std::uintptr_t reservedAbiField, char* buffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7403,7 +7403,7 @@ Routine `Query_Cancel` in the Windows DNS client library (`dnsapi.dll`) queries 
 | 2 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_BAD_EXE_FORMAT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_BAD_EXE_FORMAT`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::int32_t memVal{};
 const auto res = CbNt::Layers::DnsApi::InvokeQuery_Cancel(&memVal, 0, 0);
@@ -7428,7 +7428,7 @@ Routine `Query_InProcSetCompletion` in the Windows DNS client library (`dnsapi.d
 | 0 | `mem` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing mem storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeQuery_InProcSetCompletion(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7451,7 +7451,7 @@ Routine `Query_Main` in the Windows DNS client library (`dnsapi.dll`) queries ma
 | 0 | `mem` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing mem storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_BAD_EXE_FORMAT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_BAD_EXE_FORMAT`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::uint32_t memVal{};
 const auto res = CbNt::Layers::DnsApi::InvokeQuery_Main(&memVal);
@@ -7476,7 +7476,7 @@ Routine `Reg_FreeUpdateInfo` in the Windows DNS client library (`dnsapi.dll`) im
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeReg_FreeUpdateInfo(nullptr, 0); !res.has_value()) { /* handle load error */ }
 ```
@@ -7526,7 +7526,7 @@ Routine `Reg_ReadGlobalsEx` in the Windows DNS client library (`dnsapi.dll`) imp
 | 1 | `mem` | `HKEY*` | `in` | `8/4B` | Pointer (`HKEY*`) referencing mem storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeReg_ReadGlobalsEx(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7550,7 +7550,7 @@ Routine `Reg_ReadUpdateInfo` in the Windows DNS client library (`dnsapi.dll`) im
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeReg_ReadUpdateInfo(L"", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7628,7 +7628,7 @@ Routine `Send_MessagePrivateEx` in the Windows DNS client library (`dnsapi.dll`)
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!WPP_SF_qPqdd`, `dnsapi!Send_SetMsgRemoteSockaddr`, `dnsapi!DnsEtwTraceSendQueryToDnsServer`, `dnsapi!Send_IsServerOptExclude`, `dnsapi!WPP_SF_`
 - **Callers (7 across corpus):** `dnsapi!Recv_ProcessUdpResponse`, `dnsapi!Send_TcpConnectComplete`, `dnsapi!sendUsingServerInfo`, `dnsrslvr!MDnsLookupInfo::SendResponse`, `dnsrslvr!MDnsSendMessage`, `dnsrslvr!MDnsSendMessageOnAllInterfaces`
-- **Signature:** `std::uint32_t CBNT_WINAPI Send_MessagePrivateEx(void* msgBuf_New, void* buf1, std::uintptr_t contextValue, std::int32_t value)`
+- **Signature:** `std::uint32_t CBNT_WINAPI Send_MessagePrivateEx(void* msgBuf_New, void* buf1, std::uintptr_t dnsControl, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7752,7 +7752,7 @@ Routine `Socket_CloseEx` in the Windows DNS client library (`dnsapi.dll`) implem
 - **Direct Callees:** `dnsapi!WPP_SF_Pl`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ws2_32!shutdown`, `ws2_32!closesocket`, `dnsapi!DnsShutdownWinsock`, `dnsapi!WPP_SF_`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (7 across corpus):** `dnsapi!DnsCloseDnsSocket`, `dnsapi!DnsCloseTcpSocket`, `dnsapi!Faz_IsIpFamilyRunning`, `dnsapi!Socket_CloseMessageSocketsHelper`, `dnsapi!TcpConnectionConnect`, `dnsrslvr!Mcast_CreateIoContext`
-- **Signature:** `void CBNT_WINAPI Socket_CloseEx(std::uintptr_t param, std::uintptr_t contextValue)`
+- **Signature:** `void CBNT_WINAPI Socket_CloseEx(std::uintptr_t socketTarget, std::uintptr_t socketAttribute)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7760,7 +7760,7 @@ Routine `Socket_CloseEx` in the Windows DNS client library (`dnsapi.dll`) implem
 | 1 | `socketAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Winsock provider or socket argument consumed by `Socket_CloseEx` when dispatching through `WPP_SF_Pl`. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSAECONNABORTED`, `WSAECONNRESET`, `WSAEINPROGRESS`, `WSAEINVAL`, `WSAENETDOWN`, `WSAENOTCONN`, `WSAENOTSOCK`, `WSANOTINITIALISED`, `WSAEINTR`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeSocket_CloseEx(0ULL, 0ULL); !res.has_value()) { /* handle load error */ }
 ```
@@ -7866,7 +7866,7 @@ Routine `Socket_JoinMulticast` in the Windows DNS client library (`dnsapi.dll`) 
 - **Direct Callees:** `dnsapi!WPP_SF_Pdqdd`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ws2_32!htonl`, `ws2_32!setsockopt`, `ws2_32!WSAGetLastError`, `dnsapi!WPP_SF_Pd`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `dnsrslvr!Mcast_CreateIoContext`
-- **Signature:** `std::uint32_t CBNT_WINAPI Socket_JoinMulticast(std::uintptr_t s, std::uint32_t hostlong, std::uintptr_t contextValue, std::int32_t value, std::int32_t value2)`
+- **Signature:** `std::uint32_t CBNT_WINAPI Socket_JoinMulticast(std::uintptr_t s, std::uint32_t hostlong, std::uintptr_t socketState, std::int32_t value, std::int32_t value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7877,7 +7877,7 @@ Routine `Socket_JoinMulticast` in the Windows DNS client library (`dnsapi.dll`) 
 | 4 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `SOCKET_ERROR`, `WSANOTINITIALISED`, `WSAENETDOWN`, `WSAEFAULT`, `WSAEINPROGRESS`, `WSAEINVAL`, `WSAENETRESET`, `WSAENOPROTOOPT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `SOCKET_ERROR`, `WSANOTINITIALISED`, `WSAENETDOWN`, `WSAEFAULT`, `WSAEINPROGRESS`, `WSAEINVAL`, `WSAENETRESET`, `WSAENOPROTOOPT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeSocket_JoinMulticast(0ULL, 0U, 0ULL, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -7893,7 +7893,7 @@ Routine `Socket_RecvFrom` in the Windows DNS client library (`dnsapi.dll`) imple
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ws2_32!WSAIoctl`, `ucrtbase!memmove`, `dnsapi!WPP_SF_q`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `dnsrslvr!Mcast_Recv`
-- **Signature:** `std::uint32_t CBNT_WINAPI Socket_RecvFrom(std::uintptr_t mem, std::int32_t value, std::uintptr_t contextValue, std::int32_t value2, std::int32_t* outInt, const wchar_t* src, std::int32_t* outInt2, char* dst, std::uintptr_t contextValue2, std::uint32_t* outValue)`
+- **Signature:** `std::uint32_t CBNT_WINAPI Socket_RecvFrom(std::uintptr_t mem, std::int32_t value, std::uintptr_t reservedAbiField, std::int32_t value2, std::int32_t* outInt, const wchar_t* src, std::int32_t* outInt2, char* dst, std::uintptr_t socketSubject, std::uint32_t* socketValueOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7909,7 +7909,7 @@ Routine `Socket_RecvFrom` in the Windows DNS client library (`dnsapi.dll`) imple
 | 9 | `socketValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Socket_RecvFrom` with Winsock provider or socket output data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSA_IO_PENDING`, `WSAENETDOWN`, `WSAEFAULT`, `WSAEINVAL`, `WSAEINPROGRESS`, `WSAENOTSOCK`, `WSAEOPNOTSUPP`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSA_IO_PENDING`, `WSAENETDOWN`, `WSAEFAULT`, `WSAEINVAL`, `WSAEINPROGRESS`, `WSAENOTSOCK`, `WSAEOPNOTSUPP`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::int32_t outIntVal{};
 std::int32_t outInt2Val{};
@@ -7929,7 +7929,7 @@ Routine `Socket_SetMulticastInterface` in the Windows DNS client library (`dnsap
 - **Direct Callees:** `dnsapi!WPP_SF_Pddd`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ws2_32!htonl`, `ws2_32!setsockopt`, `ws2_32!WSAGetLastError`, `dnsapi!WPP_SF_Pd`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (2 across corpus):** `dnsapi!SendUdpMessagePrivate`, `dnsapi!Socket_CreateMessageSocket`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Socket_SetMulticastInterface(std::uintptr_t s, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint32_t hostlong)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Socket_SetMulticastInterface(std::uintptr_t s, std::uintptr_t socketAttribute, std::uintptr_t socketControl, std::uint32_t hostlong)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7939,7 +7939,7 @@ Routine `Socket_SetMulticastInterface` in the Windows DNS client library (`dnsap
 | 3 | `hostlong` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying hostlong. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSANOTINITIALISED`, `WSAENETDOWN`, `WSAEFAULT`, `WSAEINPROGRESS`, `WSAEINVAL`, `WSAENETRESET`, `WSAENOPROTOOPT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSANOTINITIALISED`, `WSAENETDOWN`, `WSAEFAULT`, `WSAEINPROGRESS`, `WSAEINVAL`, `WSAENETRESET`, `WSAENOPROTOOPT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeSocket_SetMulticastInterface(0ULL, 0ULL, 0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -7955,16 +7955,16 @@ Routine `Socket_SetMulticastLoopBack` in the Windows DNS client library (`dnsapi
 - **Direct Callees:** `dnsapi!WPP_SF_Pdd`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ws2_32!WSAIoctl`, `ws2_32!WSAGetLastError`, `dnsapi!WPP_SF_Pd`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `dnsrslvr!Mcast_CreateIoContext`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Socket_SetMulticastLoopBack(std::uintptr_t s, std::uintptr_t contextValue, std::uintptr_t contextValue2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Socket_SetMulticastLoopBack(std::uintptr_t s, std::uintptr_t socketAttribute, std::uintptr_t socketControl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `s` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying s. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Winsock provider or socket routine `Socket_SetMulticastLoopBack`. |
-| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for Winsock provider or socket routine `Socket_SetMulticastLoopBack`. |
+| 1 | `socketAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Winsock provider or socket argument consumed by `Socket_SetMulticastLoopBack` when dispatching through `WPP_SF_Pdd`. |
+| 2 | `socketControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Winsock provider or socket argument consumed by `Socket_SetMulticastLoopBack` when dispatching through `WPP_SF_Pdd`. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSA_IO_PENDING`, `WSAENETDOWN`, `WSAEFAULT`, `WSAEINVAL`, `WSAEINPROGRESS`, `WSAENOTSOCK`, `WSAEOPNOTSUPP`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSA_IO_PENDING`, `WSAENETDOWN`, `WSAEFAULT`, `WSAEINVAL`, `WSAEINPROGRESS`, `WSAENOTSOCK`, `WSAEOPNOTSUPP`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeSocket_SetMulticastLoopBack(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -7980,18 +7980,18 @@ Routine `Socket_SetTtl` in the Windows DNS client library (`dnsapi.dll`) impleme
 - **Direct Callees:** `dnsapi!WPP_SF_Pdddd`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ws2_32!setsockopt`, `ws2_32!WSAGetLastError`, `dnsapi!WPP_SF_Pd`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (2 across corpus):** `dnsapi!SendUdpMessagePrivate`, `dnsrslvr!Mcast_CreateIoContext`
-- **Signature:** `std::uint32_t CBNT_WINAPI Socket_SetTtl(std::uintptr_t s, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::int32_t value, std::int32_t value2)`
+- **Signature:** `std::uint32_t CBNT_WINAPI Socket_SetTtl(std::uintptr_t s, std::uintptr_t socketAttribute, std::uintptr_t socketControl, std::int32_t value, std::int32_t value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `s` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying s. |
-| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Winsock provider or socket routine `Socket_SetTtl`. |
-| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for Winsock provider or socket routine `Socket_SetTtl`. |
+| 1 | `socketAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Winsock provider or socket argument consumed by `Socket_SetTtl` when dispatching through `WPP_SF_Pdddd`. |
+| 2 | `socketControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Winsock provider or socket argument consumed by `Socket_SetTtl` when dispatching through `WPP_SF_Pdddd`. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 4 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSANOTINITIALISED`, `WSAENETDOWN`, `WSAEFAULT`, `WSAEINPROGRESS`, `WSAEINVAL`, `WSAENETRESET`, `WSAENOPROTOOPT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSANOTINITIALISED`, `WSAENETDOWN`, `WSAEFAULT`, `WSAEINPROGRESS`, `WSAEINVAL`, `WSAENETRESET`, `WSAENOPROTOOPT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeSocket_SetTtl(0ULL, 0ULL, 0ULL, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -8014,7 +8014,7 @@ Routine `Socket_TcpListen` in the Windows DNS client library (`dnsapi.dll`) impl
 | 0 | `mem` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying mem. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSANOTINITIALISED`, `WSAENETDOWN`, `WSAEADDRINUSE`, `WSAEINPROGRESS`, `WSAEINVAL`, `WSAEISCONN`, `WSAEMFILE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSANOTINITIALISED`, `WSAENETDOWN`, `WSAEADDRINUSE`, `WSAEINPROGRESS`, `WSAEINVAL`, `WSAEISCONN`, `WSAEMFILE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeSocket_TcpListen(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -8067,7 +8067,7 @@ Routine `Update_ReplaceAddressRecordsW` in the Windows DNS client library (`dnsa
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!up_ReplaceAddressRecordsPrivate`
 - **Callers (1 across corpus):** `dnsrslvr!areg_ModifyAdapterRegistration`
-- **Signature:** `std::uint32_t CBNT_WINAPI Update_ReplaceAddressRecordsW(std::uint64_t* pRecordSet, std::int32_t value, std::uintptr_t contextValue, std::uint32_t* pExtra, std::uintptr_t contextValue2)`
+- **Signature:** `std::uint32_t CBNT_WINAPI Update_ReplaceAddressRecordsW(std::uint64_t* pRecordSet, std::int32_t value, std::uintptr_t dnsControl, std::uint32_t* pExtra, std::uintptr_t dnsContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |

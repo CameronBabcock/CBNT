@@ -54,8 +54,26 @@ LONG WINAPI ChildNtVeh(PEXCEPTION_POINTERS /*ep*/)
 
 int ChildNtVectoredHandlers()
 {
-    static_cast<void>(InvokeRtlAddVectoredExceptionHandler(0U, std::bit_cast<void*>(&ChildNtVeh)));
-    static_cast<void>(InvokeRtlAddVectoredContinueHandler(0U, std::bit_cast<void*>(&ChildNtVeh)));
+    const auto veh = InvokeRtlAddVectoredExceptionHandler(0U, std::bit_cast<void*>(&ChildNtVeh));
+    if (!veh.has_value() || *veh == nullptr)
+    {
+        return 1;
+    }
+    const auto vch = InvokeRtlAddVectoredContinueHandler(0U, std::bit_cast<void*>(&ChildNtVeh));
+    if (!vch.has_value() || *vch == nullptr)
+    {
+        return 2;
+    }
+    const auto remVeh = InvokeRtlRemoveVectoredExceptionHandler(*veh);
+    if (!remVeh.has_value() || *remVeh == 0U)
+    {
+        return 3;
+    }
+    const auto remVch = InvokeRtlRemoveVectoredContinueHandler(*vch);
+    if (!remVch.has_value() || *remVch == 0U)
+    {
+        return 4;
+    }
     return 92;
 }
 
@@ -143,7 +161,7 @@ TEST(Func_CapNtDll, DataExportsBitMapCorrelationVectorSecurityAndStrings)
     if (InvokeRtlFormatCurrentUserKeyPath(std::bit_cast<AnsiString*>(&cuPath)).value_or(-1) == 0 && cuPath.buffer != nullptr)
     {
         EXPECT_GT(cuPath.length, 0U);
-        static_cast<void>(InvokeRtlFreeUnicodeString(&cuPath));
+        ExpectVoidOk(InvokeRtlFreeUnicodeString(&cuPath), "RtlFreeUnicodeString[cuPath]");
     }
 
     SID_IDENTIFIER_AUTHORITY worldAuth = SECURITY_WORLD_SID_AUTHORITY;
@@ -217,17 +235,17 @@ TEST(Func_CapNtDll, DataExportsBitMapCorrelationVectorSecurityAndStrings)
     UnicodeString uFromOem{};
     ASSERT_EQ(InvokeRtlOemStringToUnicodeString(&uFromOem, &oemStr, 1U).value_or(-1), 0);
     EXPECT_TRUE(InvokeRtlFreeOemString(&oemStr).has_value());
-    static_cast<void>(InvokeRtlFreeUnicodeString(&uFromOem));
+    ExpectVoidOk(InvokeRtlFreeUnicodeString(&uFromOem), "RtlFreeUnicodeString[uFromOem]");
 
     UnicodeString dupUs{};
     ASSERT_EQ(InvokeRtlDuplicateUnicodeString(std::bit_cast<UnicodeString*>(static_cast<std::uintptr_t>(1U)), &uFrom8, &dupUs).value_or(-1), 0);
-    static_cast<void>(InvokeRtlFreeUnicodeString(&dupUs));
-    static_cast<void>(InvokeRtlFreeUnicodeString(&uFrom8));
+    ExpectVoidOk(InvokeRtlFreeUnicodeString(&dupUs), "RtlFreeUnicodeString[dupUs]");
+    ExpectVoidOk(InvokeRtlFreeUnicodeString(&uFrom8), "RtlFreeUnicodeString[uFrom8]");
 
     UnicodeString guidUs{};
     ASSERT_EQ(InvokeRtlStringFromGUIDEx(&cvGuid, &guidUs, 1).value_or(-1), 0);
     EXPECT_GT(guidUs.length, 0U);
-    static_cast<void>(InvokeRtlFreeUnicodeString(&guidUs));
+    ExpectVoidOk(InvokeRtlFreeUnicodeString(&guidUs), "RtlFreeUnicodeString[guidUs]");
 
     std::array<std::uint8_t, 4> ip4 = { 127, 0, 0, 1 };
     std::array<wchar_t, 64> ip4Str{};
@@ -269,7 +287,7 @@ TEST(Func_CapNtDll, DataExportsBitMapCorrelationVectorSecurityAndStrings)
     if (InvokeRtlDosPathNameToNtPathName_U_WithStatus(L"C:\\Windows\\System32", &ntPath, nullptr, nullptr).value_or(-1) == 0)
     {
         EXPECT_GT(ntPath.length, 0U);
-        static_cast<void>(InvokeRtlFreeUnicodeString(&ntPath));
+        ExpectVoidOk(InvokeRtlFreeUnicodeString(&ntPath), "RtlFreeUnicodeString[ntPath]");
     }
     std::array<wchar_t, MAX_PATH> fullP{};
     EXPECT_GT(InvokeRtlGetFullPathName_U(L"C:\\Windows\\..\\Windows\\System32", static_cast<std::uint32_t>(fullP.size() * sizeof(wchar_t)), fullP.data(), nullptr).value_or(0), 0);
@@ -414,13 +432,13 @@ TEST(Func_CapNtDll, CrtWideStringMathPathAndPrefixTable)
     std::array<char, 32> nBuf{};
     const char* ntSuffix = "_NT";
     const char* xyzSuffix = "_XYZ";
-    EXPECT_TRUE(Invokestrcpy(std::bit_cast<ULongPtr>(nBuf.data()), "Hello").has_value());
-    EXPECT_NE(Invokestrcat(std::bit_cast<const std::uint64_t*>(nBuf.data()), std::bit_cast<ULongPtr>(ntSuffix)).value_or(0U), 0U);
+    EXPECT_EQ(Invokestrcpy(nBuf.data(), "Hello").value_or(nullptr), nBuf.data());
+    EXPECT_EQ(Invokestrcat(nBuf.data(), ntSuffix).value_or(nullptr), nBuf.data());
     EXPECT_EQ(std::string(nBuf.data()), "Hello_NT");
     std::array<char, 32> nBuf2{};
-    CbNt::Testing::ExpectValNe(Invokestrncpy(std::bit_cast<ULongPtr>(nBuf2.data()), std::bit_cast<void*>(nBuf.data()), 5U), 0ULL, "Invokestrncpy");
+    EXPECT_EQ(Invokestrncpy(nBuf2.data(), nBuf.data(), 5U).value_or(nullptr), nBuf2.data());
     nBuf2[5] = '\0';
-    EXPECT_NE(Invokestrncat(std::bit_cast<const std::uint64_t*>(nBuf2.data()), std::bit_cast<const std::uint64_t*>(xyzSuffix), 2U).value_or(0U), 0U);
+    EXPECT_EQ(Invokestrncat(nBuf2.data(), xyzSuffix, 2U).value_or(nullptr), nBuf2.data());
     EXPECT_EQ(std::string(nBuf2.data()), "Hello_X");
 
     std::array<wchar_t, 64> wBuf{};
@@ -459,9 +477,9 @@ TEST(Func_CapNtDll, CrtWideStringMathPathAndPrefixTable)
     EXPECT_EQ(Invokewcstoul(L"255", &endP, 10).value_or(0U), 255U);
 
     std::array<wchar_t, 32> mbOut{};
-    EXPECT_EQ(Invokembstowcs(mbOut.data(), "Test", 32U).value_or(0ULL), 4ULL);
+    EXPECT_EQ(Invokembstowcs(mbOut.data(), "Test", 32U).value_or(SizeT{ 0U }), SizeT{ 4U });
     std::array<char, 32> wcOut{};
-    EXPECT_EQ(Invokewcstombs(wcOut.data(), L"Test", 32U).value_or(0ULL), 4ULL);
+    EXPECT_EQ(Invokewcstombs(wcOut.data(), L"Test", 32U).value_or(SizeT{ 0U }), SizeT{ 4U });
 
     // C. Narrow & Wide _splitpath / _makepath
     std::array<char, 8> drv{};

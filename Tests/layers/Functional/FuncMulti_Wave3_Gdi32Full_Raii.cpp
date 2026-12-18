@@ -197,7 +197,7 @@ public:
     {
         if (m_hsem != nullptr)
         {
-            static_cast<void>(GDI::InvokeEngDeleteSemaphore(m_hsem));
+            ::CbNt::Testing::ExpectVoidOk(GDI::InvokeEngDeleteSemaphore(m_hsem), "EngDeleteSemaphore");
         }
     }
 
@@ -350,11 +350,13 @@ int ChildWave3Gdi32FullRaiiIsolated()
     v.VerifyCond(hGdi32Full != nullptr, "GetModuleHandleW[gdi32full]");
     if (hGdi32Full != nullptr)
     {
-        v.VerifyBoolFlag(
+        v.VerifyEq(
             GDI::InvokeGdiDllInitialize(hGdi32Full, static_cast<std::int32_t>(DLL_THREAD_ATTACH)),
+            0ULL,
             "GdiDllInitialize[DLL_THREAD_ATTACH]");
-        v.VerifyBoolFlag(
+        v.VerifyEq(
             GDI::InvokeGdiDllInitialize(hGdi32Full, static_cast<std::int32_t>(DLL_THREAD_DETACH)),
+            0ULL,
             "GdiDllInitialize[DLL_THREAD_DETACH]");
     }
 
@@ -1254,6 +1256,7 @@ TEST(Func_Wave3_Gdi32Full_Raii, FontsUniscribeEngAndChildIsolated)
             else
             {
                 EXPECT_EQ(*devBmpRes, nullptr);
+                ExpectBoolFalse(GDI::InvokeEngDeleteSurface(nullptr), "EngDeleteSurface[null_wow64]");
             }
 
             const auto devBmpBadRes = GDI::InvokeEngCreateDeviceBitmap(nullptr, SIZEL{ 0L, 0L }, 0U);

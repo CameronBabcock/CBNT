@@ -9,14 +9,22 @@
       </PropertyGroup>
       <Import Project="path\to\CBNT\Build\CBNT.Consume.props" />
 
-    Works identically both inside the full CBNT repository AND inside the
-    exported standalone SDK package.
+    Works identically inside the full CBNT repository, the exported
+    standalone SDK package, and the NuGet package (`build\native\`).
   -->
   <PropertyGroup Label="CbNtConsumerPaths">
     <CbNtPackageRoot Condition="'$(CbNtPackageRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\'))</CbNtPackageRoot>
+    <!-- Prefer NuGet package `build\native\include\` before parent `..\Include\` -->
+    <CbNtIncludePath Condition="'$(CbNtIncludePath)' == '' and Exists('$(MSBuildThisFileDirectory)include\CBNT.h')">$(MSBuildThisFileDirectory)include\</CbNtIncludePath>
+    <CbNtIncludePath Condition="'$(CbNtIncludePath)' == '' and Exists('$(MSBuildThisFileDirectory)include\Native\WindowsNative.h')">$(MSBuildThisFileDirectory)include\</CbNtIncludePath>
     <CbNtIncludePath Condition="'$(CbNtIncludePath)' == '' and Exists('$(CbNtPackageRoot)Include\CBNT.h')">$(CbNtPackageRoot)Include\</CbNtIncludePath>
     <CbNtIncludePath Condition="'$(CbNtIncludePath)' == '' and Exists('$(CbNtPackageRoot)include\CBNT.h')">$(CbNtPackageRoot)include\</CbNtIncludePath>
     <CbNtEnableModules Condition="'$(CbNtEnableModules)' == ''">false</CbNtEnableModules>
+  </PropertyGroup>
+
+  <PropertyGroup Label="CbNtModulesPaths" Condition="'$(CbNtEnableModules)' == 'true'">
+    <CbNtModulesProject Condition="'$(CbNtModulesProject)' == '' and Exists('$(MSBuildThisFileDirectory)Projects\CBNT.Modules\CBNT.Modules.vcxproj')">$(MSBuildThisFileDirectory)Projects\CBNT.Modules\CBNT.Modules.vcxproj</CbNtModulesProject>
+    <CbNtModulesProject Condition="'$(CbNtModulesProject)' == '' and Exists('$(CbNtPackageRoot)Projects\CBNT.Modules\CBNT.Modules.vcxproj')">$(CbNtPackageRoot)Projects\CBNT.Modules\CBNT.Modules.vcxproj</CbNtModulesProject>
   </PropertyGroup>
 
   <ItemDefinitionGroup>
@@ -30,4 +38,10 @@
       <ScanSourceForModuleDependencies>true</ScanSourceForModuleDependencies>
     </ClCompile>
   </ItemDefinitionGroup>
+
+  <ItemGroup Condition="'$(CbNtEnableModules)' == 'true' and '$(CbNtModulesProject)' != '' and '$(MSBuildProjectName)' != 'CBNT.Modules'">
+    <ProjectReference Include="$(CbNtModulesProject)">
+      <Project>{8B47E19C-3D24-4F62-9A51-6E0C2A84D917}</Project>
+    </ProjectReference>
+  </ItemGroup>
 </Project>

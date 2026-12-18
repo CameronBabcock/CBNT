@@ -4,7 +4,7 @@
 /// @file CfgMgr32Exports.h
 /// @brief Complete Build 10.0.26340.10032 C++23 export catalog & oracle-verified dynamic resolvers for cfgmgr32.dll.
 /// @note PnP Configuration Manager device-tree API.
-///       Total exports: 283 | Typed wrappers: 283/283 (100.0%: 283 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 282 | Data: 0 | Untyped: 0 | Forwarded: 0 | Undocumented: 278 | Added in 26340: 0.
+///       Total exports: 283 | Typed wrappers: 283/283 (100.0%: 283 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 282 | Data: 0 | Untyped: 0 | Forwarded: 0 | Undocumented: 35 | Added in 26340: 0.
 
 #include "LayerCommon.h"
 
@@ -29,7 +29,7 @@ inline constexpr std::size_t kDataExportCount = 0U;
 inline constexpr std::size_t kRetiredForwarderCount = 0U;
 inline constexpr std::size_t kUntypedExportCount = 0U;
 inline constexpr std::size_t kForwardedCount = 0U;
-inline constexpr std::size_t kUndocumentedCount = 278U;
+inline constexpr std::size_t kUndocumentedCount = 35U;
 inline constexpr std::size_t kAddedIn26340Count = 0U;
 
 inline constexpr std::array<ExportDescriptor, 283U> kExports{{
@@ -45,277 +45,277 @@ inline constexpr std::array<ExportDescriptor, 283U> kExports{{
     ExportDescriptor{ "CMP_WaitServicesAvailable", 10U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "CM_Add_Driver_PackageW", 11U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "General", AbiSource::ManualOracleVerified, 40, false },
     ExportDescriptor{ "CM_Add_Driver_Package_ExW", 12U, ExportKind::Function, DocStatus::Undocumented, 26100U, 10, true, "", "General", AbiSource::ManualOracleVerified, 44, false },
-    ExportDescriptor{ "CM_Add_Empty_Log_Conf", 13U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Add_Empty_Log_Conf_Ex", 14U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Add_IDA", 15U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Add_IDW", 16U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Add_ID_ExA", 17U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Add_ID_ExW", 18U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Add_Range", 19U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Add_Res_Des", 20U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Add_Res_Des_Ex", 21U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "CM_Add_Empty_Log_Conf", 13U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Add_Empty_Log_Conf_Ex", 14U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Add_IDA", 15U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Add_IDW", 16U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Add_ID_ExA", 17U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Add_ID_ExW", 18U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Add_Range", 19U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Add_Res_Des", 20U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Add_Res_Des_Ex", 21U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
     ExportDescriptor{ "CM_Apply_PowerScheme", 22U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::CrossDllOracleVerified, 0, false },
-    ExportDescriptor{ "CM_Connect_MachineA", 23U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Connect_MachineW", 24U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Create_DevNodeA", 25U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Create_DevNodeW", 26U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Create_DevNode_ExA", 27U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Create_DevNode_ExW", 28U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Create_Range_List", 29U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Delete_Class_Key", 30U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Delete_Class_Key_Ex", 31U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Delete_DevNode_Key", 32U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Delete_DevNode_Key_Ex", 33U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Delete_Device_Interface_KeyA", 34U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Delete_Device_Interface_KeyW", 35U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Delete_Device_Interface_Key_ExA", 36U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Delete_Device_Interface_Key_ExW", 37U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Connect_MachineA", 23U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Connect_MachineW", 24U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Create_DevNodeA", 25U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Create_DevNodeW", 26U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Create_DevNode_ExA", 27U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Create_DevNode_ExW", 28U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Create_Range_List", 29U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Delete_Class_Key", 30U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Delete_Class_Key_Ex", 31U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Delete_DevNode_Key", 32U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Delete_DevNode_Key_Ex", 33U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Delete_Device_Interface_KeyA", 34U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Delete_Device_Interface_KeyW", 35U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Delete_Device_Interface_Key_ExA", 36U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Delete_Device_Interface_Key_ExW", 37U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "CM_Delete_Driver_PackageW", 38U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::ManualOracleVerified, 24, false },
     ExportDescriptor{ "CM_Delete_Driver_Package_ExW", 39U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::ManualOracleVerified, 28, false },
     ExportDescriptor{ "CM_Delete_PowerScheme", 40U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::DecompOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Delete_Range", 41U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Delete_Range", 41U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "CM_Detect_Resource_Conflict", 42U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "CM_Detect_Resource_Conflict_Ex", 43U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Disable_DevNode", 44U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Disable_DevNode_Ex", 45U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Disconnect_Machine", 46U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CM_Dup_Range_List", 47U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Disable_DevNode", 44U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Disable_DevNode_Ex", 45U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Disconnect_Machine", 46U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CM_Dup_Range_List", 47U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "CM_Duplicate_PowerScheme", 48U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::DecompOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Enable_DevNode", 49U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Enable_DevNode_Ex", 50U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Enumerate_Classes", 51U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Enumerate_Classes_Ex", 52U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Enumerate_EnumeratorsA", 53U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Enumerate_EnumeratorsW", 54U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Enumerate_Enumerators_ExA", 55U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Enumerate_Enumerators_ExW", 56U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Enable_DevNode", 49U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Enable_DevNode_Ex", 50U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Enumerate_Classes", 51U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Enumerate_Classes_Ex", 52U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Enumerate_EnumeratorsA", 53U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Enumerate_EnumeratorsW", 54U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Enumerate_Enumerators_ExA", 55U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Enumerate_Enumerators_ExW", 56U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "CM_Export_Pnp_StateW", 57U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::ManualOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Find_Range", 58U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 40, false },
-    ExportDescriptor{ "CM_First_Range", 59U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Free_Log_Conf", 60U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Free_Log_Conf_Ex", 61U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Find_Range", 58U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 40, false },
+    ExportDescriptor{ "CM_First_Range", 59U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Free_Log_Conf", 60U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Free_Log_Conf_Ex", 61U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "CM_Free_Log_Conf_Handle", 62U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CM_Free_Range_List", 63U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Free_Res_Des", 64U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Free_Res_Des_Ex", 65U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Free_Res_Des_Handle", 66U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CM_Free_Resource_Conflict_Handle", 67U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CM_Get_Child", 68U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Get_Child_Ex", 69U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Class_Key_NameA", 70U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Class_Key_NameW", 71U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Class_Key_Name_ExA", 72U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Get_Class_Key_Name_ExW", 73U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Get_Class_NameA", 74U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Class_NameW", 75U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Class_Name_ExA", 76U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Get_Class_Name_ExW", 77U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Get_Class_PropertyW", 78U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Get_Class_Property_ExW", 79U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Get_Class_Property_Keys", 80U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Class_Property_Keys_Ex", 81U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Get_Class_Registry_PropertyA", 82U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Get_Class_Registry_PropertyW", 83U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Get_Depth", 84U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Get_Depth_Ex", 85U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_DevNode_Custom_PropertyA", 86U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Get_DevNode_Custom_PropertyW", 87U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Get_DevNode_Custom_Property_ExA", 88U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Get_DevNode_Custom_Property_ExW", 89U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Get_DevNode_PropertyW", 90U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Get_DevNode_Property_ExW", 91U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Get_DevNode_Property_Keys", 92U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_DevNode_Property_Keys_Ex", 93U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Get_DevNode_Registry_PropertyA", 94U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Get_DevNode_Registry_PropertyW", 95U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Get_DevNode_Registry_Property_ExA", 96U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Get_DevNode_Registry_Property_ExW", 97U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Get_DevNode_Status", 98U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_DevNode_Status_Ex", 99U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Get_Device_IDA", 100U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Device_IDW", 101U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Device_ID_ExA", 102U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Get_Device_ID_ExW", 103U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Get_Device_ID_ListA", 104U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Device_ID_ListW", 105U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Device_ID_List_ExA", 106U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Get_Device_ID_List_ExW", 107U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Get_Device_ID_List_SizeA", 108U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Get_Device_ID_List_SizeW", 109U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Get_Device_ID_List_Size_ExA", 110U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Device_ID_List_Size_ExW", 111U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Device_ID_Size", 112U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Get_Device_ID_Size_Ex", 113U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Device_Interface_AliasA", 114U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Get_Device_Interface_AliasW", 115U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Get_Device_Interface_Alias_ExA", 116U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Get_Device_Interface_Alias_ExW", 117U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Get_Device_Interface_ListA", 118U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Get_Device_Interface_ListW", 119U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Get_Device_Interface_List_ExA", 120U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Get_Device_Interface_List_ExW", 121U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Get_Device_Interface_List_SizeA", 122U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Device_Interface_List_SizeW", 123U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Device_Interface_List_Size_ExA", 124U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Get_Device_Interface_List_Size_ExW", 125U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Get_Device_Interface_PropertyW", 126U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Get_Device_Interface_Property_ExW", 127U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Get_Device_Interface_Property_KeysW", 128U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Device_Interface_Property_Keys_ExW", 129U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Free_Range_List", 63U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Free_Res_Des", 64U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Free_Res_Des_Ex", 65U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Free_Res_Des_Handle", 66U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CM_Free_Resource_Conflict_Handle", 67U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CM_Get_Child", 68U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Get_Child_Ex", 69U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Class_Key_NameA", 70U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Class_Key_NameW", 71U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Class_Key_Name_ExA", 72U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Get_Class_Key_Name_ExW", 73U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Get_Class_NameA", 74U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Class_NameW", 75U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Class_Name_ExA", 76U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Get_Class_Name_ExW", 77U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Get_Class_PropertyW", 78U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Get_Class_Property_ExW", 79U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "CM_Get_Class_Property_Keys", 80U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Class_Property_Keys_Ex", 81U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Get_Class_Registry_PropertyA", 82U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "CM_Get_Class_Registry_PropertyW", 83U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "CM_Get_Depth", 84U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Get_Depth_Ex", 85U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_DevNode_Custom_PropertyA", 86U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Get_DevNode_Custom_PropertyW", 87U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Get_DevNode_Custom_Property_ExA", 88U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "CM_Get_DevNode_Custom_Property_ExW", 89U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "CM_Get_DevNode_PropertyW", 90U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Get_DevNode_Property_ExW", 91U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "CM_Get_DevNode_Property_Keys", 92U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_DevNode_Property_Keys_Ex", 93U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Get_DevNode_Registry_PropertyA", 94U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Get_DevNode_Registry_PropertyW", 95U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Get_DevNode_Registry_Property_ExA", 96U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "CM_Get_DevNode_Registry_Property_ExW", 97U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "CM_Get_DevNode_Status", 98U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_DevNode_Status_Ex", 99U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Get_Device_IDA", 100U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Device_IDW", 101U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Device_ID_ExA", 102U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Get_Device_ID_ExW", 103U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Get_Device_ID_ListA", 104U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Device_ID_ListW", 105U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Device_ID_List_ExA", 106U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Get_Device_ID_List_ExW", 107U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Get_Device_ID_List_SizeA", 108U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Get_Device_ID_List_SizeW", 109U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Get_Device_ID_List_Size_ExA", 110U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Device_ID_List_Size_ExW", 111U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Device_ID_Size", 112U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Get_Device_ID_Size_Ex", 113U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Device_Interface_AliasA", 114U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Get_Device_Interface_AliasW", 115U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Get_Device_Interface_Alias_ExA", 116U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Get_Device_Interface_Alias_ExW", 117U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Get_Device_Interface_ListA", 118U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Get_Device_Interface_ListW", 119U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Get_Device_Interface_List_ExA", 120U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Get_Device_Interface_List_ExW", 121U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Get_Device_Interface_List_SizeA", 122U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Device_Interface_List_SizeW", 123U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Device_Interface_List_Size_ExA", 124U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Get_Device_Interface_List_Size_ExW", 125U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Get_Device_Interface_PropertyW", 126U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Get_Device_Interface_Property_ExW", 127U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "CM_Get_Device_Interface_Property_KeysW", 128U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Device_Interface_Property_Keys_ExW", 129U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
     ExportDescriptor{ "CM_Get_First_Log_Conf", 130U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "CM_Get_First_Log_Conf_Ex", 131U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Global_State", 132U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Get_Global_State_Ex", 133U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Get_HW_Prof_FlagsA", 134U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_HW_Prof_FlagsW", 135U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_HW_Prof_Flags_ExA", 136U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Get_HW_Prof_Flags_ExW", 137U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Get_Hardware_Profile_InfoA", 138U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Get_Hardware_Profile_InfoW", 139U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Get_Hardware_Profile_Info_ExA", 140U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Hardware_Profile_Info_ExW", 141U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Log_Conf_Priority", 142U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Get_Log_Conf_Priority_Ex", 143U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Global_State", 132U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Get_Global_State_Ex", 133U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Get_HW_Prof_FlagsA", 134U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_HW_Prof_FlagsW", 135U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_HW_Prof_Flags_ExA", 136U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Get_HW_Prof_Flags_ExW", 137U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Get_Hardware_Profile_InfoA", 138U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Get_Hardware_Profile_InfoW", 139U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Get_Hardware_Profile_Info_ExA", 140U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Hardware_Profile_Info_ExW", 141U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Log_Conf_Priority", 142U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Get_Log_Conf_Priority_Ex", 143U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "CM_Get_Next_Log_Conf", 144U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "CM_Get_Next_Log_Conf_Ex", 145U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Next_Res_Des", 146U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Get_Next_Res_Des_Ex", 147U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Get_Parent", 148U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Get_Parent_Ex", 149U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Res_Des_Data", 150U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Res_Des_Data_Ex", 151U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Get_Res_Des_Data_Size", 152U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Get_Res_Des_Data_Size_Ex", 153U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Resource_Conflict_Count", 154U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Get_Resource_Conflict_DetailsA", 155U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Get_Resource_Conflict_DetailsW", 156U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Get_Sibling", 157U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Get_Sibling_Ex", 158U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Version", 159U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "CM_Get_Version_Ex", 160U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CM_Get_Next_Res_Des", 146U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Get_Next_Res_Des_Ex", 147U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Get_Parent", 148U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Get_Parent_Ex", 149U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Res_Des_Data", 150U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Res_Des_Data_Ex", 151U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Get_Res_Des_Data_Size", 152U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Get_Res_Des_Data_Size_Ex", 153U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Resource_Conflict_Count", 154U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Get_Resource_Conflict_DetailsA", 155U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Get_Resource_Conflict_DetailsW", 156U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Get_Sibling", 157U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Get_Sibling_Ex", 158U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Version", 159U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "CM_Get_Version_Ex", 160U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "CM_Import_PowerScheme", 161U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::DecompOracleVerified, 12, false },
     ExportDescriptor{ "CM_Install_DevNodeW", 162U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::ManualOracleVerified, 32, false },
     ExportDescriptor{ "CM_Install_DevNode_ExW", 163U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::ManualOracleVerified, 36, false },
     ExportDescriptor{ "CM_Install_DriverW", 164U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::ManualOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Intersect_Range_List", 165U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Invert_Range_List", 166U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Is_Dock_Station_Present", 167U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CM_Is_Dock_Station_Present_Ex", 168U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Is_Version_Available", 169U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CM_Is_Version_Available_Ex", 170U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Locate_DevNodeA", 171U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Locate_DevNodeW", 172U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Locate_DevNode_ExA", 173U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Locate_DevNode_ExW", 174U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Intersect_Range_List", 165U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Invert_Range_List", 166U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Is_Dock_Station_Present", 167U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CM_Is_Dock_Station_Present_Ex", 168U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Is_Version_Available", 169U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CM_Is_Version_Available_Ex", 170U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Locate_DevNodeA", 171U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Locate_DevNodeW", 172U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Locate_DevNode_ExA", 173U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Locate_DevNode_ExW", 174U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "CM_MapCrToSpErr", 175U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "CM_MapCrToWin32Err", 176U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Merge_Range_List", 177U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Modify_Res_Des", 178U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Modify_Res_Des_Ex", 179U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Move_DevNode", 180U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Move_DevNode_Ex", 181U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Next_Range", 182U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Open_Class_KeyA", 183U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Open_Class_KeyW", 184U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Open_Class_Key_ExA", 185U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Open_Class_Key_ExW", 186U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Open_DevNode_Key", 187U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Open_DevNode_Key_Ex", 188U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Open_Device_Interface_KeyA", 189U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Open_Device_Interface_KeyW", 190U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Open_Device_Interface_Key_ExA", 191U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Open_Device_Interface_Key_ExW", 192U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Query_And_Remove_SubTreeA", 193U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Query_And_Remove_SubTreeW", 194U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Query_And_Remove_SubTree_ExA", 195U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Query_And_Remove_SubTree_ExW", 196U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Query_Arbitrator_Free_Data", 197U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Query_Arbitrator_Free_Data_Ex", 198U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Query_Arbitrator_Free_Size", 199U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Query_Arbitrator_Free_Size_Ex", 200U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Query_Remove_SubTree", 201U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Query_Remove_SubTree_Ex", 202U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Query_Resource_Conflict_List", 203U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Reenumerate_DevNode", 204U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Reenumerate_DevNode_Ex", 205U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Register_Device_Driver", 206U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Register_Device_Driver_Ex", 207U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Register_Device_InterfaceA", 208U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Register_Device_InterfaceW", 209U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Register_Device_Interface_ExA", 210U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Register_Device_Interface_ExW", 211U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Register_Notification", 212U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_MapCrToWin32Err", 176U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Merge_Range_List", 177U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Modify_Res_Des", 178U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Modify_Res_Des_Ex", 179U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "CM_Move_DevNode", 180U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Move_DevNode_Ex", 181U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Next_Range", 182U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Open_Class_KeyA", 183U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Open_Class_KeyW", 184U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Open_Class_Key_ExA", 185U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "CM_Open_Class_Key_ExW", 186U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "CM_Open_DevNode_Key", 187U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Open_DevNode_Key_Ex", 188U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "CM_Open_Device_Interface_KeyA", 189U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Open_Device_Interface_KeyW", 190U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Open_Device_Interface_Key_ExA", 191U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Open_Device_Interface_Key_ExW", 192U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Query_And_Remove_SubTreeA", 193U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Query_And_Remove_SubTreeW", 194U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Query_And_Remove_SubTree_ExA", 195U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Query_And_Remove_SubTree_ExW", 196U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Query_Arbitrator_Free_Data", 197U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Query_Arbitrator_Free_Data_Ex", 198U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Query_Arbitrator_Free_Size", 199U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Query_Arbitrator_Free_Size_Ex", 200U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Query_Remove_SubTree", 201U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Query_Remove_SubTree_Ex", 202U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Query_Resource_Conflict_List", 203U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "CM_Reenumerate_DevNode", 204U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Reenumerate_DevNode_Ex", 205U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Register_Device_Driver", 206U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Register_Device_Driver_Ex", 207U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Register_Device_InterfaceA", 208U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Register_Device_InterfaceW", 209U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Register_Device_Interface_ExA", 210U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "CM_Register_Device_Interface_ExW", 211U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "CM_Register_Notification", 212U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "CM_Remove_SubTree", 213U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CM_Remove_SubTree_Ex", 214U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Request_Device_EjectA", 215U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Request_Device_EjectW", 216U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Request_Device_Eject_ExA", 217U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Request_Device_Eject_ExW", 218U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Request_Eject_PC", 219U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
-    ExportDescriptor{ "CM_Request_Eject_PC_Ex", 220U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CM_Request_Device_EjectA", 215U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Request_Device_EjectW", 216U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Request_Device_Eject_ExA", 217U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Request_Device_Eject_ExW", 218U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Request_Eject_PC", 219U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
+    ExportDescriptor{ "CM_Request_Eject_PC_Ex", 220U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "CM_RestoreAll_DefaultPowerSchemes", 221U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::DecompOracleVerified, 4, false },
     ExportDescriptor{ "CM_Restore_DefaultPowerScheme", 222U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::DecompOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Run_Detection", 223U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "CM_Run_Detection_Ex", 224U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Run_Detection", 223U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CM_Run_Detection_Ex", 224U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CM_Set_ActiveScheme", 225U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::DecompOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Set_Class_PropertyW", 226U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Set_Class_Property_ExW", 227U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Set_Class_Registry_PropertyA", 228U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Set_Class_Registry_PropertyW", 229U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Set_DevNode_Problem", 230U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Set_DevNode_Problem_Ex", 231U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Set_DevNode_PropertyW", 232U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Set_DevNode_Property_ExW", 233U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Set_DevNode_Registry_PropertyA", 234U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Set_DevNode_Registry_PropertyW", 235U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Set_DevNode_Registry_Property_ExA", 236U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Set_DevNode_Registry_Property_ExW", 237U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Set_Device_Interface_PropertyW", 238U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Set_Device_Interface_Property_ExW", 239U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Set_HW_Prof", 240U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Set_HW_Prof_Ex", 241U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Set_HW_Prof_FlagsA", 242U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Set_HW_Prof_FlagsW", 243U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Set_HW_Prof_Flags_ExA", 244U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Set_HW_Prof_Flags_ExW", 245U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Setup_DevNode", 246U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Setup_DevNode_Ex", 247U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Test_Range_Available", 248U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "CM_Uninstall_DevNode", 249U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Uninstall_DevNode_Ex", 250U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Set_Class_PropertyW", 226U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Set_Class_Property_ExW", 227U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "CM_Set_Class_Registry_PropertyA", 228U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Set_Class_Registry_PropertyW", 229U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Set_DevNode_Problem", 230U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Set_DevNode_Problem_Ex", 231U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Set_DevNode_PropertyW", 232U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Set_DevNode_Property_ExW", 233U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "CM_Set_DevNode_Registry_PropertyA", 234U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Set_DevNode_Registry_PropertyW", 235U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Set_DevNode_Registry_Property_ExA", 236U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Set_DevNode_Registry_Property_ExW", 237U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Set_Device_Interface_PropertyW", 238U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Set_Device_Interface_Property_ExW", 239U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "CM_Set_HW_Prof", 240U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Set_HW_Prof_Ex", 241U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Set_HW_Prof_FlagsA", 242U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Set_HW_Prof_FlagsW", 243U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Set_HW_Prof_Flags_ExA", 244U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Set_HW_Prof_Flags_ExW", 245U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "CM_Setup_DevNode", 246U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Setup_DevNode_Ex", 247U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Test_Range_Available", 248U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
+    ExportDescriptor{ "CM_Uninstall_DevNode", 249U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Uninstall_DevNode_Ex", 250U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "CM_Uninstall_DriverW", 251U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::ManualOracleVerified, 28, false },
-    ExportDescriptor{ "CM_Unregister_Device_InterfaceA", 252U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Unregister_Device_InterfaceW", 253U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "CM_Unregister_Device_Interface_ExA", 254U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Unregister_Device_Interface_ExW", 255U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Unregister_Notification", 256U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
+    ExportDescriptor{ "CM_Unregister_Device_InterfaceA", 252U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Unregister_Device_InterfaceW", 253U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "CM_Unregister_Device_Interface_ExA", 254U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Unregister_Device_Interface_ExW", 255U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Unregister_Notification", 256U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
     ExportDescriptor{ "CM_Write_UserPowerKey", 257U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::DecompOracleVerified, 32, false },
-    ExportDescriptor{ "DevCloseObjectQuery", 258U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "DevCreateObjectQuery", 259U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
-    ExportDescriptor{ "DevCreateObjectQueryEx", 260U, ExportKind::Function, DocStatus::Undocumented, 26100U, 11, true, "", "General", AbiSource::SdkOracleVerified, 44, false },
-    ExportDescriptor{ "DevCreateObjectQueryFromId", 261U, ExportKind::Function, DocStatus::Undocumented, 26100U, 10, true, "", "General", AbiSource::SdkOracleVerified, 40, false },
-    ExportDescriptor{ "DevCreateObjectQueryFromIdEx", 262U, ExportKind::Function, DocStatus::Undocumented, 26100U, 12, true, "", "General", AbiSource::SdkOracleVerified, 48, false },
-    ExportDescriptor{ "DevCreateObjectQueryFromIds", 263U, ExportKind::Function, DocStatus::Undocumented, 26100U, 10, true, "", "General", AbiSource::SdkOracleVerified, 40, false },
-    ExportDescriptor{ "DevCreateObjectQueryFromIdsEx", 264U, ExportKind::Function, DocStatus::Undocumented, 26100U, 12, true, "", "General", AbiSource::SdkOracleVerified, 48, false },
-    ExportDescriptor{ "DevFindProperty", 265U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "DevFreeObjectProperties", 266U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "DevFreeObjects", 267U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "DevGetObjectProperties", 268U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "DevGetObjectPropertiesEx", 269U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "General", AbiSource::CrossDllOracleVerified, 36, false },
-    ExportDescriptor{ "DevGetObjects", 270U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::CrossDllOracleVerified, 32, false },
-    ExportDescriptor{ "DevGetObjectsEx", 271U, ExportKind::Function, DocStatus::Undocumented, 26100U, 10, true, "", "General", AbiSource::CrossDllOracleVerified, 40, false },
+    ExportDescriptor{ "DevCloseObjectQuery", 258U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "DevCreateObjectQuery", 259U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "General", AbiSource::SdkOracleVerified, 36, false },
+    ExportDescriptor{ "DevCreateObjectQueryEx", 260U, ExportKind::Function, DocStatus::Documented, 26100U, 11, true, "", "General", AbiSource::SdkOracleVerified, 44, false },
+    ExportDescriptor{ "DevCreateObjectQueryFromId", 261U, ExportKind::Function, DocStatus::Documented, 26100U, 10, true, "", "General", AbiSource::SdkOracleVerified, 40, false },
+    ExportDescriptor{ "DevCreateObjectQueryFromIdEx", 262U, ExportKind::Function, DocStatus::Documented, 26100U, 12, true, "", "General", AbiSource::SdkOracleVerified, 48, false },
+    ExportDescriptor{ "DevCreateObjectQueryFromIds", 263U, ExportKind::Function, DocStatus::Documented, 26100U, 10, true, "", "General", AbiSource::SdkOracleVerified, 40, false },
+    ExportDescriptor{ "DevCreateObjectQueryFromIdsEx", 264U, ExportKind::Function, DocStatus::Documented, 26100U, 12, true, "", "General", AbiSource::SdkOracleVerified, 48, false },
+    ExportDescriptor{ "DevFindProperty", 265U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "DevFreeObjectProperties", 266U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "DevFreeObjects", 267U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "DevGetObjectProperties", 268U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "DevGetObjectPropertiesEx", 269U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "General", AbiSource::CrossDllOracleVerified, 36, false },
+    ExportDescriptor{ "DevGetObjects", 270U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::CrossDllOracleVerified, 32, false },
+    ExportDescriptor{ "DevGetObjectsEx", 271U, ExportKind::Function, DocStatus::Documented, 26100U, 10, true, "", "General", AbiSource::CrossDllOracleVerified, 40, false },
     ExportDescriptor{ "DevSetObjectProperties", 272U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::ManualOracleVerified, 16, false },
-    ExportDescriptor{ "SwDeviceClose", 273U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "SwDeviceCreate", 274U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "SwDeviceClose", 273U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "SwDeviceCreate", 274U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
     ExportDescriptor{ "SwDeviceGetAttributes", 275U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "SwDeviceGetLifetime", 276U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "SwDeviceInterfacePropertySet", 277U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "SwDeviceInterfaceRegister", 278U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "SwDeviceInterfaceSetState", 279U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "SwDevicePropertySet", 280U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "SwDeviceGetLifetime", 276U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SwDeviceInterfacePropertySet", 277U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "SwDeviceInterfaceRegister", 278U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
+    ExportDescriptor{ "SwDeviceInterfaceSetState", 279U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "SwDevicePropertySet", 280U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "SwDeviceSetAttributes", 281U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "SwDeviceSetLifetime", 282U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "SwMemFree", 283U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "SwDeviceSetLifetime", 282U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "SwMemFree", 283U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
 }};
 
 /// @brief Verified via SysWOW64 `_CMP_GetBlockedDriverInfo@16` (4x4B = 16B). (ord=1 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=16B)
@@ -4448,13 +4448,13 @@ using TFnDevCloseObjectQuery = void(CBNT_WINAPI*)(void* hDevQuery);
     return {};
 }
 /// @brief Dynamic wrapper for `DevCreateObjectQuery` (ord=259 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=36B).
-using TFnDevCreateObjectQuery = std::int32_t(CBNT_WINAPI*)(std::uint32_t objectType, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, void* pCallback, void* pContext, void* phDevQuery);
+using TFnDevCreateObjectQuery = std::int32_t(CBNT_WINAPI*)(std::uint32_t objectType, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, void* pCallback, void* pContext, void** phDevQuery);
 [[nodiscard]] inline std::expected<TFnDevCreateObjectQuery, LoadError> ResolveDevCreateObjectQuery() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDevCreateObjectQuery>(s_cache, ModuleName, "DevCreateObjectQuery");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDevCreateObjectQuery(std::uint32_t objectType, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, void* pCallback, void* pContext, void* phDevQuery) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDevCreateObjectQuery(std::uint32_t objectType, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, void* pCallback, void* pContext, void** phDevQuery) noexcept
 {
     const auto fn = ResolveDevCreateObjectQuery();
     if (!fn)
@@ -4464,13 +4464,13 @@ using TFnDevCreateObjectQuery = std::int32_t(CBNT_WINAPI*)(std::uint32_t objectT
     return (*fn)(objectType, queryFlags, cRequestedProperties, pRequestedProperties, cFilterExpressionCount, pFilter, pCallback, pContext, phDevQuery);
 }
 /// @brief Dynamic wrapper for `DevCreateObjectQueryEx` (ord=260 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=44B).
-using TFnDevCreateObjectQueryEx = std::int32_t(CBNT_WINAPI*)(std::uint32_t objectType, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, std::uint32_t cExtendedParameterCount, const void* pExtendedParameters, void* pCallback, void* pContext, void* phDevQuery);
+using TFnDevCreateObjectQueryEx = std::int32_t(CBNT_WINAPI*)(std::uint32_t objectType, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, std::uint32_t cExtendedParameterCount, const void* pExtendedParameters, void* pCallback, void* pContext, void** phDevQuery);
 [[nodiscard]] inline std::expected<TFnDevCreateObjectQueryEx, LoadError> ResolveDevCreateObjectQueryEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDevCreateObjectQueryEx>(s_cache, ModuleName, "DevCreateObjectQueryEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDevCreateObjectQueryEx(std::uint32_t objectType, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, std::uint32_t cExtendedParameterCount, const void* pExtendedParameters, void* pCallback, void* pContext, void* phDevQuery) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDevCreateObjectQueryEx(std::uint32_t objectType, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, std::uint32_t cExtendedParameterCount, const void* pExtendedParameters, void* pCallback, void* pContext, void** phDevQuery) noexcept
 {
     const auto fn = ResolveDevCreateObjectQueryEx();
     if (!fn)
@@ -4480,13 +4480,13 @@ using TFnDevCreateObjectQueryEx = std::int32_t(CBNT_WINAPI*)(std::uint32_t objec
     return (*fn)(objectType, queryFlags, cRequestedProperties, pRequestedProperties, cFilterExpressionCount, pFilter, cExtendedParameterCount, pExtendedParameters, pCallback, pContext, phDevQuery);
 }
 /// @brief Dynamic wrapper for `DevCreateObjectQueryFromId` (ord=261 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=40B).
-using TFnDevCreateObjectQueryFromId = std::int32_t(CBNT_WINAPI*)(std::uint32_t objectType, const wchar_t* pszObjectId, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, void* pCallback, void* pContext, void* phDevQuery);
+using TFnDevCreateObjectQueryFromId = std::int32_t(CBNT_WINAPI*)(std::uint32_t objectType, const wchar_t* pszObjectId, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, void* pCallback, void* pContext, void** phDevQuery);
 [[nodiscard]] inline std::expected<TFnDevCreateObjectQueryFromId, LoadError> ResolveDevCreateObjectQueryFromId() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDevCreateObjectQueryFromId>(s_cache, ModuleName, "DevCreateObjectQueryFromId");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDevCreateObjectQueryFromId(std::uint32_t objectType, const wchar_t* pszObjectId, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, void* pCallback, void* pContext, void* phDevQuery) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDevCreateObjectQueryFromId(std::uint32_t objectType, const wchar_t* pszObjectId, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, void* pCallback, void* pContext, void** phDevQuery) noexcept
 {
     const auto fn = ResolveDevCreateObjectQueryFromId();
     if (!fn)
@@ -4496,13 +4496,13 @@ using TFnDevCreateObjectQueryFromId = std::int32_t(CBNT_WINAPI*)(std::uint32_t o
     return (*fn)(objectType, pszObjectId, queryFlags, cRequestedProperties, pRequestedProperties, cFilterExpressionCount, pFilter, pCallback, pContext, phDevQuery);
 }
 /// @brief Dynamic wrapper for `DevCreateObjectQueryFromIdEx` (ord=262 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=48B).
-using TFnDevCreateObjectQueryFromIdEx = std::int32_t(CBNT_WINAPI*)(std::uint32_t objectType, const wchar_t* pszObjectId, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, std::uint32_t cExtendedParameterCount, const void* pExtendedParameters, void* pCallback, void* pContext, void* phDevQuery);
+using TFnDevCreateObjectQueryFromIdEx = std::int32_t(CBNT_WINAPI*)(std::uint32_t objectType, const wchar_t* pszObjectId, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, std::uint32_t cExtendedParameterCount, const void* pExtendedParameters, void* pCallback, void* pContext, void** phDevQuery);
 [[nodiscard]] inline std::expected<TFnDevCreateObjectQueryFromIdEx, LoadError> ResolveDevCreateObjectQueryFromIdEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDevCreateObjectQueryFromIdEx>(s_cache, ModuleName, "DevCreateObjectQueryFromIdEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDevCreateObjectQueryFromIdEx(std::uint32_t objectType, const wchar_t* pszObjectId, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, std::uint32_t cExtendedParameterCount, const void* pExtendedParameters, void* pCallback, void* pContext, void* phDevQuery) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDevCreateObjectQueryFromIdEx(std::uint32_t objectType, const wchar_t* pszObjectId, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, std::uint32_t cExtendedParameterCount, const void* pExtendedParameters, void* pCallback, void* pContext, void** phDevQuery) noexcept
 {
     const auto fn = ResolveDevCreateObjectQueryFromIdEx();
     if (!fn)
@@ -4512,13 +4512,13 @@ using TFnDevCreateObjectQueryFromIdEx = std::int32_t(CBNT_WINAPI*)(std::uint32_t
     return (*fn)(objectType, pszObjectId, queryFlags, cRequestedProperties, pRequestedProperties, cFilterExpressionCount, pFilter, cExtendedParameterCount, pExtendedParameters, pCallback, pContext, phDevQuery);
 }
 /// @brief Dynamic wrapper for `DevCreateObjectQueryFromIds` (ord=263 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=40B).
-using TFnDevCreateObjectQueryFromIds = std::int32_t(CBNT_WINAPI*)(std::uint32_t objectType, const wchar_t* pszzObjectIds, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, void* pCallback, void* pContext, void* phDevQuery);
+using TFnDevCreateObjectQueryFromIds = std::int32_t(CBNT_WINAPI*)(std::uint32_t objectType, const wchar_t* pszzObjectIds, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, void* pCallback, void* pContext, void** phDevQuery);
 [[nodiscard]] inline std::expected<TFnDevCreateObjectQueryFromIds, LoadError> ResolveDevCreateObjectQueryFromIds() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDevCreateObjectQueryFromIds>(s_cache, ModuleName, "DevCreateObjectQueryFromIds");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDevCreateObjectQueryFromIds(std::uint32_t objectType, const wchar_t* pszzObjectIds, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, void* pCallback, void* pContext, void* phDevQuery) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDevCreateObjectQueryFromIds(std::uint32_t objectType, const wchar_t* pszzObjectIds, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, void* pCallback, void* pContext, void** phDevQuery) noexcept
 {
     const auto fn = ResolveDevCreateObjectQueryFromIds();
     if (!fn)
@@ -4528,13 +4528,13 @@ using TFnDevCreateObjectQueryFromIds = std::int32_t(CBNT_WINAPI*)(std::uint32_t 
     return (*fn)(objectType, pszzObjectIds, queryFlags, cRequestedProperties, pRequestedProperties, cFilterExpressionCount, pFilter, pCallback, pContext, phDevQuery);
 }
 /// @brief Dynamic wrapper for `DevCreateObjectQueryFromIdsEx` (ord=264 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=48B).
-using TFnDevCreateObjectQueryFromIdsEx = std::int32_t(CBNT_WINAPI*)(std::uint32_t objectType, const wchar_t* pszzObjectIds, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, std::uint32_t cExtendedParameterCount, const void* pExtendedParameters, void* pCallback, void* pContext, void* phDevQuery);
+using TFnDevCreateObjectQueryFromIdsEx = std::int32_t(CBNT_WINAPI*)(std::uint32_t objectType, const wchar_t* pszzObjectIds, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, std::uint32_t cExtendedParameterCount, const void* pExtendedParameters, void* pCallback, void* pContext, void** phDevQuery);
 [[nodiscard]] inline std::expected<TFnDevCreateObjectQueryFromIdsEx, LoadError> ResolveDevCreateObjectQueryFromIdsEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDevCreateObjectQueryFromIdsEx>(s_cache, ModuleName, "DevCreateObjectQueryFromIdsEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDevCreateObjectQueryFromIdsEx(std::uint32_t objectType, const wchar_t* pszzObjectIds, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, std::uint32_t cExtendedParameterCount, const void* pExtendedParameters, void* pCallback, void* pContext, void* phDevQuery) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDevCreateObjectQueryFromIdsEx(std::uint32_t objectType, const wchar_t* pszzObjectIds, std::uint32_t queryFlags, std::uint32_t cRequestedProperties, const void* pRequestedProperties, std::uint32_t cFilterExpressionCount, const void* pFilter, std::uint32_t cExtendedParameterCount, const void* pExtendedParameters, void* pCallback, void* pContext, void** phDevQuery) noexcept
 {
     const auto fn = ResolveDevCreateObjectQueryFromIdsEx();
     if (!fn)
@@ -4691,13 +4691,13 @@ using TFnSwDeviceClose = void(CBNT_WINAPI*)(void* hSwDevice);
     return {};
 }
 /// @brief Dynamic wrapper for `SwDeviceCreate` (ord=274 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnSwDeviceCreate = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszEnumeratorName, const wchar_t* pszParentDeviceInstance, const void* pCreateInfo, std::uint32_t cPropertyCount, const void* pProperties, void* pCallback, void* pContext, void* phSwDevice);
+using TFnSwDeviceCreate = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszEnumeratorName, const wchar_t* pszParentDeviceInstance, const void* pCreateInfo, std::uint32_t cPropertyCount, const void* pProperties, void* pCallback, void* pContext, void** phSwDevice);
 [[nodiscard]] inline std::expected<TFnSwDeviceCreate, LoadError> ResolveSwDeviceCreate() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSwDeviceCreate>(s_cache, ModuleName, "SwDeviceCreate");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSwDeviceCreate(const wchar_t* pszEnumeratorName, const wchar_t* pszParentDeviceInstance, const void* pCreateInfo, std::uint32_t cPropertyCount, const void* pProperties, void* pCallback, void* pContext, void* phSwDevice) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSwDeviceCreate(const wchar_t* pszEnumeratorName, const wchar_t* pszParentDeviceInstance, const void* pCreateInfo, std::uint32_t cPropertyCount, const void* pProperties, void* pCallback, void* pContext, void** phSwDevice) noexcept
 {
     const auto fn = ResolveSwDeviceCreate();
     if (!fn)

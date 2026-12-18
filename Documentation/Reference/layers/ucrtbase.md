@@ -101,7 +101,7 @@ Internal UCRT runtime startup, locking, global accessor, or exception/environmen
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlPcToFileHeader`, `kernelbase!RaiseException`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Callers (48,270 across corpus):** `aadauthhelper!ATL::AtlThrowImpl`, `aadauthhelper!wil::details::Rethrow`, `aadauthhelper!wil::details::ThrowResultExceptionInternal`, `aadauthhelper!std::_Throw_bad_array_new_length`, `aadauthhelper!_CxxThrowException_0`, `aadauthhelper!`ATL::CAtlArray<unsigned char,ATL::CElementTraits<un`
+- **Callers (48,270 across corpus):** `aadauthhelper!ATL::AtlThrowImpl`, `aadauthhelper!wil::details::Rethrow`, `aadauthhelper!wil::details::ThrowResultExceptionInternal`, `aadauthhelper!std::_Throw_bad_array_new_length`, `aadauthhelper!_CxxThrowException_0`, `` aadauthhelper!`ATL::CAtlArray<unsigned char,ATL::CElementTraits<un ``
 - **Signature:** `void CBNT_WINAPI _CxxThrowException(void* exceptionObject, const void* throwInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -132,7 +132,7 @@ Configures or invokes CRT signal handling, invalid-parameter hooks, exit callbac
 | 0 | `code` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying code. |
 
 - **Returns:** Previous handler, `0` on success, or does not return for termination routines.
-- **Possible Error / Status Codes:** `EINVAL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_Exit(0); !res.has_value()) { /* handle load error */ }
 ```
@@ -209,7 +209,7 @@ Routine `_FindAndUnlinkFrame` in the Universal C Runtime (`ucrtbase.dll`) search
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`, `ucrtbase!abort`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
-- **Callers (5 across corpus):** `ucrtbase!__FrameHandler3::CxxCallCatchBlock`, `ucrtbase!__FrameHandler4::CxxCallCatchBlock`, `ucrtbase!__CxxUnregisterExceptionObject`, `ucrtbase!`__FrameHandler3::CxxCallCatchBlock'::`1'::fin$1`, `ucrtbase!`__FrameHandler4::CxxCallCatchBlock'::`1'::fin$1`
+- **Callers (5 across corpus):** `ucrtbase!__FrameHandler3::CxxCallCatchBlock`, `ucrtbase!__FrameHandler4::CxxCallCatchBlock`, `ucrtbase!__CxxUnregisterExceptionObject`, `` ucrtbase!`__FrameHandler3::CxxCallCatchBlock'::`1'::fin$1 ``, `` ucrtbase!`__FrameHandler4::CxxCallCatchBlock'::`1'::fin$1 ``
 - **Signature:** `void __cdecl _FindAndUnlinkFrame(void* frameInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -217,7 +217,7 @@ Routine `_FindAndUnlinkFrame` in the Universal C Runtime (`ucrtbase.dll`) search
 | 0 | `frameInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing frame info storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_FATAL_APP_EXIT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_FindAndUnlinkFrame(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -305,7 +305,7 @@ Retrieves localized day names, month names, timezone metadata, or formatted date
 - **Signature:** `void* __cdecl _Gettnames()`
 
 - **Returns:** Allocated string pointer or formatted character count.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_Gettnames();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -319,7 +319,7 @@ Routine `_IsExceptionObjectToBeDestroyed` in the Universal C Runtime (`ucrtbase.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`
-- **Callers (5 across corpus):** `ucrtbase!__FrameHandler3::CxxCallCatchBlock`, `ucrtbase!__FrameHandler4::CxxCallCatchBlock`, `ucrtbase!__CxxUnregisterExceptionObject`, `ucrtbase!`__FrameHandler3::CxxCallCatchBlock'::`1'::fin$1`, `ucrtbase!`__FrameHandler4::CxxCallCatchBlock'::`1'::fin$1`
+- **Callers (5 across corpus):** `ucrtbase!__FrameHandler3::CxxCallCatchBlock`, `ucrtbase!__FrameHandler4::CxxCallCatchBlock`, `ucrtbase!__CxxUnregisterExceptionObject`, `` ucrtbase!`__FrameHandler3::CxxCallCatchBlock'::`1'::fin$1 ``, `` ucrtbase!`__FrameHandler4::CxxCallCatchBlock'::`1'::fin$1 ``
 - **Signature:** `std::int32_t __cdecl _IsExceptionObjectToBeDestroyed(void* targetObject)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -497,7 +497,7 @@ Retrieves localized day names, month names, timezone metadata, or formatted date
 - **Signature:** `wchar_t* __cdecl _W_Getdays()`
 
 - **Returns:** Allocated string pointer or formatted character count.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_W_Getdays();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -516,7 +516,7 @@ Retrieves localized day names, month names, timezone metadata, or formatted date
 - **Signature:** `wchar_t* __cdecl _W_Getmonths()`
 
 - **Returns:** Allocated string pointer or formatted character count.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_W_Getmonths();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -535,7 +535,7 @@ Retrieves localized day names, month names, timezone metadata, or formatted date
 - **Signature:** `void* __cdecl _W_Gettnames()`
 
 - **Returns:** Allocated string pointer or formatted character count.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_W_Gettnames();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -575,7 +575,7 @@ if (res.has_value()) { /* consume *res */ }
 Routine `__AdjustPointer` in the Universal C Runtime (`ucrtbase.dll`) adjusts pointer; is called by `computestorage!`anonymous namespace'::_CopyExceptionObject`, `constraintindex.search!`anonymous namespace'::_CopyExceptionObject`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
-- **Callers (8 across corpus):** `computestorage!`anonymous namespace'::_CopyExceptionObject`, `constraintindex.search!`anonymous namespace'::_CopyExceptionObject`, `msvcp_win!`anonymous namespace'::_CopyExceptionObject`, `securityhealthagent!`anonymous namespace'::_CopyExceptionObject`, `ucrtbase!BuildCatchObjectHelperInternal<__FrameHandler3>`, `ucrtbase!BuildCatchObjectHelperInternal<__FrameHandler4>`
+- **Callers (8 across corpus):** `` computestorage!`anonymous namespace'::_CopyExceptionObject ``, `` constraintindex.search!`anonymous namespace'::_CopyExceptionObject ``, `` msvcp_win!`anonymous namespace'::_CopyExceptionObject ``, `` securityhealthagent!`anonymous namespace'::_CopyExceptionObject ``, `ucrtbase!BuildCatchObjectHelperInternal<__FrameHandler3>`, `ucrtbase!BuildCatchObjectHelperInternal<__FrameHandler4>`
 - **Signature:** `void* __cdecl __AdjustPointer(void* context, const void* pMD)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -657,7 +657,7 @@ Internal UCRT runtime startup, locking, global accessor, or exception/environmen
 | 3 | `dispatcherContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing dispatcher context storage. |
 
 - **Returns:** Status code, global state pointer, or `void`.
-- **Possible Error / Status Codes:** `STATUS_BAD_STACK`, `STATUS_UNWIND`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_DISPOSITION`, `STATUS_UNWIND_CONSOLIDATE`, `STATUS_LONGJUMP`, `STATUS_BAD_FUNCTION_TABLE`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `STATUS_BAD_STACK`, `STATUS_UNWIND`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_DISPOSITION`, `STATUS_UNWIND_CONSOLIDATE`, `STATUS_LONGJUMP`, `STATUS_BAD_FUNCTION_TABLE`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_C_specific_handler(nullptr, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -683,7 +683,7 @@ Internal UCRT runtime startup, locking, global accessor, or exception/environmen
 | 3 | `dispatcherContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing dispatcher context storage. |
 
 - **Returns:** Status code, global state pointer, or `void`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_BAD_STACK`, `STATUS_UNWIND`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_DISPOSITION`, `STATUS_UNWIND_CONSOLIDATE`, `STATUS_LONGJUMP`, `STATUS_BAD_FUNCTION_TABLE`, `STATUS_SUCCESS`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_BAD_STACK`, `STATUS_UNWIND`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_DISPOSITION`, `STATUS_UNWIND_CONSOLIDATE`, `STATUS_LONGJUMP`, `STATUS_BAD_FUNCTION_TABLE`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_C_specific_handler_noexcept(nullptr, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -890,7 +890,7 @@ Routine `__CxxUnregisterExceptionObject` in the Universal C Runtime (`ucrtbase.d
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_FATAL_APP_EXIT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_CxxUnregisterExceptionObject(nullptr, 0); !res.has_value()) { /* handle load error */ }
 ```
@@ -926,7 +926,7 @@ Routine `__FrameUnwindFilter` in the Universal C Runtime (`ucrtbase.dll`) implem
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~27 decompiled lines.
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`, `ucrtbase!terminate`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
-- **Callers (2 across corpus):** `ucrtbase!`__FrameHandler3::FrameUnwindToState'::`1'::filt$0`, `ucrtbase!`__FrameHandler4::FrameUnwindToState'::`1'::filt$0`
+- **Callers (2 across corpus):** `` ucrtbase!`__FrameHandler3::FrameUnwindToState'::`1'::filt$0 ``, `` ucrtbase!`__FrameHandler4::FrameUnwindToState'::`1'::filt$0 ``
 - **Signature:** `std::int32_t __cdecl __FrameUnwindFilter(void* eXCEPTION_POINTERS)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -934,7 +934,7 @@ Routine `__FrameUnwindFilter` in the Universal C Runtime (`ucrtbase.dll`) implem
 | 0 | `eXCEPTION_POINTERS` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing e xception pointers storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_FATAL_APP_EXIT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_FATAL_APP_EXIT`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_FrameUnwindFilter(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -949,7 +949,7 @@ Routine `__GetPlatformExceptionInfo` in the Universal C Runtime (`ucrtbase.dll`)
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`, `ucrtbase!_is_exception_typeof`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
-- **Callers (2 across corpus):** `constraintindex.search!`Concurrency::details::_ExceptionHolder::ReportUnhan`, `msvcp_win!`Concurrency::details::_ExceptionHolder::ReportUnhan`
+- **Callers (2 across corpus):** `` constraintindex.search!`Concurrency::details::_ExceptionHolder::ReportUnhan ``, `` msvcp_win!`Concurrency::details::_ExceptionHolder::ReportUnhan ``
 - **Signature:** `void* __cdecl __GetPlatformExceptionInfo(std::int32_t* outInt)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -957,7 +957,7 @@ Routine `__GetPlatformExceptionInfo` in the Universal C Runtime (`ucrtbase.dll`)
 | 0 | `outInt` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int on output. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_FATAL_APP_EXIT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_FATAL_APP_EXIT`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 std::int32_t outIntVal{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_GetPlatformExceptionInfo(&outIntVal);
@@ -1195,7 +1195,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_mb_cur_max_l_func(nullptr).va
 Internal UCRT runtime startup, locking, global accessor, or exception/environment support routine.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
-- **Callers (30 across corpus):** `concrt140!Concurrency::details::`dynamic initializer for 'g_De`, `dbgeng!printf`, `dxilconv!llvm::sys::ChangeStdoutToBinary`, `dxilconv!__acrt_iob_func_0`, `dxilconv!`llvm::PMTopLevelManager::schedulePass'::`2'::direct`, `libomp140.x86_64!kmp_safe_raii_file_t::~kmp_safe_raii_file_t`
+- **Callers (30 across corpus):** `` concrt140!Concurrency::details::`dynamic initializer for 'g_De ``, `dbgeng!printf`, `dxilconv!llvm::sys::ChangeStdoutToBinary`, `dxilconv!__acrt_iob_func_0`, `` dxilconv!`llvm::PMTopLevelManager::schedulePass'::`2'::direct ``, `libomp140.x86_64!kmp_safe_raii_file_t::~kmp_safe_raii_file_t`
 - **Signature:** `FILE* __cdecl __acrt_iob_func(std::uint32_t ix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -1409,7 +1409,7 @@ Routine `__current_exception` in the Universal C Runtime (`ucrtbase.dll`) implem
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`
-- **Callers (1,238 across corpus):** `aadcloudap!__current_exception_0`, `aadcloudap!`__ArrayUnwind'::`1'::filt$0`, `aadwamextension!__current_exception_0`, `aadwamextension!`__ArrayUnwind'::`1'::filt$0`, `aarsvc!__current_exception_0`, `aarsvc!`__ArrayUnwind'::`1'::filt$0`
+- **Callers (1,238 across corpus):** `aadcloudap!__current_exception_0`, `` aadcloudap!`__ArrayUnwind'::`1'::filt$0 ``, `aadwamextension!__current_exception_0`, `` aadwamextension!`__ArrayUnwind'::`1'::filt$0 ``, `aarsvc!__current_exception_0`, `` aarsvc!`__ArrayUnwind'::`1'::filt$0 ``
 - **Signature:** `void** __cdecl __current_exception()`
 
 - **Returns:** `void**`: valid handle/pointer on success, or `nullptr` on failure.
@@ -1427,7 +1427,7 @@ Routine `__current_exception_context` in the Universal C Runtime (`ucrtbase.dll`
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`
-- **Callers (1,229 across corpus):** `aadcloudap!__current_exception_context_0`, `aadcloudap!`__ArrayUnwind'::`1'::filt$0`, `aadwamextension!__current_exception_context_0`, `aadwamextension!`__ArrayUnwind'::`1'::filt$0`, `aarsvc!__current_exception_context_0`, `aarsvc!`__ArrayUnwind'::`1'::filt$0`
+- **Callers (1,229 across corpus):** `aadcloudap!__current_exception_context_0`, `` aadcloudap!`__ArrayUnwind'::`1'::filt$0 ``, `aadwamextension!__current_exception_context_0`, `` aadwamextension!`__ArrayUnwind'::`1'::filt$0 ``, `aarsvc!__current_exception_context_0`, `` aarsvc!`__ArrayUnwind'::`1'::filt$0 ``
 - **Signature:** `void** __cdecl __current_exception_context()`
 
 - **Returns:** `void**`: valid handle/pointer on success, or `nullptr` on failure.
@@ -1467,7 +1467,7 @@ Routine `__dcrt_get_wide_environment_from_os` in the Universal C Runtime (`ucrtb
 - **Signature:** `wchar_t* __cdecl __dcrt_get_wide_environment_from_os()`
 
 - **Returns:** `wchar_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_dcrt_get_wide_environment_from_os();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1547,7 +1547,7 @@ Routine `__fpecode` in the Universal C Runtime (`ucrtbase.dll`) implements fpeco
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__acrt_getptd`
-- **Callers (1 across corpus):** `windiag!`anonymous namespace'::thread_exception_ready_probe:`
+- **Callers (1 across corpus):** `` windiag!`anonymous namespace'::thread_exception_ready_probe: ``
 - **Signature:** `std::int32_t* __cdecl __fpecode()`
 
 - **Returns:** `std::int32_t*`: valid handle/pointer on success, or `nullptr` on failure.
@@ -2023,7 +2023,7 @@ Routine `__report_gsfailure` in the Universal C Runtime (`ucrtbase.dll`) impleme
 | 0 | `count` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of count. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_report_gsfailure(0ULL); !res.has_value()) { /* handle load error */ }
 ```
@@ -2066,7 +2066,7 @@ Routine `__std_exception_copy` in the Universal C Runtime (`ucrtbase.dll`) imple
 | 1 | `to` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing to storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_std_exception_copy(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -2088,7 +2088,7 @@ Routine `__std_exception_destroy` in the Universal C Runtime (`ucrtbase.dll`) im
 | 0 | `data` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing data storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_std_exception_destroy(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -2106,7 +2106,7 @@ Routine `__std_terminate` in the Universal C Runtime (`ucrtbase.dll`) implements
 - **Signature:** `void __cdecl __std_terminate()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_FATAL_APP_EXIT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_std_terminate(); !res.has_value()) { /* handle load error */ }
 ```
@@ -2150,7 +2150,7 @@ Routine `__std_type_info_destroy_list` in the Universal C Runtime (`ucrtbase.dll
 | 0 | `targetObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing target object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_std_type_info_destroy_list(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -2195,7 +2195,7 @@ Routine `__std_type_info_name` in the Universal C Runtime (`ucrtbase.dll`) imple
 | 1 | `rootNode` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing root node storage. |
 
 - **Returns:** `const char*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_std_type_info_name(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3017,7 +3017,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 1 | `accessMode` | `std::int32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::int32_t`) controlling access mode behavior. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `ENOMEM`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `ENOMEM`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_access("", 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3041,7 +3041,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 1 | `accessMode` | `std::int32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::int32_t`) controlling access mode behavior. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `ENOMEM`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `ENOMEM`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_access_s("", 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3064,7 +3064,7 @@ Manages CRT heap allocations. In `ucrtbase.dll`, it accepts 1 parameter(s) (`blo
 | 0 | `block` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing block storage. |
 
 - **Returns:** Allocation pointer, byte size, status integer, or `void` depending on operation.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_aligned_free(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -3087,7 +3087,7 @@ Manages CRT heap allocations. In `ucrtbase.dll`, it accepts 2 parameter(s) (`siz
 | 1 | `alignment` | `std::size_t` | `in, opt` | `8/4B` | Value parameter (`std::size_t`) specifying alignment. |
 
 - **Returns:** Allocation pointer, byte size, status integer, or `void` depending on operation.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_aligned_malloc(0ULL, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3112,7 +3112,7 @@ Manages CRT heap allocations. In `ucrtbase.dll`, it accepts 3 parameter(s) (`blo
 | 2 | `offset` | `std::size_t` | `in` | `8/4B` | Value parameter (`std::size_t`) specifying offset. |
 
 - **Returns:** Allocation pointer, byte size, status integer, or `void` depending on operation.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_aligned_msize(nullptr, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -3137,7 +3137,7 @@ Routine `_aligned_offset_malloc` in the Universal C Runtime (`ucrtbase.dll`) imp
 | 2 | `offset` | `std::size_t` | `in` | `8/4B` | Value parameter (`std::size_t`) specifying offset. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_aligned_offset_malloc(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3162,7 +3162,7 @@ Routine `_aligned_offset_realloc` in the Universal C Runtime (`ucrtbase.dll`) im
 | 3 | `offset` | `std::size_t` | `in` | `8/4B` | Value parameter (`std::size_t`) specifying offset. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_aligned_offset_realloc(nullptr, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3189,7 +3189,7 @@ Routine `_aligned_offset_recalloc` in the Universal C Runtime (`ucrtbase.dll`) i
 | 4 | `offset` | `std::size_t` | `in` | `8/4B` | Value parameter (`std::size_t`) specifying offset. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `ENOMEM`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `ENOMEM`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_aligned_offset_recalloc(nullptr, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3213,7 +3213,7 @@ Manages CRT heap allocations. In `ucrtbase.dll`, it accepts 3 parameter(s) (`blo
 | 2 | `alignment` | `std::size_t` | `in, opt` | `8/4B` | Value parameter (`std::size_t`) specifying alignment. |
 
 - **Returns:** Allocation pointer, byte size, status integer, or `void` depending on operation.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_aligned_realloc(nullptr, 0ULL, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3238,7 +3238,7 @@ Manages CRT heap allocations. In `ucrtbase.dll`, it accepts 4 parameter(s) (`blo
 | 3 | `alignment` | `std::size_t` | `in, opt` | `8/4B` | Value parameter (`std::size_t`) specifying alignment. |
 
 - **Returns:** Allocation pointer, byte size, status integer, or `void` depending on operation.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_aligned_recalloc(nullptr, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3262,7 +3262,7 @@ Routine `_assert` in the Universal C Runtime (`ucrtbase.dll`) implements assert;
 | 2 | `line` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying line. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_assert("", "", 0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -3599,7 +3599,7 @@ Manages C11/CRT threads, mutexes, condition variables, or thread-specific storag
 | 2 | `argList` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg list storage. |
 
 - **Returns:** Thread handle/id, C11 `thrd_success` / `thrd_error` status, or `void`.
-- **Possible Error / Status Codes:** `EAGAIN`, `EINVAL`, `EACCES`, `ENOMEM`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EAGAIN`, `EINVAL`, `EACCES`, `ENOMEM`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_beginthread(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3627,7 +3627,7 @@ Manages C11/CRT threads, mutexes, condition variables, or thread-specific storag
 | 5 | `thrdAddr` | `std::uint32_t*` | `out, opt` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving thrd addr on output. |
 
 - **Returns:** Thread handle/id, C11 `thrd_success` / `thrd_error` status, or `void`.
-- **Possible Error / Status Codes:** `EAGAIN`, `EINVAL`, `EACCES`, `ENOMEM`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EAGAIN`, `EINVAL`, `EACCES`, `ENOMEM`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t thrdAddrVal{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_beginthreadex(nullptr, 0U, nullptr, nullptr, 0U, &thrdAddrVal);
@@ -3705,7 +3705,7 @@ Configures or invokes CRT signal handling, invalid-parameter hooks, exit callbac
 - **Signature:** `void __cdecl _c_exit()`
 
 - **Returns:** Previous handler, `0` on success, or does not return for termination routines.
-- **Possible Error / Status Codes:** `EINVAL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_c_exit(); !res.has_value()) { /* handle load error */ }
 ```
@@ -3749,7 +3749,7 @@ Routine `_callnewh` in the Universal C Runtime (`ucrtbase.dll`) implements calln
 | 0 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 
 - **Returns:** Character count, status code, pointer, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_callnewh(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3773,7 +3773,7 @@ Manages CRT heap allocations. In `ucrtbase.dll`, it accepts 2 parameter(s) (`cou
 | 1 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 
 - **Returns:** Allocation pointer, byte size, status integer, or `void` depending on operation.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_calloc_base(0ULL, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3786,12 +3786,12 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 Configures or invokes CRT signal handling, invalid-parameter hooks, exit callbacks, or process termination.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
-- **Direct Callees:** `ucrtbase!__acrt_select_exit_lock`, `ucrtbase!__crt_seh_guarded_call<void>::operator()<<lambda_1239658`, `ucrtbase!get_win_policy<`__acrt_get_process_end_policy'::`2'::pro`, `kernel32!GetCurrentProcess`, `kernel32!TerminateProcessStub`, `ucrtbase!try_cor_exit_process`, `kernel32!ExitProcessImplementation`
+- **Direct Callees:** `ucrtbase!__acrt_select_exit_lock`, `ucrtbase!__crt_seh_guarded_call<void>::operator()<<lambda_1239658`, `` ucrtbase!get_win_policy<`__acrt_get_process_end_policy'::`2'::pro ``, `kernel32!GetCurrentProcess`, `kernel32!TerminateProcessStub`, `ucrtbase!try_cor_exit_process`, `kernel32!ExitProcessImplementation`
 - **Callers (62 across corpus):** `concrt140!__scrt_dllmain_uninitialize_c`, `concrt140!_cexit_0`, `crossdevicevirtualcamerasource!__scrt_dllmain_uninitialize_c`, `crossdevicevirtualcamerasource!_cexit_0`, `dbgeng!__scrt_dllmain_uninitialize_c`, `dbgeng!_cexit_0`
 - **Signature:** `void __cdecl _cexit()`
 
 - **Returns:** Previous handler, `0` on success, or does not return for termination routines.
-- **Possible Error / Status Codes:** `EINVAL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_cexit(); !res.has_value()) { /* handle load error */ }
 ```
@@ -3812,7 +3812,7 @@ Direct Windows console I/O helper routine (`<conio.h>`). In `ucrtbase.dll`, it a
 | 0 | `buffer` | `char*` | `inout, opt` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
 
 - **Returns:** Character read/written, count, or `EOF` / `WEOF` on error.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EILSEQ`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EILSEQ`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char bufferBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_cgets(bufferBuf);
@@ -3839,7 +3839,7 @@ Direct Windows console I/O helper routine (`<conio.h>`). In `ucrtbase.dll`, it a
 | 2 | `sizeRead` | `std::size_t*` | `inout` | `8/4B` | Pointer (`std::size_t*`) to caller-supplied storage receiving size read on output. |
 
 - **Returns:** Character read/written, count, or `EOF` / `WEOF` on error.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EILSEQ`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EILSEQ`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char bufferBuf[64]{};
 std::size_t sizeReadVal{};
@@ -3863,7 +3863,7 @@ Routine `_cgetws` in the Universal C Runtime (`ucrtbase.dll`) implements cgetws;
 | 0 | `buffer` | `wchar_t*` | `inout, opt` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 
 - **Returns:** Character count, status code, pointer, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_cgetws(bufferBuf);
@@ -3890,7 +3890,7 @@ Routine `_cgetws_s` in the Universal C Runtime (`ucrtbase.dll`) implements cgetw
 | 2 | `sizeRead` | `std::size_t*` | `inout` | `8/4B` | Pointer (`std::size_t*`) to caller-supplied storage receiving size read on output. |
 
 - **Returns:** Character count, status code, pointer, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t bufferBuf[64]{};
 std::size_t sizeReadVal{};
@@ -3935,7 +3935,7 @@ Routine `_chdrive` in the Universal C Runtime (`ucrtbase.dll`) implements chdriv
 | 0 | `drive` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying drive. |
 
 - **Returns:** Character count, status code, pointer, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_chdrive(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3955,7 +3955,7 @@ Reverses the sign bit of the supplied number. Returns the opposite sign without 
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the opposite sign without changing magnitude. Positive and negative zero are exchanged.
-- **Possible Error / Status Codes:** `['Changing the sign of zero yields the opposite signed zero. Neither sign signals failure.']`
+- **Status and boundary behavior** Changing the sign of zero yields the opposite signed zero. Neither sign signals failure.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_chgsign(-2.25).value();
 ```
@@ -3974,7 +3974,7 @@ Reverses the sign bit of the supplied number. Returns the opposite sign without 
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the opposite sign without changing magnitude. Positive and negative zero are exchanged.
-- **Possible Error / Status Codes:** `['Changing the sign of zero yields the opposite signed zero. Neither sign signals failure.']`
+- **Status and boundary behavior** Changing the sign of zero yields the opposite signed zero. Neither sign signals failure.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_chgsignf(-2.25F).value();
 ```
@@ -3996,7 +3996,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 1 | `mode` | `std::int32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::int32_t`) controlling mode behavior. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `ENOMEM`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `ENOMEM`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_chmod("", 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4105,7 +4105,7 @@ Performs low-level POSIX-style CRT file descriptor I/O backed by Win32 file hand
 | 0 | `fileHandle` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying file handle. |
 
 - **Returns:** File descriptor, byte count/offset, `0` on success, or `-1` / `errno_t` on failure.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `EEXIST`, `EMFILE`, `ENOSPC`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `EEXIST`, `EMFILE`, `ENOSPC`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_commit(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4127,7 +4127,7 @@ Queries, creates, configures, or frees CRT locale state (`_locale_t`).
 | 0 | `flag` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying flag. |
 
 - **Returns:** Locale string/handle, formatting structure pointer, or status integer.
-- **Possible Error / Status Codes:** `EINVAL`, `ENOMEM`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ENOMEM`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_configthreadlocale(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4238,7 +4238,7 @@ Queries or configures IEEE-754 floating-point environment, rounding mode, except
 | 2 | `mask` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying mask. |
 
 - **Returns:** Previous/current control word, status integer, or boolean classification.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t currentStateVal{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_controlfp_s(&currentStateVal, 0U, 0U);
@@ -4261,7 +4261,7 @@ Combines the magnitude of the first operand with the sign of the second. Returns
 | 1 | `signSource` | `double` | `in` | `8/8B` | Supplies the sign bit, even for a signed zero. Its magnitude is ignored. |
 
 - **Returns:** Returns a value with the requested sign, including when the magnitude is zero or infinite.
-- **Possible Error / Status Codes:** `['The sign comes from the second argument even when the magnitude is zero. A negative result is not an error.']`
+- **Status and boundary behavior** The sign comes from the second argument even when the magnitude is zero. A negative result is not an error.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_copysign(-2.25, 3.0).value();
 ```
@@ -4281,7 +4281,7 @@ Combines the magnitude of the first operand with the sign of the second. Returns
 | 1 | `signSource` | `float` | `in` | `4/4B` | Supplies the sign bit, even for a signed zero. Its magnitude is ignored. |
 
 - **Returns:** Returns a value with the requested sign, including when the magnitude is zero or infinite.
-- **Possible Error / Status Codes:** `['The sign comes from the second argument even when the magnitude is zero. A negative result is not an error.']`
+- **Status and boundary behavior** The sign comes from the second argument even when the magnitude is zero. A negative result is not an error.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_copysignf(-2.25F, 3.0F).value();
 ```
@@ -4303,7 +4303,7 @@ Direct Windows console I/O helper routine (`<conio.h>`). In `ucrtbase.dll`, it a
 | 0 | `buffer` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying buffer. |
 
 - **Returns:** Character read/written, count, or `EOF` / `WEOF` on error.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_cputs("");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4326,7 +4326,7 @@ Routine `_cputws` in the Universal C Runtime (`ucrtbase.dll`) implements cputws;
 | 0 | `buffer` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying buffer. |
 
 - **Returns:** Character count, status code, pointer, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_cputws(L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4532,7 +4532,7 @@ Launches, synchronizes with, or inspects child processes via the CRT.
 | 2 | `action` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying action. |
 
 - **Returns:** Process handle/exit code, stream pointer, PID, or `-1` on failure.
-- **Possible Error / Status Codes:** `E2BIG`, `EINVAL`, `ENOENT`, `ENOEXEC`, `ENOMEM`, `EACCES`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E2BIG`, `EINVAL`, `ENOENT`, `ENOEXEC`, `ENOMEM`, `EACCES`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::int32_t termStatVal{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_cwait(&termStatVal, 0LL, 0);
@@ -4576,7 +4576,7 @@ Classifies a floating-point input by its representation. Returns the floating-po
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the floating-point class constant for zero, a finite number, infinity or NaN.
-- **Possible Error / Status Codes:** `['A NaN or infinity is reported by its class. There is no separate failure result.']`
+- **Status and boundary behavior** A NaN or infinity is reported by its class. There is no separate failure result.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_dclass(0.0).value();
 ```
@@ -4623,7 +4623,7 @@ Queries, converts, or formats calendar/wall-clock time or timezone settings.
 | 1 | `time2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying time2. |
 
 - **Returns:** Epoch timestamp, broken-down `tm*`, formatted length, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_difftime32(0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -4647,7 +4647,7 @@ Queries, converts, or formats calendar/wall-clock time or timezone settings.
 | 1 | `time2` | `std::int64_t` | `in` | `8/8B` | Value parameter (`std::int64_t`) specifying time2. |
 
 - **Returns:** Epoch timestamp, broken-down `tm*`, formatted length, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_difftime64(0LL, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -4712,7 +4712,7 @@ Compares two floating-point values and reports their ordering as a bit mask. Ret
 | 1 | `second` | `double` | `in` | `8/8B` | Right operand of the comparison. |
 
 - **Returns:** Returns the lesser, equal or greater comparison bit. An unordered NaN comparison clears all three bits.
-- **Possible Error / Status Codes:** `['A comparison with a NaN yields the unordered mask instead of an ordering relation.']`
+- **Status and boundary behavior** A comparison with a NaN yields the unordered mask instead of an ordering relation.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_dpcomp(-1.0, 1.0).value();
 ```
@@ -4778,7 +4778,7 @@ Reads the sign bit independently of magnitude. On build 26340 a set sign bit ret
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** On build 26340 a set sign bit returns one and a clear bit returns zero. Negative zero is distinguishable from positive zero.
-- **Possible Error / Status Codes:** `['Negative zero sets the sign indicator. Both possible indicator values are valid.']`
+- **Status and boundary behavior** Negative zero sets the sign indicator. Both possible indicator values are valid.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_dsign(0.0).value();
 ```
@@ -4986,7 +4986,7 @@ Manages C11/CRT threads, mutexes, condition variables, or thread-specific storag
 - **Signature:** `void __cdecl _endthread()`
 
 - **Returns:** Thread handle/id, C11 `thrd_success` / `thrd_error` status, or `void`.
-- **Possible Error / Status Codes:** `EAGAIN`, `EINVAL`, `EACCES`, `ENOMEM`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_endthread(); !res.has_value()) { /* handle load error */ }
 ```
@@ -5007,7 +5007,7 @@ Manages C11/CRT threads, mutexes, condition variables, or thread-specific storag
 | 0 | `returnCode` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying return code. |
 
 - **Returns:** Thread handle/id, C11 `thrd_success` / `thrd_error` status, or `void`.
-- **Possible Error / Status Codes:** `EAGAIN`, `EINVAL`, `EACCES`, `ENOMEM`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_endthreadex(0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -5028,7 +5028,7 @@ Performs low-level POSIX-style CRT file descriptor I/O backed by Win32 file hand
 | 0 | `fileHandle` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying file handle. |
 
 - **Returns:** File descriptor, byte count/offset, `0` on success, or `-1` / `errno_t` on failure.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `EEXIST`, `EMFILE`, `ENOSPC`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `EEXIST`, `EMFILE`, `ENOSPC`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_eof(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5047,7 +5047,7 @@ Locates the current thread's C runtime error slot. Read it before another CRT op
 - **Signature:** `std::int32_t* __cdecl _errno()`
 
 - **Returns:** Returns a borrowed pointer to a writable integer. Repeated calls on the same thread and in the same CRT state share the slot.
-- **Possible Error / Status Codes:** `['The pointer locates the error slot. Its stored value can reflect an earlier operation on this thread.']`
+- **Status and boundary behavior** The pointer locates the error slot. Its stored value can reflect an earlier operation on this thread.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_errno().value();
 ```
@@ -5310,7 +5310,7 @@ Configures or invokes CRT signal handling, invalid-parameter hooks, exit callbac
 | 0 | `code` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying code. |
 
 - **Returns:** Previous handler, `0` on success, or does not return for termination routines.
-- **Possible Error / Status Codes:** `EINVAL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_exit(0); !res.has_value()) { /* handle load error */ }
 ```
@@ -5332,7 +5332,7 @@ Manages CRT heap allocations. In `ucrtbase.dll`, it accepts 2 parameter(s) (`blo
 | 1 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 
 - **Returns:** Allocation pointer, byte size, status integer, or `void` depending on operation.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_expand(nullptr, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5374,7 +5374,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 - **Signature:** `std::int32_t __cdecl _fcloseall()`
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ENOMEM`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ENOMEM`, `ERANGE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_fcloseall();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5472,7 +5472,7 @@ Classifies a floating-point input by its representation. Returns the floating-po
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the floating-point class constant for zero, a finite number, infinity or NaN.
-- **Possible Error / Status Codes:** `['A NaN or infinity is reported by its class. There is no separate failure result.']`
+- **Status and boundary behavior** A NaN or infinity is reported by its class. There is no separate failure result.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_fdclass(0.0F).value();
 ```
@@ -5562,7 +5562,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 1 | `mode` | `const char*` | `in` | `8/4B` | Bitmask or mode selector (`const char*`) controlling mode behavior. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_fdopen(0, "");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5584,7 +5584,7 @@ Compares two floating-point values and reports their ordering as a bit mask. Ret
 | 1 | `second` | `float` | `in` | `4/4B` | Right operand of the comparison. |
 
 - **Returns:** Returns the lesser, equal or greater comparison bit. An unordered NaN comparison clears all three bits.
-- **Possible Error / Status Codes:** `['A comparison with a NaN yields the unordered mask instead of an ordering relation.']`
+- **Status and boundary behavior** A comparison with a NaN yields the unordered mask instead of an ordering relation.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_fdpcomp(-1.0F, 1.0F).value();
 ```
@@ -5650,7 +5650,7 @@ Reads the sign bit independently of magnitude. On build 26340 a set sign bit ret
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** On build 26340 a set sign bit returns one and a clear bit returns zero. Negative zero is distinguishable from positive zero.
-- **Possible Error / Status Codes:** `['Negative zero sets the sign indicator. Both possible indicator values are valid.']`
+- **Status and boundary behavior** Negative zero sets the sign indicator. Both possible indicator values are valid.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_fdsign(0.0F).value();
 ```
@@ -5737,7 +5737,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 0 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `EEXIST`, `EMFILE`, `ENOSPC`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `EEXIST`, `EMFILE`, `ENOSPC`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_fflush_nolock(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5760,7 +5760,7 @@ Reads and parses formatted or raw characters from a stream, console, or string b
 | 0 | `stream` | `FILE*` | `in, opt` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Number of input items assigned, character read, buffer pointer, or `EOF` (`-1`) on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `EEXIST`, `EMFILE`, `ENOSPC`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `EEXIST`, `EMFILE`, `ENOSPC`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_fgetc_nolock(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5778,7 +5778,7 @@ Reads and parses formatted or raw characters from a stream, console, or string b
 - **Signature:** `std::int32_t __cdecl _fgetchar()`
 
 - **Returns:** Number of input items assigned, character read, buffer pointer, or `EOF` (`-1`) on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_fgetchar();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5801,7 +5801,7 @@ Reads and parses formatted or raw characters from a stream, console, or string b
 | 0 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Number of input items assigned, character read, buffer pointer, or `EOF` (`-1`) on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `EEXIST`, `EMFILE`, `ENOMEM`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `EEXIST`, `EMFILE`, `ENOMEM`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_fgetwc_nolock(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5819,7 +5819,7 @@ Reads and parses formatted or raw characters from a stream, console, or string b
 - **Signature:** `std::uint16_t __cdecl _fgetwchar()`
 
 - **Returns:** Number of input items assigned, character read, buffer pointer, or `EOF` (`-1`) on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `EEXIST`, `EMFILE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `EEXIST`, `EMFILE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_fgetwchar();
 if (res.has_value()) { /* consume *res */ }
@@ -5842,7 +5842,7 @@ Performs low-level POSIX-style CRT file descriptor I/O backed by Win32 file hand
 | 0 | `fileHandle` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying file handle. |
 
 - **Returns:** File descriptor, byte count/offset, `0` on success, or `-1` / `errno_t` on failure.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `EEXIST`, `EMFILE`, `ENOSPC`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `EEXIST`, `EMFILE`, `ENOSPC`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_filelength(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5865,7 +5865,7 @@ Performs low-level POSIX-style CRT file descriptor I/O backed by Win32 file hand
 | 0 | `fileHandle` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying file handle. |
 
 - **Returns:** File descriptor, byte count/offset, `0` on success, or `-1` / `errno_t` on failure.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `EEXIST`, `EMFILE`, `ENOSPC`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `EEXIST`, `EMFILE`, `ENOSPC`, `ERANGE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_filelengthi64(0);
 if (res.has_value()) { /* consume *res */ }
@@ -5888,7 +5888,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 0 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_fileno(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5910,7 +5910,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 0 | `findHandle` | `std::intptr_t` | `in` | `8/4B` | Value parameter (`std::intptr_t`) specifying find handle. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_findclose(0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6107,7 +6107,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 Checks whether a value is finite. Returns a nonzero result for finite values and zero for infinity or NaN.
 
 - **Internal Behavior / Modes:** With number = 0, the function returns 1.; With number = -2, the function returns 1..
-- **Callers (195 across corpus):** `agentgovernancecsp!Json::`anonymous namespace'::valueToString`, `audioeng!CAudioFormatConvert::ConvertFloat32ToInt16DitherNois`, `audioeng!CAudioFormatConvert::ConvertFloat32ToInt20DitherNois`, `audioeng!CAudioFormatConvert::ConvertFloat32ToUint8DitherNois`, `audioeng!AudioVolumeApo::AudioVolumeBase::SetInitialVolumeCoe`, `audioeng!CVolumeProcessor::SetMute`
+- **Callers (195 across corpus):** `` agentgovernancecsp!Json::`anonymous namespace'::valueToString ``, `audioeng!CAudioFormatConvert::ConvertFloat32ToInt16DitherNois`, `audioeng!CAudioFormatConvert::ConvertFloat32ToInt20DitherNois`, `audioeng!CAudioFormatConvert::ConvertFloat32ToUint8DitherNois`, `audioeng!AudioVolumeApo::AudioVolumeBase::SetInitialVolumeCoe`, `audioeng!CVolumeProcessor::SetMute`
 - **Signature:** `std::int32_t __cdecl _finite(double number)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -6115,7 +6115,7 @@ Checks whether a value is finite. Returns a nonzero result for finite values and
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns a nonzero result for finite values and zero for infinity or NaN.
-- **Possible Error / Status Codes:** `['Zero identifies nonfinite input, including either infinity and NaN.']`
+- **Status and boundary behavior** Zero identifies nonfinite input, including either infinity and NaN.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_finite(0.0).value();
 ```
@@ -6134,7 +6134,7 @@ Checks whether a value is finite. Returns a nonzero result for finite values and
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns a nonzero result for finite values and zero for infinity or NaN.
-- **Possible Error / Status Codes:** `['Zero identifies nonfinite input, including either infinity and NaN.']`
+- **Status and boundary behavior** Zero identifies nonfinite input, including either infinity and NaN.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_finitef(0.0F).value();
 ```
@@ -6172,7 +6172,7 @@ Distinguishes signs and numerical classes, including signed zero and infinity. R
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the corresponding signed classification mask. Quiet NaN has its own classification.
-- **Possible Error / Status Codes:** `['A quiet NaN has its own classification bit, separate from the bits for either infinity.']`
+- **Status and boundary behavior** A quiet NaN has its own classification bit, separate from the bits for either infinity.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_fpclass(0.0).value();
 ```
@@ -6191,7 +6191,7 @@ Distinguishes signs and numerical classes, including signed zero and infinity. R
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the corresponding signed classification mask. Quiet NaN has its own classification.
-- **Possible Error / Status Codes:** `['A quiet NaN has its own classification bit, separate from the bits for either infinity.']`
+- **Status and boundary behavior** A quiet NaN has its own classification bit, separate from the bits for either infinity.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_fpclassf(0.0F).value();
 ```
@@ -6229,7 +6229,7 @@ Queries or configures IEEE-754 floating-point environment, rounding mode, except
 - **Signature:** `void __cdecl _fpreset()`
 
 - **Returns:** Previous/current control word, status integer, or boolean classification.
-- **Possible Error / Status Codes:** `EINVAL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_fpreset(); !res.has_value()) { /* handle load error */ }
 ```
@@ -6343,7 +6343,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 3 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_fread_nolock(nullptr, 0ULL, 0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6370,7 +6370,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 4 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_fread_nolock_s(nullptr, 0ULL, 0ULL, 0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6393,7 +6393,7 @@ Manages CRT heap allocations. In `ucrtbase.dll`, it accepts 1 parameter(s) (`blo
 | 0 | `block` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing block storage. |
 
 - **Returns:** Allocation pointer, byte size, status integer, or `void` depending on operation.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_free_base(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -6408,7 +6408,7 @@ Releases the caller's reference to a CRT locale obtained from a locale creation 
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`, `Interlocked Atomic`
 - **Direct Callees:** `ntdll!RtlEnterCriticalSection`, `ucrtbase!_free_base`, `ntdll!RtlLeaveCriticalSection`, `ucrtbase!__acrt_release_locale_ref`, `ucrtbase!__acrt_free_locale`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
-- **Callers (2 across corpus):** `securityhealthagent!``utility::details::scoped_c_thread_locale::c_locale`, `ucrtbase!__crt_state_management::wrapped_invoke<...>`
+- **Callers (2 across corpus):** ``` securityhealthagent!``utility::details::scoped_c_thread_locale::c_locale ```, `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `void __cdecl _free_locale(_locale_t locale)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -6511,7 +6511,7 @@ Routine `_fsopen` in the Universal C Runtime (`ucrtbase.dll`) implements fsopen;
 | 2 | `shFlag` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying sh flag. |
 
 - **Returns:** Character count, status code, pointer, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_fsopen("", "", 0);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6534,7 +6534,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 1 | `stat` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing stat storage. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_fstat32(0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6558,7 +6558,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 1 | `stat` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing stat storage. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_fstat32i64(0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6581,7 +6581,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 1 | `stat` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing stat storage. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_fstat64(0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6604,7 +6604,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 1 | `stat` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing stat storage. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_fstat64i32(0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6690,7 +6690,7 @@ Queries, converts, or formats calendar/wall-clock time or timezone settings.
 | 0 | `time` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing time storage. |
 
 - **Returns:** Epoch timestamp, broken-down `tm*`, formatted length, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_ftime32(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -6711,7 +6711,7 @@ Queries, converts, or formats calendar/wall-clock time or timezone settings with
 | 0 | `time` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing time storage. |
 
 - **Returns:** Epoch timestamp, broken-down `tm*`, formatted length, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_ftime32_s(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6733,7 +6733,7 @@ Queries, converts, or formats calendar/wall-clock time or timezone settings.
 | 0 | `time` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing time storage. |
 
 - **Returns:** Epoch timestamp, broken-down `tm*`, formatted length, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_ftime64(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -6754,7 +6754,7 @@ Queries, converts, or formats calendar/wall-clock time or timezone settings with
 | 0 | `time` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing time storage. |
 
 - **Returns:** Epoch timestamp, broken-down `tm*`, formatted length, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_ftime64_s(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6802,7 +6802,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 1 | `time` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing time storage. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_futime32(0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6825,7 +6825,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 1 | `time` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing time storage. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_futime64(0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6956,7 +6956,7 @@ Queries, converts, or formats calendar/wall-clock time or timezone settings.
 | 0 | `outInt` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int on output. |
 
 - **Returns:** Epoch timestamp, broken-down `tm*`, formatted length, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::int32_t outIntVal{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_get_daylight(&outIntVal);
@@ -7002,7 +7002,7 @@ Queries, converts, or formats calendar/wall-clock time or timezone settings.
 | 0 | `daylightSavingsBias` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing daylight savings bias storage. |
 
 - **Returns:** Epoch timestamp, broken-down `tm*`, formatted length, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::int32_t daylightSavingsBiasVal{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_get_dstbias(&daylightSavingsBiasVal);
@@ -7026,7 +7026,7 @@ Reads, updates, or formats per-thread CRT `errno` / OS `_doserrno` error state.
 | 0 | `value` | `std::int32_t*` | `out, opt` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving value on output. |
 
 - **Returns:** Pointer to thread-local error variable, message string, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::int32_t valueVal{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_get_errno(&valueVal);
@@ -7049,7 +7049,7 @@ Reads or updates a process-global or thread-local Universal C Runtime configurat
 | 0 | `PMode` | `std::int32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::int32_t*`) controlling p mode behavior. |
 
 - **Returns:** Current/previous setting, pointer to CRT state, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::int32_t PModeVal{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_get_fmode(&PModeVal);
@@ -7158,7 +7158,7 @@ Performs low-level POSIX-style CRT file descriptor I/O backed by Win32 file hand
 | 0 | `fileHandle` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying file handle. |
 
 - **Returns:** File descriptor, byte count/offset, `0` on success, or `-1` / `errno_t` on failure.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `EEXIST`, `EMFILE`, `ENOSPC`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `EEXIST`, `EMFILE`, `ENOSPC`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_get_osfhandle(0);
 if (res.has_value()) { /* consume *res */ }
@@ -7181,7 +7181,7 @@ Reads or updates a process-global or thread-local Universal C Runtime configurat
 | 0 | `value` | `char**` | `out, opt` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned value. |
 
 - **Returns:** Current/previous setting, pointer to CRT state, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char* valueOut = nullptr;
 const auto res = CbNt::Layers::UcrtBase::Invoke_get_pgmptr(&valueOut);
@@ -7230,7 +7230,7 @@ Reads or updates a process-global or thread-local Universal C Runtime configurat
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Callers (6 across corpus):** `msvcp140!std::basic_filebuf<char,std::char_traits<...> >::_In`, `msvcp140!std::`dynamic initializer for 'ferr''`, `msvcp140!std::`dynamic initializer for 'fin''`, `msvcp140!std::`dynamic initializer for 'flog''`, `msvcp140!std::`dynamic initializer for 'fout''`, `ucrtbase!__crt_state_management::wrapped_invoke<...>`
+- **Callers (6 across corpus):** `msvcp140!std::basic_filebuf<char,std::char_traits<...> >::_In`, `` msvcp140!std::`dynamic initializer for 'ferr'' ``, `` msvcp140!std::`dynamic initializer for 'fin'' ``, `` msvcp140!std::`dynamic initializer for 'flog'' ``, `` msvcp140!std::`dynamic initializer for 'fout'' ``, `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `std::int32_t __cdecl _get_stream_buffer_pointers(FILE* stream, void* base, void* pointer, void** count)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -7241,7 +7241,7 @@ Reads or updates a process-global or thread-local Universal C Runtime configurat
 | 3 | `count` | `void**` | `out, opt` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned count. |
 
 - **Returns:** Current/previous setting, pointer to CRT state, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 void* countOut = nullptr;
 const auto res = CbNt::Layers::UcrtBase::Invoke_get_stream_buffer_pointers(nullptr, nullptr, nullptr, &countOut);
@@ -7301,7 +7301,7 @@ Queries, converts, or formats calendar/wall-clock time or timezone settings.
 | 0 | `timeZone` | `std::int32_t*` | `out, opt` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving time zone on output. |
 
 - **Returns:** Epoch timestamp, broken-down `tm*`, formatted length, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::int32_t timeZoneVal{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_get_timezone(&timeZoneVal);
@@ -7328,7 +7328,7 @@ Queries, converts, or formats calendar/wall-clock time or timezone settings.
 | 3 | `index` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying index. |
 
 - **Returns:** Epoch timestamp, broken-down `tm*`, formatted length, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::size_t returnValueVal{};
 char bufferBuf[64]{};
@@ -7386,7 +7386,7 @@ Reads or updates a process-global or thread-local Universal C Runtime configurat
 | 0 | `value` | `wchar_t**` | `out, opt` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned value. |
 
 - **Returns:** Current/previous setting, pointer to CRT state, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t* valueOut = nullptr;
 const auto res = CbNt::Layers::UcrtBase::Invoke_get_wpgmptr(&valueOut);
@@ -7409,7 +7409,7 @@ Routine `_getc_nolock` in the Universal C Runtime (`ucrtbase.dll`) implements ge
 | 0 | `stream` | `FILE*` | `in, opt` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_getc_nolock(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7428,7 +7428,7 @@ Direct Windows console I/O helper routine (`<conio.h>`). In `ucrtbase.dll`, it t
 - **Signature:** `std::int32_t __cdecl _getch()`
 
 - **Returns:** Character read/written, count, or `EOF` / `WEOF` on error.
-- **Possible Error / Status Codes:** `EINVAL`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_getch();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7465,7 +7465,7 @@ Direct Windows console I/O helper routine (`<conio.h>`). In `ucrtbase.dll`, it t
 - **Signature:** `std::int32_t __cdecl _getche()`
 
 - **Returns:** Character read/written, count, or `EOF` / `WEOF` on error.
-- **Possible Error / Status Codes:** `EINVAL`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_getche();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7555,7 +7555,7 @@ Routine `_getdiskfree` in the Universal C Runtime (`ucrtbase.dll`) implements ge
 | 1 | `diskFree` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing disk free storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_getdiskfree(0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7599,7 +7599,7 @@ Routine `_getdrive` in the Universal C Runtime (`ucrtbase.dll`) implements getdr
 - **Signature:** `std::int32_t __cdecl _getdrive()`
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_getdrive();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7691,7 +7691,7 @@ Reads and parses formatted or raw characters from a stream, console, or string b
 | 0 | `tm` | `std::tm*` | `in, opt` | `8/4B` | Pointer (`std::tm*`) referencing tm storage. |
 
 - **Returns:** Number of input items assigned, character read, buffer pointer, or `EOF` (`-1`) on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_getsystime(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7714,7 +7714,7 @@ Routine `_getw` in the Universal C Runtime (`ucrtbase.dll`) implements getw; inv
 | 0 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `EEXIST`, `EMFILE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `EEXIST`, `EMFILE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_getw(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7737,7 +7737,7 @@ Routine `_getwc_nolock` in the Universal C Runtime (`ucrtbase.dll`) implements g
 | 0 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Returns `std::uint16_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `EEXIST`, `EMFILE`, `ENOMEM`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `EEXIST`, `EMFILE`, `ENOMEM`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_getwc_nolock(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7756,7 +7756,7 @@ Direct Windows console I/O helper routine (`<conio.h>`). In `ucrtbase.dll`, it t
 - **Signature:** `std::uint16_t __cdecl _getwch()`
 
 - **Returns:** Character read/written, count, or `EOF` / `WEOF` on error.
-- **Possible Error / Status Codes:** `EINVAL`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_getwch();
 if (res.has_value()) { /* consume *res */ }
@@ -7793,7 +7793,7 @@ Direct Windows console I/O helper routine (`<conio.h>`). In `ucrtbase.dll`, it t
 - **Signature:** `std::uint16_t __cdecl _getwche()`
 
 - **Returns:** Character read/written, count, or `EOF` / `WEOF` on error.
-- **Possible Error / Status Codes:** `EINVAL`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_getwche();
 if (res.has_value()) { /* consume *res */ }
@@ -7901,7 +7901,7 @@ Queries, converts, or formats calendar/wall-clock time or timezone settings with
 | 1 | `time` | `const std::int32_t*` | `in` | `8/4B` | Read-only pointer (`const std::int32_t*`) supplying time input data. |
 
 - **Returns:** Epoch timestamp, broken-down `tm*`, formatted length, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_gmtime32_s(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7923,7 +7923,7 @@ Queries, converts, or formats calendar/wall-clock time or timezone settings.
 | 0 | `time` | `const std::int64_t*` | `in, opt` | `8/4B` | Read-only pointer (`const std::int64_t*`) supplying time input data. |
 
 - **Returns:** Epoch timestamp, broken-down `tm*`, formatted length, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_gmtime64(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -7946,7 +7946,7 @@ Queries, converts, or formats calendar/wall-clock time or timezone settings with
 | 1 | `time` | `const std::int64_t*` | `in` | `8/4B` | Read-only pointer (`const std::int64_t*`) supplying time input data. |
 
 - **Returns:** Epoch timestamp, broken-down `tm*`, formatted length, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_gmtime64_s(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8002,7 +8002,7 @@ Manages CRT heap allocations. In `ucrtbase.dll`, it accepts 1 parameter(s) (`ent
 | 0 | `entryInfo` | `void*` | `inout, opt` | `8/4B` | Pointer (`void*`) referencing entry info storage. |
 
 - **Returns:** Allocation pointer, byte size, status integer, or `void` depending on operation.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_heapwalk(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8025,7 +8025,7 @@ Computes the length of a right triangle's hypotenuse from its two signed legs. R
 | 1 | `secondLeg` | `double` | `in` | `8/8B` | Displacement perpendicular to the first leg. |
 
 - **Returns:** Returns a nonnegative length. Changing a leg's sign leaves the distance unchanged.
-- **Possible Error / Status Codes:** `["When the length exceeds the result type's range, the default CRT returns infinity and sets errno to ERANGE."]`
+- **Status and boundary behavior** When the length exceeds the result type's range, the default CRT returns infinity and sets errno to ERANGE.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_hypot(3.0, 4.0).value();
 ```
@@ -8047,7 +8047,7 @@ Computes the length of a right triangle's hypotenuse from its two signed legs. R
 | 1 | `secondLeg` | `float` | `in` | `4/4B` | Displacement perpendicular to the first leg. |
 
 - **Returns:** Returns a nonnegative length. Changing a leg's sign leaves the distance unchanged.
-- **Possible Error / Status Codes:** `["When the length exceeds the result type's range, the default CRT returns infinity and sets errno to ERANGE."]`
+- **Status and boundary behavior** When the length exceeds the result type's range, the default CRT returns infinity and sets errno to ERANGE.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_hypotf(3.0F, 4.0F).value();
 ```
@@ -8275,7 +8275,7 @@ Configures or invokes CRT signal handling, invalid-parameter hooks, exit callbac
 - **Signature:** `void __cdecl _invalid_parameter_noinfo()`
 
 - **Returns:** Previous handler, `0` on success, or does not return for termination routines.
-- **Possible Error / Status Codes:** `EINVAL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_invalid_parameter_noinfo(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8292,7 +8292,7 @@ Configures or invokes CRT signal handling, invalid-parameter hooks, exit callbac
 - **Signature:** `void __cdecl _invalid_parameter_noinfo_noreturn()`
 
 - **Returns:** Previous handler, `0` on success, or does not return for termination routines.
-- **Possible Error / Status Codes:** `EINVAL`, `STATUS_INVALID_CRUNTIME_PARAMETER`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_invalid_parameter_noinfo_noreturn(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8317,7 +8317,7 @@ Configures or invokes CRT signal handling, invalid-parameter hooks, exit callbac
 | 4 | `reserved` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
 
 - **Returns:** Previous handler, `0` on success, or does not return for termination routines.
-- **Possible Error / Status Codes:** `EINVAL`, `STATUS_INVALID_CRUNTIME_PARAMETER`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_invoke_watson(L"", L"", L"", 0U, 0ULL); !res.has_value()) { /* handle load error */ }
 ```
@@ -8340,7 +8340,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 1 | `exceptionPtr` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing exception ptr storage. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_FATAL_APP_EXIT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_FATAL_APP_EXIT`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_is_exception_typeof(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8406,7 +8406,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `fileHandle` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying file handle. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_isatty(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9939,7 +9939,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 1 | `pos` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying pos input data. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_ismbslead(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9987,7 +9987,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 1 | `pos` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying pos input data. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_ismbstrail(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10025,7 +10025,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_ismbstrail_l(text, text + 1, 
 Checks whether a floating-point value represents NaN. Returns a nonzero result only for NaN. Infinity is distinct from NaN.
 
 - **Internal Behavior / Modes:** With number = 0, the function returns 0..
-- **Callers (191 across corpus):** `agentgovernancecsp!Json::`anonymous namespace'::valueToString`, `audioeng!AudioVolumeApo::AudioVolumeBase::SetInitialVolumeCoe`, `audioeng!CAudioMatrix::SetMatrixCoefficients`, `audioeng!CVolumeProcessor::SetMute`, `audioeng!AudioVolumeApo::AudioVolumeBase::SetVolumeCoefficien`, `audioeng!CVolumeProcessor::SetVolumeCoefficients`
+- **Callers (191 across corpus):** `` agentgovernancecsp!Json::`anonymous namespace'::valueToString ``, `audioeng!AudioVolumeApo::AudioVolumeBase::SetInitialVolumeCoe`, `audioeng!CAudioMatrix::SetMatrixCoefficients`, `audioeng!CVolumeProcessor::SetMute`, `audioeng!AudioVolumeApo::AudioVolumeBase::SetVolumeCoefficien`, `audioeng!CVolumeProcessor::SetVolumeCoefficients`
 - **Signature:** `std::int32_t __cdecl _isnan(double number)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -10033,7 +10033,7 @@ Checks whether a floating-point value represents NaN. Returns a nonzero result o
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns a nonzero result only for NaN. Infinity is distinct from NaN.
-- **Possible Error / Status Codes:** `['Infinity tests false. A true result identifies a NaN operand.']`
+- **Status and boundary behavior** Infinity tests false. A true result identifies a NaN operand.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_isnan(0.0).value();
 ```
@@ -10052,7 +10052,7 @@ Checks whether a floating-point value represents NaN. Returns a nonzero result o
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns a nonzero result only for NaN. Infinity is distinct from NaN.
-- **Possible Error / Status Codes:** `['Infinity tests false. A true result identifies a NaN operand.']`
+- **Status and boundary behavior** Infinity tests false. A true result identifies a NaN operand.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_isnanf(0.0F).value();
 ```
@@ -10700,7 +10700,7 @@ Direct Windows console I/O helper routine (`<conio.h>`). In `ucrtbase.dll`, it t
 - **Signature:** `std::int32_t __cdecl _kbhit()`
 
 - **Returns:** Character read/written, count, or `EOF` / `WEOF` on error.
-- **Possible Error / Status Codes:** `EINVAL`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_kbhit();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10743,7 +10743,7 @@ Classifies a floating-point input by its representation. Returns the floating-po
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the floating-point class constant for zero, a finite number, infinity or NaN.
-- **Possible Error / Status Codes:** `['A NaN or infinity is reported by its class. There is no separate failure result.']`
+- **Status and boundary behavior** A NaN or infinity is reported by its class. There is no separate failure result.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_ldclass(0.0).value();
 ```
@@ -10811,7 +10811,7 @@ Compares two floating-point values and reports their ordering as a bit mask. Ret
 | 1 | `second` | `double` | `in` | `8/8B` | Right operand of the comparison. |
 
 - **Returns:** Returns the lesser, equal or greater comparison bit. An unordered NaN comparison clears all three bits.
-- **Possible Error / Status Codes:** `['A comparison with a NaN yields the unordered mask instead of an ordering relation.']`
+- **Status and boundary behavior** A comparison with a NaN yields the unordered mask instead of an ordering relation.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_ldpcomp(-1.0, 1.0).value();
 ```
@@ -10877,7 +10877,7 @@ Reads the sign bit independently of magnitude. On build 26340 a set sign bit ret
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** On build 26340 a set sign bit returns one and a clear bit returns zero. Negative zero is distinguishable from positive zero.
-- **Possible Error / Status Codes:** `['Negative zero sets the sign indicator. Both possible indicator values are valid.']`
+- **Status and boundary behavior** Negative zero sets the sign indicator. Both possible indicator values are valid.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_ldsign(0.0).value();
 ```
@@ -10970,7 +10970,7 @@ General-purpose C utility routine (sorting, searching, pseudo-random/CSPRNG gene
 | 4 | `compareFunction` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing compare function storage. |
 
 - **Returns:** Computed value, pointer to element, quotient/remainder struct, `errno_t`, or `void`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t numOfElements2Val{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_lfind(nullptr, nullptr, &numOfElements2Val, 0U, nullptr);
@@ -10999,7 +10999,7 @@ General-purpose C utility routine (sorting, searching, pseudo-random/CSPRNG gene
 | 5 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Computed value, pointer to element, quotient/remainder struct, `errno_t`, or `void`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t numOfElements2Val{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_lfind_s(nullptr, nullptr, &numOfElements2Val, 0ULL, nullptr, nullptr);
@@ -11047,7 +11047,7 @@ Routine `_local_unwind` in the Universal C Runtime (`ucrtbase.dll`) implements l
 | 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BAD_STACK`, `STATUS_UNWIND`, `STATUS_INVALID_DISPOSITION`, `STATUS_UNWIND_CONSOLIDATE`, `STATUS_LONGJUMP`, `STATUS_BAD_FUNCTION_TABLE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_local_unwind(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -11090,7 +11090,7 @@ Queries, converts, or formats calendar/wall-clock time or timezone settings with
 | 1 | `time` | `const std::int32_t*` | `in` | `8/4B` | Read-only pointer (`const std::int32_t*`) supplying time input data. |
 
 - **Returns:** Epoch timestamp, broken-down `tm*`, formatted length, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_localtime32_s(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11134,7 +11134,7 @@ Queries, converts, or formats calendar/wall-clock time or timezone settings with
 | 1 | `time` | `const std::int64_t*` | `in` | `8/4B` | Read-only pointer (`const std::int64_t*`) supplying time input data. |
 
 - **Returns:** Epoch timestamp, broken-down `tm*`, formatted length, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_localtime64_s(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11158,7 +11158,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 0 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_lock_file(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -11177,7 +11177,7 @@ Routine `_lock_locales` in the Universal C Runtime (`ucrtbase.dll`) implements l
 - **Signature:** `void __cdecl _lock_locales()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_lock_locales(); !res.has_value()) { /* handle load error */ }
 ```
@@ -11202,7 +11202,7 @@ Performs low-level POSIX-style CRT file descriptor I/O backed by Win32 file hand
 | 2 | `numOfBytes` | `std::int32_t` | `in` | `4/4B` | Count or size value (`std::int32_t`) specifying the extent of num of bytes. |
 
 - **Returns:** File descriptor, byte count/offset, `0` on success, or `-1` / `errno_t` on failure.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `EEXIST`, `EMFILE`, `ENOSPC`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `EEXIST`, `EMFILE`, `ENOSPC`, `ERANGE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_locking(0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11223,7 +11223,7 @@ Extracts the unbiased binary exponent of the magnitude of a floating-point value
 | 0 | `number` | `double` | `in` | `8/8B` | Floating-point value from which to extract the unbiased binary exponent. |
 
 - **Returns:** Returns the exponent as a floating-point value. The sign of a nonzero finite operand is ignored.
-- **Possible Error / Status Codes:** `['Zero has no finite binary exponent. Treat a nonfinite exponent separately from ordinary finite results.']`
+- **Status and boundary behavior** Zero has no finite binary exponent. Treat a nonfinite exponent separately from ordinary finite results.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_logb(8.0).value();
 ```
@@ -11243,7 +11243,7 @@ Extracts the unbiased binary exponent of the magnitude of a floating-point value
 | 0 | `number` | `float` | `in` | `4/4B` | Floating-point value from which to extract the unbiased binary exponent. |
 
 - **Returns:** Returns the exponent as a floating-point value. The sign of a nonzero finite operand is ignored.
-- **Possible Error / Status Codes:** `['Zero has no finite binary exponent. Treat a nonfinite exponent separately from ordinary finite results.']`
+- **Status and boundary behavior** Zero has no finite binary exponent. Treat a nonfinite exponent separately from ordinary finite results.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_logbf(8.0F).value();
 ```
@@ -11311,7 +11311,7 @@ General-purpose C utility routine (sorting, searching, pseudo-random/CSPRNG gene
 | 4 | `compareFunction` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing compare function storage. |
 
 - **Returns:** Computed value, pointer to element, quotient/remainder struct, `errno_t`, or `void`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t numOfElementsVal{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_lsearch(nullptr, nullptr, &numOfElementsVal, 0U, nullptr);
@@ -11340,7 +11340,7 @@ General-purpose C utility routine (sorting, searching, pseudo-random/CSPRNG gene
 | 5 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Computed value, pointer to element, quotient/remainder struct, `errno_t`, or `void`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t numOfElementsVal{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_lsearch_s(nullptr, nullptr, &numOfElementsVal, 0ULL, nullptr, nullptr);
@@ -11528,7 +11528,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 4 | `str4` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying str4. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     char bufferBuf[64]{};
 if (auto res = CbNt::Layers::UcrtBase::Invoke_makepath(bufferBuf, "", "", "", ""); !res.has_value()) { /* handle load error */ }
@@ -11555,7 +11555,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 5 | `ext` | `const char*` | `in, opt` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying ext. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char bufferBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_makepath_s(bufferBuf, 0ULL, "", "", "", "");
@@ -11579,7 +11579,7 @@ Manages CRT heap allocations. In `ucrtbase.dll`, it accepts 1 parameter(s) (`siz
 | 0 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 
 - **Returns:** Allocation pointer, byte size, status integer, or `void` depending on operation.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_malloc_base(0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -11712,7 +11712,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 1 | `src` | `const std::uint8_t*` | `in, opt` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying src input data. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_mbccpy(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -11763,7 +11763,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 3 | `src` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying src input data. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::int32_t PCopiedVal{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbccpy_s(nullptr, 0ULL, &PCopiedVal, nullptr);
@@ -12211,7 +12211,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 1 | `pos` | `std::size_t` | `in` | `8/4B` | Value parameter (`std::size_t`) specifying pos. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsbtype(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12260,7 +12260,7 @@ Transforms, copies, duplicates, or appends string/buffer contents with Annex K r
 | 2 | `src` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying src input data. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbscat_s(nullptr, 0ULL, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12311,7 +12311,7 @@ Searches, tokenizes, or measures a null-terminated or multibyte string.
 | 1 | `ch` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying ch. |
 
 - **Returns:** Pointer to match/token, character count, or `nullptr` if not found.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbschr(nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -12360,7 +12360,7 @@ Compares or transforms strings for ordering/collation. In `ucrtbase.dll`, it acc
 | 1 | `str2` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying str2 input data. |
 
 - **Returns:** `< 0`, `0`, or `> 0` comparison result (or `_NLSCMPERROR` on invalid locale/input).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbscmp(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12410,7 +12410,7 @@ Compares or transforms strings for ordering/collation. In `ucrtbase.dll`, it acc
 | 1 | `str2` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying str2 input data. |
 
 - **Returns:** `< 0`, `0`, or `> 0` comparison result (or `_NLSCMPERROR` on invalid locale/input).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbscoll(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12460,7 +12460,7 @@ Transforms, copies, duplicates, or appends string/buffer contents with Annex K r
 | 2 | `src` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying src input data. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbscpy_s(nullptr, 0ULL, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12511,7 +12511,7 @@ Searches, tokenizes, or measures a null-terminated or multibyte string.
 | 1 | `control` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying control input data. |
 
 - **Returns:** Pointer to match/token, character count, or `nullptr` if not found.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbscspn(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -12561,7 +12561,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 1 | `pos` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying pos input data. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsdec(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -12609,7 +12609,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ucrtbase.
 | 0 | `str` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying str input data. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsdup(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -12633,7 +12633,7 @@ Compares or transforms strings for ordering/collation. In `ucrtbase.dll`, it acc
 | 1 | `str2` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying str2 input data. |
 
 - **Returns:** `< 0`, `0`, or `> 0` comparison result (or `_NLSCMPERROR` on invalid locale/input).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsicmp(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12683,7 +12683,7 @@ Compares or transforms strings for ordering/collation. In `ucrtbase.dll`, it acc
 | 1 | `str2` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying str2 input data. |
 
 - **Returns:** `< 0`, `0`, or `> 0` comparison result (or `_NLSCMPERROR` on invalid locale/input).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsicoll(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12732,7 +12732,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 0 | `ptr` | `const std::uint8_t*` | `in, opt` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying ptr input data. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsinc(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -12821,7 +12821,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ucrtbase.
 | 0 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbslwr(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -12844,7 +12844,7 @@ Transforms, copies, duplicates, or appends string/buffer contents using an expli
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbslwr_l(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -12868,7 +12868,7 @@ Transforms, copies, duplicates, or appends string/buffer contents with Annex K r
 | 1 | `sizeInBytes` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size in bytes. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbslwr_s(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12917,7 +12917,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 2 | `count` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of count. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsnbcat(nullptr, nullptr, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -12943,7 +12943,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsnbcat_l(nullptr, nullptr, 0ULL, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -12968,7 +12968,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 3 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsnbcat_s(nullptr, 0ULL, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13021,7 +13021,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 2 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsnbcmp(nullptr, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13071,7 +13071,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 1 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsnbcnt(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -13120,7 +13120,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 2 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsnbcoll(nullptr, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13171,7 +13171,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 2 | `count` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of count. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsnbcpy(nullptr, nullptr, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -13197,7 +13197,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsnbcpy_l(nullptr, nullptr, 0ULL, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -13223,7 +13223,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 3 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsnbcpy_s(nullptr, 0ULL, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13276,7 +13276,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 2 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsnbicmp(nullptr, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13327,7 +13327,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 2 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsnbicoll(nullptr, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13378,7 +13378,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 2 | `count` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of count. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsnbset(nullptr, 0U, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -13404,7 +13404,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsnbset_l(nullptr, 0U, 0ULL, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -13429,7 +13429,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 3 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsnbset_s(nullptr, 0ULL, 0U, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13480,7 +13480,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ucrtbase.
 | 2 | `count` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of count. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EILSEQ`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EILSEQ`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsncat(nullptr, nullptr, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -13506,7 +13506,7 @@ Transforms, copies, duplicates, or appends string/buffer contents using an expli
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EILSEQ`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EILSEQ`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsncat_l(nullptr, nullptr, 0ULL, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -13531,7 +13531,7 @@ Transforms, copies, duplicates, or appends string/buffer contents with Annex K r
 | 3 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsncat_s(nullptr, 0ULL, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13582,7 +13582,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 1 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsnccnt(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -13631,7 +13631,7 @@ Compares or transforms strings for ordering/collation. In `ucrtbase.dll`, it acc
 | 2 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** `< 0`, `0`, or `> 0` comparison result (or `_NLSCMPERROR` on invalid locale/input).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsncmp(nullptr, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13682,7 +13682,7 @@ Compares or transforms strings for ordering/collation. In `ucrtbase.dll`, it acc
 | 2 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** `< 0`, `0`, or `> 0` comparison result (or `_NLSCMPERROR` on invalid locale/input).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EILSEQ`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EILSEQ`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsncoll(nullptr, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13733,7 +13733,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ucrtbase.
 | 2 | `count` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of count. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsncpy(nullptr, nullptr, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -13759,7 +13759,7 @@ Transforms, copies, duplicates, or appends string/buffer contents using an expli
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsncpy_l(nullptr, nullptr, 0ULL, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -13784,7 +13784,7 @@ Transforms, copies, duplicates, or appends string/buffer contents with Annex K r
 | 3 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsncpy_s(nullptr, 0ULL, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13835,7 +13835,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 0 | `string` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying string input data. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsnextc(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13883,7 +13883,7 @@ Compares or transforms strings for ordering/collation. In `ucrtbase.dll`, it acc
 | 2 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** `< 0`, `0`, or `> 0` comparison result (or `_NLSCMPERROR` on invalid locale/input).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsnicmp(nullptr, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13934,7 +13934,7 @@ Compares or transforms strings for ordering/collation. In `ucrtbase.dll`, it acc
 | 2 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** `< 0`, `0`, or `> 0` comparison result (or `_NLSCMPERROR` on invalid locale/input).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EILSEQ`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EILSEQ`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsnicoll(nullptr, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13985,7 +13985,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 1 | `count` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of count. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsninc(nullptr, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14080,7 +14080,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ucrtbase.
 | 2 | `count` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of count. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsnset(nullptr, 0U, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14106,7 +14106,7 @@ Transforms, copies, duplicates, or appends string/buffer contents using an expli
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsnset_l(nullptr, 0U, 0ULL, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14131,7 +14131,7 @@ Transforms, copies, duplicates, or appends string/buffer contents with Annex K r
 | 3 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsnset_s(nullptr, 0ULL, 0U, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -14182,7 +14182,7 @@ Searches, tokenizes, or measures a null-terminated or multibyte string.
 | 1 | `control` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying control input data. |
 
 - **Returns:** Pointer to match/token, character count, or `nullptr` if not found.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbspbrk(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14232,7 +14232,7 @@ Searches, tokenizes, or measures a null-terminated or multibyte string.
 | 1 | `ch` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying ch. |
 
 - **Returns:** Pointer to match/token, character count, or `nullptr` if not found.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsrchr(nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14280,7 +14280,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ucrtbase.
 | 0 | `string` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing string storage. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsrev(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14328,7 +14328,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ucrtbase.
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsset(nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14353,7 +14353,7 @@ Transforms, copies, duplicates, or appends string/buffer contents using an expli
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsset_l(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14378,7 +14378,7 @@ Transforms, copies, duplicates, or appends string/buffer contents with Annex K r
 | 2 | `val` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying val. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsset_s(nullptr, 0ULL, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -14428,7 +14428,7 @@ Searches, tokenizes, or measures a null-terminated or multibyte string.
 | 1 | `control` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying control input data. |
 
 - **Returns:** Pointer to match/token, character count, or `nullptr` if not found.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsspn(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -14477,7 +14477,7 @@ Searches, tokenizes, or measures a null-terminated or multibyte string.
 | 1 | `str2` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying str2 input data. |
 
 - **Returns:** Pointer to match/token, character count, or `nullptr` if not found.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsspnp(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14527,7 +14527,7 @@ Searches, tokenizes, or measures a null-terminated or multibyte string.
 | 1 | `substr` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying substr input data. |
 
 - **Returns:** Pointer to match/token, character count, or `nullptr` if not found.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsstr(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14577,7 +14577,7 @@ Searches, tokenizes, or measures a null-terminated or multibyte string.
 | 1 | `delim` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying delim input data. |
 
 - **Returns:** Pointer to match/token, character count, or `nullptr` if not found.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbstok(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14628,7 +14628,7 @@ Searches, tokenizes, or measures a null-terminated or multibyte string with Anne
 | 2 | `context` | `void**` | `out, opt` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned context. |
 
 - **Returns:** Pointer to match/token, character count, or `nullptr` if not found.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 void* contextOut = nullptr;
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbstok_s(nullptr, nullptr, &contextOut);
@@ -14779,7 +14779,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 1 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbstrnlen("", 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -14825,7 +14825,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ucrtbase.
 | 0 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsupr(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14848,7 +14848,7 @@ Transforms, copies, duplicates, or appends string/buffer contents using an expli
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsupr_l(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14872,7 +14872,7 @@ Transforms, copies, duplicates, or appends string/buffer contents with Annex K r
 | 1 | `sizeInBytes` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size in bytes. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mbsupr_s(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -14970,7 +14970,7 @@ Routine `_memicmp` in the Universal C Runtime (`ucrtbase.dll`) implements memicm
 | 2 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_memicmp(nullptr, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15017,7 +15017,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 0 | `path` | `const char*` | `in, opt` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying path. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `ENOMEM`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `ENOMEM`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_mkdir("");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15081,7 +15081,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 0 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char bufferBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_mktemp(bufferBuf);
@@ -15105,7 +15105,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 1 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char templateNameBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_mktemp_s(templateNameBuf, 0ULL);
@@ -15171,7 +15171,7 @@ Manages CRT heap allocations. In `ucrtbase.dll`, it accepts 1 parameter(s) (`blo
 | 0 | `block` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing block storage. |
 
 - **Returns:** Allocation pointer, byte size, status integer, or `void` depending on operation.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_msize(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15194,7 +15194,7 @@ Moves one representable step from the starting value toward the target. Returns 
 | 1 | `target` | `double` | `in` | `8/8B` | Selects the direction of the step. Equality returns this value. |
 
 - **Returns:** Returns the adjacent representable value in the specified direction. Equal arguments give the target itself.
-- **Possible Error / Status Codes:** `['An equal target gives no step. A step beyond the largest finite value can overflow to infinity.']`
+- **Status and boundary behavior** An equal target gives no step. A step beyond the largest finite value can overflow to infinity.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_nextafter(1.0, 2.0).value();
 ```
@@ -15215,7 +15215,7 @@ Moves one representable step from the starting value toward the target. Returns 
 | 1 | `target` | `float` | `in` | `4/4B` | Selects the direction of the step. Equality returns this value. |
 
 - **Returns:** Returns the adjacent representable value in the specified direction. Equal arguments give the target itself.
-- **Possible Error / Status Codes:** `['An equal target gives no step. A step beyond the largest finite value can overflow to infinity.']`
+- **Status and boundary behavior** An equal target gives no step. A step beyond the largest finite value can overflow to infinity.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_nextafterf(1.0F, 2.0F).value();
 ```
@@ -15997,7 +15997,7 @@ Routine `_o___std_exception_copy` in the Universal C Runtime (`ucrtbase.dll`) im
 | 1 | `to` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing to storage. |
 
 - **Returns:** Returns the exact value produced by `__std_exception_copy`.
-- **Possible Error / Status Codes:** `EINVAL`, `ENOMEM`, `ERANGE`, `STRUNCATE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_std_exception_copy(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -16011,7 +16011,7 @@ Routine `_o___std_exception_destroy` in the Universal C Runtime (`ucrtbase.dll`)
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Callers (6,196 across corpus):** `aadauthhelper!wil::ResultException::~ResultException`, `aadauthhelper!std::bad_array_new_length::~bad_array_new_length`, `aadauthhelper!std::bad_alloc::`vector deleting destructor'`, `aadauthhelper!_o___std_exception_destroy_0`, `aadauthhelper!`LdapServer::GetStringValues'::`1'::catch$5`, `aadauthhelper!`TryGetADRegistrationConfiguration'::`1'::catch$22`
+- **Callers (6,196 across corpus):** `aadauthhelper!wil::ResultException::~ResultException`, `aadauthhelper!std::bad_array_new_length::~bad_array_new_length`, `` aadauthhelper!std::bad_alloc::`vector deleting destructor' ``, `aadauthhelper!_o___std_exception_destroy_0`, `` aadauthhelper!`LdapServer::GetStringValues'::`1'::catch$5 ``, `` aadauthhelper!`TryGetADRegistrationConfiguration'::`1'::catch$22 ``
 - **Signature:** `void __cdecl _o___std_exception_destroy(void* data)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -16019,7 +16019,7 @@ Routine `_o___std_exception_destroy` in the Universal C Runtime (`ucrtbase.dll`)
 | 0 | `data` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing data storage. |
 
 - **Returns:** Returns the exact value produced by `__std_exception_destroy`.
-- **Possible Error / Status Codes:** `EINVAL`, `ENOMEM`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_std_exception_destroy(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -16041,7 +16041,7 @@ Routine `_o___std_type_info_destroy_list` in the Universal C Runtime (`ucrtbase.
 | 0 | `targetObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing target object storage. |
 
 - **Returns:** Returns the exact value produced by `__std_type_info_destroy_list`.
-- **Possible Error / Status Codes:** `EINVAL`, `ENOMEM`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_std_type_info_destroy_list(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -16672,7 +16672,7 @@ Manages CRT heap allocations. (OneCore isolated UCRT alias delegating directly t
 | 0 | `block` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing block storage. |
 
 - **Returns:** Allocation pointer, byte size, status integer, or `void` depending on operation.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_aligned_free(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -17154,7 +17154,7 @@ Generates simple tones on the speaker. The function is synchronous; it performs 
 | 1 | `duration` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying duration. |
 
 - **Returns:** Returns the exact value produced by `_beep`.
-- **Possible Error / Status Codes:** `EINVAL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_beep(0U, 0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -17293,7 +17293,7 @@ Configures or invokes CRT signal handling, invalid-parameter hooks, exit callbac
 - **Signature:** `void __cdecl _o__cexit()`
 
 - **Returns:** Previous handler, `0` on success, or does not return for termination routines.
-- **Possible Error / Status Codes:** `EINVAL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_cexit(); !res.has_value()) { /* handle load error */ }
 ```
@@ -17560,7 +17560,7 @@ Queries, creates, configures, or frees CRT locale state (`_locale_t`). (OneCore 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Callers (3 across corpus):** `windiag!`anonymous namespace'::lua_vm_entry_t::lua_vm_entry_`, `windiag!`anonymous namespace'::lua_vm_entry_t::~lua_vm_entry`, `windiag!std::_Func_impl_no_alloc<<lambda_5fba8a6c21cdc8ec59c`
+- **Callers (3 across corpus):** `` windiag!`anonymous namespace'::lua_vm_entry_t::lua_vm_entry_ ``, `` windiag!`anonymous namespace'::lua_vm_entry_t::~lua_vm_entry ``, `windiag!std::_Func_impl_no_alloc<<lambda_5fba8a6c21cdc8ec59c`
 - **Signature:** `std::int32_t __cdecl _o__configthreadlocale(std::int32_t flag)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -17718,7 +17718,7 @@ Creates an independent CRT locale for the requested category using a narrow loca
 - **Internal Behavior / Modes:** Returns a new locale object to release with _free_locale or null on failure. The current locale is unchanged.; An unsupported locale name causes creation to fail..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Callers (42 across corpus):** `agentgovernancecsp!`dynamic initializer for 'flatbuffers::ClassicLocale`, `bingmaps!Bing::Maps::StreetsideMode::StreetsideMode`, `bingonlineservices!utility::details::scoped_c_thread_locale::c_locale`, `clusapi!utility::details::scoped_c_thread_locale::c_locale`, `d3d12core!PixEventDecoder::ReadEventWithFormatParameters`, `d3d12core!PixEventDecoder::ReadEventWithNoFormatParameters`
+- **Callers (42 across corpus):** `` agentgovernancecsp!`dynamic initializer for 'flatbuffers::ClassicLocale ``, `bingmaps!Bing::Maps::StreetsideMode::StreetsideMode`, `bingonlineservices!utility::details::scoped_c_thread_locale::c_locale`, `clusapi!utility::details::scoped_c_thread_locale::c_locale`, `d3d12core!PixEventDecoder::ReadEventWithFormatParameters`, `d3d12core!PixEventDecoder::ReadEventWithNoFormatParameters`
 - **Signature:** `_locale_t __cdecl _o__create_locale(int category, const char* localeName)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -17867,7 +17867,7 @@ Classifies a floating-point input by its representation. This OneCore entry disp
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the floating-point class constant for zero, a finite number, infinity or NaN.
-- **Possible Error / Status Codes:** `['A NaN or infinity is reported by its class. There is no separate failure result.']`
+- **Status and boundary behavior** A NaN or infinity is reported by its class. There is no separate failure result.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_dclass(0.0).value();
 ```
@@ -17978,7 +17978,7 @@ Compares two floating-point values and reports their ordering as a bit mask. Thi
 | 1 | `second` | `double` | `in` | `8/8B` | Right operand of the comparison. |
 
 - **Returns:** Returns the lesser, equal or greater comparison bit. An unordered NaN comparison clears all three bits.
-- **Possible Error / Status Codes:** `['A comparison with a NaN yields the unordered mask instead of an ordering relation.']`
+- **Status and boundary behavior** A comparison with a NaN yields the unordered mask instead of an ordering relation.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_dpcomp(-1.0, 1.0).value();
 ```
@@ -18044,7 +18044,7 @@ Reads the sign bit independently of magnitude. This OneCore entry dispatches to 
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** On build 26340 a set sign bit returns one and a clear bit returns zero. Negative zero is distinguishable from positive zero.
-- **Possible Error / Status Codes:** `['Negative zero sets the sign indicator. Both possible indicator values are valid.']`
+- **Status and boundary behavior** Negative zero sets the sign indicator. Both possible indicator values are valid.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_dsign(0.0).value();
 ```
@@ -18253,7 +18253,7 @@ Manages C11/CRT threads, mutexes, condition variables, or thread-specific storag
 - **Signature:** `void __cdecl _o__endthread()`
 
 - **Returns:** Thread handle/id, C11 `thrd_success` / `thrd_error` status, or `void`.
-- **Possible Error / Status Codes:** `EAGAIN`, `EINVAL`, `EACCES`, `ENOMEM`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_endthread(); !res.has_value()) { /* handle load error */ }
 ```
@@ -18274,7 +18274,7 @@ Manages C11/CRT threads, mutexes, condition variables, or thread-specific storag
 | 0 | `returnCode` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying return code. |
 
 - **Returns:** Thread handle/id, C11 `thrd_success` / `thrd_error` status, or `void`.
-- **Possible Error / Status Codes:** `EAGAIN`, `EINVAL`, `EACCES`, `ENOMEM`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_endthreadex(0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -18314,7 +18314,7 @@ Locates the current thread's C runtime error slot. Read it before another CRT op
 - **Signature:** `std::int32_t* __cdecl _o__errno()`
 
 - **Returns:** Returns a borrowed pointer to a writable integer. Repeated calls on the same thread and in the same CRT state share the slot.
-- **Possible Error / Status Codes:** `['The pointer locates the error slot. Its stored value can reflect an earlier operation on this thread.']`
+- **Status and boundary behavior** The pointer locates the error slot. Its stored value can reflect an earlier operation on this thread.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_errno().value();
 ```
@@ -18478,7 +18478,7 @@ Configures or invokes CRT signal handling, invalid-parameter hooks, exit callbac
 | 0 | `code` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying code. |
 
 - **Returns:** Previous handler, `0` on success, or does not return for termination routines.
-- **Possible Error / Status Codes:** `EINVAL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_exit(0); !res.has_value()) { /* handle load error */ }
 ```
@@ -18640,7 +18640,7 @@ Classifies a floating-point input by its representation. This OneCore entry disp
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the floating-point class constant for zero, a finite number, infinity or NaN.
-- **Possible Error / Status Codes:** `['A NaN or infinity is reported by its class. There is no separate failure result.']`
+- **Status and boundary behavior** A NaN or infinity is reported by its class. There is no separate failure result.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_fdclass(0.0F).value();
 ```
@@ -18730,7 +18730,7 @@ Compares two floating-point values and reports their ordering as a bit mask. Thi
 | 1 | `second` | `float` | `in` | `4/4B` | Right operand of the comparison. |
 
 - **Returns:** Returns the lesser, equal or greater comparison bit. An unordered NaN comparison clears all three bits.
-- **Possible Error / Status Codes:** `['A comparison with a NaN yields the unordered mask instead of an ordering relation.']`
+- **Status and boundary behavior** A comparison with a NaN yields the unordered mask instead of an ordering relation.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_fdpcomp(-1.0F, 1.0F).value();
 ```
@@ -18796,7 +18796,7 @@ Reads the sign bit independently of magnitude. This OneCore entry dispatches to 
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** On build 26340 a set sign bit returns one and a clear bit returns zero. Negative zero is distinguishable from positive zero.
-- **Possible Error / Status Codes:** `['Negative zero sets the sign indicator. Both possible indicator values are valid.']`
+- **Status and boundary behavior** Negative zero sets the sign indicator. Both possible indicator values are valid.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_fdsign(0.0F).value();
 ```
@@ -19225,7 +19225,7 @@ Distinguishes signs and numerical classes, including signed zero and infinity. T
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the corresponding signed classification mask. Quiet NaN has its own classification.
-- **Possible Error / Status Codes:** `['A quiet NaN has its own classification bit, separate from the bits for either infinity.']`
+- **Status and boundary behavior** A quiet NaN has its own classification bit, separate from the bits for either infinity.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_fpclass(0.0).value();
 ```
@@ -19245,7 +19245,7 @@ Distinguishes signs and numerical classes, including signed zero and infinity. T
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the corresponding signed classification mask. Quiet NaN has its own classification.
-- **Possible Error / Status Codes:** `['A quiet NaN has its own classification bit, separate from the bits for either infinity.']`
+- **Status and boundary behavior** A quiet NaN has its own classification bit, separate from the bits for either infinity.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_fpclassf(0.0F).value();
 ```
@@ -19404,7 +19404,7 @@ Manages CRT heap allocations. (OneCore isolated UCRT alias delegating directly t
 | 0 | `block` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing block storage. |
 
 - **Returns:** Allocation pointer, byte size, status integer, or `void` depending on operation.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_free_base(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -19418,7 +19418,7 @@ Releases the caller's reference to a CRT locale obtained from a locale creation 
 - **Internal Behavior / Modes:** Returns no value. Do not reuse the released object.; A null argument has no effect. Do not release the same reference twice..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
-- **Callers (38 across corpus):** `agentgovernancecsp!`dynamic atexit destructor for 'flatbuffers::Classic`, `bingmaps!Bing::Maps::StreetsideMode::~StreetsideMode`, `bingonlineservices!sub_180039600`, `clusapi!``utility::details::scoped_c_thread_locale::c_locale`, `d3d12core!`PixEventDecoder::ReadEventWithFormatParameters'::`2`, `d3d12core!`PixEventDecoder::ReadEventWithNoFormatParameters'::`
+- **Callers (38 across corpus):** `` agentgovernancecsp!`dynamic atexit destructor for 'flatbuffers::Classic ``, `bingmaps!Bing::Maps::StreetsideMode::~StreetsideMode`, `bingonlineservices!sub_180039600`, ``` clusapi!``utility::details::scoped_c_thread_locale::c_locale ```, `` d3d12core!`PixEventDecoder::ReadEventWithFormatParameters'::`2 ``, `` d3d12core!`PixEventDecoder::ReadEventWithNoFormatParameters':: ``
 - **Signature:** `void __cdecl _o__free_locale(_locale_t locale)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -19511,7 +19511,7 @@ Routine `_o__fsopen` in the Universal C Runtime (`ucrtbase.dll`) implements fsop
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Callers (1 across corpus):** `msvcp_win!`anonymous namespace'::_Xfiopen<char>`
+- **Callers (1 across corpus):** `` msvcp_win!`anonymous namespace'::_Xfiopen<char> ``
 - **Signature:** `FILE* __cdecl _o__fsopen(const char* fileName, const char* mode, std::int32_t shFlag)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -19700,7 +19700,7 @@ Queries, converts, or formats calendar/wall-clock time or timezone settings. (On
 | 0 | `time` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing time storage. |
 
 - **Returns:** Epoch timestamp, broken-down `tm*`, formatted length, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_ftime32(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -19743,7 +19743,7 @@ Queries, converts, or formats calendar/wall-clock time or timezone settings. (On
 | 0 | `time` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing time storage. |
 
 - **Returns:** Epoch timestamp, broken-down `tm*`, formatted length, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_ftime64(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -20881,7 +20881,7 @@ Computes the length of a right triangle's hypotenuse from its two signed legs. T
 | 1 | `secondLeg` | `double` | `in` | `8/8B` | Displacement perpendicular to the first leg. |
 
 - **Returns:** Returns a nonnegative length. Changing a leg's sign leaves the distance unchanged.
-- **Possible Error / Status Codes:** `["When the length exceeds the result type's range, the default CRT returns infinity and sets errno to ERANGE."]`
+- **Status and boundary behavior** When the length exceeds the result type's range, the default CRT returns infinity and sets errno to ERANGE.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_hypot(3.0, 4.0).value();
 ```
@@ -20903,7 +20903,7 @@ Computes the length of a right triangle's hypotenuse from its two signed legs. T
 | 1 | `secondLeg` | `float` | `in` | `4/4B` | Displacement perpendicular to the first leg. |
 
 - **Returns:** Returns a nonnegative length. Changing a leg's sign leaves the distance unchanged.
-- **Possible Error / Status Codes:** `["When the length exceeds the result type's range, the default CRT returns infinity and sets errno to ERANGE."]`
+- **Status and boundary behavior** When the length exceeds the result type's range, the default CRT returns infinity and sets errno to ERANGE.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_hypotf(3.0F, 4.0F).value();
 ```
@@ -21091,7 +21091,7 @@ Configures or invokes CRT signal handling, invalid-parameter hooks, exit callbac
 - **Signature:** `void __cdecl _o__invalid_parameter_noinfo()`
 
 - **Returns:** Previous handler, `0` on success, or does not return for termination routines.
-- **Possible Error / Status Codes:** `EINVAL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_invalid_parameter_noinfo(); !res.has_value()) { /* handle load error */ }
 ```
@@ -21108,7 +21108,7 @@ Configures or invokes CRT signal handling, invalid-parameter hooks, exit callbac
 - **Signature:** `void __cdecl _o__invalid_parameter_noinfo_noreturn()`
 
 - **Returns:** Previous handler, `0` on success, or does not return for termination routines.
-- **Possible Error / Status Codes:** `EINVAL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_invalid_parameter_noinfo_noreturn(); !res.has_value()) { /* handle load error */ }
 ```
@@ -22727,7 +22727,7 @@ Writes a signed 32-bit integer as a terminated sequence of wide characters in th
 - **Internal Behavior / Modes:** Decimal conversion; unsigned binary and hexadecimal digits; base 36 with lowercase letters; exact capacity; one element short; no storage; zero count; base 1 or 37.
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Callers (141 across corpus):** `appresolver!_o__itow_s`, `appresolver!sub_180084CBC`, `appresolver!sub_180084ED4`, `authfwcfg!sub_180043BFC`, `browserbroker!`anonymous namespace'::CreateName`, `cfgsppolicy!sub_18000A0B0`
+- **Callers (141 across corpus):** `appresolver!_o__itow_s`, `appresolver!sub_180084CBC`, `appresolver!sub_180084ED4`, `authfwcfg!sub_180043BFC`, `` browserbroker!`anonymous namespace'::CreateName ``, `cfgsppolicy!sub_18000A0B0`
 - **Signature:** `std::int32_t __cdecl _o__itow_s(std::int32_t value, wchar_t* buffer, std::size_t bufferCount, std::int32_t radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -22865,7 +22865,7 @@ Classifies a floating-point input by its representation. This OneCore entry disp
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the floating-point class constant for zero, a finite number, infinity or NaN.
-- **Possible Error / Status Codes:** `['A NaN or infinity is reported by its class. There is no separate failure result.']`
+- **Status and boundary behavior** A NaN or infinity is reported by its class. There is no separate failure result.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_ldclass(0.0).value();
 ```
@@ -22931,7 +22931,7 @@ Compares two floating-point values and reports their ordering as a bit mask. Thi
 | 1 | `second` | `double` | `in` | `8/8B` | Right operand of the comparison. |
 
 - **Returns:** Returns the lesser, equal or greater comparison bit. An unordered NaN comparison clears all three bits.
-- **Possible Error / Status Codes:** `['A comparison with a NaN yields the unordered mask instead of an ordering relation.']`
+- **Status and boundary behavior** A comparison with a NaN yields the unordered mask instead of an ordering relation.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_ldpcomp(-1.0, 1.0).value();
 ```
@@ -22997,7 +22997,7 @@ Reads the sign bit independently of magnitude. This OneCore entry dispatches to 
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** On build 26340 a set sign bit returns one and a clear bit returns zero. Negative zero is distinguishable from positive zero.
-- **Possible Error / Status Codes:** `['Negative zero sets the sign indicator. Both possible indicator values are valid.']`
+- **Status and boundary behavior** Negative zero sets the sign indicator. Both possible indicator values are valid.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_ldsign(0.0).value();
 ```
@@ -23252,7 +23252,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 0 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_lock_file(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -23296,7 +23296,7 @@ Extracts the unbiased binary exponent of the magnitude of a floating-point value
 | 0 | `number` | `double` | `in` | `8/8B` | Floating-point value from which to extract the unbiased binary exponent. |
 
 - **Returns:** Returns the exponent as a floating-point value. The sign of a nonzero finite operand is ignored.
-- **Possible Error / Status Codes:** `['Zero has no finite binary exponent. Treat a nonfinite exponent separately from ordinary finite results.']`
+- **Status and boundary behavior** Zero has no finite binary exponent. Treat a nonfinite exponent separately from ordinary finite results.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_logb(8.0).value();
 ```
@@ -23316,7 +23316,7 @@ Extracts the unbiased binary exponent of the magnitude of a floating-point value
 | 0 | `number` | `float` | `in` | `4/4B` | Floating-point value from which to extract the unbiased binary exponent. |
 
 - **Returns:** Returns the exponent as a floating-point value. The sign of a nonzero finite operand is ignored.
-- **Possible Error / Status Codes:** `['Zero has no finite binary exponent. Treat a nonfinite exponent separately from ordinary finite results.']`
+- **Status and boundary behavior** Zero has no finite binary exponent. Treat a nonfinite exponent separately from ordinary finite results.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_logbf(8.0F).value();
 ```
@@ -23560,7 +23560,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 4 | `str4` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying str4. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     char bufferBuf[64]{};
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_makepath(bufferBuf, "", "", "", ""); !res.has_value()) { /* handle load error */ }
@@ -23726,7 +23726,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 1 | `src` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying src input data. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_mbccpy(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -27078,7 +27078,7 @@ Moves one representable step from the starting value toward the target. This One
 | 1 | `target` | `double` | `in` | `8/8B` | Selects the direction of the step. Equality returns this value. |
 
 - **Returns:** Returns the adjacent representable value in the specified direction. Equal arguments give the target itself.
-- **Possible Error / Status Codes:** `['An equal target gives no step. A step beyond the largest finite value can overflow to infinity.']`
+- **Status and boundary behavior** An equal target gives no step. A step beyond the largest finite value can overflow to infinity.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_nextafter(1.0, 2.0).value();
 ```
@@ -27100,7 +27100,7 @@ Moves one representable step from the starting value toward the target. This One
 | 1 | `target` | `float` | `in` | `4/4B` | Selects the direction of the step. Equality returns this value. |
 
 - **Returns:** Returns the adjacent representable value in the specified direction. Equal arguments give the target itself.
-- **Possible Error / Status Codes:** `['An equal target gives no step. A step beyond the largest finite value can overflow to infinity.']`
+- **Status and boundary behavior** An equal target gives no step. A step beyond the largest finite value can overflow to infinity.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_nextafterf(1.0F, 2.0F).value();
 ```
@@ -27609,7 +27609,7 @@ Scales a significand by an integer power of two. This OneCore entry dispatches t
 | 1 | `exponent` | `std::int32_t` | `in` | `4/4B` | Signed power of two by which to scale the significand. |
 
 - **Returns:** Returns the scaled value. A negative exponent divides by the corresponding power of two and a signed zero retains its sign.
-- **Possible Error / Status Codes:** `['A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.']`
+- **Status and boundary behavior** A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_scalb(1.5, 3).value();
 ```
@@ -27630,7 +27630,7 @@ Scales a significand by an integer power of two. This OneCore entry dispatches t
 | 1 | `exponent` | `std::int32_t` | `in` | `4/4B` | Signed power of two by which to scale the significand. |
 
 - **Returns:** Returns the scaled value. A negative exponent divides by the corresponding power of two and a signed zero retains its sign.
-- **Possible Error / Status Codes:** `['A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.']`
+- **Status and boundary behavior** A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_scalbf(1.5F, 3).value();
 ```
@@ -27652,7 +27652,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 2 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     char bufferBuf[64]{};
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_searchenv("", "", bufferBuf); !res.has_value()) { /* handle load error */ }
@@ -27765,7 +27765,7 @@ Reads or updates a process-global or thread-local Universal C Runtime configurat
 | 0 | `type` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying type. |
 
 - **Returns:** Current/previous setting, pointer to CRT state, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_set_app_type(0); !res.has_value()) { /* handle load error */ }
 ```
@@ -27949,7 +27949,7 @@ Controls whether the system or the process handles the specified serious error t
 | 0 | `mode` | `std::int32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::int32_t`) controlling mode behavior. |
 
 - **Returns:** Character count, status code, pointer, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_seterrormode(0); !res.has_value()) { /* handle load error */ }
 ```
@@ -28036,7 +28036,7 @@ Routine `_o__sleep` in the Universal C Runtime (`ucrtbase.dll`) implements sleep
 | 0 | `duration` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying duration. |
 
 - **Returns:** Character count, status code, pointer, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_sleep(0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -28241,7 +28241,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 4 | `ext` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for ext. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     char driveBuf[64]{};
     char dirBuf[64]{};
@@ -28358,7 +28358,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Callers (4 across corpus):** `agentgovernancecsp!flatbuffers::`anonymous namespace'::LoadFileRaw`, `cryptoss!def_load_bio`, `cryptoss!file_open`, `oleaut32!FFileExists`
+- **Callers (4 across corpus):** `` agentgovernancecsp!flatbuffers::`anonymous namespace'::LoadFileRaw ``, `cryptoss!def_load_bio`, `cryptoss!file_open`, `oleaut32!FFileExists`
 - **Signature:** `std::int32_t __cdecl _o__stat64i32(const char* fileName, void* stat)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -28977,7 +28977,7 @@ Parses the leading number in a narrow string as a double. The locale supplies th
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBD970 with _o__strtold_l.
 - **Internal Behavior / Modes:** On build 26340, _o__strtod_l(null input, end omitted, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtod_l(" -3.25x", end at 6, null locale (C)) returned -3.25, errno 0.; On build 26340, _o__strtod_l("+25e-1!", end at 6, null locale (C)) returned 2.5, errno 0.; On build 26340, _o__strtod_l("-0.5", end omitted, null locale (C)) returned -0.5, errno 0.; On build 26340, _o__strtod_l("no digits", end at 0, null locale (C)) returned 0, errno 0.; On build 26340, _o__strtod_l("12.5!", end at 4, null locale (C)) returned 12.5, errno 0.; On build 26340, _o__strtod_l("1e9000!", end at 6, null locale (C)) returned infinity, errno ERANGE.; On build 26340, _o__strtod_l("-1e-9000!", end at 8, null locale (C)) returned -0, errno ERANGE.; On build 26340, _o__strtod_l(null input, end omitted, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtod_l(" -3,25x", end at 6, explicit de-DE) returned -3.25, errno 0.; On build 26340, _o__strtod_l("+25e-1!", end at 6, explicit de-DE) returned 2.5, errno 0.; On build 26340, _o__strtod_l("-0,5", end omitted, explicit de-DE) returned -0.5, errno 0.; On build 26340, _o__strtod_l("no digits", end at 0, explicit de-DE) returned 0, errno 0.; On build 26340, _o__strtod_l("12.5!", end at 2, explicit de-DE) returned 12, errno 0.; On build 26340, _o__strtod_l("1e9000!", end at 6, explicit de-DE) returned infinity, errno ERANGE.; On build 26340, _o__strtod_l("-1e-9000!", end at 8, explicit de-DE) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Callers (8 across corpus):** `agentgovernancecsp!flatbuffers::JsonPrinter::GenField<double>`, `agentgovernancecsp!flexbuffers::Reference::AsDouble`, `agentgovernancecsp!flatbuffers::Parser::ParseFlexBufferNumericConstant`, `agentgovernancecsp!flatbuffers::Parser::ParseFlexBufferValue`, `agentgovernancecsp!flatbuffers::FieldDef::Serialize`, `agentgovernancecsp!flatbuffers::`anonymous namespace'::CompareSerialize`
+- **Callers (8 across corpus):** `agentgovernancecsp!flatbuffers::JsonPrinter::GenField<double>`, `agentgovernancecsp!flexbuffers::Reference::AsDouble`, `agentgovernancecsp!flatbuffers::Parser::ParseFlexBufferNumericConstant`, `agentgovernancecsp!flatbuffers::Parser::ParseFlexBufferValue`, `agentgovernancecsp!flatbuffers::FieldDef::Serialize`, `` agentgovernancecsp!flatbuffers::`anonymous namespace'::CompareSerialize ``
 - **Signature:** `double __cdecl _o__strtod_l(const char* text, char** end, _locale_t locale)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -29003,7 +29003,7 @@ Parses the leading number in a narrow string as a float. The locale supplies the
 - **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
 - **Internal Behavior / Modes:** On build 26340, _o__strtof_l(null input, end omitted, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtof_l(" -3.25x", end at 6, null locale (C)) returned -3.25, errno 0.; On build 26340, _o__strtof_l("+25e-1!", end at 6, null locale (C)) returned 2.5, errno 0.; On build 26340, _o__strtof_l("-0.5", end omitted, null locale (C)) returned -0.5, errno 0.; On build 26340, _o__strtof_l("no digits", end at 0, null locale (C)) returned 0, errno 0.; On build 26340, _o__strtof_l("12.5!", end at 4, null locale (C)) returned 12.5, errno 0.; On build 26340, _o__strtof_l("1e9000!", end at 6, null locale (C)) returned infinity, errno ERANGE.; On build 26340, _o__strtof_l("-1e-9000!", end at 8, null locale (C)) returned -0, errno ERANGE.; On build 26340, _o__strtof_l(null input, end omitted, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtof_l(" -3,25x", end at 6, explicit de-DE) returned -3.25, errno 0.; On build 26340, _o__strtof_l("+25e-1!", end at 6, explicit de-DE) returned 2.5, errno 0.; On build 26340, _o__strtof_l("-0,5", end omitted, explicit de-DE) returned -0.5, errno 0.; On build 26340, _o__strtof_l("no digits", end at 0, explicit de-DE) returned 0, errno 0.; On build 26340, _o__strtof_l("12.5!", end at 2, explicit de-DE) returned 12, errno 0.; On build 26340, _o__strtof_l("1e9000!", end at 6, explicit de-DE) returned infinity, errno ERANGE.; On build 26340, _o__strtof_l("-1e-9000!", end at 8, explicit de-DE) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Callers (3 across corpus):** `agentgovernancecsp!flatbuffers::JsonPrinter::GenField<float>`, `agentgovernancecsp!flatbuffers::`anonymous namespace'::CompareSerialize`, `agentgovernancecsp!flatbuffers::`anonymous namespace'::atot<float>`
+- **Callers (3 across corpus):** `agentgovernancecsp!flatbuffers::JsonPrinter::GenField<float>`, `` agentgovernancecsp!flatbuffers::`anonymous namespace'::CompareSerialize ``, `` agentgovernancecsp!flatbuffers::`anonymous namespace'::atot<float> ``
 - **Signature:** `float __cdecl _o__strtof_l(const char* text, char** end, _locale_t locale)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -29029,7 +29029,7 @@ Parses the leading number in a narrow string as a signed 64-bit integer. The rad
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0x8D3E0 with _o_strtoll.
 - **Internal Behavior / Modes:** On build 26340, _o__strtoi64(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoi64("  -42!", end at 5, base 10) returned -42, errno 0.; On build 26340, _o__strtoi64("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, _o__strtoi64("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, _o__strtoi64("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, _o__strtoi64("9223372036854775807", end at 19, base 10) returned 9223372036854775807, errno 0.; On build 26340, _o__strtoi64("9223372036854775808!", end at 19, base 10) returned 9223372036854775807, errno ERANGE.; On build 26340, _o__strtoi64("-9223372036854775808", end at 20, base 10) returned -9223372036854775808, errno 0.; On build 26340, _o__strtoi64("-9223372036854775809!", end at 20, base 10) returned -9223372036854775808, errno ERANGE.; On build 26340, _o__strtoi64("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, _o__strtoi64("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, _o__strtoi64("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, _o__strtoi64("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, _o__strtoi64("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, _o__strtoi64("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, _o__strtoi64("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoi64("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Callers (42 across corpus):** `cflapi!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`, `cloudexperiencehostcommon!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`, `cloudidwxhextension!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`, `diagtrack!`Microsoft::Diagnostics::SqlConnection::GetCurrentUs`, `diagtrack!`Microsoft::Diagnostics::SqlConnection::UpdatePercen`, `diagtrack!Microsoft::Diagnostics::Utils::Json::ConvertJsonType`
+- **Callers (42 across corpus):** `cflapi!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`, `cloudexperiencehostcommon!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`, `cloudidwxhextension!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`, `` diagtrack!`Microsoft::Diagnostics::SqlConnection::GetCurrentUs ``, `` diagtrack!`Microsoft::Diagnostics::SqlConnection::UpdatePercen ``, `diagtrack!Microsoft::Diagnostics::Utils::Json::ConvertJsonType`
 - **Signature:** `std::int64_t __cdecl _o__strtoi64(const char* text, char** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -29108,7 +29108,7 @@ Parses the leading number in a narrow string as a long double. The locale suppli
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBD970 with _o__strtod_l.
 - **Internal Behavior / Modes:** On build 26340, _o__strtold_l(null input, end omitted, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtold_l(" -3.25x", end at 6, null locale (C)) returned -3.25, errno 0.; On build 26340, _o__strtold_l("+25e-1!", end at 6, null locale (C)) returned 2.5, errno 0.; On build 26340, _o__strtold_l("-0.5", end omitted, null locale (C)) returned -0.5, errno 0.; On build 26340, _o__strtold_l("no digits", end at 0, null locale (C)) returned 0, errno 0.; On build 26340, _o__strtold_l("12.5!", end at 4, null locale (C)) returned 12.5, errno 0.; On build 26340, _o__strtold_l("1e9000!", end at 6, null locale (C)) returned infinity, errno ERANGE.; On build 26340, _o__strtold_l("-1e-9000!", end at 8, null locale (C)) returned -0, errno ERANGE.; On build 26340, _o__strtold_l(null input, end omitted, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtold_l(" -3,25x", end at 6, explicit de-DE) returned -3.25, errno 0.; On build 26340, _o__strtold_l("+25e-1!", end at 6, explicit de-DE) returned 2.5, errno 0.; On build 26340, _o__strtold_l("-0,5", end omitted, explicit de-DE) returned -0.5, errno 0.; On build 26340, _o__strtold_l("no digits", end at 0, explicit de-DE) returned 0, errno 0.; On build 26340, _o__strtold_l("12.5!", end at 2, explicit de-DE) returned 12, errno 0.; On build 26340, _o__strtold_l("1e9000!", end at 6, explicit de-DE) returned infinity, errno ERANGE.; On build 26340, _o__strtold_l("-1e-9000!", end at 8, explicit de-DE) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Callers (8 across corpus):** `agentgovernancecsp!flatbuffers::JsonPrinter::GenField<double>`, `agentgovernancecsp!flexbuffers::Reference::AsDouble`, `agentgovernancecsp!flatbuffers::Parser::ParseFlexBufferNumericConstant`, `agentgovernancecsp!flatbuffers::Parser::ParseFlexBufferValue`, `agentgovernancecsp!flatbuffers::FieldDef::Serialize`, `agentgovernancecsp!flatbuffers::`anonymous namespace'::CompareSerialize`
+- **Callers (8 across corpus):** `agentgovernancecsp!flatbuffers::JsonPrinter::GenField<double>`, `agentgovernancecsp!flexbuffers::Reference::AsDouble`, `agentgovernancecsp!flatbuffers::Parser::ParseFlexBufferNumericConstant`, `agentgovernancecsp!flatbuffers::Parser::ParseFlexBufferValue`, `agentgovernancecsp!flatbuffers::FieldDef::Serialize`, `` agentgovernancecsp!flatbuffers::`anonymous namespace'::CompareSerialize ``
 - **Signature:** `long double __cdecl _o__strtold_l(const char* text, char** end, _locale_t locale)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -29394,7 +29394,7 @@ General-purpose C utility routine (sorting, searching, pseudo-random/CSPRNG gene
 | 2 | `sizeInBytes` | `std::int32_t` | `in` | `4/4B` | Count or size value (`std::int32_t`) specifying the extent of size in bytes. |
 
 - **Returns:** Computed value, pointer to element, quotient/remainder struct, `errno_t`, or `void`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     char buf1Buf[64]{};
     char buf2Buf[64]{};
@@ -29637,7 +29637,7 @@ Queries, converts, or formats calendar/wall-clock time or timezone settings. (On
 - **Signature:** `void __cdecl _o__tzset()`
 
 - **Returns:** Epoch timestamp, broken-down `tm*`, formatted length, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_tzset(); !res.has_value()) { /* handle load error */ }
 ```
@@ -30112,7 +30112,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 0 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_unlock_file(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -31926,7 +31926,7 @@ Routine `_o__wfsopen` in the Universal C Runtime (`ucrtbase.dll`) implements wfs
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`, `NtCreateEvent`, `NtQueryDebugFilterState`, `NtRaiseException`, `NtSetEventEx`, `NtSetInformationThread`
-- **Callers (22 across corpus):** `acmigration!std::basic_ifstream<char,std::char_traits<...> >::ba`, `acmigration!_wfsopen`, `aeinv!_wfsopen`, `aeinv!`anonymous namespace'::_Xfiopen<wchar_t>`, `apisampling!_wfsopen`, `apisampling!`anonymous namespace'::_Xfiopen<wchar_t>`
+- **Callers (22 across corpus):** `acmigration!std::basic_ifstream<char,std::char_traits<...> >::ba`, `acmigration!_wfsopen`, `aeinv!_wfsopen`, `` aeinv!`anonymous namespace'::_Xfiopen<wchar_t> ``, `apisampling!_wfsopen`, `` apisampling!`anonymous namespace'::_Xfiopen<wchar_t> ``
 - **Signature:** `FILE* __cdecl _o__wfsopen(const wchar_t* fileName, const wchar_t* mode, std::int32_t shFlag)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -32085,7 +32085,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 4 | `str4` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying str4. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     wchar_t bufferBuf[64]{};
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_wmakepath(bufferBuf, L"", L"", L"", L""); !res.has_value()) { /* handle load error */ }
@@ -32203,7 +32203,7 @@ Reads, updates, or formats per-thread CRT `errno` / OS `_doserrno` error state. 
 | 0 | `errorMessage` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying error message. |
 
 - **Returns:** Pointer to thread-local error variable, message string, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `ENOMEM`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_wperror(L""); !res.has_value()) { /* handle load error */ }
 ```
@@ -32383,7 +32383,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 2 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     wchar_t bufferBuf[64]{};
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_wsearchenv(L"", L"", bufferBuf); !res.has_value()) { /* handle load error */ }
@@ -32612,7 +32612,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 4 | `ext` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for ext. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     wchar_t driveBuf[64]{};
     wchar_t dirBuf[64]{};
@@ -33256,7 +33256,7 @@ Raises `SIGABRT` and immediately terminates the calling process abnormally. (One
 - **Signature:** `void __cdecl _o_abort()`
 
 - **Returns:** Does not return.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_abort(); !res.has_value()) { /* handle load error */ }
 ```
@@ -33469,7 +33469,7 @@ Calculates the inverse hyperbolic sine and preserves the sign of zero. This OneC
 | 0 | `hyperbolicSine` | `double` | `in` | `8/8B` | Signed hyperbolic sine to invert. |
 
 - **Returns:** Returns the signed inverse hyperbolic sine. Infinite inputs keep their sign.
-- **Possible Error / Status Codes:** `['Both infinities are valid inputs with signed infinite results. NaN propagates.']`
+- **Status and boundary behavior** Both infinities are valid inputs with signed infinite results. NaN propagates.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_asinh(0.0).value();
 ```
@@ -33490,7 +33490,7 @@ Calculates the inverse hyperbolic sine and preserves the sign of zero. This OneC
 | 0 | `hyperbolicSine` | `float` | `in` | `4/4B` | Signed hyperbolic sine to invert. |
 
 - **Returns:** Returns the signed inverse hyperbolic sine. Infinite inputs keep their sign.
-- **Possible Error / Status Codes:** `['Both infinities are valid inputs with signed infinite results. NaN propagates.']`
+- **Status and boundary behavior** Both infinities are valid inputs with signed infinite results. NaN propagates.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_asinhf(0.0F).value();
 ```
@@ -33510,7 +33510,7 @@ Calculates the inverse hyperbolic sine and preserves the sign of zero. This OneC
 | 0 | `hyperbolicSine` | `double` | `in` | `8/8B` | Signed hyperbolic sine to invert. |
 
 - **Returns:** Returns the signed inverse hyperbolic sine. Infinite inputs keep their sign.
-- **Possible Error / Status Codes:** `['Both infinities are valid inputs with signed infinite results. NaN propagates.']`
+- **Status and boundary behavior** Both infinities are valid inputs with signed infinite results. NaN propagates.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_asinhl(0.0).value();
 ```
@@ -33531,7 +33531,7 @@ Computes the principal inverse tangent of the input ratio. This OneCore entry di
 | 0 | `tangent` | `double` | `in` | `8/8B` | Tangent of the angle to recover. The inverse uses the principal branch. |
 
 - **Returns:** Returns an angle in radians. The magnitude approaches pi over two as the input grows.
-- **Possible Error / Status Codes:** `['An infinite argument approaches the signed half-pi limit and requires no special failure code.']`
+- **Status and boundary behavior** An infinite argument approaches the signed half-pi limit and requires no special failure code.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_atan(0.0).value();
 ```
@@ -33553,7 +33553,7 @@ Uses the signs of both Cartesian coordinates to determine the quadrant of the ve
 | 1 | `horizontal` | `double` | `in` | `8/8B` | Signed horizontal coordinate. A negative coordinate places the vector left of the origin. |
 
 - **Returns:** Returns the signed angle in radians from the positive horizontal axis. The vertical coordinate is the first argument.
-- **Possible Error / Status Codes:** `['A zero horizontal coordinate is valid for a nonzero vertical coordinate. Preserve signs when selecting the quadrant.']`
+- **Status and boundary behavior** A zero horizontal coordinate is valid for a nonzero vertical coordinate. Preserve signs when selecting the quadrant.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_atan2(0.0, 1.0).value();
 ```
@@ -33575,7 +33575,7 @@ Uses the signs of both Cartesian coordinates to determine the quadrant of the ve
 | 1 | `horizontal` | `float` | `in` | `4/4B` | Signed horizontal coordinate. A negative coordinate places the vector left of the origin. |
 
 - **Returns:** Returns the signed angle in radians from the positive horizontal axis. The vertical coordinate is the first argument.
-- **Possible Error / Status Codes:** `['A zero horizontal coordinate is valid for a nonzero vertical coordinate. Preserve signs when selecting the quadrant.']`
+- **Status and boundary behavior** A zero horizontal coordinate is valid for a nonzero vertical coordinate. Preserve signs when selecting the quadrant.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_atan2f(0.0F, 1.0F).value();
 ```
@@ -33596,7 +33596,7 @@ Computes the principal inverse tangent of the input ratio. This OneCore entry di
 | 0 | `tangent` | `float` | `in` | `4/4B` | Tangent of the angle to recover. The inverse uses the principal branch. |
 
 - **Returns:** Returns an angle in radians. The magnitude approaches pi over two as the input grows.
-- **Possible Error / Status Codes:** `['An infinite argument approaches the signed half-pi limit and requires no special failure code.']`
+- **Status and boundary behavior** An infinite argument approaches the signed half-pi limit and requires no special failure code.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_atanf(0.0F).value();
 ```
@@ -33695,7 +33695,7 @@ Converts the leading decimal integer in a narrow string to an int. Conversion us
 - **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Internal Behavior / Modes:** On build 26340, _o_atoi(null input) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_atoi("  -42!") returned -42, errno 0.; On build 26340, _o_atoi("+17") returned 17, errno 0.; On build 26340, _o_atoi("  +?") returned 0, errno 0.; On build 26340, _o_atoi("0x2a") returned 0, errno 0.; On build 26340, _o_atoi("2147483647") returned 2147483647, errno 0.; On build 26340, _o_atoi("2147483648!") returned 2147483647, errno ERANGE.; On build 26340, _o_atoi("-2147483648") returned -2147483648, errno 0.; On build 26340, _o_atoi("-2147483649!") returned -2147483648, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Callers (93 across corpus):** `adpsvc!sub_18002B7E0`, `agentgovernancecsp!flatbuffers::Parser::ParseArray`, `agentgovernancecsp!flatbuffers::Parser::ParseTable`, `agentgovernancecsp!flatbuffers::Parser::ParseVector`, `agentgovernancecsp!flatbuffers::`anonymous namespace'::compareFieldDefs`, `atmlib!DecodeInstanceName`
+- **Callers (93 across corpus):** `adpsvc!sub_18002B7E0`, `agentgovernancecsp!flatbuffers::Parser::ParseArray`, `agentgovernancecsp!flatbuffers::Parser::ParseTable`, `agentgovernancecsp!flatbuffers::Parser::ParseVector`, `` agentgovernancecsp!flatbuffers::`anonymous namespace'::compareFieldDefs ``, `atmlib!DecodeInstanceName`
 - **Signature:** `int __cdecl _o_atoi(const char* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -33869,7 +33869,7 @@ Computes the real cube root, including for negative arguments. This OneCore entr
 | 0 | `radicand` | `double` | `in` | `8/8B` | Number whose root is requested. |
 
 - **Returns:** Returns a root with the sign of the input. An infinite radicand has an infinite root.
-- **Possible Error / Status Codes:** `['Negative finite radicands have real cube roots. The sign does not indicate failure.']`
+- **Status and boundary behavior** Negative finite radicands have real cube roots. The sign does not indicate failure.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_cbrt(8.0).value();
 ```
@@ -33890,7 +33890,7 @@ Computes the real cube root, including for negative arguments. This OneCore entr
 | 0 | `radicand` | `float` | `in` | `4/4B` | Number whose root is requested. |
 
 - **Returns:** Returns a root with the sign of the input. An infinite radicand has an infinite root.
-- **Possible Error / Status Codes:** `['Negative finite radicands have real cube roots. The sign does not indicate failure.']`
+- **Status and boundary behavior** Negative finite radicands have real cube roots. The sign does not indicate failure.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_cbrtf(8.0F).value();
 ```
@@ -33911,7 +33911,7 @@ Rounds the argument toward positive infinity. This OneCore entry dispatches to c
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_ceil(-2.25).value();
 ```
@@ -33932,7 +33932,7 @@ Rounds the argument toward positive infinity. This OneCore entry dispatches to c
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_ceilf(-2.25F).value();
 ```
@@ -33954,7 +33954,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 0 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_clearerr(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -33997,7 +33997,7 @@ Computes the cosine of an angle in radians. This OneCore entry dispatches to cos
 | 0 | `radians` | `double` | `in` | `8/8B` | Angle measured in radians. |
 
 - **Returns:** Returns one for zero. An infinite angle has no real result and returns NaN.
-- **Possible Error / Status Codes:** `['An infinite angle has no finite trigonometric value. The tested result is NaN.']`
+- **Status and boundary behavior** An infinite angle has no finite trigonometric value. The tested result is NaN.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_cos(0.0).value();
 ```
@@ -34018,7 +34018,7 @@ Computes the cosine of an angle in radians. This OneCore entry dispatches to cos
 | 0 | `radians` | `float` | `in` | `4/4B` | Angle measured in radians. |
 
 - **Returns:** Returns one for zero. An infinite angle has no real result and returns NaN.
-- **Possible Error / Status Codes:** `['An infinite angle has no finite trigonometric value. The tested result is NaN.']`
+- **Status and boundary behavior** An infinite angle has no finite trigonometric value. The tested result is NaN.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_cosf(0.0F).value();
 ```
@@ -34039,7 +34039,7 @@ Computes half the sum of the exponential of the argument and its reciprocal. Thi
 | 0 | `value` | `double` | `in` | `8/8B` | Real argument of the hyperbolic cosine. Opposite signs give the same result. |
 
 - **Returns:** Returns one for zero. NaN propagates to the result.
-- **Possible Error / Status Codes:** `['An out-of-range positive result returns HUGE_VAL and sets errno to ERANGE under the default CRT policy.']`
+- **Status and boundary behavior** An out-of-range positive result returns HUGE_VAL and sets errno to ERANGE under the default CRT policy.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_cosh(0.0).value();
 ```
@@ -34060,7 +34060,7 @@ Computes half the sum of the exponential of the argument and its reciprocal. Thi
 | 0 | `value` | `float` | `in` | `4/4B` | Real argument of the hyperbolic cosine. Opposite signs give the same result. |
 
 - **Returns:** Returns one for zero. NaN propagates to the result.
-- **Possible Error / Status Codes:** `['An out-of-range positive result returns HUGE_VAL and sets errno to ERANGE under the default CRT policy.']`
+- **Status and boundary behavior** An out-of-range positive result returns HUGE_VAL and sets errno to ERANGE under the default CRT policy.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_coshf(0.0F).value();
 ```
@@ -34080,7 +34080,7 @@ Computes the Gauss error function, an odd function with limits of minus one and 
 | 0 | `value` | `double` | `in` | `8/8B` | Signed upper limit of the normalized Gaussian integral starting at zero. |
 
 - **Returns:** Returns the normalized integral from zero to the argument. The sign of zero is preserved.
-- **Possible Error / Status Codes:** `['The limits at the two infinities are 1 and -1. Neither endpoint is a failure sentinel.']`
+- **Status and boundary behavior** The limits at the two infinities are 1 and -1. Neither endpoint is a failure sentinel.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_erf(0.0).value();
 ```
@@ -34100,7 +34100,7 @@ Computes the complement of the Gauss error function directly. This OneCore entry
 | 0 | `value` | `double` | `in` | `8/8B` | Lower limit of the normalized Gaussian tail integral. |
 
 - **Returns:** Returns one minus the error function, avoiding cancellation for large positive arguments.
-- **Possible Error / Status Codes:** `['A large positive argument can give a zero tail. A result of zero alone does not indicate failure.']`
+- **Status and boundary behavior** A large positive argument can give a zero tail. A result of zero alone does not indicate failure.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_erfc(0.0).value();
 ```
@@ -34120,7 +34120,7 @@ Computes the complement of the Gauss error function directly. This OneCore entry
 | 0 | `value` | `float` | `in` | `4/4B` | Lower limit of the normalized Gaussian tail integral. |
 
 - **Returns:** Returns one minus the error function, avoiding cancellation for large positive arguments.
-- **Possible Error / Status Codes:** `['A large positive argument can give a zero tail. A result of zero alone does not indicate failure.']`
+- **Status and boundary behavior** A large positive argument can give a zero tail. A result of zero alone does not indicate failure.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_erfcf(0.0F).value();
 ```
@@ -34140,7 +34140,7 @@ Computes the complement of the Gauss error function directly. This OneCore entry
 | 0 | `value` | `double` | `in` | `8/8B` | Lower limit of the normalized Gaussian tail integral. |
 
 - **Returns:** Returns one minus the error function, avoiding cancellation for large positive arguments.
-- **Possible Error / Status Codes:** `['A large positive argument can give a zero tail. A result of zero alone does not indicate failure.']`
+- **Status and boundary behavior** A large positive argument can give a zero tail. A result of zero alone does not indicate failure.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_erfcl(0.0).value();
 ```
@@ -34160,7 +34160,7 @@ Computes the Gauss error function, an odd function with limits of minus one and 
 | 0 | `value` | `float` | `in` | `4/4B` | Signed upper limit of the normalized Gaussian integral starting at zero. |
 
 - **Returns:** Returns the normalized integral from zero to the argument. The sign of zero is preserved.
-- **Possible Error / Status Codes:** `['The limits at the two infinities are 1 and -1. Neither endpoint is a failure sentinel.']`
+- **Status and boundary behavior** The limits at the two infinities are 1 and -1. Neither endpoint is a failure sentinel.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_erff(0.0F).value();
 ```
@@ -34180,7 +34180,7 @@ Computes the Gauss error function, an odd function with limits of minus one and 
 | 0 | `value` | `double` | `in` | `8/8B` | Signed upper limit of the normalized Gaussian integral starting at zero. |
 
 - **Returns:** Returns the normalized integral from zero to the argument. The sign of zero is preserved.
-- **Possible Error / Status Codes:** `['The limits at the two infinities are 1 and -1. Neither endpoint is a failure sentinel.']`
+- **Status and boundary behavior** The limits at the two infinities are 1 and -1. Neither endpoint is a failure sentinel.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_erfl(0.0).value();
 ```
@@ -34222,7 +34222,7 @@ Computes the natural exponential of the argument. This OneCore entry dispatches 
 | 0 | `exponent` | `double` | `in` | `8/8B` | Exponent applied to the natural base e. |
 
 - **Returns:** Returns e raised to the argument. Negative infinity maps to positive zero.
-- **Possible Error / Status Codes:** `['Large positive exponents may overflow. The zero result at negative infinity is the limiting value.']`
+- **Status and boundary behavior** Large positive exponents may overflow. The zero result at negative infinity is the limiting value.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_exp(0.0).value();
 ```
@@ -34242,7 +34242,7 @@ Computes a power of two from a real exponent. This OneCore entry dispatches to e
 | 0 | `exponent` | `double` | `in` | `8/8B` | Exponent applied to two. |
 
 - **Returns:** Returns two raised to the exponent. A negative exponent gives a reciprocal power.
-- **Possible Error / Status Codes:** `['Large positive exponents may overflow. The zero result at negative infinity is the limiting value.']`
+- **Status and boundary behavior** Large positive exponents may overflow. The zero result at negative infinity is the limiting value.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_exp2(4.0).value();
 ```
@@ -34263,7 +34263,7 @@ Computes a power of two from a real exponent. This OneCore entry dispatches to e
 | 0 | `exponent` | `float` | `in` | `4/4B` | Exponent applied to two. |
 
 - **Returns:** Returns two raised to the exponent. A negative exponent gives a reciprocal power.
-- **Possible Error / Status Codes:** `['Large positive exponents may overflow. The zero result at negative infinity is the limiting value.']`
+- **Status and boundary behavior** Large positive exponents may overflow. The zero result at negative infinity is the limiting value.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_exp2f(4.0F).value();
 ```
@@ -34283,7 +34283,7 @@ Computes a power of two from a real exponent. This OneCore entry dispatches to e
 | 0 | `exponent` | `double` | `in` | `8/8B` | Exponent applied to two. |
 
 - **Returns:** Returns two raised to the exponent. A negative exponent gives a reciprocal power.
-- **Possible Error / Status Codes:** `['Large positive exponents may overflow. The zero result at negative infinity is the limiting value.']`
+- **Status and boundary behavior** Large positive exponents may overflow. The zero result at negative infinity is the limiting value.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_exp2l(4.0).value();
 ```
@@ -34304,7 +34304,7 @@ Computes the natural exponential of the argument. This OneCore entry dispatches 
 | 0 | `exponent` | `float` | `in` | `4/4B` | Exponent applied to the natural base e. |
 
 - **Returns:** Returns e raised to the argument. Negative infinity maps to positive zero.
-- **Possible Error / Status Codes:** `['Large positive exponents may overflow. The zero result at negative infinity is the limiting value.']`
+- **Status and boundary behavior** Large positive exponents may overflow. The zero result at negative infinity is the limiting value.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_expf(0.0F).value();
 ```
@@ -34325,7 +34325,7 @@ Clears the sign of a floating-point number without changing its magnitude. This 
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the magnitude. Negative zero becomes positive zero and negative infinity becomes positive infinity.
-- **Possible Error / Status Codes:** `['Both signs of zero give positive zero. A NaN input still gives a NaN.']`
+- **Status and boundary behavior** Both signs of zero give positive zero. A NaN input still gives a NaN.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_fabs(-7.25).value();
 ```
@@ -34338,7 +34338,7 @@ Flushes pending buffers and closes an open `FILE*` stream. (OneCore isolated UCR
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Callers (194 across corpus):** `acmigration!std::basic_filebuf<char,std::char_traits<...> >::~ba`, `aeinv!std::basic_filebuf<char,std::char_traits<...> >::clo`, `aeinv!std::basic_filebuf<unsigned short,std::char_traits<.`, `aeinv!`anonymous namespace'::_Xfiopen<wchar_t>`, `aeinv!fclose`, `aemarebackup!Windows::Compat::Inventory::MareDataWriter::~MareDat`
+- **Callers (194 across corpus):** `acmigration!std::basic_filebuf<char,std::char_traits<...> >::~ba`, `aeinv!std::basic_filebuf<char,std::char_traits<...> >::clo`, `aeinv!std::basic_filebuf<unsigned short,std::char_traits<.`, `` aeinv!`anonymous namespace'::_Xfiopen<wchar_t> ``, `aeinv!fclose`, `aemarebackup!Windows::Compat::Inventory::MareDataWriter::~MareDat`
 - **Signature:** `std::int32_t __cdecl _o_fclose(FILE* stream)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -34559,7 +34559,7 @@ Rounds the argument toward negative infinity. This OneCore entry dispatches to f
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_floor(-2.25).value();
 ```
@@ -34580,7 +34580,7 @@ Rounds the argument toward negative infinity. This OneCore entry dispatches to f
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_floorf(-2.25F).value();
 ```
@@ -34602,7 +34602,7 @@ Multiplies the first two arguments and adds the third with a single rounding ste
 | 2 | `addend` | `double` | `in` | `8/8B` | Signed value added to the unrounded product. |
 
 - **Returns:** Returns the fused multiply-add result. An infinite operand multiplied by zero is invalid.
-- **Possible Error / Status Codes:** `['An infinite operand multiplied by zero produces an invalid product and a NaN result.']`
+- **Status and boundary behavior** An infinite operand multiplied by zero produces an invalid product and a NaN result.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_fma(2.0, 3.0, 4.0).value();
 ```
@@ -34625,7 +34625,7 @@ Multiplies the first two arguments and adds the third with a single rounding ste
 | 2 | `addend` | `float` | `in` | `4/4B` | Signed value added to the unrounded product. |
 
 - **Returns:** Returns the fused multiply-add result. An infinite operand multiplied by zero is invalid.
-- **Possible Error / Status Codes:** `['An infinite operand multiplied by zero produces an invalid product and a NaN result.']`
+- **Status and boundary behavior** An infinite operand multiplied by zero produces an invalid product and a NaN result.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_fmaf(2.0F, 3.0F, 4.0F).value();
 ```
@@ -34647,7 +34647,7 @@ Multiplies the first two arguments and adds the third with a single rounding ste
 | 2 | `addend` | `double` | `in` | `8/8B` | Signed value added to the unrounded product. |
 
 - **Returns:** Returns the fused multiply-add result. An infinite operand multiplied by zero is invalid.
-- **Possible Error / Status Codes:** `['An infinite operand multiplied by zero produces an invalid product and a NaN result.']`
+- **Status and boundary behavior** An infinite operand multiplied by zero produces an invalid product and a NaN result.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_fmal(2.0, 3.0, 4.0).value();
 ```
@@ -34906,7 +34906,7 @@ Releases a heap memory block previously returned by `malloc`, `calloc`, or `real
 | 0 | `block` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing block storage. |
 
 - **Returns:** None (`void`).
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_free(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -34978,7 +34978,7 @@ Splits a floating-point number into a signed binary fraction and an integer expo
 | 1 | `exponent` | `std::int32_t*` | `out` | `8/4B` | Receives the signed binary exponent. The fraction and this exponent reconstruct the original value. |
 
 - **Returns:** Returns the fraction and writes the exponent. Multiplying the fraction by two raised to that exponent reconstructs the input.
-- **Possible Error / Status Codes:** `['A null exponent output invokes the invalid parameter handler. If execution continues, the result is zero and errno is EINVAL.']`
+- **Status and boundary behavior** A null exponent output invokes the invalid parameter handler. If execution continues, the result is zero and errno is EINVAL.
 ```cpp
 std::int32_t exponent{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_frexp(12.0, &exponent).value();
@@ -34992,7 +34992,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Callers (52 across corpus):** `aeinv!`anonymous namespace'::_Xfiopen<wchar_t>`, `aeinv!fseek`, `agentactivationruntime!simple_decoder_kw_new`, `appventvirtualization!fseek64_file_func`, `audioeng!DspWaveFileWriter::FinalizeWavefile`, `audiokse!sub_180049158`
+- **Callers (52 across corpus):** `` aeinv!`anonymous namespace'::_Xfiopen<wchar_t> ``, `aeinv!fseek`, `agentactivationruntime!simple_decoder_kw_new`, `appventvirtualization!fseek64_file_func`, `audioeng!DspWaveFileWriter::FinalizeWavefile`, `audiokse!sub_180049158`
 - **Signature:** `std::int32_t __cdecl _o_fseek(FILE* stream, std::int32_t offset, std::int32_t origin)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -35273,7 +35273,7 @@ Computes the length of a right triangle's hypotenuse from its two signed legs. T
 | 1 | `secondLeg` | `double` | `in` | `8/8B` | Displacement perpendicular to the first leg. |
 
 - **Returns:** Returns a nonnegative length. Changing a leg's sign leaves the distance unchanged.
-- **Possible Error / Status Codes:** `["When the length exceeds the result type's range, the default CRT returns infinity and sets errno to ERANGE."]`
+- **Status and boundary behavior** When the length exceeds the result type's range, the default CRT returns infinity and sets errno to ERANGE.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_hypot_Ord1541(3.0, 4.0).value();
 ```
@@ -35462,7 +35462,7 @@ Tests whether the narrow character is a lowercase letter. The OneCore entry sele
 - **Observed behavior:** The numerical examples describe calls to the exported function on Windows build 26340. Header macros and other CRT implementations can differ.
 - **Internal Behavior / Modes:** On build 26340 in the C locale, character=65 produced 0.; On build 26340 in the C locale, character=98 produced 2.; On build 26340 in the C locale, character=48 produced 0.; On build 26340 in the C locale, character=33 produced 0.; On build 26340 in the C locale, character=95 produced 0.; On build 26340 in the C locale, character=32 produced 0.; On build 26340 in the C locale, character=9 produced 0.; On build 26340 in the C locale, character=10 produced 0.; On build 26340 in the C locale, character=0 produced 0.; On build 26340 in the C locale, character=127 produced 0.; On build 26340 in the C locale, character=70 produced 0.; On build 26340 in the C locale, character=113 produced 2..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Callers (33 across corpus):** `acmigration!_Toupper`, `acmigration!_o_islower_0`, `aeinv!_Toupper`, `aeinv!_o_islower_0`, `agentgovernancecsp!flatbuffers::`anonymous namespace'::CamelToSnake`, `agentgovernancecsp!flatbuffers::`anonymous namespace'::SnakeToSnake2`
+- **Callers (33 across corpus):** `acmigration!_Toupper`, `acmigration!_o_islower_0`, `aeinv!_Toupper`, `aeinv!_o_islower_0`, `` agentgovernancecsp!flatbuffers::`anonymous namespace'::CamelToSnake ``, `` agentgovernancecsp!flatbuffers::`anonymous namespace'::SnakeToSnake2 ``
 - **Signature:** `int __cdecl _o_islower(int character)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -35901,7 +35901,7 @@ Scales a significand by an integer power of two. This OneCore entry dispatches t
 
 - **Internal Behavior / Modes:** With significand = 1.5, exponent = 3, the function returns 12.; With significand = -4, exponent = -2, the function returns -1..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Callers (16 across corpus):** `maprouter!math_ldexp`, `msvcp_win!_FXp_ldexpx`, `msvcp_win!_Xp_ldexpx`, `ngcctnrsvc!`nlohmann::detail::binary_reader<nlohmann::basic_jso`, `ngcisoctnr!`nlohmann::detail::binary_reader<nlohmann::basic_jso`, `ngcsvc!<...>::operator()`
+- **Callers (16 across corpus):** `maprouter!math_ldexp`, `msvcp_win!_FXp_ldexpx`, `msvcp_win!_Xp_ldexpx`, `` ngcctnrsvc!`nlohmann::detail::binary_reader<nlohmann::basic_jso ``, `` ngcisoctnr!`nlohmann::detail::binary_reader<nlohmann::basic_jso ``, `ngcsvc!<...>::operator()`
 - **Signature:** `double __cdecl _o_ldexp(double significand, std::int32_t exponent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -35910,7 +35910,7 @@ Scales a significand by an integer power of two. This OneCore entry dispatches t
 | 1 | `exponent` | `std::int32_t` | `in` | `4/4B` | Signed power of two by which to scale the significand. |
 
 - **Returns:** Returns the scaled value. A negative exponent divides by the corresponding power of two and a signed zero retains its sign.
-- **Possible Error / Status Codes:** `['A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.']`
+- **Status and boundary behavior** A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_ldexp_Ord1570(1.5, 3).value();
 ```
@@ -35930,7 +35930,7 @@ Computes the natural logarithm of the absolute value of the gamma function. This
 | 0 | `value` | `double` | `in` | `8/8B` | Argument of the gamma function whose absolute value is used in the logarithm. |
 
 - **Returns:** Returns zero at one and two. Positive infinity maps to positive infinity.
-- **Possible Error / Status Codes:** `['The gamma function has poles at zero and negative integers. Its log magnitude is not finite there.']`
+- **Status and boundary behavior** The gamma function has poles at zero and negative integers. Its log magnitude is not finite there.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_lgamma(1.0).value();
 ```
@@ -35950,7 +35950,7 @@ Computes the natural logarithm of the absolute value of the gamma function. This
 | 0 | `value` | `float` | `in` | `4/4B` | Argument of the gamma function whose absolute value is used in the logarithm. |
 
 - **Returns:** Returns zero at one and two. Positive infinity maps to positive infinity.
-- **Possible Error / Status Codes:** `['The gamma function has poles at zero and negative integers. Its log magnitude is not finite there.']`
+- **Status and boundary behavior** The gamma function has poles at zero and negative integers. Its log magnitude is not finite there.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_lgammaf(1.0F).value();
 ```
@@ -35970,7 +35970,7 @@ Computes the natural logarithm of the absolute value of the gamma function. This
 | 0 | `value` | `double` | `in` | `8/8B` | Argument of the gamma function whose absolute value is used in the logarithm. |
 
 - **Returns:** Returns zero at one and two. Positive infinity maps to positive infinity.
-- **Possible Error / Status Codes:** `['The gamma function has poles at zero and negative integers. Its log magnitude is not finite there.']`
+- **Status and boundary behavior** The gamma function has poles at zero and negative integers. Its log magnitude is not finite there.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_lgammal(1.0).value();
 ```
@@ -35990,7 +35990,7 @@ Rounds the floating-point argument to an integer using the current rounding dire
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_llrint(-2.25).value();
 ```
@@ -36010,7 +36010,7 @@ Rounds the floating-point argument to an integer using the current rounding dire
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_llrintf(-2.25F).value();
 ```
@@ -36030,7 +36030,7 @@ Rounds the floating-point argument to an integer using the current rounding dire
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_llrintl(-2.25).value();
 ```
@@ -36051,7 +36051,7 @@ Rounds the floating-point argument to an integer with halfway cases away from ze
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_llround(-2.25).value();
 ```
@@ -36071,7 +36071,7 @@ Rounds the floating-point argument to an integer with halfway cases away from ze
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_llroundf(-2.25F).value();
 ```
@@ -36092,7 +36092,7 @@ Rounds the floating-point argument to an integer with halfway cases away from ze
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_llroundl(-2.25).value();
 ```
@@ -36314,7 +36314,7 @@ Extracts the unbiased binary exponent of the magnitude of a floating-point value
 | 0 | `number` | `double` | `in` | `8/8B` | Floating-point value from which to extract the unbiased binary exponent. |
 
 - **Returns:** Returns the exponent as a floating-point value. The sign of a nonzero finite operand is ignored.
-- **Possible Error / Status Codes:** `['Zero has no finite binary exponent. Treat a nonfinite exponent separately from ordinary finite results.']`
+- **Status and boundary behavior** Zero has no finite binary exponent. Treat a nonfinite exponent separately from ordinary finite results.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_logb_Ord1590(8.0).value();
 ```
@@ -36334,7 +36334,7 @@ Extracts the unbiased binary exponent of the magnitude of a floating-point value
 | 0 | `number` | `float` | `in` | `4/4B` | Floating-point value from which to extract the unbiased binary exponent. |
 
 - **Returns:** Returns the exponent as a floating-point value. The sign of a nonzero finite operand is ignored.
-- **Possible Error / Status Codes:** `['Zero has no finite binary exponent. Treat a nonfinite exponent separately from ordinary finite results.']`
+- **Status and boundary behavior** Zero has no finite binary exponent. Treat a nonfinite exponent separately from ordinary finite results.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_logbf_Ord1591(8.0F).value();
 ```
@@ -36354,7 +36354,7 @@ Extracts the unbiased binary exponent of the magnitude of a floating-point value
 | 0 | `number` | `double` | `in` | `8/8B` | Floating-point value from which to extract the unbiased binary exponent. |
 
 - **Returns:** Returns the exponent as a floating-point value. The sign of a nonzero finite operand is ignored.
-- **Possible Error / Status Codes:** `['Zero has no finite binary exponent. Treat a nonfinite exponent separately from ordinary finite results.']`
+- **Status and boundary behavior** Zero has no finite binary exponent. Treat a nonfinite exponent separately from ordinary finite results.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_logbl(8.0).value();
 ```
@@ -36395,7 +36395,7 @@ Rounds the floating-point argument to an integer using the current rounding dire
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_lrint(-2.25).value();
 ```
@@ -36416,7 +36416,7 @@ Rounds the floating-point argument to an integer using the current rounding dire
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_lrintf(-2.25F).value();
 ```
@@ -36436,7 +36436,7 @@ Rounds the floating-point argument to an integer using the current rounding dire
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_lrintl(-2.25).value();
 ```
@@ -36457,7 +36457,7 @@ Rounds the floating-point argument to an integer with halfway cases away from ze
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_lround(-2.25).value();
 ```
@@ -36478,7 +36478,7 @@ Rounds the floating-point argument to an integer with halfway cases away from ze
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_lroundf(-2.25F).value();
 ```
@@ -36499,7 +36499,7 @@ Rounds the floating-point argument to an integer with halfway cases away from ze
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_lroundl(-2.25).value();
 ```
@@ -36850,7 +36850,7 @@ Splits a value into an integral part and a signed fractional part. This OneCore 
 | 1 | `integralPart` | `double*` | `out` | `8/4B` | Receives the integral part, truncated toward zero and represented in the input precision. |
 
 - **Returns:** Returns the fractional part and stores the integral part in the output. Both parts preserve the input sign.
-- **Possible Error / Status Codes:** `['The integral output requires writable storage even when the fractional result is zero.']`
+- **Status and boundary behavior** The integral output requires writable storage even when the fractional result is zero.
 ```cpp
 double integralPart{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_modf(4.25, &integralPart).value();
@@ -36873,7 +36873,7 @@ Splits a value into an integral part and a signed fractional part. This OneCore 
 | 1 | `integralPart` | `float*` | `out` | `8/4B` | Receives the integral part, truncated toward zero and represented in the input precision. |
 
 - **Returns:** Returns the fractional part and stores the integral part in the output. Both parts preserve the input sign.
-- **Possible Error / Status Codes:** `['The integral output requires writable storage even when the fractional result is zero.']`
+- **Status and boundary behavior** The integral output requires writable storage even when the fractional result is zero.
 ```cpp
 float integralPart{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_modff(4.25F, &integralPart).value();
@@ -36895,7 +36895,7 @@ Constructs a quiet NaN from a narrow character tag. This OneCore entry dispatche
 | 0 | `tag` | `const char*` | `in` | `8/4B` | Null-terminated narrow string supplied as a NaN tag. Do not rely on a specific payload encoding. |
 
 - **Returns:** Returns a quiet NaN. The tests make no assumption about the encoded payload.
-- **Possible Error / Status Codes:** `['A quiet NaN is the intended result. Its payload does not encode a portable error number.']`
+- **Status and boundary behavior** A quiet NaN is the intended result. Its payload does not encode a portable error number.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_nan("").value();
 ```
@@ -36916,7 +36916,7 @@ Constructs a quiet NaN from a narrow character tag. This OneCore entry dispatche
 | 0 | `tag` | `const char*` | `in` | `8/4B` | Null-terminated narrow string supplied as a NaN tag. Do not rely on a specific payload encoding. |
 
 - **Returns:** Returns a quiet NaN. The tests make no assumption about the encoded payload.
-- **Possible Error / Status Codes:** `['A quiet NaN is the intended result. Its payload does not encode a portable error number.']`
+- **Status and boundary behavior** A quiet NaN is the intended result. Its payload does not encode a portable error number.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_nanf("").value();
 ```
@@ -36936,7 +36936,7 @@ Constructs a quiet NaN from a narrow character tag. This OneCore entry dispatche
 | 0 | `tag` | `const char*` | `in` | `8/4B` | Null-terminated narrow string supplied as a NaN tag. Do not rely on a specific payload encoding. |
 
 - **Returns:** Returns a quiet NaN. The tests make no assumption about the encoded payload.
-- **Possible Error / Status Codes:** `['A quiet NaN is the intended result. Its payload does not encode a portable error number.']`
+- **Status and boundary behavior** A quiet NaN is the intended result. Its payload does not encode a portable error number.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_nanl("").value();
 ```
@@ -36957,7 +36957,7 @@ Rounds the argument using the current direction without signaling an inexact res
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_nearbyint(-2.25).value();
 ```
@@ -36978,7 +36978,7 @@ Rounds the argument using the current direction without signaling an inexact res
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_nearbyintf(-2.25F).value();
 ```
@@ -36998,7 +36998,7 @@ Rounds the argument using the current direction without signaling an inexact res
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_nearbyintl(-2.25).value();
 ```
@@ -37020,7 +37020,7 @@ Moves one representable step from the starting value toward the target. This One
 | 1 | `target` | `double` | `in` | `8/8B` | Selects the direction of the step. Equality returns this value. |
 
 - **Returns:** Returns the adjacent representable value in the specified direction. Equal arguments give the target itself.
-- **Possible Error / Status Codes:** `['An equal target gives no step. A step beyond the largest finite value can overflow to infinity.']`
+- **Status and boundary behavior** An equal target gives no step. A step beyond the largest finite value can overflow to infinity.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_nextafter_Ord1621(1.0, 2.0).value();
 ```
@@ -37042,7 +37042,7 @@ Moves one representable step from the starting value toward the target. This One
 | 1 | `target` | `float` | `in` | `4/4B` | Selects the direction of the step. Equality returns this value. |
 
 - **Returns:** Returns the adjacent representable value in the specified direction. Equal arguments give the target itself.
-- **Possible Error / Status Codes:** `['An equal target gives no step. A step beyond the largest finite value can overflow to infinity.']`
+- **Status and boundary behavior** An equal target gives no step. A step beyond the largest finite value can overflow to infinity.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_nextafterf_Ord1622(1.0F, 2.0F).value();
 ```
@@ -37063,7 +37063,7 @@ Moves one representable step from the starting value toward the target. This One
 | 1 | `target` | `double` | `in` | `8/8B` | Selects the direction of the step. Equality returns this value. |
 
 - **Returns:** Returns the adjacent representable value in the specified direction. Equal arguments give the target itself.
-- **Possible Error / Status Codes:** `['An equal target gives no step. A step beyond the largest finite value can overflow to infinity.']`
+- **Status and boundary behavior** An equal target gives no step. A step beyond the largest finite value can overflow to infinity.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_nextafterl(1.0, 2.0).value();
 ```
@@ -37084,7 +37084,7 @@ Moves one representable step from the starting value toward the target. This One
 | 1 | `target` | `double` | `in` | `8/8B` | Selects the direction of the step. Equality returns this value. |
 
 - **Returns:** Returns the adjacent representable value in the specified direction. Equal arguments give the target itself.
-- **Possible Error / Status Codes:** `['An equal target gives no step. A step beyond the largest finite value can overflow to infinity.']`
+- **Status and boundary behavior** An equal target gives no step. A step beyond the largest finite value can overflow to infinity.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_nexttoward(1.0, 2.0).value();
 ```
@@ -37105,7 +37105,7 @@ Moves one representable step from the starting value toward the target. This One
 | 1 | `target` | `double` | `in` | `8/8B` | Selects the direction of the step. Equality returns this value. |
 
 - **Returns:** Returns the adjacent representable value in the specified direction. Equal arguments give the target itself.
-- **Possible Error / Status Codes:** `['An equal target gives no step. A step beyond the largest finite value can overflow to infinity.']`
+- **Status and boundary behavior** An equal target gives no step. A step beyond the largest finite value can overflow to infinity.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_nexttowardf(1.0F, 2.0).value();
 ```
@@ -37126,7 +37126,7 @@ Moves one representable step from the starting value toward the target. This One
 | 1 | `target` | `double` | `in` | `8/8B` | Selects the direction of the step. Equality returns this value. |
 
 - **Returns:** Returns the adjacent representable value in the specified direction. Equal arguments give the target itself.
-- **Possible Error / Status Codes:** `['An equal target gives no step. A step beyond the largest finite value can overflow to infinity.']`
+- **Status and boundary behavior** An equal target gives no step. A step beyond the largest finite value can overflow to infinity.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_nexttowardl(1.0, 2.0).value();
 ```
@@ -37305,7 +37305,7 @@ Sorts an in-memory array in place using a caller-supplied comparator callback. (
 | 3 | `compareFunction` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing compare function storage. |
 
 - **Returns:** None (`void`).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_qsort(nullptr, 0ULL, 0ULL, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -37331,7 +37331,7 @@ General-purpose C utility routine (sorting, searching, pseudo-random/CSPRNG gene
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Computed value, pointer to element, quotient/remainder struct, `errno_t`, or `void`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_qsort_s(nullptr, 0ULL, 0ULL, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -37441,7 +37441,7 @@ Computes the residual after choosing the nearest integer quotient, with ties to 
 | 1 | `divisor` | `double` | `in` | `8/8B` | Nonzero value by which to divide the dividend. |
 
 - **Returns:** The result may have the opposite sign from the dividend. A zero divisor produces NaN.
-- **Possible Error / Status Codes:** `['A zero divisor produces a quiet NaN instead of a remainder.']`
+- **Status and boundary behavior** A zero divisor produces a quiet NaN instead of a remainder.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_remainder(7.0, 4.0).value();
 ```
@@ -37463,7 +37463,7 @@ Computes the residual after choosing the nearest integer quotient, with ties to 
 | 1 | `divisor` | `float` | `in` | `4/4B` | Nonzero value by which to divide the dividend. |
 
 - **Returns:** The result may have the opposite sign from the dividend. A zero divisor produces NaN.
-- **Possible Error / Status Codes:** `['A zero divisor produces a quiet NaN instead of a remainder.']`
+- **Status and boundary behavior** A zero divisor produces a quiet NaN instead of a remainder.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_remainderf(7.0F, 4.0F).value();
 ```
@@ -37484,7 +37484,7 @@ Computes the residual after choosing the nearest integer quotient, with ties to 
 | 1 | `divisor` | `double` | `in` | `8/8B` | Nonzero value by which to divide the dividend. |
 
 - **Returns:** The result may have the opposite sign from the dividend. A zero divisor produces NaN.
-- **Possible Error / Status Codes:** `['A zero divisor produces a quiet NaN instead of a remainder.']`
+- **Status and boundary behavior** A zero divisor produces a quiet NaN instead of a remainder.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_remainderl(7.0, 4.0).value();
 ```
@@ -37529,7 +37529,7 @@ Computes the nearest-quotient remainder and writes signed low-order quotient bit
 | 2 | `quotientBits` | `std::int32_t*` | `out` | `8/4B` | Receives the signed low-order bits of the nearest integer quotient in caller-owned storage. |
 
 - **Returns:** Returns the remainder. The output identifies the low quotient bits and carries the quotient's sign.
-- **Possible Error / Status Codes:** `['A zero divisor gives a quiet NaN. Do not consume the quotient bits as a valid division in that case.']`
+- **Status and boundary behavior** A zero divisor gives a quiet NaN. Do not consume the quotient bits as a valid division in that case.
 ```cpp
 std::int32_t quotientBits{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_remquo(7.0, 4.0, &quotientBits).value();
@@ -37552,7 +37552,7 @@ Computes the nearest-quotient remainder and writes signed low-order quotient bit
 | 2 | `quotientBits` | `std::int32_t*` | `out` | `8/4B` | Receives the signed low-order bits of the nearest integer quotient in caller-owned storage. |
 
 - **Returns:** Returns the remainder. The output identifies the low quotient bits and carries the quotient's sign.
-- **Possible Error / Status Codes:** `['A zero divisor gives a quiet NaN. Do not consume the quotient bits as a valid division in that case.']`
+- **Status and boundary behavior** A zero divisor gives a quiet NaN. Do not consume the quotient bits as a valid division in that case.
 ```cpp
 std::int32_t quotientBits{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_remquof(7.0F, 4.0F, &quotientBits).value();
@@ -37575,7 +37575,7 @@ Computes the nearest-quotient remainder and writes signed low-order quotient bit
 | 2 | `quotientBits` | `std::int32_t*` | `out` | `8/4B` | Receives the signed low-order bits of the nearest integer quotient in caller-owned storage. |
 
 - **Returns:** Returns the remainder. The output identifies the low quotient bits and carries the quotient's sign.
-- **Possible Error / Status Codes:** `['A zero divisor gives a quiet NaN. Do not consume the quotient bits as a valid division in that case.']`
+- **Status and boundary behavior** A zero divisor gives a quiet NaN. Do not consume the quotient bits as a valid division in that case.
 ```cpp
 std::int32_t quotientBits{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_remquol(7.0, 4.0, &quotientBits).value();
@@ -37621,7 +37621,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 0 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_rewind(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -37642,7 +37642,7 @@ Rounds the argument using the current rounding direction. This OneCore entry dis
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_rint(-2.25).value();
 ```
@@ -37663,7 +37663,7 @@ Rounds the argument using the current rounding direction. This OneCore entry dis
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_rintf(-2.25F).value();
 ```
@@ -37683,7 +37683,7 @@ Rounds the argument using the current rounding direction. This OneCore entry dis
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_rintl(-2.25).value();
 ```
@@ -37704,7 +37704,7 @@ Rounds the argument to nearest, with halfway cases away from zero. This OneCore 
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_round(-2.25).value();
 ```
@@ -37725,7 +37725,7 @@ Rounds the argument to nearest, with halfway cases away from zero. This OneCore 
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_roundf(-2.25F).value();
 ```
@@ -37746,7 +37746,7 @@ Rounds the argument to nearest, with halfway cases away from zero. This OneCore 
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_roundl(-2.25).value();
 ```
@@ -37767,7 +37767,7 @@ Scales a significand by an integer power of two. This OneCore entry dispatches t
 | 1 | `exponent` | `std::int32_t` | `in` | `4/4B` | Signed power of two by which to scale the significand. |
 
 - **Returns:** Returns the scaled value. A negative exponent divides by the corresponding power of two and a signed zero retains its sign.
-- **Possible Error / Status Codes:** `['A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.']`
+- **Status and boundary behavior** A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_scalbln(1.5, 3).value();
 ```
@@ -37788,7 +37788,7 @@ Scales a significand by an integer power of two. This OneCore entry dispatches t
 | 1 | `exponent` | `std::int32_t` | `in` | `4/4B` | Signed power of two by which to scale the significand. |
 
 - **Returns:** Returns the scaled value. A negative exponent divides by the corresponding power of two and a signed zero retains its sign.
-- **Possible Error / Status Codes:** `['A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.']`
+- **Status and boundary behavior** A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_scalblnf(1.5F, 3).value();
 ```
@@ -37809,7 +37809,7 @@ Scales a significand by an integer power of two. This OneCore entry dispatches t
 | 1 | `exponent` | `std::int32_t` | `in` | `4/4B` | Signed power of two by which to scale the significand. |
 
 - **Returns:** Returns the scaled value. A negative exponent divides by the corresponding power of two and a signed zero retains its sign.
-- **Possible Error / Status Codes:** `['A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.']`
+- **Status and boundary behavior** A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_scalblnl(1.5, 3).value();
 ```
@@ -37831,7 +37831,7 @@ Scales a significand by an integer power of two. This OneCore entry dispatches t
 | 1 | `exponent` | `std::int32_t` | `in` | `4/4B` | Signed power of two by which to scale the significand. |
 
 - **Returns:** Returns the scaled value. A negative exponent divides by the corresponding power of two and a signed zero retains its sign.
-- **Possible Error / Status Codes:** `['A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.']`
+- **Status and boundary behavior** A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_scalbn(1.5, 3).value();
 ```
@@ -37853,7 +37853,7 @@ Scales a significand by an integer power of two. This OneCore entry dispatches t
 | 1 | `exponent` | `std::int32_t` | `in` | `4/4B` | Signed power of two by which to scale the significand. |
 
 - **Returns:** Returns the scaled value. A negative exponent divides by the corresponding power of two and a signed zero retains its sign.
-- **Possible Error / Status Codes:** `['A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.']`
+- **Status and boundary behavior** A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_scalbnf(1.5F, 3).value();
 ```
@@ -37875,7 +37875,7 @@ Scales a significand by an integer power of two. This OneCore entry dispatches t
 | 1 | `exponent` | `std::int32_t` | `in` | `4/4B` | Signed power of two by which to scale the significand. |
 
 - **Returns:** Returns the scaled value. A negative exponent divides by the corresponding power of two and a signed zero retains its sign.
-- **Possible Error / Status Codes:** `['A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.']`
+- **Status and boundary behavior** A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_scalbnl(1.5, 3).value();
 ```
@@ -37917,7 +37917,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 1 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     char bufferBuf[64]{};
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_setbuf(nullptr, bufferBuf); !res.has_value()) { /* handle load error */ }
@@ -37988,7 +37988,7 @@ Computes the sine of an angle in radians. This OneCore entry dispatches to sin i
 | 0 | `radians` | `double` | `in` | `8/8B` | Angle measured in radians. |
 
 - **Returns:** The sign of zero is preserved. An infinite angle has no real result and returns NaN.
-- **Possible Error / Status Codes:** `['An infinite angle has no finite trigonometric value. The tested result is NaN.']`
+- **Status and boundary behavior** An infinite angle has no finite trigonometric value. The tested result is NaN.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_sin(0.0).value();
 ```
@@ -38009,7 +38009,7 @@ Computes the sine of an angle in radians. This OneCore entry dispatches to sinf 
 | 0 | `radians` | `float` | `in` | `4/4B` | Angle measured in radians. |
 
 - **Returns:** The sign of zero is preserved. An infinite angle has no real result and returns NaN.
-- **Possible Error / Status Codes:** `['An infinite angle has no finite trigonometric value. The tested result is NaN.']`
+- **Status and boundary behavior** An infinite angle has no finite trigonometric value. The tested result is NaN.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_sinf(0.0F).value();
 ```
@@ -38030,7 +38030,7 @@ Computes half the difference between the exponential of the argument and its rec
 | 0 | `value` | `double` | `in` | `8/8B` | Real argument of the hyperbolic sine. |
 
 - **Returns:** The sign of zero is preserved. NaN propagates to the result.
-- **Possible Error / Status Codes:** `['An overflowing result retains its sign and sets errno to ERANGE under the default CRT policy.']`
+- **Status and boundary behavior** An overflowing result retains its sign and sets errno to ERANGE under the default CRT policy.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_sinh(0.0).value();
 ```
@@ -38051,7 +38051,7 @@ Computes half the difference between the exponential of the argument and its rec
 | 0 | `value` | `float` | `in` | `4/4B` | Real argument of the hyperbolic sine. |
 
 - **Returns:** The sign of zero is preserved. NaN propagates to the result.
-- **Possible Error / Status Codes:** `['An overflowing result retains its sign and sets errno to ERANGE under the default CRT policy.']`
+- **Status and boundary behavior** An overflowing result retains its sign and sets errno to ERANGE under the default CRT policy.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_sinhf(0.0F).value();
 ```
@@ -38072,7 +38072,7 @@ Computes the principal square root of a nonnegative value. This OneCore entry di
 | 0 | `radicand` | `double` | `in` | `8/8B` | Number whose root is requested. |
 
 - **Returns:** Returns the nonnegative root. A negative finite input produces NaN and negative zero is preserved.
-- **Possible Error / Status Codes:** `['A strictly negative finite radicand produces NaN. Negative zero is a valid input.']`
+- **Status and boundary behavior** A strictly negative finite radicand produces NaN. Negative zero is a valid input.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_sqrt(16.0).value();
 ```
@@ -38093,7 +38093,7 @@ Computes the principal square root of a nonnegative value. This OneCore entry di
 | 0 | `radicand` | `float` | `in` | `4/4B` | Number whose root is requested. |
 
 - **Returns:** Returns the nonnegative root. A negative finite input produces NaN and negative zero is preserved.
-- **Possible Error / Status Codes:** `['A strictly negative finite radicand produces NaN. Negative zero is a valid input.']`
+- **Status and boundary behavior** A strictly negative finite radicand produces NaN. Negative zero is a valid input.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_sqrtf(16.0F).value();
 ```
@@ -38484,7 +38484,7 @@ Parses the leading number in a narrow string as a signed long long. The radix se
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0x8D3E0 with _o__strtoi64.
 - **Internal Behavior / Modes:** On build 26340, _o_strtoll(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_strtoll("  -42!", end at 5, base 10) returned -42, errno 0.; On build 26340, _o_strtoll("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, _o_strtoll("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, _o_strtoll("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, _o_strtoll("9223372036854775807", end at 19, base 10) returned 9223372036854775807, errno 0.; On build 26340, _o_strtoll("9223372036854775808!", end at 19, base 10) returned 9223372036854775807, errno ERANGE.; On build 26340, _o_strtoll("-9223372036854775808", end at 20, base 10) returned -9223372036854775808, errno 0.; On build 26340, _o_strtoll("-9223372036854775809!", end at 20, base 10) returned -9223372036854775808, errno ERANGE.; On build 26340, _o_strtoll("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, _o_strtoll("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, _o_strtoll("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, _o_strtoll("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, _o_strtoll("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, _o_strtoll("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, _o_strtoll("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_strtoll("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Callers (42 across corpus):** `cflapi!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`, `cloudexperiencehostcommon!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`, `cloudidwxhextension!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`, `diagtrack!`Microsoft::Diagnostics::SqlConnection::GetCurrentUs`, `diagtrack!`Microsoft::Diagnostics::SqlConnection::UpdatePercen`, `diagtrack!Microsoft::Diagnostics::Utils::Json::ConvertJsonType`
+- **Callers (42 across corpus):** `cflapi!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`, `cloudexperiencehostcommon!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`, `cloudidwxhextension!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`, `` diagtrack!`Microsoft::Diagnostics::SqlConnection::GetCurrentUs ``, `` diagtrack!`Microsoft::Diagnostics::SqlConnection::UpdatePercen ``, `diagtrack!Microsoft::Diagnostics::Utils::Json::ConvertJsonType`
 - **Signature:** `long long __cdecl _o_strtoll(const char* text, char** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -38590,7 +38590,7 @@ Computes the tangent of an angle in radians. This OneCore entry dispatches to ta
 | 0 | `radians` | `double` | `in` | `8/8B` | Angle measured in radians. |
 
 - **Returns:** The sign of zero is preserved. An infinite angle has no real result and returns NaN.
-- **Possible Error / Status Codes:** `['An infinite angle has no finite trigonometric value. The tested result is NaN.']`
+- **Status and boundary behavior** An infinite angle has no finite trigonometric value. The tested result is NaN.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_tan(0.0).value();
 ```
@@ -38611,7 +38611,7 @@ Computes the tangent of an angle in radians. This OneCore entry dispatches to ta
 | 0 | `radians` | `float` | `in` | `4/4B` | Angle measured in radians. |
 
 - **Returns:** The sign of zero is preserved. An infinite angle has no real result and returns NaN.
-- **Possible Error / Status Codes:** `['An infinite angle has no finite trigonometric value. The tested result is NaN.']`
+- **Status and boundary behavior** An infinite angle has no finite trigonometric value. The tested result is NaN.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_tanf(0.0F).value();
 ```
@@ -38632,7 +38632,7 @@ Computes the ratio of hyperbolic sine to hyperbolic cosine. This OneCore entry d
 | 0 | `value` | `double` | `in` | `8/8B` | Real argument of the hyperbolic tangent. |
 
 - **Returns:** The sign of zero is preserved. NaN propagates to the result.
-- **Possible Error / Status Codes:** `['Positive and negative infinity give the two finite endpoints of the result range.']`
+- **Status and boundary behavior** Positive and negative infinity give the two finite endpoints of the result range.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_tanh(0.0).value();
 ```
@@ -38653,7 +38653,7 @@ Computes the ratio of hyperbolic sine to hyperbolic cosine. This OneCore entry d
 | 0 | `value` | `float` | `in` | `4/4B` | Real argument of the hyperbolic tangent. |
 
 - **Returns:** The sign of zero is preserved. NaN propagates to the result.
-- **Possible Error / Status Codes:** `['Positive and negative infinity give the two finite endpoints of the result range.']`
+- **Status and boundary behavior** Positive and negative infinity give the two finite endpoints of the result range.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_tanhf(0.0F).value();
 ```
@@ -38670,7 +38670,7 @@ Routine `_o_terminate` in the Universal C Runtime (`ucrtbase.dll`) implements te
 - **Signature:** `void __cdecl _o_terminate()`
 
 - **Returns:** Returns the exact value produced by `terminate`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_FATAL_APP_EXIT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_o_terminate(); !res.has_value()) { /* handle load error */ }
 ```
@@ -38690,7 +38690,7 @@ Evaluates the gamma function, which extends the factorial to nonintegral argumen
 | 0 | `value` | `double` | `in` | `8/8B` | Argument of the gamma function. Nonpositive integers are poles. |
 
 - **Returns:** At a positive integer n the result is the factorial of n minus one. Positive infinity maps to positive infinity.
-- **Possible Error / Status Codes:** `["Nonpositive integers are poles. A large positive input can exceed the result type's finite range."]`
+- **Status and boundary behavior** Nonpositive integers are poles. A large positive input can exceed the result type's finite range.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_tgamma(1.0).value();
 ```
@@ -38710,7 +38710,7 @@ Evaluates the gamma function, which extends the factorial to nonintegral argumen
 | 0 | `value` | `float` | `in` | `4/4B` | Argument of the gamma function. Nonpositive integers are poles. |
 
 - **Returns:** At a positive integer n the result is the factorial of n minus one. Positive infinity maps to positive infinity.
-- **Possible Error / Status Codes:** `["Nonpositive integers are poles. A large positive input can exceed the result type's finite range."]`
+- **Status and boundary behavior** Nonpositive integers are poles. A large positive input can exceed the result type's finite range.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_tgammaf(1.0F).value();
 ```
@@ -38730,7 +38730,7 @@ Evaluates the gamma function, which extends the factorial to nonintegral argumen
 | 0 | `value` | `double` | `in` | `8/8B` | Argument of the gamma function. Nonpositive integers are poles. |
 
 - **Returns:** At a positive integer n the result is the factorial of n minus one. Positive infinity maps to positive infinity.
-- **Possible Error / Status Codes:** `["Nonpositive integers are poles. A large positive input can exceed the result type's finite range."]`
+- **Status and boundary behavior** Nonpositive integers are poles. A large positive input can exceed the result type's finite range.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_tgammal(1.0).value();
 ```
@@ -38791,7 +38791,7 @@ Converts an uppercase byte to its lowercase counterpart in the character table. 
 - **Internal Behavior / Modes:** On build 26340 in the C locale, character=65 produced 97.; On build 26340 in the C locale, character=98 produced 98.; On build 26340 in the C locale, character=48 produced 48.; On build 26340 in the C locale, character=33 produced 33.; On build 26340 in the C locale, character=95 produced 95.; On build 26340 in the C locale, character=32 produced 32.; On build 26340 in the C locale, character=9 produced 9.; On build 26340 in the C locale, character=10 produced 10.; On build 26340 in the C locale, character=0 produced 0.; On build 26340 in the C locale, character=127 produced 127.; On build 26340 in the C locale, character=70 produced 102.; On build 26340 in the C locale, character=113 produced 113..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
-- **Callers (225 across corpus):** `aemarebackup!Windows::Compat::Inventory::MareFile::GetJsonBlob`, `agentactivationruntimewindows!Microsoft::VoiceAgentServices::Windows::SignalDetect`, `agentgovernancecsp!flatbuffers::CharToLower`, `agentgovernancecsp!flatbuffers::`anonymous namespace'::CamelToSnake`, `agentgovernancecsp!flatbuffers::`anonymous namespace'::ToSnakeCase`, `apisampling!CovSampler::CSampler::SampleData::AddModules`
+- **Callers (225 across corpus):** `aemarebackup!Windows::Compat::Inventory::MareFile::GetJsonBlob`, `agentactivationruntimewindows!Microsoft::VoiceAgentServices::Windows::SignalDetect`, `agentgovernancecsp!flatbuffers::CharToLower`, `` agentgovernancecsp!flatbuffers::`anonymous namespace'::CamelToSnake ``, `` agentgovernancecsp!flatbuffers::`anonymous namespace'::ToSnakeCase ``, `apisampling!CovSampler::CSampler::SampleData::AddModules`
 - **Signature:** `int __cdecl _o_tolower(int character)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -39659,7 +39659,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 1 | `flags` | `std::int32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::int32_t`) controlling flags behavior. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_open_osfhandle(0LL, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -39682,7 +39682,7 @@ Launches, synchronizes with, or inspects child processes via the CRT.
 | 0 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Process handle/exit code, stream pointer, PID, or `-1` on failure.
-- **Possible Error / Status Codes:** `E2BIG`, `EINVAL`, `ENOENT`, `ENOEXEC`, `ENOMEM`, `EACCES`, `EBADF`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E2BIG`, `EINVAL`, `ENOENT`, `ENOEXEC`, `ENOMEM`, `EACCES`, `EBADF`, `ERANGE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_pclose(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -39708,7 +39708,7 @@ Performs low-level POSIX-style CRT file descriptor I/O backed by Win32 file hand
 | 2 | `textMode` | `std::int32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::int32_t`) controlling text mode behavior. |
 
 - **Returns:** File descriptor, byte count/offset, `0` on success, or `-1` / `errno_t` on failure.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `EEXIST`, `EMFILE`, `ENOSPC`, `ERANGE`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `EEXIST`, `EMFILE`, `ENOSPC`, `ERANGE`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 std::int32_t ptHandlesVal{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_pipe(&ptHandlesVal, 0U, 0);
@@ -39733,7 +39733,7 @@ Launches, synchronizes with, or inspects child processes via the CRT.
 | 1 | `mode` | `const char*` | `in` | `8/4B` | Bitmask or mode selector (`const char*`) controlling mode behavior. |
 
 - **Returns:** Process handle/exit code, stream pointer, PID, or `-1` on failure.
-- **Possible Error / Status Codes:** `E2BIG`, `EINVAL`, `ENOENT`, `ENOEXEC`, `ENOMEM`, `EACCES`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E2BIG`, `EINVAL`, `ENOENT`, `ENOEXEC`, `ENOMEM`, `EACCES`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_popen("", "");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -39752,7 +39752,7 @@ Routine `_purecall` in the Universal C Runtime (`ucrtbase.dll`) implements purec
 - **Signature:** `std::int32_t __cdecl _purecall()`
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_FATAL_APP_EXIT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_FATAL_APP_EXIT`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_purecall();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -39863,7 +39863,7 @@ Queries or modifies process environment variables. In `ucrtbase.dll`, it accepts
 | 1 | `value` | `const char*` | `in, opt` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying value. |
 
 - **Returns:** Pointer to value string, `0` on success, or `errno_t` / `-1` on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ENOMEM`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ENOMEM`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_putenv_s("", "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -39887,7 +39887,7 @@ Routine `_putw` in the Universal C Runtime (`ucrtbase.dll`) implements putw; inv
 | 1 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EILSEQ`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EILSEQ`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_putw(0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -40011,7 +40011,7 @@ Reads or updates a process-global or thread-local Universal C Runtime configurat
 - **Signature:** `void* __cdecl _query_new_handler()`
 
 - **Returns:** Current/previous setting, pointer to CRT state, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_query_new_handler();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -40055,7 +40055,7 @@ Performs low-level POSIX-style CRT file descriptor I/O backed by Win32 file hand
 | 2 | `maxCharCount` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of max char count. |
 
 - **Returns:** File descriptor, byte count/offset, `0` on success, or `-1` / `errno_t` on failure.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `EEXIST`, `EMFILE`, `ENOSPC`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `EEXIST`, `EMFILE`, `ENOSPC`, `ERANGE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_read(0, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -40079,7 +40079,7 @@ Manages CRT heap allocations. In `ucrtbase.dll`, it accepts 2 parameter(s) (`blo
 | 1 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 
 - **Returns:** Allocation pointer, byte size, status integer, or `void` depending on operation.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_realloc_base(nullptr, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -40148,7 +40148,7 @@ Routine `_register_thread_local_exe_atexit_callback` in the Universal C Runtime 
 | 0 | `callback` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_FATAL_APP_EXIT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_register_thread_local_exe_atexit_callback(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -40187,7 +40187,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 0 | `path` | `const char*` | `in, opt` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying path. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `ENOMEM`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `ENOMEM`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_rmdir("");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -40207,7 +40207,7 @@ Routine `_rmtmp` in the Universal C Runtime (`ucrtbase.dll`) implements rmtmp; i
 - **Signature:** `std::int32_t __cdecl _rmtmp()`
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_rmtmp();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -40313,7 +40313,7 @@ Scales a significand by an integer power of two. Returns the scaled value. A neg
 | 1 | `exponent` | `std::int32_t` | `in` | `4/4B` | Signed power of two by which to scale the significand. |
 
 - **Returns:** Returns the scaled value. A negative exponent divides by the corresponding power of two and a signed zero retains its sign.
-- **Possible Error / Status Codes:** `['A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.']`
+- **Status and boundary behavior** A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_scalb(1.5, 3).value();
 ```
@@ -40334,7 +40334,7 @@ Scales a significand by an integer power of two. Returns the scaled value. A neg
 | 1 | `exponent` | `std::int32_t` | `in` | `4/4B` | Signed power of two by which to scale the significand. |
 
 - **Returns:** Returns the scaled value. A negative exponent divides by the corresponding power of two and a signed zero retains its sign.
-- **Possible Error / Status Codes:** `['A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.']`
+- **Status and boundary behavior** A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_scalbf(1.5F, 3).value();
 ```
@@ -40357,7 +40357,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 2 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     char bufferBuf[64]{};
 if (auto res = CbNt::Layers::UcrtBase::Invoke_searchenv("", "", bufferBuf); !res.has_value()) { /* handle load error */ }
@@ -40419,7 +40419,7 @@ Internal UCRT runtime startup, locking, global accessor, or exception/environmen
 
 - **Internal Behavior / Modes:** Dispatches `switch (*(UINT32 *)i)` across 8 case(s) (incl. `STATUS_FLOAT_DENORMAL_OPERAND`, `STATUS_FLOAT_DIVIDE_BY_ZERO`, `STATUS_FLOAT_INEXACT_RESULT`, `STATUS_FLOAT_INVALID_OPERATION`, `STATUS_FLOAT_OVERFLOW`, `STATUS_FLOAT_STACK_CHECK`); Validates arguments via CRT `_invalid_parameter` handler (`EINVAL`).
 - **Direct Callees:** `ucrtbase!__acrt_getptd_noexit`
-- **Callers (3 across corpus):** `ucrtbase!_seh_filter_dll`, `ucrtbase!`thread_start<unsigned int (__cdecl*)(void *),1>'::``, `ucrtbase!`thread_start<void (__cdecl*)(void *),0>'::`1'::filt`
+- **Callers (3 across corpus):** `ucrtbase!_seh_filter_dll`, `` ucrtbase!`thread_start<unsigned int (__cdecl*)(void *),1>'::` ``, `` ucrtbase!`thread_start<void (__cdecl*)(void *),0>'::`1'::filt ``
 - **Signature:** `std::int32_t __cdecl _seh_filter_exe(std::uint32_t exceptionNum, void* exceptionPtr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -40491,7 +40491,7 @@ Reads or updates a process-global or thread-local Universal C Runtime configurat
 | 0 | `type` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying type. |
 
 - **Returns:** Current/previous setting, pointer to CRT state, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_set_app_type(0); !res.has_value()) { /* handle load error */ }
 ```
@@ -40512,7 +40512,7 @@ Queries or configures IEEE-754 floating-point environment, rounding mode, except
 | 1 | `mask` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying mask. |
 
 - **Returns:** Previous/current control word, status integer, or boolean classification.
-- **Possible Error / Status Codes:** `EINVAL`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_set_controlfp(0U, 0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -40556,7 +40556,7 @@ Reads, updates, or formats per-thread CRT `errno` / OS `_doserrno` error state.
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Pointer to thread-local error variable, message string, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_set_errno(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -40579,7 +40579,7 @@ Configures or invokes CRT signal handling, invalid-parameter hooks, exit callbac
 | 0 | `mode` | `std::int32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::int32_t`) controlling mode behavior. |
 
 - **Returns:** Previous handler, `0` on success, or does not return for termination routines.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_set_error_mode(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -40602,7 +40602,7 @@ Reads or updates a process-global or thread-local Universal C Runtime configurat
 | 0 | `mode` | `std::int32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::int32_t`) controlling mode behavior. |
 
 - **Returns:** Current/previous setting, pointer to CRT state, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_set_fmode(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -40652,7 +40652,7 @@ Configures or invokes CRT signal handling, invalid-parameter hooks, exit callbac
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 
 - **Returns:** Previous handler, `0` on success, or does not return for termination routines.
-- **Possible Error / Status Codes:** `EINVAL`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_set_new_handler(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -40675,7 +40675,7 @@ Configures or invokes CRT signal handling, invalid-parameter hooks, exit callbac
 | 0 | `newMode` | `std::int32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::int32_t`) controlling new mode behavior. |
 
 - **Returns:** Previous handler, `0` on success, or does not return for termination routines.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_set_new_mode(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -40805,7 +40805,7 @@ Routine `_setmaxstdio` in the Universal C Runtime (`ucrtbase.dll`) implements se
 | 0 | `maximum` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying maximum. |
 
 - **Returns:** Character count, status code, pointer, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_setmaxstdio(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -40851,7 +40851,7 @@ Performs low-level POSIX-style CRT file descriptor I/O backed by Win32 file hand
 | 1 | `mode` | `std::int32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::int32_t`) controlling mode behavior. |
 
 - **Returns:** File descriptor, byte count/offset, `0` on success, or `-1` / `errno_t` on failure.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `EEXIST`, `EMFILE`, `ENOSPC`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `EEXIST`, `EMFILE`, `ENOSPC`, `ERANGE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_setmode(0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -40896,7 +40896,7 @@ Routine `_sleep` in the Universal C Runtime (`ucrtbase.dll`) implements sleep; i
 | 0 | `duration` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying duration. |
 
 - **Returns:** Character count, status code, pointer, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_sleep(0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -40948,7 +40948,7 @@ Performs low-level POSIX-style CRT file descriptor I/O backed by Win32 file hand
 | 5 | `BSecure` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying b secure. |
 
 - **Returns:** File descriptor, byte count/offset, `0` on success, or `-1` / `errno_t` on failure.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `EEXIST`, `EMFILE`, `ENOSPC`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `EEXIST`, `EMFILE`, `ENOSPC`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 std::int32_t PFileHandleVal{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_sopen_dispatch("", 0, 0, 0, &PFileHandleVal, 0);
@@ -41203,7 +41203,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 4 | `ext` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for ext. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     char driveBuf[64]{};
     char dirBuf[64]{};
@@ -41438,7 +41438,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ucrtbase.
 | 0 | `source` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying source. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_strdup("");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -41536,7 +41536,7 @@ Compares or transforms strings for ordering/collation. In `ucrtbase.dll`, it acc
 | 1 | `string2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string2. |
 
 - **Returns:** `< 0`, `0`, or `> 0` comparison result (or `_NLSCMPERROR` on invalid locale/input).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_stricmp("", "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -41583,7 +41583,7 @@ Compares or transforms strings for ordering/collation. In `ucrtbase.dll`, it acc
 | 1 | `string2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string2. |
 
 - **Returns:** `< 0`, `0`, or `> 0` comparison result (or `_NLSCMPERROR` on invalid locale/input).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_stricoll("", "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -41630,7 +41630,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ucrtbase.
 | 0 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char bufferBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_strlwr(bufferBuf);
@@ -41726,7 +41726,7 @@ Compares or transforms strings for ordering/collation. In `ucrtbase.dll`, it acc
 | 2 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** `< 0`, `0`, or `> 0` comparison result (or `_NLSCMPERROR` on invalid locale/input).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_strncoll("", "", 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -41776,7 +41776,7 @@ Compares or transforms strings for ordering/collation. In `ucrtbase.dll`, it acc
 | 2 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** `< 0`, `0`, or `> 0` comparison result (or `_NLSCMPERROR` on invalid locale/input).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_strnicmp("", "", 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -41826,7 +41826,7 @@ Compares or transforms strings for ordering/collation. In `ucrtbase.dll`, it acc
 | 2 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** `< 0`, `0`, or `> 0` comparison result (or `_NLSCMPERROR` on invalid locale/input).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_strnicoll("", "", 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -41901,7 +41901,7 @@ Transforms, copies, duplicates, or appends string/buffer contents with Annex K r
 | 3 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char stringBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_strnset_s(stringBuf, 0ULL, 0, 0ULL);
@@ -41970,7 +41970,7 @@ Transforms, copies, duplicates, or appends string/buffer contents with Annex K r
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char destinationBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_strset_s(destinationBuf, 0ULL, 0);
@@ -42375,7 +42375,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ucrtbase.
 | 0 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char bufferBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_strupr(bufferBuf);
@@ -42497,7 +42497,7 @@ General-purpose C utility routine (sorting, searching, pseudo-random/CSPRNG gene
 | 2 | `sizeInBytes` | `std::int32_t` | `in` | `4/4B` | Count or size value (`std::int32_t`) specifying the extent of size in bytes. |
 
 - **Returns:** Computed value, pointer to element, quotient/remainder struct, `errno_t`, or `void`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     char buf1Buf[64]{};
     char buf2Buf[64]{};
@@ -42554,7 +42554,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!common_tempnam<char>`
-- **Callers (2 across corpus):** `nshwfp!FwppCabGetTempFile`, `windiag!`anonymous namespace'::cab_file::fci_get_temp_file`
+- **Callers (2 across corpus):** `nshwfp!FwppCabGetTempFile`, `` windiag!`anonymous namespace'::cab_file::fci_get_temp_file ``
 - **Signature:** `char* __cdecl _tempnam(const char* directoryName, const char* filePrefix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -42805,7 +42805,7 @@ Queries, converts, or formats calendar/wall-clock time or timezone settings.
 - **Signature:** `void __cdecl _tzset()`
 
 - **Returns:** Epoch timestamp, broken-down `tm*`, formatted length, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_tzset(); !res.has_value()) { /* handle load error */ }
 ```
@@ -43074,7 +43074,7 @@ Routine `_umask_s` in the Universal C Runtime (`ucrtbase.dll`) implements umask 
 | 1 | `oldMode` | `std::int32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::int32_t*`) controlling old mode behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::int32_t oldModeVal{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_umask_s(0, &oldModeVal);
@@ -43099,7 +43099,7 @@ Reads and parses formatted or raw characters from a stream, console, or string b
 | 1 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Number of input items assigned, character read, buffer pointer, or `EOF` (`-1`) on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_ungetc_nolock(0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -43122,7 +43122,7 @@ Reads and parses formatted or raw characters from a stream, console, or string b
 | 0 | `ch` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying ch. |
 
 - **Returns:** Number of input items assigned, character read, buffer pointer, or `EOF` (`-1`) on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_ungetch(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -43167,7 +43167,7 @@ Reads and parses formatted or raw characters from a stream, console, or string b
 | 1 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Number of input items assigned, character read, buffer pointer, or `EOF` (`-1`) on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_ungetwc_nolock(0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -43190,7 +43190,7 @@ Reads and parses formatted or raw characters from a stream, console, or string b
 | 0 | `character` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying character. |
 
 - **Returns:** Number of input items assigned, character read, buffer pointer, or `EOF` (`-1`) on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_ungetwch(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -43234,7 +43234,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 0 | `fileName` | `const char*` | `in, opt` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying file name. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `ENOMEM`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `ENOMEM`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_unlink("");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -43279,7 +43279,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 0 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_unlock_file(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -43298,7 +43298,7 @@ Routine `_unlock_locales` in the Universal C Runtime (`ucrtbase.dll`) implements
 - **Signature:** `void __cdecl _unlock_locales()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_unlock_locales(); !res.has_value()) { /* handle load error */ }
 ```
@@ -43364,7 +43364,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 1 | `accessMode` | `std::int32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::int32_t`) controlling access mode behavior. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_waccess(L"", 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -43388,7 +43388,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 1 | `accessMode` | `std::int32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::int32_t`) controlling access mode behavior. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_waccess_s(L"", 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -43411,7 +43411,7 @@ Queries, converts, or formats calendar/wall-clock time or timezone settings.
 | 0 | `tm` | `const std::tm*` | `in` | `8/4B` | Read-only pointer (`const std::tm*`) supplying tm input data. |
 
 - **Returns:** Epoch timestamp, broken-down `tm*`, formatted length, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `ENOMEM`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `ENOMEM`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_wasctime(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -43460,7 +43460,7 @@ Routine `_wassert` in the Universal C Runtime (`ucrtbase.dll`) implements wasser
 | 2 | `line` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying line. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_wassert(L"", L"", 0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -43504,7 +43504,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 1 | `mode` | `std::int32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::int32_t`) controlling mode behavior. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_wchmod(L"", 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -43598,7 +43598,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ucrtbase.
 | 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_wcsdup(L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -43644,7 +43644,7 @@ Converts or classifies single-byte, multibyte (MBCS/UTF-8), UTF-16 (`char16_t`/`
 | 2 | `errorNumber` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying error number. |
 
 - **Returns:** Converted unit count, `(size_t)-1` / `(size_t)-2` on invalid/incomplete sequence, or `errno_t`.
-- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EILSEQ`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_wcserror_s_Ord1904(bufferBuf, 0ULL, 0);
@@ -43698,7 +43698,7 @@ Compares or transforms strings for ordering/collation. In `ucrtbase.dll`, it acc
 | 1 | `string2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string2. |
 
 - **Returns:** `< 0`, `0`, or `> 0` comparison result (or `_NLSCMPERROR` on invalid locale/input).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_wcsicmp(L"", L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -43746,7 +43746,7 @@ Compares or transforms strings for ordering/collation. In `ucrtbase.dll`, it acc
 | 1 | `string2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string2. |
 
 - **Returns:** `< 0`, `0`, or `> 0` comparison result (or `_NLSCMPERROR` on invalid locale/input).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_wcsicoll(L"", L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -43793,7 +43793,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ucrtbase.
 | 0 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_wcslwr(bufferBuf);
@@ -43889,7 +43889,7 @@ Compares or transforms strings for ordering/collation. In `ucrtbase.dll`, it acc
 | 2 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** `< 0`, `0`, or `> 0` comparison result (or `_NLSCMPERROR` on invalid locale/input).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_wcsncoll(L"", L"", 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -43939,7 +43939,7 @@ Compares or transforms strings for ordering/collation. In `ucrtbase.dll`, it acc
 | 2 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** `< 0`, `0`, or `> 0` comparison result (or `_NLSCMPERROR` on invalid locale/input).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_wcsnicmp(L"", L"", 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -43989,7 +43989,7 @@ Compares or transforms strings for ordering/collation. In `ucrtbase.dll`, it acc
 | 2 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** `< 0`, `0`, or `> 0` comparison result (or `_NLSCMPERROR` on invalid locale/input).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_wcsnicoll(L"", L"", 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -44064,7 +44064,7 @@ Transforms, copies, duplicates, or appends string/buffer contents with Annex K r
 | 3 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t destinationBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_wcsnset_s(destinationBuf, 0ULL, wchar_t{}, 0ULL);
@@ -44547,7 +44547,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ucrtbase.
 | 0 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_wcsupr(bufferBuf);
@@ -45042,7 +45042,7 @@ Routine `_wfdopen` in the Universal C Runtime (`ucrtbase.dll`) implements wfdope
 | 1 | `mode` | `const wchar_t*` | `in` | `8/4B` | Bitmask or mode selector (`const wchar_t*`) controlling mode behavior. |
 
 - **Returns:** Character count, status code, pointer, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_wfdopen(0, L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -45266,7 +45266,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 2 | `mode` | `const wchar_t*` | `in` | `8/4B` | Bitmask or mode selector (`const wchar_t*`) controlling mode behavior. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 FILE* streamOut = nullptr;
 const auto res = CbNt::Layers::UcrtBase::Invoke_wfopen_s(&streamOut, L"", L"");
@@ -45342,7 +45342,7 @@ Routine `_wfsopen` in the Universal C Runtime (`ucrtbase.dll`) implements wfsope
 | 2 | `shFlag` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying sh flag. |
 
 - **Returns:** Character count, status code, pointer, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_wfsopen(L"", L"", 0);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -45438,7 +45438,7 @@ Queries or modifies process environment variables. In `ucrtbase.dll`, it accepts
 | 0 | `varName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying var name. |
 
 - **Returns:** Pointer to value string, `0` on success, or `errno_t` / `-1` on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ENOMEM`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ENOMEM`, `ERANGE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_wgetenv(L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -45464,7 +45464,7 @@ Queries or modifies process environment variables. In `ucrtbase.dll`, it accepts
 | 3 | `varName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying var name. |
 
 - **Returns:** Pointer to value string, `0` on success, or `errno_t` / `-1` on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ENOMEM`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ENOMEM`, `ERANGE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::size_t requiredCountVal{};
 wchar_t bufferBuf[64]{};
@@ -45492,7 +45492,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 4 | `str4` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying str4. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     wchar_t bufferBuf[64]{};
 if (auto res = CbNt::Layers::UcrtBase::Invoke_wmakepath(bufferBuf, L"", L"", L"", L""); !res.has_value()) { /* handle load error */ }
@@ -45563,7 +45563,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 0 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_wmktemp(bufferBuf);
@@ -45635,7 +45635,7 @@ Reads, updates, or formats per-thread CRT `errno` / OS `_doserrno` error state.
 | 0 | `errorMessage` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying error message. |
 
 - **Returns:** Pointer to thread-local error variable, message string, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `ENOMEM`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoke_wperror(L""); !res.has_value()) { /* handle load error */ }
 ```
@@ -45658,7 +45658,7 @@ Launches, synchronizes with, or inspects child processes via the CRT.
 | 1 | `mode` | `const wchar_t*` | `in` | `8/4B` | Bitmask or mode selector (`const wchar_t*`) controlling mode behavior. |
 
 - **Returns:** Process handle/exit code, stream pointer, PID, or `-1` on failure.
-- **Possible Error / Status Codes:** `E2BIG`, `EINVAL`, `ENOENT`, `ENOEXEC`, `ENOMEM`, `EACCES`, `EBADF`, `EEXIST`, `EMFILE`, `ENOSPC`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `E2BIG`, `EINVAL`, `ENOENT`, `ENOEXEC`, `ENOMEM`, `EACCES`, `EBADF`, `EEXIST`, `EMFILE`, `ENOSPC`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_wpopen(L"", L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -45702,7 +45702,7 @@ Queries or modifies process environment variables. In `ucrtbase.dll`, it accepts
 | 1 | `value` | `const wchar_t*` | `in, opt` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying value. |
 
 - **Returns:** Pointer to value string, `0` on success, or `errno_t` / `-1` on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ENOMEM`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ENOMEM`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_wputenv_s(L"", L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -45817,7 +45817,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 2 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     wchar_t bufferBuf[64]{};
 if (auto res = CbNt::Layers::UcrtBase::Invoke_wsearchenv(L"", L"", bufferBuf); !res.has_value()) { /* handle load error */ }
@@ -45866,7 +45866,7 @@ Queries, creates, configures, or frees CRT locale state (`_locale_t`).
 | 1 | `locale` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying locale. |
 
 - **Returns:** Locale string/handle, formatting structure pointer, or status integer.
-- **Possible Error / Status Codes:** `EINVAL`, `ENOMEM`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ENOMEM`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invoke_wsetlocale(0, L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -45919,7 +45919,7 @@ Performs low-level POSIX-style CRT file descriptor I/O backed by Win32 file hand
 | 5 | `BSecure` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying b secure. |
 
 - **Returns:** File descriptor, byte count/offset, `0` on success, or `-1` / `errno_t` on failure.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `EEXIST`, `EMFILE`, `ENOSPC`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `EEXIST`, `EMFILE`, `ENOSPC`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
 std::int32_t PFileHandleVal{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_wsopen_dispatch(L"", 0, 0, 0, &PFileHandleVal, 0);
@@ -46173,7 +46173,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 4 | `ext` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for ext. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     wchar_t driveBuf[64]{};
     wchar_t dirBuf[64]{};
@@ -46476,7 +46476,7 @@ Routine `_wtmpnam_s` in the Universal C Runtime (`ucrtbase.dll`) implements wtmp
 | 1 | `bufferCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of buffer count. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invoke_wtmpnam_s(bufferBuf, 0ULL);
@@ -46861,7 +46861,7 @@ Raises `SIGABRT` and immediately terminates the calling process abnormally.
 - **Signature:** `void __cdecl abort()`
 
 - **Returns:** Does not return.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_FATAL_APP_EXIT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invokeabort(); !res.has_value()) { /* handle load error */ }
 ```
@@ -46916,7 +46916,7 @@ Computes the principal inverse cosine of a ratio in the interval from minus one 
 
 - **Internal Behavior / Modes:** With cosine = 1, the function returns 0.; With cosine = 2, the function returns NaN and sets errno to EDOM.; The name is present in the x64 export table and absent under WoW64 on builds 26100 and 26340..
 - **Direct Callees:** `ucrtbase!acosf_internal`
-- **Callers (4 across corpus):** `dwmcore!CExpressionValueStack::Acos`, `dwmcore!`anonymous namespace'::DecomposeMatrix`, `dwmcore!`anonymous namespace'::VectorInsideAngleThreshold`, `dwmcore!acosf_0`
+- **Callers (4 across corpus):** `dwmcore!CExpressionValueStack::Acos`, `` dwmcore!`anonymous namespace'::DecomposeMatrix ``, `` dwmcore!`anonymous namespace'::VectorInsideAngleThreshold ``, `dwmcore!acosf_0`
 - **Signature:** `float __cdecl acosf(float cosine)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -47093,7 +47093,7 @@ Calculates the inverse hyperbolic sine and preserves the sign of zero. Returns t
 | 0 | `hyperbolicSine` | `double` | `in` | `8/8B` | Signed hyperbolic sine to invert. |
 
 - **Returns:** Returns the signed inverse hyperbolic sine. Infinite inputs keep their sign.
-- **Possible Error / Status Codes:** `['Both infinities are valid inputs with signed infinite results. NaN propagates.']`
+- **Status and boundary behavior** Both infinities are valid inputs with signed infinite results. NaN propagates.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeasinh(0.0).value();
 ```
@@ -47114,7 +47114,7 @@ Calculates the inverse hyperbolic sine and preserves the sign of zero. Returns t
 | 0 | `hyperbolicSine` | `float` | `in` | `4/4B` | Signed hyperbolic sine to invert. |
 
 - **Returns:** Returns the signed inverse hyperbolic sine. Infinite inputs keep their sign.
-- **Possible Error / Status Codes:** `['Both infinities are valid inputs with signed infinite results. NaN propagates.']`
+- **Status and boundary behavior** Both infinities are valid inputs with signed infinite results. NaN propagates.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeasinhf(0.0F).value();
 ```
@@ -47135,7 +47135,7 @@ Calculates the inverse hyperbolic sine and preserves the sign of zero. Returns t
 | 0 | `hyperbolicSine` | `double` | `in` | `8/8B` | Signed hyperbolic sine to invert. |
 
 - **Returns:** Returns the signed inverse hyperbolic sine. Infinite inputs keep their sign.
-- **Possible Error / Status Codes:** `['Both infinities are valid inputs with signed infinite results. NaN propagates.']`
+- **Status and boundary behavior** Both infinities are valid inputs with signed infinite results. NaN propagates.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeasinhl(0.0).value();
 ```
@@ -47156,7 +47156,7 @@ Computes the principal inverse tangent of the input ratio. Returns an angle in r
 | 0 | `tangent` | `double` | `in` | `8/8B` | Tangent of the angle to recover. The inverse uses the principal branch. |
 
 - **Returns:** Returns an angle in radians. The magnitude approaches pi over two as the input grows.
-- **Possible Error / Status Codes:** `['An infinite argument approaches the signed half-pi limit and requires no special failure code.']`
+- **Status and boundary behavior** An infinite argument approaches the signed half-pi limit and requires no special failure code.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeatan(0.0).value();
 ```
@@ -47178,7 +47178,7 @@ Uses the signs of both Cartesian coordinates to determine the quadrant of the ve
 | 1 | `horizontal` | `double` | `in` | `8/8B` | Signed horizontal coordinate. A negative coordinate places the vector left of the origin. |
 
 - **Returns:** Returns the signed angle in radians from the positive horizontal axis. The vertical coordinate is the first argument.
-- **Possible Error / Status Codes:** `['A zero horizontal coordinate is valid for a nonzero vertical coordinate. Preserve signs when selecting the quadrant.']`
+- **Status and boundary behavior** A zero horizontal coordinate is valid for a nonzero vertical coordinate. Preserve signs when selecting the quadrant.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeatan2(0.0, 1.0).value();
 ```
@@ -47200,7 +47200,7 @@ Uses the signs of both Cartesian coordinates to determine the quadrant of the ve
 | 1 | `horizontal` | `float` | `in` | `4/4B` | Signed horizontal coordinate. A negative coordinate places the vector left of the origin. |
 
 - **Returns:** Returns the signed angle in radians from the positive horizontal axis. The vertical coordinate is the first argument.
-- **Possible Error / Status Codes:** `['A zero horizontal coordinate is valid for a nonzero vertical coordinate. Preserve signs when selecting the quadrant.']`
+- **Status and boundary behavior** A zero horizontal coordinate is valid for a nonzero vertical coordinate. Preserve signs when selecting the quadrant.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeatan2f(0.0F, 1.0F).value();
 ```
@@ -47221,7 +47221,7 @@ Computes the principal inverse tangent of the input ratio. Returns an angle in r
 | 0 | `tangent` | `float` | `in` | `4/4B` | Tangent of the angle to recover. The inverse uses the principal branch. |
 
 - **Returns:** Returns an angle in radians. The magnitude approaches pi over two as the input grows.
-- **Possible Error / Status Codes:** `['An infinite argument approaches the signed half-pi limit and requires no special failure code.']`
+- **Status and boundary behavior** An infinite argument approaches the signed half-pi limit and requires no special failure code.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeatanf(0.0F).value();
 ```
@@ -47397,7 +47397,7 @@ Performs binary search over a sorted in-memory array using a caller-supplied com
 | 4 | `compareFunction` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing compare function storage. |
 
 - **Returns:** Pointer to a matching element, or `nullptr` if absent.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokebsearch(nullptr, nullptr, 0ULL, 0ULL, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -47425,7 +47425,7 @@ General-purpose C utility routine (sorting, searching, pseudo-random/CSPRNG gene
 | 5 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Computed value, pointer to element, quotient/remainder struct, `errno_t`, or `void`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokebsearch_s(nullptr, nullptr, 0ULL, 0ULL, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -47710,7 +47710,7 @@ Allocates a zero-initialized heap array for `num * size` bytes with multiplicati
 | 1 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 
 - **Returns:** Pointer to zeroed block, or `nullptr` on failure (`errno = ENOMEM`).
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokecalloc(0ULL, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -48052,7 +48052,7 @@ Computes the real cube root, including for negative arguments. Returns a root wi
 | 0 | `radicand` | `double` | `in` | `8/8B` | Number whose root is requested. |
 
 - **Returns:** Returns a root with the sign of the input. An infinite radicand has an infinite root.
-- **Possible Error / Status Codes:** `['Negative finite radicands have real cube roots. The sign does not indicate failure.']`
+- **Status and boundary behavior** Negative finite radicands have real cube roots. The sign does not indicate failure.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokecbrt(8.0).value();
 ```
@@ -48072,7 +48072,7 @@ Computes the real cube root, including for negative arguments. Returns a root wi
 | 0 | `radicand` | `float` | `in` | `4/4B` | Number whose root is requested. |
 
 - **Returns:** Returns a root with the sign of the input. An infinite radicand has an infinite root.
-- **Possible Error / Status Codes:** `['Negative finite radicands have real cube roots. The sign does not indicate failure.']`
+- **Status and boundary behavior** Negative finite radicands have real cube roots. The sign does not indicate failure.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokecbrtf(8.0F).value();
 ```
@@ -48092,7 +48092,7 @@ Computes the real cube root, including for negative arguments. Returns a root wi
 | 0 | `radicand` | `double` | `in` | `8/8B` | Number whose root is requested. |
 
 - **Returns:** Returns a root with the sign of the input. An infinite radicand has an infinite root.
-- **Possible Error / Status Codes:** `['Negative finite radicands have real cube roots. The sign does not indicate failure.']`
+- **Status and boundary behavior** Negative finite radicands have real cube roots. The sign does not indicate failure.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokecbrtl(8.0).value();
 ```
@@ -48241,7 +48241,7 @@ Rounds the argument toward positive infinity. Returns the rounded value in float
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeceil(-2.25).value();
 ```
@@ -48261,7 +48261,7 @@ Rounds the argument toward positive infinity. Returns the rounded value in float
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeceilf(-2.25F).value();
 ```
@@ -48410,7 +48410,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 0 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invokeclearerr(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -48433,7 +48433,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 0 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokeclearerr_s(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -48452,7 +48452,7 @@ Queries, converts, or formats calendar/wall-clock time or timezone settings.
 - **Signature:** `std::int32_t __cdecl clock()`
 
 - **Returns:** Epoch timestamp, broken-down `tm*`, formatted length, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_WX86_EXCEPTION_CONTINUE`, `STATUS_DATATYPE_MISALIGNMENT`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_WX86_EXCEPTION_CONTINUE`, `STATUS_DATATYPE_MISALIGNMENT`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokeclock();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -48663,7 +48663,7 @@ Combines the magnitude of the first operand with the sign of the second. Returns
 | 1 | `signSource` | `double` | `in` | `8/8B` | Supplies the sign bit, even for a signed zero. Its magnitude is ignored. |
 
 - **Returns:** Returns a value with the requested sign, including when the magnitude is zero or infinite.
-- **Possible Error / Status Codes:** `['The sign comes from the second argument even when the magnitude is zero. A negative result is not an error.']`
+- **Status and boundary behavior** The sign comes from the second argument even when the magnitude is zero. A negative result is not an error.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokecopysign(-2.25, 3.0).value();
 ```
@@ -48684,7 +48684,7 @@ Combines the magnitude of the first operand with the sign of the second. Returns
 | 1 | `signSource` | `float` | `in` | `4/4B` | Supplies the sign bit, even for a signed zero. Its magnitude is ignored. |
 
 - **Returns:** Returns a value with the requested sign, including when the magnitude is zero or infinite.
-- **Possible Error / Status Codes:** `['The sign comes from the second argument even when the magnitude is zero. A negative result is not an error.']`
+- **Status and boundary behavior** The sign comes from the second argument even when the magnitude is zero. A negative result is not an error.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokecopysignf(-2.25F, 3.0F).value();
 ```
@@ -48705,7 +48705,7 @@ Combines the magnitude of the first operand with the sign of the second. Returns
 | 1 | `signSource` | `double` | `in` | `8/8B` | Supplies the sign bit, even for a signed zero. Its magnitude is ignored. |
 
 - **Returns:** Returns a value with the requested sign, including when the magnitude is zero or infinite.
-- **Possible Error / Status Codes:** `['The sign comes from the second argument even when the magnitude is zero. A negative result is not an error.']`
+- **Status and boundary behavior** The sign comes from the second argument even when the magnitude is zero. A negative result is not an error.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokecopysignl(-2.25, 3.0).value();
 ```
@@ -48726,7 +48726,7 @@ Computes the cosine of an angle in radians. Returns one for zero. An infinite an
 | 0 | `radians` | `double` | `in` | `8/8B` | Angle measured in radians. |
 
 - **Returns:** Returns one for zero. An infinite angle has no real result and returns NaN.
-- **Possible Error / Status Codes:** `['An infinite angle has no finite trigonometric value. The tested result is NaN.']`
+- **Status and boundary behavior** An infinite angle has no finite trigonometric value. The tested result is NaN.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokecos(0.0).value();
 ```
@@ -48747,7 +48747,7 @@ Computes the cosine of an angle in radians. Returns one for zero. An infinite an
 | 0 | `radians` | `float` | `in` | `4/4B` | Angle measured in radians. |
 
 - **Returns:** Returns one for zero. An infinite angle has no real result and returns NaN.
-- **Possible Error / Status Codes:** `['An infinite angle has no finite trigonometric value. The tested result is NaN.']`
+- **Status and boundary behavior** An infinite angle has no finite trigonometric value. The tested result is NaN.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokecosf(0.0F).value();
 ```
@@ -48768,7 +48768,7 @@ Computes half the sum of the exponential of the argument and its reciprocal. Ret
 | 0 | `value` | `double` | `in` | `8/8B` | Real argument of the hyperbolic cosine. Opposite signs give the same result. |
 
 - **Returns:** Returns one for zero. NaN propagates to the result.
-- **Possible Error / Status Codes:** `['An out-of-range positive result returns HUGE_VAL and sets errno to ERANGE under the default CRT policy.']`
+- **Status and boundary behavior** An out-of-range positive result returns HUGE_VAL and sets errno to ERANGE under the default CRT policy.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokecosh(0.0).value();
 ```
@@ -48788,7 +48788,7 @@ Computes half the sum of the exponential of the argument and its reciprocal. Ret
 | 0 | `value` | `float` | `in` | `4/4B` | Real argument of the hyperbolic cosine. Opposite signs give the same result. |
 
 - **Returns:** Returns one for zero. NaN propagates to the result.
-- **Possible Error / Status Codes:** `['An out-of-range positive result returns HUGE_VAL and sets errno to ERANGE under the default CRT policy.']`
+- **Status and boundary behavior** An out-of-range positive result returns HUGE_VAL and sets errno to ERANGE under the default CRT policy.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokecoshf(0.0F).value();
 ```
@@ -49341,7 +49341,7 @@ Computes the Gauss error function, an odd function with limits of minus one and 
 | 0 | `value` | `double` | `in` | `8/8B` | Signed upper limit of the normalized Gaussian integral starting at zero. |
 
 - **Returns:** Returns the normalized integral from zero to the argument. The sign of zero is preserved.
-- **Possible Error / Status Codes:** `['The limits at the two infinities are 1 and -1. Neither endpoint is a failure sentinel.']`
+- **Status and boundary behavior** The limits at the two infinities are 1 and -1. Neither endpoint is a failure sentinel.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeerf(0.0).value();
 ```
@@ -49361,7 +49361,7 @@ Computes the complement of the Gauss error function directly. Returns one minus 
 | 0 | `value` | `double` | `in` | `8/8B` | Lower limit of the normalized Gaussian tail integral. |
 
 - **Returns:** Returns one minus the error function, avoiding cancellation for large positive arguments.
-- **Possible Error / Status Codes:** `['A large positive argument can give a zero tail. A result of zero alone does not indicate failure.']`
+- **Status and boundary behavior** A large positive argument can give a zero tail. A result of zero alone does not indicate failure.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeerfc(0.0).value();
 ```
@@ -49381,7 +49381,7 @@ Computes the complement of the Gauss error function directly. Returns one minus 
 | 0 | `value` | `float` | `in` | `4/4B` | Lower limit of the normalized Gaussian tail integral. |
 
 - **Returns:** Returns one minus the error function, avoiding cancellation for large positive arguments.
-- **Possible Error / Status Codes:** `['A large positive argument can give a zero tail. A result of zero alone does not indicate failure.']`
+- **Status and boundary behavior** A large positive argument can give a zero tail. A result of zero alone does not indicate failure.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeerfcf(0.0F).value();
 ```
@@ -49401,7 +49401,7 @@ Computes the complement of the Gauss error function directly. Returns one minus 
 | 0 | `value` | `double` | `in` | `8/8B` | Lower limit of the normalized Gaussian tail integral. |
 
 - **Returns:** Returns one minus the error function, avoiding cancellation for large positive arguments.
-- **Possible Error / Status Codes:** `['A large positive argument can give a zero tail. A result of zero alone does not indicate failure.']`
+- **Status and boundary behavior** A large positive argument can give a zero tail. A result of zero alone does not indicate failure.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeerfcl(0.0).value();
 ```
@@ -49422,7 +49422,7 @@ Computes the Gauss error function, an odd function with limits of minus one and 
 | 0 | `value` | `float` | `in` | `4/4B` | Signed upper limit of the normalized Gaussian integral starting at zero. |
 
 - **Returns:** Returns the normalized integral from zero to the argument. The sign of zero is preserved.
-- **Possible Error / Status Codes:** `['The limits at the two infinities are 1 and -1. Neither endpoint is a failure sentinel.']`
+- **Status and boundary behavior** The limits at the two infinities are 1 and -1. Neither endpoint is a failure sentinel.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeerff(0.0F).value();
 ```
@@ -49443,7 +49443,7 @@ Computes the Gauss error function, an odd function with limits of minus one and 
 | 0 | `value` | `double` | `in` | `8/8B` | Signed upper limit of the normalized Gaussian integral starting at zero. |
 
 - **Returns:** Returns the normalized integral from zero to the argument. The sign of zero is preserved.
-- **Possible Error / Status Codes:** `['The limits at the two infinities are 1 and -1. Neither endpoint is a failure sentinel.']`
+- **Status and boundary behavior** The limits at the two infinities are 1 and -1. Neither endpoint is a failure sentinel.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeerfl(0.0).value();
 ```
@@ -49484,7 +49484,7 @@ Computes the natural exponential of the argument. Returns e raised to the argume
 | 0 | `exponent` | `double` | `in` | `8/8B` | Exponent applied to the natural base e. |
 
 - **Returns:** Returns e raised to the argument. Negative infinity maps to positive zero.
-- **Possible Error / Status Codes:** `['Large positive exponents may overflow. The zero result at negative infinity is the limiting value.']`
+- **Status and boundary behavior** Large positive exponents may overflow. The zero result at negative infinity is the limiting value.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeexp(0.0).value();
 ```
@@ -49505,7 +49505,7 @@ Computes a power of two from a real exponent. Returns two raised to the exponent
 | 0 | `exponent` | `double` | `in` | `8/8B` | Exponent applied to two. |
 
 - **Returns:** Returns two raised to the exponent. A negative exponent gives a reciprocal power.
-- **Possible Error / Status Codes:** `['Large positive exponents may overflow. The zero result at negative infinity is the limiting value.']`
+- **Status and boundary behavior** Large positive exponents may overflow. The zero result at negative infinity is the limiting value.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeexp2(4.0).value();
 ```
@@ -49525,7 +49525,7 @@ Computes a power of two from a real exponent. Returns two raised to the exponent
 | 0 | `exponent` | `float` | `in` | `4/4B` | Exponent applied to two. |
 
 - **Returns:** Returns two raised to the exponent. A negative exponent gives a reciprocal power.
-- **Possible Error / Status Codes:** `['Large positive exponents may overflow. The zero result at negative infinity is the limiting value.']`
+- **Status and boundary behavior** Large positive exponents may overflow. The zero result at negative infinity is the limiting value.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeexp2f(4.0F).value();
 ```
@@ -49546,7 +49546,7 @@ Computes a power of two from a real exponent. Returns two raised to the exponent
 | 0 | `exponent` | `double` | `in` | `8/8B` | Exponent applied to two. |
 
 - **Returns:** Returns two raised to the exponent. A negative exponent gives a reciprocal power.
-- **Possible Error / Status Codes:** `['Large positive exponents may overflow. The zero result at negative infinity is the limiting value.']`
+- **Status and boundary behavior** Large positive exponents may overflow. The zero result at negative infinity is the limiting value.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeexp2l(4.0).value();
 ```
@@ -49567,7 +49567,7 @@ Computes the natural exponential of the argument. Returns e raised to the argume
 | 0 | `exponent` | `float` | `in` | `4/4B` | Exponent applied to the natural base e. |
 
 - **Returns:** Returns e raised to the argument. Negative infinity maps to positive zero.
-- **Possible Error / Status Codes:** `['Large positive exponents may overflow. The zero result at negative infinity is the limiting value.']`
+- **Status and boundary behavior** Large positive exponents may overflow. The zero result at negative infinity is the limiting value.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeexpf(0.0F).value();
 ```
@@ -49588,7 +49588,7 @@ Evaluates the natural exponential minus one without subtracting nearly equal val
 | 0 | `exponent` | `double` | `in` | `8/8B` | Exponent applied to the natural base e. |
 
 - **Returns:** Returns the exponential difference. At negative infinity the result approaches minus one.
-- **Possible Error / Status Codes:** `['A large positive exponent may overflow. The limiting result at negative infinity is -1.']`
+- **Status and boundary behavior** A large positive exponent may overflow. The limiting result at negative infinity is -1.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeexpm1(0.0).value();
 ```
@@ -49608,7 +49608,7 @@ Evaluates the natural exponential minus one without subtracting nearly equal val
 | 0 | `exponent` | `float` | `in` | `4/4B` | Exponent applied to the natural base e. |
 
 - **Returns:** Returns the exponential difference. At negative infinity the result approaches minus one.
-- **Possible Error / Status Codes:** `['A large positive exponent may overflow. The limiting result at negative infinity is -1.']`
+- **Status and boundary behavior** A large positive exponent may overflow. The limiting result at negative infinity is -1.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeexpm1f(0.0F).value();
 ```
@@ -49629,7 +49629,7 @@ Evaluates the natural exponential minus one without subtracting nearly equal val
 | 0 | `exponent` | `double` | `in` | `8/8B` | Exponent applied to the natural base e. |
 
 - **Returns:** Returns the exponential difference. At negative infinity the result approaches minus one.
-- **Possible Error / Status Codes:** `['A large positive exponent may overflow. The limiting result at negative infinity is -1.']`
+- **Status and boundary behavior** A large positive exponent may overflow. The limiting result at negative infinity is -1.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeexpm1l(0.0).value();
 ```
@@ -49649,7 +49649,7 @@ Clears the sign of a floating-point number without changing its magnitude. Retur
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the magnitude. Negative zero becomes positive zero and negative infinity becomes positive infinity.
-- **Possible Error / Status Codes:** `['Both signs of zero give positive zero. A NaN input still gives a NaN.']`
+- **Status and boundary behavior** Both signs of zero give positive zero. A NaN input still gives a NaN.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokefabs(-7.25).value();
 ```
@@ -49691,7 +49691,7 @@ Calculates the positive part of the difference between two values. Returns the d
 | 1 | `subtrahend` | `double` | `in` | `8/8B` | Amount subtracted. A larger value makes the positive difference zero. |
 
 - **Returns:** Returns the difference when the first value is larger and positive zero otherwise. A NaN operand propagates.
-- **Possible Error / Status Codes:** `['A nonpositive difference is clamped to positive zero. That result is valid.']`
+- **Status and boundary behavior** A nonpositive difference is clamped to positive zero. That result is valid.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokefdim(7.0, 2.0).value();
 ```
@@ -49711,7 +49711,7 @@ Calculates the positive part of the difference between two values. Returns the d
 | 1 | `subtrahend` | `float` | `in` | `4/4B` | Amount subtracted. A larger value makes the positive difference zero. |
 
 - **Returns:** Returns the difference when the first value is larger and positive zero otherwise. A NaN operand propagates.
-- **Possible Error / Status Codes:** `['A nonpositive difference is clamped to positive zero. That result is valid.']`
+- **Status and boundary behavior** A nonpositive difference is clamped to positive zero. That result is valid.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokefdimf(7.0F, 2.0F).value();
 ```
@@ -49731,7 +49731,7 @@ Calculates the positive part of the difference between two values. Returns the d
 | 1 | `subtrahend` | `double` | `in` | `8/8B` | Amount subtracted. A larger value makes the positive difference zero. |
 
 - **Returns:** Returns the difference when the first value is larger and positive zero otherwise. A NaN operand propagates.
-- **Possible Error / Status Codes:** `['A nonpositive difference is clamped to positive zero. That result is valid.']`
+- **Status and boundary behavior** A nonpositive difference is clamped to positive zero. That result is valid.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokefdiml(7.0, 2.0).value();
 ```
@@ -49826,7 +49826,7 @@ Queries or configures IEEE-754 floating-point environment, rounding mode, except
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~20 decompiled lines.
 - **Direct Callees:** `ucrtbase!fegetenv`, `ucrtbase!fesetenv`, `ucrtbase!_clearfp`
-- **Callers (2 across corpus):** `ucrtbase!__acrt_fltout`, `ucrtbase!`anonymous namespace'::scoped_fp_state_reset::scoped`
+- **Callers (2 across corpus):** `ucrtbase!__acrt_fltout`, `` ucrtbase!`anonymous namespace'::scoped_fp_state_reset::scoped ``
 - **Signature:** `std::int32_t __cdecl feholdexcept(std::fenv_t* env)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -49857,7 +49857,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 0 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokefeof(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -49880,7 +49880,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 0 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokeferror(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -50013,7 +50013,7 @@ Reads and parses formatted or raw characters from a stream, console, or string b
 | 0 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Number of input items assigned, character read, buffer pointer, or `EOF` (`-1`) on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokefgetc(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -50037,7 +50037,7 @@ Reads and parses formatted or raw characters from a stream, console, or string b
 | 1 | `position` | `std::int64_t*` | `in` | `8/4B` | Pointer (`std::int64_t*`) referencing position storage. |
 
 - **Returns:** Number of input items assigned, character read, buffer pointer, or `EOF` (`-1`) on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::int64_t positionVal{};
 const auto res = CbNt::Layers::UcrtBase::Invokefgetpos(nullptr, &positionVal);
@@ -50063,7 +50063,7 @@ Reads and parses formatted or raw characters from a stream, console, or string b
 | 2 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Number of input items assigned, character read, buffer pointer, or `EOF` (`-1`) on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 char bufferBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invokefgets(bufferBuf, 0, nullptr);
@@ -50088,7 +50088,7 @@ Reads and parses formatted or raw characters from a stream, console, or string b
 | 0 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Number of input items assigned, character read, buffer pointer, or `EOF` (`-1`) on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `EEXIST`, `EMFILE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `EEXIST`, `EMFILE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokefgetwc(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -50113,7 +50113,7 @@ Reads and parses formatted or raw characters from a stream, console, or string b
 | 2 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Number of input items assigned, character read, buffer pointer, or `EOF` (`-1`) on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invokefgetws(bufferBuf, 0, nullptr);
@@ -50135,7 +50135,7 @@ Rounds the argument toward negative infinity. Returns the rounded value in float
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokefloor(-2.25).value();
 ```
@@ -50155,7 +50155,7 @@ Rounds the argument toward negative infinity. Returns the rounded value in float
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokefloorf(-2.25F).value();
 ```
@@ -50178,7 +50178,7 @@ Multiplies the first two arguments and adds the third with a single rounding ste
 | 2 | `addend` | `double` | `in` | `8/8B` | Signed value added to the unrounded product. |
 
 - **Returns:** Returns the fused multiply-add result. An infinite operand multiplied by zero is invalid.
-- **Possible Error / Status Codes:** `['An infinite operand multiplied by zero produces an invalid product and a NaN result.']`
+- **Status and boundary behavior** An infinite operand multiplied by zero produces an invalid product and a NaN result.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokefma(2.0, 3.0, 4.0).value();
 ```
@@ -50201,7 +50201,7 @@ Multiplies the first two arguments and adds the third with a single rounding ste
 | 2 | `addend` | `float` | `in` | `4/4B` | Signed value added to the unrounded product. |
 
 - **Returns:** Returns the fused multiply-add result. An infinite operand multiplied by zero is invalid.
-- **Possible Error / Status Codes:** `['An infinite operand multiplied by zero produces an invalid product and a NaN result.']`
+- **Status and boundary behavior** An infinite operand multiplied by zero produces an invalid product and a NaN result.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokefmaf(2.0F, 3.0F, 4.0F).value();
 ```
@@ -50224,7 +50224,7 @@ Multiplies the first two arguments and adds the third with a single rounding ste
 | 2 | `addend` | `double` | `in` | `8/8B` | Signed value added to the unrounded product. |
 
 - **Returns:** Returns the fused multiply-add result. An infinite operand multiplied by zero is invalid.
-- **Possible Error / Status Codes:** `['An infinite operand multiplied by zero produces an invalid product and a NaN result.']`
+- **Status and boundary behavior** An infinite operand multiplied by zero produces an invalid product and a NaN result.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokefmal(2.0, 3.0, 4.0).value();
 ```
@@ -50245,7 +50245,7 @@ Selects the larger of the two numeric operands. Returns the numeric operand when
 | 1 | `second` | `double` | `in` | `8/8B` | Right operand of the comparison. |
 
 - **Returns:** Returns the numeric operand when only the other operand is NaN. Two numeric operands are compared by value.
-- **Possible Error / Status Codes:** `['A single NaN operand leaves the numeric operand as the result. Do not treat it as a comparison failure.']`
+- **Status and boundary behavior** A single NaN operand leaves the numeric operand as the result. Do not treat it as a comparison failure.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokefmax(7.0, 2.0).value();
 ```
@@ -50266,7 +50266,7 @@ Selects the larger of the two numeric operands. Returns the numeric operand when
 | 1 | `second` | `float` | `in` | `4/4B` | Right operand of the comparison. |
 
 - **Returns:** Returns the numeric operand when only the other operand is NaN. Two numeric operands are compared by value.
-- **Possible Error / Status Codes:** `['A single NaN operand leaves the numeric operand as the result. Do not treat it as a comparison failure.']`
+- **Status and boundary behavior** A single NaN operand leaves the numeric operand as the result. Do not treat it as a comparison failure.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokefmaxf(7.0F, 2.0F).value();
 ```
@@ -50286,7 +50286,7 @@ Selects the larger of the two numeric operands. Returns the numeric operand when
 | 1 | `second` | `double` | `in` | `8/8B` | Right operand of the comparison. |
 
 - **Returns:** Returns the numeric operand when only the other operand is NaN. Two numeric operands are compared by value.
-- **Possible Error / Status Codes:** `['A single NaN operand leaves the numeric operand as the result. Do not treat it as a comparison failure.']`
+- **Status and boundary behavior** A single NaN operand leaves the numeric operand as the result. Do not treat it as a comparison failure.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokefmaxl(7.0, 2.0).value();
 ```
@@ -50306,7 +50306,7 @@ Selects the smaller of the two numeric operands. Returns the numeric operand whe
 | 1 | `second` | `double` | `in` | `8/8B` | Right operand of the comparison. |
 
 - **Returns:** Returns the numeric operand when only the other operand is NaN. Two numeric operands are compared by value.
-- **Possible Error / Status Codes:** `['A single NaN operand leaves the numeric operand as the result. Do not treat it as a comparison failure.']`
+- **Status and boundary behavior** A single NaN operand leaves the numeric operand as the result. Do not treat it as a comparison failure.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokefmin(7.0, 2.0).value();
 ```
@@ -50327,7 +50327,7 @@ Selects the smaller of the two numeric operands. Returns the numeric operand whe
 | 1 | `second` | `float` | `in` | `4/4B` | Right operand of the comparison. |
 
 - **Returns:** Returns the numeric operand when only the other operand is NaN. Two numeric operands are compared by value.
-- **Possible Error / Status Codes:** `['A single NaN operand leaves the numeric operand as the result. Do not treat it as a comparison failure.']`
+- **Status and boundary behavior** A single NaN operand leaves the numeric operand as the result. Do not treat it as a comparison failure.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokefminf(7.0F, 2.0F).value();
 ```
@@ -50347,7 +50347,7 @@ Selects the smaller of the two numeric operands. Returns the numeric operand whe
 | 1 | `second` | `double` | `in` | `8/8B` | Right operand of the comparison. |
 
 - **Returns:** Returns the numeric operand when only the other operand is NaN. Two numeric operands are compared by value.
-- **Possible Error / Status Codes:** `['A single NaN operand leaves the numeric operand as the result. Do not treat it as a comparison failure.']`
+- **Status and boundary behavior** A single NaN operand leaves the numeric operand as the result. Do not treat it as a comparison failure.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokefminl(7.0, 2.0).value();
 ```
@@ -50439,7 +50439,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 2 | `mode` | `const char*` | `in` | `8/4B` | Bitmask or mode selector (`const char*`) controlling mode behavior. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 FILE* streamOut = nullptr;
 const auto res = CbNt::Layers::UcrtBase::Invokefopen_s(&streamOut, "", "");
@@ -50559,7 +50559,7 @@ Reads binary items from a buffered `FILE*` stream into memory (backed by `_read`
 | 3 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Number of complete items read (less than requested on EOF or error).
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokefread(nullptr, 0ULL, 0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -50587,7 +50587,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 4 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokefread_s(nullptr, 0ULL, 0ULL, 0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -50602,7 +50602,7 @@ Releases a heap memory block previously returned by `malloc`, `calloc`, or `real
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!_free_base`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Callers (3,225 across corpus):** `concrt140!Concurrency::details::_MallocaArrayHolder<...>::~_Ma`, `concrt140!operator delete`, `concrt140!Concurrency::details::_MallocaArrayHolder<...>::`vec`, `concrt140!Concurrency::details::_MallocaArrayHolder<...>::`sca`, `concrt140!Concurrency::details::ResourceManager::DetermineTopo`
+- **Callers (3,225 across corpus):** `concrt140!Concurrency::details::_MallocaArrayHolder<...>::~_Ma`, `concrt140!operator delete`, `` concrt140!Concurrency::details::_MallocaArrayHolder<...>::`vec ``, `` concrt140!Concurrency::details::_MallocaArrayHolder<...>::`sca ``, `concrt140!Concurrency::details::ResourceManager::DetermineTopo`
 - **Signature:** `void __cdecl free(void* block)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -50610,7 +50610,7 @@ Releases a heap memory block previously returned by `malloc`, `calloc`, or `real
 | 0 | `block` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing block storage. |
 
 - **Returns:** None (`void`).
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invokefree(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -50683,7 +50683,7 @@ Splits a floating-point number into a signed binary fraction and an integer expo
 | 1 | `exponent` | `std::int32_t*` | `out` | `8/4B` | Receives the signed binary exponent. The fraction and this exponent reconstruct the original value. |
 
 - **Returns:** Returns the fraction and writes the exponent. Multiplying the fraction by two raised to that exponent reconstructs the input.
-- **Possible Error / Status Codes:** `['A null exponent output invokes the invalid parameter handler. If execution continues, the result is zero and errno is EINVAL.']`
+- **Status and boundary behavior** A null exponent output invokes the invalid parameter handler. If execution continues, the result is zero and errno is EINVAL.
 ```cpp
 std::int32_t exponent{};
 const auto result = CbNt::Layers::UcrtBase::Invokefrexp(12.0, &exponent).value();
@@ -50731,7 +50731,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 1 | `position` | `const std::int64_t*` | `in` | `8/4B` | Read-only pointer (`const std::int64_t*`) supplying position input data. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokefsetpos(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -50768,7 +50768,7 @@ Writes binary items from memory into a buffered `FILE*` stream (backed by `_writ
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `EnterCriticalSection`
 - **Direct Callees:** `ucrtbase!__crt_seh_guarded_call<unsigned __int64>::operator()<<la`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`, `ucrtbase!_invalid_parameter_internal`
-- **Callers (11 across corpus):** `dbgeng!std::basic_filebuf<unsigned short,std::char_traits<.`, `dxilconv!`llvm::PMTopLevelManager::schedulePass'::`2'::direct`, `dxilconv!fwrite_0`, `mfc140!CStdioFile::Write`, `mfc140u!CStdioFile::Write`
+- **Callers (11 across corpus):** `dbgeng!std::basic_filebuf<unsigned short,std::char_traits<.`, `` dxilconv!`llvm::PMTopLevelManager::schedulePass'::`2'::direct ``, `dxilconv!fwrite_0`, `mfc140!CStdioFile::Write`, `mfc140u!CStdioFile::Write`
 - **Signature:** `std::size_t __cdecl fwrite(const void* buffer, std::size_t elementSize, std::size_t elementCount, FILE* stream)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -50803,7 +50803,7 @@ Routine `getc` in the Universal C Runtime (`ucrtbase.dll`) implements getc; invo
 | 0 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokegetc(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -50821,7 +50821,7 @@ Reads and parses formatted or raw characters from a stream, console, or string b
 - **Signature:** `std::int32_t __cdecl getchar()`
 
 - **Returns:** Number of input items assigned, character read, buffer pointer, or `EOF` (`-1`) on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokegetchar();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -50844,7 +50844,7 @@ Queries or modifies process environment variables. In `ucrtbase.dll`, it accepts
 | 0 | `varName` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying var name. |
 
 - **Returns:** Pointer to value string, `0` on success, or `errno_t` / `-1` on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ENOMEM`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ENOMEM`, `ERANGE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokegetenv("");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -50870,7 +50870,7 @@ Queries or modifies process environment variables. In `ucrtbase.dll`, it accepts
 | 3 | `varName` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying var name. |
 
 - **Returns:** Pointer to value string, `0` on success, or `errno_t` / `-1` on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ENOMEM`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ENOMEM`, `ERANGE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::size_t requiredCountVal{};
 char bufferBuf[64]{};
@@ -50942,7 +50942,7 @@ Routine `getwc` in the Universal C Runtime (`ucrtbase.dll`) implements getwc; in
 | 0 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Returns `std::uint16_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `EEXIST`, `EMFILE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `EEXIST`, `EMFILE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokegetwc(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -50960,7 +50960,7 @@ Reads and parses formatted or raw characters from a stream, console, or string b
 - **Signature:** `std::uint16_t __cdecl getwchar()`
 
 - **Returns:** Number of input items assigned, character read, buffer pointer, or `EOF` (`-1`) on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `EEXIST`, `EMFILE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `EEXIST`, `EMFILE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokegetwchar();
 if (res.has_value()) { /* consume *res */ }
@@ -50983,7 +50983,7 @@ Computes the length of a right triangle's hypotenuse from its two signed legs. R
 | 1 | `secondLeg` | `double` | `in` | `8/8B` | Displacement perpendicular to the first leg. |
 
 - **Returns:** Returns a nonnegative length. Changing a leg's sign leaves the distance unchanged.
-- **Possible Error / Status Codes:** `["When the length exceeds the result type's range, the default CRT returns infinity and sets errno to ERANGE."]`
+- **Status and boundary behavior** When the length exceeds the result type's range, the default CRT returns infinity and sets errno to ERANGE.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokehypot(3.0, 4.0).value();
 ```
@@ -51004,7 +51004,7 @@ Extracts the unbiased binary exponent as an integer. Finite nonzero values yield
 | 0 | `number` | `double` | `in` | `8/8B` | Floating-point value from which to extract the unbiased binary exponent. |
 
 - **Returns:** Finite nonzero values yield the exponent of their magnitude. A zero operand yields FP_ILOGB0.
-- **Possible Error / Status Codes:** `['Zero gives FP_ILOGB0, which is not an ordinary unbiased exponent.']`
+- **Status and boundary behavior** Zero gives FP_ILOGB0, which is not an ordinary unbiased exponent.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeilogb(8.0).value();
 ```
@@ -51025,7 +51025,7 @@ Extracts the unbiased binary exponent as an integer. Finite nonzero values yield
 | 0 | `number` | `float` | `in` | `4/4B` | Floating-point value from which to extract the unbiased binary exponent. |
 
 - **Returns:** Finite nonzero values yield the exponent of their magnitude. A zero operand yields FP_ILOGB0.
-- **Possible Error / Status Codes:** `['Zero gives FP_ILOGB0, which is not an ordinary unbiased exponent.']`
+- **Status and boundary behavior** Zero gives FP_ILOGB0, which is not an ordinary unbiased exponent.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeilogbf(8.0F).value();
 ```
@@ -51045,7 +51045,7 @@ Extracts the unbiased binary exponent as an integer. Finite nonzero values yield
 | 0 | `number` | `double` | `in` | `8/8B` | Floating-point value from which to extract the unbiased binary exponent. |
 
 - **Returns:** Finite nonzero values yield the exponent of their magnitude. A zero operand yields FP_ILOGB0.
-- **Possible Error / Status Codes:** `['Zero gives FP_ILOGB0, which is not an ordinary unbiased exponent.']`
+- **Status and boundary behavior** Zero gives FP_ILOGB0, which is not an ordinary unbiased exponent.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeilogbl(8.0).value();
 ```
@@ -51124,7 +51124,7 @@ Tests whether the narrow character is a letter or a decimal digit. Returns a non
 - **Observed behavior:** The numerical examples describe calls to the exported function on Windows build 26340. Header macros and other CRT implementations can differ.
 - **Internal Behavior / Modes:** On build 26340 in the C locale, character=65 produced 1.; On build 26340 in the C locale, character=98 produced 2.; On build 26340 in the C locale, character=48 produced 4.; On build 26340 in the C locale, character=33 produced 0.; On build 26340 in the C locale, character=95 produced 0.; On build 26340 in the C locale, character=32 produced 0.; On build 26340 in the C locale, character=9 produced 0.; On build 26340 in the C locale, character=10 produced 0.; On build 26340 in the C locale, character=0 produced 0.; On build 26340 in the C locale, character=127 produced 0.; On build 26340 in the C locale, character=70 produced 1.; On build 26340 in the C locale, character=113 produced 2..
 - **Direct Callees:** `ucrtbase!__acrt_getptd`, `ucrtbase!__crt_state_management::get_current_state_index`, `ucrtbase!__acrt_update_thread_locale_data`, `ucrtbase!_isctype_l`
-- **Callers (9 across corpus):** `dbgeng!NormalizeSettingsName`, `dxilconv!llvm::Comdat::print`, `dxilconv!PrintLLVMName_0`, `dxilconv!`anonymous namespace'::AssemblyWriter::printTypeIden`, `dxilconv!`anonymous namespace'::TypePrinting::print`, `dxilconv!isalnum_0`
+- **Callers (9 across corpus):** `dbgeng!NormalizeSettingsName`, `dxilconv!llvm::Comdat::print`, `dxilconv!PrintLLVMName_0`, `` dxilconv!`anonymous namespace'::AssemblyWriter::printTypeIden ``, `` dxilconv!`anonymous namespace'::TypePrinting::print ``, `dxilconv!isalnum_0`
 - **Signature:** `int __cdecl isalnum(int character)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -51742,7 +51742,7 @@ Scales a significand by an integer power of two. Returns the scaled value. A neg
 | 1 | `exponent` | `std::int32_t` | `in` | `4/4B` | Signed power of two by which to scale the significand. |
 
 - **Returns:** Returns the scaled value. A negative exponent divides by the corresponding power of two and a signed zero retains its sign.
-- **Possible Error / Status Codes:** `['A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.']`
+- **Status and boundary behavior** A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeldexp(1.5, 3).value();
 ```
@@ -51785,7 +51785,7 @@ Computes the natural logarithm of the absolute value of the gamma function. Retu
 | 0 | `value` | `double` | `in` | `8/8B` | Argument of the gamma function whose absolute value is used in the logarithm. |
 
 - **Returns:** Returns zero at one and two. Positive infinity maps to positive infinity.
-- **Possible Error / Status Codes:** `['The gamma function has poles at zero and negative integers. Its log magnitude is not finite there.']`
+- **Status and boundary behavior** The gamma function has poles at zero and negative integers. Its log magnitude is not finite there.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokelgamma(1.0).value();
 ```
@@ -51806,7 +51806,7 @@ Computes the natural logarithm of the absolute value of the gamma function. Retu
 | 0 | `value` | `float` | `in` | `4/4B` | Argument of the gamma function whose absolute value is used in the logarithm. |
 
 - **Returns:** Returns zero at one and two. Positive infinity maps to positive infinity.
-- **Possible Error / Status Codes:** `['The gamma function has poles at zero and negative integers. Its log magnitude is not finite there.']`
+- **Status and boundary behavior** The gamma function has poles at zero and negative integers. Its log magnitude is not finite there.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokelgammaf(1.0F).value();
 ```
@@ -51827,7 +51827,7 @@ Computes the natural logarithm of the absolute value of the gamma function. Retu
 | 0 | `value` | `double` | `in` | `8/8B` | Argument of the gamma function whose absolute value is used in the logarithm. |
 
 - **Returns:** Returns zero at one and two. Positive infinity maps to positive infinity.
-- **Possible Error / Status Codes:** `['The gamma function has poles at zero and negative integers. Its log magnitude is not finite there.']`
+- **Status and boundary behavior** The gamma function has poles at zero and negative integers. Its log magnitude is not finite there.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokelgammal(1.0).value();
 ```
@@ -51888,7 +51888,7 @@ Rounds the floating-point argument to an integer using the current rounding dire
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokellrint(-2.25).value();
 ```
@@ -51908,7 +51908,7 @@ Rounds the floating-point argument to an integer using the current rounding dire
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokellrintf(-2.25F).value();
 ```
@@ -51928,7 +51928,7 @@ Rounds the floating-point argument to an integer using the current rounding dire
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokellrintl(-2.25).value();
 ```
@@ -51948,7 +51948,7 @@ Rounds the floating-point argument to an integer with halfway cases away from ze
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokellround(-2.25).value();
 ```
@@ -51968,7 +51968,7 @@ Rounds the floating-point argument to an integer with halfway cases away from ze
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokellroundf(-2.25F).value();
 ```
@@ -51988,7 +51988,7 @@ Rounds the floating-point argument to an integer with halfway cases away from ze
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokellroundl(-2.25).value();
 ```
@@ -52212,7 +52212,7 @@ Extracts the unbiased binary exponent of the magnitude of a floating-point value
 | 0 | `number` | `double` | `in` | `8/8B` | Floating-point value from which to extract the unbiased binary exponent. |
 
 - **Returns:** Returns the exponent as a floating-point value. The sign of a nonzero finite operand is ignored.
-- **Possible Error / Status Codes:** `['Zero has no finite binary exponent. Treat a nonfinite exponent separately from ordinary finite results.']`
+- **Status and boundary behavior** Zero has no finite binary exponent. Treat a nonfinite exponent separately from ordinary finite results.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokelogb(8.0).value();
 ```
@@ -52232,7 +52232,7 @@ Extracts the unbiased binary exponent of the magnitude of a floating-point value
 | 0 | `number` | `float` | `in` | `4/4B` | Floating-point value from which to extract the unbiased binary exponent. |
 
 - **Returns:** Returns the exponent as a floating-point value. The sign of a nonzero finite operand is ignored.
-- **Possible Error / Status Codes:** `['Zero has no finite binary exponent. Treat a nonfinite exponent separately from ordinary finite results.']`
+- **Status and boundary behavior** Zero has no finite binary exponent. Treat a nonfinite exponent separately from ordinary finite results.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokelogbf(8.0F).value();
 ```
@@ -52252,7 +52252,7 @@ Extracts the unbiased binary exponent of the magnitude of a floating-point value
 | 0 | `number` | `double` | `in` | `8/8B` | Floating-point value from which to extract the unbiased binary exponent. |
 
 - **Returns:** Returns the exponent as a floating-point value. The sign of a nonzero finite operand is ignored.
-- **Possible Error / Status Codes:** `['Zero has no finite binary exponent. Treat a nonfinite exponent separately from ordinary finite results.']`
+- **Status and boundary behavior** Zero has no finite binary exponent. Treat a nonfinite exponent separately from ordinary finite results.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokelogbl(8.0).value();
 ```
@@ -52315,7 +52315,7 @@ Rounds the floating-point argument to an integer using the current rounding dire
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokelrint(-2.25).value();
 ```
@@ -52335,7 +52335,7 @@ Rounds the floating-point argument to an integer using the current rounding dire
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokelrintf(-2.25F).value();
 ```
@@ -52355,7 +52355,7 @@ Rounds the floating-point argument to an integer using the current rounding dire
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokelrintl(-2.25).value();
 ```
@@ -52375,7 +52375,7 @@ Rounds the floating-point argument to an integer with halfway cases away from ze
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokelround(-2.25).value();
 ```
@@ -52395,7 +52395,7 @@ Rounds the floating-point argument to an integer with halfway cases away from ze
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokelroundf(-2.25F).value();
 ```
@@ -52415,7 +52415,7 @@ Rounds the floating-point argument to an integer with halfway cases away from ze
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the integer result. The test uses the nearest-even environment and values in the representable range.
-- **Possible Error / Status Codes:** `['NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.']`
+- **Status and boundary behavior** NaN, infinity and rounded results outside the destination range cannot be represented as a valid signed integer.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokelroundl(-2.25).value();
 ```
@@ -52437,7 +52437,7 @@ Allocates an uninitialized heap memory block of the requested byte size from the
 | 0 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 
 - **Returns:** Pointer to allocated block, or `nullptr` on failure (`errno = ENOMEM`).
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokemalloc(0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -52794,7 +52794,7 @@ Copies bytes between non-overlapping buffers with destination-capacity and null-
 | 3 | `count2` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of count2. |
 
 - **Returns:** Returns `0` on success, or an `errno_t` (`EINVAL`, `ERANGE`).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokememcpy_s(nullptr, 0ULL, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -52843,7 +52843,7 @@ Routine `memmove_s` in the Universal C Runtime (`ucrtbase.dll`) implements memmo
 | 3 | `count2` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of count2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokememmove_s(nullptr, 0ULL, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -52888,7 +52888,7 @@ Splits a value into an integral part and a signed fractional part. Returns the f
 | 1 | `integralPart` | `double*` | `out` | `8/4B` | Receives the integral part, truncated toward zero and represented in the input precision. |
 
 - **Returns:** Returns the fractional part and stores the integral part in the output. Both parts preserve the input sign.
-- **Possible Error / Status Codes:** `['The integral output requires writable storage even when the fractional result is zero.']`
+- **Status and boundary behavior** The integral output requires writable storage even when the fractional result is zero.
 ```cpp
 double integralPart{};
 const auto result = CbNt::Layers::UcrtBase::Invokemodf(4.25, &integralPart).value();
@@ -52910,7 +52910,7 @@ Splits a value into an integral part and a signed fractional part. Returns the f
 | 1 | `integralPart` | `float*` | `out` | `8/4B` | Receives the integral part, truncated toward zero and represented in the input precision. |
 
 - **Returns:** Returns the fractional part and stores the integral part in the output. Both parts preserve the input sign.
-- **Possible Error / Status Codes:** `['The integral output requires writable storage even when the fractional result is zero.']`
+- **Status and boundary behavior** The integral output requires writable storage even when the fractional result is zero.
 ```cpp
 float integralPart{};
 const auto result = CbNt::Layers::UcrtBase::Invokemodff(4.25F, &integralPart).value();
@@ -52931,7 +52931,7 @@ Constructs a quiet NaN from a narrow character tag. Returns a quiet NaN. The tes
 | 0 | `tag` | `const char*` | `in` | `8/4B` | Null-terminated narrow string supplied as a NaN tag. Do not rely on a specific payload encoding. |
 
 - **Returns:** Returns a quiet NaN. The tests make no assumption about the encoded payload.
-- **Possible Error / Status Codes:** `['A quiet NaN is the intended result. Its payload does not encode a portable error number.']`
+- **Status and boundary behavior** A quiet NaN is the intended result. Its payload does not encode a portable error number.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokenan("").value();
 ```
@@ -52951,7 +52951,7 @@ Constructs a quiet NaN from a narrow character tag. Returns a quiet NaN. The tes
 | 0 | `tag` | `const char*` | `in` | `8/4B` | Null-terminated narrow string supplied as a NaN tag. Do not rely on a specific payload encoding. |
 
 - **Returns:** Returns a quiet NaN. The tests make no assumption about the encoded payload.
-- **Possible Error / Status Codes:** `['A quiet NaN is the intended result. Its payload does not encode a portable error number.']`
+- **Status and boundary behavior** A quiet NaN is the intended result. Its payload does not encode a portable error number.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokenanf("").value();
 ```
@@ -52971,7 +52971,7 @@ Constructs a quiet NaN from a narrow character tag. Returns a quiet NaN. The tes
 | 0 | `tag` | `const char*` | `in` | `8/4B` | Null-terminated narrow string supplied as a NaN tag. Do not rely on a specific payload encoding. |
 
 - **Returns:** Returns a quiet NaN. The tests make no assumption about the encoded payload.
-- **Possible Error / Status Codes:** `['A quiet NaN is the intended result. Its payload does not encode a portable error number.']`
+- **Status and boundary behavior** A quiet NaN is the intended result. Its payload does not encode a portable error number.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokenanl("").value();
 ```
@@ -52991,7 +52991,7 @@ Rounds the argument using the current direction without signaling an inexact res
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokenearbyint(-2.25).value();
 ```
@@ -53011,7 +53011,7 @@ Rounds the argument using the current direction without signaling an inexact res
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokenearbyintf(-2.25F).value();
 ```
@@ -53031,7 +53031,7 @@ Rounds the argument using the current direction without signaling an inexact res
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokenearbyintl(-2.25).value();
 ```
@@ -53053,7 +53053,7 @@ Moves one representable step from the starting value toward the target. Returns 
 | 1 | `target` | `double` | `in` | `8/8B` | Selects the direction of the step. Equality returns this value. |
 
 - **Returns:** Returns the adjacent representable value in the specified direction. Equal arguments give the target itself.
-- **Possible Error / Status Codes:** `['An equal target gives no step. A step beyond the largest finite value can overflow to infinity.']`
+- **Status and boundary behavior** An equal target gives no step. A step beyond the largest finite value can overflow to infinity.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokenextafter(1.0, 2.0).value();
 ```
@@ -53074,7 +53074,7 @@ Moves one representable step from the starting value toward the target. Returns 
 | 1 | `target` | `float` | `in` | `4/4B` | Selects the direction of the step. Equality returns this value. |
 
 - **Returns:** Returns the adjacent representable value in the specified direction. Equal arguments give the target itself.
-- **Possible Error / Status Codes:** `['An equal target gives no step. A step beyond the largest finite value can overflow to infinity.']`
+- **Status and boundary behavior** An equal target gives no step. A step beyond the largest finite value can overflow to infinity.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokenextafterf(1.0F, 2.0F).value();
 ```
@@ -53096,7 +53096,7 @@ Moves one representable step from the starting value toward the target. Returns 
 | 1 | `target` | `double` | `in` | `8/8B` | Selects the direction of the step. Equality returns this value. |
 
 - **Returns:** Returns the adjacent representable value in the specified direction. Equal arguments give the target itself.
-- **Possible Error / Status Codes:** `['An equal target gives no step. A step beyond the largest finite value can overflow to infinity.']`
+- **Status and boundary behavior** An equal target gives no step. A step beyond the largest finite value can overflow to infinity.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokenextafterl(1.0, 2.0).value();
 ```
@@ -53118,7 +53118,7 @@ Moves one representable step from the starting value toward the target. Returns 
 | 1 | `target` | `double` | `in` | `8/8B` | Selects the direction of the step. Equality returns this value. |
 
 - **Returns:** Returns the adjacent representable value in the specified direction. Equal arguments give the target itself.
-- **Possible Error / Status Codes:** `['An equal target gives no step. A step beyond the largest finite value can overflow to infinity.']`
+- **Status and boundary behavior** An equal target gives no step. A step beyond the largest finite value can overflow to infinity.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokenexttoward(1.0, 2.0).value();
 ```
@@ -53140,7 +53140,7 @@ Moves one representable step from the starting value toward the target. Returns 
 | 1 | `target` | `double` | `in` | `8/8B` | Selects the direction of the step. Equality returns this value. |
 
 - **Returns:** Returns the adjacent representable value in the specified direction. Equal arguments give the target itself.
-- **Possible Error / Status Codes:** `['An equal target gives no step. A step beyond the largest finite value can overflow to infinity.']`
+- **Status and boundary behavior** An equal target gives no step. A step beyond the largest finite value can overflow to infinity.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokenexttowardf(1.0F, 2.0).value();
 ```
@@ -53162,7 +53162,7 @@ Moves one representable step from the starting value toward the target. Returns 
 | 1 | `target` | `double` | `in` | `8/8B` | Selects the direction of the step. Equality returns this value. |
 
 - **Returns:** Returns the adjacent representable value in the specified direction. Equal arguments give the target itself.
-- **Possible Error / Status Codes:** `['An equal target gives no step. A step beyond the largest finite value can overflow to infinity.']`
+- **Status and boundary behavior** An equal target gives no step. A step beyond the largest finite value can overflow to infinity.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokenexttowardl(1.0, 2.0).value();
 ```
@@ -53243,7 +53243,7 @@ Reads, updates, or formats per-thread CRT `errno` / OS `_doserrno` error state.
 | 0 | `errorMessage` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying error message. |
 
 - **Returns:** Pointer to thread-local error variable, message string, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invokeperror(""); !res.has_value()) { /* handle load error */ }
 ```
@@ -53355,7 +53355,7 @@ Formats and outputs text to a stream, console, or memory buffer via the UCRT for
 | 0 | `buffer` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying buffer. |
 
 - **Returns:** Number of characters written (or required for count queries), or a negative value on error.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EILSEQ`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EILSEQ`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokeputs("");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -53426,7 +53426,7 @@ Sorts an in-memory array in place using a caller-supplied comparator callback.
 | 3 | `compareFunction` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing compare function storage. |
 
 - **Returns:** None (`void`).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invokeqsort(nullptr, 0ULL, 0ULL, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -53452,7 +53452,7 @@ General-purpose C utility routine (sorting, searching, pseudo-random/CSPRNG gene
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Computed value, pointer to element, quotient/remainder struct, `errno_t`, or `void`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invokeqsort_s(nullptr, 0ULL, 0ULL, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -53495,7 +53495,7 @@ Configures or invokes CRT signal handling, invalid-parameter hooks, exit callbac
 | 0 | `signal` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying signal. |
 
 - **Returns:** Previous handler, `0` on success, or does not return for termination routines.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokeraise(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -53535,7 +53535,7 @@ General-purpose C utility routine (sorting, searching, pseudo-random/CSPRNG gene
 | 0 | `randomValue` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) referencing random value storage. |
 
 - **Returns:** Computed value, pointer to element, quotient/remainder struct, `errno_t`, or `void`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t randomValueVal{};
 const auto res = CbNt::Layers::UcrtBase::Invokerand_s(&randomValueVal);
@@ -53560,7 +53560,7 @@ Resizes a previously allocated CRT heap block, copying existing contents up to t
 | 1 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 
 - **Returns:** Pointer to resized block (may move), or `nullptr` on failure leaving original intact (`errno = ENOMEM`).
-- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`
+- **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokerealloc(nullptr, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -53582,7 +53582,7 @@ Computes the residual after choosing the nearest integer quotient, with ties to 
 | 1 | `divisor` | `double` | `in` | `8/8B` | Nonzero value by which to divide the dividend. |
 
 - **Returns:** The result may have the opposite sign from the dividend. A zero divisor produces NaN.
-- **Possible Error / Status Codes:** `['A zero divisor produces a quiet NaN instead of a remainder.']`
+- **Status and boundary behavior** A zero divisor produces a quiet NaN instead of a remainder.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeremainder(7.0, 4.0).value();
 ```
@@ -53603,7 +53603,7 @@ Computes the residual after choosing the nearest integer quotient, with ties to 
 | 1 | `divisor` | `float` | `in` | `4/4B` | Nonzero value by which to divide the dividend. |
 
 - **Returns:** The result may have the opposite sign from the dividend. A zero divisor produces NaN.
-- **Possible Error / Status Codes:** `['A zero divisor produces a quiet NaN instead of a remainder.']`
+- **Status and boundary behavior** A zero divisor produces a quiet NaN instead of a remainder.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeremainderf(7.0F, 4.0F).value();
 ```
@@ -53624,7 +53624,7 @@ Computes the residual after choosing the nearest integer quotient, with ties to 
 | 1 | `divisor` | `double` | `in` | `8/8B` | Nonzero value by which to divide the dividend. |
 
 - **Returns:** The result may have the opposite sign from the dividend. A zero divisor produces NaN.
-- **Possible Error / Status Codes:** `['A zero divisor produces a quiet NaN instead of a remainder.']`
+- **Status and boundary behavior** A zero divisor produces a quiet NaN instead of a remainder.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeremainderl(7.0, 4.0).value();
 ```
@@ -53646,7 +53646,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 0 | `fileName` | `const char*` | `in, opt` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying file name. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `ENOMEM`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `ENOMEM`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokeremove("");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -53670,7 +53670,7 @@ Computes the nearest-quotient remainder and writes signed low-order quotient bit
 | 2 | `quotientBits` | `std::int32_t*` | `out` | `8/4B` | Receives the signed low-order bits of the nearest integer quotient in caller-owned storage. |
 
 - **Returns:** Returns the remainder. The output identifies the low quotient bits and carries the quotient's sign.
-- **Possible Error / Status Codes:** `['A zero divisor gives a quiet NaN. Do not consume the quotient bits as a valid division in that case.']`
+- **Status and boundary behavior** A zero divisor gives a quiet NaN. Do not consume the quotient bits as a valid division in that case.
 ```cpp
 std::int32_t quotientBits{};
 const auto result = CbNt::Layers::UcrtBase::Invokeremquo(7.0, 4.0, &quotientBits).value();
@@ -53694,7 +53694,7 @@ Computes the nearest-quotient remainder and writes signed low-order quotient bit
 | 2 | `quotientBits` | `std::int32_t*` | `out` | `8/4B` | Receives the signed low-order bits of the nearest integer quotient in caller-owned storage. |
 
 - **Returns:** Returns the remainder. The output identifies the low quotient bits and carries the quotient's sign.
-- **Possible Error / Status Codes:** `['A zero divisor gives a quiet NaN. Do not consume the quotient bits as a valid division in that case.']`
+- **Status and boundary behavior** A zero divisor gives a quiet NaN. Do not consume the quotient bits as a valid division in that case.
 ```cpp
 std::int32_t quotientBits{};
 const auto result = CbNt::Layers::UcrtBase::Invokeremquof(7.0F, 4.0F, &quotientBits).value();
@@ -53718,7 +53718,7 @@ Computes the nearest-quotient remainder and writes signed low-order quotient bit
 | 2 | `quotientBits` | `std::int32_t*` | `out` | `8/4B` | Receives the signed low-order bits of the nearest integer quotient in caller-owned storage. |
 
 - **Returns:** Returns the remainder. The output identifies the low quotient bits and carries the quotient's sign.
-- **Possible Error / Status Codes:** `['A zero divisor gives a quiet NaN. Do not consume the quotient bits as a valid division in that case.']`
+- **Status and boundary behavior** A zero divisor gives a quiet NaN. Do not consume the quotient bits as a valid division in that case.
 ```cpp
 std::int32_t quotientBits{};
 const auto result = CbNt::Layers::UcrtBase::Invokeremquol(7.0, 4.0, &quotientBits).value();
@@ -53741,7 +53741,7 @@ Queries or manipulates filesystem paths, directories, timestamps, or attributes 
 | 1 | `newFilename` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying new filename. |
 
 - **Returns:** `0` / handle / path pointer on success, or `-1` / `nullptr` / `errno_t` on error.
-- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `ENOMEM`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `ENOENT`, `EACCES`, `EEXIST`, `EINVAL`, `ENOTEMPTY`, `ERANGE`, `ENOMEM`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokerename("", "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -53762,7 +53762,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 0 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invokerewind(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -53782,7 +53782,7 @@ Rounds the argument using the current rounding direction. Returns the rounded va
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokerint(-2.25).value();
 ```
@@ -53802,7 +53802,7 @@ Rounds the argument using the current rounding direction. Returns the rounded va
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokerintf(-2.25F).value();
 ```
@@ -53822,7 +53822,7 @@ Rounds the argument using the current rounding direction. Returns the rounded va
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokerintl(-2.25).value();
 ```
@@ -53842,7 +53842,7 @@ Rounds the argument to nearest, with halfway cases away from zero. Returns the r
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeround(-2.25).value();
 ```
@@ -53862,7 +53862,7 @@ Rounds the argument to nearest, with halfway cases away from zero. Returns the r
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeroundf(-2.25F).value();
 ```
@@ -53882,7 +53882,7 @@ Rounds the argument to nearest, with halfway cases away from zero. Returns the r
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokeroundl(-2.25).value();
 ```
@@ -53903,7 +53903,7 @@ Scales a significand by an integer power of two. Returns the scaled value. A neg
 | 1 | `exponent` | `std::int32_t` | `in` | `4/4B` | Signed power of two by which to scale the significand. |
 
 - **Returns:** Returns the scaled value. A negative exponent divides by the corresponding power of two and a signed zero retains its sign.
-- **Possible Error / Status Codes:** `['A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.']`
+- **Status and boundary behavior** A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokescalbln(1.5, 3).value();
 ```
@@ -53924,7 +53924,7 @@ Scales a significand by an integer power of two. Returns the scaled value. A neg
 | 1 | `exponent` | `std::int32_t` | `in` | `4/4B` | Signed power of two by which to scale the significand. |
 
 - **Returns:** Returns the scaled value. A negative exponent divides by the corresponding power of two and a signed zero retains its sign.
-- **Possible Error / Status Codes:** `['A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.']`
+- **Status and boundary behavior** A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokescalblnf(1.5F, 3).value();
 ```
@@ -53946,7 +53946,7 @@ Scales a significand by an integer power of two. Returns the scaled value. A neg
 | 1 | `exponent` | `std::int32_t` | `in` | `4/4B` | Signed power of two by which to scale the significand. |
 
 - **Returns:** Returns the scaled value. A negative exponent divides by the corresponding power of two and a signed zero retains its sign.
-- **Possible Error / Status Codes:** `['A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.']`
+- **Status and boundary behavior** A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokescalblnl(1.5, 3).value();
 ```
@@ -53968,7 +53968,7 @@ Scales a significand by an integer power of two. Returns the scaled value. A neg
 | 1 | `exponent` | `std::int32_t` | `in` | `4/4B` | Signed power of two by which to scale the significand. |
 
 - **Returns:** Returns the scaled value. A negative exponent divides by the corresponding power of two and a signed zero retains its sign.
-- **Possible Error / Status Codes:** `['A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.']`
+- **Status and boundary behavior** A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokescalbn(1.5, 3).value();
 ```
@@ -53989,7 +53989,7 @@ Scales a significand by an integer power of two. Returns the scaled value. A neg
 | 1 | `exponent` | `std::int32_t` | `in` | `4/4B` | Signed power of two by which to scale the significand. |
 
 - **Returns:** Returns the scaled value. A negative exponent divides by the corresponding power of two and a signed zero retains its sign.
-- **Possible Error / Status Codes:** `['A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.']`
+- **Status and boundary behavior** A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokescalbnf(1.5F, 3).value();
 ```
@@ -54011,7 +54011,7 @@ Scales a significand by an integer power of two. Returns the scaled value. A neg
 | 1 | `exponent` | `std::int32_t` | `in` | `4/4B` | Signed power of two by which to scale the significand. |
 
 - **Returns:** Returns the scaled value. A negative exponent divides by the corresponding power of two and a signed zero retains its sign.
-- **Possible Error / Status Codes:** `['A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.']`
+- **Status and boundary behavior** A large positive scale can overflow the result. A sufficiently negative exponent can underflow a nonzero value to signed zero.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokescalbnl(1.5, 3).value();
 ```
@@ -54076,7 +54076,7 @@ Performs buffered C `<stdio.h>` stream lifecycle, positioning, locking, or I/O o
 | 1 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
 
 - **Returns:** Stream handle, item count, offset, status (`0` on success, `EOF`/`-1` on failure), or `errno_t`.
-- **Possible Error / Status Codes:** `EBADF`, `EINVAL`, `ENOENT`, `EACCES`, `ESPIPE`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
     char bufferBuf[64]{};
 if (auto res = CbNt::Layers::UcrtBase::Invokesetbuf(nullptr, bufferBuf); !res.has_value()) { /* handle load error */ }
@@ -54162,7 +54162,7 @@ Configures or invokes CRT signal handling, invalid-parameter hooks, exit callbac
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
 - **Direct Callees:** `ntdll!RtlEnterCriticalSection`, `ucrtbase!get_global_action_nolock`, `kernelbase!SetConsoleCtrlHandler`, `kernelbase!GetLastError`, `ucrtbase!__doserrno`, `ntdll!RtlLeaveCriticalSection`, `ucrtbase!__acrt_getptd_noexit`, `ucrtbase!siglookup`, `ucrtbase!_malloc_base`, `ucrtbase!signal_failed`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
-- **Callers (4 across corpus):** `cryptoss!read_string_inner`, `libomp140.x86_64!sub_180062C50`, `windiag!DllMain`, `windiag!`anonymous namespace'::thread_exception_ready_probe:`
+- **Callers (4 across corpus):** `cryptoss!read_string_inner`, `libomp140.x86_64!sub_180062C50`, `windiag!DllMain`, `` windiag!`anonymous namespace'::thread_exception_ready_probe: ``
 - **Signature:** `void* __cdecl signal(std::int32_t signal, void* function)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
@@ -54171,7 +54171,7 @@ Configures or invokes CRT signal handling, invalid-parameter hooks, exit callbac
 | 1 | `function` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing function storage. |
 
 - **Returns:** Previous handler, `0` on success, or does not return for termination routines.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `ENOMEM`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `ENOMEM`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokesignal(0, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -54193,7 +54193,7 @@ Computes the sine of an angle in radians. The sign of zero is preserved. An infi
 | 0 | `radians` | `double` | `in` | `8/8B` | Angle measured in radians. |
 
 - **Returns:** The sign of zero is preserved. An infinite angle has no real result and returns NaN.
-- **Possible Error / Status Codes:** `['An infinite angle has no finite trigonometric value. The tested result is NaN.']`
+- **Status and boundary behavior** An infinite angle has no finite trigonometric value. The tested result is NaN.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokesin(0.0).value();
 ```
@@ -54214,7 +54214,7 @@ Computes the sine of an angle in radians. The sign of zero is preserved. An infi
 | 0 | `radians` | `float` | `in` | `4/4B` | Angle measured in radians. |
 
 - **Returns:** The sign of zero is preserved. An infinite angle has no real result and returns NaN.
-- **Possible Error / Status Codes:** `['An infinite angle has no finite trigonometric value. The tested result is NaN.']`
+- **Status and boundary behavior** An infinite angle has no finite trigonometric value. The tested result is NaN.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokesinf(0.0F).value();
 ```
@@ -54235,7 +54235,7 @@ Computes half the difference between the exponential of the argument and its rec
 | 0 | `value` | `double` | `in` | `8/8B` | Real argument of the hyperbolic sine. |
 
 - **Returns:** The sign of zero is preserved. NaN propagates to the result.
-- **Possible Error / Status Codes:** `['An overflowing result retains its sign and sets errno to ERANGE under the default CRT policy.']`
+- **Status and boundary behavior** An overflowing result retains its sign and sets errno to ERANGE under the default CRT policy.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokesinh(0.0).value();
 ```
@@ -54256,7 +54256,7 @@ Computes half the difference between the exponential of the argument and its rec
 | 0 | `value` | `float` | `in` | `4/4B` | Real argument of the hyperbolic sine. |
 
 - **Returns:** The sign of zero is preserved. NaN propagates to the result.
-- **Possible Error / Status Codes:** `['An overflowing result retains its sign and sets errno to ERANGE under the default CRT policy.']`
+- **Status and boundary behavior** An overflowing result retains its sign and sets errno to ERANGE under the default CRT policy.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokesinhf(0.0F).value();
 ```
@@ -54277,7 +54277,7 @@ Computes the principal square root of a nonnegative value. Returns the nonnegati
 | 0 | `radicand` | `double` | `in` | `8/8B` | Number whose root is requested. |
 
 - **Returns:** Returns the nonnegative root. A negative finite input produces NaN and negative zero is preserved.
-- **Possible Error / Status Codes:** `['A strictly negative finite radicand produces NaN. Negative zero is a valid input.']`
+- **Status and boundary behavior** A strictly negative finite radicand produces NaN. Negative zero is a valid input.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokesqrt(16.0).value();
 ```
@@ -54298,7 +54298,7 @@ Computes the principal square root of a nonnegative value. Returns the nonnegati
 | 0 | `radicand` | `float` | `in` | `4/4B` | Number whose root is requested. |
 
 - **Returns:** Returns the nonnegative root. A negative finite input produces NaN and negative zero is preserved.
-- **Possible Error / Status Codes:** `['A strictly negative finite radicand produces NaN. Negative zero is a valid input.']`
+- **Status and boundary behavior** A strictly negative finite radicand produces NaN. Negative zero is a valid input.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invokesqrtf(16.0F).value();
 ```
@@ -54363,7 +54363,7 @@ Transforms, copies, duplicates, or appends string/buffer contents with Annex K r
 | 2 | `source` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying source. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char destinationBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invokestrcat_s(destinationBuf, 0ULL, "");
@@ -54431,7 +54431,7 @@ Compares or transforms strings for ordering/collation. In `ucrtbase.dll`, it acc
 | 1 | `string2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string2. |
 
 - **Returns:** `< 0`, `0`, or `> 0` comparison result (or `_NLSCMPERROR` on invalid locale/input).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokestrcoll("", "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -54478,7 +54478,7 @@ Transforms, copies, duplicates, or appends string/buffer contents with Annex K r
 | 2 | `source` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying source. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char destinationBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invokestrcpy_s(destinationBuf, 0ULL, "");
@@ -54524,7 +54524,7 @@ Reads, updates, or formats per-thread CRT `errno` / OS `_doserrno` error state.
 | 0 | `errorMessage` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying error message. |
 
 - **Returns:** Pointer to thread-local error variable, message string, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokestrerror(0);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -54548,7 +54548,7 @@ Reads, updates, or formats per-thread CRT `errno` / OS `_doserrno` error state.
 | 2 | `errorNumber` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying error number. |
 
 - **Returns:** Pointer to thread-local error variable, message string, or `errno_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char bufferBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invokestrerror_s(bufferBuf, 0ULL, 0);
@@ -54645,7 +54645,7 @@ Transforms, copies, duplicates, or appends string/buffer contents with Annex K r
 | 3 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char destinationBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invokestrncat_s(destinationBuf, 0ULL, "", 0ULL);
@@ -54718,7 +54718,7 @@ Transforms, copies, duplicates, or appends string/buffer contents with Annex K r
 | 3 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char destinationBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invokestrncpy_s(destinationBuf, 0ULL, "", 0ULL);
@@ -54955,7 +54955,7 @@ Searches, tokenizes, or measures a null-terminated or multibyte string with Anne
 | 2 | `context` | `char**` | `out, opt` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned context. |
 
 - **Returns:** Pointer to match/token, character count, or `nullptr` if not found.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char stringBuf[64]{};
 char* contextOut = nullptr;
@@ -55134,7 +55134,7 @@ Compares or transforms strings for ordering/collation. In `ucrtbase.dll`, it acc
 | 2 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** `< 0`, `0`, or `> 0` comparison result (or `_NLSCMPERROR` on invalid locale/input).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char destinationBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invokestrxfrm(destinationBuf, "", 0ULL);
@@ -55157,7 +55157,7 @@ Launches, synchronizes with, or inspects child processes via the CRT.
 | 0 | `command` | `const char*` | `in, opt` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying command. |
 
 - **Returns:** Process handle/exit code, stream pointer, PID, or `-1` on failure.
-- **Possible Error / Status Codes:** `E2BIG`, `EINVAL`, `ENOENT`, `ENOEXEC`, `ENOMEM`, `EACCES`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `E2BIG`, `EINVAL`, `ENOENT`, `ENOEXEC`, `ENOMEM`, `EACCES`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokesystem("");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -55179,7 +55179,7 @@ Computes the tangent of an angle in radians. The sign of zero is preserved. An i
 | 0 | `radians` | `double` | `in` | `8/8B` | Angle measured in radians. |
 
 - **Returns:** The sign of zero is preserved. An infinite angle has no real result and returns NaN.
-- **Possible Error / Status Codes:** `['An infinite angle has no finite trigonometric value. The tested result is NaN.']`
+- **Status and boundary behavior** An infinite angle has no finite trigonometric value. The tested result is NaN.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoketan(0.0).value();
 ```
@@ -55200,7 +55200,7 @@ Computes the tangent of an angle in radians. The sign of zero is preserved. An i
 | 0 | `radians` | `float` | `in` | `4/4B` | Angle measured in radians. |
 
 - **Returns:** The sign of zero is preserved. An infinite angle has no real result and returns NaN.
-- **Possible Error / Status Codes:** `['An infinite angle has no finite trigonometric value. The tested result is NaN.']`
+- **Status and boundary behavior** An infinite angle has no finite trigonometric value. The tested result is NaN.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoketanf(0.0F).value();
 ```
@@ -55221,7 +55221,7 @@ Computes the ratio of hyperbolic sine to hyperbolic cosine. The sign of zero is 
 | 0 | `value` | `double` | `in` | `8/8B` | Real argument of the hyperbolic tangent. |
 
 - **Returns:** The sign of zero is preserved. NaN propagates to the result.
-- **Possible Error / Status Codes:** `['Positive and negative infinity give the two finite endpoints of the result range.']`
+- **Status and boundary behavior** Positive and negative infinity give the two finite endpoints of the result range.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoketanh(0.0).value();
 ```
@@ -55241,7 +55241,7 @@ Computes the ratio of hyperbolic sine to hyperbolic cosine. The sign of zero is 
 | 0 | `value` | `float` | `in` | `4/4B` | Real argument of the hyperbolic tangent. |
 
 - **Returns:** The sign of zero is preserved. NaN propagates to the result.
-- **Possible Error / Status Codes:** `['Positive and negative infinity give the two finite endpoints of the result range.']`
+- **Status and boundary behavior** Positive and negative infinity give the two finite endpoints of the result range.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoketanhf(0.0F).value();
 ```
@@ -55255,11 +55255,11 @@ Routine `terminate` in the Universal C Runtime (`ucrtbase.dll`) implements termi
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!__acrt_getptd`, `ucrtbase!abort`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
-- **Callers (124 across corpus):** `concrt140!Concurrency::SchedulerPolicy::_ValidPolicyValue`, `concrt140!`__ArrayUnwind'::`1'::filt$0`, `concrt140!terminate_0`, `crossdevicevirtualcamerasource!CrossDevice::Streaming::Source::Implementation::Medi`, `crossdevicevirtualcamerasource!FindHandler<__FrameHandler4>`
+- **Callers (124 across corpus):** `concrt140!Concurrency::SchedulerPolicy::_ValidPolicyValue`, `` concrt140!`__ArrayUnwind'::`1'::filt$0 ``, `concrt140!terminate_0`, `crossdevicevirtualcamerasource!CrossDevice::Streaming::Source::Implementation::Medi`, `crossdevicevirtualcamerasource!FindHandler<__FrameHandler4>`
 - **Signature:** `void __cdecl terminate()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_FATAL_APP_EXIT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invoketerminate(); !res.has_value()) { /* handle load error */ }
 ```
@@ -55279,7 +55279,7 @@ Evaluates the gamma function, which extends the factorial to nonintegral argumen
 | 0 | `value` | `double` | `in` | `8/8B` | Argument of the gamma function. Nonpositive integers are poles. |
 
 - **Returns:** At a positive integer n the result is the factorial of n minus one. Positive infinity maps to positive infinity.
-- **Possible Error / Status Codes:** `["Nonpositive integers are poles. A large positive input can exceed the result type's finite range."]`
+- **Status and boundary behavior** Nonpositive integers are poles. A large positive input can exceed the result type's finite range.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoketgamma(1.0).value();
 ```
@@ -55299,7 +55299,7 @@ Evaluates the gamma function, which extends the factorial to nonintegral argumen
 | 0 | `value` | `float` | `in` | `4/4B` | Argument of the gamma function. Nonpositive integers are poles. |
 
 - **Returns:** At a positive integer n the result is the factorial of n minus one. Positive infinity maps to positive infinity.
-- **Possible Error / Status Codes:** `["Nonpositive integers are poles. A large positive input can exceed the result type's finite range."]`
+- **Status and boundary behavior** Nonpositive integers are poles. A large positive input can exceed the result type's finite range.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoketgammaf(1.0F).value();
 ```
@@ -55319,7 +55319,7 @@ Evaluates the gamma function, which extends the factorial to nonintegral argumen
 | 0 | `value` | `double` | `in` | `8/8B` | Argument of the gamma function. Nonpositive integers are poles. |
 
 - **Returns:** At a positive integer n the result is the factorial of n minus one. Positive infinity maps to positive infinity.
-- **Possible Error / Status Codes:** `["Nonpositive integers are poles. A large positive input can exceed the result type's finite range."]`
+- **Status and boundary behavior** Nonpositive integers are poles. A large positive input can exceed the result type's finite range.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoketgammal(1.0).value();
 ```
@@ -55405,7 +55405,7 @@ Routine `tmpnam_s` in the Universal C Runtime (`ucrtbase.dll`) implements tmpnam
 | 1 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char bufferBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invoketmpnam_s(bufferBuf, 0ULL);
@@ -55542,7 +55542,7 @@ Rounds the argument toward zero. Returns the rounded value in floating-point for
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoketrunc(-2.25).value();
 ```
@@ -55561,7 +55561,7 @@ Rounds the argument toward zero. Returns the rounded value in floating-point for
 | 0 | `number` | `float` | `in` | `4/4B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoketruncf(-2.25F).value();
 ```
@@ -55580,7 +55580,7 @@ Rounds the argument toward zero. Returns the rounded value in floating-point for
 | 0 | `number` | `double` | `in` | `8/8B` | Real input in the precision of the declared parameter. |
 
 - **Returns:** Returns the rounded value in floating-point form. An integral value is unchanged and signed zero retains its sign.
-- **Possible Error / Status Codes:** `['An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.']`
+- **Status and boundary behavior** An integral input already satisfies the rounding rule. The result stays floating-point, so no integer-conversion error is reported.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoketruncl(-2.25).value();
 ```
@@ -55597,7 +55597,7 @@ Routine `unexpected` in the Universal C Runtime (`ucrtbase.dll`) implements unex
 - **Signature:** `void __cdecl unexpected()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_FATAL_APP_EXIT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`
+- **Status and boundary behavior** Does not return a status code.
 ```cpp
 if (auto res = CbNt::Layers::UcrtBase::Invokeunexpected(); !res.has_value()) { /* handle load error */ }
 ```
@@ -55621,7 +55621,7 @@ Reads and parses formatted or raw characters from a stream, console, or string b
 | 1 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Number of input items assigned, character read, buffer pointer, or `EOF` (`-1`) on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokeungetc(0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -55646,7 +55646,7 @@ Reads and parses formatted or raw characters from a stream, console, or string b
 | 1 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Number of input items assigned, character read, buffer pointer, or `EOF` (`-1`) on failure.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `EBADF`, `ENOENT`, `EACCES`, `ESPIPE`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokeungetwc(0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -55747,7 +55747,7 @@ Transforms, copies, duplicates, or appends string/buffer contents with Annex K r
 | 2 | `source` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying source. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t destinationBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invokewcscat_s(destinationBuf, 0ULL, L"");
@@ -55816,7 +55816,7 @@ Compares or transforms strings for ordering/collation. In `ucrtbase.dll`, it acc
 | 1 | `string2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string2. |
 
 - **Returns:** `< 0`, `0`, or `> 0` comparison result (or `_NLSCMPERROR` on invalid locale/input).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 const auto res = CbNt::Layers::UcrtBase::Invokewcscoll(L"", L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -55865,7 +55865,7 @@ Transforms, copies, duplicates, or appends string/buffer contents with Annex K r
 | 2 | `source` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying source. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t destinationBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invokewcscpy_s(destinationBuf, 0ULL, L"");
@@ -55984,7 +55984,7 @@ Transforms, copies, duplicates, or appends string/buffer contents with Annex K r
 | 3 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t destinationBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invokewcsncat_s(destinationBuf, 0ULL, L"", 0ULL);
@@ -56059,7 +56059,7 @@ Transforms, copies, duplicates, or appends string/buffer contents with Annex K r
 | 3 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t destinationBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invokewcsncpy_s(destinationBuf, 0ULL, L"", 0ULL);
@@ -56352,7 +56352,7 @@ Searches, tokenizes, or measures a null-terminated or multibyte string with Anne
 | 2 | `context` | `wchar_t**` | `out, opt` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned context. |
 
 - **Returns:** Pointer to match/token, character count, or `nullptr` if not found.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t stringBuf[64]{};
 wchar_t* contextOut = nullptr;
@@ -56583,7 +56583,7 @@ Compares or transforms strings for ordering/collation. In `ucrtbase.dll`, it acc
 | 2 | `maxCount` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of max count. |
 
 - **Returns:** `< 0`, `0`, or `> 0` comparison result (or `_NLSCMPERROR` on invalid locale/input).
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t destinationBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invokewcsxfrm(destinationBuf, L"", 0ULL);
@@ -56723,7 +56723,7 @@ Routine `wmemcpy_s` in the Universal C Runtime (`ucrtbase.dll`) implements wmemc
 | 3 | `count` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of count. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t firstStrBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invokewmemcpy_s(firstStrBuf, 0ULL, L"", 0ULL);
@@ -56750,7 +56750,7 @@ Routine `wmemmove_s` in the Universal C Runtime (`ucrtbase.dll`) implements wmem
 | 3 | `count` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of count. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t firstStrBuf[64]{};
 const auto res = CbNt::Layers::UcrtBase::Invokewmemmove_s(firstStrBuf, 0ULL, L"", 0ULL);

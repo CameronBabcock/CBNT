@@ -24,6 +24,8 @@ export import cbnt.layers.core;
 
 export namespace CbNt::Layers::NCrypt
 {
+    using ::CbNt::Layers::NCrypt::NCRYPT_SSL_CIPHER_SUITE;
+    using ::CbNt::Layers::NCrypt::NCRYPT_SSL_CIPHER_LENGTHS;
     using ::CbNt::Layers::NCrypt::ModuleName;
     using ::CbNt::Layers::NCrypt::ModuleId;
     using ::CbNt::Layers::NCrypt::kExportCount;

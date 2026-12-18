@@ -158,7 +158,7 @@ TEST(Func_NtDll_RtlCrtTpLdr, RtlStringsHeapBitmapCompressionSyncSecurityTimeAndN
         CbNt::Testing::ExpectLowByteTrue(InvokeRtlLockHeap(hh), "InvokeRtlLockHeap");
         CbNt::Testing::ExpectLowByteTrue(InvokeRtlUnlockHeap(hh), "InvokeRtlUnlockHeap");
         EXPECT_NE(InvokeRtlFreeHeap(hh, 0U, blk).value(), 0U);
-        CbNt::Testing::ExpectValNe(InvokeRtlCompactHeap(hh, 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeRtlCompactHeap");
+        { const auto ch = InvokeRtlCompactHeap(hh, 0U); ASSERT_TRUE(ch.has_value()) << "InvokeRtlCompactHeap"; EXPECT_EQ(static_cast<std::uint32_t>(*ch) & 7U, 0U); }
         EXPECT_EQ(InvokeRtlDestroyHeap(hh).value(), nullptr);
 
         std::array<std::uint32_t, 4U> bmWords{};
