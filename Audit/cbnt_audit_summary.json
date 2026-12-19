@@ -248,14 +248,14 @@
       "flags_enum_matrix_verified": 1510,
       "negative_boundary_verified": 10591,
       "optional_param_verified": 3257,
-      "positive_verified": 14049
+      "positive_verified": 14047
     },
     "flow_coverage_totals": {
       "data_content": 27,
       "hard_barrier": 425,
-      "negative_only": 4180,
+      "negative_only": 4182,
       "positive": 7611,
-      "positive_and_negative": 6411,
+      "positive_and_negative": 6409,
       "retired_status": 143,
       "terminal_status": 45
     }

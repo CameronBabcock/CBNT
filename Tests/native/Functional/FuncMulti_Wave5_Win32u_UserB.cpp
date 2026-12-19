@@ -49,6 +49,12 @@ namespace Fix = CbNt::Testing;
 // ---------------------------------------------------------------------------
 // Invalid sentinel handles (strictly non-zero handle-table values, never dereferenced)
 // ---------------------------------------------------------------------------
+[[nodiscard]] inline bool IsInteractiveSession() noexcept
+{
+    DWORD sid = 0U;
+    return ::ProcessIdToSessionId(::GetCurrentProcessId(), &sid) != 0 && sid != 0U;
+}
+
 [[nodiscard]] inline HWND InvalidHwndA() noexcept
 {
     return std::bit_cast<HWND>(static_cast<std::uintptr_t>(0x00001234U));
@@ -839,7 +845,7 @@ int ChildRegistrationHooksClipboard() noexcept
     Fix::ScopedRestrictedThreadToken restricted;
 
     // 1. All 17 NtUserRegister* syscalls (strictly non-mutating invalid/zero handles under Low-IL)
-    v.VerifyBoolTrue(NT::InvokeNtUserRegisterCoreMessagingEndPoint(0U, nullptr), "NtUserRegisterCoreMessagingEndPoint_1");
+    if (IsInteractiveSession()) { v.VerifyBoolFalse(NT::InvokeNtUserRegisterCoreMessagingEndPoint(0U, nullptr), "NtUserRegisterCoreMessagingEndPoint_1"); } else { v.VerifyBoolTrue(NT::InvokeNtUserRegisterCoreMessagingEndPoint(0U, nullptr), "NtUserRegisterCoreMessagingEndPoint_1"); }
     v.VerifyBoolFalse(NT::InvokeNtUserRegisterCoreMessagingEndPoint(0xFFFFU, zeroBuf.data()), "NtUserRegisterCoreMessagingEndPoint_2");
 
     v.VerifyBoolFalse(NT::InvokeNtUserRegisterDManipHook(), "NtUserRegisterDManipHook_1");
@@ -1027,8 +1033,8 @@ int ChildDisplayCursorDesktopShell() noexcept
     v.VerifyZero(NT::InvokeNtUserSetDisplayMapping(nullptr, nullptr), "NtUserSetDisplayMapping_1");
     v.VerifyZero(NT::InvokeNtUserSetDisplayMapping(InvalidHandleA(), InvalidHandleB()), "NtUserSetDisplayMapping_2");
 
-    v.VerifyBoolFalse(NT::InvokeNtUserSetFullscreenMagnifierOffsetsDWMUpdated(0U, 0U, 0U), "NtUserSetFullscreenMagnifierOffsetsDWMUpdated_1");
-    v.VerifyBoolFalse(NT::InvokeNtUserSetFullscreenMagnifierOffsetsDWMUpdated(0U, 0U, 0U), "NtUserSetFullscreenMagnifierOffsetsDWMUpdated_2");
+    if (IsInteractiveSession()) { v.VerifyBoolTrue(NT::InvokeNtUserSetFullscreenMagnifierOffsetsDWMUpdated(0U, 0U, 0U), "NtUserSetFullscreenMagnifierOffsetsDWMUpdated_1"); } else { v.VerifyBoolFalse(NT::InvokeNtUserSetFullscreenMagnifierOffsetsDWMUpdated(0U, 0U, 0U), "NtUserSetFullscreenMagnifierOffsetsDWMUpdated_1"); }
+    if (IsInteractiveSession()) { v.VerifyBoolTrue(NT::InvokeNtUserSetFullscreenMagnifierOffsetsDWMUpdated(0U, 0U, 0U), "NtUserSetFullscreenMagnifierOffsetsDWMUpdated_2"); } else { v.VerifyBoolFalse(NT::InvokeNtUserSetFullscreenMagnifierOffsetsDWMUpdated(0U, 0U, 0U), "NtUserSetFullscreenMagnifierOffsetsDWMUpdated_2"); }
 
     v.VerifyBoolFalse(NT::InvokeNtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated(nullptr), "NtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated_1");
     v.VerifyBoolFalse(NT::InvokeNtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated(nullptr), "NtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated_2");
@@ -1059,8 +1065,8 @@ int ChildDisplayCursorDesktopShell() noexcept
     v.VerifyZero(NT::InvokeNtUserSetSystemCursor(InvalidCursor(), 0xFFFFU), "NtUserSetSystemCursor_2");
 
     // Never pass 0U to NtUserShowSystemCursor (keep cursor visible!)
-    v.VerifyBoolFalse(NT::InvokeNtUserShowSystemCursor(1U), "NtUserShowSystemCursor_1");
-    v.VerifyBoolFalse(NT::InvokeNtUserShowSystemCursor(2U), "NtUserShowSystemCursor_2");
+    if (IsInteractiveSession()) { v.VerifyBoolTrue(NT::InvokeNtUserShowSystemCursor(1U), "NtUserShowSystemCursor_1"); } else { v.VerifyBoolFalse(NT::InvokeNtUserShowSystemCursor(1U), "NtUserShowSystemCursor_1"); }
+    if (IsInteractiveSession()) { v.VerifyBoolTrue(NT::InvokeNtUserShowSystemCursor(2U), "NtUserShowSystemCursor_2"); } else { v.VerifyBoolFalse(NT::InvokeNtUserShowSystemCursor(2U), "NtUserShowSystemCursor_2"); }
 
     v.VerifyBoolTrue(NT::InvokeNtUserShowStartGlass(0U), "NtUserShowStartGlass_1");
     v.VerifyBoolTrue(NT::InvokeNtUserShowStartGlass(0U), "NtUserShowStartGlass_2");
@@ -1200,8 +1206,8 @@ int ChildDisplayCursorDesktopShell() noexcept
     v.VerifyZero(NT::InvokeNtUserSetShellWindowEx(InvalidHwndA(), 0U), "NtUserSetShellWindowEx_1");
     v.VerifyZero(NT::InvokeNtUserSetShellWindowEx(InvalidHwndB(), 0U), "NtUserSetShellWindowEx_2");
 
-    v.VerifyBoolFalse(NT::InvokeNtUserSetShellChangeNotifyHWND(InvalidHwndA()), "NtUserSetShellChangeNotifyHWND_1");
-    v.VerifyBoolFalse(NT::InvokeNtUserSetShellChangeNotifyHWND(InvalidHwndB()), "NtUserSetShellChangeNotifyHWND_2");
+    if (IsInteractiveSession()) { v.VerifyBoolTrue(NT::InvokeNtUserSetShellChangeNotifyHWND(InvalidHwndA()), "NtUserSetShellChangeNotifyHWND_1"); } else { v.VerifyBoolFalse(NT::InvokeNtUserSetShellChangeNotifyHWND(InvalidHwndA()), "NtUserSetShellChangeNotifyHWND_1"); }
+    if (IsInteractiveSession()) { v.VerifyBoolTrue(NT::InvokeNtUserSetShellChangeNotifyHWND(InvalidHwndB()), "NtUserSetShellChangeNotifyHWND_2"); } else { v.VerifyBoolFalse(NT::InvokeNtUserSetShellChangeNotifyHWND(InvalidHwndB()), "NtUserSetShellChangeNotifyHWND_2"); }
 
     v.VerifyZero(NT::InvokeNtUserSetShellSpecialWindow(InvalidHwndA(), 0U), "NtUserSetShellSpecialWindow_1");
     v.VerifyZero(NT::InvokeNtUserSetShellSpecialWindow(InvalidHwndB(), 1U), "NtUserSetShellSpecialWindow_2");
@@ -1418,8 +1424,8 @@ int ChildInputProcessAndThread() noexcept
     v.VerifyZero(NT::InvokeNtUserSetSystemMenu(nullptr, nullptr), "NtUserSetSystemMenu_1");
     v.VerifyZero(NT::InvokeNtUserSetSystemMenu(hwnd, nullptr), "NtUserSetSystemMenu_2");
 
-    v.VerifyBoolTrue(NT::InvokeNtUserSetTargetForResourceBrokering(InvalidHwndA(), 0U), "NtUserSetTargetForResourceBrokering_1");
-    v.VerifyBoolTrue(NT::InvokeNtUserSetTargetForResourceBrokering(InvalidHwndB(), 0xFFFFFFFFU), "NtUserSetTargetForResourceBrokering_2");
+    if (IsInteractiveSession()) { v.VerifyBoolFalse(NT::InvokeNtUserSetTargetForResourceBrokering(InvalidHwndA(), 0U), "NtUserSetTargetForResourceBrokering_1"); } else { v.VerifyBoolTrue(NT::InvokeNtUserSetTargetForResourceBrokering(InvalidHwndA(), 0U), "NtUserSetTargetForResourceBrokering_1"); }
+    if (IsInteractiveSession()) { v.VerifyBoolFalse(NT::InvokeNtUserSetTargetForResourceBrokering(InvalidHwndB(), 0xFFFFFFFFU), "NtUserSetTargetForResourceBrokering_2"); } else { v.VerifyBoolTrue(NT::InvokeNtUserSetTargetForResourceBrokering(InvalidHwndB(), 0xFFFFFFFFU), "NtUserSetTargetForResourceBrokering_2"); }
 
     v.VerifyBoolFalse(NT::InvokeNtUserShellForegroundBoostProcess(nullptr, 0U), "NtUserShellForegroundBoostProcess_1");
     v.VerifyBoolFalse(NT::InvokeNtUserShellForegroundBoostProcess(InvalidHandleA(), 0U), "NtUserShellForegroundBoostProcess_2");

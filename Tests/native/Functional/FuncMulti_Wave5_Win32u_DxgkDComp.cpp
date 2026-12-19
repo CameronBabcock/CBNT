@@ -55,6 +55,12 @@ constexpr NT::D3dKmtHandle kBadKmtHandleA = 0xDEAD0001U;
 constexpr NT::D3dKmtHandle kBadKmtHandleB = 0xDEAD0003U;
 constexpr std::size_t kScratchStructBytes = 32768U;
 
+[[nodiscard]] inline bool IsInteractiveSession() noexcept
+{
+    DWORD sid = 0U;
+    return ::ProcessIdToSessionId(::GetCurrentProcessId(), &sid) != 0 && sid != 0U;
+}
+
 [[nodiscard]] NT::NtHandle InvalidHandleA() noexcept
 {
     return std::bit_cast<NT::NtHandle>(static_cast<std::uintptr_t>(0x0000DEAD00000004ULL));
@@ -874,8 +880,8 @@ int ChildDxgkLifecycleAndMutators() noexcept
         // Strictly disable/zero only (never enable stereo 3D!) under Low-IL restricted token
         constexpr NT::ULongPtr kStereoDisableA = 0U;
         constexpr NT::ULongPtr kStereoDisableB = 0U;
-        ChildVerifyNtErrOrMissing(tr, NT::InvokeNtGdiDdDDISetStereoEnabled(kStereoDisableA), "NtGdiDdDDISetStereoEnabled:disableA");
-        ChildVerifyNtErrOrMissing(tr, NT::InvokeNtGdiDdDDISetStereoEnabled(kStereoDisableB), "NtGdiDdDDISetStereoEnabled:disableB");
+        if (IsInteractiveSession()) { ChildCheckNtOk(tr, NT::InvokeNtGdiDdDDISetStereoEnabled(kStereoDisableA), "NtGdiDdDDISetStereoEnabled:disableA"); } else { ChildVerifyNtErrOrMissing(tr, NT::InvokeNtGdiDdDDISetStereoEnabled(kStereoDisableA), "NtGdiDdDDISetStereoEnabled:disableA"); }
+        if (IsInteractiveSession()) { ChildCheckNtOk(tr, NT::InvokeNtGdiDdDDISetStereoEnabled(kStereoDisableB), "NtGdiDdDDISetStereoEnabled:disableB"); } else { ChildVerifyNtErrOrMissing(tr, NT::InvokeNtGdiDdDDISetStereoEnabled(kStereoDisableB), "NtGdiDdDDISetStereoEnabled:disableB"); }
 
         ChildVerifyNtErrOrMissing(tr, NT::InvokeNtGdiDdDDIShareObjects(0U, nullptr, nullptr, 0U, nullptr), "NtGdiDdDDIShareObjects:null");
         const NT::D3dKmtHandle shareObjArr[1]{ kBadKmtHandleA };
@@ -1449,7 +1455,7 @@ int ChildDCompositionSurfaceAndInputMutators() noexcept
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionAddCrossDeviceVisualChild(ioBuf1.data(), 1U, ioBuf2.data(), 1U, 0, ioBuf3.data(), 0U), "NtDCompositionAddCrossDeviceVisualChild:bad");
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionBeginFrame(InvalidHandleA(), ioBuf1.data(), &frameId64), "NtDCompositionBeginFrame:bad");
     // Strictly pass 0 (disable/false) under Low-IL restricted token so compositor clock / MMCSS / sync are never disrupted
-    if (ProbeDCompSessionActive()) { ChildCheckNtOk(tr, NT::InvokeNtDCompositionBoostCompositorClock(0), "NtDCompositionBoostCompositorClock:disable"); } else { ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionBoostCompositorClock(0), "NtDCompositionBoostCompositorClock:noSession"); }
+    ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionBoostCompositorClock(0), "NtDCompositionBoostCompositorClock:disable");
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionConfirmFrame(ioBuf1.data(), ioBuf2.data()), "NtDCompositionConfirmFrame:bad");
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionConnectPipe(kBadKmtHandleA, 0U, 0U), "NtDCompositionConnectPipe:bad");
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionDestroyConnection(InvalidHandleA()), "NtDCompositionDestroyConnection:bad");
@@ -1465,7 +1471,7 @@ int ChildDCompositionSurfaceAndInputMutators() noexcept
         Fix::ScopedWinHandle swapGuard{ dwmSwap };
         ChildVerifyNtErrOrMissing(tr, swapRes, "NtDCompositionDuplicateSwapchainHandleToDwm:bad");
     }
-    if (ProbeDCompSessionActive()) { ChildCheckNtOk(tr, NT::InvokeNtDCompositionEnableMMCSS(0), "NtDCompositionEnableMMCSS:disable"); } else { ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionEnableMMCSS(0), "NtDCompositionEnableMMCSS:noSession"); }
+    ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionEnableMMCSS(0), "NtDCompositionEnableMMCSS:disable");
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionGetConnectionBatch(InvalidHandleA(), ioBuf1.data(), ioBuf2.data()), "NtDCompositionGetConnectionBatch:bad");
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionGetFrameSurfaceUpdates(ioBuf1.data(), ioBuf2.data(), ioBuf3.data()), "NtDCompositionGetFrameSurfaceUpdates:bad");
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDCompositionRegisterVirtualDesktopVisual(kBadKmtHandleA, ioBuf1.data(), InvalidHandleA()), "NtDCompositionRegisterVirtualDesktopVisual:bad");

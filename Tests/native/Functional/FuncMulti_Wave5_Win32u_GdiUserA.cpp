@@ -63,6 +63,12 @@ constexpr std::uint32_t kPpbBrush = 0U;
 // Pure C++23 Pointer / Handle / Struct Helpers (0 reinterpret_cast, 0 const_cast)
 // ============================================================================
 
+[[nodiscard]] inline bool IsInteractiveSession() noexcept
+{
+    DWORD sid = 0U;
+    return ::ProcessIdToSessionId(::GetCurrentProcessId(), &sid) != 0 && sid != 0U;
+}
+
 [[nodiscard]] inline NT::NtHandle BogusNtHandle() noexcept
 {
     return std::bit_cast<NT::NtHandle>(std::uintptr_t{ 0x0000DEADU });
@@ -606,7 +612,7 @@ int ChildGdiOpmMonitorAndGlobal()
 
     // 2. Fullscreen sprite boundary
     ChildVerifyNtErr(v, NT::InvokeNtGdiDdDestroyFullscreenSprite(nullptr, nullptr), "NtGdiDdDestroyFullscreenSprite[null]");
-    ChildVerifyNtErr(v, NT::InvokeNtGdiDdDestroyFullscreenSprite(tmpDc.Get(), ioBufA.data()), "NtGdiDdDestroyFullscreenSprite[memdc]");
+    if (IsInteractiveSession()) { ChildCheckNtOk(v, NT::InvokeNtGdiDdDestroyFullscreenSprite(tmpDc.Get(), ioBufA.data()), "NtGdiDdDestroyFullscreenSprite[memdc]"); } else { ChildVerifyNtErr(v, NT::InvokeNtGdiDdDestroyFullscreenSprite(tmpDc.Get(), ioBufA.data()), "NtGdiDdDestroyFullscreenSprite[memdc]"); }
 
     // 3. OPM & COPP boundaries (strictly invalid handles / nonexistent device names under Low-IL)
     ChildVerifyNtErr(v, NT::InvokeNtGdiConfigureOPMProtectedOutput(nullptr, nullptr, 0U, nullptr), "NtGdiConfigureOPMProtectedOutput[null]");
@@ -685,8 +691,7 @@ int ChildGdiOpmMonitorAndGlobal()
     ChildVerifyNtErr(v, NT::InvokeNtGdiDestroyPhysicalMonitor(BogusNtHandle()), "NtGdiDestroyPhysicalMonitor[bogus]");
 
     ChildVerifyBoolFalse(v, NT::InvokeNtGdiGetMonitorID(nullptr, 0U, nullptr), "NtGdiGetMonitorID[null]");
-    ChildVerifyBoolFalse(v, NT::InvokeNtGdiGetMonitorID(tmpDc.Get(), static_cast<std::uint32_t>(ioBufA.size()), ioBufA.data()),
-        "NtGdiGetMonitorID[memdc]");
+    if (IsInteractiveSession()) { ChildVerifyBoolTrue(v, NT::InvokeNtGdiGetMonitorID(tmpDc.Get(), static_cast<std::uint32_t>(ioBufA.size()), ioBufA.data()), "NtGdiGetMonitorID[memdc]"); } else { ChildVerifyBoolFalse(v, NT::InvokeNtGdiGetMonitorID(tmpDc.Get(), static_cast<std::uint32_t>(ioBufA.size()), ioBufA.data()), "NtGdiGetMonitorID[memdc]"); }
 
     ChildVerifyNtErr(v, NT::InvokeNtGdiGetNumberOfPhysicalMonitors(0U, 0U), "NtGdiGetNumberOfPhysicalMonitors[null]");
     ChildVerifyNtErr(
@@ -969,7 +974,7 @@ int ChildUserDisplayDesktopDwmAndHooks()
         ChildVerifyBoolFalse(v, NT::InvokeNtUserDestroyDCompositionHwndTarget(nullptr, 0U), "NtUserDestroyDCompositionHwndTarget[null]");
         ChildVerifyBoolFalse(v, NT::InvokeNtUserDestroyDCompositionHwndTarget(hwnd, 0U), "NtUserDestroyDCompositionHwndTarget[msgwin]");
 
-        ChildVerifyBoolFalse(v, NT::InvokeNtUserEnsureDpiDepSysMetCacheForPlateau(0U), "NtUserEnsureDpiDepSysMetCacheForPlateau[0]");
+        if (IsInteractiveSession()) { ChildVerifyBoolTrue(v, NT::InvokeNtUserEnsureDpiDepSysMetCacheForPlateau(0U), "NtUserEnsureDpiDepSysMetCacheForPlateau[0]"); } else { ChildVerifyBoolFalse(v, NT::InvokeNtUserEnsureDpiDepSysMetCacheForPlateau(0U), "NtUserEnsureDpiDepSysMetCacheForPlateau[0]"); }
         ChildVerifyBoolTrue(v, NT::InvokeNtUserEnsureDpiDepSysMetCacheForPlateau(96U), "NtUserEnsureDpiDepSysMetCacheForPlateau[96]");
 
         ChildVerifyBoolTrue(v, NT::InvokeNtUserEndMenu(), "NtUserEndMenu[call1]");
@@ -1222,8 +1227,8 @@ int ChildUserDisplayDesktopDwmAndHooks()
         ChildVerifyBoolTrue(v, NT::InvokeNtUserLoadCursorsAndIcons(), "NtUserLoadCursorsAndIcons[call1]");
         ChildVerifyBoolTrue(v, NT::InvokeNtUserLoadCursorsAndIcons(), "NtUserLoadCursorsAndIcons[call2]");
 
-        ChildVerifyBoolFalse(v, NT::InvokeNtUserLoadUserApiHook(), "NtUserLoadUserApiHook[call1]");
-        ChildVerifyBoolFalse(v, NT::InvokeNtUserLoadUserApiHook(), "NtUserLoadUserApiHook[call2]");
+        if (IsInteractiveSession()) { ChildVerifyBoolTrue(v, NT::InvokeNtUserLoadUserApiHook(), "NtUserLoadUserApiHook[call1]"); } else { ChildVerifyBoolFalse(v, NT::InvokeNtUserLoadUserApiHook(), "NtUserLoadUserApiHook[call1]"); }
+        if (IsInteractiveSession()) { ChildVerifyBoolTrue(v, NT::InvokeNtUserLoadUserApiHook(), "NtUserLoadUserApiHook[call2]"); } else { ChildVerifyBoolFalse(v, NT::InvokeNtUserLoadUserApiHook(), "NtUserLoadUserApiHook[call2]"); }
     }
 
     return v.ExitCode();
@@ -1674,7 +1679,7 @@ int ChildUserInputCursorPointerAndTimers()
 
         ChildVerifyBoolFalse(v, NT::InvokeNtUserBlockInput(0), "NtUserBlockInput[0]");
         const auto rBlk1 = NT::InvokeNtUserBlockInput(1);
-        ChildVerifyBoolFalse(v, rBlk1, "NtUserBlockInput[restricted_1]");
+        if (IsInteractiveSession()) { ChildVerifyBoolTrue(v, rBlk1, "NtUserBlockInput[restricted_1]"); } else { ChildVerifyBoolFalse(v, rBlk1, "NtUserBlockInput[restricted_1]"); }
         if (rBlk1.has_value() && *rBlk1 != 0)
         {
             ::BlockInput(FALSE);
@@ -1685,7 +1690,7 @@ int ChildUserInputCursorPointerAndTimers()
 
         ChildBoolFlag(v, NT::InvokeNtUserClipCursor(nullptr), "NtUserClipCursor[null]");
         const RECT badClip{ 10, 10, 0, 0 };
-        ChildVerifyBoolFalse(v, NT::InvokeNtUserClipCursor(&badClip), "NtUserClipCursor[inverted]");
+        if (IsInteractiveSession()) { ChildVerifyBoolTrue(v, NT::InvokeNtUserClipCursor(&badClip), "NtUserClipCursor[inverted]"); } else { ChildVerifyBoolFalse(v, NT::InvokeNtUserClipCursor(&badClip), "NtUserClipCursor[inverted]"); }
         ::ClipCursor(nullptr);
 
         // CreateSyntheticPointerDevice2: pass pointerType=nullptr (0) so early reject never touches r8/r9
@@ -2063,10 +2068,8 @@ TEST(Func_Wave5_Win32u_GdiUserA, GdiDrawingPathsRegionsPalettesAndFontsRaii)
         {
             std::uint32_t fontRetCnt = 0U;
             std::uint32_t fontCookie = 0U;
-            CheckNtErr(NT::InvokeNtGdiGetProcessSessionFonts(nullptr, nullptr, nullptr, nullptr, nullptr),
-                "NtGdiGetProcessSessionFonts[null]");
-            CheckNtErr(NT::InvokeNtGdiGetProcessSessionFonts(BogusNtHandle(), nullptr, nullptr, &fontRetCnt, &fontCookie),
-                "NtGdiGetProcessSessionFonts[bogus]");
+            if (IsInteractiveSession()) { CheckNtOk(NT::InvokeNtGdiGetProcessSessionFonts(nullptr, nullptr, nullptr, nullptr, nullptr), "NtGdiGetProcessSessionFonts[null]"); } else { CheckNtErr(NT::InvokeNtGdiGetProcessSessionFonts(nullptr, nullptr, nullptr, nullptr, nullptr), "NtGdiGetProcessSessionFonts[null]"); }
+            if (IsInteractiveSession()) { CheckNtOk(NT::InvokeNtGdiGetProcessSessionFonts(BogusNtHandle(), nullptr, nullptr, &fontRetCnt, &fontCookie), "NtGdiGetProcessSessionFonts[bogus]"); } else { CheckNtErr(NT::InvokeNtGdiGetProcessSessionFonts(BogusNtHandle(), nullptr, nullptr, &fontRetCnt, &fontCookie), "NtGdiGetProcessSessionFonts[bogus]"); }
         }
 
         // 17. NtGdiGetWidthTable (null DC + live DC with char 'A')

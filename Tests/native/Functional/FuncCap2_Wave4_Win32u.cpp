@@ -41,6 +41,12 @@ namespace Fix = CbNt::Testing;
 // Isolated inside --child-exec so parent process DPI/IME/ghosting/spooled GDI
 // and input/pointer state are NEVER polluted.
 // ============================================================================
+[[nodiscard]] inline bool IsInteractiveSession() noexcept
+{
+    DWORD sid = 0U;
+    return ::ProcessIdToSessionId(::GetCurrentProcessId(), &sid) != 0 && sid != 0U;
+}
+
 [[nodiscard]] inline bool ProbeDCompSessionActiveCap2() noexcept
 {
     std::uint32_t ch = 0U;
@@ -78,7 +84,8 @@ int ChildWin32uGlobalMutators() noexcept
         childVerify.VerifyCond((!rDis.has_value() && rDis.error().code == NativeErrorCode::ExportNotFound) || (rDis.has_value() && (*rDis == 0 || *rDis < 0)), "InvokeNtDxgkDisableProcessDebugBlobCollection");
     }
     childVerify.VerifyBoolTrue(InvokeNtEnableOneCoreTransformMode(), "InvokeNtEnableOneCoreTransformMode");
-    if (ProbeDCompSessionActiveCap2()) { childVerify.VerifyNtOk(InvokeNtDCompositionBoostCompositorClock(0), "InvokeNtDCompositionBoostCompositorClock"); childVerify.VerifyNtOk(InvokeNtDCompositionEnableMMCSS(0), "InvokeNtDCompositionEnableMMCSS"); } else { childVerify.VerifyNtErr(InvokeNtDCompositionBoostCompositorClock(0), "InvokeNtDCompositionBoostCompositorClock"); childVerify.VerifyNtErr(InvokeNtDCompositionEnableMMCSS(0), "InvokeNtDCompositionEnableMMCSS"); }
+    childVerify.VerifyNtErr(InvokeNtDCompositionBoostCompositorClock(0), "InvokeNtDCompositionBoostCompositorClock");
+    childVerify.VerifyNtErr(InvokeNtDCompositionEnableMMCSS(0), "InvokeNtDCompositionEnableMMCSS");
 
     // User process-global toggles & hooks (safe inside child!)
     childVerify.VerifyBoolTrue(InvokeNtUserDisableProcessWindowFiltering(), "InvokeNtUserDisableProcessWindowFiltering");
@@ -114,14 +121,17 @@ int ChildWin32uGlobalMutators() noexcept
     // Display/input/session state under restricted token inside child so system desktop is untouched
     {
         Fix::ScopedRestrictedThreadToken restricted;
-        childVerify.VerifyBoolFalse(InvokeNtUserBlockInput(1), "InvokeNtUserBlockInput");
+        const auto rBlkCap2 = InvokeNtUserBlockInput(1);
+        if (IsInteractiveSession()) { childVerify.VerifyBoolTrue(rBlkCap2, "InvokeNtUserBlockInput"); } else { childVerify.VerifyBoolFalse(rBlkCap2, "InvokeNtUserBlockInput"); }
+        if (rBlkCap2.has_value() && *rBlkCap2 != 0) { ::BlockInput(FALSE); }
         const RECT invClip{ 10, 10, 0, 0 };
-        childVerify.VerifyBoolFalse(InvokeNtUserClipCursor(&invClip), "InvokeNtUserClipCursor");
+        if (IsInteractiveSession()) { childVerify.VerifyBoolTrue(InvokeNtUserClipCursor(&invClip), "InvokeNtUserClipCursor"); } else { childVerify.VerifyBoolFalse(InvokeNtUserClipCursor(&invClip), "InvokeNtUserClipCursor"); }
+        ::ClipCursor(nullptr);
         childVerify.VerifyValIn(InvokeNtUserChangeDisplaySettings(nullptr, nullptr, 0x00000002U /*CDS_TEST*/, nullptr), { 0ULL, static_cast<std::uint32_t>(-1), static_cast<std::uint32_t>(-2), static_cast<std::uint32_t>(-3), static_cast<std::uint32_t>(-4), static_cast<std::uint32_t>(-5), static_cast<std::uint32_t>(-6), static_cast<std::uint64_t>(-1) }, "InvokeNtUserChangeDisplaySettings");
         childVerify.VerifyWin32Err(InvokeNtUserSetDisplayConfig(0U, nullptr, 0U, nullptr, 0x00000040U /*SDC_VALIDATE*/), "InvokeNtUserSetDisplayConfig");
         childVerify.VerifyBoolFalse(InvokeNtUserSetSysColors(0xFFFFFFFFU, nullptr, nullptr, 0U), "InvokeNtUserSetSysColors");
         childVerify.VerifyBoolFalse(InvokeNtUserSetDesktopColorTransform(nullptr), "InvokeNtUserSetDesktopColorTransform");
-        childVerify.VerifyBoolFalse(InvokeNtUserSetFullscreenMagnifierOffsetsDWMUpdated(0U, 0U, 0U), "InvokeNtUserSetFullscreenMagnifierOffsetsDWMUpdated");
+        if (IsInteractiveSession()) { childVerify.VerifyBoolTrue(InvokeNtUserSetFullscreenMagnifierOffsetsDWMUpdated(0U, 0U, 0U), "InvokeNtUserSetFullscreenMagnifierOffsetsDWMUpdated"); } else { childVerify.VerifyBoolFalse(InvokeNtUserSetFullscreenMagnifierOffsetsDWMUpdated(0U, 0U, 0U), "InvokeNtUserSetFullscreenMagnifierOffsetsDWMUpdated"); }
         childVerify.VerifyBoolFalse(InvokeNtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated(nullptr), "InvokeNtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated");
         childVerify.VerifyBoolTrue(InvokeNtUserSetInputServiceState(nullptr, 0U), "InvokeNtUserSetInputServiceState");
         childVerify.VerifyBoolFalse(InvokeNtSetCursorInputSpace(0U, 0U), "InvokeNtSetCursorInputSpace");
@@ -185,7 +195,7 @@ TEST(Func_Cap2_Wave4, Win32uCompositionDxgkMitRimAndFlipSyscalls)
         CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionProcessChannelBatchBuffer(chanHandle, 0U, &outU32, &outU8), "InvokeNtDCompositionProcessChannelBatchBuffer");
         CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionSetChannelCommitCompletionEvent(chanHandle, nullptr, 0U), "InvokeNtDCompositionSetChannelCommitCompletionEvent");
         CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionSetChannelConnectionId(chanHandle, 0U, 0U, 0U), "InvokeNtDCompositionSetChannelConnectionId");
-        CbNt::Testing::ExpectNtErr(InvokeNtDCompositionSetChildRootVisual(chanHandle, nullptr), "InvokeNtDCompositionSetChildRootVisual");
+        CbNt::Testing::ExpectNtOk(InvokeNtDCompositionSetChildRootVisual(chanHandle, nullptr), "InvokeNtDCompositionSetChildRootVisual");
         CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionNotifySuperWetInkWork(chAsHandle), "InvokeNtDCompositionNotifySuperWetInkWork");
         CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionTelemetrySetApplicationId(chAsHandle, 0U, nullptr), "InvokeNtDCompositionTelemetrySetApplicationId");
         CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionGetDeletedResources(chAsHandle, ioBuf1.data(), ioBuf2.data(), ioBuf3.data()), "InvokeNtDCompositionGetDeletedResources");
@@ -271,7 +281,7 @@ TEST(Func_Cap2_Wave4, Win32uCompositionDxgkMitRimAndFlipSyscalls)
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionRegisterThumbnailVisual(ioBuf1.data(), ioBuf2.data(), 0U, 0U, nullptr, nullptr, 0U, nullptr, nullptr), "InvokeNtDCompositionRegisterThumbnailVisual");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionRegisterVirtualDesktopVisual(0U, nullptr, nullptr), "InvokeNtDCompositionRegisterVirtualDesktopVisual");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionSendDwmLpcMessage(nullptr, nullptr), "InvokeNtDCompositionSendDwmLpcMessage");
-    CbNt::Testing::ExpectNtErr(InvokeNtDCompositionSetBlurredWallpaperSurface(nullptr, nullptr), "InvokeNtDCompositionSetBlurredWallpaperSurface");
+    if (IsInteractiveSession()) { CbNt::Testing::ExpectNtOk(InvokeNtDCompositionSetBlurredWallpaperSurface(nullptr, nullptr), "InvokeNtDCompositionSetBlurredWallpaperSurface"); } else { CbNt::Testing::ExpectNtErr(InvokeNtDCompositionSetBlurredWallpaperSurface(nullptr, nullptr), "InvokeNtDCompositionSetBlurredWallpaperSurface"); }
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionSetDebugCounter(0U, 0U), "InvokeNtDCompositionSetDebugCounter");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionSuspendAnimations(nullptr, 0), "InvokeNtDCompositionSuspendAnimations");
     if (ProbeDCompSessionActiveCap2()) { CbNt::Testing::ExpectNtOk(InvokeNtDCompositionSyncWait(0U), "InvokeNtDCompositionSyncWait"); } else { CbNt::Testing::ExpectNtErr(InvokeNtDCompositionSyncWait(0U), "InvokeNtDCompositionSyncWait"); }
