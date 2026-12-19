@@ -67,12 +67,12 @@ namespace Fix = CbNt::Testing;
 
 [[nodiscard]] inline NT::NtHandle InvalidHandleA() noexcept
 {
-    return std::bit_cast<NT::NtHandle>(static_cast<std::uintptr_t>(0x00001234U));
+    return std::bit_cast<NT::NtHandle>(static_cast<std::uintptr_t>(0xDEAD0001U));
 }
 
 [[nodiscard]] inline NT::NtHandle InvalidHandleB() noexcept
 {
-    return std::bit_cast<NT::NtHandle>(static_cast<std::uintptr_t>(0x00005678U));
+    return std::bit_cast<NT::NtHandle>(static_cast<std::uintptr_t>(0xDEAD0003U));
 }
 
 [[nodiscard]] inline HCURSOR InvalidCursor() noexcept
