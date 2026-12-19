@@ -70,11 +70,12 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           foreach ($bf in "${{ runner.temp }}\layers_ci_baseline.json", "${{ runner.temp }}\native_ci_baseline.json") {
             $doc = Get-Content -Raw -Encoding UTF8 $bf | ConvertFrom-Json
-            $nFail = @($doc.failed_tests).Count
-            $nAlert = @($doc.enum_bound_alerts).Count
-            Write-Host "Baseline $($doc.suite) ($($doc.os.build).$($doc.os.ubr)): failed_tests=$nFail enum_bound_alerts=$nAlert"
-            if ($nFail -gt 0 -or $nAlert -gt 0) {
-              Write-Host "::error::Baseline gate failed for $bf (failed_tests=$nFail, enum_bound_alerts=$nAlert)"
+            $nSummaryFail = [int]$doc.summary.failed
+            $nFail = if ($null -ne $doc.failed_tests) { @($doc.failed_tests).Count } else { 0 }
+            $nAlert = if ($null -ne $doc.enum_bound_alerts) { @($doc.enum_bound_alerts).Count } else { 0 }
+            Write-Host "Baseline $($doc.suite) ($($doc.os.build).$($doc.os.ubr)): summary.failed=$nSummaryFail failed_tests=$nFail enum_bound_alerts=$nAlert"
+            if ($nSummaryFail -gt 0 -or $nFail -gt 0 -or $nAlert -gt 0) {
+              Write-Host "::error::Baseline gate failed for $bf (summary.failed=$nSummaryFail, failed_tests=$nFail, enum_bound_alerts=$nAlert)"
               exit 1
             }
           }
