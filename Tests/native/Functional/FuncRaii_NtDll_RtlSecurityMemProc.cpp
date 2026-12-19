@@ -51,6 +51,17 @@ using Fix::ExpectValEq;
 using Fix::ExpectValNe;
 using Fix::ExpectVoidOk;
 
+struct RestrictedCallGuard
+{
+    Fix::ScopedRestrictedThreadToken token;
+    template <typename T>
+    [[nodiscard]] T End(T&& value) noexcept
+    {
+        ::RevertToSelf();
+        return std::forward<T>(value);
+    }
+};
+
 [[nodiscard]] inline NT::NtHandle BogusNtHandle() noexcept
 {
     return std::bit_cast<NT::NtHandle>(static_cast<std::uintptr_t>(0x12345678ULL));
@@ -605,9 +616,8 @@ TEST(Func_Raii_NtDll_RtlSecurityMemProc, SyncAtomHeapPerfVersionAndPlaceholders)
 
         // RtlQueryRegistryValues / RtlQueryRegistryValuesEx / RtlAddActionToRXact / RtlAddAttributeActionToRXact
         {
-            Fix::ScopedRestrictedThreadToken restricted;
-            ExpectNtErr(NT::InvokeRtlQueryRegistryValues(0U, L"CbNtRaiiNone", nullptr, nullptr, nullptr), "RtlQueryRegistryValues_missing");
-            ExpectVoidOk(NT::InvokeRtlQueryRegistryValuesEx(nullptr, L"CbNtRaiiNone", nullptr, nullptr, nullptr), "RtlQueryRegistryValuesEx_missing");
+            ExpectNtErr(RestrictedCallGuard().End(NT::InvokeRtlQueryRegistryValues(0U, L"CbNtRaiiNone", nullptr, nullptr, nullptr)), "RtlQueryRegistryValues_missing");
+            ExpectVoidOk(RestrictedCallGuard().End(NT::InvokeRtlQueryRegistryValuesEx(nullptr, L"CbNtRaiiNone", nullptr, nullptr, nullptr)), "RtlQueryRegistryValuesEx_missing");
         }
         ExpectNtErr(NT::InvokeRtlAddActionToRXact(nullptr, 0U, nullptr, 0U, nullptr, 0U), "RtlAddActionToRXact_null");
         ExpectNtErr(NT::InvokeRtlAddAttributeActionToRXact(nullptr, 0U, nullptr, 0U, nullptr, 0U, nullptr, 0U), "RtlAddAttributeActionToRXact_null");

@@ -46,6 +46,17 @@ using Fix::ExpectValEq;
 using Fix::ExpectValNe;
 using Fix::ExpectVoidOk;
 
+struct RestrictedCallGuard
+{
+    Fix::ScopedRestrictedThreadToken token;
+    template <typename T>
+    [[nodiscard]] T End(T&& value) noexcept
+    {
+        ::RevertToSelf();
+        return std::forward<T>(value);
+    }
+};
+
 [[nodiscard]] inline HWND BogusHwnd() noexcept
 {
     return std::bit_cast<HWND>(static_cast<std::uintptr_t>(0x12345678ULL));
@@ -891,15 +902,33 @@ TEST(Func_Raii_Win32u_UserCompositionAndDxgk, ImeInteractiveControlsMagDwmAndSes
         ASSERT_TRUE(job.Valid());
         ExpectBoolFalse(NT::InvokeNtUserUserHandleGrantAccess(badHwnd, job.Get(), 1), "NtUserUserHandleGrantAccess_bad_hwnd");
 
-        // Privileged / Session / Kernel-Init boundaries under ScopedRestrictedThreadToken
+        // Privileged / Session / Kernel-Init boundaries under ScopedRestrictedThreadToken.
+        // RestrictedCallGuard::End reverts to self BEFORE GTest assertions execute (prevents OpenThread ACCESS_DENIED on High-IL CI).
         {
-            Fix::ScopedRestrictedThreadToken restricted;
-            ExpectBoolFalse(NT::InvokeNtUserSetProcessRestrictionExemption(0), "NtUserSetProcessRestrictionExemption_restricted_0");
-            ExpectBoolFalse(NT::InvokeNtUserSetProcessRestrictionExemption(1), "NtUserSetProcessRestrictionExemption_restricted_1");
-            ExpectBoolFalse(NT::InvokeNtUserRegisterLogonProcess(0U, nullptr), "NtUserRegisterLogonProcess_restricted");
-            ExpectBoolFalse(NT::InvokeNtUserRegisterServicesProcess(0U), "NtUserRegisterServicesProcess_restricted");
-            ExpectBoolFalse(NT::InvokeNtUserSignalRedirectionStartComplete(), "NtUserSignalRedirectionStartComplete_restricted");
-            ExpectBoolFalse(NT::InvokeNtUserUnregisterSessionPort(), "NtUserUnregisterSessionPort_restricted");
+            std::uint32_t devModeEnabled = 0U;
+            DWORD devModeSize = sizeof(devModeEnabled);
+            const bool hasDevMode = (::RegGetValueW(
+                HKEY_LOCAL_MACHINE,
+                L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModelUnlock",
+                L"AllowDevelopmentWithoutDevLicense",
+                RRF_RT_REG_DWORD,
+                nullptr,
+                &devModeEnabled,
+                &devModeSize) == ERROR_SUCCESS) && (devModeEnabled != 0U);
+            if (hasDevMode)
+            {
+                ExpectBoolTrue(RestrictedCallGuard().End(NT::InvokeNtUserSetProcessRestrictionExemption(1)), "NtUserSetProcessRestrictionExemption_devmode_1");
+                ExpectBoolTrue(RestrictedCallGuard().End(NT::InvokeNtUserSetProcessRestrictionExemption(0)), "NtUserSetProcessRestrictionExemption_devmode_0");
+            }
+            else
+            {
+                ExpectBoolFalse(RestrictedCallGuard().End(NT::InvokeNtUserSetProcessRestrictionExemption(1)), "NtUserSetProcessRestrictionExemption_restricted_1");
+                ExpectBoolFalse(RestrictedCallGuard().End(NT::InvokeNtUserSetProcessRestrictionExemption(0)), "NtUserSetProcessRestrictionExemption_restricted_0");
+            }
+            ExpectBoolFalse(RestrictedCallGuard().End(NT::InvokeNtUserRegisterLogonProcess(0U, nullptr)), "NtUserRegisterLogonProcess_restricted");
+            ExpectBoolFalse(RestrictedCallGuard().End(NT::InvokeNtUserRegisterServicesProcess(0U)), "NtUserRegisterServicesProcess_restricted");
+            ExpectBoolFalse(RestrictedCallGuard().End(NT::InvokeNtUserSignalRedirectionStartComplete()), "NtUserSignalRedirectionStartComplete_restricted");
+            ExpectBoolFalse(RestrictedCallGuard().End(NT::InvokeNtUserUnregisterSessionPort()), "NtUserUnregisterSessionPort_restricted");
         }
 
         // NTSTATUS-returning Win32k system control syscalls

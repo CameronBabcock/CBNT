@@ -51,6 +51,17 @@ using Fix::ExpectPtrNull;
 using Fix::ExpectValEq;
 using Fix::ExpectVoidOk;
 
+struct RestrictedCallGuard
+{
+    Fix::ScopedRestrictedThreadToken token;
+    template <typename T>
+    [[nodiscard]] T End(T&& value) noexcept
+    {
+        ::RevertToSelf();
+        return std::forward<T>(value);
+    }
+};
+
 [[nodiscard]] inline NT::NtHandle BogusNtHandle() noexcept
 {
     return std::bit_cast<NT::NtHandle>(static_cast<std::uintptr_t>(0x12345678ULL));
@@ -698,11 +709,10 @@ TEST(Func_Raii_NtDll_LdrRtlStringsAndCrt, LocaleNlsCodePageMuiAndBitmaps)
         ExpectNtErr(NT::InvokeRtlpMuiRegFreeRegistryInfo(nullptr, 0U), "RtlpMuiRegFreeRegistryInfo_null");
         ExpectNtErr(NT::InvokeRtlpRefreshCachedUILanguage(nullptr, 0U), "RtlpRefreshCachedUILanguage_null");
 
-        Fix::ScopedRestrictedThreadToken restricted;
-        ExpectNtErr(NT::InvokeRtlpSetInstallLanguage(0U, L"en-US"), "RtlpSetInstallLanguage_restricted");
+        ExpectNtErr(RestrictedCallGuard().End(NT::InvokeRtlpSetInstallLanguage(0U, L"en-US")), "RtlpSetInstallLanguage_restricted");
         NT::NtHandle uiH1 = nullptr;
         NT::NtHandle uiH2 = nullptr;
-        ExpectNtErr(NT::InvokeRtlpSetPreferredUILanguages(nullptr, &uiH1, &uiH2), "RtlpSetPreferredUILanguages_restricted");
+        ExpectNtErr(RestrictedCallGuard().End(NT::InvokeRtlpSetPreferredUILanguages(nullptr, &uiH1, &uiH2)), "RtlpSetPreferredUILanguages_restricted");
     }
 
     // Bitmaps & Bit-Search: RtlSetBits, RtlClearBits, RtlFindClearBitsAndSet, RtlFindClearRuns,

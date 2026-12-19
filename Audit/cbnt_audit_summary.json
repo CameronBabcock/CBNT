@@ -245,7 +245,7 @@
     "single_mode_parameterized_total": 0,
     "dimension_totals": {
       "buffer_sizing_verified": 551,
-      "flags_enum_matrix_verified": 1511,
+      "flags_enum_matrix_verified": 1510,
       "negative_boundary_verified": 10591,
       "optional_param_verified": 3257,
       "positive_verified": 14049
